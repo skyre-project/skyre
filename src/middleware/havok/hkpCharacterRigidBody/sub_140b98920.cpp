@@ -13,7 +13,7 @@ namespace {
 // Struct_140b98920_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98920_v15 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -24,7 +24,7 @@ namespace {
 // Struct_140b98920_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b98920_v7 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -46,7 +46,7 @@ namespace {
 // Struct_140b98920_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b98920_v14 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -94,7 +94,7 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtcheckSupport;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     LocalArray arr;
@@ -118,12 +118,12 @@ extern "C" __int64 sub_140b98920(__int64* character /* src: GUESS (medium) */, _
     if (supportedState)
         (*(void (**)(void*, void*, unsigned int, int*))(*character + 0x28))(character, &arr, 0u, out);
     Struct_140b98920_v14* monitorStream = (Struct_140b98920_v14*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b98920_v15* timerCommand = (Struct_140b98920_v15*)monitorStream->unk08;
+    Struct_140b98920_v15* timerCommand = (Struct_140b98920_v15*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long timeStamp = __rdtsc();
-        timerCommand->unk08 = timeStamp;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        timerCommand->timeStamp = timeStamp;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     int size = arr.size;
     __int64 initData = (__int64)arr.initData;

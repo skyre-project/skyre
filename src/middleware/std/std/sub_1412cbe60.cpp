@@ -19,7 +19,7 @@ namespace {
 // Struct_1412cbe60_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412cbe60_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* errorCode;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1412cbe60_a1) == 0x18, "Struct_1412cbe60_a1 layout");
@@ -44,7 +44,7 @@ extern "C" void sub_1412cbe60(Struct_1412cbe60_a1* self /* src: GUESS (medium) *
     Rec tmp;
     Rec* recordCopy = BSPlatform_ContentId_ContentId_Copy(&tmp, src);
     int errorCode = *keyId;
-    *(int*)self->unk08 = errorCode;
+    *(int*)self->errorCode = errorCode;
     if (!errorCode) {
         int* unk10 = (int*)self->unk10;
         unk10[0] = *(int*)recordCopy;

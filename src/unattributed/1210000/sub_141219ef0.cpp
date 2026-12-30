@@ -17,9 +17,9 @@ struct Struct_141219ef0_dst {
     unsigned char unk58[0xC];           // 58  src: SHAPE (embedded object: address only)
     unsigned char unk64[0xC];           // 64  src: SHAPE (embedded object: address only)
     unsigned char unk70[0xC];           // 70  src: SHAPE (embedded object: address only)
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
+    unsigned int correctionStartTime;                 // 7C  src: GUESS (medium)
+    unsigned int correctionEndTime;                 // 80  src: GUESS (medium)
+    unsigned int correctionStartRotateTime;                 // 84  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141219ef0_dst) == 0x88, "Struct_141219ef0_dst layout");
 }
@@ -28,15 +28,15 @@ namespace {
 // Struct_141219ef0_src: a record only this function uses, as far as it is known; src: SHAPE (the class is MovementCorrection, field names from there)
 struct Struct_141219ef0_src {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float secondAxisX;                        // 04  src: GUESS (low)
+    float secondAxisY;                        // 08  src: GUESS (low)
+    float secondAxisZ;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float firstAxisX;                        // 1C  src: GUESS (low)
+    float firstAxisY;                        // 20  src: GUESS (low)
+    float firstAxisZ;                        // 24  src: GUESS (low)
     float unk28;                        // 28
     float unk2C;                        // 2C
     float unk30;                        // 30
@@ -143,9 +143,9 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
     *(Transform*)dst = hostTransform;
 
     // first axis vector from src+0x1C..0x24
-    float firstAxisY = src->unk20;  // src: GUESS (low)
-    float firstAxisX = src->unk1C;  // src: GUESS (low)
-    float firstAxisZ = src->unk24;  // src: GUESS (low)
+    float firstAxisY = src->firstAxisY;  // src: GUESS (low)
+    float firstAxisX = src->firstAxisX;  // src: GUESS (low)
+    float firstAxisZ = src->firstAxisZ;  // src: GUESS (low)
     float len1 = FastSqrt((firstAxisX * firstAxisX) + (firstAxisY * firstAxisY) + (firstAxisZ * firstAxisZ));  // src: GUESS (low)
     if (len1 > 5.0f) {
         float inv1 = 1.0f / len1;  // src: GUESS (low)
@@ -155,9 +155,9 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
         dir1.y = inv1 * firstAxisY;
 
         // second axis vector from src+0x04..0x0C
-        float secondAxisX = src->unk04;  // src: GUESS (low)
-        float secondAxisZ = src->unk0C;  // src: GUESS (low)
-        float secondAxisY = src->unk08;  // src: GUESS (low)
+        float secondAxisX = src->secondAxisX;  // src: GUESS (low)
+        float secondAxisZ = src->secondAxisZ;  // src: GUESS (low)
+        float secondAxisY = src->secondAxisY;  // src: GUESS (low)
         float len2 = FastSqrt((secondAxisX * secondAxisX) + (secondAxisY * secondAxisY) + (secondAxisZ * secondAxisZ));  // src: GUESS (low)
         if (len2 > 5.0f) {
             float inv2 = 1.0f / len2;  // src: GUESS (low)
@@ -177,9 +177,9 @@ extern "C" char sub_141219ef0(const Struct_141219ef0_src* src /* src: GUESS (med
 
     CopyZeroPoint((float*)&dst->unk34);
 
-    dst->unk7C = src->correctionStartTime;
-    dst->unk80 = src->correctionEndTime;
-    dst->unk84 = src->correctionStartRotateTime;
+    dst->correctionStartTime = src->correctionStartTime;
+    dst->correctionEndTime = src->correctionEndTime;
+    dst->correctionStartRotateTime = src->correctionStartRotateTime;
 
     CopyZeroPoint((float*)&dst->unk4C);
     CopyZeroPoint((float*)&dst->unk58);

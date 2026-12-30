@@ -24,7 +24,7 @@ namespace {
 struct Struct_14085fc50_array {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085fc50_array) == 0x18, "Struct_14085fc50_array layout");
@@ -32,17 +32,17 @@ static_assert(sizeof(Struct_14085fc50_array) == 0x18, "Struct_14085fc50_array la
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" int sub_14085fc50(Struct_14085fc50_array* array /* src: GUESS (medium) */, int* key /* src: GUESS (high) */) {
-    int initialCount = array->unk10;  // src: GUESS (high)
+    int initialCount = array->count;  // src: GUESS (high)
     Struct_14085fc50_cur* cur = 0;  // src: GUESS (medium)
     if (initialCount)
         cur = (Struct_14085fc50_cur*)array->unk00;
-    int count = array->unk10;  // src: GUESS (medium)
+    int count = array->count;  // src: GUESS (medium)
     for (;;) {
         char* end;  // src: GUESS (medium)
         if (count) {
             end = (char*)((Struct_14085fc50_unk00_el*)array->unk00)[count].unk00;
         } else {
-            count = array->unk10;
+            count = array->count;
             end = 0;
         }
         if ((char*)cur == end)
@@ -52,14 +52,14 @@ extern "C" int sub_14085fc50(Struct_14085fc50_array* array /* src: GUESS (medium
             long long index = ((char*)cur - (char*)array->unk00) / 0x24;  // src: GUESS (medium)
             if (count == 1) {
                 if (data) {
-                    array->unk10 = 0;
+                    array->count = 0;
                     count = 0;
                 }
             } else {
                 // shift the tail down over the erased entry
-                BSTArrayBase_MoveItems(&array->unk10, data, index, (int)index + 1,
-                                       array->unk10 - (int)index - 1, 0x24);
-                count = --array->unk10;
+                BSTArrayBase_MoveItems(&array->count, data, index, (int)index + 1,
+                                       array->count - (int)index - 1, 0x24);
+                count = --array->count;
             }
             if (count) {
                 cur = (Struct_14085fc50_cur*)((Struct_14085fc50_unk00_el*)array->unk00)[(unsigned int)index].unk00;

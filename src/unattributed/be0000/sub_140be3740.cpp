@@ -7,7 +7,7 @@ struct Struct_140be3740_self {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be3740_self) == 0x20, "Struct_140be3740_self layout");
 }
@@ -21,7 +21,7 @@ extern "C" void* sub_140be3740(Struct_140be3740_self* self) {
     // Install the first vtable while the buffer is torn down.
     *(void**)self = hkbAssetLoader_vftable;
     self->unk18 = 0;
-    int cap = self->unk1C;  // src: GUESS (medium)
+    int cap = self->capacity;  // src: GUESS (medium)
     // Non-negative capacity means the buffer is heap-owned; free it via the allocator's slot 4.
     if (cap >= 0) {
         unsigned n = (unsigned)(cap & 0x3fffffff) * 8u;  // src: GUESS (medium)
@@ -30,7 +30,7 @@ extern "C" void* sub_140be3740(Struct_140be3740_self* self) {
     }
     self->unk10 = 0;
     // Mark capacity as empty with the high flag set.
-    self->unk1C = 0x80000000u;
+    self->capacity = 0x80000000u;
     // Settle on the final vtable.
     *(void**)self = hkBaseObject_vftable;
     return hkBaseObject_vftable;

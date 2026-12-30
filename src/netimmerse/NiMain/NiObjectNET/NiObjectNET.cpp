@@ -153,7 +153,7 @@ namespace {
 // Struct_1410194e0_fadeWalk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410194e0_fadeWalk {
     unsigned char _pad_0[0x8];
-    Struct_1410194e0_fadeWalk* unk08;  // 08
+    Struct_1410194e0_fadeWalk* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410194e0_fadeWalk) == 0x10, "Struct_1410194e0_fadeWalk layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_1410194e0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410194e0_walk {
     unsigned char _pad_0[0x8];
-    Struct_1410194e0_walk* unk08;  // 08
+    Struct_1410194e0_walk* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410194e0_walk) == 0x10, "Struct_1410194e0_walk layout");
 }
@@ -341,7 +341,7 @@ extern "C" void* NiExtraData_SetName(NiExtraData*, void*);  // 140ef9b50
 namespace {
 // Struct_140eead40_namePtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eead40_namePtr {
-    void* unk00;  // 00
+    void* targetName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eead40_namePtr) == 0x8, "Struct_140eead40_namePtr layout");
 }
@@ -807,7 +807,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                 if (!fadeWalk)
                     goto LABEL_16;
                 while (fadeWalk != (void*)NiControllerManager_ms_RTTI) {
-                    fadeWalk = fadeWalk->unk08;
+                    fadeWalk = fadeWalk->next;
                     if (!fadeWalk)
                         goto LABEL_16;
                 }
@@ -824,7 +824,7 @@ void NiObjectNET::sub_1410194e0(char flag /* src: GUESS (low) */) {
                         goto LABEL_16;
                 }
                 while (walk != (void*)NiControllerManager_ms_RTTI) {
-                    walk = walk->unk08;
+                    walk = walk->next;
                     if (!walk)
                         goto LABEL_13;
                 }
@@ -904,7 +904,7 @@ unsigned long long NiObjectNET::AddExtraData_140eead40(NiExtraData* node /* src:
     if (BSFixedString_IsEmpty((const char*)nameEntry) != '\0') {
         // vtbl slot 002 (GetRTTI) returns the name holder of the node
         Struct_140eead40_namePtr* namePtr = (Struct_140eead40_namePtr*)(*(const NiObjectNET_vtbl**)node)->GetRTTI((NiObjectNET*)node);  // src: GUESS (medium)
-        char* targetName = (char*)namePtr->unk00;  // src: GUESS (medium)
+        char* targetName = (char*)namePtr->targetName;  // src: GUESS (medium)
         if (targetName != 0) {
             s64 nameLen = -1;  // src: GUESS (medium)
             do { nameLen = nameLen + 1; } while (targetName[nameLen] != '\0');

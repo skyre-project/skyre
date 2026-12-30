@@ -6,7 +6,7 @@
 namespace {
 // Struct_1414075e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414075e0_a2 {
-    unsigned long long unk00;           // 00
+    unsigned long long mem;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_1414075e0_a2) == 0x10, "Struct_1414075e0_a2 layout");
@@ -71,8 +71,8 @@ extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_14
         void (*oldDeleter)(void*) = (void (*)(void*))(int64_t)record->unk08;
         DeleterScope scope{oldDeleter};
         record->unk08 = (int64_t)&Delete_FixedVector_ce580;
-        Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)record->unk00;
-        record->unk00 = (int64_t)mem;
+        Struct_1414075e0_mem* oldPtr = (Struct_1414075e0_mem*)record->mem;
+        record->mem = (int64_t)mem;
         if (oldDeleter) {
             oldDeleter(oldPtr);
         }
@@ -82,7 +82,7 @@ extern "C" char sub_1414075e0(const char* node /* src: GUESS (low) */, Struct_14
         (char**)ctx2,
         "entitlement_mappings",
         (void (*)(void*, void*, char*, char*))&bnet_Entitlements_Converter_ConvertMapping,
-        (int64_t*)record->unk00,
+        (int64_t*)record->mem,
         false,
         false);
 }

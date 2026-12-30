@@ -19,7 +19,7 @@ namespace {
 // Struct_140ac8b80_anim: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac8b80_anim {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int state;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x2A];
     short unk32;  // 32
     unsigned char _pad_34[0x24];
@@ -78,7 +78,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
                 if (driver->unkA0) {
                     Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*animHolder;
                     float ratio = driver->unkC0 / driver->unk10;
-                    int count = (anim->unk04 > 2) ? anim->unk32 : 0;
+                    int count = (anim->state > 2) ? anim->unk32 : 0;
                     Lifo* tls = (Lifo*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                     int byteCount = (count * 3) << 4;
                     char* cur = tls->m_cur;
@@ -124,7 +124,7 @@ extern "C" void sub_140ac8b80(Struct_140ac8b80* driver /* src: GUESS (low) */, u
             Struct_140ac8b80_anim* anim = (Struct_140ac8b80_anim*)*animHolder;
             float f6 = 0.0f;
             float f7 = 0.0f;
-            int state = anim->unk04;
+            int state = anim->state;
             if (state > 4 && IsPositive(anim->unk58)) {
                 f7 = anim->unk58;
             }

@@ -23,7 +23,7 @@ struct Struct_14066d870_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_14066d870_bucket* unk10;     // 10
+    Struct_14066d870_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14066d870_bucket) == 0x18, "Struct_14066d870_bucket layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_14066d870_counters: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14066d870_counters {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int limit;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_14066d870_counters) == 0x10, "Struct_14066d870_counters layout");
@@ -64,29 +64,29 @@ BSEventNotifyControl BountyToMiscStatHandler::ProcessEvent(void* counters__p) {
         char* bucketTable = (char*)self->statNameMapEntries;  // src: GUESS (low)
         if (bucketTable) {
             Struct_14066d870_bucket* bucket = (Struct_14066d870_bucket*)(bucketTable + 0x18ull * (keyHash & (unsigned)(self->statNameMapCapacity - 1)));  // src: GUESS (low)
-            for (bool atEnd = bucket->unk10 == nullptr; !atEnd;
+            for (bool atEnd = bucket->next == nullptr; !atEnd;
                  atEnd = ((char*)bucket == (char*)self->statNameMapSentinel)) {
                 if (bucket->unk00 == key) {
                     BSFixedString_assign_b11e0(lock, &bucket->unk08);
                     break;
                 }
-                bucket = bucket->unk10;
+                bucket = bucket->next;
             }
         }
         if (MiscStatManager_QueryStat(lock, &foundCount))
-            MiscStatManager_ModVal(lock, counters->unk08 - foundCount);
-        int limit = counters->unk08;  // src: GUESS (low)
+            MiscStatManager_ModVal(lock, counters->limit - foundCount);
+        int limit = counters->limit;  // src: GUESS (low)
         if (limit > foundCount) {
             ScriptEventSourceHolder_DispatchNamedEvent(lock);
-            limit = counters->unk08;
+            limit = counters->limit;
         }
         if (limit > counters->unk0C) {
             keyHash = 0;
             MiscStatManager_QueryStat(TESTrackedEvents_strLargestBounty, &keyHash);
-            int limit2 = counters->unk08;  // src: GUESS (low)
+            int limit2 = counters->limit;  // src: GUESS (low)
             if (limit2 > (int)keyHash) {
                 MiscStatManager_ModVal(TESTrackedEvents_strLargestBounty, limit2 - (int)keyHash);
-                limit2 = counters->unk08;
+                limit2 = counters->limit;
             }
             MiscStatManager_ModVal(TESTrackedEvents_strTotalBounty, limit2 - counters->unk0C);
         }

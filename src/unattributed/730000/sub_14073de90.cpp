@@ -47,7 +47,7 @@ namespace {
 // Struct_14073de90_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14073de90_next {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073de90_next) == 0x18, "Struct_14073de90_next layout");
 }
@@ -66,7 +66,7 @@ namespace {
 struct Struct_14073de90_home {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073de90_home) == 0x18, "Struct_14073de90_home layout");
 }
@@ -100,7 +100,7 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                 if (newNodes) {
                     unsigned mask = self->unk04 - 1;  // src: GUESS (high) (capacity - 1)
                     Struct_14073de90_home* home = (Struct_14073de90_home*)(newNodes + 0x18ull * (hash & mask));  // src: GUESS (medium) (home slot)
-                    if (home->unk10) {
+                    if (home->freeSlot) {
                         unsigned freeCount = self->unk08;  // src: GUESS (low) (free count)
                         Struct_14073de90_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free slot found by scan)
                         if (freeCount) {
@@ -125,15 +125,15 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            freeSlot->unk10 = (char*)home->unk10;
-                            home->unk10 = freeSlot;
+                            freeSlot->unk10 = (char*)home->freeSlot;
+                            home->freeSlot = freeSlot;
                         } else {
                             // occupant is misplaced: move it out and take its slot
                             Struct_14073de90_prev* prev = (Struct_14073de90_prev*)mainPos;  // src: GUESS (medium) (chain predecessor)
                             Struct_14073de90_next* next = (Struct_14073de90_next*)prev->unk10;  // src: GUESS (medium) (chain successor)
                             while ((char*)next != (char*)home) {
                                 prev = (Struct_14073de90_prev*)next;
-                                next = (Struct_14073de90_next*)next->unk10;
+                                next = (Struct_14073de90_next*)next->next;
                             }
                             if (freeSlot) {
                                 memcpy(freeSlot, home, 0x18);
@@ -143,12 +143,12 @@ extern "C" void sub_14073de90(Struct_14073db30* self /* src: GUESS (medium) */) 
                             }
                             prev->unk10 = (char*)freeSlot;
                             memcpy(home, oldNodes, 0x18);
-                            *(unsigned long long*)&home->unk10 = self->unk10;
+                            *(unsigned long long*)&home->freeSlot = self->unk10;
                         }
                     } else {
                         // home slot is empty: place the node directly
                         memcpy(home, oldNodes, 0x18);
-                        *(unsigned long long*)&home->unk10 = self->unk10;
+                        *(unsigned long long*)&home->freeSlot = self->unk10;
                         --*(int*)&self->unk08;
                     }
                 }

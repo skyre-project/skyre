@@ -47,7 +47,7 @@ struct Struct_14073f430_recArray {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14073f430_recArray) == 0x18, "Struct_14073f430_recArray layout");
@@ -79,7 +79,7 @@ struct SFunc {  // retail BSTArrayAllocatorFunctor pair: {vtable, array}
 extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (medium) */, clib::BSTArray<void>* src /* src: GUESS (medium) */) {
     Struct_14073f430_recArray* recArray = (Struct_14073f430_recArray*)owner->unk18;  // src: GUESS (medium)
     if (recArray) {
-        unsigned count = recArray->unk10;  // src: GUESS (medium)
+        unsigned count = recArray->count;  // src: GUESS (medium)
         if (count) {
             long long* cur = (long long*)recArray->unk00;  // src: GUESS (medium)
             long long* end = cur + count;  // src: GUESS (medium)
@@ -91,7 +91,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
         }
         if (recArray->unk00) {
             BSTArrayHeapAllocator_Deallocate(recArray);
-            recArray->unk10 = 0;
+            recArray->count = 0;
         }
     }
     if (src) {
@@ -125,7 +125,7 @@ extern "C" void sub_14073f430(Struct_14073f430_owner* owner /* src: GUESS (mediu
             unsigned idx;  // src: GUESS (medium)
             {
                 SFunc functor((void*)arr);
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor, arr->unk08, 8);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor, arr->unk08, 8);
             }
             if (idx != 0xFFFFFFFFu)
                 *(long long*)((long long)arr->unk00 + 8ull * idx) = (long long)newRec;

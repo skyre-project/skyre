@@ -132,7 +132,7 @@ struct Opaque_1403974c0_target;
 namespace {
 // Struct_1403974c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403974c0_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned short unk18;  // 18
     unsigned char _pad_1A[0x6];
@@ -152,7 +152,7 @@ namespace {
 // Struct_140397470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140397470_self {
     unsigned char _pad_0[0x53];
-    char unk53;  // 53
+    char keepWalking;  // 53  src: GUESS (low)
     unsigned char _pad_54[0x4];
     void* perkConditions;  // 58  // src: FO4_PDB (confidence: medium) (BGSPerk::PerkConditions)
 };
@@ -506,7 +506,7 @@ bool BGSPerk::IsPerkAttainable(TESObjectREFR* ctx /* src: GUESS (low) */) {
             Script_GetIsSexConditionFunction(ctx, target, 0, &out);
             conditionMet = (out == 1.0);
         }
-        node = (Struct_1403974c0_node*)node->unk00;
+        node = (Struct_1403974c0_node*)node->next;
     }
     return conditionMet;  // src: GUESS (low)
 }
@@ -535,7 +535,7 @@ void BGSPerk::RemovePerk(PlayerCharacter* arg /* src: GUESS (low) */) {
 unsigned char BGSPerk::GetIsPlayable() {
     SKD_FN(140397470);
     Struct_140397470_self* self /* src: GUESS (medium) */ = (Struct_140397470_self*)this;
-    unsigned char keepWalking = self->unk53;  // src: GUESS (medium) flag gating the walk
+    unsigned char keepWalking = self->keepWalking;  // src: GUESS (medium) flag gating the walk
     if (keepWalking) {
         TESConditionItem* listEntry = (TESConditionItem*)self->perkConditions;  // src: GUESS (medium) head of the linked list
         do {

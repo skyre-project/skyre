@@ -9,7 +9,7 @@ namespace {
 // Struct_140338c60_killer: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140338c60_killer {
     unsigned char _pad_0[0x108];
-    unsigned int unk108;  // 108
+    unsigned int formId;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140338c60_killer) == 0x10C, "Struct_140338c60_killer layout");
 }
@@ -31,7 +31,7 @@ extern "C" char sub_140338c60(TESObjectREFR* self /* src: GUESS (medium) */, Act
         if (killer) {
             if (((TESObjectREFR*)killer)->IsDead(0)) {
                 if (other) {
-                    unsigned formId = killer->unk108;  // src: GUESS (medium) (compared against resolved id)
+                    unsigned formId = killer->formId;  // src: GUESS (medium) (compared against resolved id)
                     unsigned resolved;  // src: GUESS (low)
                     // sub_1402f60c0 is TESObjectREFR::GetHandle: resolves `other` to a handle to compare ids.
                     if (*other->GetHandle(&resolved) == formId)

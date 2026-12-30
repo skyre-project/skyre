@@ -81,7 +81,7 @@ struct Struct_140d1e1b0_v16 {
     unsigned char unk04;                // 04
     unsigned char unk05;                // 05
     unsigned char unk06;                // 06
-    unsigned char unk07;                // 07
+    unsigned char regIndex;                // 07  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1e1b0_v16) == 0x8, "Struct_140d1e1b0_v16 layout");
 }
@@ -100,11 +100,11 @@ namespace {
 // Struct_140d1e1b0_v23: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1e1b0_v23 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long targetBits;           // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0xC];
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    void* entryFromEnd;                        // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
@@ -205,7 +205,7 @@ LABEL_3:
             unsigned int savedFrames = 0;
             unsigned char* valueSlot;
             if ((flags & 4) != 0) {
-                uint64_t regIdx = (const unsigned char)blockInfo->unk07;
+                uint64_t regIdx = (const unsigned char)blockInfo->regIndex;
                 uint64_t regCount = env->LocalRegister_Size;
                 if (regIdx < regCount) {
                     valueSlot = &env->ThrowingValue_T;
@@ -232,11 +232,11 @@ LABEL_3:
                     } else {
                         targetBits = 0;
                     }
-                    frameObj->unk08 = targetBits;
+                    frameObj->targetBits = targetBits;
                     frameObj->unk00 = vtbl_141a28cd0;
                     frameObj->unk10 = 1;
                     frameObj->unk20 = 0;
-                    frameObj->unk28 = 0;
+                    frameObj->entryFromEnd = 0;
                     frameObj->unk30 = 0;
                     frameObj->unk38 = 0;
                     frameObj->unk40 = 0;
@@ -263,7 +263,7 @@ LABEL_3:
                 }
                 if (entryFromEnd)
                     entryFromEnd->unk10 = (entryFromEnd->unk10 + 1) & 0x8FFFFFFF;
-                Struct_140d1e1b0_oldSub* oldSub = (Struct_140d1e1b0_oldSub*)frameObj->unk28;
+                Struct_140d1e1b0_oldSub* oldSub = (Struct_140d1e1b0_oldSub*)frameObj->entryFromEnd;
                 if (oldSub) {
                     unsigned int rc = oldSub->unk10;
                     if ((rc & 0x3FFFFFF) != 0) {
@@ -271,12 +271,12 @@ LABEL_3:
                         GRefCountBaseGC_323_ReleaseInternal((char*)oldSub);
                     }
                 }
-                frameObj->unk28 = entryFromEnd;
+                frameObj->entryFromEnd = entryFromEnd;
 
                 u64 nameStr = *(u64*)(unsigned long long*)&((GASGlobalContext*)((void*)env->StringContext_pContext))->Builtins;
                 ++((Struct_140d1e1b0_v53*)nameStr)->unk10;
                 if (((const unsigned char)blockInfo->unk00 & 1) != 0 && ((const unsigned char)blockInfo->unk00 & 4) == 0) {
-                    Struct_140d1e1b0_v30* catchName = (Struct_140d1e1b0_v30*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)env->StringContext_pContext))->StringManager, &blockInfo->unk07);
+                    Struct_140d1e1b0_v30* catchName = (Struct_140d1e1b0_v30*)GASStringManager_CreateStringNode_09c80((void*)((GASGlobalContext*)((void*)env->StringContext_pContext))->StringManager, &blockInfo->regIndex);
                     catchName->unk10 += 2;
                     u64 prev = nameStr;
                     if (--((Struct_140d1e1b0_v53*)prev)->unk10 == 0)
@@ -335,7 +335,7 @@ LABEL_3:
 
             if ((blockFlags & 4) != 0) {
                 entryBytes[0] = 0;
-                unsigned int regIdx2 = (blockFlags & 1) ? (unsigned int)(const unsigned char)blockInfo->unk07 : 0xFFFFFFFFu;
+                unsigned int regIdx2 = (blockFlags & 1) ? (unsigned int)(const unsigned char)blockInfo->regIndex : 0xFFFFFFFFu;
                 uint64_t regCount2 = env->LocalRegister_Size;
                 unsigned char* dstReg;
                 if ((uint64_t)regIdx2 < regCount2) {

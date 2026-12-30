@@ -23,7 +23,7 @@ namespace {
 struct Struct_140810b80_cursor {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    Struct_140810b80_cursor* unk10;     // 10
+    Struct_140810b80_cursor* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140810b80_cursor) == 0x18, "Struct_140810b80_cursor layout");
 }
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140810b80_freeNode {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    Struct_140810b80_freeNode* unk10;   // 10
+    Struct_140810b80_freeNode* next;   // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140810b80_freeNode) == 0x18, "Struct_140810b80_freeNode layout");
 }
@@ -78,7 +78,7 @@ extern "C" int sub_140810b80(clib::BSTScatterTableBody* self /* src: GUESS (medi
                 cursor->unk08 = *valuePtr;
                 return 1;
             }
-            cursor = cursor->unk10;
+            cursor = cursor->next;
         } while ((void**)cursor != (void**)self->sentinel);
         freeCount = self->free;
         freeNode = 0;
@@ -100,13 +100,13 @@ extern "C" int sub_140810b80(clib::BSTScatterTableBody* self /* src: GUESS (medi
             oldNext = bucket->unk10;
             BSFixedString_ctor_b1040(freeNode, (void*)keyPtr);
             freeNode->unk08 = *valuePtr;
-            freeNode->unk10 = oldNext;
+            freeNode->next = oldNext;
             bucket->unk10 = freeNode;
         } else {
             for (walk = (void**)homeBucket[2]; walk != (void**)bucket; walk = (void**)walk[2])
                 homeBucket = walk;
             *(__m128i*)freeNode = *(__m128i*)bucket;
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->unk10;
             homeBucket[2] = freeNode;
             savedTail = (Struct_140810b80_freeNode*)*(void***)&self->sentinel;
             BSFixedString_ctor_b1040(bucket, (void*)keyPtr);

@@ -8,7 +8,7 @@ struct Struct_1401254b0_s {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401254b0_s) == 0x20, "Struct_1401254b0_s layout");
 }
@@ -18,7 +18,7 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void sub_1401254b0(void* self) {
     Struct_1401254b0_s* s = (Struct_1401254b0_s*)self;
-    unsigned long long cap = s->unk18;
+    unsigned long long cap = s->capacity;
     if (cap >= 0x10) {
         char* p = s->unk00;
         if (cap + 1 >= 0x1000) {
@@ -30,6 +30,6 @@ extern "C" void sub_1401254b0(void* self) {
         ((void (*)(void*))operator_delete_sized)(p);
     }
     s->unk10 = 0;
-    s->unk18 = 0xF;
+    s->capacity = 0xF;
     *(char*)s = 0;
 }

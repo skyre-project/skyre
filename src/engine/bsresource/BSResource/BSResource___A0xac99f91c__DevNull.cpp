@@ -26,7 +26,7 @@ namespace {
 struct Struct_140ed1450_oldObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ed1450_oldObj) == 0x18, "Struct_140ed1450_oldObj layout");
@@ -93,12 +93,12 @@ int BSResource___A0xac99f91c__DevNull::DoCreateStream(void* unused /* src: GUESS
         *slot = newObj;
         if (oldObj) {
             // release: drop one ref; free via vtable slot 0 when none remain
-            int count = oldObj->unk10;  // src: GUESS (medium)
+            int count = oldObj->count;  // src: GUESS (medium)
             int prev, newCount;  // src: GUESS (medium)
             do {
                 prev = count;
                 newCount = count - 0x1000;
-                count = _InterlockedCompareExchange((volatile long*)&oldObj->unk10, newCount, count);
+                count = _InterlockedCompareExchange((volatile long*)&oldObj->count, newCount, count);
             } while (count != prev);
             if ((newCount & 0xFFFFF000) == 0) ((PolymorphicObject*)oldObj)->DeletingDtor(1);
         }

@@ -9,7 +9,7 @@
 namespace {
 // Struct_140d8f2f0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8f2f0_a4 {
-    unsigned long long unk00;           // 00
+    unsigned long long rStart;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140d8f2f0_a4) == 0x10, "Struct_140d8f2f0_a4 layout");
@@ -124,7 +124,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             uint32_t idx = 0;
             if (!count)
                 return;
-            uint64_t rStart = range->unk00;
+            uint64_t rStart = range->rStart;
             uint64_t rEnd = rStart + range->unk08;
             UrlEntry* entries = linkData->entries;
             for (;;) {
@@ -190,7 +190,7 @@ extern "C" void sub_140d8f2f0(Struct_140d97ae0* view /* src: GUESS (low) */, int
             uint32_t idx = 0;
             if (!count)
                 return;
-            uint64_t rStart = range->unk00;
+            uint64_t rStart = range->rStart;
             uint64_t rEnd = rStart + range->unk08;
             UrlEntry* entries = linkData->entries;
             for (;;) {

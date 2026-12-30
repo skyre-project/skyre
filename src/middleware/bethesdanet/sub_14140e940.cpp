@@ -8,7 +8,7 @@ namespace {
 // Struct_14140e940_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14140e940_rec {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_14140e940_rec) == 0x40, "Struct_14140e940_rec layout");
@@ -42,7 +42,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
         Struct_14140e940_rec* rec = (Struct_14140e940_rec*)lookup;
         long long first = outVec[0];
         unsigned long long cur = rec->unk38;
-        unsigned long long count = rec->unk30;
+        unsigned long long count = rec->count;
         if (first != outVec[1])
             cap = (outVec[2] - first) >> 3;
         if (count > cap) {
@@ -54,7 +54,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
             }
         }
 
-        unsigned long long end = rec->unk38 + rec->unk30 * 0x48ULL;
+        unsigned long long end = rec->unk38 + rec->count * 0x48ULL;
         if (cur != end) {
             do {
                 unsigned long long* last = (unsigned long long*)outVec[1];
@@ -125,7 +125,7 @@ extern "C" int sub_14140e940(char* root /* src: GUESS (medium) */, char* path /*
             next_iter:
                 rec = (Struct_14140e940_rec*)lookup;
                 cur += 0x48;
-            } while (cur != rec->unk38 + rec->unk30 * 0x48ULL);
+            } while (cur != rec->unk38 + rec->count * 0x48ULL);
         }
     }
     return res;

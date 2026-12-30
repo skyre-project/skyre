@@ -21,7 +21,7 @@ struct Struct_140c65160_a1 {
     void* unk18;  // 18
     unsigned char _pad_20[0x4];
     int unk24;                          // 24
-    int unk28;                          // 28
+    int type;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140c65160_a1) == 0x30, "Struct_140c65160_a1 layout");
@@ -62,7 +62,7 @@ int hkDataArrayNative::asInt_140c64da0(int index /* src: GUESS (high) */) {
 float hkDataArrayNative::asReal_140c65160(int index /* src: GUESS (high) */) {
     SKD_FN(140c65160);
     Struct_140c65160_a1* self = (Struct_140c65160_a1*)this;
-    int type = self->unk28;
+    int type = self->type;
     if (type == 0x0B) {
         int offset = self->unk24 * index;
         char* data = (char*)self->unk18;

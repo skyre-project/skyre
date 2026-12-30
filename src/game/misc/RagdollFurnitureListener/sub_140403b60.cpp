@@ -11,7 +11,7 @@ namespace {
 // Struct_140403b60_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140403b60_owner {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* ownerRegistry;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140403b60_owner) == 0x438, "Struct_140403b60_owner layout");
 }
@@ -27,7 +27,7 @@ struct EndBracket {
     ~EndBracket() {
         // Runs on unwind too, so the registry bracket is always closed.
         if (owner) {
-            char* ownerRegistry = ((Struct_140403b60_owner*)owner)->unk430;  // src: GUESS (medium)
+            char* ownerRegistry = ((Struct_140403b60_owner*)owner)->ownerRegistry;  // src: GUESS (medium)
             if (ownerRegistry)
                 bhkWorld_UnlockForWrite(ownerRegistry);
         }
@@ -41,7 +41,7 @@ extern "C" void sub_140403b60(hkpEntityListener* listener /* src: GUESS (low) */
     Struct_140403b60_owner* owner = (Struct_140403b60_owner*)entity->world;
     EndBracket guard{(char*)owner};
     if (owner) {
-        char* ownerRegistry = owner->unk430;  // src: GUESS (medium)
+        char* ownerRegistry = owner->ownerRegistry;  // src: GUESS (medium)
         if (ownerRegistry)
             bhkWorld_LockForWrite(ownerRegistry);
     }

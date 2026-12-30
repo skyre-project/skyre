@@ -14,7 +14,7 @@ namespace {
 // Struct_14038a660_firstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14038a660_firstEntry {
     unsigned char _pad_0[0x8];
-    Struct_14038a660_firstEntry* unk08;  // 08
+    Struct_14038a660_firstEntry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14038a660_firstEntry) == 0x10, "Struct_14038a660_firstEntry layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_14038a660(unsigned int markValue /* src: GUESS (low) */, NiO
                     bool hasTarget;  // src: GUESS (low)
                     if (firstEntry) {
                         while ((char*)firstEntry != BSDismemberSkinInstance_ms_RTTI) {
-                            firstEntry = firstEntry->unk08;
+                            firstEntry = firstEntry->next;
                             if (!firstEntry)
                                 goto LABEL_11;
                         }

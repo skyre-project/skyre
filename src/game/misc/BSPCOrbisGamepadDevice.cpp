@@ -14,7 +14,7 @@ struct ControlMap;
 namespace {
 // Struct_140e7c350_rgb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7c350_rgb {
-    unsigned char unk00;  // 00
+    unsigned char lightColor;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x3];
     unsigned char unk04;  // 04
     unsigned char _pad_5[0x3];
@@ -178,7 +178,7 @@ void BSPCOrbisGamepadDevice::SetDeviceLight(void* rgb__p /* src: GUESS (medium) 
     Struct_140e7c350_rgb* rgb = (Struct_140e7c350_rgb*)rgb__p;
     unsigned int lightColor /* name src: FO4_PDB */ = 0;  // name was: packedRgb (GUESS medium)
     unsigned int userIndex = this->userIndex;
-    *(unsigned char*)&lightColor = rgb->unk00;
+    *(unsigned char*)&lightColor = rgb->lightColor;
     *((unsigned char*)&lightColor + 1) = rgb->unk04;
     *((unsigned char*)&lightColor + 2) = rgb->unk08;
     return (void)(scePadSetLightBar(userIndex, &lightColor));

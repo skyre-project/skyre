@@ -29,7 +29,7 @@ namespace {
 struct Struct_1407c82f0_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c82f0_node) == 0x18, "Struct_1407c82f0_node layout");
 }
@@ -45,9 +45,9 @@ extern "C" unsigned char sub_1407c82f0(clib::BSTScatterTable* self /* src: GUESS
     if (buckets) {
         unsigned long long idx = (unsigned long long)hash & (unsigned long long)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1407c82f0_node* node = (Struct_1407c82f0_node*)(buckets + idx * 0x18);  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             while (node->unk00 != (unsigned long long)*key) {
-                node = (Struct_1407c82f0_node*)node->unk10;
+                node = (Struct_1407c82f0_node*)node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }

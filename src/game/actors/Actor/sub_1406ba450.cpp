@@ -15,7 +15,7 @@ namespace {
 // Struct_1406ba450_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ba450_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -29,7 +29,7 @@ extern "C" void BSPathingSolution_dtor(MovementControllerAI* self);  // 1411d730
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" __int64 sub_1406ba450(Struct_1406ba450_self* self /* src: GUESS (medium) */) {
-    Struct_1406ba450_entries* entries = (Struct_1406ba450_entries*)self->unk08;  // src: GUESS (medium)
+    Struct_1406ba450_entries* entries = (Struct_1406ba450_entries*)self->entries;  // src: GUESS (medium)
     unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (entries) {
         if (*countPtr) {

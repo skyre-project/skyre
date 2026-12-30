@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140cdca30_rec) == 0x24, "Struct_140cdca30_rec layout
 namespace {
 // Struct_140cdca30_fmtData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cdca30_fmtData {
-    unsigned short unk00;  // 00
+    unsigned short formatTag;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140cdca30_fmtData) == 0x8, "Struct_140cdca30_fmtData layout");
@@ -80,7 +80,7 @@ extern "C" void sub_140cdca30(unsigned* file /* src: GUESS (high) */, unsigned f
             unsigned id = chunk[0];  // src: GUESS (medium)
             if (id == 0x20746D66) {
                 Struct_140cdca30_fmtData* fmtData = (Struct_140cdca30_fmtData*)((char*)file + payloadPos);  // src: GUESS (medium)
-                unsigned short formatTag = fmtData->unk00;  // src: GUESS (medium)
+                unsigned short formatTag = fmtData->formatTag;  // src: GUESS (medium)
                 if (FL & 8) formatTag = ror16_8(formatTag);
                 unsigned fmtSize = chunk[1];  // src: GUESS (medium)
                 bool fmtOk;  // src: GUESS (medium)

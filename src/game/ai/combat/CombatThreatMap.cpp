@@ -164,11 +164,11 @@ namespace {
 // Struct_140864600_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864600_target {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;  // 80
+    unsigned int targetFlags;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x2C];
-    void* unkB0;  // B0
+    void* targetSub;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x34];
-    float unkEC;  // EC
+    float healthValue;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140864600_target) == 0xF0, "Struct_140864600_target layout");
 }
@@ -240,7 +240,7 @@ namespace {
 // Struct_140864840_results: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140864840_results {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resArr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -298,9 +298,9 @@ namespace {
 // Struct_140864a40_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140864a40_refHolder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* refs;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int refCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140864a40_refHolder) == 0x20, "Struct_140864a40_refHolder layout");
@@ -328,7 +328,7 @@ struct Struct_140864fc0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140864fc0_node) == 0x18, "Struct_140864fc0_node layout");
 }
@@ -508,11 +508,11 @@ void CombatThreatMap::AddThreat(Projectile* obj /* src: GUESS (medium) */) {
     if (*(unsigned char*)&obj->flags & 1)
         return;
     Struct_140864600_target* target = (Struct_140864600_target*)*(char**)&obj->data.objectReference;  // src: GUESS (low)
-    float healthValue = target->unkEC;  // src: GUESS (low)
+    float healthValue = target->healthValue;  // src: GUESS (low)
     float damageTotal = obj->weaponDamage;  // src: GUESS (medium)
     float damageAlt = kFloat_Max;  // src: GUESS (low)
-    Struct_140864600_targetSub* targetSub = (Struct_140864600_targetSub*)target->unkB0;  // src: GUESS (low)
-    unsigned int targetFlags = target->unk80;  // src: GUESS (low)
+    Struct_140864600_targetSub* targetSub = (Struct_140864600_targetSub*)target->targetSub;  // src: GUESS (low)
+    unsigned int targetFlags = target->targetFlags;  // src: GUESS (low)
     if (((targetFlags >> 1) & 1) && targetSub) {
         damageTotal = damageTotal + targetSub->unkCC;
         if ((targetFlags >> 2) & 1) {
@@ -582,7 +582,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
     CombatThreatMap* threat = this;
     Struct_140864840_results* results /* src: GUESS (medium) */ = (Struct_140864840_results*)results__p;  // src: GUESS (confidence: low) (read off the code: threat -> CombatThreat)
     CombatThreatMap* const threatData = threat;  // src: GUESS (medium)
-    char** arr = (char**)results->unk08;  // src: GUESS (medium)
+    char** arr = (char**)results->resArr;  // src: GUESS (medium)
     if (arr) {
         unsigned count = results->unk18;  // src: GUESS (medium)
         if (count) {
@@ -639,7 +639,7 @@ float CombatThreatMap::FindAnticipatedThreats(TESObjectREFR* target /* src: GUES
 
     unsigned resCount = results->unk18;  // src: GUESS (medium)
     if (resCount) {
-        char** resArr = (char**)results->unk08;  // src: GUESS (medium)
+        char** resArr = (char**)results->resArr;  // src: GUESS (medium)
         for (uintptr_t i = resCount; i != 0; --i, ++resArr) {  // src: GUESS (low)
             sum += ((Struct_140864840_resArr*)(*resArr))->unk34;
         }
@@ -655,9 +655,9 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
     SKD_FN(140864a40);
     CombatThreatMap* self = this;
     Struct_140864a40_refHolder* refHolder /* src: GUESS (medium) holder of a refcounted array */ = (Struct_140864a40_refHolder*)refHolder__p;
-    volatile long** refs = (volatile long**)refHolder->unk08;  // src: GUESS (medium) array of refcounted pointers
+    volatile long** refs = (volatile long**)refHolder->refs;  // src: GUESS (medium) array of refcounted pointers
     if (refs) {
-        unsigned int refCount = refHolder->unk18;  // src: GUESS (medium) number of entries
+        unsigned int refCount = refHolder->refCount;  // src: GUESS (medium) number of entries
         if (refCount) {
             ptrdiff_t remaining = refCount;  // src: GUESS (medium) loop counter
             do {
@@ -670,7 +670,7 @@ double CombatThreatMap::FindThreats(Actor* targetCtx /* src: GUESS (low) passed 
                 --remaining;
             } while (remaining);
         }
-        refHolder->unk18 = 0;
+        refHolder->refCount = 0;
     }
     if (self->threatMap.capacity == self->threatMap.free)
         return 0.0;
@@ -734,7 +734,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
         char* buckets = (char*)this->threatMap.entries;  // src: GUESS (medium)
         if (buckets) {
             Struct_140864fc0_node* node = &((Struct_140864fc0_node*)buckets)[((unsigned)bucket_hash & (this->threatMap.capacity - 1))];  // src: GUESS (medium)
-            for (bool at_sentinel = node->unk10 == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
+            for (bool at_sentinel = node->next == 0; !at_sentinel; at_sentinel = (char*)node == (char*)this->threatMap.sentinel) {  // src: GUESS (low)
                 if (node->unk00 == key_hash) {
                     CombatThreat* rec = (CombatThreat*)node->unk08;  // src: GUESS (medium)
                     if (rec) {
@@ -745,7 +745,7 @@ void CombatThreatMap::AddThreat_140864fc0(int* key /* src: GUESS (medium) */, fl
                     found_threat->InitFromReference((Struct_140863620*)key, adj_time, weight, extra);
                     goto found;
                 }
-                node = (Struct_140864fc0_node*)node->unk10;
+                node = (Struct_140864fc0_node*)node->next;
             }
         }
         {

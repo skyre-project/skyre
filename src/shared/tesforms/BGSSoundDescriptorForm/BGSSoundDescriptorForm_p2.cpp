@@ -11,8 +11,8 @@ namespace {
 struct Struct_14032a1c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* notifyTarget;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032a1c0_node) == 0x18, "Struct_14032a1c0_node layout");
 }
@@ -38,14 +38,14 @@ void BGSSoundDescriptorForm::Destruct() {
         char* buckets = (char*)hashMap->unkE0;  // src: GUESS (low)
         if (buckets) {
             Struct_14032a1c0_node* node = (Struct_14032a1c0_node*)(buckets + 0x18ULL * ((unsigned long long)(hashMap->unk0C - 1) & (unsigned long long)bucketHash));  // src: GUESS (low)
-            for (bool done = node->unk10 == 0; !done; done = ((char*)node == (char*)hashMap->unk18)) {  // src: GUESS (low)
+            for (bool done = node->next == 0; !done; done = ((char*)node == (char*)hashMap->unk18)) {  // src: GUESS (low)
                 if (node->unk00 == key) {
-                    void* notifyTarget = node->unk08;  // src: GUESS (low)
+                    void* notifyTarget = node->notifyTarget;  // src: GUESS (low)
                     if (notifyTarget)
                         (*(void (**)(void*, void*))(*(char**)notifyTarget + 0x10))(notifyTarget, descrArg);
                     break;
                 }
-                node = (Struct_14032a1c0_node*)node->unk10;
+                node = (Struct_14032a1c0_node*)node->next;
             }
         }
         this->soundDescriptor = nullptr;

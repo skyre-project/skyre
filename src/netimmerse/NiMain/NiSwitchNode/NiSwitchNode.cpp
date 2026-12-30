@@ -21,7 +21,7 @@ namespace {
 // Struct_140eedae0_revTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140eedae0_revTable {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* revIDs;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
     unsigned short unk12;               // 12
     unsigned short unk14;               // 14
@@ -52,7 +52,7 @@ namespace {
 // Struct_140eed6e0_revIDArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eed6e0_revIDArr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* revIDs;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     unsigned short unk12;               // 12
     unsigned short unk14;               // 14
@@ -90,7 +90,7 @@ struct Struct_140eedda0_node {
     unsigned int unkE4;                 // E4
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
-    float unkF0;                        // F0
+    float radius;                        // F0  src: GUESS (low)
     unsigned int unkF4;                 // F4
 };
 static_assert(sizeof(Struct_140eedda0_node) == 0xF8, "Struct_140eedda0_node layout");
@@ -303,7 +303,7 @@ __int64 NiSwitchNode::AttachChild_140eed6e0(NiAVObject* child /* src: GUESS (med
         NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)revIDArr, newIndex + revIDArr->unk16);
         count = revIDArr->unk12;
     }
-    unsigned int* revIDs = (unsigned int*)revIDArr->unk08;  // src: GUESS (medium) slot data pointer
+    unsigned int* revIDs = (unsigned int*)revIDArr->revIDs;  // src: GUESS (medium) slot data pointer
     s64 retval = count;  // src: GUESS (low) return value
     if (newIndex < count) {
         if (revIDs[newIndex]) {
@@ -458,7 +458,7 @@ void NiSwitchNode::SetAt1(unsigned idx /* src: COMMONLIB (a_idx) */, NiAVObject*
     unsigned slot = idx;  // src: GUESS (medium)
     if (idx >= this->childRevID.capacity)
         NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetSize((clib::NiTArray<void>*)revTable, idx + this->childRevID.growthSize);
-    uint32_t* revIDs = (uint32_t*)revTable->unk08;  // src: GUESS (medium)
+    uint32_t* revIDs = (uint32_t*)revTable->revIDs;  // src: GUESS (medium)
     if (slot < revTable->unk12) {
         if (revIDs[slot])
             --revTable->unk14;
@@ -639,7 +639,7 @@ long long NiSwitchNode::UpdateRigidDownwardPass(unsigned* upd /* src: GUESS (med
                 idx = this->index;
             }
             NiTArray_unsigned_int_NiTMallocInterface_unsigned_int_SetAt(&this->childRevID, idx, (int*)&this->revID);
-            float radius = child->unkF0;  // src: GUESS (medium) (child bound radius)
+            float radius = child->radius;  // src: GUESS (medium) (child bound radius)
             *(unsigned*)&this->worldBound.center.x = child->unkE4;
             *(unsigned*)&this->worldBound.center.y = child->unkE8;
             ret = child->unkEC;

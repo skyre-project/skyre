@@ -5,9 +5,9 @@ namespace {
 // Struct_14125c1b0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14125c1b0_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int want;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14125c1b0_p) == 0x14, "Struct_14125c1b0_p layout");
 }
@@ -19,12 +19,12 @@ extern "C" bool sub_14125c1b0(void* self, unsigned want) {
     Struct_14125c1b0_p* p = (Struct_14125c1b0_p*)self;
     bool result = true;
     if (want != 0) {
-        int front = p->unk10;
+        int front = p->want;
         if (want == (unsigned)front) {
-            p->unk10 = want;
+            p->want = want;
             return result;
         }
-        unsigned capacity = p->unk08;
+        unsigned capacity = p->capacity;
         if (want > capacity) {
             if (capacity)
                 result = BSTArrayHeapAllocator_Reallocate((void**)self, want, front, 0, 0, 4);
@@ -34,6 +34,6 @@ extern "C" bool sub_14125c1b0(void* self, unsigned want) {
                 return result;
         }
     }
-    p->unk10 = want;
+    p->want = want;
     return result;
 }

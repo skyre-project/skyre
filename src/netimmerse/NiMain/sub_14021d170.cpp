@@ -130,7 +130,7 @@ namespace {
 // Struct_14021d170_prop: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14021d170_prop {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* subProp;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021d170_prop) == 0x20, "Struct_14021d170_prop layout");
 }
@@ -141,7 +141,7 @@ struct Struct_14021d170_node {
     unsigned char _pad_0[0x118];
     char* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short subCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14021d170_node) == 0x128, "Struct_14021d170_node layout");
@@ -171,7 +171,7 @@ namespace {
 struct Struct_14021d170_refEntry {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
-    void* unk40;                        // 40
+    void* hasData;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021d170_refEntry) == 0x48, "Struct_14021d170_refEntry layout");
 }
@@ -180,7 +180,7 @@ namespace {
 // Struct_14021d170_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021d170_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14021d170_rtti* unk08;  // 08
+    Struct_14021d170_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021d170_rtti) == 0x10, "Struct_14021d170_rtti layout");
 }
@@ -211,7 +211,7 @@ namespace {
 // Struct_14021d170_newProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021d170_newProp {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* tex;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021d170_newProp) == 0x20, "Struct_14021d170_newProp layout");
 }
@@ -341,7 +341,7 @@ void* sub_14021d170(
     }
 
     {
-        Opaque_14021d170_hasData* hasData = (Opaque_14021d170_hasData*)refEntry->unk40;
+        Opaque_14021d170_hasData* hasData = (Opaque_14021d170_hasData*)refEntry->hasData;
         container->CompactChildren();
 
         RefObject* curObj = spObj;
@@ -476,7 +476,7 @@ void* sub_14021d170(
 
                     Struct_14021d170_prop* prop = (Struct_14021d170_prop*)*(char**)&((Struct_14021d170_child*)child)->unk130;
                     if (prop && spObj && hasData) {
-                        NiObject* subProp = (NiObject*)(prop->unk18);
+                        NiObject* subProp = (NiObject*)(prop->subProp);
                         if (subProp) {
                             subProp->CreateDeepCopy((NiObject**)&spTex);
                             RefObject* localTex = spTex;
@@ -493,12 +493,12 @@ void* sub_14021d170(
                                 ReleaseRef(oldProp);
                             }
                             Struct_14021d170_newProp* newProp = (Struct_14021d170_newProp*)*(char**)&((Struct_14021d170_child*)child)->unk130;
-                            RefObject* oldSub = (RefObject*)newProp->unk18;
+                            RefObject* oldSub = (RefObject*)newProp->tex;
                             if (oldSub != localTex) {
                                 if (localTex) {
                                     _InterlockedIncrement(&localTex->refCount);
                                 }
-                                newProp->unk18 = localTex;
+                                newProp->tex = localTex;
                                 ReleaseRef(oldSub);
                             }
                             ReleaseRef(localTex);
@@ -521,7 +521,7 @@ void* sub_14021d170(
                         } else {
                             Struct_14021d170_node* node = (Struct_14021d170_node*)(char*)((NiObject*)child)->AsNode();  // class: GUESS (confidence: medium) (read, not recorded)
                             if (node) {
-                                unsigned int subCount = node->unk122;
+                                unsigned int subCount = node->subCount;
                                 if (subCount != 0) {
                                     unsigned int m = 0;
                                     size_t off = 0;
@@ -597,7 +597,7 @@ void* sub_14021d170(
                         bool isMatch = false;
                         if (rtti) {
                             while ((char*)rtti != BSDismemberSkinInstance_ms_RTTI) {
-                                rtti = rtti->unk08;
+                                rtti = rtti->next;
                                 if (!rtti) {
                                     goto rtti_done;
                                 }

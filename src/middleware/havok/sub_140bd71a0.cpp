@@ -12,7 +12,7 @@ struct Struct_140bd71a0_self {
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* table;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd71a0_self) == 0x30, "Struct_140bd71a0_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" char* sub_140bd71a0(Struct_140bd71a0_self* self, unsigned n) {
     self->unk20 = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
     unsigned long long* tbl = 0;
     if (n != 0) tbl = (unsigned long long*)ScrapHeap_Allocate(self->unk20, (unsigned long long)self->unk0C * 0x18, 8);
-    self->unk28 = tbl;
+    self->table = tbl;
     if (n != 0 && tbl) {
         int c = self->unk0C;
         if (c != 0) {

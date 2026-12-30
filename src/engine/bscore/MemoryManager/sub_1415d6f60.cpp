@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1415d6f60_source) == 0xC, "Struct_1415d6f60_source l
 struct Struct_1415d6f60_png {
     Struct_1415d6f60_source* unk00;  // 00
     unsigned char _pad_8[0x10];
-    unsigned char* unk18;  // 18  the pixels
+    unsigned char* picture;  // 18  the pixels  src: GUESS (low)
     unsigned char _pad_20[0x8];
 };
 static_assert(sizeof(Struct_1415d6f60_png) == 0x28, "Struct_1415d6f60_png layout");
@@ -42,7 +42,7 @@ __forceinline void SpreadPass(unsigned char* picture, const Struct_1415d6f60_png
         for (int column = 0; column < width; ++column) {
             const unsigned int line = (row * kRowStep[pass] + kFirstRow[pass]) * png->unk00->unk00 * channels;
             const int place = (column * kColumnStep[pass] + kFirstColumn[pass]) * channels;
-            crt_memcpy(picture + line + place, png->unk18 + (row * width + column) * channels, channels);
+            crt_memcpy(picture + line + place, png->picture + (row * width + column) * channels, channels);
         }
     }
 }
@@ -71,10 +71,10 @@ extern "C" int sub_1415d6f60(Struct_1415d6f60_png* png /* src: GUESS (high) */, 
             return 0;
         }
         SpreadPass(picture, png, pass, width, height, channels);
-        game::Free(png->unk18);
+        game::Free(png->picture);
         data += passSize;
         dataSize -= passSize;
     }
-    png->unk18 = picture;
+    png->picture = picture;
     return 1;
 }

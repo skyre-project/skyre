@@ -23,12 +23,12 @@ namespace {
 // Struct_140ac3a40_cls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac3a40_cls {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;               // 10
-    unsigned char unk12;                // 12
+    unsigned short classSize;               // 10  src: GUESS (low)
+    unsigned char align;                // 12  src: GUESS (low)
     unsigned char unk13;                // 13
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* parentName;                        // 20  src: GUESS (low)
     unsigned short unk28;               // 28
     unsigned char unk2A;                // 2A
     unsigned char unk2B;                // 2B
@@ -40,12 +40,12 @@ static_assert(sizeof(Struct_140ac3a40_cls) == 0x30, "Struct_140ac3a40_cls layout
 namespace {
 // Struct_140ac3a40_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac3a40_dst {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long memType;                    // 00  src: GUESS (low)
+    unsigned short memOff;               // 08  src: GUESS (low)
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int flags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ac3a40_dst) == 0x20, "Struct_140ac3a40_dst layout");
@@ -119,8 +119,8 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
     hkTrackerTypeLayout* layout = (hkTrackerTypeLayout*)(char*)((hkMemoryAllocator*)alloc)->blockAlloc(0x40ULL);
 
     layout->memSizeAndFlags = 0x40;
-    uint16_t classSize = cls->unk10;
-    uint8_t align = cls->unk12;
+    uint16_t classSize = cls->classSize;
+    uint8_t align = cls->align;
     *(uint32_t*)&layout->memSizeAndFlags = 0x1FFFF;
     *(void**)&layout->type = key;
 
@@ -160,17 +160,17 @@ extern "C" hkTrackerTypeLayout* sub_140ac3a40(Struct_140ac3a40_a1* calc /* src: 
                     Struct_140ac3a40_dst* dst = &((Struct_140ac3a40_dst*)members->data)[(long long)members->size];
                     members->size++;
                     int flags = (mem->unk18 & 1) ? 1 : 0;
-                    dst->unk00 = memType;
+                    dst->memType = memType;
                     dst->unk10 = mem->unk10;
-                    dst->unk08 = memOff;
+                    dst->memOff = memOff;
                     dst->unk0A = mem->unk02;
-                    dst->unk18 = flags;
+                    dst->flags = flags;
                 }
                 ++i;
                 off += 0x20;
             } while (i < cls->unk28);
         }
-        void* parentName = cls->unk20;
+        void* parentName = cls->parentName;
         if (!parentName)
             break;
         baseOffset += (int8_t)cls->unk2B;

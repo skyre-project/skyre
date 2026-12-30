@@ -14,7 +14,7 @@ namespace {
 // Struct_1409988b0_t1: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409988b0_t1 {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* innerState;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409988b0_t1) == 0x60, "Struct_1409988b0_t1 layout");
 }
@@ -88,7 +88,7 @@ void MapCameraStates__Exit::Begin() {
     SKD_FN(1409988b0);
     MapCameraStates__Exit* a = (MapCameraStates__Exit*)this;
     Struct_1409988b0_t1* cameraOwner = (Struct_1409988b0_t1*)a->camera;
-    char* innerState = cameraOwner->unk58;
+    char* innerState = cameraOwner->innerState;
     char* innerStateVtbl = *(char**)(innerState);
     ((void (*)(char*))((const TESCameraState_vtbl*)innerStateVtbl)->Begin)(innerState);  // class: GUESS (confidence: medium) (read, not recorded)
     return;

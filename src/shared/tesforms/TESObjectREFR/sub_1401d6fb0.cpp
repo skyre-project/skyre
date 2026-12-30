@@ -17,7 +17,7 @@ namespace {
 // Struct_1401d6fb0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6fb0_node {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int keyTmp;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d6fb0_node) == 0xC, "Struct_1401d6fb0_node layout");
 }
@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_1401d6fb0_node) == 0xC, "Struct_1401d6fb0_node layou
 namespace {
 // Struct_1401d6fb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d6fb0_next {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long next;                    // 00  src: GUESS (medium)
+    int keyTmp;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401d6fb0_next) == 0x10, "Struct_1401d6fb0_next layout");
@@ -39,7 +39,7 @@ extern "C" bool sub_1401d6fb0(long long* self /* src: GUESS (medium) (hash table
     unsigned bucketIndex = ((unsigned int (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->KeyToHashIndex)(self, &keyTmp);  // src: GUESS (high) (bucket index from vtbl[1])
     Struct_1401d6fb0_node* node = (Struct_1401d6fb0_node*)((long long**)((Struct_1401d6fb0_self*)self)->unk10)[(unsigned long long)bucketIndex];  // src: GUESS (high) (head of bucket chain)
     if (node != 0) {
-        keyTmp = node->unk08;
+        keyTmp = node->keyTmp;
         keyCopy = *key;
         if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &keyCopy, &keyTmp)) {  // class: GUESS (confidence: medium) (read, not recorded)
             ((long long*)((Struct_1401d6fb0_self*)self)->unk10)[(unsigned long long)bucketIndex] = *(long long*)node;
@@ -51,13 +51,13 @@ extern "C" bool sub_1401d6fb0(long long* self /* src: GUESS (medium) (hash table
         Struct_1401d6fb0_next* next = (Struct_1401d6fb0_next*)*(long long*)node;  // src: GUESS (medium) (next node in chain)
         while (next != 0) {
             Struct_1401d6fb0_next* prevNode = (Struct_1401d6fb0_next*)node;  // src: GUESS (medium) (node whose next link is updated on unlink)
-            keyTmp = next->unk08;
+            keyTmp = next->keyTmp;
             keyCopy = *key;
             char matched = ((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, &keyCopy, &keyTmp);  // src: GUESS (medium) (equality result); class: GUESS (confidence: medium) (read, not recorded)
             node = (Struct_1401d6fb0_node*)next;
-            next = (Struct_1401d6fb0_next*)next->unk00;
+            next = (Struct_1401d6fb0_next*)next->next;
             if (matched) {
-                prevNode->unk00 = *(long long*)node;
+                prevNode->next = *(long long*)node;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, node);  // class: GUESS (confidence: medium) (read, not recorded)
                 ((Struct_1401d6fb0_self*)self)->unk18 = (int)*(long long*)&((Struct_1401d6fb0_self*)self)->unk18 + -1;

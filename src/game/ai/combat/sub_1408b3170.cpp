@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1408b3170_oldRef) == 0xC, "Struct_1408b3170_oldRef l
 namespace {
 // Struct_1408b3170_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b3170_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408b3170_slot) == 0x8, "Struct_1408b3170_slot layout");
 }
@@ -25,12 +25,12 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 
 extern "C" void* sub_1408b3170(Struct_1408b3170_slot* slot /* src: GUESS (medium) */, BGSLoadGameBuffer* source /* src: GUESS (medium) */) {
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(source);  // src: GUESS (medium)
-    Struct_1408b3170_oldRef* oldRef = (Struct_1408b3170_oldRef*)slot->unk00;  // src: GUESS (medium)
-    if (slot->unk00 != newRef) {
+    Struct_1408b3170_oldRef* oldRef = (Struct_1408b3170_oldRef*)slot->ref;  // src: GUESS (medium)
+    if (slot->ref != newRef) {
         // Take a reference on the new object before publishing it into the slot.
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        slot->unk00 = newRef;
+        slot->ref = newRef;
         if (oldRef) {
             // Drop the old reference; destroy the object when its count reaches zero.
             newRef = (CombatProjectileAimController*)(unsigned long long)(unsigned)_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1);

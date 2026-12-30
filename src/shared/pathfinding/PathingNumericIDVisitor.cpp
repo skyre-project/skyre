@@ -11,7 +11,7 @@ struct Struct_1404e2fd0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e2fd0_table) == 0x30, "Struct_1404e2fd0_table layout");
 }
@@ -21,7 +21,7 @@ namespace {
 struct Struct_1404e2fd0_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2fd0_node) == 0x10, "Struct_1404e2fd0_node layout");
 }
@@ -38,17 +38,17 @@ void PathingNumericIDVisitor::LookupMappedID(unsigned int* arInOutID /* name src
     const Struct_1404e2fd0_table* table = (const Struct_1404e2fd0_table*)this->checkinIDRemap;  // src: GUESS (medium) hash table header
     unsigned int hash;
     BSCRC32_CRC_4Bytes(&hash, newID);
-    char* buckets = (char*)table->unk28;  // src: GUESS (low)
+    char* buckets = (char*)table->buckets;  // src: GUESS (low)
     if (buckets) {
         const Struct_1404e2fd0_node* node = &((const Struct_1404e2fd0_node*)buckets)[hash & (table->unk0C - 1)];  // src: GUESS (medium)
-        if (node->unk08) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == *arInOutID) {
                     newID = node->unk04;
                     found = true;
                 } else {
-                    node = (const Struct_1404e2fd0_node*)node->unk08;
+                    node = (const Struct_1404e2fd0_node*)node->next;
                 }
             } while (!found && (const char*)node != (const char*)table->unk18);
         }

@@ -18,7 +18,7 @@ namespace {
 // Struct_1403cb240_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cb240_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cb240_node) == 0x10, "Struct_1403cb240_node layout");
 }
@@ -28,20 +28,20 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 
 extern "C" void sub_1403cb240(Struct_1403cb240_node* node /* src: GUESS (medium) */) throw(...) {
     void** lastLink = 0;  // src: GUESS (low)
-    Struct_1403cb240_node* cur = (Struct_1403cb240_node*)node->unk08;  // src: GUESS (medium)
+    Struct_1403cb240_node* cur = (Struct_1403cb240_node*)node->next;  // src: GUESS (medium)
     if (cur) {
         do {
-            lastLink = &cur->unk08;
-            cur = (Struct_1403cb240_node*)cur->unk08;
+            lastLink = &cur->next;
+            cur = (Struct_1403cb240_node*)cur->next;
             // Unlink the current entry before its block is handled below.
             *lastLink = 0;
-            Struct_1403cb240_child* child = (Struct_1403cb240_child*)node->unk08;  // src: GUESS (medium)
+            Struct_1403cb240_child* child = (Struct_1403cb240_child*)node->next;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_1403cb240, (Struct_1403cb240_node*)child);
                 // Free the detached child block (size 0x10).
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            node->unk08 = cur;
+            node->next = cur;
         } while (cur);
         node->unk00 = 0;
     } else {

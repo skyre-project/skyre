@@ -74,11 +74,11 @@ namespace {
 // Struct_140981670_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140981670_self {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* menu;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
-    unsigned long long unk20;           // 20
-    unsigned int unk28;                 // 28
+    unsigned long long dirX;           // 20  src: GUESS (low)
+    unsigned int dirZ;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
     unsigned int unk34;  // 34
     unsigned char _pad_38[0x24];
@@ -115,7 +115,7 @@ typedef void (*VDtor)(char*, unsigned);
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self* self, StatsMenu* menu /* src: GUESS (medium) */, u64 dir2D /* src: GUESS (medium) */, float* pos /* src: GUESS (medium) */, float* axis /* src: GUESS (medium) */, Opaque_140981670_mat* mat /* src: GUESS (medium) */,
                                                           Struct_140981670_star* star /* src: GUESS (medium) */, unsigned int a8 /* src: GUESS (low) */, char a9 /* src: GUESS (low) */) {  // src: GUESS (confidence: low) (read off the code: menu -> StatsMenu)
-    self->unk08 = (char*)menu;
+    self->menu = (char*)menu;
     self->unk00 = vtbl_141980338;
     self->unk10 = nullptr;
     self->unk18 = star->unk00;
@@ -124,8 +124,8 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     float lo, hi;  // src: GUESS (medium)
     memcpy(&lo, &dir2D, 4);
     memcpy(&hi, &((float*)&dir2D)[1], 4);
-    self->unk20 = 0;
-    self->unk28 = 0;
+    self->dirX = 0;
+    self->dirZ = 0;
     *(unsigned long long*)((Struct_140981670_self_2*)self)->unk2C = 0;
     self->unk34 = 0;
     memcpy(&self->unk5C, mat, 0x24);
@@ -137,17 +137,17 @@ extern "C" _A0xd9af04ff__StatsStarSelector* sub_140981670(Struct_140981670_self*
     self->unk90 = nullptr;
     ((Struct_140981670_self_b*)self)->unk98 = 0;
     ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = hi;
-    *(float*)&self->unk28 = lo;
-    *(unsigned int*)&self->unk20 = 0;
+    *(float*)&self->dirZ = lo;
+    *(unsigned int*)&self->dirX = 0;
     float y = ((_A0xd9af04ff__StatsStarSelector*)self)->directionY;  // src: GUESS (medium)
-    float x = *(float*)&self->unk28;  // src: GUESS (medium)
+    float x = *(float*)&self->dirZ;  // src: GUESS (medium)
     float dirX = hi * ((Struct_140981670_unk5C_b*)self->unk5C)->unk04 + lo * ((Struct_140981670_unk5C_b*)self->unk5C)->unk08;  // src: GUESS (medium)
     float dirZ = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk20 + y * ((Struct_140981670_unk5C_b*)self->unk5C)->unk1C;  // src: GUESS (medium)
     float dirY = x * ((Struct_140981670_unk5C_b*)self->unk5C)->unk14 + y * ((clib::NiMatrix3*)self->unk5C)->entry[1][1];  // src: GUESS (medium)
-    *(float*)&self->unk20 = dirX;
-    *(float*)&self->unk28 = dirZ;
+    *(float*)&self->dirX = dirX;
+    *(float*)&self->dirZ = dirZ;
     ((_A0xd9af04ff__StatsStarSelector*)self)->directionY = dirY;
-    NiPoint3_Unitize((NiPoint3*)&self->unk20);
+    NiPoint3_Unitize((NiPoint3*)&self->dirX);
 
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk38 = axis[1] * axis[1] + axis[2] * axis[2];
     ((_A0xd9af04ff__StatsStarSelector*)self)->unk40 = -(axis[0] * axis[2]);

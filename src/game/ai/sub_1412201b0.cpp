@@ -13,7 +13,7 @@ struct Struct_1412201b0_bucket {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_1412201b0_bucket* unk10;     // 10
+    Struct_1412201b0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412201b0_bucket) == 0x18, "Struct_1412201b0_bucket layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1412201b0_aiManager {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x300];
-    void* unk320;  // 320
+    void* bucketTable;  // 320  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412201b0_aiManager) == 0x328, "Struct_1412201b0_aiManager layout");
 }
@@ -40,14 +40,14 @@ extern "C" unsigned char sub_1412201b0(char key /* src: GUESS (medium) */, Opaqu
     Struct_1412201b0_aiManager* aiManager = (Struct_1412201b0_aiManager*)QRegisteredAgentTypesMap();  // src: GUESS (low)
     // hash of the key (known callee: CRC32Calculator::SizeOfSize)
     BSCRC32_GenerateCRC_e2510(&keyHash, &keyCopy, 1);
-    char* bucketTable = (char*)aiManager->unk320;  // src: GUESS (medium)
+    char* bucketTable = (char*)aiManager->bucketTable;  // src: GUESS (medium)
     unsigned char result = 0;  // src: GUESS (medium)
     if (bucketTable) {
         // bucket index = hash & (bucketCount - 1); nodes chain via +0x10
         Struct_1412201b0_bucket* bucket = (Struct_1412201b0_bucket*)(bucketTable + 0x18 * (size_t)((unsigned)keyHash & (unsigned)(aiManager->unk0C - 1)));  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             while (bucket->unk00 != keyCopy) {
-                bucket = bucket->unk10;
+                bucket = bucket->next;
                 if ((char*)bucket == (char*)aiManager->unk18)
                     return 0;
             }

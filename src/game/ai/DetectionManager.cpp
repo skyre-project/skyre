@@ -42,7 +42,7 @@ struct Struct_1407c5b90_rec {
     unsigned int unk1C;                 // 1C
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filt;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x18];
     float unk40;                        // 40
     unsigned char unk44[0x8];           // 44
@@ -254,7 +254,7 @@ bool DetectionManager::CheckLightVisibility(BSLight* bsLight /* src: GUESS (medi
     *(__m128*)&rec->unkA0 = _mm_setzero_ps();  // src: GUESS (confidence: medium) (read off the code: member none)
     (*(__m128*)&rec->unkB0) = _mm_setzero_ps();
     rec->unkC0 = 0;
-    rec->unk24 = filt;
+    rec->filt = filt;
     float k = kFloat_0p0142875;  // src: GUESS (medium) game units -> metres scale
     rec->unk00 = cx * k;
     rec->unk04 = cy * k;

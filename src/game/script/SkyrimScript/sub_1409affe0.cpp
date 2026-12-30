@@ -62,7 +62,7 @@ namespace {
 // Struct_1409affe0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409affe0_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409affe0_cur) == 0x18, "Struct_1409affe0_cur layout");
 }
@@ -72,7 +72,7 @@ namespace {
 struct Struct_1409affe0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* nodeHandle;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1409affe0_node) == 0x18, "Struct_1409affe0_node layout");
@@ -82,7 +82,7 @@ namespace {
 // Struct_1409affe0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409affe0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409affe0_prev) == 0x18, "Struct_1409affe0_prev layout");
 }
@@ -128,17 +128,17 @@ extern "C" void sub_1409affe0(clib::BSTScatterTableBody* self /* src: GUESS (med
             BSCRC32_CRC_4Bytes(&hash, *(unsigned*)entry);
             Struct_1409affe0_prev* prev = &((Struct_1409affe0_prev*)self->entries)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) bucket head
             if ((unsigned char*)prev != (unsigned char*)entry) {
-                Struct_1409affe0_cur* cur = (Struct_1409affe0_cur*)prev->unk10;  // src: GUESS (medium) walks chain to find predecessor
+                Struct_1409affe0_cur* cur = (Struct_1409affe0_cur*)prev->sentinel;  // src: GUESS (medium) walks chain to find predecessor
                 while ((unsigned char*)cur != (unsigned char*)entry) {
                     prev = (Struct_1409affe0_prev*)cur;
-                    cur = (Struct_1409affe0_cur*)cur->unk10;
+                    cur = (Struct_1409affe0_cur*)cur->next;
                 }
-                *(void**)&prev->unk10 = self->sentinel;
+                *(void**)&prev->sentinel = self->sentinel;
             }
             node = (Struct_1409affe0_node*)entry;
         } else {
             *(unsigned*)entry = node->unk00;
-            long long* nodeHandleSlot = (long long*)&node->unk08;  // src: GUESS (medium) handle slot of replacement node
+            long long* nodeHandleSlot = (long long*)&node->nodeHandle;  // src: GUESS (medium) handle slot of replacement node
             Struct_1409affe0_newHandle* newHandle = (Struct_1409affe0_newHandle*)*(char**)nodeHandleSlot;  // src: GUESS (medium) refcounted handle
             Struct_1409affe0_oldHandle* oldHandle = (Struct_1409affe0_oldHandle*)entry->unk08;  // src: GUESS (medium) previous handle being replaced
             if ((char*)newHandle != (char*)oldHandle) {
@@ -152,7 +152,7 @@ extern "C" void sub_1409affe0(clib::BSTScatterTableBody* self /* src: GUESS (med
         }
         ++entry;
     LABEL_27: {
-        Struct_1409affe0_nodeHandle* nodeHandle = (Struct_1409affe0_nodeHandle*)node->unk08;  // src: GUESS (medium) handle owned by the released node
+        Struct_1409affe0_nodeHandle* nodeHandle = (Struct_1409affe0_nodeHandle*)node->nodeHandle;  // src: GUESS (medium) handle owned by the released node
         node->unk10 = 0;
         if (nodeHandle && _InterlockedExchangeAdd((volatile long*)&nodeHandle->unk08, -1) == 1)
             ((PolymorphicObject*)nodeHandle)->DeletingDtor(1);

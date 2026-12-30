@@ -15,7 +15,7 @@ namespace {
 struct Struct_1401146f0_s {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_1401146f0_s) == 0x20, "Struct_1401146f0_s layout");
@@ -30,7 +30,7 @@ extern "C" long long* sub_1401146f0(void* out, void* self, size_t pos, size_t n)
     o->unk10 = 0;
     o->unk18 = 0xF;
     *(char*)o = 0;
-    unsigned long long size = s->unk10;
+    unsigned long long size = s->size;
     if (size < pos)
         std_String_base_Xran();
     unsigned long long rem = size - pos;

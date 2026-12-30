@@ -25,7 +25,7 @@ namespace {
 // Struct_1403bbb40_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403bbb40_cur {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bbb40_cur) == 0x10, "Struct_1403bbb40_cur layout");
 }
@@ -97,7 +97,7 @@ void* TESNPC::Destruct() {
             prev = &g_TESNPC_data_3;
             while (cur->unk00 != (void*)this) {
                 prev = (void**)cur;
-                cur = (Struct_1403bbb40_cur*)cur->unk08;
+                cur = (Struct_1403bbb40_cur*)cur->next;
                 if (!cur)
                     goto LABEL_14;
             }
@@ -112,8 +112,8 @@ void* TESNPC::Destruct() {
                 BSSimpleList_Clear_cd740(listHead, 0, 0);
                 unlinked = listHead;
             } else {
-                prev[1] = cur->unk08;
-                cur->unk08 = 0;
+                prev[1] = cur->next;
+                cur->next = 0;
                 BSSimpleList_Clear_cd740(cur, 0, 0);
                 unlinked = (NPCItemListNode*)cur;
             }

@@ -19,8 +19,8 @@ namespace {
 // Struct_140ef84e0_geom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef84e0_geom {
     unsigned char _pad_0[0x120];
-    void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* childB;                       // 120  src: GUESS (low)
+    void* childA;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef84e0_geom) == 0x130, "Struct_140ef84e0_geom layout");
 }
@@ -103,8 +103,8 @@ namespace {
 // Struct_140ef85d0_avObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef85d0_avObj {
     unsigned char _pad_0[0x120];
-    Struct_140ef85d0_linkA* unk120;     // 120
-    Struct_140ef85d0_linkA* unk128;     // 128
+    Struct_140ef85d0_linkA* linkB;     // 120  src: GUESS (low)
+    Struct_140ef85d0_linkA* linkA;     // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef85d0_avObj) == 0x130, "Struct_140ef85d0_avObj layout");
 }
@@ -346,9 +346,9 @@ void NiTimeController::StartAnimations() {
     }
     Struct_140ef84e0_geom* geom = (Struct_140ef84e0_geom*)self->AsGeometry();  // src: GUESS (medium)
     if (geom != 0) {
-        NiObjectNET* childA = (NiObjectNET*)geom->unk128;  // src: GUESS (low)
+        NiObjectNET* childA = (NiObjectNET*)geom->childA;  // src: GUESS (low)
         if (childA != 0 && childA->controllers != nullptr) NiTimeController_StartAnimations((NiNode*)childA);
-        NiObjectNET* childB = (NiObjectNET*)geom->unk120;  // src: GUESS (low)
+        NiObjectNET* childB = (NiObjectNET*)geom->childB;  // src: GUESS (low)
         if (childB != 0 && childB->controllers != nullptr) NiTimeController_StartAnimations((NiNode*)childB);
     }
     Opaque_140ef84e0_node* node = (Opaque_140ef84e0_node*)self->AsNode();  // src: GUESS (medium)
@@ -522,10 +522,10 @@ long long NiTimeController::StopAnimations(void* self__p) {
     Struct_140ef85d0_avObj* avObj = (Struct_140ef85d0_avObj*)(*(void* (**)(void*))(self->unk00)->unk38)(self);  // src: GUESS (medium)
     if (avObj) {
         // Recurse into the two linked objects at +0x128 / +0x120 when they have a nonzero field at +0x18.
-        Struct_140ef85d0_linkA* linkA = avObj->unk128;  // src: GUESS (low)
+        Struct_140ef85d0_linkA* linkA = avObj->linkA;  // src: GUESS (low)
         if (linkA && linkA->unk18)
             NiTimeController_StopAnimations((Struct_140ef85d0_self*)linkA);
-        Struct_140ef85d0_linkA* linkB = avObj->unk120;  // src: GUESS (low)
+        Struct_140ef85d0_linkA* linkB = avObj->linkB;  // src: GUESS (low)
         if (linkB && linkB->unk18)
             NiTimeController_StopAnimations((Struct_140ef85d0_self*)linkB);
     }

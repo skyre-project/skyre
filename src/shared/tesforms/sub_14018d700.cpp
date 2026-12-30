@@ -6,7 +6,7 @@ namespace {
 // Struct_14018d700_lhs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14018d700_lhs {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14018d700_lhs) == 0x20, "Struct_14018d700_lhs layout");
@@ -29,8 +29,8 @@ inline char* e27b_elems_hdr(char* hdr) {
 }
 
 extern "C" bool sub_14018d700(Struct_14018d700_lhs* lhs /* src: GUESS (medium) */, Struct_14018d700_lhs* rhs /* src: GUESS (medium) */) {
-    unsigned int count = lhs->unk18;  // src: GUESS (medium) element count at +0x18
-    if (rhs->unk18 != count) {
+    unsigned int count = lhs->count;  // src: GUESS (medium) element count at +0x18
+    if (rhs->count != count) {
         return false;
     }
     if (count == 0) {

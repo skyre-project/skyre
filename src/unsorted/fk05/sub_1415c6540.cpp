@@ -56,7 +56,7 @@ namespace {
 // Struct_1415c6540_p70: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c6540_p70 {
     unsigned char _pad_0[0x8];
-    Struct_1415c6540_node* unk08;  // 08
+    Struct_1415c6540_node* secondNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c6540_p70) == 0x10, "Struct_1415c6540_p70 layout");
 }
@@ -180,13 +180,13 @@ extern "C" void sub_1415c6540(Struct_1415c6540* self) {
     statusBlock->unkA0 = 0;
 
     Struct_1415c6540_p70* layoutHolder = (Struct_1415c6540_p70*)self->unk70;
-    Struct_1415c6540_node* w = layoutHolder->unk08;
+    Struct_1415c6540_node* w = layoutHolder->secondNode;
     if (w->unk94 != 0xFF000000u) {
         w->unk94 = 0xFF000000u;
         layoutHolder = (Struct_1415c6540_p70*)self->unk70;
     }
 
-    Struct_1415c6540_node* secondNode = layoutHolder->unk08;
+    Struct_1415c6540_node* secondNode = layoutHolder->secondNode;
     if (secondNode->unk98 != 0xFF000000u) {
         secondNode->unk98 = 0xFF000000u;
         Struct_1415c6540_child* child = secondNode->unk68;

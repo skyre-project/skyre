@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_141569550_entry) == 0x60, "Struct_141569550_entry la
 namespace {
 // Struct_141569550_flagOut: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141569550_flagOut {
-    char unk00;  // 00
+    char sawSelected;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_141569550_flagOut) == 0x8, "Struct_141569550_flagOut layout");
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_141569550(BSShaderLightData* ctx /* src: GUESS (low)
     char* lastAdded;  // src: GUESS (medium)
 
     // Pick the primary pass object from the table; a flag bit in owner overrides it.
-    if (flagOut->unk00)
+    if (flagOut->sawSelected)
         selected = (char*)table->sunShadowDirLight;
     else
         selected = (char*)table->sunLight;
@@ -77,7 +77,7 @@ extern "C" unsigned int sub_141569550(BSShaderLightData* ctx /* src: GUESS (low)
     selectedOffset = 0;
     *outHits = 0;
     count = 1;
-    if (flagOut->unk00)
+    if (flagOut->sawSelected)
         selectedOffset = ((BSShadowLight*)selected)->shadowMapCount;
     if (!useFlag)
         goto LABEL_25;
@@ -108,7 +108,7 @@ extern "C" unsigned int sub_141569550(BSShaderLightData* ctx /* src: GUESS (low)
             if (candidateCopy == selected) {
             LABEL_34:
                 flagPtr = flagOut;
-                if (flagOut->unk00)
+                if (flagOut->sawSelected)
                     sawSelected = 1;
                 goto LABEL_21;
             }
@@ -125,7 +125,7 @@ extern "C" unsigned int sub_141569550(BSShaderLightData* ctx /* src: GUESS (low)
     outPtr = out;
     entryIndex = 0;
 LABEL_24:
-    flagPtr->unk00 = sawSelected;
+    flagPtr->sawSelected = sawSelected;
 LABEL_25:
     sub_141569780(ctx);
     // Append entries from ctx's list that are live and not flagged in their owner.

@@ -42,7 +42,7 @@ namespace {
 struct Struct_140902810_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140902810_arr) == 0x18, "Struct_140902810_arr layout");
@@ -140,11 +140,11 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
     Struct_140902810_arr* arr = (Struct_140902810_arr*)&menuState->pendingRefreshItems;
 
     __int64* firstItem = nullptr;
-    if (arr->unk10)
+    if (arr->count)
         firstItem = (long long*)arr->unk00;
 
     while (true) {
-        unsigned int cnt = arr->unk10;
+        unsigned int cnt = arr->count;
         __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
         if (firstItem == end)
             break;
@@ -169,11 +169,11 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
     ctx.flag0 = 0;
 
     __int64* itemCursor = nullptr;
-    if (arr->unk10)
+    if (arr->count)
         itemCursor = (long long*)arr->unk00;
 
     while (true) {
-        unsigned int cnt = arr->unk10;
+        unsigned int cnt = arr->count;
         __int64* end = cnt ? ((long long*)arr->unk00 + cnt) : nullptr;
         if (itemCursor == end)
             break;
@@ -287,7 +287,7 @@ extern "C" void sub_140902810(BarterMenu* menuState /* src: GUESS (low) */) {
 
     if (arr->unk00) {
         BSTArrayHeapAllocator_Deallocate(arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
 
     ItemList_RemoveItemsByFilter((char*)self->itemList, &menuState);

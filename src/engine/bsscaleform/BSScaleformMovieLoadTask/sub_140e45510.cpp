@@ -23,7 +23,7 @@ struct Struct_140e45510_self {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    long long unk20;                    // 20
+    long long count;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e45510_self) == 0x28, "Struct_140e45510_self layout");
 }
@@ -37,7 +37,7 @@ extern "C" void sub_140e45510(
     unsigned long long lo = 0;  // src: GUESS (medium) binary search low bound
     long long idx = -1;  // src: GUESS (medium) chunk index, -1 = none
     long long off;  // src: GUESS (medium) offset of pos inside its chunk
-    long long cnt = self->unk20;  // src: GUESS (medium) chunk count
+    long long cnt = self->count;  // src: GUESS (medium) chunk count
     if (0 < cnt) {
         s64 n = cnt;  // src: GUESS (medium) remaining search width
         do {
@@ -51,7 +51,7 @@ extern "C" void sub_140e45510(
             n = half;
         } while (0 < n);
     }
-    if (lo < (unsigned long long)self->unk20) {
+    if (lo < (unsigned long long)self->count) {
         StyledTextBuffer* c = (StyledTextBuffer*)(*tbl)[lo];  // src: GUESS (medium) candidate chunk
         unsigned long long base = (unsigned long long)c->startIndex;  // src: GUESS (medium) candidate chunk start
         if (((base <= pos) && (pos < c->length + base)) || (int)base == (int)pos) {

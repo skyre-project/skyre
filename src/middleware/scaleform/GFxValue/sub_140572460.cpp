@@ -20,11 +20,11 @@ struct Struct_140572460_menu {
     unsigned char _pad_0[0x68];
     gfx::PlayerValue unk68;  // 68  the movie's root
     unsigned char _pad_80[0x40];
-    unsigned unkC0;  // C0  the number of EULA pages
+    unsigned pages;  // C0  the number of EULA pages  src: GUESS (low)
     unsigned _pad_C4;
-    BoolArray unkC8;  // C8  one flag per page: it has been read  (src: GUESS (medium))
+    BoolArray read;  // C8  one flag per page: it has been read  (src: GUESS (medium)); name src: GUESS (low)
 };
-static_assert(offsetof(Struct_140572460_menu, unkC0) == 0xC0 && offsetof(Struct_140572460_menu, unkC8) == 0xC8, "Struct_140572460_menu layout");
+static_assert(offsetof(Struct_140572460_menu, pages) == 0xC0 && offsetof(Struct_140572460_menu, read) == 0xC8, "Struct_140572460_menu layout");
 static_assert(sizeof(Struct_140572460_menu) == 0xE0, "Struct_140572460_menu layout");
 }  // namespace
 
@@ -36,7 +36,7 @@ extern "C" bool GFxValue_ObjectInterface_Invoke(void* objectInterface, void* obj
                                                 unsigned count, bool isDisplayObject);
 
 extern "C" void sub_140572460(Struct_140572460_menu* menu /* src: GUESS (high) */) {
-    BoolArray& read = menu->unkC8;
+    BoolArray& read = menu->read;
     // clear()
     unsigned size;
     if (read.data) {
@@ -47,7 +47,7 @@ extern "C" void sub_140572460(Struct_140572460_menu* menu /* src: GUESS (high) *
         size = read.size;
     }
     // then one false per page
-    const unsigned pages = menu->unkC0;
+    const unsigned pages = menu->pages;
     BSTArrayAllocatorFunctorImage allocator = {vtbl_1417e16e8, &read};
     if (BSTArrayBase_SetAllocSize(&read.size, &allocator, read.capacity, size + pages, sizeof(bool))) {
         if (pages)

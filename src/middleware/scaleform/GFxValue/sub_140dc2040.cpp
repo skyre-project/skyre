@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140dc2040_v8) == 0x14, "Struct_140dc2040_v8 layout")
 namespace {
 // Struct_140dc2040_name: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dc2040_name {
-    long long unk00;  // 00
+    long long nameText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -122,7 +122,7 @@ extern "C" void sub_140dc2040(GASFnCall* fnCall /* src: GUESS (medium) */) {
     GASValue_DropRefs(&root->ExternalIntfRetVal_T);
     long long nameText = 0;
     root->ExternalIntfRetVal_T = 0;
-    if (name->unk18) nameText = name->unk00;
+    if (name->unk18) nameText = name->nameText;
     FxDelegate* handler = (FxDelegate*)root->pExtIntfHandler;
     handler->Callback((GFxMovieView*)root, (const char*)nameText, buf, count);
     GASValue_assign((unsigned char*)fnCall->Result, &root->ExternalIntfRetVal_T);

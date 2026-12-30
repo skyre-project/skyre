@@ -9,14 +9,14 @@ struct Struct_14152bbc0_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int lastResult;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152bbc0_self) == 0x18, "Struct_14152bbc0_self layout");
 }
 extern "C" unsigned int DAT_14369a278;
 extern "C" unsigned long BSCullingProcess_ProcessNonRecurse(void*, void*);  // 140fee1d0
 extern "C" unsigned int sub_14152bbc0(Struct_14152bbc0_self* self /* src: GUESS (low) */) {
-    unsigned int lastResult = self->unk14;  // src: GUESS (medium)
+    unsigned int lastResult = self->lastResult;  // src: GUESS (medium)
     // Per-thread slot indexed by DAT_14369a278; holds the value from self+0x14 during the loop.
     unsigned int* tlsSlot = (unsigned int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x9F4);  // src: GUESS (medium)
     *tlsSlot = lastResult;

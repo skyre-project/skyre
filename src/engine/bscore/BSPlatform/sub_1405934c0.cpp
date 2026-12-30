@@ -20,7 +20,7 @@ namespace {
 struct Struct_1405934c0_self {
     unsigned char _pad_0[0x38];
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
-    int unk50;                          // 50
+    int count;                          // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_1405934c0_self) == 0x58, "Struct_1405934c0_self layout");
@@ -31,7 +31,7 @@ namespace {
 struct Struct_1405934c0_holderArr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405934c0_holderArr) == 0x18, "Struct_1405934c0_holderArr layout");
@@ -83,20 +83,20 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
         isFlagged = false;
         break;
     }
-    int count = self->unk50;  // src: GUESS (medium)
+    int count = self->count;  // src: GUESS (medium)
     if (count)
-        self->unk50 = --count;
+        self->count = --count;
     Struct_1405934c0_object* object = (Struct_1405934c0_object*)objRef->unk00;  // src: GUESS (medium)
     Struct_1405934c0_holderArr* holderArr = (Struct_1405934c0_holderArr*)&self->unk38;  // src: GUESS (medium)
     if (!object->unk18) {
         BSTArray_AppendAndInitElement(holderArr, (BSPlatform__BSUserContent*)&object->unk38);
-        count = self->unk50;
+        count = self->count;
     }
     if (!count) {
         BSPlatform_NotifyUserContentEvent(0x25, holderArr, objRef->unk00->unk24, true);
         char* entry = (char*)holderArr->unk00;  // src: GUESS (medium)
         if (entry) {
-            unsigned entryCount = holderArr->unk10;  // src: GUESS (medium)
+            unsigned entryCount = holderArr->entryCount;  // src: GUESS (medium)
             if (entryCount) {
                 size_t remaining = entryCount;  // src: GUESS (medium)
                 do {
@@ -106,7 +106,7 @@ extern "C" __int64 sub_1405934c0(Struct_1405934c0_self* self /* src: GUESS (low)
                 } while (remaining);
             }
             BSTArrayHeapAllocator_Deallocate(holderArr);
-            holderArr->unk10 = 0;
+            holderArr->entryCount = 0;
         }
     }
     volatile long* refCount = (volatile long*)objRef->unk08;  // src: GUESS (medium)

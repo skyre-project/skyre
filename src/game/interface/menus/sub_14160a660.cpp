@@ -29,10 +29,10 @@ struct Struct_14160a660_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float posX;                        // 14  src: GUESS (low)
+    float posY;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x94];
-    void* unkB0;  // B0
+    void* targetRef;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160a660_self) == 0xB8, "Struct_14160a660_self layout");
 }
@@ -52,7 +52,7 @@ extern "C" __int64 sub_14160a660(Struct_14160a660_self* menuElem /* src: GUESS (
     Struct_14160a660_self* self = menuElem;
     float posX = kFloat_50;  // src: GUESS (low)
     float posY = posX;  // src: GUESS (low)
-    self->unkB0 = targetRef;  // store the target ref for later lookups
+    self->targetRef = targetRef;  // store the target ref for later lookups
     if (targetRef) {
         posY = targetRef->height;
         posX = targetRef->width;
@@ -64,9 +64,9 @@ extern "C" __int64 sub_14160a660(Struct_14160a660_self* menuElem /* src: GUESS (
     pos.v = 0;
     if (vtable == (void*)UI_image2_vftable) {
         // default vtable: set position directly and skip the virtual call
-        self->unk14 = posX;
+        self->posX = posX;
         (*(__int64*)&self->unk0C) = 0;
-        self->unk18 = posY;
+        self->posY = posY;
         return 0;
     }
     return (*(__int64 (**)(void*, Pair16*))vtable->unk40)(menuElem, &pos);

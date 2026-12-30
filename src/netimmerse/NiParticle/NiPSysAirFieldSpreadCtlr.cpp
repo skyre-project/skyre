@@ -15,7 +15,7 @@ namespace {
 // Struct_140fa61f0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa61f0_chain {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa61f0_chain) == 0x10, "Struct_140fa61f0_chain layout");
 }
@@ -36,7 +36,7 @@ struct Struct_140fa61f0_node;
 namespace {
 // Struct_140fa61f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa61f0_node {
-    Struct_140fa61f0_node* unk00;  // 00
+    Struct_140fa61f0_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -149,7 +149,7 @@ bool NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /
         goto L6;
     for (;;) {
         entry = (Struct_140fa61f0_entry*)node->unk10;
-        node = node->unk00;
+        node = node->next;
         if (entry) {
             if (entry->unk10 == (char*)(*(void**)&this->modifierName))
                 break;
@@ -160,7 +160,7 @@ bool NiPSysAirFieldSpreadCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p /
     chain = (Struct_140fa61f0_chain*)(*(char* (**)(char*))(*(char**)entry + 0x10))((char*)entry);
     if (chain) {
         while ((char*)chain != (char*)NiPSysAirFieldModifier_ms_RTTI) {
-            chain = (Struct_140fa61f0_chain*)chain->unk08;
+            chain = (Struct_140fa61f0_chain*)chain->next;
             if (!chain)
                 return 0;
         }

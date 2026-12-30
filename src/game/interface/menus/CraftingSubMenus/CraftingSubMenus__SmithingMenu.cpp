@@ -248,7 +248,7 @@ namespace {
 // Struct_1409228d0_itemPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409228d0_itemPtr {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* extraPtr;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409228d0_itemPtr) == 0x10, "Struct_1409228d0_itemPtr layout");
 }
@@ -401,7 +401,7 @@ namespace {
 // Struct_1409217e0_form: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409217e0_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x2];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0x1];
@@ -412,7 +412,7 @@ namespace {
 // Struct_1409217e0_f2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409217e0_f2 {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char ftype;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0x1ED];
     char* unk208;  // 208
     unsigned char _pad_210[0x10];
@@ -433,7 +433,7 @@ namespace {
 // Struct_1409217e0_subForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409217e0_subForm {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int subFormId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409217e0_subForm) == 0x18, "Struct_1409217e0_subForm layout");
 }
@@ -455,7 +455,7 @@ struct Struct_1409217e0_slot {
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float qualityMultiplier;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;                 // 24
     bool unk28;                         // 28
@@ -468,12 +468,12 @@ static_assert(sizeof(Struct_1409217e0_slot) == 0x30, "Struct_1409217e0_slot layo
 namespace {
 // Struct_1409217e0_slot2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409217e0_slot2 {
-    void* unk00;  // 00
+    void* pEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
-    float unk24;                        // 24
+    float finalVal;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409217e0_slot2) == 0x28, "Struct_1409217e0_slot2 layout");
 }
@@ -772,7 +772,7 @@ void CraftingSubMenus__SmithingMenu::FinishCraftItem() {
     Struct_1409228d0_itemPtr* itemPtr = entry->itemData;
     Opaque_1409228d0_itemMgr* itemMgr = (Opaque_1409228d0_itemMgr*)((Fn22b2c0)TESObjectREFR_GetInventoryChanges)((char*)g_pPlayer);  // src: GUESS (low)
     if (itemMgr) {
-        void** extraPtr = (void**)itemPtr->unk08;  // src: GUESS (low)
+        void** extraPtr = (void**)itemPtr->extraPtr;  // src: GUESS (low)
         ExtraDataList* extraData = (ExtraDataList*)(extraPtr ? *extraPtr : nullptr);  // src: GUESS (low)
         InventoryChanges_SetHealthOnItem(itemMgr, itemPtr->unk00, extraData, entry->unk1c);
     }
@@ -910,7 +910,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             goto destroy_entry;
 
         char* found = nullptr;
-        unsigned int formId = form->unk14;
+        unsigned int formId = form->formId;
         unsigned int hash1;
         BSCRC32_CRC_4Bytes(&hash1, formId);
 
@@ -934,7 +934,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
 
         {
             Struct_1409217e0_f2* entryForm = (Struct_1409217e0_f2*)*entry;
-            unsigned char ftype = entryForm->unk1A;
+            unsigned char ftype = entryForm->ftype;
             Struct_1409217e0_subForm* subForm;
             if (ftype == 0x29) {
                 subForm = (Struct_1409217e0_subForm*)entryForm->unk208;
@@ -946,7 +946,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             if (!subForm)
                 goto destroy_entry;
 
-            unsigned int subFormId = subForm->unk14;
+            unsigned int subFormId = subForm->subFormId;
             unsigned int hash2;
             BSCRC32_CRC_4Bytes(&hash2, subFormId);
 
@@ -989,7 +989,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         slot->unk00 = entry;
         slot->unk10 = found;
         slot->unk18 = 1.0f;
-        *(uint64_t*)&slot->unk1C = 0x3F800000ULL;
+        *(uint64_t*)&slot->qualityMultiplier = 0x3F800000ULL;
         slot->unk24 = 0;
         slot->unk2A = 0;
 
@@ -1001,7 +1001,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
         ActorValueOwner* avOwner = (ActorValueOwner*)((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkB8;  // src: GUESS (confidence: low) (read off the code: avOwner -> ActorValueOwner)
         float av = avOwner->GetActorValue(0xA);
         float qualityMultiplier = Smithing_GetQualityMultiplier(av);
-        slot->unk1C = qualityMultiplier;
+        slot->qualityMultiplier = qualityMultiplier;
 
         float qualityBaseline = 1.0f;
         if (g_pSettingT)
@@ -1015,14 +1015,14 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             float scaled = (clamped + qualityBaseline) * 10.0f;
             int trunc = scaled;
             int rounded = trunc + ((scaled - (float)trunc) >= 0.5f);
-            slot->unk1C = (float)rounded * 0.1f;
+            slot->qualityMultiplier = (float)rounded * 0.1f;
         }
 
         ((Struct_1409217e0_DAT_143230778*)g_pPlayer)->unkBA8 = nullptr;
 
         char* base2 = (char*)arr->unk00;
         Struct_1409217e0_slot2* slot2 = (Struct_1409217e0_slot2*)(base2 + offset * 8);
-        Struct_1409217e0* pEntry = (Struct_1409217e0*)slot2->unk00;
+        Struct_1409217e0* pEntry = (Struct_1409217e0*)slot2->pEntry;
         if (!pEntry)
             continue;
         TESObjectARMO* itemForm = (TESObjectARMO*)pEntry->unk00;
@@ -1040,7 +1040,7 @@ void CraftingSubMenus__SmithingMenu::RefreshItemList() {
             slot2->unk20 = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->unk18, itemForm);
             finalVal = GamePlayFormulas_CalculateItemHealthArmorBonus(slot2->unk1C, itemForm);
         }
-        slot2->unk24 = finalVal;
+        slot2->finalVal = finalVal;
     }
 
     unsigned int finalCount = arr->unk10;

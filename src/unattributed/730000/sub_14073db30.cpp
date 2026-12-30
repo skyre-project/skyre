@@ -30,7 +30,7 @@ struct Struct_14073db30_freeSlot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073db30_freeSlot) == 0x18, "Struct_14073db30_freeSlot layout");
 }
@@ -63,7 +63,7 @@ struct Struct_14073db30_chainNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_14073db30_chainNode* unk10;  // 10
+    Struct_14073db30_chainNode* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14073db30_chainNode) == 0x18, "Struct_14073db30_chainNode layout");
 }
@@ -108,7 +108,7 @@ HAVE:
                 chainNode->unk08 = *value;
                 return 1;
             }
-            chainNode = chainNode->unk10;
+            chainNode = chainNode->next;
         } while ((char*)chainNode != (char*)self->unk10);
         freeSlots = self->unk08;
         freeSlot = 0;
@@ -130,14 +130,14 @@ HAVE:
             savedNext = bucketHead->unk10;
             freeSlot->unk00 = *key;
             freeSlot->unk08 = *value;
-            freeSlot->unk10 = savedNext;
+            freeSlot->next = savedNext;
             *(char**)&bucketHead->unk10 = (char*)freeSlot;
         } else {
             for (scanNode = (Struct_14073db30_scanNode*)prevNode->unk10; (char*)scanNode != (char*)bucketHead; scanNode = (Struct_14073db30_scanNode*)scanNode->unk10)
                 prevNode = (Struct_14073db30_prevNode*)scanNode;
             *(unsigned long long*)(freeSlot) = *(unsigned long long*)(bucketHead);
             freeSlot->unk08 = bucketHead->unk08;
-            freeSlot->unk10 = bucketHead->unk10;
+            freeSlot->next = bucketHead->unk10;
             prevNode->unk10 = (char*)freeSlot;
             oldNext = (char*)self->unk10;
             bucketHead->unk00 = *key;

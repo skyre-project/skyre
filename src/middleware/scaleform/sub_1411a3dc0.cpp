@@ -22,7 +22,7 @@ struct Struct_1411a3dc0_s {
     unsigned char _pad_20[0x8];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* ownedRows;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a3dc0_s) == 0x38, "Struct_1411a3dc0_s layout");
 }
@@ -33,7 +33,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_1411a3dc0(Struct_1411a3dc0_s* self) {
     Struct_1411a3dc0_s* s = self;
-    void** ownedRows = (void**)s->unk30;
+    void** ownedRows = (void**)s->ownedRows;
     s->unk00 = DAT_141ab9528;
     if (ownedRows && s->unk28) {
         GMemoryHeap* g = GMemory_pGlobalHeap;

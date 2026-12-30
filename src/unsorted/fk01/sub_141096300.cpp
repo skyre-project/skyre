@@ -7,7 +7,7 @@ namespace {
 struct Struct_141096300_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141096300_a1) == 0x20, "Struct_141096300_a1 layout");
@@ -20,7 +20,7 @@ struct EmptyCmp {};
 }
 
 extern "C" void sub_141096300(Struct_141096300_a1* recordList /* src: GUESS (medium) */) {
-    int count = recordList->unk18;
+    int count = recordList->count;
     if (count > 1) {
         EmptyCmp cmp;
         quicksort_partition_records64(recordList->unk10, 0, count - 1, *(unsigned char*)&cmp);

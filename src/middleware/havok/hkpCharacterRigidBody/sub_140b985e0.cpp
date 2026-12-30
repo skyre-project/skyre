@@ -50,11 +50,11 @@ struct Struct_140b985e0_a2 {
     unsigned char unk50;                // 50
     unsigned char _pad_51[0xF];
     float unk60;                        // 60
-    int unk64;                          // 64
-    int unk68;                          // 68
-    int unk6C;                          // 6C
-    int unk70;                          // 70
-    int unk74;                          // 74
+    int maxForce;                          // 64  src: GUESS (medium)
+    int unweldingHeightOffsetFactor;                          // 68  src: GUESS (medium)
+    int maxSpeedForSimplexSolver;                          // 6C  src: GUESS (medium)
+    int supportDistance;                          // 70  src: GUESS (medium)
+    int hardSupportDistance;                          // 74  src: GUESS (medium)
     int unk78;                          // 78
     unsigned char _pad_7C[0x4];
 };
@@ -115,12 +115,12 @@ extern "C" hkpCharacterRigidBody* sub_140b985e0(hkpCharacterRigidBody* self /* s
     float c = crt_cosf(cinfo->unk60);
     char* characterBody = (char*)self->character;
     self->maxSlopeCosine = c;
-    *(int*)&self->supportDistance = cinfo->unk70;
-    *(int*)&self->hardSupportDistance = cinfo->unk74;
-    *(int*)&self->maxSpeedForSimplexSolver = cinfo->unk6C;
-    *(int*)&self->unweldingHeightOffsetFactor = cinfo->unk68;
+    *(int*)&self->supportDistance = cinfo->supportDistance;
+    *(int*)&self->hardSupportDistance = cinfo->hardSupportDistance;
+    *(int*)&self->maxSpeedForSimplexSolver = cinfo->maxSpeedForSimplexSolver;
+    *(int*)&self->unweldingHeightOffsetFactor = cinfo->unweldingHeightOffsetFactor;
     *(__m128*)&self->acceleration = _mm_setzero_ps();
-    *(int*)&self->maxForce = cinfo->unk64;
+    *(int*)&self->maxForce = cinfo->maxForce;
     hkpEntity_addEntityListener(characterBody, &self->__vftable_hkpEntityListener_);
     self->listener = 0;
     return self;

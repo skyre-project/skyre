@@ -5,7 +5,7 @@ namespace {
 // Struct_1413acba0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413acba0_self {
     unsigned char _pad_0[0x420];
-    void* unk420;                       // 420
+    void* stringBuffer;                       // 420  src: GUESS (low)
     void* unk428;                       // 428
     void* unk430;                       // 430
 };
@@ -20,13 +20,13 @@ extern "C" void sub_1413acba0(void* rcx) {
         return;
     Struct_1413acba0_self* self = (Struct_1413acba0_self*)rcx;
     try {
-        void* stringBuffer = self->unk420;
+        void* stringBuffer = self->stringBuffer;
         if (stringBuffer) {
             if (g_bnet_ModDetails_dtor_pItem) {
                 if (g_bnet_ModDetails_dtor_ptr)
                     g_bnet_ModDetails_dtor_ptr(stringBuffer);
             }
-            self->unk420 = 0;
+            self->stringBuffer = 0;
             self->unk428 = 0;
             self->unk430 = 0;
         }

@@ -33,7 +33,7 @@ namespace {
 struct Struct_14093f8d0_container {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093f8d0_container) == 0x10, "Struct_14093f8d0_container layout");
 }
@@ -45,9 +45,9 @@ extern "C" long long DAT_14219e588;
 extern "C" void sub_14093f8d0(Struct_14093f8d0_container* container /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     char* items;  // src: GUESS (medium)
     if (container->unk00 >= 0)
-        items = (char*)container->unk08;
+        items = (char*)container->items;
     else
-        items = (char*)&container->unk08;
+        items = (char*)&container->items;
     long long* entry = (long long*)&((Struct_14093f8d0_items_el*)items)[(unsigned long long)index];  // src: GUESS (medium)
     if (count) {
         unsigned int remaining = count;  // src: GUESS (medium)

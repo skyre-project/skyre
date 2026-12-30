@@ -36,7 +36,7 @@ namespace {
 // Struct_1414dd140_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd140_src {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;               // 08
+    unsigned short paramCount;               // 08  src: GUESS (medium)
     unsigned short unk0A;               // 0A
 };
 static_assert(sizeof(Struct_1414dd140_src) == 0xC, "Struct_1414dd140_src layout");
@@ -117,10 +117,10 @@ long long BSScript__Internal__VDescTable::Adopt(void* src__p) {
     }
     // Move the handle: copy the data pointer, the 16-bit field at +8, and the 16-bit field at +0xa.
     dst->entries = *(long long*)src;
-    dst->paramCount = src->unk08;
+    dst->paramCount = src->paramCount;
     unsigned short bits = src->unk0A;  // src: GUESS (low)
     dst->totalEntryCount = bits;
     *(long long*)src = 0;
-    *(unsigned int*)&src->unk08 = 0;
+    *(unsigned int*)&src->paramCount = 0;
     return bits;
 }

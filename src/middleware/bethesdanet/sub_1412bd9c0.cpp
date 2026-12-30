@@ -26,7 +26,7 @@ namespace {
 // Struct_1412bd9c0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bd9c0_v2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bd9c0_v2) == 0x40, "Struct_1412bd9c0_v2 layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */,
         slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
         static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
         copy = 0;
-        void*** unk38 = (void***)callbackOwner->unk38;
+        void*** unk38 = (void***)callbackOwner->function;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buf);
         SPair sp;
@@ -71,10 +71,10 @@ extern "C" unsigned long long sub_1412bd9c0(void* object /* src: GUESS (low) */,
             }
         }
     }
-    char* function = (char*)callbackOwner->unk38;
+    char* function = (char*)callbackOwner->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackOwner);
-        callbackOwner->unk38 = 0;
+        callbackOwner->function = 0;
     }
     return unk58;
 }

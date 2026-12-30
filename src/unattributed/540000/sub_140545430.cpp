@@ -46,7 +46,7 @@ namespace {
 // Struct_140545430_dst: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140545430_dst {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long extensionHash;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140545430_dst) == 0x10, "Struct_140545430_dst layout");
 }
@@ -57,9 +57,9 @@ struct Opaque_140545430_r;
 namespace {
 // Struct_140545430_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140545430_lastElem {
-    unsigned int unk00;                 // 00
+    unsigned int packed;                 // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int extensionHash;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140545430_lastElem) == 0x10, "Struct_140545430_lastElem layout");
@@ -264,7 +264,7 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             if (idx != 0xFFFFFFFFu) {
                 Struct_140545430_dst* dst = &((Struct_140545430_dst*)(*(char**)arr2))[idx];
                 BSFixedString_ctor_b1040((void**)dst, &item2.str);
-                dst->unk08 = item2.val;
+                dst->extensionHash = item2.val;
             }
             --rem2;
         } while (rem2);
@@ -376,9 +376,9 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
                 uint32_t tmpRec[4];
                 BSResource_FileID_ctor_d3d40((char*)tmpRec, (char*)(uintptr_t)directoryHash, (char*)(uintptr_t)fileHash);
                 tmpRec[2] = extensionHash;
-                outRec->unk08 = extensionHash;
+                outRec->extensionHash = extensionHash;
                 uint64_t packed = ((uint64_t)tmpRec[1] << 32) | tmpRec[0];
-                outRec->unk00 = packed;
+                outRec->packed = packed;
                 outRec->unk04 = packed >> 32;
             }
 
@@ -391,15 +391,15 @@ extern "C" bool sub_140545430(NiBinaryStream* stream /* src: GUESS (high) */,
             if (idx4 != 0xFFFFFFFFu) {
                 Struct_140545430_dst* dst = (Struct_140545430_dst*)&((Struct_140545430_scrap_arr_data_el*)scrap.arr.data)[idx4];
                 BSResource_FileID_ctor_d3d40((char*)dst, (char*)(uintptr_t)directoryHash, (char*)(uintptr_t)fileHash);
-                *(uint32_t*)&dst->unk08 = extensionHash;
+                *(uint32_t*)&dst->extensionHash = extensionHash;
             }
 
             unsigned int curSize = scrap.arr.size;
             unsigned int prevIdx = curSize - 1;
             Struct_140545430_lastElem* lastElem = (Struct_140545430_lastElem*)&((Struct_140545430_scrap_arr_data_el*)scrap.arr.data)[prevIdx];
-            uint64_t low64 = ((uint64_t)lastElem->unk04 << 32) | lastElem->unk00;
+            uint64_t low64 = ((uint64_t)lastElem->unk04 << 32) | lastElem->packed;
             if (low64 == 0) {
-                if (lastElem->unk08 == 0) {
+                if (lastElem->extensionHash == 0) {
                     curSize = prevIdx;
                 }
                 scrap.arr.size = curSize;

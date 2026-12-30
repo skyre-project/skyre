@@ -34,7 +34,7 @@ namespace {
 // Struct_1404e09a0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e09a0_chain {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e09a0_chain) == 0x18, "Struct_1404e09a0_chain layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_1404e09a0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e09a0_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long resultValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e09a0_freeSlot) == 0x18, "Struct_1404e09a0_freeSlot layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1404e09a0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e09a0_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e09a0_home) == 0x18, "Struct_1404e09a0_home layout");
 }
@@ -130,20 +130,20 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
                             if (freeSlot) {
                                 copy24((char*)freeSlot, (unsigned*)oldTable);
                                 resultValue = (unsigned long long)slot->unk10;
-                                freeSlot->unk10 = resultValue;
+                                freeSlot->resultValue = resultValue;
                                 slot->unk10 = freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                                 resultValue = (unsigned long long)slot->unk10;
-                                freeSlot->unk10 = resultValue;
+                                freeSlot->resultValue = resultValue;
                                 slot->unk10 = 0;
                             }
                         } else {
-                            Struct_1404e09a0_chain* chain = (Struct_1404e09a0_chain*)home->unk10;  // src: GUESS (low)
+                            Struct_1404e09a0_chain* chain = (Struct_1404e09a0_chain*)home->freeSlot;  // src: GUESS (low)
                             while ((char*)chain != (char*)slot) {
                                 home = (Struct_1404e09a0_home*)chain;
-                                chain = (Struct_1404e09a0_chain*)chain->unk10;
+                                chain = (Struct_1404e09a0_chain*)chain->next;
                             }
                             if (freeSlot) {
                                 copy24((char*)freeSlot, (unsigned*)slot);
@@ -151,7 +151,7 @@ extern "C" unsigned long long sub_1404e09a0(Struct_1404e05d0* self /* src: GUESS
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            home->unk10 = (char*)freeSlot;
+                            home->freeSlot = (char*)freeSlot;
                             copy24((char*)slot, (unsigned*)oldTable);
                             resultValue = self->unk10;
                             *(unsigned long long*)&slot->unk10 = resultValue;

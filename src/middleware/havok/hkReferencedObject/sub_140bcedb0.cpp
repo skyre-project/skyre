@@ -107,9 +107,9 @@ struct Struct_140bcedb0_a1 {
     unsigned char unkC0[0x30];          // C0  src: SHAPE (embedded object: address only)
     void* unkF0;                        // F0
     unsigned char _pad_F8[0x8];
-    void* unk100;  // 100
+    void* footIk;  // 100  src: GUESS (low)
     unsigned char _pad_108[0x8];
-    Struct_140bcedb0_a1_unk110* unk110;  // 110
+    Struct_140bcedb0_a1_unk110* charSetup;  // 110  src: GUESS (low)
     unsigned char _pad_118[0x58];
     int unk170;  // 170
     unsigned char _pad_174[0x74];
@@ -120,10 +120,10 @@ struct Struct_140bcedb0_a1 {
     unsigned char _pad_210[0x8];
     Struct_140bcedb0_v17* unk218;       // 218
     void* unk220;                       // 220
-    void* unk228;                       // 228
+    void* outputPtr;                       // 228  src: GUESS (low)
     unsigned char _pad_230[0x8];
     void* unk238;                       // 238
-    unsigned short unk240;              // 240
+    unsigned short boneCount;              // 240  src: GUESS (low)
     unsigned char _pad_242[0x1];
     char unk243;  // 243
     unsigned char _pad_244[0x1];
@@ -219,7 +219,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
 
     self->unk249 = object->unk2E;
 
-    Struct_140bcedb0_v6* unk110 = (Struct_140bcedb0_v6*)self->unk110;
+    Struct_140bcedb0_v6* unk110 = (Struct_140bcedb0_v6*)self->charSetup;
     if (!unk110 || !unk110->unk20)
         return;
 
@@ -228,7 +228,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
         return;
 
     float unk00 = object->unk00;
-    self->unk240 = 0;
+    self->boneCount = 0;
     *(unsigned short*)&self->unk245 = 0x101;
 
     float unk1E8 = self->unk1E8 - unk00;
@@ -246,7 +246,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
         *(float*)((char*)self + ((unk1EC > unk1E8) ? 0x1EC : 0x1E8)) >= 0.0f &&
         ((float*)(&self->unk1E8))[(size_t)bp] > neg_max) {
         self->unk245 = 0;
-        self->unk240 = BShkbAnimationGraph_CalculateBoneCount(
+        self->boneCount = BShkbAnimationGraph_CalculateBoneCount(
             (char*)self,
             (float*)object->unk18,
             object->unk2C,
@@ -254,9 +254,9 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
             object->unk28);
         self->unk246 = 0;
     } else {
-        char** unk228 = (char**)self->unk228;
+        char** unk228 = (char**)self->outputPtr;
         char** unk220 = (char**)self->unk220;
-        self->unk228 = unk220;
+        self->outputPtr = unk220;
         self->unk220 = unk228;
 
         float* unk18 = (float*)object->unk18;
@@ -315,7 +315,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
             } else {
                 *(int*)&self->unk1E8 = 0;
                 *(unsigned int*)&self->unk1EC = 0xFF7FFFFF;
-                void** outputPtr = (void**)(char**)self->unk228;
+                void** outputPtr = (void**)(char**)self->outputPtr;
                 int index = 0;
                 Struct_140bcedb0_v24* trackHeader = (Struct_140bcedb0_v24*)*outputPtr;
                 if (trackHeader->unk04 > 0) {
@@ -331,7 +331,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
                         offset += 0x10;
                     } while (index < trackHeader->unk04);
                 }
-                ((Struct_140bcedb0_unk228*)(*(char**)self->unk228))->unk32 = 0;
+                ((Struct_140bcedb0_unk228*)(*(char**)self->outputPtr))->unk32 = 0;
             }
         }
     }
@@ -348,7 +348,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
     if (self->unk246 && self->unk245) {
         unsigned short boneCount;
         if (object->unk2A) {
-            int limit = self->unk110->unk20->unk30;
+            int limit = self->charSetup->unk20->unk30;
             int cur = self->unk170;
             boneCount = (unsigned short)((cur < limit) ? cur : limit);
         } else {
@@ -359,7 +359,7 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
                 &levelFlag,
                 object->unk28);
         }
-        self->unk240 = boneCount;
+        self->boneCount = boneCount;
 
         void* unk10 = object->unk10;
         void (*unk08)(void*) = (void (*)(void*))object->unk08;
@@ -379,10 +379,10 @@ extern "C" void sub_140bcedb0(Struct_140bcedb0_a1* self /* src: GUESS (medium) *
     }
 
     if (bFootIK_Animation) {
-        Struct_140bcedb0_p110* charSetup = (Struct_140bcedb0_p110*)self->unk110;
+        Struct_140bcedb0_p110* charSetup = (Struct_140bcedb0_p110*)self->charSetup;
         Struct_140bcedb0_v34* unk40 = charSetup->unk40;
         if (unk40 && unk40->unk88) {
-            char* footIk = (char*)self->unk100;
+            char* footIk = (char*)self->footIk;
             if (footIk && self->unk218) {
                 hkbFootIkDriver_setTimestep(footIk, object->unk00);
                 self->unk249 = (object->unk2E != 0 && levelFlag);

@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140e09640_cur) == 0x8, "Struct_140e09640_cur layout"
 namespace {
 // Struct_140e09640_blocks: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e09640_blocks {
-    unsigned long long unk00;           // 00
+    unsigned long long basePtr;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140e09640_blocks) == 0x10, "Struct_140e09640_blocks layout");
@@ -94,7 +94,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
         return 0xFFFFFFFFu;
 
     uint64_t byteOffset = 0;
-    uint64_t basePtr = blocks->unk00;
+    uint64_t basePtr = blocks->basePtr;
 
     Point2f localPt;
     Point2f clampedPt;
@@ -130,7 +130,7 @@ extern "C" unsigned int sub_140e09640(Struct_140e09640_blocks* blocks /* src: GU
             hitY = cy;
         }
 
-        basePtr = blocks->unk00;
+        basePtr = blocks->basePtr;
         ++idx;
         charOffset += *(uint64_t*)(byteOffset + basePtr + 8);
         byteOffset += 0x10;

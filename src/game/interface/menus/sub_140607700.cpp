@@ -19,8 +19,8 @@ namespace {
 struct Struct_140607700_msgBox {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short lenShort;               // 18  src: GUESS (low)
+    unsigned short bufCapacity;               // 1A  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     long long unk20;  // 20
     unsigned char _pad_28[0x10];
@@ -202,7 +202,7 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
             Struct_140607700_msgBox* msgBox = (Struct_140607700_msgBox*)(new MsgBoxData());  // src: GUESS (medium)
             unsigned int maxLen = 0x17;
             char* oldBuf = (char*)msgBox->unk10;
-            unsigned short bufCap = msgBox->unk1A;
+            unsigned short bufCap = msgBox->bufCapacity;
             char* bufPtr = oldBuf;
             char* bufAfter = oldBuf;
             unsigned int copyLen = 0x18;
@@ -211,7 +211,7 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
                 msgBox->unk10 = newBuf;
                 unsigned int new_cap = newBuf ? copyLen : 0;
                 bufCap = new_cap;
-                msgBox->unk1A = bufCap;
+                msgBox->bufCapacity = bufCap;
                 if (new_cap < copyLen)
                     copyLen = new_cap;
                 bufPtr = (char*)msgBox->unk10;
@@ -221,7 +221,7 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
             }
             if (bufPtr) {
                 if (bufCap < 1) {
-                    msgBox->unk18 = 0;
+                    msgBox->lenShort = 0;
                 } else {
                     const char* src = str_CreationsAllDownloaded;
                     if (bufPtr > src && bufPtr <= src + maxLen) {
@@ -233,7 +233,7 @@ extern "C" Struct_140352f10* sub_140607700(bool hasDownloads /* src: GUESS (medi
                     unsigned short lenShort = 0xFFFF;
                     if (maxLen <= 0xFFFF)
                         lenShort = maxLen;
-                    msgBox->unk18 = lenShort;
+                    msgBox->lenShort = lenShort;
                     bufAfter = (char*)msgBox->unk10;
                 }
                 if (oldBuf != bufAfter && oldBuf) {

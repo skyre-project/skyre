@@ -79,7 +79,7 @@ struct Struct_1410f5300_a3 {
     int unk08;                          // 08
     int unk0C;                          // 0C
     char* unk10;                        // 10
-    int unk18;                          // 18
+    int tbase;                          // 18  src: GUESS (low)
     int unk1C;                          // 1C
 };
 static_assert(sizeof(Struct_1410f5300_a3) == 0x20, "Struct_1410f5300_a3 layout");
@@ -147,7 +147,7 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
         outBuf->unk08 += n;
         Struct_1410f5300_tri* tri = (Struct_1410f5300_tri*)&outBuf->unk10;
         __m128* vout = &((__m128*)(*(char**)outBuf))[base];
-        long long tbase = outBuf->unk18;
+        long long tbase = outBuf->tbase;
         int cnt2 = ((Struct_1410f5300_data*)hull->data)->unk30;
         int add = 2 * cnt2 - 4;
         want = (int)tbase + add;
@@ -204,7 +204,7 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, outBuf, want, 0x10);
         }
         outBuf->unk08 += n;
-        long long tbase = outBuf->unk18;
+        long long tbase = outBuf->tbase;
         __m128* vout = &((__m128*)(*(char**)outBuf))[base];
         int tn = ((Struct_1410f5300_data*)hull->data)->unk48;
         cap = outBuf->unk1C & 0x3fffffff;
@@ -213,7 +213,7 @@ extern "C" void sub_1410f5300(hkgpConvexHull* hull /* src: GUESS (low) */, int x
             if (want < 2 * cap) want = 2 * cap;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, &outBuf->unk10, want, 0x10);
         }
-        outBuf->unk18 += tn;
+        outBuf->tbase += tn;
         char* tout = outBuf->unk10 + 0x10 * tbase;
         hkMapBase_unsigned_long_long_unsigned_long_long_reserve(&map, hkContainerHeapAllocator_s_alloc, *(unsigned*)&((Struct_1410f5300_data*)hull->data)->unk30);
         for (Struct_1410f5300_node* node = ((Struct_1410f5300_data*)hull->data)->unk28; node; ++vout) {

@@ -12,8 +12,8 @@ struct Struct_g_BSGameDataSystemUtility_RegisterUniqueFixedString_BSTArrayHeapAl
 namespace {
 // Struct_14159a0a0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159a0a0_slot {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* name;                        // 00  src: GUESS (low)
+    unsigned short length;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14159a0a0_slot) == 0x10, "Struct_14159a0a0_slot layout");
@@ -49,8 +49,8 @@ extern "C" unsigned char sub_14159a0a0(char* name /* src: GUESS (medium) */) {
         goto LABEL_13;
     while (1) {
         slot = &((Struct_14159a0a0_slot*)g_ReleaseStaticEntryTable_BSTArrayHeapAllocator)[idx];
-        storedLen = slot->unk08;
-        storedName = (const char*)slot->unk00;
+        storedLen = slot->length;
+        storedName = (const char*)slot->name;
         if (storedLen == 0xFFFF) {
             // 0xFFFF marks a null-terminated entry; measure it.
             strLen = 0xFFFFFFFFFFFFFFFFULL;

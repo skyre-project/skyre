@@ -49,7 +49,7 @@ namespace {
 // Struct_14120b9c0_triRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120b9c0_triRec {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int triFlags;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120b9c0_triRec) == 0x10, "Struct_14120b9c0_triRec layout");
 }
@@ -71,8 +71,8 @@ struct Struct_14120b9c0_startRec;
 namespace {
 // Struct_14120b9c0_pathIn: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120b9c0_pathIn {
-    Struct_14120b9c0_startRec* unk00;   // 00
-    void* unk08;                        // 08
+    Struct_14120b9c0_startRec* startRec;   // 00  src: GUESS (low)
+    void* tgtSrc;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120b9c0_pathIn) == 0x10, "Struct_14120b9c0_pathIn layout");
 }
@@ -80,10 +80,10 @@ static_assert(sizeof(Struct_14120b9c0_pathIn) == 0x10, "Struct_14120b9c0_pathIn 
 namespace {
 // Struct_14120b9c0_startRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120b9c0_startRec {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long startNav;                    // 00  src: GUESS (low)
+    unsigned short tri;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int cost;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -96,14 +96,14 @@ static_assert(sizeof(Struct_14120b9c0_startRec) == 0x28, "Struct_14120b9c0_start
 namespace {
 // Struct_14120b9c0_walkState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14120b9c0_walkState {
-    Struct_14120b9c0_flagsPtr* unk00;  // 00
+    Struct_14120b9c0_flagsPtr* flagsPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
     float unk1C;                        // 1C
     float unk20;                        // 20
-    char unk24;                         // 24
+    char state;                         // 24  src: GUESS (medium)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_14120b9c0_walkState) == 0x28, "Struct_14120b9c0_walkState layout");
@@ -159,8 +159,8 @@ inline void nudge(float* p /* src: GUESS (medium) */, long long nav /* src: GUES
 }
 
 extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS (medium) */, long long unusedArg /* src: GUESS (high) */, Struct_14120b9c0_walkState* walkState /* src: GUESS (medium) */, NavmeshPathPoint* outState /* src: GUESS (medium) */) {
-    Struct_14120b9c0_startRec* startRec = pathIn->unk00;  // src: GUESS (medium)
-    long long startNav = startRec->unk00;  // src: GUESS (medium)
+    Struct_14120b9c0_startRec* startRec = pathIn->startRec;  // src: GUESS (medium)
+    long long startNav = startRec->startNav;  // src: GUESS (medium)
     unsigned char ok = startNav != 0;  // src: GUESS (medium)
     if (!startNav)
         return ok;  // src: GUESS (low)
@@ -170,14 +170,14 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
     cur[0] = startRec->unk18;
     cur[1] = startRec->unk1C;
     cur[2] = startRec->unk20;
-    float* tgtSrc = (float*)pathIn->unk08;  // src: GUESS (medium)
+    float* tgtSrc = (float*)pathIn->tgtSrc;  // src: GUESS (medium)
     tgt[0] = tgtSrc[0];
     tgt[1] = tgtSrc[1];
     tgt[2] = tgtSrc[2];
     State st;  // src: GUESS (medium)
     st.nav = startNav;
-    st.tri = startRec->unk08;
-    unsigned curCost = startRec->unk10;  // src: GUESS (medium)
+    st.tri = startRec->tri;
+    unsigned curCost = startRec->cost;  // src: GUESS (medium)
     st.c = curCost;
     st.pos[0] = startRec->unk18;
     st.pos[1] = startRec->unk1C;
@@ -216,16 +216,16 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
             Struct_14120b9c0_triRec* triRec = (Struct_14120b9c0_triRec*)&((clib::BSNavmeshTriangle*)(((BSNavmesh*)nxt.nav)->triangles.data))[(unsigned long long)nxt.tri];  // src: GUESS (medium)
             if (!triRec || (edgeRec && *edgeRec == 1))
                 break;
-            Struct_14120b9c0_flagsPtr* flagsPtr = walkState->unk00;  // src: GUESS (medium)
+            Struct_14120b9c0_flagsPtr* flagsPtr = walkState->flagsPtr;  // src: GUESS (medium)
             if (flagsPtr->unk00) {
-                if (triRec->unk0C & 0x10)
+                if (triRec->triFlags & 0x10)
                     break;
             }
-            if ((!flagsPtr->unk01 && (triRec->unk0C & 0x200)) || (!flagsPtr->unk02 && !(triRec->unk0C & 0x200)))
+            if ((!flagsPtr->unk01 && (triRec->triFlags & 0x200)) || (!flagsPtr->unk02 && !(triRec->triFlags & 0x200)))
                 break;
             if (triRec) {
-                int triFlags = triRec->unk0C;  // src: GUESS (medium)
-                char prevState = walkState->unk24;  // src: GUESS (medium)
+                int triFlags = triRec->triFlags;  // src: GUESS (medium)
+                char prevState = walkState->state;  // src: GUESS (medium)
                 char newState = (triFlags & 0x40) != 0;  // src: GUESS (medium)
                 if (newState != prevState) {
                     float dy = st.pos[1] - walkState->unk14;  // src: GUESS (medium)
@@ -233,7 +233,7 @@ extern "C" long long sub_14120b9c0(Struct_14120b9c0_pathIn* pathIn /* src: GUESS
                     float dz = st.pos[2] - walkState->unk18;  // src: GUESS (medium)
                     float dist = sqrtf(((dy * dy) + (dx * dx)) + (dz * dz));  // src: GUESS (medium)
                     float mult = prevState ? walkState->unk20 : 1.0f;  // src: GUESS (medium)
-                    walkState->unk24 = newState;
+                    walkState->state = newState;
                     walkState->unk1C = (mult * dist) + walkState->unk1C;
                 }
             }

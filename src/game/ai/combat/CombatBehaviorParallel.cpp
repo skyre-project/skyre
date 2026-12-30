@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140870250_unk00) == 0x140, "Struct_140870250_unk00 l
 namespace {
 // Struct_140870250_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870250_tlsData {
-    void* unk00;  // 00
+    void* combat;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870250_tlsData) == 0x8, "Struct_140870250_tlsData layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140870250_combatData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140870250_combatData {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140870250_combatData) == 0x28, "Struct_140870250_combatData layout");
@@ -129,8 +129,8 @@ __int64 CombatBehaviorParallel::Enter() {
     SKD_FN(140870250);
     clib::BSTArray<void>* array /* src: GUESS (medium) */ = (clib::BSTArray<void>*)this;
     Struct_140870250_tlsData* tlsData = (Struct_140870250_tlsData*)((char*)((char**)__readgsqword(0x58))[g_tls_index] + 0x6a0);  // src: GUESS (low)
-    Struct_140870250_combatData* combatData = ((Struct_140870250_unk00*)tlsData->unk00)->unk138;  // src: GUESS (low)
-    int count = combatData->unk20;  // src: GUESS (medium)
+    Struct_140870250_combatData* combatData = ((Struct_140870250_unk00*)tlsData->combat)->unk138;  // src: GUESS (low)
+    int count = combatData->count;  // src: GUESS (medium)
     unsigned capacity = array->capacity;
     unsigned required = (unsigned)count + array->size;  // src: GUESS (medium)
     // splitlocal_fix: retail stack record rsp+0x38..0x48 {functorSlot +0x0, arrayOwner +0x8} as ONE object (were separate locals)
@@ -151,7 +151,7 @@ __int64 CombatBehaviorParallel::Enter() {
         functorSlot = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         arrayOwner = array;
         BSTArrayBase_SetAllocSize(&array->size, &functorSlot, capacity, required, 8);
-        count = combatData->unk20;
+        count = combatData->count;
     }
     i = 0;
     if (count) {
@@ -164,9 +164,9 @@ __int64 CombatBehaviorParallel::Enter() {
             if (slot != 0xFFFFFFFF)
                 ((void**)array->data)[(__int64)slot] = child;
             ++i;
-        } while (i < (unsigned int)combatData->unk20);
+        } while (i < (unsigned int)combatData->count);
     }
-    combat = (Struct_140870250_combat*)tlsData->unk00;
+    combat = (Struct_140870250_combat*)tlsData->combat;
     notifyResult = CombatBehaviorController_AddThreads(combat->unk158, array);  // src: GUESS (low)
     combat->unk150 |= 1u;
     return notifyResult;  // src: GUESS (low)

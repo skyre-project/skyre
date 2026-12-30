@@ -268,7 +268,7 @@ struct Struct_140fc9560_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int state;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc9560_entry) == 0x10, "Struct_140fc9560_entry layout");
 }
@@ -657,9 +657,9 @@ bool BSModelDB::Demand_140fc9560(char* source /* src: GUESS (medium) (normalized
                     unsigned long long eKey = ((unsigned long long)entry->unk04 << 32) | entry->unk00;  // src: GUESS (medium) (entry key)
                     unsigned long long kKey = ((unsigned long long)key->unk04 << 32) | key->unk00;  // src: GUESS (medium) (lookup key)
                     if (eKey == kKey) {
-                        unsigned int state = entry->unk0C;  // src: GUESS (medium) (entry state word)
+                        unsigned int state = entry->state;  // src: GUESS (medium) (entry state word)
                         if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
-                            _InterlockedIncrement((volatile long*)&entry->unk0C);
+                            _InterlockedIncrement((volatile long*)&entry->state);
                             found = (char*)entry;
                             ++table->unk14;
                         }

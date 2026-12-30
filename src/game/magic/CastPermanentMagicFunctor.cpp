@@ -6,8 +6,8 @@ namespace {
 // Struct_1405cffa0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cffa0_entry {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;                // 10
-    unsigned char unk11;                // 11
+    unsigned char primaryByte;                // 10  src: GUESS (low)
+    unsigned char altByte;                // 11  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1405cffa0_entry) == 0x18, "Struct_1405cffa0_entry layout");
@@ -23,10 +23,10 @@ bool CastPermanentMagicFunctor::ShouldCast(MagicItem* apItemToCast /* name src: 
     int vcallResult = apItemToCast->GetSpellType();  // src: GUESS (low)
     int altValue = 0xE;  // src: GUESS (low)
     int primaryValue = 0xE;  // src: GUESS (low)
-    unsigned char primaryByte = entry->unk10;  // src: GUESS (low)
+    unsigned char primaryByte = entry->primaryByte;  // src: GUESS (low)
     if (primaryByte != 0xFF)
         primaryValue = primaryByte;
-    unsigned char altByte = entry->unk11;  // src: GUESS (low)
+    unsigned char altByte = entry->altByte;  // src: GUESS (low)
     if (altByte != 0xFF)
         altValue = altByte;
     if (vcallResult == primaryValue)

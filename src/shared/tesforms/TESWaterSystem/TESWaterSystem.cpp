@@ -195,8 +195,8 @@ struct Struct_14052afb0_d {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // +08
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    float unk18;                        // 18
+    char* waterType;                        // 10  src: GUESS (low)
+    float planeDist;                        // 18  src: GUESS (low)
     unsigned int unk1C;  // +1C
     unsigned char _pad_20[0x8];
     char* unk28;  // 28
@@ -332,7 +332,7 @@ struct Struct_14052dc00_obj {
     unsigned int unk70;                 // 70
     unsigned int unk74;                 // 74
     unsigned char _pad_78[0xA0];
-    void* unk118;  // 118
+    void* helper;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14052dc00_obj) == 0x120, "Struct_14052dc00_obj layout");
 }
@@ -705,7 +705,7 @@ namespace {
 // Struct_1405299b0_v61: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405299b0_v61 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterBits;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405299b0_v61) == 0x30, "Struct_1405299b0_v61 layout");
 }
@@ -864,9 +864,9 @@ namespace {
 // Struct_14052ac30_scatterTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052ac30_scatterTable {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tableCapacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* rehashBuckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14052ac30_scatterTable) == 0x18, "Struct_14052ac30_scatterTable layout");
 }
@@ -1479,8 +1479,8 @@ L136:
             *(unsigned*)&d->unk08 = 0;
             _InterlockedIncrement(&NiRefObject_ms_uiObjects);
             *(void**)d = vtbl_1418e5e70;
-            d->unk10 = (char*)waterType;
-            d->unk18 = planeDist;
+            d->waterType = (char*)waterType;
+            d->planeDist = planeDist;
             *(unsigned*)&d->unk1C = 0;
             *(char*)&((TESWaterDisplacement*)d)->flags = 0;
             d->unk28 = nullptr;
@@ -1860,10 +1860,10 @@ char* TESWaterSystem::CreateWaterObject(unsigned* position /* src: GUESS (high) 
             // create the 0x100-byte helper and store it in obj+0x118 with a refcount
             Helper* h = new Helper;  // src: GUESS (medium)
             helper = (Struct_14052dc00_helper*)h;
-            NiRefObject* oldHelper = (NiRefObject*)obj->unk118;  // src: GUESS (medium)
+            NiRefObject* oldHelper = (NiRefObject*)obj->helper;  // src: GUESS (medium)
             if ((char*)oldHelper != (char*)helper) {
                 if (helper) _InterlockedIncrement((volatile long*)&helper->unk08);
-                obj->unk118 = helper;
+                obj->helper = helper;
                 if (oldHelper && _InterlockedExchangeAdd((volatile long*)&oldHelper->_refCount, -1) == 1)
                     oldHelper->DeleteThis();
             }
@@ -2220,7 +2220,7 @@ void TESWaterSystem::UpdateWaterSystem(NiCullingProcess* cullProc /* src: GUESS 
                                 Struct_1405299b0_v61* ownerInfo = (Struct_1405299b0_v61*)(bodyOwner ? (char*)&bodyOwner->unk20 : nullptr);
                                 uint32_t filterBits = 0;
                                 if (bodyOwner && ownerInfo) {
-                                    filterBits = ownerInfo->unk2C;
+                                    filterBits = ownerInfo->filterBits;
                                 }
                                 rb.filterInfo = filterBits;
 
@@ -2495,11 +2495,11 @@ void TESWaterSystem::UpdateWaterDisplacementSimulation() {
                 } else {
                     unsigned int key = entry->key;  // src: GUESS (low) key for rehash
                     unsigned int nextIdx = ((unsigned int(__fastcall*)(char*, unsigned int*))(*(const NiTMapBase_vtbl**)scatterTable)->KeyToHashIndex)((char*)scatterTable, &key) + 1;  // src: GUESS (low) next bucket index; class: GUESS (confidence: medium) (read, not recorded)
-                    unsigned int tableCap = scatterTable->unk08;  // src: GUESS (medium) bucket count
+                    unsigned int tableCap = scatterTable->tableCapacity;  // src: GUESS (medium) bucket count
                     if (nextIdx >= tableCap) {
                         entry = nullptr;
                     } else {
-                        ScatterNode** rehashBuckets = (ScatterNode**)scatterTable->unk10;  // src: GUESS (medium) bucket array
+                        ScatterNode** rehashBuckets = (ScatterNode**)scatterTable->rehashBuckets;  // src: GUESS (medium) bucket array
                         while (true) {
                             entry = rehashBuckets[nextIdx];
                             if (entry)

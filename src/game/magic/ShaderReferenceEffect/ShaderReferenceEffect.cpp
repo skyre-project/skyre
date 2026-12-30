@@ -207,7 +207,7 @@ namespace {
 // Struct_1405dfee0_resolvedActor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405dfee0_resolvedActor {
     unsigned char _pad_0[0x1F8];
-    Struct_1405dfee0_resolvedData* unk1F8;                       // 1F8
+    Struct_1405dfee0_resolvedData* resolvedData;                       // 1F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405dfee0_resolvedActor) == 0x200, "Struct_1405dfee0_resolvedActor layout");
 }
@@ -279,7 +279,7 @@ namespace {
 // Struct_1405de900_elem2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405de900_elem2 {
     unsigned char _pad_0[0x78];
-    float unk78;                        // 78
+    float finalVal;                        // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1405de900_elem2) == 0x80, "Struct_1405de900_elem2 layout");
@@ -289,7 +289,7 @@ namespace {
 // Struct_1405de900_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405de900_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1405de900_rtti* unk08;       // 08
+    Struct_1405de900_rtti* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405de900_rtti) == 0x10, "Struct_1405de900_rtti layout");
 }
@@ -349,7 +349,7 @@ namespace {
 struct Struct_1405de900_root {
     unsigned long long unk00;           // 00
     unsigned char _pad_8[0x128];
-    float unk130;                       // 130
+    float scale;                       // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_1405de900_root) == 0x138, "Struct_1405de900_root layout");
@@ -370,8 +370,8 @@ static_assert(sizeof(Struct_1405df880_attachedRef) == 0x30, "Struct_1405df880_at
 namespace {
 // Struct_1405e07b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e07b0_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* slotShader;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405e07b0_cur) == 0x10, "Struct_1405e07b0_cur layout");
 }
@@ -1138,10 +1138,10 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
                     if (root) {
                         Struct_1405de900_rtti* rtti = (Struct_1405de900_rtti*)((NiObject*)root)->GetRTTI();
                         while (rtti && (char*)rtti != BSFadeNode_ms_RTTI) {
-                            rtti = rtti->unk08;
+                            rtti = rtti->next;
                         }
                         if (rtti) {
-                            rawScale = root->unk130;
+                            rawScale = root->scale;
                         } else {
                             rawScale = actor->GetAlpha();
                         }
@@ -1237,7 +1237,7 @@ unsigned int ShaderReferenceEffect::Update_1405de900(float dt /* src: GUESS (med
                             NiAVObject* sub = elem->AsNode();
                             BSShaderUtil_SetMaterialAlpha((char*)sub, this->addonAlpha, 0);
                             Struct_1405de900_elem2* elem2 = (Struct_1405de900_elem2*)((char**)this->addonObjects.data)[(size_t)idx];
-                            elem2->unk78 = finalVal;
+                            elem2->finalVal = finalVal;
                             ++idx;
                         } while (idx < this->addonObjects.size);
                     }
@@ -1613,7 +1613,7 @@ bool ShaderReferenceEffect::GetStackableMatch(BSTempEffect* effect /* src: GUESS
   if (resolvedRef && resolvedRef->unk1A == 0x3e)
     resolvedActor = (Struct_1405dfee0_resolvedActor*)resolvedRef;
   if (resolvedActor)
-    resolvedData = resolvedActor->unk1F8;
+    resolvedData = resolvedActor->resolvedData;
   if (resolvedData)
     result = (resolvedData->unk108 & 0x20000000) == 0;
   return result;
@@ -1812,11 +1812,11 @@ void ShaderReferenceEffect::StartParticleShaders() {
                             _InterlockedIncrement((volatile long*)&slotShader->unk08);
                         }
                         Struct_1405e07b0_cur* slot = &((Struct_1405e07b0_cur*)self->particleShaders.data)[idx];
-                        slot->unk00 = slotShader;
+                        slot->slotShader = slotShader;
                         if (slotShader) {
                             _InterlockedIncrement((volatile long*)&slotShader->unk08);
                         }
-                        slot->unk08 = nullptr;
+                        slot->next = nullptr;
                         ReleaseRef((char*)slotShader);
                     }
                     ReleaseRef(pendingShader);
@@ -1908,16 +1908,16 @@ void ShaderReferenceEffect::StartParticleShaders() {
                 }
 
                 while (cur) {
-                    if (!cur->unk08 && !cur->unk00) {
+                    if (!cur->next && !cur->slotShader) {
                         break;
                     }
                     char* loaded = nullptr;
                     uint32_t loadArgs[3] = { 0, 3, 0x01010001 };
-                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->unk00;
+                    Struct_1405def30_effectShaderData* entry = (Struct_1405def30_effectShaderData*)cur->slotShader;
                     if (BSModelDB_Demand_c8fe0((char*)entry->unk08, &loaded, loadArgs) == 0) {
                         char* held = loaded;
                         loaded = nullptr;
-                        int w = *(signed char*)cur->unk00;
+                        int w = *(signed char*)cur->slotShader;
                         if (table.count < 20) {
                             table.totalWeight += w;
                             table.weights[table.count] = w;
@@ -1944,7 +1944,7 @@ void ShaderReferenceEffect::StartParticleShaders() {
                         }
                     }
                     Struct_140152b50* toFree = (Struct_140152b50*)loaded;
-                    cur = (Struct_1405e07b0_cur*)cur->unk08;
+                    cur = (Struct_1405e07b0_cur*)cur->next;
                     BSModelDB_ReleaseEntry((char*)toFree);
                 }
 
@@ -2070,7 +2070,7 @@ BSParticleShaderObjectEmitter* ShaderReferenceEffect::CreateEmitter(BSShaderProp
                     goto label_30;
                 }
                 Struct_1405dfee0_resolvedActor* typed = (Struct_1405dfee0_resolvedActor*)((refObj->formType == 0x3e) ? (char*)refObj : nullptr); // src: GUESS (low) typed ref candidate
-                Struct_1405e1440_shaderObj* shaderObj = (Struct_1405e1440_shaderObj*)(typed ? typed->unk1F8 : nullptr); // src: GUESS (low) shader object at +0x1f8
+                Struct_1405e1440_shaderObj* shaderObj = (Struct_1405e1440_shaderObj*)(typed ? typed->resolvedData : nullptr); // src: GUESS (low) shader object at +0x1f8
                 if (!shaderObj) {
                     goto label_35;
                 }

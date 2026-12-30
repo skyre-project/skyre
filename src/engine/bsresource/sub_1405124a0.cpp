@@ -10,7 +10,7 @@ namespace {
 // Struct_1405124a0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405124a0_item {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* nextItem;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405124a0_item) == 0x20, "Struct_1405124a0_item layout");
 }
@@ -113,8 +113,8 @@ extern "C" void sub_1405124a0(Struct_1405124a0_queue* queue /* src: GUESS (mediu
         SortLinkedListByKey_12330(slot, &list, unused3);
         Struct_1405124a0_item* item = list;  // src: GUESS (medium) current item being dispatched
         while (item) {
-            Struct_1405124a0_item* nextItem = (Struct_1405124a0_item*)item->unk18;
-            item->unk18 = 0;
+            Struct_1405124a0_item* nextItem = (Struct_1405124a0_item*)item->nextItem;
+            item->nextItem = 0;
             BSResource_ReleaseQueueEntryRef(dispatcher->unk00, item);
             LoadNotifyTarget_1405124a0* target = (LoadNotifyTarget_1405124a0*)dispatcher->unk08;
             if (target)

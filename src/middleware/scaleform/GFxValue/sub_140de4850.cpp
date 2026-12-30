@@ -26,7 +26,7 @@ struct Struct_140de4850_a1 {
     unsigned char unk48;  // 48
     unsigned char _pad_49[0x1];
     unsigned short unk4A;               // 4A
-    unsigned short unk4C;               // 4C
+    unsigned short dist;               // 4C  src: GUESS (low)
     unsigned char _pad_4E[0x2];
     unsigned int unk50;                 // 50
     float unk54;                        // 54
@@ -64,7 +64,7 @@ extern "C" char sub_140de4850(Struct_140de4850_a1* filterBase /* src: GUESS (med
 
     if (strcmp(prop, "angle") == 0) {
         filterBase->unk4A = (int16_t)(10 * GASValue_ToInt32((Val*)valueArg, (char*)env));
-        float dist = (float)(int16_t)filterBase->unk4C;
+        float dist = (float)(int16_t)filterBase->dist;
         float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);
@@ -81,8 +81,8 @@ extern "C" char sub_140de4850(Struct_140de4850_a1* filterBase /* src: GUESS (med
         return 1;
     }
     if (strcmp(prop, "distance") == 0) {
-        filterBase->unk4C = (int16_t)(20 * GASValue_ToInt32((Val*)valueArg, (char*)env));
-        float dist = (float)(int16_t)filterBase->unk4C;
+        filterBase->dist = (int16_t)(20 * GASValue_ToInt32((Val*)valueArg, (char*)env));
+        float dist = (float)(int16_t)filterBase->dist;
         float rad = ((float)(int16_t)filterBase->unk4A * 3.1415927f) / 1800.0f;
         float c = cosf(rad);
         float s = sinf(rad);

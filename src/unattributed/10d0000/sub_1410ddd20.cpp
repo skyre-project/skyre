@@ -21,7 +21,7 @@ namespace {
 // Struct_1410ddd20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ddd20_owner {
     unsigned char _pad_0[0x430];
-    Struct_1410ddd20_subsystem* unk430;  // 430
+    Struct_1410ddd20_subsystem* subsystem;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ddd20_owner) == 0x438, "Struct_1410ddd20_owner layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_1410ddd20(Opaque_1410ddd20_caller* caller /* src: GUESS
     else
         owner = 0;
     if (owner) {
-        Struct_1410ddd20_subsystem* subsystem = owner->unk430;  // src: GUESS (low)
+        Struct_1410ddd20_subsystem* subsystem = owner->subsystem;  // src: GUESS (low)
         if (subsystem) {
             // Object types 0xE/0xF (masked flags) select the subsystem's target slot.
             if ((((chainNode->unk4C & 0x7F) - 0xE) & 0xFFFFFFFDu) == 0)

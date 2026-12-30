@@ -18,7 +18,7 @@ namespace {
 struct Struct_1408b0010_self {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk08;                 // 08
+    unsigned int slotResult;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0010_self) == 0xC, "Struct_1408b0010_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" void sub_1408b0010(Struct_1408b0010_self* self /* src: GUESS (medium)
     char* tls = (char*)__readgsqword(0x58);  // src: GUESS (high) thread-local base from GS:[0x58]
     Struct_1408b0010_ownerSlot* ownerSlot = (Struct_1408b0010_ownerSlot*)(*(char**)(tls + (unsigned long long)g_tls_index * 8) + 0x6a0);  // src: GUESS (medium) slot holding owner pointer
     unsigned int slotResult = WeightedRandomChildSelector_SelectChild(&self->unk04, (CombatBehaviorTreeNode*)ownerSlot->unk00->unk138);  // src: GUESS (medium) lookup result
-    self->unk08 = slotResult;
+    self->slotResult = slotResult;
     Opaque_1408b0010_owner* owner = (Opaque_1408b0010_owner*)ownerSlot->unk00;  // src: GUESS (medium) object the slot points to
     if (slotResult != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend(owner, (char*)(unsigned long long)slotResult);

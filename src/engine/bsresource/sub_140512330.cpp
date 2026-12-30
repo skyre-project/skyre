@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140512330_cur) == 0x20, "Struct_140512330_cur layout
 namespace {
 // Struct_140512330_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512330_listHead {
-    void* unk00;  // 00
+    void* mergedHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512330_listHead) == 0x8, "Struct_140512330_listHead layout");
 }
@@ -72,7 +72,7 @@ extern "C" void* sub_140512330(long long sentinel /* src: GUESS (low) */, Struct
     unsigned long long keyLeft;  // src: GUESS (medium)
     unsigned long long keyRight;  // src: GUESS (medium)
 
-    cur = (Struct_140512330_cur*)listHead->unk00;
+    cur = (Struct_140512330_cur*)listHead->mergedHead;
     if (!cur)
         return &sentinel;
     runWidth = 1;
@@ -125,6 +125,6 @@ extern "C" void* sub_140512330(long long sentinel /* src: GUESS (low) */, Struct
         }
         break;
     }
-    listHead->unk00 = mergedHead;
+    listHead->mergedHead = mergedHead;
     return mergedHead;  // src: GUESS (low)
 }

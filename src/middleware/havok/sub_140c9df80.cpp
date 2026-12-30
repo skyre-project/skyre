@@ -181,7 +181,7 @@ static_assert(sizeof(Struct_140c9df80_e) == 0x18, "Struct_140c9df80_e layout");
 namespace {
 // Struct_140c9df80_sector: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c9df80_sector {
-    int unk00;  // 00
+    int used;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x1FC];
     unsigned char unk200[0x8];  // 200  src: SHAPE (embedded object: address only)
 };
@@ -777,7 +777,7 @@ check:
         }
         inTemp = false;
     }
-    sector->unk00 = used;
+    sector->used = used;
     if (writeIdx >= readIdx64) {
         // the write cursor caught up with unread sectors: open a slot
         int size = a1->size;
@@ -835,7 +835,7 @@ finish: {
     } else {
         total = (int)(unsigned long long)out - (int)(unsigned long long)sector - 0x10;
     }
-    sector->unk00 = total;
+    sector->used = total;
 
     long long idx = outCount;
     int cap = a1->cap & 0x3FFFFFFF;

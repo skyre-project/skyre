@@ -10,7 +10,7 @@ namespace {
 // Struct_1403cd740_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cd740_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403cd740_list) == 0x10, "Struct_1403cd740_list layout");
 }
@@ -30,17 +30,17 @@ struct Node {
 }  // namespace
 
 extern "C" void sub_1403cd740(Struct_1403cd740_list* list /* src: GUESS (medium) */, Opaque_1403cd740_callback* callback /* src: GUESS (medium) */, long long callbackArg /* src: GUESS (medium) */) throw(...) {
-    Node* cur = (Node*)list->unk08;  // src: GUESS (medium)
+    Node* cur = (Node*)list->next;  // src: GUESS (medium)
     if (cur) {
         do {
             Node* next = cur->next;
             cur->next = 0;
             if (callback) {
-                ((void (*)(void*, long long))callback)(list->unk08, callbackArg);
+                ((void (*)(void*, long long))callback)(list->next, callbackArg);
             } else {
-                delete (Node*)list->unk08;
+                delete (Node*)list->next;
             }
-            list->unk08 = next;
+            list->next = next;
             cur = next;
         } while (cur);
         list->unk00 = 0;

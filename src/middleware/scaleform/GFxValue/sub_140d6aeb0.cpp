@@ -34,12 +34,12 @@ static_assert(sizeof(Struct_140d6aeb0_c) == 0x14, "Struct_140d6aeb0_c layout");
 namespace {
 // Struct_140d6aeb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6aeb0_a1 {
-    long long unk00;                    // 00
+    long long arrayInterface;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long environment;                    // 10  src: GUESS (low)
+    long long log;                    // 18  src: GUESS (low)
     long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long size;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
 };
 static_assert(sizeof(Struct_140d6aeb0_a1) == 0x38, "Struct_140d6aeb0_a1 layout");
@@ -49,7 +49,7 @@ namespace {
 // Struct_140d6aeb0_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6aeb0_a4 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6aeb0_a4) == 0x10, "Struct_140d6aeb0_a4 layout");
 }
@@ -57,7 +57,7 @@ static_assert(sizeof(Struct_140d6aeb0_a4) == 0x10, "Struct_140d6aeb0_a4 layout")
 namespace {
 // Struct_140d6aeb0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d6aeb0_dst {
-    long long unk00;                    // 00
+    long long arrayInterface;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
@@ -93,16 +93,16 @@ extern "C" long long* sub_140d6aeb0(
     Struct_140d6aeb0_a4* options /* src: GUESS (low) */,
     long long environment /* src: GUESS (low) */,
     long long log /* src: GUESS (low) */) {
-    self->unk00 = arrayInterface;
+    self->arrayInterface = arrayInterface;
     self->unk08 = a3;
-    self->unk10 = environment;
-    self->unk18 = log;
+    self->environment = environment;
+    self->log = log;
     self->unk20 = 0;
-    self->unk28 = 0;
+    self->size = 0;
     self->unk30 = 0;
 
-    unsigned long long count = options->unk08;
-    unsigned long long oldSize = self->unk28;
+    unsigned long long count = options->count;
+    unsigned long long oldSize = self->size;
     GArrayData_GASArraySortFunctor_Resize(&self->unk20, &self->unk20, count);
 
     if (count > oldSize) {
@@ -120,7 +120,7 @@ extern "C" long long* sub_140d6aeb0(
     }
 
     unsigned int i = 0;
-    if ((unsigned long long)self->unk28 > 0) {
+    if ((unsigned long long)self->size > 0) {
         unsigned long long idx = 0;
         do {
             Struct_140d6aeb0_dst* dst = &((Struct_140d6aeb0_dst*)self->unk20)[idx];
@@ -135,7 +135,7 @@ extern "C" long long* sub_140d6aeb0(
             tmp.f28 = environment;
             tmp.f30 = log;
 
-            dst->unk00 = arrayInterface;
+            dst->arrayInterface = arrayInterface;
             dst->unk08 = tmp.f8;
             GASFunctionRefBase_Assign(&dst->unk10, (long long*)&tmp.p10);
             dst->unk28 = tmp.f28;
@@ -166,7 +166,7 @@ extern "C" long long* sub_140d6aeb0(
             }
             ++i;
             idx = i;
-        } while (idx < (unsigned long long)self->unk28);
+        } while (idx < (unsigned long long)self->size);
     }
 
     return (long long*)self;

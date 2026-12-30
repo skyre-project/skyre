@@ -32,7 +32,7 @@ namespace {
 struct Struct_1409c94f0_table {
     Struct_1409c94f0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409c94f0_table) == 0x18, "Struct_1409c94f0_table layout");
@@ -84,7 +84,7 @@ bool writeRec(char* s /* src: GUESS (medium) */, char* rec /* src: GUESS (medium
 }
 
 extern "C" unsigned char sub_1409c94f0(Struct_1409c94f0_table* table /* src: GUESS (medium) */, Struct_1409c94f0_status* status /* src: GUESS (medium) */) {
-    unsigned int count = table->unk10;  // src: GUESS (high)
+    unsigned int count = table->count;  // src: GUESS (high)
     if (count) {
         char* end = (char*)(table->unk00)[(unsigned long long)count].unk00;  // src: GUESS (medium)
         char* rec = (char*)table->unk00;  // src: GUESS (medium)

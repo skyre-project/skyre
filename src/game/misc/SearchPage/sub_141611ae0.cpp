@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_141611ae0_self) == 0x70, "Struct_141611ae0_self layo
 namespace {
 // Struct_141611ae0_strBuf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611ae0_strBuf {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -36,10 +36,10 @@ extern "C" char sub_141611ae0(Struct_141611ae0_self* self /* src: GUESS (high) *
     SendMarketplaceEvent(0x17);
     Struct_141611ae0_strBuf* strBuf = (Struct_141611ae0_strBuf*)&self->unk68;  // src: GUESS (medium) std::string at 0x68, kept as raw bytes (not in header)
     strBuf->unk30 = 0;
-    unsigned long long capacity = strBuf->unk18;  // src: GUESS (medium)
+    unsigned long long capacity = strBuf->capacity;  // src: GUESS (medium)
     strBuf->unk10 = 0;
     if (capacity >= 0x10)
-        strBuf = (Struct_141611ae0_strBuf*)strBuf->unk00;  // heap buffer used when capacity exceeds small-string size
+        strBuf = (Struct_141611ae0_strBuf*)strBuf->next;  // heap buffer used when capacity exceeds small-string size
     *(char*)strBuf = 0;
     Opaque_141611ae0_r8Arg* r8Arg;  // src: GUESS (low) uninitialised register argument
     Opaque_141611ae0_r9Arg* r9Arg;  // src: GUESS (low) uninitialised register argument

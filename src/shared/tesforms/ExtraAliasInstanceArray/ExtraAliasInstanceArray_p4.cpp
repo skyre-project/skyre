@@ -17,7 +17,7 @@ namespace {
 struct Struct_140187650_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long flags;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140187650_node) == 0x18, "Struct_140187650_node layout");
 }
@@ -40,11 +40,11 @@ void ExtraAliasInstanceArray::AddAlias(TESQuest* data /* src: GUESS (low) */, BG
     if (node != 0) {
         node->unk00 = 0;
         node->unk08 = 0;
-        node->unk10 = 0;
+        node->flags = 0;
     }
     node->unk08 = (long long)extra;
     node->unk00 = (long long)data;
-    node->unk10 = flags;
+    node->flags = flags;
 
     BSReadWriteLock_LockForWrite(&this->lock);
 

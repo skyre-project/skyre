@@ -20,7 +20,7 @@ struct Struct_1405f34d0_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08
-    int unk18;                          // 18
+    int flags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     void* unk28;                        // 28
     int unk30;                          // 30
@@ -41,7 +41,7 @@ extern "C" void* sub_1405f34d0(Struct_1405f34d0_self* self /* src: GUESS (high) 
         name_slot->unk00 = 0;
         name_slot->unk08 = 0;
         BSString_Set_0d710(name_slot, src, 0);  // BSString::Set(slot, src, reserve=0)
-        self->unk18 = flags;
+        self->flags = flags;
         self->unk28 = 0;
         self->unk30 = 0;
         BSPlatform_BSUserContent_ctor_84ba0(&self->unk38, arg);  // sub-object at +0x38

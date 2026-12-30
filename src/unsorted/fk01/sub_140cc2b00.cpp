@@ -21,7 +21,7 @@ namespace {
 // Struct_140cc2b00_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc2b00_curEnd {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc2b00_curEnd) == 0xC, "Struct_140cc2b00_curEnd layout");
 }
@@ -32,9 +32,9 @@ struct Opaque_140cc2b00_shapeA;
 namespace {
 // Struct_140cc2b00_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc2b00_a1 {
-    void* unk00;  // 00
+    void* shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* xfA;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc2b00_a1) == 0x18, "Struct_140cc2b00_a1 layout");
 }
@@ -46,7 +46,7 @@ struct Struct_140cc2b00_sB {
     unsigned char _pad_8[0x10];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radiusB;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140cc2b00_sB) == 0x28, "Struct_140cc2b00_sB layout");
@@ -133,9 +133,9 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
     ContactEvent evt;
     GskWork work;
 
-    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)pairCtx->unk00;
+    Opaque_140cc2b00_shapeA* shapeA = (Opaque_140cc2b00_shapeA*)pairCtx->shapeA;
     __m128* shapeB = bodies[0];
-    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)pairCtx->unk10, bodies[2]);
+    hkTransform_setMulInverseMul_a4460(bToA, (const __m128*)pairCtx->xfA, bodies[2]);
 
     if (shapeB[1].m128_i32[2] == 3) {
         hkpGskCache_initTriangle((char*)&cache, (long long*)shapeA, shapeB, bToA);
@@ -143,7 +143,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
         hkpGskCache_init((char*)&cache, (__int64*)shapeA, (__int64*)shapeB, bToA);
     }
 
-    hkpConvexShape* sA = (hkpConvexShape*)pairCtx->unk00;
+    hkpConvexShape* sA = (hkpConvexShape*)pairCtx->shapeA;
     Struct_140cc2b00_sB* sB = (Struct_140cc2b00_sB*)bodies[0];
     uint8_t dA = cache.dimA;
     uint8_t dB = cache.dimB;
@@ -162,14 +162,14 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
 
     if (!hkpGsk_getClosestFeature(&work.dimA, sA, sB, bToA, &sepAxis)) {
         GetClosestPoint(&work.dimA, &sepAxis, &gskOut);
-        hkVector4_setRotatedDir(worldNorm, (const __m128*)pairCtx->unk10, &gskOut);
+        hkVector4_setRotatedDir(worldNorm, (const __m128*)pairCtx->xfA, &gskOut);
 
         __m128 distVec = _mm_set_ss(gskOut.distance);
         __m128 norm0 = worldNorm[0];
         worldNorm[1] = norm0;
 
         float radiusA = sA->radius;
-        float radiusB = sB->unk20;
+        float radiusB = sB->radiusB;
         distVec = _mm_sub_ss(distVec, _mm_set_ss(radiusA));
         distVec = _mm_sub_ss(distVec, _mm_set_ss(radiusB));
         float pen = _mm_cvtss_f32(distVec);
@@ -209,7 +209,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
                     pB = localPos;
                 }
                 __m128* xfB = bodies[2];
-                const __m128* xfA = (const __m128*)pairCtx->unk10;
+                const __m128* xfA = (const __m128*)pairCtx->xfA;
                 __m128 normTmp = norm0;
                 __m128 wPos = _mm_add_ps(
                     _mm_add_ps(
@@ -263,7 +263,7 @@ extern "C" uint64_t* sub_140cc2b00(Struct_140cc2b00_a1* pairCtx /* src: GUESS (l
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsPtr->unk08 = (uint64_t)curEnd + 0x10;
         return (uint64_t*)tsc;
     }

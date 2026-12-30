@@ -25,11 +25,11 @@ namespace {
 struct Struct_1410dd570_slot {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10
-    void* unk20;                        // 20
+    void* rootA;                        // 20  src: GUESS (low)
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
     void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int valB;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1410dd570_slot) == 0x40, "Struct_1410dd570_slot layout");
@@ -211,10 +211,10 @@ void bhkCharacterPointCollector::addCdPoint(void* contact__p) {
             this->hits.size = size + 1;
             *(__m128*)slot = vecA;
             (*(__m128*)&slot->unk10) = vecB;
-            slot->unk20 = rootA;
+            slot->rootA = rootA;
             slot->unk28 = mode;
             slot->unk30 = rootB2;
-            slot->unk38 = valB;
+            slot->valB = valB;
         }
 
     after_push:

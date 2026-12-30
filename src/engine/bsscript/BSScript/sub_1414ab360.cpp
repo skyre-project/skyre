@@ -57,7 +57,7 @@ namespace {
 // Struct_1414ab360_st2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab360_st2 {
     unsigned char _pad_0[0x8];
-    Struct_1414ab360_nextArr* unk08;  // 08
+    Struct_1414ab360_nextArr* nextArr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     Struct_1414ab360_block* unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -102,7 +102,7 @@ L6:
             cur = (char**)block->unk100;
         nextArr = nullptr;
     } else {
-        nextArr = chainState->unk08;
+        nextArr = chainState->nextArr;
         cur = nullptr;
         block = chainState->unk18;
         if (nextArr)

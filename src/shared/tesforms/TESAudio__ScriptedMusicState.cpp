@@ -56,7 +56,7 @@ namespace {
 struct Struct_1405ea0c0_entryArr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* values;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ea0c0_entryArr) == 0x10, "Struct_1405ea0c0_entryArr layout");
 }
@@ -86,9 +86,9 @@ void TESAudio__ScriptedMusicState::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS
         size_t off = 0;  // src: GUESS (medium) byte offset into the entry storage
         u64 rem = count;  // src: GUESS (high) loop counter
         do {
-            char* values = (char*)&entryArr->unk08;  // src: GUESS (low) inline storage when flag is non-negative
+            char* values = (char*)&entryArr->values;  // src: GUESS (low) inline storage when flag is non-negative
             if (entryArr->unk00 >= 0) {
-                values = (char*)entryArr->unk08;  // heap pointer used when flag is negative
+                values = (char*)entryArr->values;  // heap pointer used when flag is negative
             }
             buf->WriteTag3(*(unsigned long long*)(values + off));
             off += 8;

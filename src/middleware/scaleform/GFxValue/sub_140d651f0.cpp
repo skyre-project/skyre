@@ -18,7 +18,7 @@ namespace {
 // Struct_140d651f0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d651f0_v9 {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int currentFrame;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d651f0_v9) == 0x2C, "Struct_140d651f0_v9 layout");
 }
@@ -48,7 +48,7 @@ extern "C" long long sub_140d651f0(GFxSprite* self, GFxCharPosInfo* position, GA
         Struct_140d651f0_v9* character = (Struct_140d651f0_v9*)(*(long long (**)(void*, void*, int*, void*))(*(char**)createInfo[0] + 0x48))(
             (void*)createInfo[0], self, &rid, (void*)createInfo[1]);
         GFxSprite_ReplaceDisplayObject_652c0(self, position, character, name);
-        character->unk28 = self->CurrentFrame;
+        character->currentFrame = self->CurrentFrame;
         return GRefCountNTSImpl_Release(character);
     } else {
         unsigned short characterId = *(int*)&position->CharacterId;

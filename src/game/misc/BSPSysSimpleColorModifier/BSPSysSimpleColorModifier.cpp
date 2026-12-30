@@ -23,7 +23,7 @@ namespace {
 // Struct_14157d6e0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157d6e0_listNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157d6e0_listNode) == 0x10, "Struct_14157d6e0_listNode layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_14157d790_sub_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157d790_sub_obj {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* carr;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157d790_sub_obj) == 0x120, "Struct_14157d790_sub_obj layout");
 }
@@ -393,7 +393,7 @@ void BSPSysSimpleColorModifier::UpdateTargetDataLink(NiParticleSystem* apTarget 
         // list head comes from the particle data's vtbl[2] accessor; a null head means not found
         if (particleData && (listNode = (Struct_14157d6e0_listNode*)particleData->GetRTTI()) != 0) {
             while ((char*)listNode != NiMeshPSysData_ms_RTTI) {
-                listNode = (Struct_14157d6e0_listNode*)listNode->unk08;
+                listNode = (Struct_14157d6e0_listNode*)listNode->next;
                 if (!listNode)
                     goto L6;
             }
@@ -529,7 +529,7 @@ void BSPSysSimpleColorModifier::EnsureUniqueMaterials(u64 dummy_visitor) {
     uint16_t count3 = ((Struct_14157d790_rootNode*)rootNode)->unk7C;
     for (uint16_t m = 0; m < count3; ++m) {
         Struct_14157d790_sub_obj* sub_obj = (Struct_14157d790_sub_obj*)((Struct_14157d790_rootNode*)rootNode)->unkA8;
-        NodeItem** carr = (NodeItem**)sub_obj->unk118;
+        NodeItem** carr = (NodeItem**)sub_obj->carr;
         ProcessSubNode(carr[m], &dummy_visitor);
     }
 }

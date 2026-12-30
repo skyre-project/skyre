@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140dc57e0_focusObj) == 0xC, "Struct_140dc57e0_focusO
 namespace {
 // Struct_140dc57e0_strNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc57e0_strNode {
-    void* unk00;  // 00
+    void* keyStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -163,7 +163,7 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
     GASValue_ToStringImpl(keyArgument, (long long*)&strNode, ctx, -1, 0);
 
     uint8_t shiftFlag = 0;
-    const char* s = (const char*)strNode->unk00;
+    const char* s = (const char*)strNode->keyStr;
     uint16_t keyCode;
 
     if (strcmp(s, "up") == 0) {
@@ -215,7 +215,7 @@ extern "C" void sub_140dc57e0(GASFnCall* call /* src: GUESS (low) */) {
             GRefCountNTSImpl_Release(fi.p8);
     } else {
         if (GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env)) {
-            const char* keyStr = (const char*)strNode->unk00;
+            const char* keyStr = (const char*)strNode->keyStr;
             Struct_140dc57e0_log* log = (Struct_140dc57e0_log*)GASEnvironment_GetLog((char*)(Struct_140d192f0*)call->Env);
             GFxLogBase_GFxLog_LogWarning((__int64)&log->unk18, "moveFocus: invalid string id for key: '%s'\n", keyStr);
         }

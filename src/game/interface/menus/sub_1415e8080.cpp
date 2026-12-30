@@ -43,8 +43,8 @@ struct Struct_1415e8080_im {
     unsigned char _pad_8[0x4];
     float unk0C;                        // 0C
     float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float imageRight;                        // 14  src: GUESS (low)
+    float imageBottom;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e8080_im) == 0x20, "Struct_1415e8080_im layout");
@@ -54,13 +54,13 @@ namespace {
 // Struct_1415e8080_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e8080_self {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float leftEdge;                        // 0C  src: GUESS (low)
+    float topEdge;                        // 10  src: GUESS (low)
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x8C];
     void* unkA8;                        // A8
-    void* unkB0;                        // B0
+    void* img;                        // B0  src: GUESS (low)
     unsigned char _pad_B8[0x10];
     unsigned char unkC8[0x40];          // C8
     unsigned char unk108[0x1];          // 108 only its address is used: extent unknown
@@ -134,8 +134,8 @@ __forceinline void DestroyFunctor(char* f) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) */, long long panelBounds /* src: GUESS (medium) */, long long labelText /* src: GUESS (medium) */, Opaque_1415e8080_a4* yesHandler /* src: GUESS (medium) */, Opaque_1415e8080_a5* noHandler /* src: GUESS (medium) */) {
     UI_panel_Init((char*)self, panelBounds);
-    float leftEdge = self->unk0C;  // src: GUESS (low)
-    float topEdge = self->unk10;  // src: GUESS (low)
+    float leftEdge = self->leftEdge;  // src: GUESS (low)
+    float topEdge = self->topEdge;  // src: GUESS (low)
     float negLeft = -leftEdge;  // src: GUESS (low)
     float negTop = -topEdge;  // src: GUESS (low)
     float leftInset = negLeft + leftEdge;  // src: GUESS (low)
@@ -182,7 +182,7 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     mem = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xB8, 0, 0);
     char* img = mem ? UI_image2_ctor(mem) : 0;  // src: GUESS (medium)
-    self->unkB0 = img;
+    self->img = img;
     UIImageTextureSlot* key = 0;  // src: GUESS (medium) [retyped key -> UIImageTextureSlot: GUESS (confidence: low), read off the code]
     for (UIMenuListNode* n = (UIMenuListNode*)g_pListNode_2; n; n = n->next) {  // src: GUESS (medium)
         if (n->id == 5) {
@@ -192,10 +192,10 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     }
     UI_image2_SetTexture(img, key);
 
-    Struct_1415e8080_im* im = (Struct_1415e8080_im*)self->unkB0;  // src: GUESS (medium)
+    Struct_1415e8080_im* im = (Struct_1415e8080_im*)self->img;  // src: GUESS (medium)
     float t = im->unk10;  // src: GUESS (low)
     float nt = -t;  // src: GUESS (low)
-    float h = nt + im->unk18;  // src: GUESS (low)
+    float h = nt + im->imageBottom;  // src: GUESS (low)
     float imageBaseY = bottomInset - 360.0f;  // src: GUESS (low)
     float y = (nt + t) + imageBaseY;  // src: GUESS (low)
     float imageRight = rightInset - 80.0f;  // src: GUESS (low)
@@ -207,12 +207,12 @@ extern "C" void sub_1415e8080(Struct_1415e8080_self* self /* src: GUESS (high) *
     if (im->unk00 == (void*)UI_image2_vftable) {
         im->unk0C = 80.0f;
         im->unk10 = y;
-        im->unk14 = imageRight;
-        im->unk18 = imageBottom;
+        im->imageRight = imageRight;
+        im->imageBottom = imageBottom;
     } else {
         ((void (*)(char*, float*))(((void**)im->unk00))[8])((char*)im, rect);
     }
-    AppendChild((char*)self, (char*)self->unkB0);
+    AppendChild((char*)self, (char*)self->img);
 
     Closure cl;  // src: GUESS (medium)
     cl.vt = std_DialogYesNo_Ptr_void_vftable;

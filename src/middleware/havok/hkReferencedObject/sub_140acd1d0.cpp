@@ -24,7 +24,7 @@ namespace {
 // Struct_140acd1d0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140acd1d0_e {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
@@ -93,7 +93,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     if ((char*)e < t->end) {
         e->unk00 = str_LthkbBehaviorGraphGenerate;
         e->unk10 = str_StpreGenerate;
-        e->unk08 = __rdtsc();
+        e->tsc = __rdtsc();
         t->cur = (char*)&e->unk18;
     }
     Frame f;
@@ -161,7 +161,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
         e->unk00 = str_StgenerateInternal;
-        e->unk08 = __rdtsc();
+        e->tsc = __rdtsc();
         t->cur = (char*)&e->unk10;
     }
     hkbBehaviorGraph_generateInternal(graph, &f, t);
@@ -170,7 +170,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
     e = (Struct_140acd1d0_e*)t->cur;
     if ((char*)e < t->end) {
         e->unk00 = str_StpostGenerate;
-        e->unk08 = __rdtsc();
+        e->tsc = __rdtsc();
         t->cur = (char*)&e->unk10;
     }
     sub_140acdd80((char*)graph, &f, t);
@@ -182,7 +182,7 @@ extern "C" long long sub_140acd1d0(hkbBehaviorGraph* graph /* src: GUESS (low) *
         e->unk00 = str_lt;
         unsigned long long tsc = __rdtsc();
         hi = (tsc >> 32) << 32;
-        e->unk08 = tsc;
+        e->tsc = tsc;
         t->cur = (char*)&e->unk10;
     }
     return hkLocalArray_void_dtor_d1920(&f, hi, t);

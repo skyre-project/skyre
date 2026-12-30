@@ -10,7 +10,7 @@ namespace {
 // Struct_140b23790_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b23790_a4 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -66,7 +66,7 @@ extern "C" void sub_140b23790(__m128* pose /* src: GUESS (medium) */, float* sum
         return;
     }
 
-    int count = object->unk08;
+    int count = object->count;
     if (count <= 0)
         return;
     int offset = 0;

@@ -11,7 +11,7 @@ struct Struct_1412761d0_a1 {
     unsigned char _pad_0[0x138];
     void* unk138;  // 138
     unsigned char _pad_140[0x8];
-    unsigned int unk148;  // 148
+    unsigned int count;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_1412761d0_a1) == 0x150, "Struct_1412761d0_a1 layout");
@@ -67,11 +67,11 @@ struct FunctorScope : IAllocatorFunctor {
 
 extern "C" Rec* sub_1412761d0(Struct_1412761d0_a1* source /* src: GUESS (medium) */, Struct_1412761d0_a2* dest /* src: GUESS (medium) */) {
     Rec* cur = nullptr;
-    if (source->unk148 != 0)
+    if (source->count != 0)
         cur = (Rec*)source->unk138;
 
     while (true) {
-        uint32_t count = source->unk148;
+        uint32_t count = source->count;
         Rec* end = count ? ((Rec*)source->unk138 + count) : nullptr;
         if (cur == end)
             return end;

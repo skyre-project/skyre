@@ -94,7 +94,7 @@ namespace {
 // Struct_140d97610_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d97610_a2 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d97610_a2) == 0x10, "Struct_140d97610_a2 layout");
 }
@@ -103,7 +103,7 @@ namespace {
 // Struct_140d97610_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d97610_dst {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -146,7 +146,7 @@ inline void release_str(unsigned long long h) {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (medium) */, Struct_140d97610_a2* images /* src: GUESS (medium) */) {
     GASEnvironment* loader = (GASEnvironment*)((char* (*)(char*))((const GFxEditTextCharacter_vtbl*)textField->__vftable)->GetASEnvironment_1C)((char*)textField);  // src: GUESS (low)
-    unsigned long long cnt = images->unk08;
+    unsigned long long cnt = images->count;
     if (!cnt)
         return;
     {
@@ -232,9 +232,9 @@ extern "C" void sub_140d97610(GFxEditTextCharacter* textField /* src: GUESS (med
                 Struct_140d97610_dst* dst = (Struct_140d97610_dst*)*(char**)(base + off);
                 if (shape)
                     GFxResource_AddRef_26370(shape);
-                if (dst->unk10)
-                    GFxResource_Release_2b2b0(dst->unk10);
-                dst->unk10 = shape;
+                if (dst->shape)
+                    GFxResource_Release_2b2b0(dst->shape);
+                dst->shape = shape;
                 int rect[4];
                 {
                     char* rs = r15->unk18;

@@ -70,7 +70,7 @@ namespace {
 struct Struct_140d15460_v26 {
     Struct_140d15460_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d15460_v26) == 0x18, "Struct_140d15460_v26 layout");
@@ -210,7 +210,7 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
         if (!thisValue)
             calledFunction = 0;
         if (calledFunction)
-            calledFunction->unk10 = (calledFunction->unk10 + 1) & 0x8fffffff;
+            calledFunction->refCount = (calledFunction->refCount + 1) & 0x8fffffff;
         Struct_140d0f0b0* environment = (Struct_140d0f0b0*)fnCall->Env;
         int nextArgument = ((long long)((long long)environment->unk10 - (long long)environment->unk18) >> 5) +
                            0x20 * environment->unk38 - 0x20;
@@ -241,9 +241,9 @@ extern "C" void sub_140d15460(GASFnCall* fnCall) {
                 }
             }
         }
-        unsigned refCount = calledFunction->unk10;
+        unsigned refCount = calledFunction->refCount;
         if ((refCount & 0x3ffffff) != 0) {
-            calledFunction->unk10 = refCount - 1;
+            calledFunction->refCount = refCount - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)calledFunction);
         }
     }

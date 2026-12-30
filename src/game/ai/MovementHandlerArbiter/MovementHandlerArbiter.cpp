@@ -189,7 +189,7 @@ namespace {
 // Struct_141223eb0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141223eb0_self {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
+    void* children;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
@@ -489,7 +489,7 @@ void* MovementHandlerArbiter::UpdateLargeDelta_141223eb0(void* arg__p) {
     Opaque_141223eb0_localPtr* localPtr = (Opaque_141223eb0_localPtr*)&localVec;  // src: GUESS (medium) address passed to each child's callback
     unsigned index = 0;  // src: GUESS (high) loop counter
     for (; index < self->unk58; index++) {
-        char** children = (char**)self->unk48;  // src: GUESS (medium) child pointer array
+        char** children = (char**)self->children;  // src: GUESS (medium) child pointer array
         char* child = children[index];  // src: GUESS (medium) current child object
         lastResult = (*(void* (**)(void*, void*))(*(char**)child + 0x18))(child, &localPtr);
     }

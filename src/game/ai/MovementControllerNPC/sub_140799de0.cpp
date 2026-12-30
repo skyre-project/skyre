@@ -21,7 +21,7 @@ namespace {
 // Struct_140799de0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140799de0_rec {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int recIndex;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140799de0_rec) == 0x40, "Struct_140799de0_rec layout");
 }
@@ -31,7 +31,7 @@ namespace {
 struct Struct_140799de0_entryList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140799de0_entryList) == 0x18, "Struct_140799de0_entryList layout");
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140799de0_entryList) == 0x18, "Struct_140799de0_entr
 namespace {
 // Struct_140799de0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140799de0_list {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -69,9 +69,9 @@ extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (lo
     unsigned int idx;  // src: GUESS (high) loop index
     for (idx = 0; idx < (unsigned int)list->unk10; ++idx) {
         unsigned long long idx64 = idx;  // src: GUESS (medium)
-        MovementMessageNewPath* entry = ((MovementMessageNewPath**)list->unk00)[idx64];  // src: GUESS (medium) [retyped entry -> MovementMessageNewPath: GUESS (confidence: medium), read off the code]
+        MovementMessageNewPath* entry = ((MovementMessageNewPath**)list->items)[idx64];  // src: GUESS (medium) [retyped entry -> MovementMessageNewPath: GUESS (confidence: medium), read off the code]
         if (entry && (int)entry->GetType() == typeId) {
-            char** items = (char**)list->unk00;  // src: GUESS (medium)
+            char** items = (char**)list->items;  // src: GUESS (medium)
             if ((unsigned int)list->unk10 == 1) {
                 if (items) {
                     u64 n = 1;  // src: GUESS (medium)
@@ -84,17 +84,17 @@ extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (lo
                     list->unk10 = 0;
                 }
             } else {
-                Opaque_140799de0_victim* victim = (Opaque_140799de0_victim*)((char**)list->unk00)[idx64];  // src: GUESS (medium)
+                Opaque_140799de0_victim* victim = (Opaque_140799de0_victim*)((char**)list->items)[idx64];  // src: GUESS (medium)
                 releaseRef((char*)victim);
-                BSTArrayBase_MoveItems(&list->unk10, list->unk00, idx, (int)idx + 1,
+                BSTArrayBase_MoveItems(&list->unk10, list->items, idx, (int)idx + 1,
                                        list->unk10 - (int)idx - 1, 8);
                 --list->unk10;
             }
-            for (unsigned int j /* src: GUESS (medium) record loop index */ = 0; j < entryList->unk10; ++j) {
+            for (unsigned int j /* src: GUESS (medium) record loop index */ = 0; j < entryList->count; ++j) {
                 Struct_140799de0_rec* rec = &((Struct_140799de0_rec*)entryList->unk00)[(unsigned long long)j];  // src: GUESS (medium)
-                unsigned int recIdx = rec->unk3C;  // src: GUESS (medium)
+                unsigned int recIdx = rec->recIndex;  // src: GUESS (medium)
                 if (recIdx > idx)
-                    rec->unk3C = recIdx - 1;
+                    rec->recIndex = recIdx - 1;
             }
             --idx;
             removed = 1;
@@ -104,7 +104,7 @@ extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (lo
         return removed;  // src: GUESS (low)
     char* cur = (char*)entryList->unk00;  // src: GUESS (medium)
     if (cur) {
-        unsigned int cnt = entryList->unk10;  // src: GUESS (medium)
+        unsigned int cnt = entryList->count;  // src: GUESS (medium)
         if (cnt) {
             u64 remaining = cnt;  // src: GUESS (medium)
             do {
@@ -113,7 +113,7 @@ extern "C" char sub_140799de0(Struct_140799de0_list* container /* src: GUESS (lo
                 --remaining;
             } while (remaining);
         }
-        entryList->unk10 = 0;
+        entryList->count = 0;
     }
     return 1;
 }

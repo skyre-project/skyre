@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140c7c290_cur) == 0xC, "Struct_140c7c290_cur layout"
 namespace {
 // Struct_140c7c290_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c7c290_a3 {
-    char* unk00;  // 00
+    char* table;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     char* unk18;  // 18
 };
@@ -61,7 +61,7 @@ namespace {
 struct Struct_140c7c290_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* motion;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140c7c290_a2) == 0x18, "Struct_140c7c290_a2 layout");
 }
@@ -144,10 +144,10 @@ extern "C" void sub_140c7c290(char* bodyA /* src: GUESS (medium) */, Struct_140c
                 sink, &shapeType, (char*)input, bodyA, (char*)bodyB, container, *data);
             if (*ok) {
                 Struct_140c7c290_child* child = (Struct_140c7c290_child*)(*(void* (**)(char*, unsigned, void*))(*(char**)container + 0x28))(container, *data, shapeBuffer);
-                char* table = input->unk00;
+                char* table = input->table;
                 HitRef ref;
                 ref.parent = bodyB;
-                ref.motion = bodyB->unk10;
+                ref.motion = bodyB->motion;
                 ref.obj = child;
                 ref.key = *data;
                 unsigned char kind = *(unsigned char*)(table + 0x20 * savedShapeType + child->unk18 + 0x2b0);

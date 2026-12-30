@@ -15,7 +15,7 @@ namespace {
 struct Struct_1409a2e20_arrObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int arrCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409a2e20_arrObj) == 0x18, "Struct_1409a2e20_arrObj layout");
@@ -24,9 +24,9 @@ static_assert(sizeof(Struct_1409a2e20_arrObj) == 0x18, "Struct_1409a2e20_arrObj 
 namespace {
 // Struct_1409a2e20_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a2e20_ctx {
-    void* unk00;                        // 00
+    void* arrObj;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* gfxVal;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a2e20_ctx) == 0x18, "Struct_1409a2e20_ctx layout");
 }
@@ -74,9 +74,9 @@ extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) 
     do {
         TESQuestTarget* itemPtr = (TESQuestTarget*)(((char**)listObj->targets)[i]);  // src: GUESS (medium) current list entry
         int status = 1;  // src: GUESS (medium) 1 = not resolved yet
-        Struct_1409a2e20_arrObj* arrObj = (Struct_1409a2e20_arrObj*)ctx->unk00;  // src: GUESS (medium) array searched for item
+        Struct_1409a2e20_arrObj* arrObj = (Struct_1409a2e20_arrObj*)ctx->arrObj;  // src: GUESS (medium) array searched for item
         unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of item in array, -1 if absent
-        unsigned int arrCount = arrObj->unk10;  // src: GUESS (medium) array length
+        unsigned int arrCount = arrObj->arrCount;  // src: GUESS (medium) array length
         unsigned int idx = 0;  // src: GUESS (high) search index
         if (arrCount) {
             do {
@@ -113,7 +113,7 @@ extern "C" void sub_1409a2e20(BGSQuestObjective* listObj /* src: GUESS (medium) 
 
                 if (visibleRef && AreMarkersInSameWorld(subItem)) {
                     int val = visibleRef->formID;  // src: GUESS (low) value to report
-                    GFxValue* gfxVal = (GFxValue*)ctx->unk10;  // src: GUESS (medium) GFxValue result
+                    GFxValue* gfxVal = (GFxValue*)ctx->gfxVal;  // src: GUESS (medium) GFxValue result
                     if ((gfxVal->Type >> 6) & 1) {
                         GFxValue_ObjectInterface_ObjectRelease(gfxVal->pObjectInterface, gfxVal, *(void**)&gfxVal->Value);
                         gfxVal->pObjectInterface = nullptr;

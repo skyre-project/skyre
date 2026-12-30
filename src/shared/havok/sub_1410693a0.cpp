@@ -12,7 +12,7 @@ struct Struct_1410693a0_other {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     long long unk18;                    // 18
     int unk20;                          // 20
@@ -27,18 +27,18 @@ extern "C" Struct_141069160* sub_1410693a0(Struct_141069160* self /* src: GUESS 
     Struct_1410693a0_other* other = srcp;  // src: GUESS (medium)
     dst->unk00 = other->unk00;
     int dstCapRaw = self->unk14;  // src: GUESS (medium)
-    int count = other->unk10;  // src: GUESS (medium)
+    int count = other->count;  // src: GUESS (medium)
     unsigned dstCap = (unsigned)dstCapRaw & 0x3FFFFFFF;  // src: GUESS (medium)
     if ((int)dstCap < count) {
         if (dstCapRaw >= 0) {
             // Owned buffer: release it through the allocator before regrowing.
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree((void*)self->unk08, 8 * dstCap);
-            count = other->unk10;
+            count = other->count;
         }
         int newBytes = 8 * count;  // src: GUESS (medium)
         *(void**)&self->unk08 = (*(void* (**)(void*, int*))((char*)*(char**)hkContainerHeapAllocator_s_alloc + 0x18))(hkContainerHeapAllocator_s_alloc, &newBytes);
         self->unk14 = newBytes / 8;
-        count = other->unk10;
+        count = other->count;
     }
     long long* dstPtr64 = (long long*)self->unk08;  // src: GUESS (medium)
     ptrdiff_t i = 0;  // src: GUESS (low)

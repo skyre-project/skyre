@@ -22,7 +22,7 @@ struct Struct_1415cc020_self {
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
     int unk14;                          // 14
-    float unk18;                        // 18
+    float ratio;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x34];
     int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -60,7 +60,7 @@ extern "C" void sub_1415cc020(Struct_1415cc020_self* self /* src: GUESS (high) *
     void* child /* src: GUESS (medium) */ = 0;
     (*(unsigned long long*)&self->unk0C) = 0;
     self->unk14 = 0x45700000;
-    self->unk18 = ratio;
+    self->ratio = ratio;
     self->unk50 = 0xA;
     self->unk92 = 0;
     if (MemoryManager_Instance_uiinitFence != 2)

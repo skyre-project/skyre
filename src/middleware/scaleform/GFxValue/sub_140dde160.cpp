@@ -8,7 +8,7 @@ namespace {
 // Struct_140dde160_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dde160_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long childCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dde160_v5) == 0x10, "Struct_140dde160_v5 layout");
 }
@@ -34,7 +34,7 @@ extern "C" long long sub_140dde160(Struct_140ddd240* self, GRefCountCollector_32
     long long result = GASFunctionRefBase_ForEachChild_GC_15850(&self->unk128, (long long)collector);
     Struct_140dde160_v5* childArray = (Struct_140dde160_v5*)self->unk140;
     if (childArray) {
-        unsigned long long childCount = childArray->unk08;
+        unsigned long long childCount = childArray->childCount;
         if (childCount) {
             for (unsigned long long i = 0; i < childCount; ++i) {
                 result = ((long long*)(*(char**)(self->unk140)))[i];

@@ -49,7 +49,7 @@ namespace {
 // Struct_140d1c030_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c030_v9 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryNode;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1c030_v9) == 0x10, "Struct_140d1c030_v9 layout");
 }
@@ -64,10 +64,10 @@ extern "C" unsigned long long sub_140d1c030(long long* table /* src: GUESS (low)
     unsigned long long slotOffset = slotIndex + 4 * slotIndex + 2;
     Struct_140d1c030_v9* entry = (Struct_140d1c030_v9*)&((Struct_140d1c030_tableData_el*)tableData)[slotOffset];
     if (entry->unk00 == 0xFFFFFFFFFFFFFFFEull ||
-        ((unsigned long long)((Struct_140d1c030_unk08*)entry->unk08)->unk14 & unk08) != slotIndex)
+        ((unsigned long long)((Struct_140d1c030_unk08*)entry->entryNode)->unk14 & unk08) != slotIndex)
         return 0xFFFFFFFFFFFFFFFFull;
     for (;;) {
-        Struct_140d1c030_v10* entryNode = (Struct_140d1c030_v10*)entry->unk08;
+        Struct_140d1c030_v10* entryNode = (Struct_140d1c030_v10*)entry->entryNode;
         if (((unsigned long long)entryNode->unk14 & unk08) == slotIndex &&
             (long long)entryNode == (long long)searchedNode)
             break;

@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1413cf240_v8) == 0x28, "Struct_1413cf240_v8 layout")
 namespace {
 // Struct_1413cf240_vs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413cf240_vs {
-    char* unk00;  // 00
+    char* vsd;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -82,7 +82,7 @@ extern "C" char* sub_1413cf240(Struct_14134b2f0* self, unsigned long long* sessi
     textCapacity = 0;
     firstChar = 0;
     Struct_1413cf240_vs* vs = (Struct_1413cf240_vs*)FixedString_FixedString_Format_9deb0(numberText, "%lli", parameter);
-    const char* vsd = vs->unk00;  // string data: heap ptr, or inline buffer at +0x20
+    const char* vsd = vs->vsd;  // string data: heap ptr, or inline buffer at +0x20
     if ((const char*)vs->unk10 == vsd)
         vsd = (char*)&vs->unk20;
     bnet_Url_AppendPath((char*)urlBuilder, vsd);

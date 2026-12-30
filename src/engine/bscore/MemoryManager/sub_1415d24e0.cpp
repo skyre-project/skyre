@@ -32,7 +32,7 @@ namespace {
 struct Struct_1415d24e0_subWidget {
     Struct_1415d24e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
+    float posX;                        // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     float unk14;                        // 14
     unsigned int unk18;                 // 18
@@ -45,7 +45,7 @@ namespace {
 // Struct_1415d24e0_uiState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d24e0_uiState {
     unsigned char _pad_0[0x68];
-    char* unk68;  // 68
+    char* uiMenu;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x18];
     int unk88;  // 88
     unsigned char _pad_8C[0x4];
@@ -69,7 +69,7 @@ struct Struct_1415d24e0_parent {
     unsigned char _pad_10[0x4];
     float unk14;  // 14
     unsigned char _pad_18[0x58];
-    Struct_1415d24e0_subWidget* unk70;  // 70
+    Struct_1415d24e0_subWidget* subWidget;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d24e0_parent) == 0x78, "Struct_1415d24e0_parent layout");
 }
@@ -114,7 +114,7 @@ extern "C" float DAT_141b5bed4;
 extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */, Struct_1415d24e0_argPtr* argPtr /* src: GUESS (low) */, int flag /* src: GUESS (medium) */) {
     if (flag) return;
     Struct_1415d24e0_uiState* uiState = (Struct_1415d24e0_uiState*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium)
-    Struct_1415ef5b0* uiMenu = (Struct_1415ef5b0*)uiState->unk68;  // src: GUESS (medium)
+    Struct_1415ef5b0* uiMenu = (Struct_1415ef5b0*)uiState->uiMenu;  // src: GUESS (medium)
     if (!uiMenu || uiState->unk88 == 2) return;
     char textBuf[0x80];  // src: GUESS (medium)
     float rect[4];  // src: GUESS (low)
@@ -140,7 +140,7 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     }
     Struct_1415d24e0_parent* parent = (Struct_1415d24e0_parent*)uiMenu->unk70;  // src: GUESS (medium)
     uiMenu->unk68 = newValue;
-    Struct_1415d24e0_subWidget* subWidget = parent->unk70;  // src: GUESS (medium)
+    Struct_1415d24e0_subWidget* subWidget = parent->subWidget;  // src: GUESS (medium)
     float remaining = (parent->unk14 - parent->unk0C) - newValue;  // src: GUESS (low)
     rect[1] = kFloat_5_copy2;
     rect[3] = kFloat_75;
@@ -149,7 +149,7 @@ extern "C" void sub_1415d24e0(Opaque_1415d24e0_self* self /* src: GUESS (low) */
     rect[2] = posX + kFloat_70;
     // direct field write when the widget is the known UI_image3 vtable, otherwise virtual call slot +0x40
     if ((void**)subWidget->unk00 == (void**)UI_image3_vftable) {
-        subWidget->unk0C = posX;
+        subWidget->posX = posX;
         subWidget->unk14 = posX + kFloat_70;
         subWidget->unk10 = 0x40A00000u;
         subWidget->unk18 = 0x42960000u;

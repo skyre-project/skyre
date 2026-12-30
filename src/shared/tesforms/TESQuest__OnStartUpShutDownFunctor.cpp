@@ -5,7 +5,7 @@
 namespace {
 // Struct_1403d1630_flag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403d1630_flag {
-    unsigned char unk00;  // 00
+    unsigned char enable;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1403d1630_flag) == 0x8, "Struct_1403d1630_flag layout");
@@ -18,7 +18,7 @@ long long TESQuest__OnStartUpShutDownFunctor::sub_1403d1630(BGSScene* self /* sr
     SKD_FN(1403d1630);
     Struct_1403d1630_flag* flag /* src: GUESS (medium) */ = (Struct_1403d1630_flag*)this;
     if (self) {
-        unsigned char enable = flag->unk00;  // src: GUESS (medium)
+        unsigned char enable = flag->enable;  // src: GUESS (medium)
         // notify only when the flag byte is clear or the object's 0xA0 bit 0 is set
         if (!enable || (*(unsigned char*)&self->flags & 1) != 0) {
             BGSScene* sceneHold;  // src: GUESS (confidence: low) (read off the code: sceneHold -> BGSScene)

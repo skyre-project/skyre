@@ -88,7 +88,7 @@ namespace {
 struct Struct_1404b5070_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5070_node) == 0x18, "Struct_1404b5070_node layout");
 }
@@ -311,13 +311,13 @@ void BSTempEffectSPG::FadeOutSPG(unsigned long long key /* src: GUESS (medium) *
     Struct_1404b5070_node* table = (Struct_1404b5070_node*)g_BSTempEffectSPG_pBSTempEffectBucketNode;  // src: GUESS (medium)
     if (table) {
         const Struct_1404b5070_node* node = &table[hash & (g_BSTempEffectSPG_int - 1)];
-        if (node->unk10) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == key) {
                     found = true;
                 } else {
-                    node = (const Struct_1404b5070_node*)node->unk10;
+                    node = (const Struct_1404b5070_node*)node->next;
                 }
             } while (!found && (void*)node != (void*)g_BSTempEffectSPG_ptr);
             if (!found)

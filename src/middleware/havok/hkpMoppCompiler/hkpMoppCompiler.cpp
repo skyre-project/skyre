@@ -60,7 +60,7 @@ struct Struct_1411176b0_elem {
     unsigned char _pad_0[0x14];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
-    char* unk20;                        // 20
+    char* subArr;                        // 20  src: GUESS (low)
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
 };
@@ -76,7 +76,7 @@ namespace {
 // Struct_1411176b0_elemCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411176b0_elemCur {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int elemBase;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -95,7 +95,7 @@ static_assert(sizeof(Struct_1411176b0_a1_unk08) == 0x28, "Struct_1411176b0_a1_un
 namespace {
 // Struct_1411176b0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411176b0_a1 {
-    void* unk00;                        // 00
+    void* tree;                        // 00  src: GUESS (low)
     Struct_1411176b0_a1_unk08* unk08;   // 08
     unsigned char unk10[0x4];           // 10
     int unk14;                          // 14
@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_1411176b0_a1) == 0x48, "Struct_1411176b0_a1 layout")
 namespace {
 // Struct_1411176b0_ciCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411176b0_ciCur {
-    unsigned int unk00;  // 00
+    unsigned int size;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x14];
     void* unk18;                        // 18
     int unk20;                          // 20
@@ -251,7 +251,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
     hkpMoppCode* result;
     if (tree) {
         Struct_1411176b0_ciCur* ci = (Struct_1411176b0_ciCur*)self->unk08;
-        self->unk00 = tree;
+        self->tree = tree;
         hkpMoppCode* moppCode;
         if (ci) {
             ArrData offsets;
@@ -275,7 +275,7 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
                     Struct_1411176b0_ciCur* ciCur = (Struct_1411176b0_ciCur*)self->unk08;
                     unsigned int sz;
                     if (ciCur->unk28 != nullptr) {
-                        sz = ciCur->unk00;
+                        sz = ciCur->size;
                     } else {
                         char* arr = (char*)ciCur->unk18;
                         Struct_1411176b0_elem* elem = (Struct_1411176b0_elem*)*(char**)(arr + byteOff);
@@ -301,8 +301,8 @@ hkpMoppCode* hkpMoppCompiler::compile(void* source /* src: GUESS (low) */, char*
                         intptr_t jOff = 0;
                         do {
                             Struct_1411176b0_elemCur* elemCur = (Struct_1411176b0_elemCur*)*(char**)(arr + byteOff);
-                            char* subArr = elem->unk20;
-                            intptr_t elemBase = elemCur->unk10;
+                            char* subArr = elem->subArr;
+                            intptr_t elemBase = elemCur->elemBase;
                             intptr_t subOffset = *(int*)(subArr + jOff);
                             Opaque_1411176b0_ptr* ptr = (Opaque_1411176b0_ptr*)((char*)elemCur->unk18 + (elemBase - subOffset));
                             int idx = sub_141117b80((char*)ptr);

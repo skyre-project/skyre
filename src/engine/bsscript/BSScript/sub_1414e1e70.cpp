@@ -33,7 +33,7 @@ struct Struct_1414e1e70_dst {
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    unsigned long long entries;           // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e1e70_dst) == 0x30, "Struct_1414e1e70_dst layout");
 }
@@ -44,7 +44,7 @@ extern "C" char UserFlagTable_InsertOrAssign_a7760(void* tbl, void* key, void* v
 
 extern "C" void sub_1414e1e70(Struct_1414e1e70_src* src /* src: GUESS (medium) */, Struct_1414e1e70_dst* dst /* src: GUESS (medium) */) {
     if ((char*)src != (char*)dst) {
-        Struct_1414e1e70_dstEntries* dstEntries = (Struct_1414e1e70_dstEntries*)dst->unk28;  // src: GUESS (medium)
+        Struct_1414e1e70_dstEntries* dstEntries = (Struct_1414e1e70_dstEntries*)dst->entries;  // src: GUESS (medium)
         unsigned long long srcEnd = 0;  // src: GUESS (medium)
         if (dstEntries) {
             unsigned remaining = dst->unk0C;  // src: GUESS (medium)
@@ -58,10 +58,10 @@ extern "C" void sub_1414e1e70(Struct_1414e1e70_src* src /* src: GUESS (medium) *
                     }
                     ++dstEntries;
                 } while (remaining);
-                dstEntries = (Struct_1414e1e70_dstEntries*)dst->unk28;
+                dstEntries = (Struct_1414e1e70_dstEntries*)dst->entries;
             }
             ScrapHeap_Deallocate((ScrapHeap*)dst->unk20, dstEntries);
-            dst->unk28 = 0;
+            dst->entries = 0;
         }
         *(unsigned long long*)&dst->unk0C = 0;
         Struct_1414e1e70_dstEntries* srcIt = 0;  // src: GUESS (medium)

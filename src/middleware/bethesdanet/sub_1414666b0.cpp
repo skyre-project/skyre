@@ -19,7 +19,7 @@ namespace {
 // Struct_1414666b0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414666b0_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* sock;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     unsigned long long unk30;           // 30
@@ -127,10 +127,10 @@ struct DeleterPtr {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1414666b0(Struct_1414666b0_a1* self /* src: GUESS (medium) */) {
-    void* sock = self->unk18;
+    void* sock = self->sock;
     if (!(*(SocketVtbl**)sock)->IsTerminated(sock)) {
         Val16 receiveArgs = *(Val16*)&self->unk28;
-        void* s = self->unk18;
+        void* s = self->sock;
         Proxy p = (*(SocketVtbl**)s)->BeginReceive(s, receiveArgs, &self->unk38, self->unk40, &self->unk50);
         bnet_MoveListNode_Locked(&self->unk60, &p);
 

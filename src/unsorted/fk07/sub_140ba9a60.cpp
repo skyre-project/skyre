@@ -57,8 +57,8 @@ struct Struct_140ba9a60_a2 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* firstBlock;                        // 18  src: GUESS (low)
+    void* secondBlock;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba9a60_a2) == 0x28, "Struct_140ba9a60_a2 layout");
 }
@@ -67,12 +67,12 @@ namespace {
 // Struct_140ba9a60_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba9a60_a4 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* firstRef;                        // 10  src: GUESS (low)
+    void* secondRef;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     void* unk28;                        // 28
     unsigned char unk30;                // 30
-    unsigned char unk31;                // 31
+    unsigned char flagsOut;                // 31  src: GUESS (low)
     unsigned char _pad_32[0xE];
     unsigned char unk40[0x30];          // 40
     void* unk70;                        // 70
@@ -98,7 +98,7 @@ struct Struct_140ba9a60_v11 {
     void* unk40;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x1C];
-    void* unk68;  // 68
+    void* info;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba9a60_v11) == 0x70, "Struct_140ba9a60_v11 layout");
 }
@@ -128,7 +128,7 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
     if ((*(int (**)(void*))((uintptr_t)obj->unk00 + 0x68))(obj))
         return 1;
 
-    Struct_140ba9a60_v18* info0 = (Struct_140ba9a60_v18*)obj->unk68;
+    Struct_140ba9a60_v18* info0 = (Struct_140ba9a60_v18*)obj->info;
     if (info0->unk04 <= 0)
         return 1;
 
@@ -140,7 +140,7 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
         return 1;
 
     int count0 = entryCount;
-    outRecord->unk31 = flagsOut;
+    outRecord->flagsOut = flagsOut;
     if (count0)
         hkString_memCpy((char*)&outRecord->unkA0, (char*)pairSource, (char*)(uintptr_t)(uint32_t)count0);
 
@@ -168,7 +168,7 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
         } while (i < outRecord->unk98);
     }
 
-    Struct_140ba9a60_v18* srcInfo = (Struct_140ba9a60_v18*)srcObj->unk68;
+    Struct_140ba9a60_v18* srcInfo = (Struct_140ba9a60_v18*)srcObj->info;
     int len2 = (int)srcInfo->unk04 * (int)srcInfo->unk0A;
     int cap2 = outRecord->unk7C & 0x3FFFFFFF;
     if (cap2 < len2) {
@@ -199,12 +199,12 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
         (char*)&srcInfo->unk30,
         (char*)(uintptr_t)(uint32_t)((uint32_t)srcInfo->unk04 << 5));
 
-    *(Block48*)&outRecord->unk40 = *(Block48*)srcObj->unk68;  // src: GUESS (confidence: low) (read off the code: member none)
+    *(Block48*)&outRecord->unk40 = *(Block48*)srcObj->info;  // src: GUESS (confidence: low) (read off the code: member none)
 
-    Struct_140ba9a60_b0* firstBlock = (Struct_140ba9a60_b0*)pairSource->unk18;
+    Struct_140ba9a60_b0* firstBlock = (Struct_140ba9a60_b0*)pairSource->firstBlock;
     hkReferencedObject* firstRef = (firstBlock->unk28 == 1) ? ((hkReferencedObject*)((char*)firstBlock + (int64_t)(int8_t)firstBlock->unk20)) : nullptr;  // src: GUESS (confidence: low) (read off the code: firstRef -> hkReferencedObject)
 
-    Struct_140ba9a60_b0* secondBlock = (Struct_140ba9a60_b0*)pairSource->unk20;
+    Struct_140ba9a60_b0* secondBlock = (Struct_140ba9a60_b0*)pairSource->secondBlock;
     Opaque_140ba9a60_p1* secondRef = (Opaque_140ba9a60_p1*)((secondBlock->unk28 == 1) ? ((char*)secondBlock + (int64_t)(int8_t)secondBlock->unk20) : nullptr);
 
     uint8_t flag = serializer->unk00;
@@ -214,10 +214,10 @@ extern "C" int sub_140ba9a60(Struct_140ba9a60_a1* serializer /* src: GUESS (low)
         outRecord->unk20 = (((Fn)serializer->unk08))(firstRef);
         outRecord->unk28 = (((Fn)serializer->unk08))(secondRef);
     } else {
-        outRecord->unk10 = firstRef;
-        outRecord->unk18 = secondRef;
+        outRecord->firstRef = firstRef;
+        outRecord->secondRef = secondRef;
         hkReferencedObject_AddReference(firstRef);
-        hkReferencedObject_AddReference((hkReferencedObject*)outRecord->unk18);
+        hkReferencedObject_AddReference((hkReferencedObject*)outRecord->secondRef);
     }
 
     return 0;

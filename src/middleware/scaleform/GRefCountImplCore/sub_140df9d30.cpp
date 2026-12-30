@@ -8,9 +8,9 @@ struct Struct_140df9d30_self {
     int RefCount;                          // 08
     unsigned char _pad_C[0x4];
     void* CreatedFonts;                        // 10
-    void* unk18;                        // 18
+    void* def;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* state;                        // 28  src: GUESS (low)
     void* pEmptyFont;                        // 30
     unsigned char FontMapEntry[0x8];           // 38  src: SHAPE (embedded object: address only)
     unsigned int unk40;                 // 40
@@ -35,9 +35,9 @@ extern "C" void* sub_140df9d30(Struct_140df9d30_self* self, void* def /* src: GU
     self->unk40 = 0x3F800000u;
     self->unk4C = 0x10;
     self->pIMECandidateFont = 0;
-    self->unk18 = def;
+    self->def = def;
     self->unk20 = 0;
-    self->unk28 = state;
+    self->state = state;
     GFxFontManager_commonInit(self);
     return self;
 }

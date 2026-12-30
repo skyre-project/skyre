@@ -19,12 +19,12 @@ namespace {
 // field names: those of MenuLight at the same offsets
 struct Struct_14098c020_record {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int blue;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float fade;                        // 1C  src: GUESS (medium)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
     void* light;                        // 28
@@ -119,11 +119,11 @@ extern "C" long long sub_14098c020(Struct_14098c020_record* record /* src: GUESS
     *(unsigned int*)&light->local.translate.y = record->unk10;
     *(unsigned int*)&light->local.translate.z = record->unk14;
     (*(unsigned long long*)&(*(unsigned char(*)[8])(&light->diffuse.red))) = record->unk00;
-    *(unsigned int*)&light->diffuse.blue = record->unk08;
+    *(unsigned int*)&light->diffuse.blue = record->blue;
     light->radius.x = record->unk18;
     light->radius.y = 0.0f;
     *(unsigned int*)&light->radius.z = 0;
-    light->fade = record->unk1C;
+    light->fade = record->fade;
 
     unsigned long long zero = 0;  // src: GUESS (medium) out-param passed to sub_140ee0930
     NiAVObject_Update(light, (NiUpdateData*)&zero);

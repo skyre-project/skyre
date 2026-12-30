@@ -10,7 +10,7 @@ struct Struct_14105c6c0_self {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    int bufFlags;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c6c0_self) == 0x28, "Struct_14105c6c0_self layout");
 }
@@ -18,7 +18,7 @@ extern "C" char DAT_1420bce08[];
 extern "C" long long sub_14105c6c0(Struct_14105c6c0_self* self /* src: GUESS (medium) */) {
     long long freeResult;  // src: GUESS (medium)
     self->unk20 = 0;
-    int bufFlags = self->unk24;  // src: GUESS (low)
+    int bufFlags = self->bufFlags;  // src: GUESS (low)
     try {
         if (bufFlags >= 0) {
             freeResult = ((long long (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
@@ -28,6 +28,6 @@ extern "C" long long sub_14105c6c0(Struct_14105c6c0_self* self /* src: GUESS (me
         throw;
     }
     self->unk18 = 0;
-    self->unk24 = 0x80000000u;
+    self->bufFlags = 0x80000000u;
     return freeResult;  // src: GUESS (low)
 }

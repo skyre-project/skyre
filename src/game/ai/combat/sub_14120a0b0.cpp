@@ -32,7 +32,7 @@ namespace {
 struct Struct_14120a0b0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_14120a0b0_node* unk10;  // 10
+    Struct_14120a0b0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120a0b0_node) == 0x18, "Struct_14120a0b0_node layout");
 }
@@ -92,14 +92,14 @@ extern "C" void sub_14120a0b0(Opaque_14120a0b0_owner* owner /* src: GUESS (low) 
             char* bucket = (char*)table->entries;  // src: GUESS (medium)
             if (bucket) {
                 Struct_14120a0b0_node* node = ARRAY_ELEMENT(Struct_14120a0b0_node, bucket, (hashed & (unsigned)(table->capacity - 1)));  // src: GUESS (medium)
-                bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium)
+                bool atEnd = node->next == nullptr;  // src: GUESS (medium)
                 for (; !atEnd; atEnd = (char*)node == (char*)table->sentinel) {
                     if (node->unk00 == key) {
                         // match: hand the matching element to the handler
                         BSTArrayBase_FindOrAppendU64(owner, (char*)ARRAY_ELEMENT(Struct_14120a0b0_keyBuf_el, keyBuf[1], idx));
                         break;
                     }
-                    node = node->unk10;
+                    node = node->next;
                 }
             }
         }

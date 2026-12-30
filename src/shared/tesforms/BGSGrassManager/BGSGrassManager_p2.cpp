@@ -31,7 +31,7 @@ struct Struct_1402067f0_tableBase {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402067f0_tableBase) == 0x28, "Struct_1402067f0_tableBase layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140206d40_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140206d40_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* sname;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140206d40_e) == 0x18, "Struct_140206d40_e layout");
@@ -114,7 +114,7 @@ namespace {
 // Struct_140206d40_e2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140206d40_e2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* instanceShape;                        // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140206d40_e2) == 0x20, "Struct_140206d40_e2 layout");
@@ -221,7 +221,7 @@ Struct_140206b80* BGSGrassManager::Construct() {
     tableBase->unk10 = g_BSTScatterTableKernel_QTerminatorAddr_deadbeef;
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     long long* table = (long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * capacity, 0, 0);  // src: GUESS (medium)
-    tableBase->unk20 = table;
+    tableBase->table = table;
     if (table) {
         int count = tableBase->unk04;  // src: GUESS (medium)
         if (count) {
@@ -506,7 +506,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                             BSInstanceTriShape* r = (BSInstanceTriShape*)e->unk10;
                             if (r->GetIsAddingInstances()) {
                                 Struct_140206d40_e2* arrayEntry = (Struct_140206d40_e2*)((char**)grassArray->data)[k];
-                                BSInstanceTriShape* instanceShape = (BSInstanceTriShape*)arrayEntry->unk10;
+                                BSInstanceTriShape* instanceShape = (BSInstanceTriShape*)arrayEntry->instanceShape;
                                 instanceShape->DoneAddingInstances(&arrayEntry->unk18);
                             }
                             ++k;
@@ -539,7 +539,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         if (grassArray->capacity) {
                             do {
                                 Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
-                                char* sname = e->unk08;
+                                char* sname = e->sname;
                                 unsigned long long len = -1;
                                 do
                                     ++len;
@@ -602,7 +602,7 @@ unsigned BGSGrassManager::AddCellGrass(TESObjectCELL* arCell /* name src: FO4_PD
                         if (grassArray->capacity) {
                             do {
                                 Struct_140206d40_e* e = (Struct_140206d40_e*)((char**)grassArray->data)[k];
-                                char* sname = e->unk08;
+                                char* sname = e->sname;
                                 unsigned long long len = -1;
                                 do
                                     ++len;

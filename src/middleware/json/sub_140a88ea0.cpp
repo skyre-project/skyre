@@ -25,7 +25,7 @@ struct Struct_140a88ea0_obj {
     void* unk58;  // 58
     unsigned char _pad_60[0x10];
     unsigned long long unk70;           // 70
-    int unk78;                          // 78
+    int state;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0xC];
     unsigned char unk88[0x8];  // 88  src: SHAPE (embedded object: address only)
 };
@@ -108,7 +108,7 @@ extern "C" unsigned char sub_140a88ea0(char* builder /* src: GUESS (medium) */, 
     ((void (*)(void*))(*(void**)import_0_basic_streambuf_DU_char_traits_D_std_std_IEAA_XZ))(&obj->unk08);
     obj->unk08 = std_basic_stringbuf_char_std_char_traits_char_std_allocator_char_vftable;
     obj->unk70 = 0;
-    obj->unk78 = 4;
+    obj->state = 4;
 
     {
         // ostream << istream.rdbuf()
@@ -122,7 +122,7 @@ extern "C" unsigned char sub_140a88ea0(char* builder /* src: GUESS (medium) */, 
         str.size = 0;
         str.cap = 0xF;
         str.u.b[0] = 0;
-        unsigned state = obj->unk78;
+        unsigned state = obj->state;
         if (!(state & 2) && *(u64*)obj->unk48) {
             u64 pptr = *(u64*)obj->unk48;
             u64 hi = obj->unk70;

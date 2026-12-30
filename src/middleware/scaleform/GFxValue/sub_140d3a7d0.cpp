@@ -39,7 +39,7 @@ struct Struct_140d3a7d0_child {
     unsigned char _pad_0[0x24];
     int unk24;  // 24
     unsigned char _pad_28[0x6C];
-    unsigned short unk94;               // 94
+    unsigned short maskDepth;               // 94  src: GUESS (low)
     unsigned short unk96;               // 96
 };
 static_assert(sizeof(Struct_140d3a7d0_child) == 0x98, "Struct_140d3a7d0_child layout");
@@ -110,7 +110,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                     *(void**)&displayCtx->pParentMatrix = save8;
                     *(void**)&displayCtx->pParentCxform = save0;
                 }
-                if (child->unk94 == 0 || displayCtx->MaskRenderCount) {
+                if (child->maskDepth == 0 || displayCtx->MaskRenderCount) {
                     void** rvt = *(void***)renderer;
                     unsigned int e = ((unsigned int (*)(void*))VFN(child, 0x28))(child);
                     ((void (*)(void*, unsigned int))rvt[0x88 / 8])(renderer, e);
@@ -118,7 +118,7 @@ extern "C" void sub_140d3a7d0(GFxDisplayList* displayList /* src: GUESS (medium)
                     ((void (*)(void*))VFN(renderer, 0x90))(renderer);
                 } else {
                     GFxDisplayContext_PushAndDrawMask((char*)displayCtx, (char*)child);
-                    prevMaskDepth = child->unk94;
+                    prevMaskDepth = child->maskDepth;
                     ++depth;
                 }
             }

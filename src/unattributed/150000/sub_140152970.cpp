@@ -15,7 +15,7 @@ namespace {
 // Struct_140152970_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140152970_rec {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refcnt;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -28,7 +28,7 @@ struct Struct_140152970_arr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140152970_arr) == 0x30, "Struct_140152970_arr layout");
@@ -67,7 +67,7 @@ extern "C" void sub_140152970(Struct_140152970_arr* arr /* src: GUESS (medium) *
     if (arr->unk00 >= 0)
         head = *entryCursor;
     if (head) {
-        count = arr->unk28;
+        count = arr->count;
         if (arr->unk00 >= 0)
             entryCursor = (char**)*entryCursor;
         if (count) {
@@ -77,18 +77,18 @@ extern "C" void sub_140152970(Struct_140152970_arr* arr /* src: GUESS (medium) *
                 rec = (Struct_140152970_rec*)*entryCursor;
                 if (rec) {
                     mgr = (Struct_140152970_mgr*)BSResource_EntryDB_BSModelDB_D_pInstance;
-                    refcnt = rec->unk0C;
+                    refcnt = rec->refcnt;
                     // Refcount CAS loop: 0x30000001 is a sentinel state that is claimed by swapping to 0x40000000.
                     do {
                         for (;;) {
                             curLow = refcnt;
                             if ((unsigned int)refcnt == 0x30000001)
                                 break;
-                            refcnt = _InterlockedCompareExchange((volatile long*)&rec->unk0C, refcnt - 1, refcnt);
+                            refcnt = _InterlockedCompareExchange((volatile long*)&rec->refcnt, refcnt - 1, refcnt);
                             if ((unsigned int)refcnt == curLow)
                                 goto LABEL_15;
                         }
-                        refcnt = _InterlockedCompareExchange((volatile long*)&rec->unk0C, 0x40000000, 0x30000001);
+                        refcnt = _InterlockedCompareExchange((volatile long*)&rec->refcnt, 0x40000000, 0x30000001);
                     } while ((unsigned int)refcnt != 0x30000001);
 
                     // Pick one of two free-list heads (alternating by a counter parity), then spin-lock it.
@@ -109,6 +109,6 @@ extern "C" void sub_140152970(Struct_140152970_arr* arr /* src: GUESS (medium) *
         }
         if (flag)
             BSTSmallArrayHeapAllocatorCore_Deallocate(arr);
-        arr->unk28 = 0;
+        arr->count = 0;
     }
 }

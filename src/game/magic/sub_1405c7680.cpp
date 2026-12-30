@@ -5,8 +5,8 @@
 namespace {
 // Struct_1405c7680_outBlock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c7680_outBlock {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long lookupA;           // 00  src: GUESS (low)
+    unsigned long long lookupB;           // 08  src: GUESS (low)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
 };
@@ -27,11 +27,11 @@ extern "C" void* sub_1405c7680(Struct_1405c7680_outBlock* outBlock /* src: GUESS
     char** fixedKey = (char**)BSFixedString_ctor_b0f90(&keyStr, *(const char**)&strings->npcLFoot);  // src: GUESS (low)
     unsigned long long lookupA = BSUtilities_GetObjectByName(obj, fixedKey, true);  // src: GUESS (medium)
     BSFixedString_Release(&keyStr);
-    outBlock->unk00 = lookupA;
+    outBlock->lookupA = lookupA;
     FixedStrings* strings2 = FixedStrings_GetSingleton();  // FixedStrings singleton (src: GUESS (low))
     char** fixedKey2 = (char**)BSFixedString_ctor_b0f90(&keyStr, *(const char**)&strings2->npcRFoot);  // src: GUESS (low)
     unsigned long long lookupB = BSUtilities_GetObjectByName(obj, fixedKey2, true);  // src: GUESS (medium)
     BSFixedString_Release(&keyStr);
-    outBlock->unk08 = lookupB;
+    outBlock->lookupB = lookupB;
     return outBlock;  // src: GUESS (low)
 }

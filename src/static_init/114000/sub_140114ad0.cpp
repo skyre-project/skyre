@@ -8,7 +8,7 @@ namespace {
 struct Struct_140114ad0_a2 {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140114ad0_a2) == 0x20, "Struct_140114ad0_a2 layout");
@@ -18,7 +18,7 @@ extern "C" long long* std_string_assign_0d1b0(long long* self, const void* src, 
 extern "C" void std_String_base_Xran(void);  // 140114ab0
 
 extern "C" long long* sub_140114ad0(long long* object /* src: GUESS (low) */, Struct_140114ad0_a2* source /* src: GUESS (medium) */, unsigned long long offset /* src: GUESS (medium) */, unsigned long long count /* src: GUESS (medium) */) {
-    unsigned long long size = source->unk10;
+    unsigned long long size = source->size;
     if (size < offset) {
         std_String_base_Xran();
         __assume(0);

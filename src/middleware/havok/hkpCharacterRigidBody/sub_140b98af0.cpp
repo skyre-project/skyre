@@ -176,7 +176,7 @@ struct Struct_140b98af0_v25 {
     void* unk40;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x1C];
-    Struct_140b98af0_v25_unk68* unk68;  // 68
+    Struct_140b98af0_v25_unk68* table;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x28];
     void* unk98;  // 98
 };
@@ -337,7 +337,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
             if (unk98 && *unk98 == 0x1E)
                 continue;
             int index = 0;
-            if (contactManager->unk68->unk04 == 0)
+            if (contactManager->table->unk04 == 0)
                 continue;
             do {
                 int lastPointIndex = contactManager->unk48 - 1;
@@ -350,7 +350,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                     }
                 }
                 long long propertyIndex = w;
-                Struct_140b98af0_tbl* tbl = (Struct_140b98af0_tbl*)contactManager->unk68;
+                Struct_140b98af0_tbl* tbl = (Struct_140b98af0_tbl*)contactManager->table;
                 Struct_140b98af0_v31* pointProperties;
                 unsigned char bi = *(unsigned char*)((char*)contactManager->unk40 + w);
                 if (bi == 0xFF)
@@ -375,7 +375,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                             B.size = size + 1;
                             __m128* supportPoint = (__m128*)&((Struct_140b98af0_data_el*)B.data)[size];
                             ((Struct_140b98af0_v38*)supportPoint)->unk20 = (char*)unk20;
-                            char* unk68 = (char*)contactManager->unk68;
+                            char* unk68 = (char*)contactManager->table;
                             long long pointOffset = 0x20LL * *(unsigned char*)((char*)contactManager->unk40 + propertyIndex);
                             supportPoint[0] = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk30[0];
                             __m128 supportDirection = *(__m128*)&((Struct_140b98af0_unk68*)((char*)unk68 + pointOffset))->unk40[0];
@@ -408,7 +408,7 @@ extern "C" unsigned sub_140b98af0(hkpCharacterRigidBody* self, hkStepInfo* stepI
                     }
                 }
                 ++index;
-            } while (index < contactManager->unk68->unk04);
+            } while (index < contactManager->table->unk04);
             csize = C.size;
         }
     }

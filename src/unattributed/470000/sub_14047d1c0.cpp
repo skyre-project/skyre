@@ -26,7 +26,7 @@ namespace {
 struct Struct_14047d1c0_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14047d1c0_entry) == 0x18, "Struct_14047d1c0_entry layout");
 }
@@ -49,7 +49,7 @@ extern "C" long long sub_14047d1c0(void) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName;
             do {
                 if (entry->unk00 == BGSProcedureTyped_BGSProcedureBase_kProcedurePursueParamTypes_ProcedureTypeName) goto found;
-                entry = (Struct_14047d1c0_entry*)entry->unk10;
+                entry = (Struct_14047d1c0_entry*)entry->next;
             } while ((char*)entry != (char*)self->unk18);
             return result;
         found: {

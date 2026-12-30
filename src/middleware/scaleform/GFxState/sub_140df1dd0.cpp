@@ -28,7 +28,7 @@ namespace {
 struct Struct_140df1dd0_v15 {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    void* meshSet;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140df1dd0_v15) == 0x40, "Struct_140df1dd0_v15 layout");
 }
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140df1dd0_v6) == 0x40, "Struct_140df1dd0_v6 layout")
 namespace {
 // Struct_140df1dd0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df1dd0_v11 {
-    void* unk00;                        // 00
+    void* cacheQueue;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
     Struct_140df1dd0_v11* unk18;        // 18
@@ -69,9 +69,9 @@ extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShap
             Struct_140df1dd0_v13* unk20;
             for (;;) {
                 if (GFxMeshSet_MeshKeyFits(unk38->unk20, keyCat, keyData, keyLen)) {
-                    ((Struct_140df1dd0_unk00*)unk38->unk00)->unk08 = unk38->unk08;
-                    *(void**)unk38->unk08 = unk38->unk00;
-                    unk38->unk00 = self->CacheQueue;
+                    ((Struct_140df1dd0_unk00*)unk38->cacheQueue)->unk08 = unk38->unk08;
+                    *(void**)unk38->unk08 = unk38->cacheQueue;
+                    unk38->cacheQueue = self->CacheQueue;
                     unk38->unk08 = &self->CacheQueue;
                     ((Struct_140df1dd0_unk00*)self->CacheQueue)->unk08 = unk38;
                     self->CacheQueue = unk38;
@@ -88,7 +88,7 @@ extern "C" GFxMeshSet* sub_140df1dd0(GFxMeshCache* self, GFxShapeBase* ownerShap
             }
             Struct_140df1dd0_v15* shapeCache = (Struct_140df1dd0_v15*)(void*)ownerShape->unk28;
             if (shapeCache) {
-                void** cachedMeshSet = (void**)shapeCache->unk38;
+                void** cachedMeshSet = (void**)shapeCache->meshSet;
                 void** ownerListEnd = (void**)&shapeCache->unk20;
                 if (cachedMeshSet != ownerListEnd) {
                     while (cachedMeshSet[4] != unk20) {

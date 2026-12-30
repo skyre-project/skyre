@@ -11,7 +11,7 @@ struct Struct_140e15700_self {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* bufferStorage;                        // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0xC];
     void* unk30;  // 30
@@ -36,7 +36,7 @@ extern "C" void* sub_140e15700(GBufferedFile* bufferedFile, void* object /* src:
     self->unk00 = GBufferedFile_vftable;
     void* bufferStorage = GMemory_pGlobalHeap->vtbl->Alloc(GMemory_pGlobalHeap, 0x1ff8, 0x20, 0);
     self->unk20 = 0;
-    self->unk18 = bufferStorage;
+    self->bufferStorage = bufferStorage;
     self->unk30 = (*(void* (**)(void*))(*(char**)object + 0x28))(object);
     *(unsigned long long*)&((GBufferedFile*)self)->Pos = 0;
     return bufferedFile;

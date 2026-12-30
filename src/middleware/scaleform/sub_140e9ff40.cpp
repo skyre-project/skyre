@@ -19,13 +19,13 @@ namespace {
 // Struct_140e9ff40_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ff40_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
     char* unk20;  // 20
     unsigned char _pad_28[0x18];
     short unk40;  // 40
     unsigned char _pad_42[0x2];
-    unsigned short unk44;  // 44
+    unsigned short blkSize;  // 44  src: GUESS (low)
     unsigned char _pad_46[0x2];
 };
 static_assert(sizeof(Struct_140e9ff40_cur) == 0x48, "Struct_140e9ff40_cur layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140e9ff40_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ff40_n {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e9ff40_n) == 0x10, "Struct_140e9ff40_n layout");
 }
@@ -61,7 +61,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
 
     while ((char*)cur != (char*)head) {
         if ((int16_t)cur->unk40 >= 0) {
-            if (cur->unk44 >= glyphWidth) {
+            if (cur->blkSize >= glyphWidth) {
                 GFxGlyphSlotQueue_releaseSlot(self, (char*)cur);
                 return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, (Struct_140ea0ae0*)cur);
             }
@@ -72,7 +72,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                 break;
             }
         }
-        cur = (Struct_140e9ff40_cur*)cur->unk08;
+        cur = (Struct_140e9ff40_cur*)cur->next;
         if (++count > halfCount)
             break;
     }
@@ -91,7 +91,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                         if ((char*)cur != (char*)head) {
                             while ((char*)n != (char*)head) {
                                 p = *(char**)p;
-                                n = (Struct_140e9ff40_n*)n->unk08;
+                                n = (Struct_140e9ff40_n*)n->next;
                                 if (p == (char*)head)
                                     goto found_in_list;
                             }
@@ -99,7 +99,7 @@ extern "C" long long sub_140e9ff40(GFxGlyphSlotQueue* self /* src: GUESS (medium
                         }
                     }
                 found_in_list:
-                    unsigned int blkSize = cur->unk44;
+                    unsigned int blkSize = cur->blkSize;
                     if (blkSize >= glyphWidth) {
                         GFxGlyphSlotQueue_releaseSlot(self, (char*)cur);
                         return GFxGlyphSlotQueue_packGlyph_a0f60(self, glyphWidth, glyphHeight, (Struct_140ea0ae0*)cur);

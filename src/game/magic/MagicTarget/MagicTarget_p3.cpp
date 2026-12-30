@@ -86,8 +86,8 @@ struct Struct_1405d2b80_entry;
 namespace {
 // Struct_1405d1230_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1230_node {
-    Struct_1405d2b80_entry* unk00;      // 00
-    Struct_1405d1230_node* unk08;       // 08
+    Struct_1405d2b80_entry* activeEffect;      // 00  src: GUESS (low)
+    Struct_1405d1230_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1230_node) == 0x10, "Struct_1405d1230_node layout");
 }
@@ -495,12 +495,12 @@ long long MagicTarget::Dispel(char* locationKey /* src: GUESS (low) */, char* ex
     long long result = (long long)node;
     if (result) {
         do {
-            if (!node->unk08 && !node->unk00)
+            if (!node->next && !node->activeEffect)
                 break;
-            ActiveEffect* activeEffect = (ActiveEffect*)(node->unk00);  // src: GUESS (medium)
+            ActiveEffect* activeEffect = (ActiveEffect*)(node->activeEffect);  // src: GUESS (medium)
             // skip null entries, nodes already flagged (bit 18), and non-matching key/spell
-            if (!activeEffect || (((activeEffect->flags) >> 0x12) & 1) || (result = (long long)ActiveEffect_QEffectSetting((char*)node->unk00), (char*)result != locationKey) || (char*)activeEffect->spell == excludeSpell) {
-                node = node->unk08;
+            if (!activeEffect || (((activeEffect->flags) >> 0x12) & 1) || (result = (long long)ActiveEffect_QEffectSetting((char*)node->activeEffect), (char*)result != locationKey) || (char*)activeEffect->spell == excludeSpell) {
+                node = node->next;
             } else {
                 activeEffect->Dispel(1);
                 activeEffect->flags |= 0x80000000u;
@@ -536,21 +536,21 @@ long long MagicTarget::StartSpell(long long visitorArg /* src: GUESS (low) */) {
         Struct_1405d2490_effectList* effectList = (Struct_1405d2490_effectList*)this->GetActiveEffectList();  // src: GUESS (medium)
         int visitStateAlt = 1;  // src: GUESS (low)
         int visitState = (effectList && effectList->unk00) ? 1 : 0;  // src: GUESS (low)
-        for (Struct_1405d1230_node* node = (Struct_1405d1230_node*)effectList; node; node = node->unk08) {  // src: GUESS (low)
+        for (Struct_1405d1230_node* node = (Struct_1405d1230_node*)effectList; node; node = node->next) {  // src: GUESS (low)
             if (visitState != 1) break;
-            visitState = ((MagicTarget__ForEachActiveEffectVisitor*)&gather)->Accept((ActiveEffect*)node->unk00);
+            visitState = ((MagicTarget__ForEachActiveEffectVisitor*)&gather)->Accept((ActiveEffect*)node->activeEffect);
         }
         for (unsigned idx = 0; idx < gather.size; ++idx) ActiveEffect_UpdateEffect(((long long*)gather.data)[idx], 0.0f);  // src: GUESS (low)
         if ((long long)magicItem == TESObjectREFR_pPlayerRefr && ((Struct_1405d2490_DAT_14219e5c0*)UI_pInstance)->unk160) {
             Gather doneGather;  // src: GUESS (medium)
             doneGather.vt = vtbl_1418f8e40;
             Struct_1405d1230_node* doneList = (Struct_1405d1230_node*)this->GetActiveEffectList();  // src: GUESS (medium)
-            if (!doneList || !doneList->unk00) visitStateAlt = 0;
+            if (!doneList || !doneList->activeEffect) visitStateAlt = 0;
             if (doneList) {
                 do {
                     if (visitStateAlt != 1) break;
-                    visitStateAlt = ((MagicTarget__ForEachActiveEffectVisitor*)&doneGather)->Accept((ActiveEffect*)doneList->unk00);
-                    doneList = doneList->unk08;
+                    visitStateAlt = ((MagicTarget__ForEachActiveEffectVisitor*)&doneGather)->Accept((ActiveEffect*)doneList->activeEffect);
+                    doneList = doneList->next;
                 } while (doneList);
             }
             for (unsigned idx2 = 0; idx2 < doneGather.size; ++idx2)  // src: GUESS (low)
@@ -571,11 +571,11 @@ long long MagicTarget::SetDisplacementSpell(long long value /* src: GUESS (mediu
     node = (Struct_1405d1230_node*)result;
     if (result) {
         do {
-            result = (long long)node->unk08;
-            if (!result && !node->unk00)
+            result = (long long)node->next;
+            if (!result && !node->activeEffect)
                 break;
-            entry = node->unk00;
-            node = node->unk08;
+            entry = node->activeEffect;
+            node = node->next;
             if (entry) {
                 // Nodes whose key matches get the value stored and are notified.
                 if (entry->unk40 == key) {
@@ -598,13 +598,13 @@ int MagicTarget::HasActiveEffectOfArchetype(void* target /* src: GUESS (low) */,
     do {
         if (matched)
             break;
-        Struct_1405d2bf0_entry* entry = (Struct_1405d2bf0_entry*)node->unk00;  // src: GUESS (low)
+        Struct_1405d2bf0_entry* entry = (Struct_1405d2bf0_entry*)node->activeEffect;  // src: GUESS (low)
         char* effect = entry ? (char*)entry->unk40 : 0;  // src: GUESS (low)
         // Match an entry whose effect reports archetype 0xA, optionally filtered by target and flag 0x8000.
         if (effect && (*(int (**)(void*))(*(char**)effect + 0x298))(effect) == 0xA && (!target || entry->unk68 == target) && (allowFlagged || (entry->unk7C & 0x8000) == 0)) {
             matched = 1;
         }
-        node = node->unk08;
+        node = node->next;
     } while (node);
     return matched;  // src: GUESS (low)
 }

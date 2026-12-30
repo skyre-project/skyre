@@ -17,12 +17,12 @@ struct Struct_140d6fc90_self {
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
     unsigned char unk25;                // 25
-    unsigned char unk26;                // 26
+    unsigned char flagByte;                // 26  src: GUESS (low)
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
-    double unk38;                       // 38
+    double delay;                       // 38  src: GUESS (low)
     unsigned long long unk40;           // 40
     unsigned char _pad_48[0x15B];
     unsigned char unk1A3[0x1];  // 1A3 only its address is used: extent unknown
@@ -42,17 +42,17 @@ extern "C" void* sub_140d6fc90(Struct_140d6fc90_self* self, Opaque_140d6fc90_a2*
 
     _ReadWriteBarrier();
 
-    uint8_t flagByte = self->unk26;
+    uint8_t flagByte = self->flagByte;
     self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (flagByte & 0xF1u) | 0x01u;
+    self->flagByte = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
     self->unk00 = vtbl_141a2d170;
     self->unk18 = vtbl_141a2d1f0;
 
     char* buf = (char*)&self->unk1A3;
-    self->unk28 = buf;
-    self->unk38 = delay;
+    self->buffer = buf;
+    self->delay = delay;
     self->unk30 = 0;
     self->unk40 = 0;
     *buf = 0;

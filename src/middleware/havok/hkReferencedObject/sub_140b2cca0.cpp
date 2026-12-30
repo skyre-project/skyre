@@ -62,7 +62,7 @@ namespace {
 // Struct_140b2cca0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b2cca0_elem {
     unsigned char _pad_0[0x50];
-    Struct_140b2cca0_p50* unk50;  // 50
+    Struct_140b2cca0_p50* condData;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b2cca0_elem) == 0x58, "Struct_140b2cca0_elem layout");
 }
@@ -73,7 +73,7 @@ struct Struct_140b2cca0_obj {
     Struct_140b2cca0_unk00* unk00;  // 00
     unsigned char _pad_8[0x88];
     void* unk90;                        // 90
-    int unk98;                          // 98
+    int subCount;                          // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
     Struct_140b2cca0_pA0* unkA0;  // A0
 };
@@ -129,10 +129,10 @@ extern "C" void sub_140b2cca0(Struct_140b2cca0_a1* graph /* src: GUESS (medium) 
             if (*hkClass_isSuperClass(DAT_14325dfb0, &superOut, key)) {
                 (*(void (**)(char*, char*))(obj->unk00)->unk58)((char*)obj, ctx.base);
             } else if (*hkClass_isSuperClass(hkbStateMachineClass, &stateOut, key)) {
-                int64_t subCount = obj->unk98;
+                int64_t subCount = obj->subCount;
                 for (int64_t i = 0; i < subCount; ++i) {
                     Struct_140b2cca0_elem* elem = (Struct_140b2cca0_elem*)((char**)obj->unk90)[i];
-                    Struct_140b2cca0_p50* condData = elem->unk50;
+                    Struct_140b2cca0_p50* condData = elem->condData;
                     if (condData) {
                         hkbBehaviorLinkingUtils_compileExpressionConditions(ctx.base, &condData->unk10);
                     }

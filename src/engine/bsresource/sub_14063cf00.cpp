@@ -23,7 +23,7 @@ namespace {
 // Struct_14063cf00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14063cf00_self {
     unsigned char _pad_0[0x110];
-    void* unk110;  // 110
+    void* cache;  // 110  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14063cf00_self) == 0x118, "Struct_14063cf00_self layout");
 }
@@ -60,16 +60,16 @@ extern "C" long long sub_14063cf00(Struct_14063cf00_self* self /* src: GUESS (hi
     char normPath[272];  // src: GUESS (medium) normalised copy of the input path
     guard.flag = 0;
     // lazily create the cache entry at self+0x110 on first use
-    if (self->unk110 == 0) {
+    if (self->cache == 0) {
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // one-time init guard
         BSResource__CacheDrive__Task* cache = (BSResource__CacheDrive__Task*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x40, 0, false);  // src: GUESS (medium)
         guard.v[0] = cache;
         if (cache) cache = (BSResource__CacheDrive__Task*)BSResource_CacheDrive_Task_ctor(cache, 0);
-        void* oldCache = self->unk110;  // src: GUESS (medium)
+        void* oldCache = self->cache;  // src: GUESS (medium)
         if (cache != oldCache) {
             // swap in the new cache with refcount handling on both sides
             if (cache) _InterlockedIncrement((volatile long*)&cache->_refCount);
-            self->unk110 = cache;
+            self->cache = cache;
             if (oldCache && _InterlockedExchangeAdd((volatile long*)((Struct_14063cf00_oldCache*)oldCache)->unk08, -1) == 1)
                 ((PolymorphicObject*)oldCache)->DeletingDtor(1);
         }
@@ -105,7 +105,7 @@ extern "C" long long sub_14063cf00(Struct_14063cf00_self* self /* src: GUESS (hi
     }
     Struct_14063cf00_oldCache* handle = (Struct_14063cf00_oldCache*)resolved;  // src: GUESS (low) extra reference held across the lookup
     if (handle) _InterlockedIncrement((volatile long*)handle->unk08);
-    long long result = BSResource_CacheDrive_Task_AddOp(self->unk110, (void**)&handle, mode);
+    long long result = BSResource_CacheDrive_Task_AddOp(self->cache, (void**)&handle, mode);
     Struct_14063cf00_oldCache* release = handle;  // src: GUESS (low) reference dropped after the lookup
     if (release && _InterlockedExchangeAdd((volatile long*)release->unk08, -1) == 1)
         result = (*(long long (**)(void*, int))(*(char**)release))(release, 1);

@@ -8,8 +8,8 @@
 namespace {
 // Struct_140d82850_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d82850_v4 {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long pTagPtrList;           // 00  src: GUESS (medium)
+    unsigned int tagCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d82850_v4) == 0x10, "Struct_140d82850_v4 layout");
@@ -19,7 +19,7 @@ extern "C" void sub_140d82850(GFxMovieDataDef__LoadTaskData* self, GFxTimelineDe
     EnterCriticalSection((LPCRITICAL_SECTION)self->PlaylistLock);
     unsigned long long idx = self->LoadingFrame;
     Struct_140d82850_v4* playlistEntry = &((Struct_140d82850_v4*)(*(void**)self->Playlist))[idx];
-    playlistEntry->unk00 = (unsigned long long)frame->pTagPtrList;
-    playlistEntry->unk08 = frame->TagCount;
+    playlistEntry->pTagPtrList = (unsigned long long)frame->pTagPtrList;
+    playlistEntry->tagCount = frame->TagCount;
     LeaveCriticalSection((LPCRITICAL_SECTION)self->PlaylistLock);
 }

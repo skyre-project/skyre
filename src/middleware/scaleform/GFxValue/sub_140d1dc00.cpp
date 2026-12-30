@@ -55,7 +55,7 @@ namespace {
 // Struct_140d1dc00_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1dc00_v5 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int rcBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -152,9 +152,9 @@ extern "C" GASObject* sub_140d1dc00(void** envHolder /* src: GUESS (medium) */, 
             if (child)
                 AddRef(child);
             {
-                unsigned rcBits = current->unk10;
+                unsigned rcBits = current->rcBits;
                 if ((rcBits & 0x3FFFFFF) != 0) {
-                    current->unk10 = rcBits - 1;
+                    current->rcBits = rcBits - 1;
                     GRefCountBaseGC_323_ReleaseInternal(current);
                 }
             }

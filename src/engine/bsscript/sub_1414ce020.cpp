@@ -13,9 +13,9 @@ namespace {
 // Struct_1414ce020_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ce020_self {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* nameSource;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
-    char* unk18;                        // 18
+    char* logger;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1414ce020_self) == 0x28, "Struct_1414ce020_self layout");
@@ -52,7 +52,7 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
         void* handle = (*(void* (**)(void*))(*(char**)(self->unk10) + 0x40))(self->unk10);  // src: GUESS (low)
         bool valid = ((char*)self)[0x28] && !BSStorage_Write_unsigned_int64(self->unk00, (unsigned long long)handle);  // src: GUESS (low)
         ((char*)self)[0x28] = valid;
-        written = valid && BSScript_Object_SaveObject(ref, self->unk00, (const BSScript__IVMSaveLoadInterface*)self->unk10, (const BSScript__IVirtualMachine*)self->unk18);
+        written = valid && BSScript_Object_SaveObject(ref, self->unk00, (const BSScript__IVMSaveLoadInterface*)self->unk10, (const BSScript__IVirtualMachine*)self->logger);
         ((char*)self)[0x28] = written;
         if (!written) {
             int* tagSlot = (int*)(*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8) + 0x768);  // src: GUESS (low)
@@ -69,11 +69,11 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
                 BSFixedString_assign_b11e0(&name, &refSrc->name);
             }
             char* formName = nullptr;  // src: GUESS (medium)
-            char* nameSource = self->unk08;  // src: GUESS (medium)
+            char* nameSource = self->nameSource;  // src: GUESS (medium)
             (*(void (**)(void*, void*, char**))(*(char**)nameSource + 0x58))(nameSource, self->unk20, &formName);
             char buffer[1048];  // src: GUESS (medium)
             crt_sprintf_s_18990(buffer, 0x400u, str_FailedToWriteScriptSAttachedToSToSaveGame, name, formName);
-            char* logger = self->unk18;  // src: GUESS (medium)
+            char* logger = self->logger;  // src: GUESS (medium)
             (*(void (**)(void*, char*, int))(*(char**)logger + 0x18))(logger, buffer, 2);
             BSFixedString_Release(&formName);
             if (refCount) {
@@ -100,7 +100,7 @@ extern "C" char sub_1414ce020(Struct_1414ce020_self* self /* src: GUESS (medium)
             status = 2;
             msg = "Failed to write Null object to save game";
         }
-        char* logger = self->unk18;  // src: GUESS (medium)
+        char* logger = self->logger;  // src: GUESS (medium)
         return (*(char (**)(void*, const char*, long long))(*(char**)logger + 0x18))(logger, msg, status);
     }
 }

@@ -48,7 +48,7 @@ struct Struct_1412450e0_list {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int flags;  // 18
     unsigned char _pad_1C[0x4];
@@ -177,7 +177,7 @@ unsigned int MovementActorAvoidanceParameters::CopyTo(void* dst__p) {
 __int64 MovementActorAvoidanceParameters::WriteUInt32Array(PathingStreamSaveGame* target /* src: GUESS (low) */) {
     SKD_FN(1412450e0);
     Struct_1412450e0_list* list /* src: GUESS (low) */ = (Struct_1412450e0_list*)this;
-    unsigned int count = list->unk10;  // src: GUESS (medium)
+    unsigned int count = list->count;  // src: GUESS (medium)
     ((void (*)(void*, unsigned int))(*(PathingStreamSaveGame_vtbl**)(target))->DoWrite_4)(target, count);
     if (count) {
         u64 remaining = count;  // src: GUESS (medium)

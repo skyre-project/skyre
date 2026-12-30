@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1408f0c90_oldRef) == 0xC, "Struct_1408f0c90_oldRef l
 namespace {
 // Struct_1408f0c90_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0c90_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f0c90_slot) == 0x8, "Struct_1408f0c90_slot layout");
 }
@@ -58,11 +58,11 @@ extern "C" void sub_1408f0c90(Struct_1408f0c90_slot* slot /* src: GUESS (medium)
     Struct_1408f0c90_newRef* newRef = (Struct_1408f0c90_newRef*)fetched;  // src: GUESS (medium) refcount at +8
     if (fetched)
         _InterlockedIncrement((volatile long*)&fetched->unk08);
-    Struct_1408f0c90_oldRef* oldRef = (Struct_1408f0c90_oldRef*)slot->unk00;  // src: GUESS (medium)
+    Struct_1408f0c90_oldRef* oldRef = (Struct_1408f0c90_oldRef*)slot->ref;  // src: GUESS (medium)
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->unk08);
-        slot->unk00 = newRef;
+        slot->ref = newRef;
         // release previous value; delete via vtbl slot 0 when count hits zero
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);

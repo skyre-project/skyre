@@ -9,7 +9,7 @@
 namespace {
 // Struct_140cfd010_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfd010_data {
-    long long unk00;                    // 00
+    long long length;                    // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -37,7 +37,7 @@ extern "C" long long* sub_140cfd010(GStringLH* dst /* src: GUESS (medium) */, co
         data = (Struct_140cfd010_data*)(*(void* (**)(void*, size_t, int))(*(char**)allocator + 0x50))(allocator, len + 0x10, 0);
         ((char*)data)[len + 0xc] = 0;
         data->unk08 = 1;
-        data->unk00 = len;
+        data->length = len;
     } else {
         _InterlockedExchangeAdd(&g_GString_data, 1);  // shared empty string refcount
         data = (Struct_140cfd010_data*)Scaleform_String_NullData;

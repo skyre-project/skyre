@@ -275,7 +275,7 @@ namespace {
 struct Struct_1406b3360_list {
     Struct_1406b3360_cur* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 }
@@ -530,7 +530,7 @@ float CombatUtilities::CalculateAttackRange(Actor* self_14086b240, Actor* otherA
         return 0.0f;
     listHeader = (Struct_1406b3360_list*)&process->equippedForms;
     if (listHeader) {
-        entryCount = listHeader->unk10;
+        entryCount = listHeader->entryCount;
         if (!entryCount)
             goto LABEL_12;
         entry = (char**)listHeader->unk00;

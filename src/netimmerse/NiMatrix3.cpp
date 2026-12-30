@@ -175,7 +175,7 @@ namespace {
 struct Struct_140eddf60_self {
     float unk00;  // 00
     unsigned char _pad_4[0x8];
-    float unk0C;                        // 0C
+    float zComponent;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -194,7 +194,7 @@ struct Struct_140ede070_self {
     float unk08;                        // 08
     float unk0C;                        // 0C
     unsigned char _pad_10[0x8];
-    float unk18;                        // 18
+    float sinValue;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
@@ -618,7 +618,7 @@ char NiMatrix3::ToEulerAngles(float* outFirst /* src: GUESS (low) */, float* out
     SKD_FN(140eddf60);
     Struct_140eddf60_self* self /* src: GUESS (low) */ = (Struct_140eddf60_self*)this;
     float angle;  // src: GUESS (medium)
-    float zComponent = self->unk0C;  // src: GUESS (medium)
+    float zComponent = self->zComponent;  // src: GUESS (medium)
     // Clamp to [-1, 1] before asin; 1.5707964f is pi/2.
     if (zComponent <= -1.0f) {
         angle = -1.5707964f;
@@ -647,7 +647,7 @@ char NiMatrix3::ToEulerAngles(float* outFirst /* src: GUESS (low) */, float* out
 char NiMatrix3::GetEulerAngles(float* outYaw /* src: GUESS (low) */, float* outPitch /* src: GUESS (low) */, float* outRoll /* src: GUESS (low) */) {
     SKD_FN(140ede070);
     Struct_140ede070_self* self /* src: GUESS (medium) */ = (Struct_140ede070_self*)this;
-    float sinValue = self->unk18;  // src: GUESS (medium)
+    float sinValue = self->sinValue;  // src: GUESS (medium)
     float angle;  // src: GUESS (medium)
     if (sinValue <= -1.0f) {
         angle = -1.5707964f;

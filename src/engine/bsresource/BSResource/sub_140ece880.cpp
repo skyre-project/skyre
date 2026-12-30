@@ -28,7 +28,7 @@ namespace {
 // Struct_140ece880_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ece880_prevEntry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ece880_prevEntry) == 0x18, "Struct_140ece880_prevEntry layout");
 }
@@ -70,7 +70,7 @@ extern "C" unsigned int sub_140ece880(unsigned int key /* src: GUESS (medium) */
             char* sentinel = (char*)table->unk28;  // src: GUESS (medium) end-of-chain sentinel
             if ((char*)nextEntry == sentinel) {
                 if (prevEntry)
-                    prevEntry->unk10 = sentinel;
+                    prevEntry->sentinel = sentinel;
                 entry->unk10 = 0;
             } else {
                 entry->unk10 = 0;

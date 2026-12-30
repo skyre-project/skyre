@@ -57,8 +57,8 @@ struct TESObjectREFR;
 namespace {
 // Struct_140318300_step: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140318300_step {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* stepData;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140318300_step) == 0x10, "Struct_140318300_step layout");
 }
@@ -279,22 +279,22 @@ TESIdleForm* BGSCameraPathManager::GetCameraPathToPlay(TESObjectREFR* key /* src
     {
         // walk the idle's data chain, summing the step values
         Struct_140318300_step* step = (Struct_140318300_step*)&hit->data;  // src: GUESS (medium) (cursor over the data chain)
-        if (hit->childIdles || step->unk00) {
+        if (hit->childIdles || step->stepData) {
             *out = 0.0f;
             char chainOk = 1;  // src: GUESS (medium) (cleared when a step is invalid)
             if ((char*)hit != (char*)0xFFFFFFFFFFFFFFD8ull) {
                 do {
-                    if ((!step->unk08 && !step->unk00) || !chainOk) break;
-                    Struct_140318300_stepData* stepData = (Struct_140318300_stepData*)step->unk00;  // src: GUESS (medium) (current step record)
+                    if ((!step->next && !step->stepData) || !chainOk) break;
+                    Struct_140318300_stepData* stepData = (Struct_140318300_stepData*)step->stepData;  // src: GUESS (medium) (current step record)
                     if (stepData) {
                         if (stepData->unk78 != 0.0f || stepData->unk74 != 0.0f) {
                             *out = stepData->unk74 + *out;
-                            step = (Struct_140318300_step*)step->unk08;
+                            step = (Struct_140318300_step*)step->next;
                             continue;
                         }
                         hit = 0;
                     }
-                    step = (Struct_140318300_step*)step->unk08;
+                    step = (Struct_140318300_step*)step->next;
                     chainOk = 0;
                 } while (step);
             }

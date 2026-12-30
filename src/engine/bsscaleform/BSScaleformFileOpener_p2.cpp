@@ -8,7 +8,7 @@ namespace {
 // Struct_141174400_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141174400_subsystem {
     unsigned char _pad_0[0x230];
-    void* unk230;  // 230
+    void* subsystemHandle;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141174400_subsystem) == 0x238, "Struct_141174400_subsystem layout");
 }
@@ -85,7 +85,7 @@ long long BSScaleformFileOpener::InitSDM() {
         *(char**)BSResource_EntryDB_ScaleformFil_pInstance = (char*)subsystem;
     }
     // every call registers the handle on the subsystem, then notifies both helpers
-    subsystem->unk230 = subsystemHandle;
+    subsystem->subsystemHandle = subsystemHandle;
     BSResource_RegisterDBForExtension(*(unsigned*)g_BSScaleformFileOpener_InitSDM_int, (void*)*(long long*)BSResource_EntryDB_ScaleformFil_pInstance);
     return BSResource_RegisterDBForExtension(*(unsigned*)g_BSScaleformFileOpener_InitSDM_int_2, (void*)*(long long*)BSResource_EntryDB_ScaleformFil_pInstance);
 }

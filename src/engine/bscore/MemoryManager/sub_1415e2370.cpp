@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1415e2370_entry) == 0x160, "Struct_1415e2370_entry l
 namespace {
 // Struct_1415e2370_nameSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2370_nameSrc {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e2370_nameSrc) == 0x8, "Struct_1415e2370_nameSrc layout");
 }
@@ -70,7 +70,7 @@ extern "C" void nullsub_391();
 extern "C" void sub_1415e2370(Opaque_1415e2370_ctx* ctx /* src: GUESS (low) */, char**** keyRef /* src: GUESS (low) */, int flag /* src: GUESS (low) */) {
     if (!flag) {
         Struct_1415e2370_nameSrc* nameSrc = (Struct_1415e2370_nameSrc*)**keyRef;  // src: GUESS (medium)
-        const char* name = (char*)nameSrc->unk00;  // src: GUESS (medium)
+        const char* name = (char*)nameSrc->name;  // src: GUESS (medium)
         const char* key = name ? name : str_Empty_19;  // src: GUESS (medium)
         BSStr lookupKey = {nullptr, 0};  // src: GUESS (medium)
         BSString_Set_0d710(&lookupKey, key, 0);

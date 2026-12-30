@@ -20,7 +20,7 @@ static_assert(sizeof(Struct_1404339b0_holder) == 0x80, "Struct_1404339b0_holder 
 // Struct_1404339b0_target: a record only this function uses (the object at holder+0x78; its texture ref at +0xB0); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_1404339b0_target {
     unsigned char _pad_0[0xB0];
-    NiRefObject* unkB0;  // B0  texture ref
+    NiRefObject* ref;  // B0  texture ref  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404339b0_target) == 0xB8, "Struct_1404339b0_target layout");
 // Opaque_1404339b0_ctx: an object the code only passes on, never accesses (unused first argument); src: SHAPE (opaque placeholder, class not known)
@@ -60,12 +60,12 @@ extern "C" long long sub_1404339b0(Opaque_1404339b0_ctx* ctx /* src: GUESS (low)
         }
     }
     ret = holder->unk78;
-    oldRef = ret->unkB0;
+    oldRef = ret->ref;
     if ((volatile long*)oldRef != (volatile long*)newRef) {
         // take a reference on the new ref before publishing it, then release the old one
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        ret->unkB0 = newRef;
+        ret->ref = newRef;
         if (oldRef) {
             ret = (Struct_1404339b0_target*)(unsigned long long)(unsigned int)_InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1);
             if ((int)(long long)ret == 1)

@@ -45,7 +45,7 @@ namespace {
 // Struct_14132f940_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132f940_p {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long length;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132f940_p) == 0x18, "Struct_14132f940_p layout");
 }
@@ -208,7 +208,7 @@ extern "C" void sub_14132f940(Struct_14132f940_a1* owner /* src: GUESS (low) */,
                         bool ok = true;
                         if (!mgr[0xb]) {
                             Struct_14132f940_p* p = (Struct_14132f940_p*)((Struct_14132f940_it*)it)->unk890;
-                            uint64_t len = p->unk10;
+                            uint64_t len = p->length;
                             char* str = *(char**)((char*)p - 8);
                             if (str == *(char**)p) {
                                 str = (char*)((Struct_14132f940_p_2*)p)->unk18;

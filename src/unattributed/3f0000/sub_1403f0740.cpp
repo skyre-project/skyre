@@ -6,7 +6,7 @@ namespace {
 // Struct_1403f0740_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f0740_node {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f0740_node) == 0x10, "Struct_1403f0740_node layout");
 }
@@ -18,8 +18,8 @@ extern "C" long long* sub_1403f0740(Struct_1403f0740* list /* src: GUESS (medium
     Struct_1403f0740_node* node = (Struct_1403f0740_node*)list->unk08;  // src: GUESS (medium) (head of child list at list[1])
     if (node) {
         do {
-            lastLink = &node->unk08;
-            node = (Struct_1403f0740_node*)node->unk08;
+            lastLink = &node->next;
+            node = (Struct_1403f0740_node*)node->next;
             *lastLink = 0;
             Struct_1403f0740* child = (Struct_1403f0740*)list->unk08;  // src: GUESS (medium) (current child node to free)
             if (child) {

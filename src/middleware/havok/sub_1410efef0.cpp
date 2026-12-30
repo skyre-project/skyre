@@ -42,7 +42,7 @@ struct Struct_1410efef0_v9 {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     Struct_1410efef0_unk10_el* unk10;   // 10
-    int unk18;                          // 18
+    int index;                          // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_1410efef0_v9) == 0x20, "Struct_1410efef0_v9 layout");
@@ -68,7 +68,7 @@ extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) *
         vertices->unk08 = 0;
         vertices->unk0C = 0x80000000u;
         vertices->unk10 = 0;
-        vertices->unk18 = 0;
+        vertices->index = 0;
         vertices->unk1C = 0x80000000u;
     } else {
         vertices = 0;
@@ -92,13 +92,13 @@ extern "C" void* sub_1410efef0(Opaque_1410efef0_a1* object /* src: GUESS (low) *
                     char* unk10 = (char*)connectivity->unk10;
                     triangle[1] = *(unsigned short*)(unk10 + position - 2);
                     triangle[2] = *(unsigned short*)(unk10 + position);
-                    if (vertices->unk18 == (int)(vertices->unk1C & 0x3FFFFFFFu))
+                    if (vertices->index == (int)(vertices->unk1C & 0x3FFFFFFFu))
                         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)&vertices->unk10, 0x10);
                     position += 2;
                     __m128i val = _mm_loadu_si128((__m128i*)triangle);
-                    int idx = vertices->unk18;
+                    int idx = vertices->index;
                     _mm_storeu_si128((__m128i*)(vertices->unk10)[idx].unk00, val);
-                    (vertices->unk18)++;
+                    (vertices->index)++;
                     --remaining;
                 } while (remaining);
             }

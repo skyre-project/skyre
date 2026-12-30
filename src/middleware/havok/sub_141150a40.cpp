@@ -27,7 +27,7 @@ namespace {
 struct Struct_141150a40_p {
     unsigned char _pad_0[0x608];
     void* unk608;                       // 608
-    void* unk610;                       // 610
+    void* currentStream;                       // 610  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141150a40_p) == 0x618, "Struct_141150a40_p layout");
 }
@@ -37,12 +37,12 @@ extern "C" void sub_141150a40(void** self) {
     while ((*self)) {
         Struct_141150a40_p* p = (Struct_141150a40_p*)(*self);
         Struct_141150a40_v3* unk608 = (Struct_141150a40_v3*)p->unk608;
-        char* unk610 = (char*)p->unk610;
+        char* unk610 = (char*)p->currentStream;
         if (unk608)
             unk608->unk610 = unk610;
         else
             *self = unk610;
-        Struct_141150a40_v5* currentStream = (Struct_141150a40_v5*)p->unk610;
+        Struct_141150a40_v5* currentStream = (Struct_141150a40_v5*)p->currentStream;
         if (currentStream)
             currentStream->unk608 = (char*)p->unk608;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(p, 0x620);

@@ -6,7 +6,7 @@ namespace {
 // Struct_14132b1a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14132b1a0_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132b1a0_a2) == 0x40, "Struct_14132b1a0_a2 layout");
 }
@@ -23,15 +23,15 @@ extern "C" __int64 sub_14132b1a0(__int64 self /* src: GUESS (medium) */, Struct_
         slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
         static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
         copy = 0;
-        char* unk38 = callback->unk38;
+        char* unk38 = callback->function;
         if (unk38)
             copy = (*(__int64 (**)(void*, void*))(*(char**)unk38))(unk38, buf);
         __int64 result = BSPlatform_StartPagedAuthorContentSearch(self, true, buf);
         __int64 queryId = result;
-        char* function = callback->unk38;
+        char* function = callback->function;
         if (function) {
             (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-            callback->unk38 = 0;
+            callback->function = 0;
             return queryId;
         }
         return result;

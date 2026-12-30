@@ -60,8 +60,8 @@ struct Struct_141601df0_btn1 {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x3C];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float padY;                        // 58  src: GUESS (low)
+    float padX;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x8];
     char* unk68;                        // 68
     Struct_141601df0_img1* unk70;       // 70
@@ -82,8 +82,8 @@ struct Struct_141601df0_btn2 {
     float unk14;                        // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x3C];
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float padY;                        // 58  src: GUESS (low)
+    float padX;                        // 5C  src: GUESS (low)
     unsigned char _pad_60[0x8];
     char* unk68;                        // 68
     Struct_141601df0_img2* unk70;       // 70
@@ -325,8 +325,8 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         btn1->unk0C = x0_1;
         btn1->unk10 = y0_1;
         btn1->unk18 = y1_1;
-        float padY = btn1->unk58;  // src: GUESS (low)
-        float padX = btn1->unk5C;  // src: GUESS (low)
+        float padY = btn1->padY;  // src: GUESS (low)
+        float padX = btn1->padX;  // src: GUESS (low)
         char* child = btn1->unk68;  // src: GUESS (low)
         float dy = (rect[3] - rect[1]) - padY;  // src: GUESS (low)
         float dx = rect[2] - rect[0];  // src: GUESS (low)
@@ -371,8 +371,8 @@ void LoadOrderBox::Update_141601df0(float dt /* src: GUESS (medium) */) {
         btn2->unk14 = x1_2;
         btn2->unk10 = 0xC2340000;
         btn2->unk18 = 0x42340000;
-        float padY = btn2->unk58;  // src: GUESS (low)
-        float padX = btn2->unk5C;  // src: GUESS (low)
+        float padY = btn2->padY;  // src: GUESS (low)
+        float padX = btn2->padX;  // src: GUESS (low)
         char* child = btn2->unk68;  // src: GUESS (low)
         float dy = (rect[3] - rect[1]) - padY;  // src: GUESS (low)
         float dx = rect[2] - rect[0];  // src: GUESS (low)

@@ -40,7 +40,7 @@ struct Struct_14115cbb0_a2 {
     unsigned char _pad_21[0x3];
     unsigned int unk24;  // 24
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* nextFreeResult;  // 30  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14115cbb0_a2) == 0x38, "Struct_14115cbb0_a2 layout");
 }
@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_14115cbb0_a2) == 0x38, "Struct_14115cbb0_a2 layout")
 extern "C" void sub_14115cbb0(Struct_14115cbb0_a1* object /* src: GUESS (low) */, Struct_14115cbb0_a2* sourceState /* src: GUESS (low) */, char* childBase /* src: GUESS (low) */) {
     object->hitFraction = 1.0f;
     object->hit = 0;
-    object->result = sourceState->unk30;
+    object->result = sourceState->nextFreeResult;
     _ReadWriteBarrier();
-    object->nextFreeResult = sourceState->unk30;
+    object->nextFreeResult = sourceState->nextFreeResult;
     object->originalInput = sourceState;
     object->workInput_filterInfo = sourceState->unk24;
     object->command = sourceState;

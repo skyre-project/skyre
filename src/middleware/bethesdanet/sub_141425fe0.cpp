@@ -6,7 +6,7 @@ namespace {
 // Struct_141425fe0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141425fe0_a1 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* document;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x17A0];
@@ -29,11 +29,11 @@ extern "C" void sub_141425fe0(Struct_141425fe0_a1* self /* src: GUESS (medium) *
             function(self->unk1800);
         self->unk1800 = nullptr;
         bnet_JsonNode_ClearChildren(&self->unk17D8);
-        void* document = self->unk20;
+        void* document = self->document;
         if (document) {
             if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                 ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(document);
-            self->unk20 = nullptr;
+            self->document = nullptr;
             self->unk28 = nullptr;
             self->unk30 = nullptr;
         }

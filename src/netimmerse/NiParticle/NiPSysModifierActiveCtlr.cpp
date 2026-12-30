@@ -28,7 +28,7 @@ struct Struct_140fb5740_value;
 namespace {
 // Struct_140fb5740_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb5740_node {
-    Struct_140fb5740_node* unk00;  // 00
+    Struct_140fb5740_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fb5740_value* unk10;  // 10
 };
@@ -135,7 +135,7 @@ char NiPSysModifierActiveCtlr::InterpTargetIsCorrectType(char* owner /* src: GUE
         return 0;
     for (;;) {
         Struct_140fb5740_value* value = node->unk10;  // src: GUESS (medium)
-        node = node->unk00;
+        node = node->next;
         if (value) {
             if ((char*)value->unk10 == (char*)(*(void**)&this->modifierName))
                 return 1;

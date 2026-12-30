@@ -12,8 +12,8 @@ struct Struct_14117c850_root {
     unsigned char _pad_0[0x230];
     unsigned char unk230[0x658];        // 230  src: SHAPE (embedded object: address only)
     unsigned char unk888[0x28];         // 888  src: SHAPE (embedded object: address only)
-    void* unk8B0;                       // 8B0
-    unsigned long long unk8B8;          // 8B8
+    void* table;                       // 8B0  src: GUESS (low)
+    unsigned long long capacity;          // 8B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117c850_root) == 0x8C0, "Struct_14117c850_root layout");
 }
@@ -27,21 +27,21 @@ extern "C" void sub_14117c850(void* self, unsigned long long id, char* desc) {
     Struct_14117c850_root* root = (Struct_14117c850_root*)Scaleform_HeapPT_GlobalRoot;
     unsigned long long* alloc = (unsigned long long*)&root->unk230;
     EnterCriticalSection((CRITICAL_SECTION*)&root->unk888);
-    if (root->unk8B8 < id) {
+    if (root->capacity < id) {
         unsigned long long cap = (id + 0xF) & ~0xFull;
         void* tbl = (void*)GHeapBookkeeper_Alloc(alloc, 8 * cap);
         memset(tbl, 0, 8 * cap);
-        void* old = root->unk8B0;
+        void* old = root->table;
         if (old) {
-            memcpy(tbl, old, 8 * root->unk8B8);
-            GHeapBookkeeper_Free(alloc, (unsigned long long)root->unk8B0, 8 * root->unk8B8);
+            memcpy(tbl, old, 8 * root->capacity);
+            GHeapBookkeeper_Free(alloc, (unsigned long long)root->table, 8 * root->capacity);
         }
-        root->unk8B0 = tbl;
-        root->unk8B8 = cap;
+        root->table = tbl;
+        root->capacity = cap;
     }
-    unsigned long long* slot = (unsigned long long*)((char*)root->unk8B0 + 8 * id - 8);
+    unsigned long long* slot = (unsigned long long*)((char*)root->table + 8 * id - 8);
     *slot = GHeapBookkeeper_Alloc(alloc, 0x168);
-    slot = (unsigned long long*)((char*)root->unk8B0 + 8 * id - 8);
+    slot = (unsigned long long*)((char*)root->table + 8 * id - 8);
     *slot = (unsigned long long)GSysAllocWrapper_ctor((unsigned long long*)*slot, desc);
     LeaveCriticalSection((CRITICAL_SECTION*)&root->unk888);
 }

@@ -15,8 +15,8 @@ struct Opaque_1413b7990_mem;
 namespace {
 // Struct_1413b7e30_oldValue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413b7e30_oldValue {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char exists;                // 00  src: GUESS (low)
+    unsigned char valid;                // 01  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_1413b7e30_oldValue) == 0x8, "Struct_1413b7e30_oldValue layout");
@@ -93,8 +93,8 @@ extern "C" void** sub_1413b7e30(void** self /* src: GUESS (medium) */, void** ou
         return out;
     }
     Struct_1413b7e30_oldValue* result = (Struct_1413b7e30_oldValue*)(*(void* (**)(unsigned long long))g_bnet_ModDetails_dtor_pItem)(2);  // src: GUESS (medium) 2-byte result
-    result->unk00 = exists;
-    result->unk01 = valid;
+    result->exists = exists;
+    result->valid = valid;
     Struct_1413b7e30_task* task = (Struct_1413b7e30_task*)self[0x23028 / 8];  // src: GUESS (medium) pending task object
     void (*old)(void*) = (void (*)(void*))task->unk88;  // src: GUESS (medium) previous deleter
     task->unk88 = (void*)BethesdaNet_FreeHook;

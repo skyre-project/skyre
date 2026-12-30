@@ -6,9 +6,9 @@ namespace {
 // Struct_140eaaf30_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eaaf30_array {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long count;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long buffer;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eaaf30_array) == 0x20, "Struct_140eaaf30_array layout");
 }
@@ -17,23 +17,23 @@ static_assert(sizeof(Struct_140eaaf30_array) == 0x20, "Struct_140eaaf30_array la
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" __int64 sub_140eaaf30(Struct_140eaaf30_array* array /* src: GUESS (medium) */) {
-    ptrdiff_t count = array->unk08;  // src: GUESS (medium) element count stored at +0x8
+    ptrdiff_t count = array->count;  // src: GUESS (medium) element count stored at +0x8
     if (count) {
-        __int64* elem = (__int64*)array->unk18 + (count - 1);  // src: GUESS (medium) last element first
+        __int64* elem = (__int64*)array->buffer + (count - 1);  // src: GUESS (medium) last element first
         do {
-            --array->unk08;
+            --array->count;
             GMemoryHeap* alloc = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator singleton
             alloc->vtbl->Free(alloc, (void*)(*elem));
             elem--;
-        } while (array->unk08);
-        __int64 buffer = array->unk18;  // src: GUESS (medium) element buffer at +0x18
-        array->unk08 = -1;
+        } while (array->count);
+        __int64 buffer = array->buffer;  // src: GUESS (medium) element buffer at +0x18
+        array->count = -1;
         GMemoryHeap* alloc2 = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator singleton
         alloc2->vtbl->Free(alloc2, (void*)buffer);
     }
     array->unk10 = 0;
-    array->unk08 = 0;
+    array->count = 0;
     array->unk00 = 0;
-    array->unk18 = 0;
+    array->buffer = 0;
     return 0;
 }

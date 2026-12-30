@@ -24,7 +24,7 @@ namespace {
 // Struct_14155c850_slice: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14155c850_slice {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* ref;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14155c850_slice) == 0x50, "Struct_14155c850_slice layout");
 }
@@ -136,9 +136,9 @@ void BSShadowLight::SetShadowMapCount(unsigned n /* src: GUESS (medium) */) {
                 ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->unkCC = 0x3F800000;  // 1.0f
                 ((Struct_14155c850_data*)((char*)this->shadowMapDataList.data + off))->unkE8 = 1;
                 Struct_14155c850_slice* slice = (Struct_14155c850_slice*)((char*)this->shadowMapDataList.data + off);  // src: GUESS (medium)
-                NiRefObject* ref = (NiRefObject*)slice->unk48;  // src: GUESS (medium) ref-counted object
+                NiRefObject* ref = (NiRefObject*)slice->ref;  // src: GUESS (medium) ref-counted object
                 if (ref) {
-                    slice->unk48 = 0;
+                    slice->ref = 0;
                     if (_InterlockedExchangeAdd((volatile long*)&ref->_refCount, -1) == 1)
                         ref->DeleteThis();
                 }

@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_141618410_mod) == sizeof(MarketplaceContent), "Struc
 // Struct_141618410_archive: LoadOrderArchive with the members this function uses; src: SHAPE (unk<offset>)
 struct Struct_141618410_archive {
     unsigned char _pad_0[0x68];
-    MarketplaceVector unk68;            // 68  the installed mods
+    MarketplaceVector installed;            // 68  the installed mods  src: GUESS (low)
     MarketplaceVector unk80;            // 80  the loaded order
 };
 static_assert(sizeof(Struct_141618410_archive) == 0x98, "Struct_141618410_archive layout");
@@ -73,7 +73,7 @@ __forceinline void Rotate(MarketplaceContent* first, MarketplaceContent* middle,
 }  // namespace
 
 extern "C" void sub_141618410(Struct_141618410_archive* archive /* src: GUESS (high) */) {
-    MarketplaceVector& installed = archive->unk68;  // src: GUESS (medium)
+    MarketplaceVector& installed = archive->installed;  // src: GUESS (medium)
     for (int i = 0; (size_t)(long long)i < Count(archive->unk80); ++i) {
         const MarketplaceContent mod(archive->unk80.first[i]);  // src: GUESS (high)
         const int found = FindInstalled(installed, Mod(mod));  // src: GUESS (high)

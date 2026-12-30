@@ -71,7 +71,7 @@ namespace {
 // Struct_1406675a0_sigRow: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406675a0_sigRow {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short entryCount;  // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
 };
@@ -488,7 +488,7 @@ void TaskQueueInterface::QueueScriptFunctionCall(int id /* src: GUESS (medium) *
     msg[2] = (unsigned long long)obj;
     if (obj != nullptr) _InterlockedIncrement((volatile long*)&obj->unk28);
     Struct_1406675a0_sigRow* sigRow = (Struct_1406675a0_sigRow*)&((Struct_scriptFunctions_el*)scriptFunctions)[(unsigned long long)(unsigned)(id - 0x1000)];  // src: GUESS (high) -- signature row for id
-    unsigned long long entryCount = sigRow->unk22;  // src: GUESS (high) -- entry count
+    unsigned long long entryCount = sigRow->entryCount;  // src: GUESS (high) -- entry count
     if (entryCount != 0) {
         s64 msgSlot = 3;  // src: GUESS (high) -- next msg slot
         s64 entryOff = 0;  // src: GUESS (high) -- byte offset into entries

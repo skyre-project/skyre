@@ -7,7 +7,7 @@ namespace {
 // Struct_140ea5450_key: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ea5450_key {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long klen;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140ea5450_key) == 0x20, "Struct_140ea5450_key layout");
@@ -82,7 +82,7 @@ struct Struct_140ea5450_node {
     unsigned char _pad_1A[0x6];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
+    unsigned long long nlen;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140ea5450_node) == 0x40, "Struct_140ea5450_node layout");
@@ -91,7 +91,7 @@ static_assert(sizeof(Struct_140ea5450_node) == 0x40, "Struct_140ea5450_node layo
 namespace {
 // Struct_140ea5450_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea5450_out {
-    long long unk00;                    // 00
+    long long cand;                    // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -131,8 +131,8 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                     long long q = (long long)&node->unk20;
                     if (node->unk38 >= 8)
                         q = (long long)node->unk20;
-                    unsigned long long klen = key->unk10;
-                    unsigned long long nlen = node->unk30;
+                    unsigned long long klen = key->klen;
+                    unsigned long long nlen = node->nlen;
                     unsigned long long n = nlen;
                     if (klen < nlen) n = klen;
                     if (n) {
@@ -149,7 +149,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                     } else {
                     L17:
                         if (nlen >= klen)
-                            dir = node->unk30 > klen;
+                            dir = node->nlen > klen;
                         else
                             dir = -1;
                     }
@@ -161,8 +161,8 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                     char* k = (char*)key;
                     if (key->unk18 >= 8)
                         k = *(char**)key;
-                    unsigned long long nlen = node->unk30;
-                    unsigned long long klen = key->unk10;
+                    unsigned long long nlen = node->nlen;
+                    unsigned long long klen = key->klen;
                     unsigned long long n = klen;
                     if (nlen < klen) n = nlen;
                     unsigned v;
@@ -180,7 +180,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
                     } else {
                     L34:
                         if (klen >= nlen)
-                            v = key->unk10 > nlen;
+                            v = key->klen > nlen;
                         else
                             v = 0xFFFFFFFF;
                     }
@@ -196,7 +196,7 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
         Struct_140ea5450_cand* cand = (Struct_140ea5450_cand*)where;
         if ((char)dir) {
             if ((long long)where == head->unk00) {
-                out->unk00 = *std_map_std_wstring_Insert_node(map, &mapArg, 1, (long long*)where, key);
+                out->cand = *std_map_std_wstring_Insert_node(map, &mapArg, 1, (long long*)where, key);
                 out->unk08 = 1;
                 return (char*)out;
             }
@@ -216,10 +216,10 @@ extern "C" char* sub_140ea5450(long long* map, Struct_140ea5450_out* out, char n
             }
         }
         if (std_less_std_wstring_call(map, &cand->unk20, key)) {
-            out->unk00 = *std_map_std_wstring_Insert_node(mapArg, tmp, dir, (long long*)where, key);
+            out->cand = *std_map_std_wstring_Insert_node(mapArg, tmp, dir, (long long*)where, key);
             out->unk08 = 1;
         } else {
-            out->unk00 = (long long)cand;
+            out->cand = (long long)cand;
             out->unk08 = 0;
         }
         return (char*)out;

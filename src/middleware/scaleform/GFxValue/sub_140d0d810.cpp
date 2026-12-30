@@ -37,7 +37,7 @@ namespace {
 // Struct_140d0d810_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0d810_v5 {
     unsigned char _pad_0[0xD0];
-    char* unkD0;  // D0
+    char* characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d0d810_v5) == 0xD8, "Struct_140d0d810_v5 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d0d810_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0d810_v9 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long frame;                    // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
 };
@@ -80,7 +80,7 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
                 if (unk00)
                     unk00->unk10 = (unk00->unk10 + 1) & 0x8fffffffu;
                 self->unk10 = 0;
-                long long localFrame = foundFunction->unk08;
+                long long localFrame = foundFunction->frame;
                 if (localFrame)
                     GASFunctionRefBase_SetLocalFrame((char*)&self->unk08, (char*)localFrame, foundFunction->unk10 & 1);
             }
@@ -122,7 +122,7 @@ extern "C" char sub_140d0d810(GASValue* self /* src: GUESS (medium) */, char* ob
         if (!character) {
             characterHandle = 0;
         } else {
-            characterHandle = character->unkD0;
+            characterHandle = character->characterHandle;
             if (!characterHandle)
                 characterHandle = (char*)GFxASCharacter_CreateCharacterHandle((long long*)character);
         }

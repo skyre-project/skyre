@@ -41,7 +41,7 @@ struct Struct_1414c3070_entry {
     unsigned char _pad_0[0x58];
     int unk58;  // 58
     unsigned char _pad_5C[0x24];
-    int unk80;  // 80
+    int state;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1414c3070_entry) == 0x88, "Struct_1414c3070_entry layout");
@@ -74,7 +74,7 @@ extern "C" unsigned int sub_1414c3070(BSTCommonStaticMessageQueue* self /* src: 
             unsigned long long k = (unsigned long long)head + 1;  // src: GUESS (low)
             Struct_1414c3070_entry* entry = (Struct_1414c3070_entry*)((Struct_1414c3070_base_el*)base)[k].unk00;  // src: GUESS (medium)
             if (!entry->unk58) {  // only entries with zero busy count are processed
-                int state = entry->unk80;  // src: GUESS (low)
+                int state = entry->state;  // src: GUESS (low)
                 BSTBTree_Insert((void*)args->unk00, &state);
                 BSScript_Stack_DumpDebugInfo_a0170(((Struct_1414c3070_base_el*)base)[k].unk00, (char*)&base->lock + 0x10 * k, (BSScript__ErrorLogger*)args->unk08);
             }

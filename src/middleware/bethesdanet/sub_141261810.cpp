@@ -19,11 +19,11 @@ static_assert(sizeof(Struct_141261810_cur_end) == 0x18, "Struct_141261810_cur_en
 namespace {
 // Struct_141261810_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141261810_a1 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    long long queryFirst;                    // 00  src: GUESS (low)
+    long long querySecond;                    // 08  src: GUESS (low)
+    unsigned int sortKey;                 // 10  src: GUESS (low)
+    unsigned int viewKind;                 // 14  src: GUESS (low)
+    unsigned int searchKind;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     char* unk28;  // 28
     unsigned char _pad_30[0x8];
@@ -31,7 +31,7 @@ struct Struct_141261810_a1 {
     unsigned char _pad_40[0x8];
     void* unk48;  // 48
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int count;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_141261810_a1) == 0x60, "Struct_141261810_a1 layout");
@@ -49,10 +49,10 @@ struct Struct_141261810_a2 {
     unsigned long long unk10;           // 10
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
-    long long unk20;                    // 20
+    long long queryFirst;                    // 20  src: GUESS (low)
     char unk28;                         // 28
     unsigned char _pad_29[0x7];
-    long long unk30;                    // 30
+    long long querySecond;                    // 30  src: GUESS (low)
     char unk38;                         // 38
     unsigned char _pad_39[0x7];
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -217,7 +217,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
         }
     }
 
-    if (query->unk58 > 0) {
+    if (query->count > 0) {
         FixedVec4 vec;
         vec.begin = 0;
         vec.end = 0;
@@ -226,7 +226,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
 
         const char** it = (const char**)query->unk48;
         while (true) {
-            unsigned int cnt = query->unk58;
+            unsigned int cnt = query->count;
             const char** end_it = cnt ? (const char**)((long long)query->unk48 + ((unsigned long long)cnt << 4)) : nullptr;
             if (it == end_it)
                 break;
@@ -341,7 +341,7 @@ extern "C" long long sub_141261810(Struct_141261810_a1* query /* src: GUESS (low
         bnet_FixedVector_assign_6f200((long long*)&output->unk450, &vec.begin);
     }
 
-    unsigned int sortKey = query->unk10;
+    unsigned int sortKey = query->sortKey;
     unsigned int mapped10 = 1;
     unsigned int idx1 = 0;
     unsigned int* sortCursor = g_SearchSortToBNetSortMap;
@@ -358,7 +358,7 @@ after_loop1:
     if (z0)
         output->unk04 = 1;
 
-    unsigned int viewKind = query->unk14;
+    unsigned int viewKind = query->viewKind;
     unsigned int mapped14 = (viewKind == 1) ? 2 : 1;
     if (output->unk0C) {
         output->unk08 = mapped14;
@@ -367,7 +367,7 @@ after_loop1:
         output->unk0C = 1;
     }
 
-    unsigned int searchKind = query->unk18;
+    unsigned int searchKind = query->searchKind;
     unsigned long long mapped18 = 1;
     unsigned long long* kindCursor = g_SearchKindToBNetKindMap;
     while (*(unsigned int*)kindCursor != searchKind) {
@@ -383,15 +383,15 @@ after_loop2:
     if (z18)
         output->unk18 = 1;
 
-    long long queryFirst = query->unk00;
+    long long queryFirst = query->queryFirst;
     bool z28 = output->unk28 == 0;
-    output->unk20 = queryFirst;
+    output->queryFirst = queryFirst;
     if (z28)
         output->unk28 = 1;
 
-    long long querySecond = query->unk08;
+    long long querySecond = query->querySecond;
     bool z38 = output->unk38 == 0;
-    output->unk30 = querySecond;
+    output->querySecond = querySecond;
     if (z38)
         output->unk38 = 1;
 

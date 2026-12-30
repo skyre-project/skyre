@@ -47,7 +47,7 @@ namespace {
 // Struct_1409b01c0_next: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b01c0_next {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* ctrl;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1409b01c0_next) == 0x18, "Struct_1409b01c0_next layout");
@@ -115,7 +115,7 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
             next = (Struct_1409b01c0_next*)entry;
         } else {
             BSFixedString_assign_b11e0(entry, entry[2]);
-            Struct_1409b01c0_newData* newData = (Struct_1409b01c0_newData*)next->unk08;  // src: GUESS (medium)
+            Struct_1409b01c0_newData* newData = (Struct_1409b01c0_newData*)next->ctrl;  // src: GUESS (medium)
             Struct_1409b01c0_oldData* oldData = (Struct_1409b01c0_oldData*)entry[1];  // src: GUESS (medium)
             if ((char*)newData != (char*)oldData) {
                 if (newData)
@@ -130,7 +130,7 @@ extern "C" void sub_1409b01c0(clib::BSTScatterTableBody* table /* src: GUESS (me
         }
         entry += 3;
     relink_done: {
-        Struct_1409b01c0_ctrl* ctrl = (Struct_1409b01c0_ctrl*)next->unk08;  // src: GUESS (medium)
+        Struct_1409b01c0_ctrl* ctrl = (Struct_1409b01c0_ctrl*)next->ctrl;  // src: GUESS (medium)
         next->unk10 = 0;
         if (ctrl && _InterlockedExchangeAdd((volatile long*)&ctrl->unk08, -1) == 1)
             ((PolymorphicObject*)ctrl)->DeletingDtor(1);

@@ -42,7 +42,7 @@ namespace {
 // Struct_140192450_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140192450_node {
     unsigned long long unk00;           // 00
-    Struct_140192450_node* unk08;       // 08
+    Struct_140192450_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140192450_node) == 0x10, "Struct_140192450_node layout");
 }
@@ -181,7 +181,7 @@ unsigned int SettingCollectionList::WriteAllSettings() {
     while (node != nullptr) {
         bool node_ok = ((bool (*)(void*, unsigned long long))((*(void***)this)[3]))(this, node->unk00);  // src: GUESS (medium)
         all_true = all_true & node_ok;
-        node = node->unk08;
+        node = node->next;
     }
     return (unsigned int)(bool)(all_true);
 }

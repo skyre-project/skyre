@@ -27,7 +27,7 @@ namespace {
 // Struct_140d8a190_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8a190_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8a190_v9) == 0x14, "Struct_140d8a190_v9 layout");
 }
@@ -80,9 +80,9 @@ extern "C" void sub_140d8a190(GASFnCall* self /* src: GUESS (medium) */) {
         GASRectangleObject_SetProperties_a9780((char*)rectangleObject, unk30, rect);
         GASValue_SetAsObject(((char*)(uint64_t)self->Result), (char*)rectangleObject);
         if (rectangleObject) {
-            unsigned int refCount = rectangleObject->unk10;
+            unsigned int refCount = rectangleObject->refCount;
             if (refCount & 0x3ffffff) {
-                rectangleObject->unk10 = refCount - 1;
+                rectangleObject->refCount = refCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)rectangleObject);
             }
         }

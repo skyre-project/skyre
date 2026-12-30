@@ -22,7 +22,7 @@ namespace {
 struct Struct_140a78760_query {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* queryName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a78760_query) == 0x10, "Struct_140a78760_query layout");
 }
@@ -78,7 +78,7 @@ extern "C" void* sub_140a78760(Struct_140a78760_owner* owner /* src: GUESS (medi
                 BSString_Set_0d710(&secondName, name2, 0);
                 const char* entryName = str_Empty_19;  // src: GUESS (medium)
                 if (firstName.p) entryName = firstName.p;
-                const char* queryName = (char*)query->unk08;  // src: GUESS (medium)
+                const char* queryName = (char*)query->queryName;  // src: GUESS (medium)
                 const char* queryStr = str_Empty_19;  // src: GUESS (medium)
                 if (queryName) queryStr = queryName;
                 bool namesEqual = entryName ? (_stricmp(queryStr, entryName) == 0) : (queryName == nullptr);  // src: GUESS (medium)

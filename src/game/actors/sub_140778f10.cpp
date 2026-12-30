@@ -52,7 +52,7 @@ namespace {
 // Struct_140778f10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140778f10_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
     unsigned short unk12;  // 12
     unsigned char _pad_14[0x4];
@@ -88,7 +88,7 @@ struct RefGuard {
 extern "C" void sub_140778f10(Struct_140778f10_self* self /* src: GUESS (medium) */, Struct_140778f10_dst* dst /* src: GUESS (low) */) {
     unsigned index = 0;  // src: GUESS (medium) loop index over items
     for (; index < self->unk12; index++) {
-        Opaque_140778f10_items* items = (Opaque_140778f10_items*)self->unk08;  // src: GUESS (medium) item array
+        Opaque_140778f10_items* items = (Opaque_140778f10_items*)self->items;  // src: GUESS (medium) item array
         Struct_140778f10_item* item = (Struct_140778f10_item*)((char**)items)[index];  // src: GUESS (medium) current item
         if (item) {
             if (CombatGroup_IsTarget_18c50(item, (Character*)g_pPlayer)) {

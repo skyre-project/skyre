@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_1411e8630_rec) == 0x10, "Struct_1411e8630_rec layout
 namespace {
 // Struct_1411e8630_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411e8630_cell {
-    void* unk00;  // 00
+    void* list;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1411e8630_cell) == 0x18, "Struct_1411e8630_cell layout");
@@ -274,12 +274,12 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
             Struct_1411e8630_cell* cell = (Struct_1411e8630_cell*)&((Struct_1412014f0*)this->meshGrid.gridData)[(unsigned)(this->meshGrid.gridSize * y + x)];  // src: GUESS (medium)
             if (!cell)
                 continue;
-            unsigned cnt = cell->unk10;  // src: GUESS (medium)
+            unsigned cnt = cell->count;  // src: GUESS (medium)
             if (!cnt)
                 continue;
             unsigned entryIndex = 0;  // src: GUESS (medium)
             do {
-                unsigned short* list = (unsigned short*)cell->unk00;  // src: GUESS (medium)
+                unsigned short* list = (unsigned short*)cell->list;  // src: GUESS (medium)
                 unsigned found = 0xFFFFFFFFu;  // src: GUESS (medium)
                 unsigned osz = *outSize(outList);  // src: GUESS (medium)
                 bool skip = false;  // src: GUESS (medium)
@@ -415,7 +415,7 @@ void BSNavmesh::QueryTrianglesForObject(float** objectRef /* src: GUESS (medium)
                     }
                 }
                 ++entryIndex;
-            } while (entryIndex < cell->unk10);
+            } while (entryIndex < cell->count);
         }
     }
 }

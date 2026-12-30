@@ -19,8 +19,8 @@ struct Struct_140a754a0_base {
     unsigned char unk70[0x4];           // 70
     unsigned char unk74[0xC];           // 74
     void* unk80;                        // 80
-    void* unk88;                        // 88
-    void* unk90;                        // 90
+    void* bufferBegin;                        // 88  src: GUESS (low)
+    void* bufferEnd;                        // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a754a0_base) == 0x98, "Struct_140a754a0_base layout");
 }
@@ -107,8 +107,8 @@ extern "C" int sub_140a754a0(std::basic_streambuf<char, std::char_traits<char>>*
     }
 
     if (self->eback() == (char*)&base->unk70) {
-        Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->unk88;
-        Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->unk90;
+        Opaque_140a754a0_p1* bufferBegin = (Opaque_140a754a0_p1*)base->bufferBegin;
+        Opaque_140a754a0_p2* bufferEnd = (Opaque_140a754a0_p2*)base->bufferEnd;
         self->setg((char*)bufferBegin, (char*)bufferBegin, (char*)bufferEnd);
     }
 

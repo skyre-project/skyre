@@ -6,7 +6,7 @@ namespace {
 struct Struct_140dce290_p {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dce290_p) == 0x18, "Struct_140dce290_p layout");
 }
@@ -14,7 +14,7 @@ extern "C" void GArrayDataBase_Reserve_ce1f0(void* self, void* self2, unsigned l
 
 extern "C" void sub_140dce290(Struct_140dce290_p* self, unsigned long long n) {
     Struct_140dce290_p* p = self;
-    unsigned long long cap = p->unk10;
+    unsigned long long cap = p->capacity;
     if (n >= p->unk08) {
         if (n >= cap) {
             GArrayDataBase_Reserve_ce1f0(self, self, n + (n >> 2));

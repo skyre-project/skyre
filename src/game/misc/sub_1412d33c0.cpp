@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1412d33c0_clone) == 0xCE0, "Struct_1412d33c0_clone l
 namespace {
 // Struct_1412d33c0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412d33c0_out {
-    long long unk00;                    // 00
+    long long clone;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1412d33c0_out) == 0x10, "Struct_1412d33c0_out layout");
@@ -56,7 +56,7 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
     dst[1] = 0;
     Struct_1412d33c0_out* srcSlot = (Struct_1412d33c0_out*)&self->storedCallback;  // src: GUESS (medium) (source callback slot)
     if (dst != (__int64*)srcSlot) {
-        __int64 rcx = srcSlot->unk00;  // src: GUESS (low) (inline-storage object pointer)
+        __int64 rcx = srcSlot->clone;  // src: GUESS (low) (inline-storage object pointer)
         if (rcx && rcx == (__int64)((__int64*)srcSlot + 2)) {
             // source uses inline storage: move it into the destination
             TempHolder tmp;  // src: GUESS (low) (scoped guard for moved-from result)
@@ -70,8 +70,8 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
             typedef void (*CleanFn)(__int64);
             CleanFn fn = (CleanFn)srcSlot->unk08;  // src: GUESS (low) (source deleter)
             srcSlot->unk08 = 0;
-            s64* owned = (s64*)srcSlot->unk00;  // src: GUESS (low) (source payload)
-            srcSlot->unk00 = 0;
+            s64* owned = (s64*)srcSlot->clone;  // src: GUESS (low) (source payload)
+            srcSlot->clone = 0;
             if (fn) {
                 fn((__int64)owned);
                 fn(0);
@@ -83,7 +83,7 @@ extern "C" __int64* sub_1412d33c0(Callback* self /* src: GUESS (medium) */, Stru
     bnet_CallbackParams_CallbackParams_MoveText(&clone->unk78, &self->params);
     clone->unkCD8 = self->unkCD8;
     clone->unk00 = vtbl_141ae1778;
-    out->unk00 = (__int64)clone;
+    out->clone = (__int64)clone;
     out->unk08 = (__int64)&bnet_DeleteObject_d0580;
     return (__int64*)out;  // src: GUESS (low)
 }

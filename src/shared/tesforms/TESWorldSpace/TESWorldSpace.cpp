@@ -107,7 +107,7 @@ struct Struct_14030ba10_p {
     unsigned short unk0E;               // 0E
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int fileOffset;                 // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030ba10_p) == 0x1C, "Struct_14030ba10_p layout");
 }
@@ -202,7 +202,7 @@ struct Struct_140310ff0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140310ff0_node) == 0x18, "Struct_140310ff0_node layout");
 }
@@ -217,7 +217,7 @@ namespace {
 // Struct_14030d050_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14030d050_found {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int offset;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14030d050_found) == 0x20, "Struct_14030d050_found layout");
@@ -253,7 +253,7 @@ static_assert(sizeof(Struct_1409976d0_hits) == 0x8, "Struct_1409976d0_hits layou
 namespace {
 // Struct_14030eef0_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030eef0_bucketNode {
-    Struct_14030eef0_bucketNode* unk00;  // 00
+    Struct_14030eef0_bucketNode* next;  // 00  src: GUESS (medium)
     unsigned int unk08;                  // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -266,7 +266,7 @@ namespace {
 struct Struct_1403dbec0_refs {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403dbec0_refs) == 0x18, "Struct_1403dbec0_refs layout");
@@ -289,7 +289,7 @@ struct Struct_1401b4b50_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1401b4b50_entry* unk10;      // 10
+    Struct_1401b4b50_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401b4b50_entry) == 0x18, "Struct_1401b4b50_entry layout");
 }
@@ -299,7 +299,7 @@ namespace {
 struct Struct_140313020_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    Struct_140313020_entry* unk10;      // 10
+    Struct_140313020_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140313020_entry) == 0x18, "Struct_140313020_entry layout");
 }
@@ -309,8 +309,8 @@ namespace {
 struct Struct_1403dbec0_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1403dbec0_refs* unk08;       // 08
-    void* unk10;                        // 10
+    Struct_1403dbec0_refs* refs;       // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dbec0_node) == 0x18, "Struct_1403dbec0_node layout");
 }
@@ -1023,7 +1023,7 @@ struct Struct_140310230_self {
     int unkB4;                          // B4
     long long unkB8;                    // B8
     unsigned char _pad_C0[0x10];
-    void* unkD0;                        // D0
+    void* slots;                        // D0  src: GUESS (low)
     void* mobilePersistentRefs;                        // D8
     unsigned char _pad_E0[0x8];
     unsigned int unkE8;  // E8
@@ -1056,7 +1056,7 @@ namespace {
 // Struct_140310ea0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140310ea0_node {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* attachedRoot;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x12];
     char unkA2;  // A2
     unsigned char _pad_A3[0xB5];
@@ -1071,7 +1071,7 @@ namespace {
 struct Struct_140311c40_listNode {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140311c40_listNode) == 0x18, "Struct_140311c40_listNode layout");
 }
@@ -1148,13 +1148,13 @@ char* TESWorldSpace::LookupFormByID(int hi /* src: GUESS (medium) */, unsigned s
         char* bucketTable = (char*)this->cellMap.entries;  // src: GUESS (medium)
         if (bucketTable) {
             Struct_1401b4b50_entry* entry = &((Struct_1401b4b50_entry*)bucketTable)[(unsigned long long)(((int)this->cellMap.capacity - 1U) & bucketHash)];  // src: GUESS (medium)
-            if (entry->unk10 != 0) {
+            if (entry->next != 0) {
                 do {
                     if (entry->unk00 == formKey) {
                         found = (Struct_1401b4b50_found*)entry->unk08;
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                 } while ((char*)entry != (char*)this->cellMap.sentinel);
             }
         }
@@ -1347,7 +1347,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
 
     if (TESFile_GetMaster((char*)mod)) {
         Struct_14030ba10_p* p = (Struct_14030ba10_p*)this->CreateOffsetData(mod);
-        p->unk18 = mod->fileOffset;
+        p->fileOffset = mod->fileOffset;
     }
 
     TESForm_LoadForm((char*)this, (char*)mod);
@@ -1478,7 +1478,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
                 p->unk0E = _rotr16(p->unk0E, 8);
                 p->unk10 = _byteswap_ulong(p->unk10);
                 p->unk14 = _byteswap_ulong(p->unk14);
-                p->unk18 = _byteswap_ulong(p->unk18);
+                p->fileOffset = _byteswap_ulong(p->fileOffset);
             }
             mod->ReadData(p, 0x1Cu);
             if (*(unsigned char*)&mod->isBigEndian) {
@@ -1490,7 +1490,7 @@ bool TESWorldSpace::Load(TESFile* mod) {
                 p->unk0E = _rotr16(p->unk0E, 8);
                 p->unk10 = _byteswap_ulong(p->unk10);
                 p->unk14 = _byteswap_ulong(p->unk14);
-                p->unk18 = _byteswap_ulong(p->unk18);
+                p->fileOffset = _byteswap_ulong(p->fileOffset);
             }
             break;
         }
@@ -1661,7 +1661,7 @@ bool TESWorldSpace::FindInFileFast(TESFile* mod /* src: GUESS (medium) */) {
     if (mod) {
         if (TESFile_GetMaster((char*)mod)) {
             if (found) {
-                uint32_t offset = found->unk18;  // src: GUESS (medium) -- offset stored in the found entry
+                uint32_t offset = found->offset;  // src: GUESS (medium) -- offset stored in the found entry
                 if (offset) {
                     // sub_1401cd860 is TESFile::Seek, sub_1401cd7d0 is TESFile::GetTESForm
                     if (mod->Seek(offset) && (unsigned)mod->GetTESForm() == (unsigned)g_TESWorldSpace_FindInFileFast_flag && mod->currentform.formID == this->formID) {
@@ -1789,7 +1789,7 @@ void* TESWorldSpace::GetOverlappedMultiBoundRefs(TESObjectCELL* keySource /* src
     while (bucketNode != nullptr) {
         unsigned char isEqual = ((unsigned char (*)(void*, unsigned int, unsigned int))(*(NiTMapBase_vtbl**)map)->IsKeysEqual)(map, key, bucketNode->unk08);  // src: GUESS (medium) key comparison; class: GUESS (confidence: medium) (read, not recorded)
         if (isEqual != 0) break;
-        bucketNode = bucketNode->unk00;
+        bucketNode = bucketNode->next;
     }
     if (bucketNode == nullptr) return nullptr;
     return bucketNode->unk10;  // src: GUESS (low)
@@ -2059,7 +2059,7 @@ long long TESWorldSpace::GetLocationForWorldCoord(float* pos /* src: GUESS (high
                     if (node->unk08 != 0) return node->unk08;
                     break;
                 }
-                node = (Struct_140310ff0_node*)node->unk10;
+                node = (Struct_140310ff0_node*)node->next;
             } while (&node->unk00 != (unsigned*)this->locationMap.sentinel);
         }
     }
@@ -2174,9 +2174,9 @@ char* TESWorldSpace::GetOffsetData(char* start /* src: GUESS (medium) */) {
     char hit = 0;  // src: GUESS (medium) set when the key was found
     if (buckets) {
         Struct_140313020_entry* entry = &((Struct_140313020_entry*)buckets)[(hash & (this->offsetDataMap.capacity - 1))];  // src: GUESS (medium) bucket head entry
-        if (entry->unk10) {
+        if (entry->next) {
             while ((char*)entry->unk00 != node) {
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((long long*)entry == (long long*)this->offsetDataMap.sentinel)
                     goto done;
             }
@@ -2264,12 +2264,12 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
                     if (bucket) {
                         Struct_1403dbec0_node* node = bucket + (hash & (unsigned)((int)this->fixedPersistentRefMap.capacity - 1));  // src: GUESS (medium)
                         bool done;  // src: GUESS (medium)
-                        for (done = node->unk10 == 0; !done; done = ((char*)node == (char*)this->fixedPersistentRefMap.sentinel)) {
+                        for (done = node->next == 0; !done; done = ((char*)node == (char*)this->fixedPersistentRefMap.sentinel)) {
                             if (node->unk00 == (int)key) {
-                                Struct_1403dbec0_refs* refs = node->unk08;  // src: GUESS (medium)
+                                Struct_1403dbec0_refs* refs = node->refs;  // src: GUESS (medium)
                                 if (refs) {
                                     result = 1;
-                                    u64 count = refs->unk10;  // src: GUESS (medium)
+                                    u64 count = refs->count;  // src: GUESS (medium)
                                     if ((unsigned)count) {
                                         TESObjectREFR** it = (TESObjectREFR**)refs->unk00;  // src: COMMONLIB (fixedPersistentRefMap: BSTArray<NiPointer<TESObjectREFR>>)
                                         TESObjectREFR** end = &it[count];  // src: GUESS (medium)
@@ -2283,7 +2283,7 @@ __int64 TESWorldSpace::ForEachFixedPersistentRef(Opaque_1403dbec0_filter* filter
                                 }
                                 break;
                             }
-                            node = (Struct_1403dbec0_node*)node->unk10;
+                            node = (Struct_1403dbec0_node*)node->next;
                         }
                     }
                     ++x;
@@ -2326,13 +2326,13 @@ char* TESWorldSpace::LookupFormByID_e08c0(unsigned id /* src: GUESS (high) */) {
         char* buckets = (char*)this->cellMap.entries;  // src: GUESS (medium) -- bucket array
         if (buckets) {
             Struct_1401b4b50_entry* node = &((Struct_1401b4b50_entry*)buckets)[(hash & (this->cellMap.capacity - 1))];  // src: GUESS (medium) -- current chain node
-            bool chainDone = node->unk10 == 0;  // src: GUESS (medium) -- chain exhausted
+            bool chainDone = node->next == 0;  // src: GUESS (medium) -- chain exhausted
             while (!chainDone) {
                 if (node->unk00 == id) {
                     found = (Struct_1404e08c0_found*)node->unk08;
                     break;
                 }
-                node = node->unk10;
+                node = node->next;
                 chainDone = (char*)node == (char*)this->cellMap.sentinel;
             }
         }
@@ -2827,7 +2827,7 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
     }
 
     // Second owned array: free each owned 0x18-byte object, then the array itself.
-    Struct_140310230_slots* slots = (Struct_140310230_slots*)self->unkD0;  // src: GUESS (medium)
+    Struct_140310230_slots* slots = (Struct_140310230_slots*)self->slots;  // src: GUESS (medium)
     if (slots) {
         int slot_count = self->unkB4;  // src: GUESS (medium)
         if (slot_count) {
@@ -2844,12 +2844,12 @@ unsigned int TESWorldSpace::ClearPersistentRefData() {
                 }
                 slot += 3;
             } while (slot_count);
-            slots = (Struct_140310230_slots*)self->unkD0;
+            slots = (Struct_140310230_slots*)self->slots;
         }
         if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
         MemoryManager_Instance_cbuffer.Deallocate(slots, false);
-        self->unkD0 = 0;
+        self->slots = 0;
     }
     self->unkB4 = 0;
     self->unkB8 = 0;
@@ -2882,7 +2882,7 @@ __int64 TESWorldSpace::BuildMapMarkerList(char* other /* src: GUESS (medium) */,
         node = (Struct_140310ea0_node*)result;
         stopAtSelf = 0;
     }
-    attachedRoot = (Opaque_140310ea0_attachedRoot*)node->unk88;
+    attachedRoot = (Opaque_140310ea0_attachedRoot*)node->attachedRoot;
     if (attachedRoot)
         result = TESObjectCELL_AddMapMarkersToList(attachedRoot, other);
     if (!stopAtSelf) {
@@ -2968,7 +2968,7 @@ void TESWorldSpace::CalcCurrentVisitableDims(int16_t* minX /* src: GUESS (medium
             if (!entry)
                 break;
 
-            char* nextNode = listNode->unk10;  // src: GUESS (medium)
+            char* nextNode = listNode->nextNode;  // src: GUESS (medium)
             listNode = (Struct_140311c40_listNode*)(nextNode ? (nextNode - 0x8) : nullptr);
 
             uint32_t entryFlags = entry->formFlags;  // src: GUESS (medium)

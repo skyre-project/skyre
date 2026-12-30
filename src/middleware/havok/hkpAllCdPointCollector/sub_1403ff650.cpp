@@ -11,10 +11,10 @@ namespace {
 // Struct_1403ff650_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ff650_a1 {
     unsigned char _pad_0[0x220];
-    void* unk220;                       // 220
+    void* phantom;                       // 220  src: GUESS (medium)
     unsigned char unk228;               // 228
     unsigned char _pad_229[0x3];
-    int unk22C;  // 22C
+    int layer;  // 22C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ff650_a1) == 0x230, "Struct_1403ff650_a1 layout");
 }
@@ -169,7 +169,7 @@ struct SimpleShapePhantom {
 }  // namespace
 
 extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) */, float radius /* src: GUESS (medium) */, int layer /* src: GUESS (medium) */) {
-    self->unk22C = layer;
+    self->layer = layer;
     CInfo cinfo(layer);
 
     unsigned* tlsSlot = &core1_tlsAllocTag;
@@ -183,11 +183,11 @@ extern "C" void sub_1403ff650(Struct_1403ff650_a1* self /* src: GUESS (medium) *
 
     SimpleShapePhantom* phantom = new SimpleShapePhantom(&cinfo);
 
-    SimpleShapePhantom* oldPhantom = (SimpleShapePhantom*)self->unk220;
+    SimpleShapePhantom* oldPhantom = (SimpleShapePhantom*)self->phantom;
     if (oldPhantom != phantom) {
         if (phantom)
             _InterlockedIncrement(&phantom->refCount);
-        self->unk220 = phantom;
+        self->phantom = phantom;
         if (oldPhantom && _InterlockedExchangeAdd(&oldPhantom->refCount, -1) == 1) {
             ((void(__fastcall*)(SimpleShapePhantom*))oldPhantom->vftable[1])(oldPhantom);
         }

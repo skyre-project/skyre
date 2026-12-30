@@ -45,11 +45,11 @@ namespace {
 // Struct_140d88ce0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d88ce0_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x1C];
     void* unk30;  // 30
     unsigned char _pad_38[0x38];
-    void* unk70;  // 70
+    void* imeCompositionStringStyles;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d88ce0_v9) == 0x78, "Struct_140d88ce0_v9 layout");
 }
@@ -93,11 +93,11 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
             if (!(int64_t)object->ThisPtr)
                 textFieldObject = 0;
             if (textFieldObject) {
-                unsigned int* rc = &textFieldObject->unk10;
+                unsigned int* rc = &textFieldObject->refCount;
                 *rc = (*rc + 1) & 0x8FFFFFFFu;
             L12:
                 if (textFieldObject) {
-                    char* imeCompositionStringStyles = (char*)textFieldObject->unk70;
+                    char* imeCompositionStringStyles = (char*)textFieldObject->imeCompositionStringStyles;
                     if (!imeCompositionStringStyles) {
                         Struct_140d88ce0_v11* unk30 = (Struct_140d88ce0_v11*)textFieldObject->unk30;
                         if (unk30 && (*(int (**)(char*))(unk30->unk20 + 0x10))((char*)&unk30->unk20) == 0xD)
@@ -115,9 +115,9 @@ extern "C" int sub_140d88ce0(GASFnCall* object /* src: GUESS (low) */) {
                         if ((styleNode->unk10)-- == 1)
                             GASStringNode_ReleaseNode((Obj*)styleNode);
                     }
-                    unsigned int refCount = textFieldObject->unk10;
+                    unsigned int refCount = textFieldObject->refCount;
                     if (refCount & 0x3FFFFFF) {
-                        textFieldObject->unk10 = refCount - 1;
+                        textFieldObject->refCount = refCount - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)textFieldObject);
                     }
                 }

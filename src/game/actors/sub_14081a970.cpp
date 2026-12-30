@@ -9,7 +9,7 @@ struct Struct_14081a970_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int entryCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14081a970_self) == 0x20, "Struct_14081a970_self layout");
@@ -45,7 +45,7 @@ extern "C" char sub_14081a970(Struct_14081a970_self* self /* src: GUESS (medium)
     unsigned tmp;
     // Key id is resolved from the key object first, then compared against each record's id.
     unsigned* keyIdPtr = ((Actor*)key)->GetActorHandle(&tmp);  // src: GUESS (medium)
-    unsigned entryCount = self->unk18;  // src: GUESS (medium)
+    unsigned entryCount = self->entryCount;  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
     Struct_14081a970_entry* entry;  // src: GUESS (medium)
     if (!entryCount)

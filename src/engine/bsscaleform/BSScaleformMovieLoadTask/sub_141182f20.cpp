@@ -33,7 +33,7 @@ namespace {
 // Struct_141182f20_imgRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141182f20_imgRes {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* imgBase;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141182f20_imgRes) == 0x20, "Struct_141182f20_imgRes layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_141182f20_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141182f20_entries {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141182f20_entries) == 0x10, "Struct_141182f20_entries layout");
 }
@@ -139,7 +139,7 @@ __forceinline void ReleaseGFxStringData(unsigned long long raw) {
 extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, Struct_141180f60* taskState /* src: GUESS (low) */, Struct_141182f20_entries* entries /* src: GUESS (low) */) {
     RefObj* stateC = nullptr;
     char* stateBag = (char*)&taskState->unk10;
-    uint64_t count = entries->unk08;
+    uint64_t count = entries->count;
     RefObj* imgLoader = nullptr;
     GFxMovieDefImpl* movieDef = (GFxMovieDefImpl*)((Struct_141182f20_unk18*)taskState->unk18)->unk08;
 
@@ -268,7 +268,7 @@ extern "C" void sub_141182f20(Struct_140e4b740* self /* src: GUESS (medium) */, 
             elem->unk10 = imgDesc;
 
             int rect[4];
-            void* imgBase = imgRes->unk18;
+            void* imgBase = imgRes->imgBase;
             (*(void (**)(void*, int*))(*(char**)imgBase + 0x28))(imgBase, rect);
 
             float origW = (rect[2] - rect[0]) * 20;

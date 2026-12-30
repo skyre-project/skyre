@@ -20,8 +20,8 @@ struct Opaque_140874bc0_newData;
 namespace {
 // Struct_140874bc0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140874bc0_result {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (low)
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140874bc0_result) == 0x10, "Struct_140874bc0_result layout");
@@ -62,8 +62,8 @@ extern "C" void* sub_140874bc0(clib::CombatBehaviorStack* self, Struct_140874bc0
         }
     }
     unsigned oldCount = buf->size;  // src: GUESS (medium) — count before append
-    result->unk00 = buf;
-    result->unk08 = oldCount;
+    result->buffer = buf;
+    result->count = oldCount;
     buf->size = needed;
     Struct_140874bc0_tail* tail = (Struct_140874bc0_tail*)((char*)buf->buffer + oldCount);  // src: GUESS (medium) — new tail record slot
     BSTArrayHeapAllocator_ctor(tail);

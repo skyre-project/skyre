@@ -67,7 +67,7 @@ struct Struct_14110d960_a1 {
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    int capFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14110d960_a1) == 0x20, "Struct_14110d960_a1 layout");
 }
@@ -283,7 +283,7 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
         hkOstream_dtor_aeed0(triangle);
     }
 
-    int oldCapFlags = meshIn->unk1C;
+    int oldCapFlags = meshIn->capFlags;
     if ((oldCapFlags & 0x3FFFFFFF) < newTris.size) {
         if (oldCapFlags >= 0) {
             (*(void(__fastcall**)(void**, void*, int))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk20)(
@@ -295,7 +295,7 @@ extern "C" void sub_14110d960(Struct_14110d960_a1* meshIn /* src: GUESS (low) */
         meshIn->unk10 = (*(void*(__fastcall**)(void**, int*))((Struct_14110d960_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk18)(
             (void**)(&hkContainerHeapAllocator_s_alloc),
             &dupTotal);
-        meshIn->unk1C = dupTotal / 16;
+        meshIn->capFlags = dupTotal / 16;
     }
 
     intptr_t copyCount = newTris.size;

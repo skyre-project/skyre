@@ -34,7 +34,7 @@ namespace {
 // Struct_140e8fa10_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e8fa10_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monotone;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e8fa10_a2) == 0x10, "Struct_140e8fa10_a2 layout");
 }
@@ -82,16 +82,16 @@ extern "C" long long sub_140e8fa10(Struct_140e8fa10_a1* self, GTessellator__Scan
             nextLink = *(unsigned int*)KeyAt((char*)self, nxt);
         else
             nextLink = unk0C;
-        Struct_140e8fa10* previousNode = (Struct_140e8fa10*)chainSlot->unk08;
+        Struct_140e8fa10* previousNode = (Struct_140e8fa10*)chainSlot->monotone;
         unsigned int previousStyle = previousNode ? previousNode->unk14 : 0;
         if (firstLink != nextLink) {
             if (previousStyle != style || !previousNode) {
                 char* newMonotone = GTessellator_startMonotone_92f80((char*)self, style);
-                chainSlot->unk08 = newMonotone;
+                chainSlot->monotone = newMonotone;
                 if (firstLink != 0xFFFFFFFFu) Link((char*)self, newMonotone, firstLink | 0x40000000u);
                 if (nextLink != 0xFFFFFFFFu) Link((char*)self, newMonotone, nextLink & 0xBFFFFFFFu);
             }
-            char* unk08 = (char*)chainSlot->unk08;
+            char* unk08 = (char*)chainSlot->monotone;
             if (targetVertex != 0xFFFFFFFFu) {
                 Link((char*)self, unk08, targetVertex | 0x40000000u);
                 Link((char*)self, unk08, targetVertex & 0xBFFFFFFFu);

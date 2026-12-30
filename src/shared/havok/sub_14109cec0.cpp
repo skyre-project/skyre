@@ -95,7 +95,7 @@ struct Struct_14109cec0_params {
     unsigned char _pad_2C[0x4];
     void* unk30;  // 30
     unsigned char _pad_38[0x10];
-    float unk48;                        // 48
+    float scaleFactor;                        // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     float unk54;                        // 54
@@ -109,7 +109,7 @@ namespace {
 // Struct_14109cec0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109cec0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14109cec0_rtti* unk08;  // 08
+    Struct_14109cec0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14109cec0_rtti) == 0x10, "Struct_14109cec0_rtti layout");
 }
@@ -284,7 +284,7 @@ extern "C" void sub_14109cec0(Struct_14109cec0_params* params /* src: GUESS (low
     bool isType = false;
     if (rtti) {
         while ((char*)rtti != fBS2HkScaleSC) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti) goto done_rtti;
         }
         isType = true;
@@ -299,7 +299,7 @@ done_rtti:
     char* capsule = shape->field10;  // src: GUESS (medium)
     if (!capsule) return;
 
-    float scaleFactor = params->unk48;  // src: GUESS (medium)
+    float scaleFactor = params->scaleFactor;  // src: GUESS (medium)
     char* scaledCapsule = hkpRigidBody_getStoredDynamicMotion(capsule);  // src: GUESS (low)
     Opaque_14109cec0_capsuleAlt* capsuleAlt = (Opaque_14109cec0_capsuleAlt*)shape->field10;  // src: GUESS (low)
     if (scaledCapsule) {

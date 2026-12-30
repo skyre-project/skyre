@@ -10,9 +10,9 @@ namespace {
 // Struct_140d47d20_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d47d20_node {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* import;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d47d20_node) == 0x20, "Struct_140d47d20_node layout");
 }
@@ -27,13 +27,13 @@ extern "C" char sub_140d47d20(GFxMovieRoot* self, GFxMovieDefImpl* localDef, GFx
     void* import = localDef;
     char* sentinel = (char*)&self->RootMovieDefNodes;
     while ((char*)node != sentinel) {
-        void* unk18 = node->unk18;
+        void* unk18 = node->import;
         if (unk18 != localDef && GFxMovieDefImpl_DoesDirectlyImport(unk18, import)) {
-            if (GFxMovieDefImpl_GetExportedResource(node->unk18, pdata, symbol, 0))
+            if (GFxMovieDefImpl_GetExportedResource(node->import, pdata, symbol, 0))
                 return 1;
-            import = node->unk18;
+            import = node->import;
         }
-        node = (Struct_140d47d20_node*)node->unk08;
+        node = (Struct_140d47d20_node*)node->next;
     }
     return 0;
 }

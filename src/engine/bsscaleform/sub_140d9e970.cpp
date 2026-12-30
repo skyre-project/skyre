@@ -29,7 +29,7 @@ namespace {
 // Struct_140d9e970_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9e970_table {
     unsigned char _pad_0[0x8];
-    s64* unk08;  // 08
+    s64* buckets;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9e970_table) == 0x10, "Struct_140d9e970_table layout");
 }
@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140d9e970_key) == 0x20, "Struct_140d9e970_key layout
 namespace {
 // Struct_140d9e970_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d9e970_entry {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -90,7 +90,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
         char* nameStr = (char*)(*(void* (**)(void*))(*(char**)owner + 0x78))(owner);  // src: GUESS (medium)
         GString_ctor_fc860(&keyStr, nameStr);
     }
-    buckets = table->unk08;
+    buckets = table->buckets;
     keyRef[0] = &keyStr;
     keyRef[1] = &keyStr;
     // Hash covers the string data after the 0xC header, with the length taken from the refcounted header.
@@ -104,7 +104,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
     index = hash & bucketArr->unk08;
     idx = index;
     entry = (Struct_140d9e970_entry*)((long long)bucketArr + 0x10 + (idx << 5));
-    if (entry->unk00 == -2LL || entry->unk08 != (long long)index)
+    if (entry->index == -2LL || entry->unk08 != (long long)index)
         goto LABEL_14;
     while (1) {
         // Walk the collision chain, comparing stored strings byte by byte.
@@ -120,7 +120,7 @@ extern "C" long long sub_140d9e970(Struct_140d9e970_table* table /* src: GUESS (
             if (!diff)
                 break;
         }
-        idx = entry->unk00;
+        idx = entry->index;
         if (idx == -1LL)
             goto LABEL_14;
         entry = (Struct_140d9e970_entry*)((long long)bucketArr + 0x10 + (idx << 5));

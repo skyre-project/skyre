@@ -13,7 +13,7 @@ namespace {
 // Struct_140988460_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140988460_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double argInt;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140988460_args) == 0x18, "Struct_140988460_args layout");
 }
@@ -31,6 +31,6 @@ extern "C" void sub_1408f99c0(char* a, int b);
 
 extern "C" void sub_140988460(Struct_140988460_params* params) {
     Struct_140988460_args* args = params->unk28;  // src: GUESS (medium) (GFx argument array)
-    int argInt = (int)args->unk10;  // src: GUESS (medium) (truncated numeric argument)
+    int argInt = (int)args->argInt;  // src: GUESS (medium) (truncated numeric argument)
     sub_1408f99c0(PlayerCamera_pInstance, (int)(short)argInt);
 }

@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_140e44550_removedSlot) == 0x20, "Struct_140e44550_re
 namespace {
 // Struct_140e44550_arrayHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e44550_arrayHeader {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long arrayHeader;                    // 00  src: GUESS (low)
+    long long entryIndex;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e44550_arrayHeader) == 0x10, "Struct_140e44550_arrayHeader layout");
 }
@@ -40,10 +40,10 @@ extern "C" void* DAT_143275ae0;
 
 extern "C" void sub_140e44550(Struct_140e44550_arrayHeader* arrayRef /* src: GUESS (medium) */) {
     // arrayRef[1] holds the index of the entry to remove
-    unsigned long long entryIndex = arrayRef->unk08;  // src: GUESS (medium)
+    unsigned long long entryIndex = arrayRef->entryIndex;  // src: GUESS (medium)
     if ((long long)entryIndex < 0)
         return;
-    IntervalRangeArray* arrayHeader = (IntervalRangeArray*)arrayRef->unk00;  // src: GUESS (medium)
+    IntervalRangeArray* arrayHeader = (IntervalRangeArray*)arrayRef->arrayHeader;  // src: GUESS (medium)
     if (!(entryIndex < (unsigned long long)arrayHeader->count))
         return;
 

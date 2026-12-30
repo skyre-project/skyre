@@ -21,7 +21,7 @@ struct Struct_140beb520_table {
     unsigned char _pad_0[0x14];
     int unk14;  // 14
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int lockState;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140beb520_table) == 0x20, "Struct_140beb520_table layout");
 }
@@ -34,10 +34,10 @@ extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) 
     Struct_140beb520_table* table = (Struct_140beb520_table*)&owner->unk110;  // src: GUESS (medium)
     unsigned spins = 0;  // src: GUESS (medium)
     Struct_140bc6940* found = 0;  // the found entry (a pointer; `long` is 32-bit on Windows) // src: GUESS (high) [retyped found -> Struct_140bc6940: GUESS (confidence: low), read off the code]
-    long lockState = table->unk1C;  // src: GUESS (medium)
+    long lockState = table->lockState;  // src: GUESS (medium)
     for (;;) {
         long expected = lockState & 0x7fffffff;  // src: GUESS (low)
-        long observed = _InterlockedCompareExchange((volatile long*)&table->unk1C, expected + 1, expected);  // src: GUESS (low)
+        long observed = _InterlockedCompareExchange((volatile long*)&table->lockState, expected + 1, expected);  // src: GUESS (low)
         bool acquired = (expected == observed);  // src: GUESS (low)
         lockState = observed;
         if (acquired) break;
@@ -60,7 +60,7 @@ extern "C" bool sub_140beb520(Struct_140beb520_owner* owner /* src: GUESS (low) 
         }
     }
     _mm_mfence();
-    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _InterlockedDecrement((volatile long*)&table->lockState);
     long long oldEntry = *out;  // src: GUESS (medium)
     if ((long long)found != oldEntry) {
         *out = (long long)found;

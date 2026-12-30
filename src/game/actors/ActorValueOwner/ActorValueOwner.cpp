@@ -53,7 +53,7 @@ namespace {
 // Struct_14041f5e0_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041f5e0_inner {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float factor;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041f5e0_inner) == 0x38, "Struct_14041f5e0_inner layout");
 }
@@ -99,9 +99,9 @@ namespace {
 // Struct_14041ecd0_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041ecd0_ownerObj {
     unsigned char _pad_0[0x4];
-    float unk04;  // 04
+    float scale;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    unsigned char unk18;  // 18
+    unsigned char factor;  // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_14041ecd0_ownerObj) == 0x20, "Struct_14041ecd0_ownerObj layout");
@@ -185,7 +185,7 @@ float ActorValueOwner::ComputeAnimationSpeedMultiplier(char* actorB /* src: GUES
             Struct_14041f5e0_handle* handle = (Struct_14041f5e0_handle*)Actor_GetCurrentAttackData(base);  // src: GUESS (low) resolved handle
             Struct_14041f5e0_inner* inner = handle->unk00;  // src: GUESS (low) inner pointer of handle
             if (inner)
-                factor = inner->unk34;
+                factor = inner->factor;
             else
                 factor = 0.0f;
         }
@@ -282,7 +282,7 @@ float ActorValueOwner::GetValue(void* valueInfo__p) {
         if ((info->unk19E & 2) != 0) {
             Struct_14041ecd0_ownerObj* scaleObj = (Struct_14041ecd0_ownerObj*)info->unk168;  // src: GUESS (low)
             if (scaleObj)
-                scale = scaleObj->unk04;
+                scale = scaleObj->scale;
             else
                 scale = g_TESFile_LoadDNAMData_float;
         }
@@ -293,7 +293,7 @@ float ActorValueOwner::GetValue(void* valueInfo__p) {
     Struct_14041ecd0_ownerObj* ownerObj = (Struct_14041ecd0_ownerObj*)info->unk168;  // src: GUESS (low) - object whose byte at +0x18 gives the multiplier
     unsigned char factor;  // src: GUESS (low)
     if (ownerObj)
-        factor = ownerObj->unk18;
+        factor = ownerObj->factor;
     else
         factor = g_BGSProjectile_GetPreCloneCount_flag;
     return (float)factor * result;

@@ -32,7 +32,7 @@ struct Struct_141305df0_v7 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* waiterOwner;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_141305df0_v7) == 0x28, "Struct_141305df0_v7 layout");
@@ -142,11 +142,11 @@ extern "C" void** sub_141305df0(Struct_141305df0_a1* self /* src: GUESS (medium)
         *(unsigned long long*)&sendProxy->unk08 = -1;
         void** waiterSlot = object + 2;
         std_shared_ptr_dtor_84e80(waiterSlot);
-        Struct_141305df0_v9* unk18 = (Struct_141305df0_v9*)sendProxy->unk18;
+        Struct_141305df0_v9* unk18 = (Struct_141305df0_v9*)sendProxy->waiterOwner;
         void* waiterOwner = unk18;
         if (unk18) {
             bnet_CriticalSection_Lock(&unk18->unk10);
-            waiterOwner = sendProxy->unk18;
+            waiterOwner = sendProxy->waiterOwner;
         }
         object[3] = waiterOwner;
         void** unk10 = (void**)sendProxy->unk10;
@@ -156,7 +156,7 @@ extern "C" void** sub_141305df0(Struct_141305df0_a1* self /* src: GUESS (medium)
             unk10[2] = waiterSlot;
         sendProxy->unk20 = nullptr;
         sendProxy->unk10 = nullptr;
-        sendProxy->unk18 = nullptr;
+        sendProxy->waiterOwner = nullptr;
         if (unk18)
             bnet_CriticalSection_Unlock(&unk18->unk10);
     }

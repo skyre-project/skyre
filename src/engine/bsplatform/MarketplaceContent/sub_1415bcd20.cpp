@@ -47,7 +47,7 @@ namespace {
 struct Struct_1415bcd20_entries {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1415bcd20_entries) == 0x18, "Struct_1415bcd20_entries layout");
@@ -78,7 +78,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 extern "C" void sub_1415bcd20(Struct_1415bcd20_self* self /* src: GUESS (high) */, Struct_1415bcd20_entries* entries /* src: GUESS (medium) */) {
     Struct_1415bcd20_pool* pool = (Struct_1415bcd20_pool*)&self->unk140;  // src: GUESS (medium)
     ClearRecordPool(pool, true);
-    unsigned entryCount = entries->unk10;  // src: GUESS (medium)
+    unsigned entryCount = entries->entryCount;  // src: GUESS (medium)
     if (entryCount) {
         Struct_1415bcd20_entry* entry = (Struct_1415bcd20_entry*)entries->unk00;  // src: GUESS (medium)
         char* entryEnd = (char*)((Struct_1415bcd20_entry_el*)entry)[entryCount].unk00;  // src: GUESS (medium)

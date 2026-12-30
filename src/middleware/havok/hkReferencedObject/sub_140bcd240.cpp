@@ -203,9 +203,9 @@ namespace {
 // Struct_140bcd240_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcd240_arr {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcd240_arr) == 0x14, "Struct_140bcd240_arr layout");
 }
@@ -808,10 +808,10 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                     unsigned d = *(unsigned*)&((hkbAnimationBindingSet*)(*(char**)&self->projectDBData->animationBindingSet))->bindings.size - base;
                     if (d) {
                         Struct_140bcd240_arr* arr = (Struct_140bcd240_arr*)info.p[8];
-                        unsigned sz = arr->unk10;
+                        unsigned sz = arr->size;
                         bool ok = true;
                         if (d != sz) {
-                            unsigned cap = arr->unk08;
+                            unsigned cap = arr->capacity;
                             if (d > cap) {
                                 if (cap)
                                     ok = BSTArrayHeapAllocator_Reallocate(arr, d, sz, 0, 0, 1);
@@ -819,7 +819,7 @@ extern "C" bool sub_140bcd240(BShkbAnimationGraph* self /* src: GUESS (medium) *
                                     ok = BSTArrayHeapAllocator_Allocate(arr, d, 1);
                             }
                         }
-                        if (ok) arr->unk10 = d;
+                        if (ok) arr->size = d;
                         for (unsigned long long k = 0; k < d; ++k)
                             (*(char**)info.p[8])[k] = 0;
                     }

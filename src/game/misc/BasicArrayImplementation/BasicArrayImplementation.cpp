@@ -25,7 +25,7 @@ namespace {
 // Struct_140c5dbb0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5dbb0_tlsData {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* tlsAllocator;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5dbb0_tlsData) == 0x60, "Struct_140c5dbb0_tlsData layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140c63600_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c63600_arr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c63600_arr) == 0x10, "Struct_140c63600_arr layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c636e0_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c636e0_data {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c636e0_data) == 0x10, "Struct_140c636e0_data layout");
@@ -122,7 +122,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_float(unsigned 
     unsigned short sizeField = this->memSizeAndFlags;  // src: GUESS (low)
     unsigned int allocSize = (sizeField == 0xFFFF) ? 0x28u : (unsigned int)sizeField;  // src: GUESS (low)
     Struct_140c5dbb0_tlsData* manager = (Struct_140c5dbb0_tlsData*)TlsGetValue((hkMemoryRouter_s_memoryRouter));  // src: GUESS (low)
-    (*(void (**)(void*, void*, unsigned int))(*(char**)manager->unk58 + 0x10))(manager->unk58, this, allocSize);
+    (*(void (**)(void*, void*, unsigned int))(*(char**)manager->tlsAllocator + 0x10))(manager->tlsAllocator, this, allocSize);
     return this;  // src: GUESS (low)
 }
 
@@ -185,7 +185,7 @@ BasicArrayImplementation* BasicArrayImplementation::DeletingDtor_hkDataObjectImp
     else
         freeSize = sizeField;
     Struct_140c5dbb0_tlsData* tls = (Struct_140c5dbb0_tlsData*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) thread-local context
-    void* tlsAllocator = tls->unk58;  // src: GUESS (medium) TLS allocator at +0x58
+    void* tlsAllocator = tls->tlsAllocator;  // src: GUESS (medium) TLS allocator at +0x58
     ((hkMemoryAllocator*)tlsAllocator)->blockFree(this, freeSize);
     return this;  // src: GUESS (low)
 }
@@ -203,14 +203,14 @@ int64_t BasicArrayImplementation::setSize_UChar(int newCount /* src: GUESS (medi
         if (newCount < doubled) newCap = doubled;
         hkArrayUtil_reserve(allocator, arr, newCap, 1);
     }
-    int64_t ret = arr->unk08;  // src: GUESS (low) (returns old count unless fill path runs)
+    int64_t ret = arr->count;  // src: GUESS (low) (returns old count unless fill path runs)
     int fillCount = newCount - (int)ret;  // src: GUESS (medium) (number of new elements to zero)
     Opaque_140c63600_elems* elems = (Opaque_140c63600_elems*)((char*)arr->unk00 + ret);  // src: GUESS (medium) (first new element, data ptr + old count)
     if (newCount - (int)ret > 0) {
         ret = 0;
         memset(elems, 0, fillCount);
     }
-    arr->unk08 = newCount;
+    arr->count = newCount;
     return ret;  // src: GUESS (low)
 }
 
@@ -255,13 +255,13 @@ long long BasicArrayImplementation::setSize_char(int newCount /* src: GUESS (med
         if (newCount < doubled) newCapacity = doubled;
         hkArrayUtil_reserve((void***)buffer, data, newCapacity, 8);
     }
-    int fillCount = newCount - data->unk08;  // src: GUESS (medium) entries that need zeroing
+    int fillCount = newCount - data->count;  // src: GUESS (medium) entries that need zeroing
     long long result = data->unk00;  // src: GUESS (medium)
     if (fillCount > 0) {
         result = 0;
-        memset((void*)&((Struct_140c636e0_unk00_el*)data->unk00)[data->unk08], 0, 8LL * fillCount);
+        memset((void*)&((Struct_140c636e0_unk00_el*)data->unk00)[data->count], 0, 8LL * fillCount);
     }
-    data->unk08 = newCount;
+    data->count = newCount;
     return result;
 }
 

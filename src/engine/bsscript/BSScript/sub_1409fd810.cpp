@@ -23,7 +23,7 @@ namespace {
 // Struct_1409fd810_recObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409fd810_recObj {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409fd810_recObj) == 0x10, "Struct_1409fd810_recObj layout");
 }
@@ -173,7 +173,7 @@ extern "C" unsigned long long* sub_1409fd810(unsigned long long* outVariant /* s
         {
             Obj56Ptr refHolder;
             Obj56* refObject = nullptr;
-            Obj56* rawRef = (Obj56*)recObj->unk08;
+            Obj56* rawRef = (Obj56*)recObj->ref;
             if (rawRef) {
                 refObject = rawRef;
                 _InterlockedIncrement(&rawRef->refCount);

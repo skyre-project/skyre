@@ -7,7 +7,7 @@ namespace {
 // Struct_1405d2f30_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d2f30_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d2f30_node) == 0x10, "Struct_1405d2f30_node layout");
 }
@@ -38,7 +38,7 @@ extern "C" long long sub_1405d2f30(char* self /* src: GUESS (high) */, short id 
                 break;
             long long val = node->unk00;  // src: GUESS (low) list node payload passed to the callback
             cont = ((unsigned int (*)(void*, long long))((void**)functor.vt)[1])(&functor, val);
-            node = (Struct_1405d2f30_node*)node->unk08;
+            node = (Struct_1405d2f30_node*)node->next;
         } while (node);
     }
     return functor.res;

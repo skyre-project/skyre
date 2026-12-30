@@ -19,8 +19,8 @@ namespace {
 struct Struct_1405fccb0_cursor {
     void* unk00;                        // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long ctrl;                    // 10  src: GUESS (low)
+    long long retval;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fccb0_cursor) == 0x20, "Struct_1405fccb0_cursor layout");
 }
@@ -67,14 +67,14 @@ extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUE
         *(void**)retval = payload;
         retval = 0;
         node->unk08 = 0;
-        node->unk10 = 0;
+        node->ctrl = 0;
         if (ctrl) {
             _InterlockedIncrement(ctrl + 2);
             refObj = savedObj;
         }
         node->unk08 = refObj;
-        node->unk10 = (long long)ctrl;
-        node->unk18 = 0;
+        node->ctrl = (long long)ctrl;
+        node->retval = 0;
         if (ctrl) {
             retval = (unsigned int)_InterlockedExchangeAdd(ctrl + 2, 0xFFFFFFFF);
             if ((int)retval == 1) {
@@ -90,9 +90,9 @@ extern "C" long long sub_1405fccb0(Opaque_1405fccb0_payload* payload /* src: GUE
     // append node to the tail of the list
     cursor = (Struct_1405fccb0_cursor*)*list_head;
     if (*list_head) {
-        for (retval = cursor->unk18; retval; retval = ((Struct_1405fccb0_retval*)retval)->unk18)
+        for (retval = cursor->retval; retval; retval = ((Struct_1405fccb0_retval*)retval)->unk18)
             cursor = (Struct_1405fccb0_cursor*)retval;
-        cursor->unk18 = (long long)node;
+        cursor->retval = (long long)node;
     } else {
         *list_head = (long long)node;
     }

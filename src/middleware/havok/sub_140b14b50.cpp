@@ -19,7 +19,7 @@ namespace {
 // Struct_140b14b50_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b14b50_node {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* posPtr;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b14b50_node) == 0x90, "Struct_140b14b50_node layout");
 }
@@ -118,7 +118,7 @@ extern "C" void sub_140b14b50(hkbProxyModifier* proxy /* src: GUESS (medium) */,
         _ReadWriteBarrier();
 
         Struct_140b14b50_node* node = (Struct_140b14b50_node*)*context;
-        __m128* posPtr = (__m128*)node->unk88;
+        __m128* posPtr = (__m128*)node->posPtr;
         RefObj* shape = (RefObj*)proxy->phantomShape;
 
         cinfo.position = *posPtr;

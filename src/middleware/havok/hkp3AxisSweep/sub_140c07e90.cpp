@@ -39,7 +39,7 @@ struct Struct_140c07e90_node {
     unsigned int unk04;                 // 04
     unsigned char unk08[0x2];           // 08  src: SHAPE (embedded object: address only)
     unsigned char unk0A[0x6];           // 0A  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* outHandle;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c07e90_node) == 0x18, "Struct_140c07e90_node layout");
 }
@@ -90,7 +90,7 @@ extern "C" __int64 sub_140c07e90(hkp3AxisSweep* sweep /* src: GUESS (medium) */,
     hkp3AxisSweep_hkpBpAxis_insert((ArrData*)((char*)&sweep->axis[2].endPoints.data), base, id, (uint16_t)lo2, (uint16_t)m2, (uint16_t*)((uint8_t*)node + 2),
                                    (uint16_t*)((uint8_t*)node + 6));
     hkp3AxisSweep_updateNodesAfterInsert((char*)sweep, base, (int)id, (const uint16_t*)node);
-    node->unk10 = outHandle;
+    node->outHandle = outHandle;
     *outHandle = id;
 
     int count = sweep->nodes.size;

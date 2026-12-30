@@ -20,7 +20,7 @@ namespace {
 // Struct_1412f5e40_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412f5e40_a4 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     char* unk20;  // 20
     unsigned char _pad_28[0x8];
@@ -79,7 +79,7 @@ extern "C" void* sub_1412f5e40(void* self /* src: GUESS (medium) */, long long e
     void* sessionText = 0;
     char* body;
     if (event == 3) {
-        body = payload->unk10;
+        body = payload->body;
         if (payload->unk20 == body) body = (char*)&payload->unk30;
     } else {
         if (sp.obj && bnet_Session_HasText18_Locked(sp.obj)) sessionText = bnet_Session_GetText_Locked_08c10(sp.obj);

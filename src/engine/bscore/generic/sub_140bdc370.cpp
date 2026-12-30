@@ -35,7 +35,7 @@ namespace {
 // Struct_140bdc370_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc370_manager {
     unsigned char _pad_0[0x98];
-    long long unk98;  // 98
+    long long entries;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdc370_manager) == 0xA0, "Struct_140bdc370_manager layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_140bdc370_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdc370_entries {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int entryCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140bdc370_entries) == 0x10, "Struct_140bdc370_entries layout");
@@ -191,8 +191,8 @@ extern "C" long long sub_140bdc370(_A0xfa78e63f__SynchronizedClipNameVisitor* se
         (owner = (Struct_140bdc370_owner*)*(long long*)&self->character) != 0 &&
         (manager = (Struct_140bdc370_manager*)owner->unk58) != 0) {
         // Fast path: walk the manager's entry array directly
-        Struct_140bdc370_entries* entries = (Struct_140bdc370_entries*)manager->unk98;  // src: GUESS (medium)
-        unsigned int entryCount = entries->unk08;  // src: GUESS (medium)
+        Struct_140bdc370_entries* entries = (Struct_140bdc370_entries*)manager->entries;  // src: GUESS (medium)
+        unsigned int entryCount = entries->entryCount;  // src: GUESS (medium)
         for (unsigned int idx = 0; idx < entryCount; ++idx) {  // src: GUESS (high)
             uint64_t* entry = (uint64_t*)((Struct_140bdc370_row*)entries->unk00)[static_cast<int>(idx)].unk50;  // src: GUESS (medium)
             if (entry) {

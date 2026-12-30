@@ -51,7 +51,7 @@ namespace {
 struct Struct_140fd9900_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    Struct_140fd9900_entry* unk10;                    // 10
+    Struct_140fd9900_entry* next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd9900_entry) == 0x18, "Struct_140fd9900_entry layout");
 }
@@ -129,7 +129,7 @@ namespace {
 // Struct_140fd99a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd99a0_chainEnd {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    void* removedValue;                        // 08  src: GUESS (low)
     Struct_140fd99a0_chainEnd* unk10;   // 10
 };
 static_assert(sizeof(Struct_140fd99a0_chainEnd) == 0x18, "Struct_140fd99a0_chainEnd layout");
@@ -321,10 +321,10 @@ long long BSPortalGraphEntry::GetVisibilityFromMap(NiNode* key /* src: GUESS (me
   if (table) {
     unsigned long long index = (this->visibilityMap.capacity - 1U) & hash[0];  // src: GUESS (medium)
     Struct_140fd9900_entry* entry = &((Struct_140fd9900_entry*)table)[index];  // src: GUESS (medium)
-    bool isEmpty = entry->unk10 == 0;  // src: GUESS (medium)
+    bool isEmpty = entry->next == 0;  // src: GUESS (medium)
     while (!isEmpty) {
       if (entry->unk00 == (long long)key) { result = entry->unk08; break; }
-      entry = entry->unk10;
+      entry = entry->next;
       isEmpty = ((long long*)entry == ((long long*)this->visibilityMap.sentinel));
     }
   }
@@ -426,7 +426,7 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
                     if ((char*)node == (char*)self->visibilityMap.sentinel)
                         goto done;
                 }
-                removedValue = (Opaque_140fd99a0_removedValue*)node->unk08;
+                removedValue = (Opaque_140fd99a0_removedValue*)node->removedValue;
                 Struct_140fd99a0_chainEnd* next = node->unk10;  // src: GUESS (medium) successor of the removed node
                 char* chainEnd = (char*)self->visibilityMap.sentinel;  // src: GUESS (medium) chain sentinel
                 if ((char*)next == chainEnd) {
@@ -440,7 +440,7 @@ void BSPortalGraphEntry::RemoveVisibilityFromMap(unsigned long long key /* src: 
                         node->unk10 = next->unk10;
                     } else {
                         node->unk00 = 0;
-                        node->unk08 = 0;
+                        node->removedValue = 0;
                         node->unk10 = 0;
                         *_errno() = 0x16;
                         _invalid_parameter_noinfo();

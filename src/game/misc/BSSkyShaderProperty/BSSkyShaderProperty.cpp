@@ -29,7 +29,7 @@ struct Struct_141552f50_clone {
     unsigned char _pad_0[0xB8];
     int unkB8;  // B8
     unsigned char _pad_BC[0x4];
-    int unkC0;  // C0
+    int uiSkyObjectType;  // C0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141552f50_clone) == 0xC4, "Struct_141552f50_clone layout");
 }
@@ -133,7 +133,7 @@ NiObject* BSSkyShaderProperty::CreateClone(NiCloningProcess* cloning__p /* src: 
     } while (remaining);
     // tail dwords (0xB8, 0xC0) copied directly; no header member at 0xC0
     clone->unkB8 = *(int*)&this->fBlendValue;
-    clone->unkC0 = this->uiSkyObjectType;
+    clone->uiSkyObjectType = this->uiSkyObjectType;
     return (NiObject*)(clone);  // src: GUESS (low)
 }
 

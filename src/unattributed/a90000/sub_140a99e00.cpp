@@ -20,7 +20,7 @@ struct Struct_140a99e00_bs {
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int copyLength;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a99e00_bs) == 0x30, "Struct_140a99e00_bs layout");
@@ -62,14 +62,14 @@ extern "C" int sub_140a99e00(Struct_140a97980* self, int flush) {
             Struct_140a99e00_bs* bs = (Struct_140a99e00_bs*)(strm->unk28);  // src: GUESS (medium)
             bi_flush_Thunk(bs);
             unsigned copyLen = strm->unk18;  // src: GUESS (low)
-            if (bs->unk28 <= copyLen) copyLen = bs->unk28;
+            if (bs->copyLength <= copyLen) copyLen = bs->copyLength;
             if (copyLen) {
                 memcpy(strm->unk10, bs->unk20, copyLen);
                 *(char**)&strm->unk10 += copyLen;
                 *(char**)&bs->unk20 += copyLen;
                 strm->unk1C += copyLen;
                 strm->unk18 -= copyLen;
-                if ((bs->unk28 -= copyLen) == 0) bs->unk20 = bs->unk10;
+                if ((bs->copyLength -= copyLen) == 0) bs->unk20 = bs->unk10;
             }
             if (!F_(int, (*(char**)&self->unk00), 0x18)) return 0;
         }

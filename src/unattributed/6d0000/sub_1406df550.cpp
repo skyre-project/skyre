@@ -21,7 +21,7 @@ struct TESForm;
 namespace {
 // Struct_1406df550_outHand: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406df550_outHand {
-    void* unk00;  // 00
+    void* resolvedItem;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406df550_outHand) == 0x8, "Struct_1406df550_outHand layout");
 }
@@ -53,12 +53,12 @@ extern "C" long long sub_1406df550(Struct_1406de5c0* equipCtx /* src: GUESS (med
     bool refreshHands = false;  // src: GUESS (medium)
     if (resolvedItem) {
         if (((*(unsigned*)((char*)actor->race + 0x108) >> 0x1e) & 1) && (resolvedItem == BGSEquipSlot_GetLeftHandSlot() || resolvedItem == BGSEquipSlot_GetRightHandSlot()) &&
-            (char)item->formType == 0x29 && outHand->unk00) {
-            resolvedItem = (BGSEquipSlot*)outHand->unk00;
-        } else if ((*(char*)&resolvedItem->flags & 1) == 0 && resolvedItem->parentSlots.size && outHand->unk00) {
-            resolvedItem = (BGSEquipSlot*)outHand->unk00;
+            (char)item->formType == 0x29 && outHand->resolvedItem) {
+            resolvedItem = (BGSEquipSlot*)outHand->resolvedItem;
+        } else if ((*(char*)&resolvedItem->flags & 1) == 0 && resolvedItem->parentSlots.size && outHand->resolvedItem) {
+            resolvedItem = (BGSEquipSlot*)outHand->resolvedItem;
         } else {
-            outHand->unk00 = resolvedItem;
+            outHand->resolvedItem = resolvedItem;
         }
         AIProcess* process = actor->currentProcess;
         if (process) AIProcess_ClearEquippedItem(process, (TESBoundObject*)item, resolvedItem);

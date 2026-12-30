@@ -19,7 +19,7 @@ struct Struct_140ae0d50_p {
     unsigned char _pad_39[0x47];
     void* unk80;                        // 80
     int unk88;                          // 88
-    int unk8C;                          // 8C
+    int capacity;                          // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae0d50_p) == 0x90, "Struct_140ae0d50_p layout");
 }
@@ -44,12 +44,12 @@ extern "C" void sub_140ae0d50(Obj* self) {
             --i;
         } while (i >= 0);
     }
-    int cap = p->unk8C;
+    int cap = p->capacity;
     p->unk88 = 0;
     if (cap >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, base, 0x30u * ((unsigned)cap & 0x3fffffffu));
     p->unk80 = 0;
-    p->unk8C = 0x80000000;
+    p->capacity = 0x80000000;
     hkStringPtr_dtor(&p->unk38);
     hkbNode_dtor_d1a70(self);
 }

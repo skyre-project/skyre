@@ -8,7 +8,7 @@ namespace {
 // Struct_140d73ba0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d73ba0_ctx {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* factory;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d73ba0_ctx) == 0x28, "Struct_140d73ba0_ctx layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140d73ba0(GStrFormatter* strFmt /* src: GUESS (medium) */, c
     prefix.data = str;
 
     if (ctx) {
-        void* factory = ctx->unk20;
+        void* factory = ctx->factory;
         if (factory) {
             StrView suffix;
             FactoryArgs args;

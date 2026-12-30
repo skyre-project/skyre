@@ -14,9 +14,9 @@ struct Struct_140d700e0_self {
     unsigned int unk20;                 // 20
     unsigned char unk24;                // 24
     unsigned char unk25;                // 25
-    unsigned char unk26;                // 26
+    unsigned char flagByte;                // 26  src: GUESS (low)
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char unk34;                // 34
     unsigned char _pad_35[0x3];
@@ -37,12 +37,12 @@ extern "C" void* sub_140d700e0(Struct_140d700e0_self* self, unsigned int a2) {
     self->unk08 = 0;
     self->unk10 = 0;
 
-    uint8_t flagByte = self->unk26;
+    uint8_t flagByte = self->flagByte;
     self->unk20 = (self->unk20 & 0xFFFFFC21u) | 0x21u;
     self->unk24 = (self->unk24 & 0xA0u) | 0x20u;
-    self->unk26 = (flagByte & 0xF1u) | 0x01u;
+    self->flagByte = (flagByte & 0xF1u) | 0x01u;
     self->unk25 = 0;
-    self->unk28 = 0;
+    self->buffer = 0;
     self->unk30 = (self->unk30 & 0xFFFFFFEAu) | 0x0Au;
     self->unk34 &= 0xFCu;
 
@@ -52,7 +52,7 @@ extern "C" void* sub_140d700e0(Struct_140d700e0_self* self, unsigned int a2) {
     self->unk18 = vtbl_141a2d160;
     self->unk38 = a2;
     char* buf = (char*)&self->unk5C;
-    self->unk28 = buf;
+    self->buffer = buf;
     *buf = 0;
     return self;
 }

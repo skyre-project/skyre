@@ -8,7 +8,7 @@ namespace {
 struct Struct_14116dac0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14116dac0_self) == 0x18, "Struct_14116dac0_self layout");
@@ -18,7 +18,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium) */, unsigned int startIdx /* src: GUESS (medium) */, unsigned int releaseCount /* src: GUESS (medium) */) {
     try {
-        unsigned int elemCount = self->unk10;  // src: GUESS (medium)
+        unsigned int elemCount = self->elemCount;  // src: GUESS (medium)
         if (releaseCount == elemCount) {
             __int64* elems = (long long*)self->unk00;  // src: GUESS (medium)
             if (self->unk00) {
@@ -32,7 +32,7 @@ extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium)
                     } while (remaining);
                 }
                 // releasing every slot empties the array
-                self->unk10 = 0;
+                self->elemCount = 0;
             }
         } else {
             __int64 arrayData = (long long)self->unk00;  // src: GUESS (medium)
@@ -46,11 +46,11 @@ extern "C" void sub_14116dac0(Struct_14116dac0_self* self /* src: GUESS (medium)
                     --remaining;
                 } while (remaining);
                 // the release callbacks may have changed the array, so re-read it
-                elemCount = self->unk10;
+                elemCount = self->elemCount;
                 arrayData = (long long)self->unk00;
             }
-            BSTArrayBase_MoveItems(&self->unk10, (char*)arrayData, startIdx, startIdx + releaseCount, elemCount - startIdx - releaseCount, 8);
-            self->unk10 -= releaseCount;
+            BSTArrayBase_MoveItems(&self->elemCount, (char*)arrayData, startIdx, startIdx + releaseCount, elemCount - startIdx - releaseCount, 8);
+            self->elemCount -= releaseCount;
         }
     } catch (...) {
         throw;

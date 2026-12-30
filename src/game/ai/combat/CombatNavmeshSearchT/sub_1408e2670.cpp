@@ -5,7 +5,7 @@ namespace {
 // Struct_1408e2670_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e2670_container {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long keys;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -28,14 +28,14 @@ extern "C" void sub_1408e2670(Struct_1408e2670_container* container /* src: GUES
     if (first < last) {
         left = first;
         do {
-            keys = container->unk08;
+            keys = container->keys;
             i = left;
             j = last;
             leftOff = 8LL * left;
             pivotPtr = (u64*)(leftOff + keys);
             if (left < last) {
                 while (1) {
-                    keys = container->unk08;
+                    keys = container->keys;
                     pivot = *pivotPtr;
                     while (*(unsigned __int64*)(keys + 8LL * j) > pivot) {
                         if (i >= --j)

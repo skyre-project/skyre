@@ -76,7 +76,7 @@ struct Struct_14027a320_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    Struct_14027a320_entry* unk10;      // 10
+    Struct_14027a320_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027a320_entry) == 0x18, "Struct_14027a320_entry layout");
 }
@@ -87,7 +87,7 @@ struct Struct_140279d20_v8 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140279d20_v8) == 0x18, "Struct_140279d20_v8 layout");
 }
@@ -284,8 +284,8 @@ namespace {
 struct Struct_14027a090_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* keyword;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14027a090_entry) == 0x18, "Struct_14027a090_entry layout");
 }
@@ -441,10 +441,10 @@ BGSKeyword* TESObjectACTI::InitActivatorData() {
         unsigned long long idx = (unsigned long long)(unsigned)crcHash & (unsigned long long)(g_FormRegistry_Shutdown_qword - 1);
         result = 3 * idx;
         Struct_140279d20_v8* hashEntry = &((Struct_140279d20_v8*)g_FormRegistry_Shutdown_ptr)[idx];
-        if (hashEntry->unk10) {
+        if (hashEntry->next) {
             result = (long long)g_TESObjectACTI_ptr_3;
             while (hashEntry->unk00 != objectId) {
-                hashEntry = (Struct_140279d20_v8*)hashEntry->unk10;
+                hashEntry = (Struct_140279d20_v8*)hashEntry->next;
                 if ((void*)hashEntry == g_TESObjectACTI_ptr_3)
                     return (BGSKeyword*)(result);
             }
@@ -532,10 +532,10 @@ char TESObjectACTI::GetActivateText(TESObjectREFR* activator, void* dst /* src: 
     char* table = ((char*)g_TESObjectACTI_ptr_2);  // src: GUESS (medium)
     if (table) {
         Struct_14027a320_entry* entry = &((Struct_14027a320_entry*)table)[(hash & ((g_TESObjectACTI_int)-1))];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             char* sentinel = ((char*)g_TESObjectACTI_ptr);  // src: GUESS (medium)
             while (entry->unk00 != formID) {
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((char*)entry == sentinel)
                     goto after_lookup;
             }
@@ -672,15 +672,15 @@ char TESObjectACTI::GetCanInteract(TESObjectREFR* ref /* src: GUESS (low) */) {
         return 1;
     unsigned long long bucket = (unsigned long long)(g_FormRegistry_Shutdown_qword - 1) & hash;  // src: GUESS (medium) bucket index
     Struct_14027a090_entry* entry = &((Struct_14027a090_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
-    if (!entry->unk10)
+    if (!entry->next)
         return 1;
     char* tableEnd = (char*)g_TESObjectACTI_ptr_3;  // src: GUESS (medium) end sentinel of chain
     while (entry->unk00 != key) {
-        entry = (Struct_14027a090_entry*)entry->unk10;
+        entry = (Struct_14027a090_entry*)entry->next;
         if ((char*)entry == tableEnd)
             return 1;
     }
-    BGSKeyword* keyword = (BGSKeyword*)entry->unk08;  // src: GUESS (medium) value stored in entry
+    BGSKeyword* keyword = (BGSKeyword*)entry->keyword;  // src: GUESS (medium) value stored in entry
     if (!keyword)
         return 1;
     char r = ref->HasKeywordHelper(keyword);

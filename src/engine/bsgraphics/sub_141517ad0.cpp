@@ -60,7 +60,7 @@ struct Struct_141517ad0_container {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141517ad0_container) == 0x128, "Struct_141517ad0_container layout");
@@ -71,7 +71,7 @@ namespace {
 struct Struct_141517ad0_holder {
     Struct_141517ad0_unk00* unk00;  // 00
     unsigned char _pad_8[0x70];
-    void* unk78;  // 78
+    void* list;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141517ad0_holder) == 0x80, "Struct_141517ad0_holder layout");
 }
@@ -89,7 +89,7 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
             if (holder) {
                 if ((char*)(*(void* (**)(void*))(holder->unk00)->unk10)(holder) == BSLightingShaderProperty_ms_RTTI) {
                     void* childBuf[20];  // src: GUESS (medium) batch of up to 20 entries
-                    void* list = holder->unk78;  // src: GUESS (low)
+                    void* list = holder->list;  // src: GUESS (low)
                     unsigned int count = (*(unsigned int (**)(void*, void*, int))(*(char**)list + 0x58))(list, childBuf, 0x14);  // src: GUESS (low)
                     if (count) {
                         void** entry = childBuf;  // src: GUESS (medium)
@@ -112,7 +112,7 @@ extern "C" unsigned int sub_141517ad0(void* node /* src: GUESS (medium) */, Stru
         }
         Struct_141517ad0_container* container = (Struct_141517ad0_container*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low)
         if (container) {
-            unsigned int childCount = container->unk122;  // src: GUESS (medium)
+            unsigned int childCount = container->childCount;  // src: GUESS (medium)
             unsigned int index = 0;  // src: GUESS (medium)
             if (childCount) {
                 unsigned long long offset = 0;  // src: GUESS (medium) byte offset into child array

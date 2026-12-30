@@ -38,7 +38,7 @@ struct Struct_140a485f0_actor {
     unsigned char _pad_18[0xB0];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x2C];
-    void* unkF8;  // F8
+    void* actorProc;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x10];
     unsigned int unk110;  // 110
     unsigned char _pad_114[0x4];
@@ -132,21 +132,21 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
             actor = (Struct_140a485f0_actor*)speaker;
 
         if (actor) {
-            if (actor->unkF8 &&
+            if (actor->actorProc &&
                 !((TESObjectREFR*)actor)->IsDead(true)) {
                 actor->unk110 = 0xBF800000u;
-                AIProcess_ClearLipAnim((char*)actor->unkF8, (char*)actor);
-                AIProcess_ClearDialogTarget((char*)actor->unkF8);
+                AIProcess_ClearLipAnim((char*)actor->actorProc, (char*)actor);
+                AIProcess_ClearDialogTarget((char*)actor->actorProc);
                 if (!Actor_GetCurrentProcessType((char*)actor)) {
                     unsigned int handleValue = 0;  // src: GUESS (low)
-                    unsigned* handlePtr = AIProcess_GetCurrentHeadTrackTarget((char*)actor->unkF8, &handleValue, 2);  // src: GUESS (low)
+                    unsigned* handlePtr = AIProcess_GetCurrentHeadTrackTarget((char*)actor->actorProc, &handleValue, 2);  // src: GUESS (low)
                     {
                         RefGuard guard;  // src: GUESS (low)
                         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handlePtr, &guard.p);
-                        AIProcess_ClearScriptHeadTrackTarget((char*)actor->unkF8, 0);
+                        AIProcess_ClearScriptHeadTrackTarget((char*)actor->actorProc, 0);
                         Opaque_140a485f0_refPtr* refPtr = (Opaque_140a485f0_refPtr*)guard.p;  // src: GUESS (low)
-                        AIProcess_SetActionHeadtrackTarget((char*)actor->unkF8, (char*)refPtr);
-                        AIProcess_ClearGreetingInfoData((char*)actor->unkF8);
+                        AIProcess_SetActionHeadtrackTarget((char*)actor->actorProc, (char*)refPtr);
+                        AIProcess_ClearGreetingInfoData((char*)actor->actorProc);
                     }
                 } else {
                     if (useOverride) {
@@ -173,10 +173,10 @@ extern "C" void sub_140a485f0(BSScript__Internal__VirtualMachine* vmObj /* src: 
                         operator_delete_sized(dialogueObj, 0x48);
                     }
                 } else {
-                    AIProcess_ProcessGreet_e9d90((long long)actor->unkF8, (long long*)actor, topicInfo, 0, false, false, true, true);
+                    AIProcess_ProcessGreet_e9d90((long long)actor->actorProc, (long long*)actor, topicInfo, 0, false, false, true, true);
                 }
             } else {
-                Opaque_140a485f0_actorProc* actorProc = (Opaque_140a485f0_actorProc*)actor->unkF8;  // src: GUESS (low)
+                Opaque_140a485f0_actorProc* actorProc = (Opaque_140a485f0_actorProc*)actor->actorProc;  // src: GUESS (low)
                 if (actorProc)
                     sub_1406f1bd0((char*)actorProc, nullptr);
             }

@@ -4,9 +4,9 @@ namespace {
 // Struct_1411eb340_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411eb340_base {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411eb340_base) == 0x20, "Struct_1411eb340_base layout");
@@ -22,12 +22,12 @@ extern "C" char sub_1411eb340(ScrapArr* arr /* src: GUESS (high) */, unsigned ne
     char ok = 1;  // src: GUESS (medium) (success flag, returned as-is)
     if (newCount == 0) goto set;
     {
-        unsigned curCount = base->unk18;  // src: GUESS (high) (count field at +0x18)
+        unsigned curCount = base->count;  // src: GUESS (high) (count field at +0x18)
         if (newCount == curCount) {
-            base->unk18 = newCount;
+            base->count = newCount;
             return ok;  // src: GUESS (low)
         }
-        unsigned capacity = base->unk10;  // src: GUESS (medium) (capacity field at +0x10)
+        unsigned capacity = base->capacity;  // src: GUESS (medium) (capacity field at +0x10)
         if (newCount > capacity) {
             // Init when there is no buffer yet, Grow when one already exists
             if (capacity)
@@ -39,6 +39,6 @@ extern "C" char sub_1411eb340(ScrapArr* arr /* src: GUESS (high) */, unsigned ne
         }
     }
 set:
-    base->unk18 = newCount;
+    base->count = newCount;
     return ok;  // src: GUESS (low)
 }

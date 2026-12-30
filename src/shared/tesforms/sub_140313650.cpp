@@ -11,7 +11,7 @@ namespace {
 // Struct_140313650_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140313650_it {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* list;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140313650_it) == 0x18, "Struct_140313650_it layout");
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140313650_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140313650_list) == 0x18, "Struct_140313650_list layout");
@@ -40,9 +40,9 @@ namespace {
 // Struct_140313650_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140313650_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entryBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140313650_table) == 0x28, "Struct_140313650_table layout");
 }
@@ -71,14 +71,14 @@ struct RefHold {
 extern "C" unsigned int sub_140313650(Struct_140313650_table* table /* src: GUESS (low) */, Struct_140313650_ctx* ctx /* src: GUESS (low) */) {
     Struct_140313650_it* it = 0;  // src: GUESS (medium) current entry
     char* end = 0;  // src: GUESS (medium) end of populated entries
-    char* entryBase = (char*)table->unk20;  // src: GUESS (low)
+    char* entryBase = (char*)table->entryBase;  // src: GUESS (low)
     char* stop;  // src: GUESS (medium) scan limit
     unsigned int result;  // src: GUESS (high) found flag returned to caller
     if (entryBase) {
-        unsigned int count = table->unk04;  // src: GUESS (low)
+        unsigned int count = table->count;  // src: GUESS (low)
         end = entryBase + 0x18 * (unsigned long long)count;
         unsigned char found = 0;  // src: GUESS (medium) stop-at-first-match flag
-        it = (Struct_140313650_it*)table->unk20;
+        it = (Struct_140313650_it*)table->entryBase;
         do {
             if ((char*)it >= end) break;
             if (it->unk10)
@@ -86,17 +86,17 @@ extern "C" unsigned int sub_140313650(Struct_140313650_table* table /* src: GUES
             else
                 ++it;
         } while (!found);
-        stop = entryBase + 0x18 * (unsigned long long)table->unk04;
+        stop = entryBase + 0x18 * (unsigned long long)table->count;
     } else {
         stop = 0;
     }
     result = 1;
     while ((char*)it != stop) {
         if (result != 1) break;
-        Struct_140313650_list* list = (Struct_140313650_list*)it->unk08;  // src: GUESS (medium) per-entry ref array holder
+        Struct_140313650_list* list = (Struct_140313650_list*)it->list;  // src: GUESS (medium) per-entry ref array holder
         result = 1;
         if (list) {
-            unsigned int refCount = list->unk10;  // src: GUESS (medium) number of refs
+            unsigned int refCount = list->refCount;  // src: GUESS (medium) number of refs
             unsigned int i = 0;  // src: GUESS (medium) loop index
             if (refCount) {
                 unsigned long long byteOff = 0;  // src: GUESS (medium) byte offset into ref array

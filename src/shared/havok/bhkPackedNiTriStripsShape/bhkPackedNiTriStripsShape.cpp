@@ -52,7 +52,7 @@ struct Struct_14108bd50_refData {
     unsigned char _pad_0[0x98];
     void* unk98;  // 98
     unsigned char _pad_A0[0x10];
-    float unkB0;  // B0
+    float floatValue;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_14108bd50_refData) == 0xB8, "Struct_14108bd50_refData layout");
@@ -94,7 +94,7 @@ namespace {
 // Struct_14108c260_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108c260_block {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short size;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14108c260_block) == 0x10, "Struct_14108c260_block layout");
@@ -323,7 +323,7 @@ void bhkPackedNiTriStripsShape::SaveBinary(NiStream* stream /* src: GUESS (mediu
     Struct_14108bd50_refData* refData = (Struct_14108bd50_refData*)this->referencedObject;  // src: GUESS (low)
     this->bhkShape::SaveBinary(stream);
     NiBinaryStream* outStream = stream->oStr;  // src: GUESS (low)
-    floatValue = refData->unkB0;
+    floatValue = refData->floatValue;
     blobSize = 4;
     int written = (*(int (**)(void*, float*, unsigned, int*, int))(&outStream->_writeFn))(outStream, &floatValue, 4, &blobSize, 1);  // src: GUESS (medium)
     blobSize = 0x10;
@@ -417,7 +417,7 @@ long long bhkPackedNiTriStripsShape::Init(void* cloning /* src: GUESS (low) */) 
     char* allocator = (char*)tlsCtx->heap;  // src: GUESS (low)
     unsigned sz = 0xC0;  // src: GUESS (medium)
     Struct_14108c260_block* block = (Struct_14108c260_block*)((hkMemoryAllocator*)allocator)->blockAlloc(sz);  // src: GUESS (low)
-    block->unk08 = sz;
+    block->size = sz;
     hkReferencedObject* built = (hkReferencedObject*)hkPackedNiTriStripsShape_ctor_86410((char*)block, (char*)cloning);  // src: GUESS (low)
     this->SetReferencedObject(built);
     hkReferencedObject_RemoveReference(built);

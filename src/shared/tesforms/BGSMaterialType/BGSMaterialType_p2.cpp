@@ -17,7 +17,7 @@ struct Struct_140322130_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140322130_entry) == 0x18, "Struct_140322130_entry layout");
 }
@@ -116,28 +116,28 @@ void BGSMaterialType::Destruct() {
     if (g_BGSMaterialType_ptr_2) {
         unsigned long long bucket = (unsigned long long)(g_BGSMaterialType_int - 1) & hash;  // src: GUESS (low)
         entry = (Struct_140322130_entry*)(g_BGSMaterialType_ptr_2 + (bucket + bucket * 2) * 8);
-        if (entry->unk10) {
+        if (entry->next) {
             prev = 0;
             while (entry->unk00 != materialKey) {
                 prev = (Struct_140322130_prev*)entry;
-                entry = (Struct_140322130_entry*)entry->unk10;
+                entry = (Struct_140322130_entry*)entry->next;
                 if ((char*)entry == g_BGSMaterialType_ptr)
                     goto L16;
             }
-            next = (Struct_140322130_next*)entry->unk10;
+            next = (Struct_140322130_next*)entry->next;
             if ((char*)next == g_BGSMaterialType_ptr) {
                 if (prev)
                     prev->unk10 = g_BGSMaterialType_ptr;
-                entry->unk10 = 0;
+                entry->next = 0;
             } else {
-                entry->unk10 = 0;
+                entry->next = 0;
                 if (next) {
                     *(__m128i*)entry = *(__m128i*)next;
-                    entry->unk10 = next->unk10;
+                    entry->next = next->unk10;
                 } else {
                     *(unsigned long long*)entry = 0;
                     entry->unk08 = 0;
-                    entry->unk10 = 0;
+                    entry->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }

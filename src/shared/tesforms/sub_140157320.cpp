@@ -5,7 +5,7 @@ namespace {
 // Struct_140157320_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140157320_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140157320_node) == 0x10, "Struct_140157320_node layout");
 }
@@ -15,12 +15,12 @@ namespace {
 struct Struct_140157320_self {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* bitmap;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140157320_self) == 0x18, "Struct_140157320_self layout");
 }
 extern "C" void* sub_140157320(Struct_140157320_self* self /* src: GUESS (medium) */, unsigned int id /* src: GUESS (medium) */) {
-    char* bitmap = (char*)self->unk10;  // src: GUESS (medium)
+    char* bitmap = (char*)self->bitmap;  // src: GUESS (medium)
     if (!bitmap)
         return 0;
     unsigned int byteIndex = id >> 3;  // src: GUESS (medium)
@@ -36,7 +36,7 @@ extern "C" void* sub_140157320(Struct_140157320_self* self /* src: GUESS (medium
         if ((*(unsigned int (**)(void*))(*(char**)node + 8))(node) == id)
             break;
         prev = (char*)node;
-        node = (Struct_140157320_node*)node->unk08;
+        node = (Struct_140157320_node*)node->next;
     }
     return prev;  // src: GUESS (low)
 }

@@ -18,7 +18,7 @@ namespace {
 // Struct_14022b540_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14022b540_node {
     void* unk00;                        // 00
-    Struct_14022b540_node* unk08;       // 08
+    Struct_14022b540_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022b540_node) == 0x10, "Struct_14022b540_node layout");
 }
@@ -42,7 +42,7 @@ extern "C" unsigned char sub_14022b540(Struct_14022b540_list* list /* src: GUESS
         while (node) {
             if (!node->unk00)
                 break;
-            node = node->unk08;
+            node = node->next;
             void** vtbl = (void**)InventoryUtils_IsWornVisitor_vftable;  // src: GUESS (medium)
             // stop once the visitor reports anything other than 1
             if (((int (*)(void*))vtbl[1])(&visitor) != 1)

@@ -26,7 +26,7 @@ struct Opaque_140c8eae0_a6;
 namespace {
 // Struct_140c8eae0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8eae0_a2 {
-    void* unk00;  // 00
+    void* spheres;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -109,7 +109,7 @@ void hkpMultiSphereAgent::linearCast_140c8eae0(void* a2__p, void* a3__p, void* a
     Opaque_140c8eae0_a5* castInfo = (Opaque_140c8eae0_a5*)a5__p;
     Opaque_140c8eae0_a6* collectorOut = (Opaque_140c8eae0_a6*)a6__p;
     const TransformContext* src = (const TransformContext*)castIn->unk10;
-    const __m128* spheres = (const __m128*)castIn->unk00;
+    const __m128* spheres = (const __m128*)castIn->spheres;
 
     TransformContext localCtx;
     localCtx.m0 = src->m0;

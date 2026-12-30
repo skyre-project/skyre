@@ -17,7 +17,7 @@ namespace {
 // Struct_1410509e0_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410509e0_e {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* threadMem;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410509e0_e) == 0x10, "Struct_1410509e0_e layout");
 }
@@ -40,8 +40,8 @@ extern "C" void sub_1410509e0(LPCRITICAL_SECTION cs) {
                 if (i >= ((Struct_1410509e0_cs*)cs)->unk128)
                     goto LABEL_8;
             }
-            HavokThread_QuitMemory(e->unk08);
-            void* threadMem = e->unk08;
+            HavokThread_QuitMemory(e->threadMem);
+            void* threadMem = e->threadMem;
             if (threadMem) {
                 HavokThread_dtor(threadMem);
                 ((void (*)(void*, unsigned))operator_delete_sized)(threadMem, 0x258);

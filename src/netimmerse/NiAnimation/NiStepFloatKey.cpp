@@ -38,7 +38,7 @@ extern "C" float NiFloatKey_GenInterpDefault(float a1, float* p, unsigned int r8
 namespace {
 // Struct_140f92c10_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f92c10_mem {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f92c10_mem) == 0x10, "Struct_140f92c10_mem layout");
@@ -136,7 +136,7 @@ char NiStepFloatKey::Insert(float value /* src: GUESS (medium) */, void* vec__p,
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
     Struct_140f92c10_mem* mem = (Struct_140f92c10_mem*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
     if (mem) {
-        mem->unk00 = newCount;
+        mem->count = newCount;
         newData = (char*)&mem->unk08;
         EHVectorConstructorIterator(newData, 8, newCount, sub_140f92e10, EmptyFunction_92e20);
     }

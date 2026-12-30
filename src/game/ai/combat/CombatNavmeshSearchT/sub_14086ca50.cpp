@@ -14,9 +14,9 @@ namespace {
 // Struct_14086ca50_out: the fields this code uses; src: SHAPE (9 accesses, class not known)
 struct Struct_14086ca50_out {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short tri;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -55,10 +55,10 @@ static_assert(sizeof(Struct_14086ca50_ctx) == 0x10, "Struct_14086ca50_ctx layout
 namespace {
 // Struct_14086ca50_start: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086ca50_start {
-    long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    long long mesh;                    // 00  src: GUESS (medium)
+    unsigned short tri;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edge;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -90,7 +90,7 @@ static __forceinline float Centroid(BSNavmesh* mesh, unsigned short tri, int axi
 extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1, Opaque_14086ca50_u2* u2, Struct_14086ca50_out* out) {
     Struct_14086ca50_start* start = ctx->unk00;  // src: GUESS (medium)
     Loc cur;  // src: GUESS (medium)
-    cur.mesh = start->unk00;
+    cur.mesh = start->mesh;
     char ok = cur.mesh != 0;  // src: GUESS (medium)
     if (cur.mesh == 0) return 0;
     float pos[3];  // src: GUESS (medium) working point
@@ -104,8 +104,8 @@ extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1
     tgt[0] = tp[0];
     tgt[1] = tp[1];
     tgt[2] = tp[2];
-    cur.tri = start->unk08;
-    cur.edge = start->unk10;
+    cur.tri = start->tri;
+    cur.edge = start->edge;
     last[0] = start->unk18;
     last[1] = start->unk1C;
     last[2] = start->unk20;
@@ -181,15 +181,15 @@ extern "C" char sub_14086ca50(Struct_14086ca50_ctx* ctx, Opaque_14086ca50_u1* u1
     }
 OUT:
     ((long long*)out)[0] = cur.mesh;
-    out->unk10 = cur.edge;
-    out->unk08 = cur.tri;
+    out->edge = cur.edge;
+    out->tri = cur.tri;
     out->unk18 = last[0];
     out->unk20 = last[2];
     out->unk1C = last[1];
     if (ok == 0) return 0;
     float zt = tgt[2];  // src: GUESS (low) target z copy
-    out->unk10 = 0xffffffffu;
-    BSNavmesh_ComputeTriangleZForLocation(((long long*)out)[0], *(long long*)&out->unk08, tgt, &zt);
+    out->edge = 0xffffffffu;
+    BSNavmesh_ComputeTriangleZForLocation(((long long*)out)[0], *(long long*)&out->tri, tgt, &zt);
     out->unk18 = tgt[0];
     out->unk20 = zt;
     out->unk1C = tgt[1];

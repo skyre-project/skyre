@@ -18,7 +18,7 @@ namespace {
 struct Struct_140981530_bucketEntry {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140981530_bucketEntry) == 0x18, "Struct_140981530_bucketEntry layout");
 }
@@ -41,9 +41,9 @@ extern "C" unsigned int sub_140981530(Struct_140981530* self /* src: GUESS (low)
     BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)self);  // src: GUESS (low)
     buckets = (char*)set->entries;
     // Walk the bucket chain looking for node; found means it is already in the set.
-    if (buckets && (bucketEntry = (Struct_140981530_bucketEntry*)(buckets + 0x18ULL * (keyHash & (unsigned)(set->capacity - 1))), bucketEntry->unk10)) {
+    if (buckets && (bucketEntry = (Struct_140981530_bucketEntry*)(buckets + 0x18ULL * (keyHash & (unsigned)(set->capacity - 1))), bucketEntry->next)) {
         while (bucketEntry->unk00 != (unsigned long long)self) {
-            bucketEntry = (Struct_140981530_bucketEntry*)bucketEntry->unk10;
+            bucketEntry = (Struct_140981530_bucketEntry*)bucketEntry->next;
             if ((unsigned long long*)bucketEntry == (unsigned long long*)set->sentinel)
                 goto LABEL_5;
         }

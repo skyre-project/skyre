@@ -104,7 +104,7 @@ namespace {
 // Struct_14061b9a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061b9a0_node {
     void* unk00;                        // 00
-    Struct_14061b9a0_node* unk08;       // 08
+    Struct_14061b9a0_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14061b9a0_node) == 0x10, "Struct_14061b9a0_node layout");
 }
@@ -112,10 +112,10 @@ namespace {
 // Struct_14061b9a0_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14061b9a0_info {
     unsigned char _pad_0[0x14];
-    float unk14;  // 14
+    float strength;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     float unk20;                        // 20
-    unsigned int unk24;                 // 24
+    unsigned int modifierFlags;                 // 24  src: GUESS (low)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_14061b9a0_info) == 0x30, "Struct_14061b9a0_info layout");
@@ -864,17 +864,17 @@ bool BGSSaveLoadGlobalData::SaveGlobalData(unsigned int auiGlobalDataType /* nam
                 if (item && (item[0x24] & 1) == 0) {
                     Struct_14061b9a0_info* info = (Struct_14061b9a0_info*)(*(char* (**)(char*))(*(char**)item + 0x138))(item);  // src: GUESS (low)
                     if (info) {
-                        float strength = info->unk14;  // src: GUESS (low)
+                        float strength = info->strength;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &strength, 4, 4, 0);
                         float elapsed = g_Main_OnIdle_float - info->unk20;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &elapsed, 4, 4, 0);
-                        unsigned int modifierFlags = info->unk24;  // src: GUESS (low)
+                        unsigned int modifierFlags = info->modifierFlags;  // src: GUESS (low)
                         WriteData((char*)apSaveGameBuffer, &modifierFlags, 4, 4, 0);
                         WriteForm((char*)apSaveGameBuffer, info->unk28, 0);
                         ++count;
                     }
                 }
-                node = node->unk08;
+                node = node->next;
             } while (node);
         }
         apSaveGameBuffer->WriteVariableSizedInt(count, countOffset);

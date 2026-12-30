@@ -18,13 +18,13 @@ struct Struct_1413d3800_a1 {
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     unsigned char unk10[0xA8];          // 10  src: SHAPE (embedded object: address only)
-    short unkB8;                        // B8
+    short port;                        // B8  src: GUESS (low)
     unsigned char _pad_BA[0xA6];
     unsigned char unk160[0x8];          // 160  src: SHAPE (embedded object: address only)
     void* unk168;                       // 168
     unsigned char _pad_170[0x8];
     unsigned char unk178[0x238];        // 178  src: SHAPE (embedded object: address only)
-    int unk3B0;                         // 3B0
+    int method;                         // 3B0  src: GUESS (low)
     unsigned char _pad_3B4[0x4];
     void* unk3B8;                       // 3B8
     void* unk3C0;                       // 3C0
@@ -105,14 +105,14 @@ extern "C" void* sub_1413d3800(Struct_1413d3800_a1* self, void* host /* src: GUE
     *(char*)&unk10->unk20 = 0;
     unk10->unk08 = unk10->unk00;
     FixedString_Assign_OrWarn_d4f30(unk10, host);
-    self->unkB8 = port;
+    self->port = port;
     *(char*)&self->unk160 = 0;
     self->unk168 = 0;
     Struct_1413d3800_r* r = (Struct_1413d3800_r*)bnet_GetGlobalContext();
     char* userAgentSource = r->unk1A70->unkB488 + 0x180;
     (*(void (**)(void*))(*(char**)userAgentSource + 0x10))(userAgentSource);
     bnet_RequestBuffers_ctor(&self->unk178);
-    self->unk3B0 = method;
+    self->method = method;
     self->unk3B8 = 0;
     self->unk3C0 = 0;
     self->unk3C8 = 0;

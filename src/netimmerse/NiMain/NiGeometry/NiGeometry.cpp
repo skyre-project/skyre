@@ -66,9 +66,9 @@ namespace {
 // Struct_14101b640_geomData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101b640_geomData {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short numVerts;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x5E];
-    unsigned int unk70;  // 70
+    unsigned int numIndices;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101b640_geomData) == 0x74, "Struct_14101b640_geomData layout");
 }
@@ -96,8 +96,8 @@ namespace {
 // Struct_140f0b850_nodeA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0b850_nodeA {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* clone;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0b850_nodeA) == 0x18, "Struct_140f0b850_nodeA layout");
 }
@@ -107,7 +107,7 @@ namespace {
 struct Struct_140f0b850_nodeB {
     void* unk00;                        // 00
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0b850_nodeB) == 0x18, "Struct_140f0b850_nodeB layout");
 }
@@ -246,7 +246,7 @@ namespace {
 struct Struct_140f0a970_dst {
     Struct_140f0a970_unk00* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* retval;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f0a970_dst) == 0x120, "Struct_140f0a970_dst layout");
 }
@@ -285,7 +285,7 @@ struct Struct_14101b070_outGeom {
     unsigned char _pad_0[0x128];
     unsigned char unk128[0x8];          // 128  src: SHAPE (embedded object: address only)
     unsigned char unk130[0x18];         // 130  src: SHAPE (embedded object: address only)
-    long long unk148;                   // 148
+    long long bindResult;                   // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14101b070_outGeom) == 0x150, "Struct_14101b070_outGeom layout");
 }
@@ -314,9 +314,9 @@ struct Struct_14101b070_node {
     unsigned char _pad_0[0x118];
     void* unk118;                          // 118
     Struct_14101b070_node_unk120* unk120;  // 120
-    void* unk128;                          // 128
+    void* modelData;                          // 128  src: GUESS (low)
     unsigned char _pad_130[0x8];
-    void* unk138;                       // 138
+    void* entries;                       // 138  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned char _pad_144[0x5];
     char unk149;  // 149
@@ -728,13 +728,13 @@ long long NiGeometry::ProcessClone(NiCloningProcess* cloning /* src: GUESS (medi
     if (bucketsA) {
         unsigned long long idx = keyHash & (cloning->cloneMap.capacity - 1);
         nodeA = (Struct_140f0b850_nodeA*)(bucketsA + idx * 3 * 8);
-        if (nodeA->unk10) {
+        if (nodeA->next) {
             while ((char*)nodeA->unk00 != (char*)this) {
-                nodeA = (Struct_140f0b850_nodeA*)nodeA->unk10;
+                nodeA = (Struct_140f0b850_nodeA*)nodeA->next;
                 if ((char*)nodeA == (char*)cloning->cloneMap.sentinel)
                     goto LABEL_7;
             }
-            clone = (NiGeometry*)nodeA->unk08;
+            clone = (NiGeometry*)nodeA->clone;
         }
     }
 LABEL_7:
@@ -743,9 +743,9 @@ LABEL_7:
         BSCRC32_CRC_8Bytes(&skinHash, (unsigned long long)skin);
         bucketsB = (char*)cloning->cloneMap.entries;
         if (bucketsB && (nodeB = (Struct_140f0b850_nodeB*)(bucketsB + ((unsigned long long)(skinHash & (cloning->cloneMap.capacity - 1))) * 3 * 8),
-                         *(char**)&nodeB->unk10)) {
+                         *(char**)&nodeB->next)) {
             while ((char*)nodeB->unk00 != skin) {
-                nodeB = (Struct_140f0b850_nodeB*)nodeB->unk10;
+                nodeB = (Struct_140f0b850_nodeB*)nodeB->next;
                 if ((char*)nodeB == (char*)cloning->cloneMap.sentinel)
                     goto LABEL_12;
             }
@@ -979,8 +979,8 @@ BSGeometry* NiGeometry::sub_14101b640(char* triData /* src: GUESS (low) (output 
         do {
             if (((char*)this) == (char*)pairs->key) {
                 Struct_14101b640_geomData* geomData = (Struct_14101b640_geomData*)this->spModelData;  // src: GUESS (medium) (triangle shape data)
-                unsigned int numVerts = geomData->unk10;  // src: GUESS (medium) (vertex count)
-                unsigned int numIndices = geomData->unk70;  // src: GUESS (medium) (index count)
+                unsigned int numVerts = geomData->numVerts;  // src: GUESS (medium) (vertex count)
+                unsigned int numIndices = geomData->numIndices;  // src: GUESS (medium) (index count)
                 unsigned int vert6 = numVerts * 6;  // src: GUESS (low) (stride-6 section size)
 
                 // buffer: header word, then vertex/normal/triangle sections
@@ -1028,11 +1028,11 @@ __int64 NiGeometry::CopyMembers_140f0a970(void* pkDest__p, NiCloningProcess* kCl
     NiObject* refSlot = (NiObject*)src->spEffectState;  // src: GUESS (medium)
     if (refSlot) {
         retval = (__int64)refSlot->CreateSharedClone((clib::BSTScatterTable*)kCloning);  // src: GUESS (low)
-        volatile long* oldSlot = (volatile long*)pkDest->unk118;  // src: GUESS (medium)
+        volatile long* oldSlot = (volatile long*)pkDest->retval;  // src: GUESS (medium)
         if (oldSlot != (volatile long*)retval) {
             if (retval)
                 _InterlockedIncrement((volatile long*)(retval + 8));
-            *(long long*)&pkDest->unk118 = retval;
+            *(long long*)&pkDest->retval = retval;
             if (oldSlot) {
                 // release the previous reference; free it when the count drops to zero
                 retval = (unsigned int)_InterlockedExchangeAdd(oldSlot + 2, -1);
@@ -1126,7 +1126,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         partEnd2 = triData + 12ULL * (unsigned)(2 * cnt);
     }
     long long extraData = (long long)geomData->color;  // src: GUESS (low)
-    Opaque_14101b070_modelData* modelData = (Opaque_14101b070_modelData*)node->unk128;  // src: GUESS (high) (NiGeometryData at +0x128)
+    Opaque_14101b070_modelData* modelData = (Opaque_14101b070_modelData*)node->modelData;  // src: GUESS (high) (NiGeometryData at +0x128)
     Struct_14101b070_outGeom* outGeom;  // src: GUESS (low)
     if (modelData) {
         BSDynamicTriShape* dataBuf = 0;  // src: GUESS (low) [retyped dataBuf -> BSDynamicTriShape: GUESS (confidence: medium), read off the code]
@@ -1146,7 +1146,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
         }
         long long bindResult = BuildSkinPartitionVertexBuffer(self, subIndexData);  // src: GUESS (low)
         setRef((char**)&outGeom->unk130, (char*)modelData, false);
-        outGeom->unk148 = bindResult;
+        outGeom->bindResult = bindResult;
         if (isSubIndex && dataBuf) {
             BSDynamicTriShape_UpdateDynamicPositions(dataBuf, vertexData, 1);  // src: GUESS (low)
             BSDynamicTriShape_Unlock(dataBuf);  // src: GUESS (low)
@@ -1163,7 +1163,7 @@ BSTriShape* NiGeometry::BuildRenderGeometry(char isSubIndex /* src: GUESS (low) 
             outGeom = (Struct_14101b070_outGeom*)sub_141018210(node->unk120->unk68, flagArg, vertexBuf, vertexCount,  // src: GUESS (low)
                                                                vertexData, indexData, 0, triData, partEnd, partEnd2, extraData, 0, 0, 0, 0, 0);
             for (unsigned i = 0; i < sub_14101bd00((char*)node); ++i) {
-                char* entries = (char*)node->unk138;  // src: GUESS (low)
+                char* entries = (char*)node->entries;  // src: GUESS (low)
                 unsigned entryCount = *(unsigned*)&((Struct_14101b070_entries_el*)entries)[i].unk04;  // src: GUESS (low)
                 if (entryCount) {
                     unsigned entryFlag = 0;  // src: GUESS (low)

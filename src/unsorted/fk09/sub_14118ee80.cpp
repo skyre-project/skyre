@@ -11,10 +11,10 @@ namespace {
 // Struct_14118ee80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14118ee80_a1 {
     unsigned char _pad_0[0x760];
-    unsigned long long unk760;          // 760
+    unsigned long long firstList;          // 760  src: GUESS (low)
     unsigned long long unk768;          // 768
     unsigned char _pad_770[0x8];
-    unsigned long long unk778;          // 778
+    unsigned long long secondList;          // 778  src: GUESS (low)
     unsigned long long unk780;          // 780
 };
 static_assert(sizeof(Struct_14118ee80_a1) == 0x788, "Struct_14118ee80_a1 layout");
@@ -89,14 +89,14 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
     arr2.capacity = 0;
 
     if (cache->unk768) {
-        Entry1** unk760 = (Entry1**)cache->unk760;
+        Entry1** unk760 = (Entry1**)cache->firstList;
         u64 curInnerIndex = 0;
         do {
             u64 entryIndex = curInnerIndex;
             if (unk760[entryIndex]->inner->refCount > 1 ||
-                (unk760 = (Entry1**)cache->unk760,
+                (unk760 = (Entry1**)cache->firstList,
                  unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1 <= budgetLeft)) {
-                Entry1** firstList = (Entry1**)cache->unk760;
+                Entry1** firstList = (Entry1**)cache->firstList;
                 size = arr1.size + 1;
                 if (arr1.size + 1 < arr1.size) {
                     Entry1** lastEntry = &arr1.data[arr1.size - 1];
@@ -129,7 +129,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
                     size = arr1.size;
                 }
                 newSlot[-1] = chosenEntry;
-                unk760 = (Entry1**)cache->unk760;
+                unk760 = (Entry1**)cache->firstList;
                 budgetLeft -= unk760[entryIndex]->inner->dim2 * unk760[entryIndex]->inner->dim1;
                 copy = budgetLeft;
             } else {
@@ -141,12 +141,12 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
         index = 0;
     }
 
-    GArrayData_GPtr_Resize_8f9e0(&cache->unk760, (__int64)&cache->unk760, 0);
+    GArrayData_GPtr_Resize_8f9e0(&cache->firstList, (__int64)&cache->firstList, 0);
     if (size) {
         unsigned long long unk768 = cache->unk768;
-        GArrayData_GPtr_Resize_8f9e0(&cache->unk760, (__int64)&cache->unk760, size + unk768);
+        GArrayData_GPtr_Resize_8f9e0(&cache->firstList, (__int64)&cache->firstList, size + unk768);
         Entry1** data = arr1.data;
-        Entry1** cursor = (Entry1**)(cache->unk760 + 8 * unk768);
+        Entry1** cursor = (Entry1**)(cache->firstList + 8 * unk768);
         if (size) {
             do {
                 Entry1* copiedEntry = *data;
@@ -163,15 +163,15 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
     }
 
     if (cache->unk780) {
-        Entry2** unk778 = (Entry2**)cache->unk778;
+        Entry2** unk778 = (Entry2**)cache->secondList;
         u64 secondStart = index;
         unsigned int secondBudget = budget;
         do {
             u64 secondEntryIndex = secondStart;
             if ((int)unk778[secondEntryIndex]->refCount > 1 ||
-                (unk778 = (Entry2**)cache->unk778,
+                (unk778 = (Entry2**)cache->secondList,
                  unk778[secondEntryIndex]->dim2 * unk778[secondEntryIndex]->dim1 <= secondBudget)) {
-                Entry2** secondList = (Entry2**)cache->unk778;
+                Entry2** secondList = (Entry2**)cache->secondList;
                 unsigned long long nextSize = arr2.size + 1;
                 if (arr2.size + 1 < arr2.size) {
                     Entry2** releaseSlot = &arr2.data[arr2.size - 1];
@@ -203,7 +203,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
                 }
                 index = curIndex;
                 newSecondSlot[-1] = chosenSecond;
-                unk778 = (Entry2**)cache->unk778;
+                unk778 = (Entry2**)cache->secondList;
                 secondBudget -= unk778[secondEntryIndex]->dim2 * unk778[secondEntryIndex]->dim1;
             }
             ++index;
@@ -212,7 +212,7 @@ extern "C" __int64 sub_14118ee80(Struct_14118ee80_a1* cache /* src: GUESS (mediu
         } while ((unsigned long long)index < cache->unk780);
     }
 
-    Struct_14118f7e0* secondArray = (Struct_14118f7e0*)&cache->unk778;
+    Struct_14118f7e0* secondArray = (Struct_14118f7e0*)&cache->secondList;
     GArrayDataBase_GPtr_GRenderTarget_Resize(secondArray, secondArray, 0);
     u64 remaining = arr2.size;
     if (remaining) {

@@ -30,7 +30,7 @@ namespace {
 struct Struct_1403f70e0_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     void* unk28;  // 28
 };
@@ -53,7 +53,7 @@ void BGSZoneTargetListener::RemoveTarget(unsigned* key /* src: GUESS (medium) */
         node = (Struct_1403f70e0_node*)this->zones;
         if (node) {
             do {
-                next = (Struct_1403f70e0_node*)node->unk10;
+                next = (Struct_1403f70e0_node*)node->next;
                 if (*key) {
                     head = (char*)node->unk28;
                     if (head) {
@@ -85,7 +85,7 @@ void BGSZoneTargetListener::RemoveTarget(unsigned* key /* src: GUESS (medium) */
                     if (!node->unk28) {
                         newHead = (char*)this->zones;
                         if ((char*)node == newHead) {
-                            newHead = (char*)node->unk10;
+                            newHead = (char*)node->next;
                         } else {
                             scan = this->zones;
                             if (newHead) {

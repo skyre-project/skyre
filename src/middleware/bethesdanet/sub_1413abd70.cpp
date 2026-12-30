@@ -16,7 +16,7 @@ namespace {
 struct Struct_1413abd70_a1 {
     unsigned char _pad_0[0x158];
     unsigned char unk158[0x40];         // 158  src: SHAPE (embedded object: address only)
-    char* unk198;                       // 198
+    char* pendingCallback;                       // 198  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413abd70_a1) == 0x1A0, "Struct_1413abd70_a1 layout");
 }
@@ -82,12 +82,12 @@ extern "C" long long sub_1413abd70(Struct_1413abd70_a1* user /* src: GUESS (medi
         sub_1413a96a0((char*)user);
         result = 0;
     }
-    char* pendingCallback = user->unk198;
+    char* pendingCallback = user->pendingCallback;
     if (pendingCallback) {
         result = ((long long (*)(char*))((*(void***)pendingCallback)[2]))(pendingCallback);
         if (!result) {
-            ((Struct_1413abd70_unk198*)user->unk198)->unk90 = upgradeAnswer->unk7F8;
-            bnet_SetStepResult(user->unk198 + 0x98, 0, upgradeAnswer->unk7F8, (char*)&upgradeAnswer->unk800);
+            ((Struct_1413abd70_unk198*)user->pendingCallback)->unk90 = upgradeAnswer->unk7F8;
+            bnet_SetStepResult(user->pendingCallback + 0x98, 0, upgradeAnswer->unk7F8, (char*)&upgradeAnswer->unk800);
             return result;
         }
     }

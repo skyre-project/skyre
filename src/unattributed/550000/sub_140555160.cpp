@@ -26,7 +26,7 @@ struct Struct_140555160_owner {
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
+    unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140555160_owner) == 0xB8, "Struct_140555160_owner layout");
@@ -80,7 +80,7 @@ extern "C" unsigned char sub_140555160(void* self /* src: GUESS (medium) */, Opa
             Guard g;
             g.v[1] = (void*)-2;
             BSAutoLock_BSSpinLock_ctor(g.v, &owner->unkA0);
-            unsigned int index = owner->unkB0;  // src: GUESS (medium) entry index
+            unsigned int index = owner->index;  // src: GUESS (medium) entry index
             if (index < owner->unk50) {
                 Opaque_140555160_base* base = (Opaque_140555160_base*)((owner->unk40 >= 0) ? owner->unk48 : (char*)&owner->unk48);  // src: GUESS (low) array base, inline or heap
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)base)[index]);  // src: GUESS (low)

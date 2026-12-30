@@ -10,9 +10,9 @@ namespace {
 // Struct_1405a97e0_sub: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a97e0_sub {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* nameB;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x60];
-    void* unkB0;  // B0
+    void* nameA;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x18];
     unsigned char unkD0[0x189];         // D0
     unsigned char unk259;               // 259
@@ -80,10 +80,10 @@ extern "C" char sub_1405a97e0(Struct_1405a97e0_ctx* ctx /* src: GUESS (medium) *
             Buf b((const Rec*)&sub->unkD0);  // src: GUESS (low)
             const char* nameA = str_Empty_19;  // src: GUESS (low)
             const char* nameB = str_Empty_19;  // src: GUESS (low)
-            if (sub->unk48)
-                nameB = (const char*)sub->unk48;
-            if (sub->unkB0)
-                nameA = (const char*)sub->unkB0;
+            if (sub->nameB)
+                nameB = (const char*)sub->nameB;
+            if (sub->nameA)
+                nameA = (const char*)sub->nameA;
             BSPlatform_BSBethesdaPlatform_Mods_Telemetry_SendBundleViewEvent(g_pBSPlatform_BSBethesdaPlatform, &b, (void*)nameA, (void*)nameB, sub->unk259);
         }
     }

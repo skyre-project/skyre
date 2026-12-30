@@ -83,7 +83,7 @@ namespace {
 struct Struct_14106aa10_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14106aa10_node) == 0x18, "Struct_14106aa10_node layout");
 }
@@ -435,13 +435,13 @@ long long bhkNiCollisionObject::CloneBodyReference(bhkNiCollisionObject* dst /* 
         NiRefObject* found = 0;  // src: GUESS (medium) [retyped found -> NiRefObject: GUESS (confidence: low), read off the code]
         if (buckets) {
             Struct_14106aa10_node* node = &((Struct_14106aa10_node*)buckets)[(hash & (unsigned)((int)cache->capacity - 1))];  // src: GUESS (low)
-            bool atEnd = (node->unk10 == nullptr);  // src: GUESS (low)
+            bool atEnd = (node->next == nullptr);  // src: GUESS (low)
             while (!atEnd) {
                 if ((volatile long*)node->unk00 == (volatile long*)body) {
                     found = (NiRefObject*)node->unk08;
                     goto LABEL_9;
                 }
-                node = (Struct_14106aa10_node*)node->unk10;
+                node = (Struct_14106aa10_node*)node->next;
                 atEnd = ((char**)node == (char**)cache->sentinel);
             }
         }

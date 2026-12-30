@@ -58,12 +58,12 @@ struct Struct_140eba0b0_self {
     unsigned char _pad_38[0x138];
     unsigned int unk170;  // 170
     unsigned char _pad_174[0x1C];
-    void* unk190;                       // 190
+    void* zstream;                       // 190  src: GUESS (low)
     void* unk198;                       // 198
     unsigned char _pad_1A0[0x4];
-    unsigned int unk1A4;                // 1A4
-    unsigned int unk1A8;                // 1A8
-    unsigned int unk1AC;                // 1AC
+    unsigned int chunkSize;                // 1A4  src: GUESS (low)
+    unsigned int readPos;                // 1A8  src: GUESS (low)
+    unsigned int produced;                // 1AC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eba0b0_self) == 0x1B0, "Struct_140eba0b0_self layout");
 }
@@ -203,17 +203,17 @@ bool CompressedArchiveFile::Exist() {
 unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
     SKD_FN(140eba0b0);
     Struct_140eba0b0_self* self = (Struct_140eba0b0_self*)this;
-    unsigned readPos = self->unk1A8;  // src: GUESS (medium)
+    unsigned readPos = self->readPos;  // src: GUESS (medium)
     unsigned total = 0;  // src: GUESS (medium)
-    Struct_140a95710* zstream = (Struct_140a95710*)self->unk190;  // src: GUESS (high)
-    unsigned buffered = self->unk1AC - readPos;  // src: GUESS (medium)
+    Struct_140a95710* zstream = (Struct_140a95710*)self->zstream;  // src: GUESS (high)
+    unsigned buffered = self->produced - readPos;  // src: GUESS (medium)
     unsigned remaining = n;  // src: GUESS (medium)
     if (n <= buffered) {
         if (dst) {
             memcpy(dst, (char*)self->unk198 + readPos, n);
-            readPos = self->unk1A8;
+            readPos = self->readPos;
         }
-        self->unk1A8 = readPos + remaining;
+        self->readPos = readPos + remaining;
         return remaining;  // src: GUESS (low)
     }
     if (buffered) {
@@ -224,9 +224,9 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
         remaining -= buffered;
         total = buffered;
     }
-    *(u64*)&self->unk1A8 = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
+    *(u64*)&self->readPos = 0;  // src: GUESS (confidence: medium) (read off the code: member u64)
     while (remaining) {
-        unsigned chunkSize = self->unk1A4;  // src: GUESS (low)
+        unsigned chunkSize = self->chunkSize;  // src: GUESS (low)
         zstream->unk18 = chunkSize;
         *(char**)&zstream->unk10 = (char*)self->unk198;
         while (zstream->unk18) {
@@ -249,19 +249,19 @@ unsigned CompressedArchiveFile::StandardReadF(char* dst, unsigned n) {
                 self->unk24 = ArchiveFile_ReadFromArchive((ArchiveFile*)self, self->unk30, self->unk20, 0);
             }
         }
-        unsigned produced = self->unk1A4 - zstream->unk18;  // src: GUESS (medium)
-        self->unk1AC = produced;
+        unsigned produced = self->chunkSize - zstream->unk18;  // src: GUESS (medium)
+        self->produced = produced;
         if (!produced) break;
         if (remaining <= produced) {
             if (dst) memcpy(dst, self->unk198, remaining);
-            self->unk1A8 += remaining;
+            self->readPos += remaining;
             produced = remaining;
             remaining = 0;
         } else {
             remaining -= produced;
             if (dst) {
                 memcpy(dst, self->unk198, produced);
-                dst += self->unk1AC;
+                dst += self->produced;
             }
         }
         total += produced;

@@ -25,9 +25,9 @@ namespace {
 // Struct_1414a4970_out_v: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1414a4970_out_v {
     unsigned char _pad_0[0x20];
-    signed char unk20;  // 20
+    signed char dbgFlag;  // 20  src: GUESS (low)
     unsigned char _pad_21[0xF];
-    unsigned char unk30[0x8];  // 30
+    unsigned char dbgArr[0x8];  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a4970_out_v) == 0x38, "Struct_1414a4970_out_v layout");
 }
@@ -348,15 +348,15 @@ bool BSScript__CompiledScriptLoader::ReadDebugInfo(char* outArg) {
             goto L7;
         }
     } else {
-        out->unk20 = 0;
+        out->dbgFlag = 0;
         LOG("Error reading debugging info flag from store.");
         ok = false;
     }
     dbgFlag = 0;
 L7:
-    out->unk20 = dbgFlag;
+    out->dbgFlag = dbgFlag;
     ((Struct_1414a4970_out*)out)->unk28 = 0;
-    dbgArr = (Struct_1414a4970_dbgArr*)out->unk30;
+    dbgArr = (Struct_1414a4970_dbgArr*)out->dbgArr;
     if (((Struct_1414a4970_out*)out)->unk38) {
         BSScrapArrayAllocator_Deallocate(dbgArr);
         ((Struct_1414a4970_out*)out)->unk48 = 0;
@@ -478,7 +478,7 @@ L7:
                             if (((Struct_1414a4970_self*)self)->unk32 & 1) rec.lines[j] = lines16;
                             ++j;
                         } while (ok);
-                        dbgArr = (Struct_1414a4970_dbgArr*)out->unk30;
+                        dbgArr = (Struct_1414a4970_dbgArr*)out->dbgArr;
                     }
                 }
                 if (((Struct_1414a4970_self*)self)->unk32 & 1) {

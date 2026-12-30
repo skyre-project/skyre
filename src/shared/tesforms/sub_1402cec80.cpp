@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1402cec80_form) == 0x28, "Struct_1402cec80_form layo
 namespace {
 // Struct_1402cec80_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cec80_obj {
-    void* unk00;  // 00
+    void* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cec80_obj) == 0x8, "Struct_1402cec80_obj layout");
 }
@@ -60,7 +60,7 @@ struct Struct_1402cec80_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cec80_self) == 0x28, "Struct_1402cec80_self layout");
 }
@@ -86,7 +86,7 @@ extern "C" int sub_1402cec80(Struct_1402cec80_self* self, Struct_1402cec80_obj* 
     long long* entry = nullptr;  // src: GUESS (medium) current 16-byte table entry
     unsigned long long endAddr = 0;  // src: GUESS (medium) one past the last entry
     long long* endPtr;  // src: GUESS (medium) end sentinel returned to the loop
-    long long* table = (long long*)self->unk20;  // src: GUESS (medium) entry array base
+    long long* table = (long long*)self->table;  // src: GUESS (medium) entry array base
     bool keepGoing = true;  // src: GUESS (high) continue flag, mirrors the return value
     if (table) {
         endAddr = (unsigned long long)&((Struct_1402cec80_table_el*)table)[(unsigned long long)self->unk04];
@@ -106,7 +106,7 @@ extern "C" int sub_1402cec80(Struct_1402cec80_self* self, Struct_1402cec80_obj* 
     while (entry != endPtr && keepGoing) {
         Struct_1402cec80_form* form = (Struct_1402cec80_form*)*entry;  // src: GUESS (medium) form from the entry's first word
         if (form) _InterlockedIncrement((volatile long*)((Struct_1402cec80_form_2*)form)->unk28);
-        Struct_1402cec80_ctx* ctx = (Struct_1402cec80_ctx*)pctx->unk00;  // src: GUESS (medium) visitor context block
+        Struct_1402cec80_ctx* ctx = (Struct_1402cec80_ctx*)pctx->context;  // src: GUESS (medium) visitor context block
         if (form) {
             Character* typedForm = ((TESForm*)form)->formType == 0x3e ? (Character*)form : nullptr;  // src: GUESS (medium) form of type 0x3e [retyped typedForm -> Character: GUESS (confidence: medium), read off the code]
             if (typedForm && typedForm != (Character*)ctx->unk08) {

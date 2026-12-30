@@ -25,7 +25,7 @@ namespace {
 struct Struct_1402033e0_decalArr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402033e0_decalArr) == 0x18, "Struct_1402033e0_decalArr layout");
@@ -67,7 +67,7 @@ long long* BGSDecalNode::RemoveDecal_1402033e0(long long val /* src: GUESS (medi
     long long* cursor = (this->decals.size != 0) ? (long long*)decalArr->unk00 : nullptr;  // src: GUESS (high)
 
     for (int scanning = 1;;) {
-        unsigned int count = decalArr->unk10;  // src: GUESS (medium)
+        unsigned int count = decalArr->count;  // src: GUESS (medium)
         loopFlags |= 1;
         long long* arrEnd = count ? ((long long*)decalArr->unk00 + count) : nullptr;  // src: GUESS (medium)
         if (cursor == arrEnd || scanning != 1)

@@ -31,7 +31,7 @@ namespace {
 struct Struct_140c88fc0_shapeA {
     unsigned char _pad_0[0x20];
     unsigned long long unk20;           // 20
-    int unk28;                          // 28
+    int numRays;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     float unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -107,7 +107,7 @@ extern "C" void sub_140c88fc0(const void** bodyA, const void** bodyB, Opaque_140
     __m128 aTb[4];
     hkTransform_setMulInverseMul_a4460(aTb, (const __m128*)bodyB[2], (const __m128*)bodyA[2]);
 
-    int numRays = shapeA->unk28;
+    int numRays = shapeA->numRays;
     const __m128* rays = (const __m128* const)shapeA->unk20;
 
     RayCastInput rayIn;

@@ -35,7 +35,7 @@ namespace {
 // Struct_140c62d40_arr: a record only this function uses (the hkArray-style byte buffer at this+0x10: data, size, capacity|flags); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_140c62d40_arr {
     char* unk00;                        // 00  data
-    int unk08;                          // 08  size
+    int elementCount;                          // 08  size  src: GUESS (low)
     int unk0C;                          // 0C  capacity | flags
 };
 static_assert(sizeof(Struct_140c62d40_arr) == 0x10, "Struct_140c62d40_arr layout");
@@ -92,7 +92,7 @@ void* ByteArrayImplementation::setAll(const Opaque_140c62d40_a2* source /* src: 
             itemCount = doubledCapacity;
         hkArrayUtil_reserve(unk20, unk10, itemCount, 1);
     }
-    unk10->unk08 = elementCount;
+    unk10->elementCount = elementCount;
     return ((void* (*)(char*, char*, char*))hkString_memCpy)(
         unk10->unk00, (char*)source, (char*)(uintptr_t)(unsigned)elementCount);
 }

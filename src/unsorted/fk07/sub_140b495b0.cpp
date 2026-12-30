@@ -32,7 +32,7 @@ namespace {
 // Struct_140b495b0_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b495b0_input {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* filter;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b495b0_input) == 0x30, "Struct_140b495b0_input layout");
 }
@@ -86,7 +86,7 @@ extern "C" void sub_140b495b0(Struct_140b495b0_self* self, Struct_140b495b0_inpu
     char shapeBuffer[512];
     RayHitContext ctx;
 
-    if (input->unk28 == nullptr) {
+    if (input->filter == nullptr) {
         ShapeContainer* container = (ShapeContainer*)&self->unk20;
         for (uint32_t key = (*(uint32_t(__fastcall**)(ShapeContainer*))(container->vftable)->unk10)(container);
              key != 0xFFFFFFFF;
@@ -103,7 +103,7 @@ extern "C" void sub_140b495b0(Struct_140b495b0_self* self, Struct_140b495b0_inpu
         for (uint32_t key = (*(uint32_t(__fastcall**)(ShapeContainer*))(container->vftable)->unk10)(container);
              key != 0xFFFFFFFF;
              key = (*(uint32_t(__fastcall**)(ShapeContainer*, uint32_t))(container->vftable)->unk18)(container, key)) {
-            void* filter = input->unk28;
+            void* filter = input->filter;
             char enabled;
             if (*(*(char*(__fastcall**)(void*, char*, char*, char*, ShapeContainer*, uint32_t))(*(char**)filter))(
                     filter, &enabled, (char*)input, (char*)self, container, key)) {

@@ -150,7 +150,7 @@ namespace {
 struct Struct_14016b520_iter {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14016b520_iter) == 0x10, "Struct_14016b520_iter layout");
 }
@@ -361,7 +361,7 @@ struct Struct_140170660_entry {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    long long unk28;                    // 28
+    long long location;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140170660_entry) == 0x30, "Struct_140170660_entry layout");
 }
@@ -487,7 +487,7 @@ namespace {
 // Struct_140156770_threadCache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140156770_threadCache {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* apList;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140156770_threadCache) == 0x28, "Struct_140156770_threadCache layout");
@@ -549,7 +549,7 @@ void BaseExtraList::AddToValueSet(int* value /* src: GUESS (medium) */, long lon
         Struct_14016b520_iter* iter = (Struct_14016b520_iter*)firstNode;  // src: GUESS (low)
         do {
             if (iter->unk00 == *value) return;
-            iter = (Struct_14016b520_iter*)iter->unk08;
+            iter = (Struct_14016b520_iter*)iter->next;
         } while (iter != 0);
     }
     int val = *value;  // src: GUESS (medium)
@@ -773,7 +773,7 @@ unsigned int* BaseExtraList::SetStartingPositionInternal(TESObjectREFR* newEntry
     entry->unk1C = rot[0];
     entry->unk20 = rot[1];
     entry->unk24 = rot[2];
-    entry->unk28 = location;
+    entry->location = location;
     return pos;  // src: GUESS (low)
 }
 
@@ -1036,10 +1036,10 @@ void BaseExtraList::SetLastExtra(void* apList__p, BSExtraData* item /* src: FO4_
     if (apList && item) {
         unsigned int slotIndex = g_tls_index;  // src: GUESS (medium) TLS slot index
         Struct_140156770_threadCache* threadCache = (Struct_140156770_threadCache*)((char**)__readgsqword(0x58))[slotIndex];  // src: GUESS (medium) per-thread table base
-        if (apList != threadCache->unk18) {
+        if (apList != threadCache->apList) {
             // Owner changed: wipe the slot table before storing the new owner.
             crt_memset(&threadCache->unk20, 0, 0x5B0);
-            threadCache->unk18 = apList;
+            threadCache->apList = apList;
         }
         unsigned long long itemIndex =
             ((unsigned int (*)(void*))(*(BSExtraData_vtbl**)item)->GetType)(item);  // src: GUESS (medium) vtable slot 1 returns index

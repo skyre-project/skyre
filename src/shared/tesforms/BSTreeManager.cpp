@@ -227,7 +227,7 @@ namespace {
 // Struct_14043ef40_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14043ef40_owner {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* counter;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043ef40_owner) == 0xC0, "Struct_14043ef40_owner layout");
 }
@@ -258,7 +258,7 @@ namespace {
 // Struct_14043f2b0_lodNode: the part of an object this function uses; src: SHAPE (a view, used as NiSwitchNode by the code it comes from or goes to, field names from there)
 struct Struct_14043f2b0_lodNode {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (low)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
     int index;  // 12C
@@ -281,7 +281,7 @@ namespace {
 // field names: those of NiSwitchNode at the same offsets
 struct Struct_14043f2b0_v27 {
     unsigned char _pad_0[0x122];
-    unsigned short unk122;              // 122
+    unsigned short childTotal;              // 122  src: GUESS (low)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
     unsigned int index;  // 12C
@@ -554,7 +554,7 @@ struct Struct_14043eca0_self {
     unsigned char unk20[0x30];          // 20
     void* unk50;                        // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14043eca0_self) == 0x68, "Struct_14043eca0_self layout");
@@ -641,7 +641,7 @@ namespace {
 struct Struct_14043f9e0_child {
     unsigned char _pad_0[0x122];
     unsigned short unk122;              // 122
-    unsigned short unk124;              // 124
+    unsigned short maxIndex;              // 124  src: GUESS (low)
     unsigned char _pad_126[0x6];
     int unk12C;  // 12C
 };
@@ -653,7 +653,7 @@ struct Struct_14043f9e0_a1 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14043f9e0_a1) == 0x38, "Struct_14043f9e0_a1 layout");
@@ -730,10 +730,10 @@ unsigned long BSTreeManager::RemoveAllTrees() {
             else
                 owner = 0;
             if (owner) {
-                volatile long* counter = (volatile long*)owner->unkB8;  // src: GUESS (low)
+                volatile long* counter = (volatile long*)owner->counter;  // src: GUESS (low)
                 if (counter) {
                     if (_InterlockedExchangeAdd(counter, -1) == 1) {
-                        owner->unkB8 = 0;
+                        owner->counter = 0;
                         sub_140441230((void*)counter, 1);
                     }
                 }
@@ -903,7 +903,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                             if (lodNode) {
                                 int lodIdx = (int)lodNode->unk124 - 1;  // src: GUESS (low)
                                 unsigned int fallbackIndex = (bRenderSkinnedTrees_Trees == 0 && lodIdx != 0) ? 1u : 0u;
-                                unsigned int childCount = lodNode->unk122;
+                                unsigned int childCount = lodNode->childCount;
                                 if (fallbackIndex < childCount) {
                                     lodNode->index = fallbackIndex;
                                 }
@@ -943,7 +943,7 @@ void BSTreeManager::UpdateTreeVisibility(BSCullingProcess* cullProc /* src: GUES
                 if (lodSwitch) {
                     int lodLevel = (int)lodSwitch->unk124 - 1;
                     unsigned int chosenIndex = (bRenderSkinnedTrees_Trees == 0 && lodLevel != 0) ? 1u : 0u;
-                    unsigned int childTotal = lodSwitch->unk122;
+                    unsigned int childTotal = lodSwitch->childTotal;
                     if (chosenIndex < childTotal) {
                         lodSwitch->index = chosenIndex;
                     }
@@ -1159,7 +1159,7 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
         LockGuard2 guard((SpinLock_14043eca0*)&self->unk18);
         if (obj) {
             uint32_t idx = 0;
-            uint32_t count = self->unk60;
+            uint32_t count = self->count;
             if (count > 0) {
                 void** base = (void**)self->unk50;
                 NiRefObject* cur;  // src: GUESS (confidence: low) (read off the code: cur -> NiRefObject)
@@ -1168,25 +1168,25 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
                     if (cur == (void*)obj) {
                         break;
                     }
-                    if (++idx >= self->unk60) {
+                    if (++idx >= self->count) {
                         return;
                     }
                 }
-                if (self->unk60 == 1) {
+                if (self->count == 1) {
                     if (base) {
                         NiRefObject* first = (NiRefObject*)*base;  // src: GUESS (confidence: low) (read off the code: first -> NiRefObject)
                         if (first && _InterlockedExchangeAdd((volatile long*)&first->_refCount, -1) == 1) {
                             first->DeleteThis();
                         }
-                        self->unk60 = 0;
+                        self->count = 0;
                     }
                 } else {
                     if (cur && _InterlockedExchangeAdd((volatile long*)&cur->_refCount, -1) == 1) {
                         cur->DeleteThis();
                     }
-                    int moveCount = self->unk60 - idx - 1;
-                    BSTArrayBase_MoveItems(&self->unk60, self->unk50, idx, idx + 1, moveCount, 8);
-                    --self->unk60;
+                    int moveCount = self->count - idx - 1;
+                    BSTArrayBase_MoveItems(&self->count, self->unk50, idx, idx + 1, moveCount, 8);
+                    --self->count;
                 }
             }
         }
@@ -1199,12 +1199,12 @@ void BSTreeManager::RemoveTree(NiAVObject* obj) {
 void BSTreeManager::SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (high) */) {
     SKD_FN(14043f9e0);
     Struct_14043f9e0_a1* manager = (Struct_14043f9e0_a1*)this;
-    uint32_t count = manager->unk30;
+    uint32_t count = manager->count;
     for (uint32_t i = 0; i < count; ++i) {
         char** arr = (char**)manager->unk20;
         Struct_14043f9e0_child* child = (Struct_14043f9e0_child*)*(char**)(arr[i] + 0x180);
         if (child) {
-            uint32_t maxIdx = child->unk124;
+            uint32_t maxIdx = child->maxIndex;
             if (maxIdx != 0) {
                 uint32_t limit = maxIdx - 1;
                 int32_t val = limit < activeIndex ? limit : activeIndex;
@@ -1213,7 +1213,7 @@ void BSTreeManager::SetChildrenActiveIndex(uint32_t activeIndex /* src: GUESS (h
                 }
             }
         }
-        count = manager->unk30;
+        count = manager->count;
     }
 }
 

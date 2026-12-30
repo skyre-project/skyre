@@ -33,7 +33,7 @@ struct Struct_14044aca0_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14044aca0_self) == 0x28, "Struct_14044aca0_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" int DAT_14369ac98;
 extern "C" __int64 sub_14044aca0(Struct_14044aca0_self* self /* src: GUESS (medium) */,
                                  void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */,
                                  char bulkFree /* src: GUESS (medium) */) {
-    Struct_14044aca0_entry* entry = (Struct_14044aca0_entry*)self->unk20;  // src: GUESS (high) first entry of the array
+    Struct_14044aca0_entry* entry = (Struct_14044aca0_entry*)self->arrayBase;  // src: GUESS (high) first entry of the array
     s64 retval = 0;  // src: GUESS (high) always returned as 0
     if (entry) {
         int count = self->unk04;  // src: GUESS (medium) entry count
@@ -66,12 +66,12 @@ extern "C" __int64 sub_14044aca0(Struct_14044aca0_self* self /* src: GUESS (medi
             count = self->unk04;
         }
         if (bulkFree) {
-            Struct_14044aca0_arrayBase* arrayBase = (Struct_14044aca0_arrayBase*)self->unk20;  // src: GUESS (high) array to hand back to the allocator
+            Struct_14044aca0_arrayBase* arrayBase = (Struct_14044aca0_arrayBase*)self->arrayBase;  // src: GUESS (high) array to hand back to the allocator
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayBase = 0;
             count = 0;
         }
         self->unk08 = count;

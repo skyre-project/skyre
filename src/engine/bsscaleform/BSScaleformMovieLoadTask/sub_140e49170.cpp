@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140e49170_ptr) == 0xC, "Struct_140e49170_ptr layout"
 namespace {
 // Struct_140e49170_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e49170_args {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long firstPos;           // 00  src: GUESS (low)
+    unsigned long long secondPos;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
 };
@@ -51,7 +51,7 @@ struct Struct_140e49170_fmt {
     unsigned short unk14;               // 14
     unsigned short unk16;               // 16
     unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short flags;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e49170_fmt) == 0x20, "Struct_140e49170_fmt layout");
@@ -112,7 +112,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             if (curLen + 1 > (uint64_t)(self->unk170))
                 return result;
         }
-        result = insertText(self->unk10, &args->unk08, args->unk00, 1, 1);
+        result = insertText(self->unk10, &args->secondPos, args->firstPos, 1, 1);
         return result;
     }
     case 1: {
@@ -121,30 +121,30 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         uint32_t maxChars = (self->unk170);
         if (maxChars != 0 && curLen + count > (uint64_t)maxChars)
             count = (uint64_t)maxChars - curLen;
-        result = insertText(self->unk10, (const void*)args->unk08, args->unk00, count, 0);
+        result = insertText(self->unk10, (const void*)args->secondPos, args->firstPos, count, 0);
         return result;
     }
     case 2: {
         uint64_t maxIns = ~0ULL;
         if ((self->unk170) != 0) {
             uint64_t curLen = StyledText_GetTextLength(self->unk10);
-            uint64_t addLen = StyledText_GetTextLength((void*)args->unk08);
+            uint64_t addLen = StyledText_GetTextLength((void*)args->secondPos);
             uint64_t maxChars = (self->unk170);
             if (curLen + addLen > maxChars)
                 maxIns = maxChars - curLen;
         }
-        result = GFxStyledText_InsertStyledText(self->unk10, (GFxStyledText*)args->unk08, args->unk00, maxIns);
+        result = GFxStyledText_InsertStyledText(self->unk10, (GFxStyledText*)args->secondPos, args->firstPos, maxIns);
         return result;
     }
     case 3: {
-        uint64_t pos = args->unk00;
+        uint64_t pos = args->firstPos;
         u64 len = (pos + 1 >= pos) ? 1ULL : 0ULL;
         GFxStyledText_Remove(self->unk10, pos, len);
         return 1;
     }
     case 4: {
-        uint64_t firstPos = args->unk00;
-        uint64_t secondPos = args->unk08;
+        uint64_t firstPos = args->firstPos;
+        uint64_t secondPos = args->secondPos;
         uint64_t hi = firstPos;
         uint64_t lo = secondPos;
         if (firstPos <= secondPos) {
@@ -158,8 +158,8 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 5: {
-        uint64_t firstPos = args->unk00;
-        uint64_t lo = args->unk08;
+        uint64_t firstPos = args->firstPos;
+        uint64_t lo = args->secondPos;
         uint64_t hi = firstPos;
         if (firstPos <= lo) {
             hi = lo;
@@ -180,8 +180,8 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 6: {
-        uint64_t firstPos = args->unk00;
-        uint64_t lo = args->unk08;
+        uint64_t firstPos = args->firstPos;
+        uint64_t lo = args->secondPos;
         uint64_t hi = firstPos;
         uint64_t count = args->unk18;
         if (firstPos <= lo) {
@@ -205,9 +205,9 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 7: {
-        uint64_t firstPos = args->unk00;
+        uint64_t firstPos = args->firstPos;
         uint64_t maxIns = ~0ULL;
-        uint64_t lo = args->unk08;
+        uint64_t lo = args->secondPos;
         uint64_t hi = firstPos;
         if (firstPos <= lo) {
             hi = lo;
@@ -232,7 +232,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
         goto do_delete;
     }
     case 8: {
-        uint64_t key = args->unk00;
+        uint64_t key = args->firstPos;
         GFxStyledText* doc = (GFxStyledText*)self->unk10;
         result = 1;
         outOff = 0;
@@ -241,7 +241,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             StyledTextBuffer* elem = (StyledTextBuffer*)((char**)(*(char**)lookup.ptr))[lookup.idx];
             Struct_140e49170_fmt* fmt = (Struct_140e49170_fmt*)*(char**)&(elem->textData);
             if (fmt != 0) {
-                uint16_t flags = fmt->unk1A;
+                uint16_t flags = fmt->flags;
                 if ((flags & 0x8080) == 0x8080) {
                     style.f10 = fmt->unk10;
                     style.f12 = fmt->unk12;
@@ -279,7 +279,7 @@ extern "C" uint64_t sub_140e49170(Struct_140e51400* self /* src: GUESS (medium) 
             }
         }
     fallback_del:
-        uint64_t pos = args->unk00;
+        uint64_t pos = args->firstPos;
         if (pos == 0)
             return 0;
         delPos = pos - 1;

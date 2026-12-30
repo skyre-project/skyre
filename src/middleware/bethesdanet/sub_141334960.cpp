@@ -17,7 +17,7 @@ namespace {
 // Struct_141334960_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141334960_src {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141334960_src) == 0x40, "Struct_141334960_src layout");
 }
@@ -31,18 +31,18 @@ extern "C" void** sub_141334960(BSAsyncRequest* self, void* operation /* src: GU
         *(void**)self = BSPlatform_BSAsyncRequest_std_function_void_cdecl_BSPlatform_BNetResult_unsigned_int64_BSTArray_BSPlatform_BSU;
         Struct_141334960_d* d = (Struct_141334960_d*)&self->unk48;
         d->unk38 = 0;
-        char* unk38 = src->unk38;
+        char* unk38 = src->function;
         if (unk38) {
             if (unk38 != (char*)src) {
                 d->unk38 = unk38;
                 goto L6;
             }
             d->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, d);
-            char* function = src->unk38;
+            char* function = src->function;
             if (function) {
                 (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)src);
             L6:
-                src->unk38 = 0;
+                src->function = 0;
             }
         }
         return (void**)self;

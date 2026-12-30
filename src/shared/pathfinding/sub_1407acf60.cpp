@@ -9,7 +9,7 @@ namespace {
 // Struct_1407acf60_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407acf60_result {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long valueRef;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407acf60_result) == 0x10, "Struct_1407acf60_result layout");
 }
@@ -70,7 +70,7 @@ extern "C" __int64 sub_1407acf60(clib::BSScrapArray<void>* table /* src: GUESS (
         oldValue = entry->unk08;
         if ((long long)value->unk00 != oldValue) {
             if (result)
-                _InterlockedIncrement((volatile long*)&result->unk08);
+                _InterlockedIncrement((volatile long*)&result->valueRef);
             entry->unk08 = (__int64)result;
             if (oldValue)
                 goto LABEL_21;
@@ -93,7 +93,7 @@ LABEL_12:
         }
         result = (Struct_1407acf60_result*)((long long)table->data + 0x10 * (__int64)(unsigned)(__int64)result);
         result->unk00 = newKey;
-        result->unk08 = valueRef;
+        result->valueRef = valueRef;
         if (valueRef) {
             _InterlockedIncrement((volatile long*)(valueRef + 8));
             result = (Struct_1407acf60_result*)_InterlockedExchangeAdd((volatile long*)(valueRef + 8), -1);

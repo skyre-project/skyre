@@ -8,9 +8,9 @@ struct Struct_140ab26e0_src {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
+    void* alloc;                        // 10  src: GUESS (low)
+    unsigned int rootNode;                 // 18  src: GUESS (medium)
+    unsigned int firstFreeNode;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ab26e0_src) == 0x20, "Struct_140ab26e0_src layout");
 }
@@ -23,10 +23,10 @@ extern "C" void* sub_140ab26e0(hkStackTracer__CallTree* tree /* src: GUESS (medi
     *(unsigned int*)&self->nodes.capacityAndFlags = 0x80000000u;
     *(unsigned long long*)&self->nodes.data = 0;
     *(unsigned int*)&self->nodes.size = 0;
-    void* alloc = src->unk10;
+    void* alloc = src->alloc;
     *(void**)&self->allocator = alloc;
     hkArrayBase_hkStackTracer_CallTree_Node_insertAt(tree, alloc, 0, src->unk00, src->unk08);
-    *(unsigned int*)&self->rootNode = src->unk18;
-    *(unsigned int*)&self->firstFreeNode = src->unk1C;
+    *(unsigned int*)&self->rootNode = src->rootNode;
+    *(unsigned int*)&self->firstFreeNode = src->firstFreeNode;
     return tree;
 }

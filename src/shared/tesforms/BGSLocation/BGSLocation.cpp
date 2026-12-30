@@ -632,7 +632,7 @@ namespace {
 struct Struct_14029bd10_src {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14029bd10_src) == 0x18, "Struct_14029bd10_src layout");
@@ -666,7 +666,7 @@ struct Struct_14029ade0_node {
     unsigned int unk04;                 // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029ade0_node) == 0x18, "Struct_14029ade0_node layout");
 }
@@ -676,7 +676,7 @@ struct Struct_14029ade0_node2 {
     unsigned int unk00;                 // 00
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029ade0_node2) == 0x10, "Struct_14029ade0_node2 layout");
 }
@@ -1710,7 +1710,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
     SKD_FN(14029bd10);
     Struct_14029bd10_src* src /* src: GUESS (medium) */ = (Struct_14029bd10_src*)this;
     unsigned* dstSize = &dst->size;  // src: GUESS (medium)
-    unsigned srcCount = src->unk10;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     if (*dstSize >= srcCount) {
         unsigned copied = 0;  // src: GUESS (low)
         unsigned* srcIt;  // src: GUESS (low)
@@ -1732,7 +1732,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
                 *dstElem = *srcIt++;
                 ++copyIdx;
             } while (copyIdx != elemCount);
-            srcCount = src->unk10;
+            srcCount = src->count;
         }
         if (!srcCount)
             goto done;
@@ -1779,7 +1779,7 @@ char BGSLocation::FinishLoadingLocation(clib::BSTArray<void>* dst /* src: GUESS 
     {
         unsigned dstCount2 = *dstSize;  // src: GUESS (low)
         unsigned dstIdx = 0;  // src: GUESS (low)
-        unsigned long long srcCount2 = src->unk10;  // src: GUESS (low)
+        unsigned long long srcCount2 = src->count;  // src: GUESS (low)
         if (!srcCount2)
             return 1;
         unsigned* srcPtr = (unsigned int*)src->unk00;  // src: GUESS (low)
@@ -1894,9 +1894,9 @@ char BGSLocation::IsRefDisabled(unsigned int formId /* src: GUESS (high) */) {
     int outVal[2];  // sub_14029b0b0 copies an 8-byte map value through rdx; src: GUESS (medium)
     Struct_14029ade0_node* node;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hashLo, formId);
-    if (g_BGSLocation_IsRefDisabled_ptr_2 && (node = &((Struct_14029ade0_node*)g_BGSLocation_IsRefDisabled_ptr_2)[(hashLo & (unsigned)(g_BGSLocation_IsRefDisabled_int - 1))], *(char**)&node->unk10)) {
+    if (g_BGSLocation_IsRefDisabled_ptr_2 && (node = &((Struct_14029ade0_node*)g_BGSLocation_IsRefDisabled_ptr_2)[(hashLo & (unsigned)(g_BGSLocation_IsRefDisabled_int - 1))], *(char**)&node->next)) {
         while (node->unk00 != formId) {
-            node = (Struct_14029ade0_node*)node->unk10;
+            node = (Struct_14029ade0_node*)node->next;
             if ((char*)node == g_BGSLocation_IsRefDisabled_ptr)
                 goto LABEL_5;
         }
@@ -1922,9 +1922,9 @@ char BGSLocation::IsRefDisabled(unsigned int formId /* src: GUESS (high) */) {
             BSCRC32_CRC_4Bytes(&hashHi, formId);
             if (g_BGSLocation_IsRefDisabled_ptr_4) {
                 Struct_14029ade0_node2* node2 = &((Struct_14029ade0_node2*)g_BGSLocation_IsRefDisabled_ptr_4)[(hashHi & (unsigned)(g_BGSLocation_IsRefDisabled_int_2 - 1))];  // src: GUESS (medium)
-                if (node2->unk08) {
+                if (node2->next) {
                     while (node2->unk00 != formId) {
-                        node2 = (Struct_14029ade0_node2*)node2->unk08;
+                        node2 = (Struct_14029ade0_node2*)node2->next;
                         if ((char*)node2 == g_BGSLocation_IsRefDisabled_ptr_3)
                             return result;
                     }

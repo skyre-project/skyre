@@ -35,7 +35,7 @@ struct Struct_14035de50_effectRef {
     unsigned char _pad_A0[0x50];
     void* unkF0;  // F0
     unsigned char _pad_F8[0x28];
-    void* unk120;  // 120
+    void* effectBase;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035de50_effectRef) == 0x128, "Struct_14035de50_effectRef layout");
 }
@@ -59,7 +59,7 @@ extern "C" bool sub_14035de50(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         return false;
 
     TESObjectREFR* target = (TESObjectREFR*)(apRefObject ? ((char*)apRefObject) : g_pPlayer);  // src: GUESS (high)
-    Struct_14035de50_effectBase* effectBase = (Struct_14035de50_effectBase*)peffect->unk120;  // src: GUESS (medium)
+    Struct_14035de50_effectBase* effectBase = (Struct_14035de50_effectBase*)peffect->effectBase;  // src: GUESS (medium)
     BGSArtObject* effectA = (BGSArtObject*)(effectBase ? *(char**)&effectBase->unk20 : *(char**)&peffect->unkF0);  // src: GUESS (low)
     Opaque_14035de50_effectB* effectB = (Opaque_14035de50_effectB*)(effectBase ? *(char**)&effectBase->unk28 : *(char**)&peffect->unk98);  // src: GUESS (low)
 

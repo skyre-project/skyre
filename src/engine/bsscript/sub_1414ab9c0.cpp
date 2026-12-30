@@ -35,9 +35,9 @@ namespace {
 // Struct_1414ab9c0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ab9c0_bucket {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int foundIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414ab9c0_bucket) == 0x18, "Struct_1414ab9c0_bucket layout");
 }
@@ -366,13 +366,13 @@ extern "C" bool sub_1414ab9c0(u64** tableOut /* src: GUESS (medium) */, BSMemSto
                         Struct_1414ab9c0_bucket* bucket = nullptr;
                         if (varMap.entries) {
                             bucket = (Struct_1414ab9c0_bucket*)(varMap.entries + 0x18ULL * (hash & (varMap.cap - 1)));
-                            if (bucket->unk10) {
+                            if (bucket->next) {
                                 while ((char*)bucket->unk00 != varName.data) {
-                                    bucket = (Struct_1414ab9c0_bucket*)bucket->unk10;
+                                    bucket = (Struct_1414ab9c0_bucket*)bucket->next;
                                     if ((char**)bucket == (char**)varMap.sentinel)
                                         goto not_found;
                                 }
-                                unsigned int foundIdx = bucket->unk08;
+                                unsigned int foundIdx = bucket->foundIndex;
                                 s64 parsedType = 0;
                                 if (BSScript_StringAsType((long long*)&varTypeName.data, arVM, &parsedType)) {
                                     u64 dummySlot;

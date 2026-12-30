@@ -32,7 +32,7 @@ static_assert(sizeof(Struct_140d86010_v14) == 0xC, "Struct_140d86010_v14 layout"
 namespace {
 // Struct_140d86010_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d86010_v12 {
-    int unk00;                          // 00
+    int bytesLoaded;                          // 00  src: GUESS (low)
     int unk04;                          // 04
 };
 static_assert(sizeof(Struct_140d86010_v12) == 0x8, "Struct_140d86010_v12 layout");
@@ -112,7 +112,7 @@ extern "C" long long sub_140d86010(GVClass_141a2e370* self, GASEnvironment* envi
         if (!descNode)
             entry = 0;
         if (entry) {
-            entry->unk00 = bytesLoaded;
+            entry->bytesLoaded = bytesLoaded;
             entry->unk04 = unk04;
         } else {
             pmemAddr[0] = (unsigned long long)&ppath;

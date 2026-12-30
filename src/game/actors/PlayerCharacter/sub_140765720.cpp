@@ -20,7 +20,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_140765720_questTarget: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140765720_questTarget {
-    void* unk00;                        // 00
+    void* questRef;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
@@ -33,7 +33,7 @@ namespace {
 struct Struct_140765720_refList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140765720_refList) == 0x18, "Struct_140765720_refList layout");
@@ -110,7 +110,7 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
         ConditionEvalContext* targetRefSlot = (ConditionEvalContext*)(&questTarget->unk10);  // src: GUESS (medium) quest target ref slot
         ConditionCheckParams_InitFromForm(targetRefSlot, (const TESForm*)key);
 
-        unsigned int refCount = refList->unk10;  // src: GUESS (medium)
+        unsigned int refCount = refList->refCount;  // src: GUESS (medium)
         char** refIt = refCount ? (char**)refList->unk00 : nullptr;  // src: GUESS (low)
         while (true) {
             char** refEnd = refCount ? ((char**)refList->unk00 + refCount) : nullptr;  // src: GUESS (low)
@@ -124,7 +124,7 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, &ref.p);
                 TESForm* targetForm = (TESForm*)(ref.p);  // src: GUESS (medium) resolved target form
                 targetRefSlot->subject = targetForm;
-                char* questRef = (char*)questTarget->unk00;  // src: GUESS (medium) quest's current ref
+                char* questRef = (char*)questTarget->questRef;  // src: GUESS (medium) quest's current ref
                 bool matches = (((char*)targetForm) == questRef);  // src: GUESS (medium)
                 if (!matches && targetForm != nullptr) {
                     InventoryChanges* manager = (InventoryChanges*)call_22b2c0(questRef);  // src: GUESS (low)
@@ -141,7 +141,7 @@ extern "C" unsigned int sub_140765720(clib::BSTScatterTableBody* self /* src: GU
                         PlayerCharacter_BuildPathToTarget(dataGlobal, (Actor*)targetForm, &item->teleportPath, flag);
                     }
                 }
-                refCount = refList->unk10;
+                refCount = refList->refCount;
             }
             ++refIt;
         }

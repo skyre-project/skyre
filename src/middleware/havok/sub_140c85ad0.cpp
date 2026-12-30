@@ -37,9 +37,9 @@ static_assert(sizeof(Struct_140c85ad0_shapeB) == 0x38, "Struct_140c85ad0_shapeB 
 namespace {
 // Struct_140c85ad0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85ad0_a1 {
-    void* unk00;  // 00
+    void* shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* xfA;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c85ad0_a1) == 0x18, "Struct_140c85ad0_a1 layout");
 }
@@ -47,9 +47,9 @@ static_assert(sizeof(Struct_140c85ad0_a1) == 0x18, "Struct_140c85ad0_a1 layout")
 namespace {
 // Struct_140c85ad0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c85ad0_a2 {
-    void* unk00;  // 00
+    void* shapeB;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* xfB;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c85ad0_a2) == 0x18, "Struct_140c85ad0_a2 layout");
 }
@@ -68,9 +68,9 @@ extern "C" void hkCollideCapsuleUtilCapsVsTri(
 struct Opaque_140c85ad0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 struct Opaque_140c85ad0_a6;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_140c85ad0(Struct_140c85ad0_a1* bodyA /* src: GUESS (low) */, Struct_140c85ad0_a2* bodyB /* src: GUESS (low) */, Struct_140c85ad0_a3* input /* src: GUESS (low) */, Opaque_140c85ad0_a4* plane /* src: GUESS (medium) */, int edgeMode /* src: GUESS (medium) */, Opaque_140c85ad0_a6* output /* src: GUESS (low) */) {
-    Struct_140c85ad0_shapeA* shapeA = (Struct_140c85ad0_shapeA*)bodyA->unk00;
-    Struct_140c85ad0_shapeB* shapeB = (Struct_140c85ad0_shapeB*)bodyB->unk00;
-    __m128* xfA = (__m128*)bodyA->unk10;
+    Struct_140c85ad0_shapeA* shapeA = (Struct_140c85ad0_shapeA*)bodyA->shapeA;
+    Struct_140c85ad0_shapeB* shapeB = (Struct_140c85ad0_shapeB*)bodyB->shapeB;
+    __m128* xfA = (__m128*)bodyA->xfA;
 
     __m128 vertsA[2];
     __m128 vertsB[3];
@@ -90,7 +90,7 @@ extern "C" void sub_140c85ad0(Struct_140c85ad0_a1* bodyA /* src: GUESS (low) */,
             _mm_add_ps(_mm_mul_ps(_mm_shuffle_ps(v, v, 0xAA), c2), c3));
     }
 
-    __m128* xfB = (__m128*)bodyB->unk10;
+    __m128* xfB = (__m128*)bodyB->xfB;
     __m128 b0 = xfB[0];
     __m128 b1 = xfB[1];
     __m128 b2 = xfB[2];

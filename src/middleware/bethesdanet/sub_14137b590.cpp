@@ -17,8 +17,8 @@ namespace {
 // Struct_14137b590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14137b590_self {
     unsigned char _pad_0[0x38];
-    long long unk38;                    // 38
-    long long unk40;                    // 40
+    long long chunkOffset;                    // 38  src: GUESS (low)
+    long long chunkSize;                    // 40  src: GUESS (low)
     long long unk48;                    // 48
     long long unk50;                    // 50
 };
@@ -54,8 +54,8 @@ extern "C" long long sub_14137b590(Struct_14137b590_a1* reader /* src: GUESS (lo
         ret = 0x2000000000016LL;
         (*(void (**)(void*, long long))(*(char**)r14 + 0x28))(r14, ret);
     } else {
-        self->unk38 = chunkOffset;
-        self->unk40 = chunkSize;
+        self->chunkOffset = chunkOffset;
+        self->chunkSize = chunkSize;
         if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
             if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                 long long unk48 = self->unk48;

@@ -32,18 +32,18 @@ struct Struct_140ab5dc0_b_b {
 namespace {
 // Struct_140ab5dc0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab5dc0_a1 {
-    void* unk00;                        // 00
+    void* ent;                        // 00  src: GUESS (low)
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int mask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ab5dc0_a1) == 0x10, "Struct_140ab5dc0_a1 layout");
 }
 extern "C" unsigned long long sub_140ab5dc0(Struct_140ab5dc0_a1* self /* src: GUESS (medium) */, unsigned long long iterator /* src: GUESS (low) */) {
-    char* ent = (char*)self->unk00;
+    char* ent = (char*)self->ent;
     --self->unk08;
     ((Struct_140ab5dc0_ent_el*)ent)[iterator].unk00 = -1LL;
-    long long mask = self->unk0C;
-    char* unk00 = (char*)self->unk00;
+    long long mask = self->mask;
+    char* unk00 = (char*)self->ent;
     long long unk0C = mask;
     unsigned long long blockStart = mask & (mask + iterator);
     if (((Struct_140ab5dc0_ent_el*)unk00)[blockStart].unk00 != -1LL) {
@@ -56,22 +56,22 @@ extern "C" unsigned long long sub_140ab5dc0(Struct_140ab5dc0_a1* self /* src: GU
     unsigned long long entryOffset = 0x18 * result;
     if (((Struct_140ab5dc0_ent_el*)unk00)[result].unk00 != -1LL) {
         do {
-            unsigned long long homeSlot = (unsigned long long)unk0C & *(unsigned long long*)((char*)self->unk00 + entryOffset);
+            unsigned long long homeSlot = (unsigned long long)unk0C & *(unsigned long long*)((char*)self->ent + entryOffset);
             if ((result < nextSlot || homeSlot <= iterator) && (result >= iterator || (homeSlot <= iterator && homeSlot > result)) && (homeSlot <= iterator || homeSlot >= nextSlot)) {
                 unsigned long long slotOffset = 0x18 * iterator;
-                char* b = (char*)self->unk00;
+                char* b = (char*)self->ent;
                 *(long long*)(slotOffset + b) = *(long long*)(b + entryOffset);
-                b = (char*)self->unk00;
+                b = (char*)self->ent;
                 ((Struct_140ab5dc0_b*)((char*)b + slotOffset))->unk08 = ((Struct_140ab5dc0_b_b*)((char*)b + entryOffset))->unk08;
-                b = (char*)self->unk00;
+                b = (char*)self->ent;
                 ((Struct_140ab5dc0_b*)((char*)b + slotOffset))->unk10 = ((Struct_140ab5dc0_b_b*)((char*)b + entryOffset))->unk10;
                 iterator = result;
-                *(long long*)(entryOffset + (char*)self->unk00) = -1LL;
+                *(long long*)(entryOffset + (char*)self->ent) = -1LL;
             }
-            unk0C = self->unk0C;
+            unk0C = self->mask;
             result = (unsigned long long)unk0C & (result + 1);
             entryOffset = 0x18 * result;
-        } while (((Struct_140ab5dc0_ent_el*)self->unk00)[result].unk00 != -1LL);
+        } while (((Struct_140ab5dc0_ent_el*)self->ent)[result].unk00 != -1LL);
     }
     return result;
 }

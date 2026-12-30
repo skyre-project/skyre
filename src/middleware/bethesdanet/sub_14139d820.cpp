@@ -59,7 +59,7 @@ namespace {
 // Struct_14139d820_v9_pre: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14139d820_v9_pre {
     unsigned char _pad_0[0x90];
-    long long unk90;  // 90
+    long long statusResult;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14139d820_v9_pre) == 0x98, "Struct_14139d820_v9_pre layout");
 }
@@ -152,7 +152,7 @@ extern "C" void** sub_14139d820(void** object /* src: GUESS (low) */, void** out
                 guard.deleter = nullptr;
             } else {
                 Struct_14139d820_v9_pre* v9_pre = (Struct_14139d820_v9_pre*)object[0x4605];
-                v9_pre->unk90 = statusResult;
+                v9_pre->statusResult = statusResult;
                 Struct_14139d820_v9* balanceOwner = (Struct_14139d820_v9*)object[0x4605];
                 void* (*old_del)(void**) = *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88;
                 *(void* (**)(void**))((Struct_14139d820_v9_2*)balanceOwner)->unk88 = &Delete_9cf20;

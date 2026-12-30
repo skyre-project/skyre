@@ -5,13 +5,13 @@ namespace {
 // Struct_1405fc570_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc570_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrl;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc570_holder) == 0x10, "Struct_1405fc570_holder layout");
 }
 // Release a ref-counted control block (strong at +8, weak at +0xC); dispose/destroy at zero.
 extern "C" long long sub_1405fc570(Struct_1405fc570_holder* holder /* src: GUESS (medium) */) {
-    void* ctrl = holder->unk08;  // src: GUESS (medium) control block pointer stored at +8
+    void* ctrl = holder->ctrl;  // src: GUESS (medium) control block pointer stored at +8
     long long prevStrong = 0;  // src: GUESS (medium) strong count before decrement
     if (ctrl) {
         volatile long* rc = (volatile long*)ctrl;  // src: GUESS (medium) counter view of the control block

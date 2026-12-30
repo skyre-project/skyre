@@ -10,7 +10,7 @@ namespace {
 // Struct_140799c40_otherEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140799c40_otherEntry {
     unsigned char _pad_0[0x3C];
-    unsigned int unk3C;  // 3C
+    unsigned int otherIndex;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140799c40_otherEntry) == 0x40, "Struct_140799c40_otherEntry layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140799c40_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140799c40_list) == 0x20, "Struct_140799c40_list layout");
@@ -35,12 +35,12 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
     char removed = 0;  // src: GUESS (medium)
     unsigned int i;  // src: GUESS (medium)
     // Walk the list; removing an entry shifts the rest down, so re-check the same slot afterwards.
-    for (i = 0; i < list->unk18; ++i) {
+    for (i = 0; i < list->count; ++i) {
         char** arr = (char**)list->unk08;  // src: GUESS (medium)
         MovementMessagePathFailed* entry = (MovementMessagePathFailed*)arr[i];  // src: GUESS (medium) [retyped entry -> MovementMessagePathFailed: GUESS (confidence: medium), read off the code]
         if (entry && entry->GetType() == (unsigned int)ownerId) {
             char** arr2 = (char**)list->unk08;  // src: GUESS (medium)
-            if (list->unk18 == 1) {
+            if (list->count == 1) {
                 if (arr2) {
                     int remaining = 1;  // src: GUESS (low)
                     do {
@@ -50,22 +50,22 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
                         ++arr2;
                         --remaining;
                     } while (remaining);
-                    list->unk18 = 0;
+                    list->count = 0;
                 }
             } else {
                 MovementMessagePathFailed* removedEntry = (MovementMessagePathFailed*)arr2[i];  // src: GUESS (medium) [retyped removedEntry -> MovementMessagePathFailed: GUESS (confidence: medium), read off the code]
                 if (removedEntry && _InterlockedExchangeAdd((volatile long*)&removedEntry->_refCount, -1) == 1)
                     ((PolymorphicObject*)removedEntry)->DeletingDtor(1);
-                BSTArrayBase_MoveItems(&list->unk18, list->unk08, i, (int)i + 1,
-                                       (int)list->unk18 - (int)i - 1, 8);
-                --list->unk18;
+                BSTArrayBase_MoveItems(&list->count, list->unk08, i, (int)i + 1,
+                                       (int)list->count - (int)i - 1, 8);
+                --list->count;
             }
             // Entries in the second array (0x40 bytes each) referencing a higher index shift down by one.
-            for (unsigned int j = 0; j < other->unk18; ++j) {  // src: GUESS (medium)
+            for (unsigned int j = 0; j < other->count; ++j) {  // src: GUESS (medium)
                 Struct_140799c40_otherEntry* otherEntry = (Struct_140799c40_otherEntry*)((char*)other->unk08 + ((unsigned long long)j << 6));  // src: GUESS (medium)
-                unsigned int otherIdx = otherEntry->unk3C;  // src: GUESS (medium)
+                unsigned int otherIdx = otherEntry->otherIndex;  // src: GUESS (medium)
                 if (otherIdx > i)
-                    otherEntry->unk3C = otherIdx - 1;
+                    otherEntry->otherIndex = otherIdx - 1;
             }
             --i;
             removed = 1;
@@ -76,7 +76,7 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
     // Owner matches the special ID: release every entry of the second array.
     char* cur = (char*)other->unk08;  // src: GUESS (medium)
     if (cur) {
-        unsigned int count = other->unk18;  // src: GUESS (medium)
+        unsigned int count = other->count;  // src: GUESS (medium)
         if (count) {
             u64 n = count;  // src: GUESS (low)
             do {
@@ -85,7 +85,7 @@ extern "C" char sub_140799c40(Struct_140799c40_list* list /* src: GUESS (low) */
                 --n;
             } while (n);
         }
-        other->unk18 = 0;
+        other->count = 0;
     }
     return 1;
 }

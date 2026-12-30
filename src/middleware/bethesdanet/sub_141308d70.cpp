@@ -16,13 +16,13 @@ namespace {
 // Struct_141308d70_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141308d70_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* callback;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141308d70_a2) == 0x10, "Struct_141308d70_a2 layout");
 }
 
 extern "C" void sub_141308d70(void* a1, Struct_141308d70_a2* sharedRef /* src: GUESS (medium) */) {
-    volatile Struct_141308d70_cb* cb = (Struct_141308d70_cb*)sharedRef->unk08;
+    volatile Struct_141308d70_cb* cb = (Struct_141308d70_cb*)sharedRef->callback;
     if (cb) {
         if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1) {
             (*(void (**)(void*))(*(char**)cb))((void*)cb);

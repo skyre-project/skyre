@@ -136,9 +136,9 @@ struct Struct_1409c6d30_self {
     unsigned int unk94;                 // 94
     unsigned int unk98;                 // 98
     unsigned char _pad_9C[0x4];
-    void* unkA0;  // A0
+    void* sentinel;  // A0  src: GUESS (low)
     unsigned char _pad_A8[0x8];
-    void* unkB0;  // B0
+    void* buckets;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409c6d30_self) == 0xB8, "Struct_1409c6d30_self layout");
 }
@@ -1053,12 +1053,12 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
             }
             unsigned int hash;  // src: GUESS (medium)
             BSCRC32_CRC_4Bytes(&hash, *key);
-            Bucket* buckets = (Bucket*)self->unkB0;  // src: GUESS (medium)
+            Bucket* buckets = (Bucket*)self->buckets;  // src: GUESS (medium)
             if (buckets) {
                 Bucket* bucket = &buckets[hash & (self->unk94 - 1)];  // src: GUESS (medium)
                 if (bucket->next) {
                     Bucket* prev = nullptr;  // src: GUESS (medium)
-                    Bucket* sentinel = (Bucket*)self->unkA0;  // src: GUESS (medium)
+                    Bucket* sentinel = (Bucket*)self->sentinel;  // src: GUESS (medium)
                     while (bucket->key != *key) {
                         prev = bucket;
                         bucket = bucket->next;
@@ -1066,7 +1066,7 @@ BSEventNotifyControl SkyrimScript__QuestCallbackMgr::RemoveEntry(unsigned int* k
                             goto done;
                     }
                     Bucket* nextBucket = bucket->next;  // src: GUESS (medium)
-                    Bucket* sentinel2 = (Bucket*)self->unkA0;  // src: GUESS (medium)
+                    Bucket* sentinel2 = (Bucket*)self->sentinel;  // src: GUESS (medium)
                     if (nextBucket == sentinel2) {
                         if (prev)
                             prev->next = sentinel2;

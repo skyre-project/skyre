@@ -36,8 +36,8 @@ struct Struct_140c44d70_rec {
     void* unk00;                        // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int listenerId;                          // 10  src: GUESS (low)
+    int listenerFlags;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44d70_rec) == 0x18, "Struct_140c44d70_rec layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140c44d70_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c44d70_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* baseTag;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44d70_owner) == 0x10, "Struct_140c44d70_owner layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_140c44d70_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c44d70_record {
     unsigned char _pad_0[0xA];
-    unsigned short unk0A;  // 0A
+    unsigned short recordFlags;  // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c44d70_record) == 0x10, "Struct_140c44d70_record layout");
@@ -71,7 +71,7 @@ namespace {
 // Struct_140c44d70_listenerArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c44d70_listenerArray {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* dataPtr;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned unk18;  // 18
@@ -85,8 +85,8 @@ struct Struct_140c44d70_listener {
     Struct_140c44d70_unk00* unk00;  // 00
     unsigned char _pad_8[0x48];
     void* unk50;                        // 50
-    int unk58;                          // 58
-    int unk5C;                          // 5C
+    int listenerId;                          // 58  src: GUESS (low)
+    int listenerFlags;                          // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c44d70_listener) == 0x60, "Struct_140c44d70_listener layout");
 }
@@ -114,7 +114,7 @@ struct AF {
 
 extern "C" char sub_140c44d70(_A0x3a66ea0e__iStateTaggingFunctor* unusedArg /* src: GUESS (high) */, Struct_140c44d70_owner* owner /* src: GUESS (low) */, hkbStateMachine* stateMachine /* src: GUESS (medium) */, Struct_140c44d70_record* record /* src: GUESS (low) */, Struct_140c44d70_listenerArray* listenerArray /* src: GUESS (medium) */) {
     (void)((void*)unusedArg);
-    char* baseTag = (char*)owner->unk08;  // src: GUESS (low)
+    char* baseTag = (char*)owner->baseTag;  // src: GUESS (low)
     char* savedBaseTag = baseTag;  // src: GUESS (low)
     long long stateCount = stateMachine->states.size;  // src: GUESS (medium)
     AF af;
@@ -154,12 +154,12 @@ extern "C" char sub_140c44d70(_A0x3a66ea0e__iStateTaggingFunctor* unusedArg /* s
                     hkbGenerator* obj = (hkbGenerator*)tls->heap;
                     Struct_140c44d70_rec* rec = (Struct_140c44d70_rec*)((void* (*)(void*, long long))(*(hkbGenerator_vtbl**)obj)->getClassType)(obj, 0x18);  // src: GUESS (medium)
                     rec->unk08 = 0x18;
-                    int listenerFlags = listener->unk5C;  // src: GUESS (low)
-                    int listenerId = listener->unk58;  // src: GUESS (low)
+                    int listenerFlags = listener->listenerFlags;  // src: GUESS (low)
+                    int listenerId = listener->listenerId;  // src: GUESS (low)
                     *(unsigned*)&rec->unk08 = 0x1FFFF;
                     rec->unk00 = BSiStateTaggingUtils_BSiStateTaggingStateListener_vftable;
-                    rec->unk10 = listenerId;
-                    rec->unk14 = listenerFlags;
+                    rec->listenerId = listenerId;
+                    rec->listenerFlags = listenerFlags;
                     hkbStateMachine_StateInfo_addListener(stateInfo, rec);
                     hkReferencedObject_RemoveReference((hkReferencedObject*)rec);
                 }
@@ -168,14 +168,14 @@ extern "C" char sub_140c44d70(_A0x3a66ea0e__iStateTaggingFunctor* unusedArg /* s
                     listener = (Struct_140c44d70_listener*)listener->unk50;
                     baseTag = savedBaseTag;
                 }
-                unsigned short recordFlags = record->unk0A;  // src: GUESS (low)
+                unsigned short recordFlags = record->recordFlags;  // src: GUESS (low)
                 af.vt = (void**)BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 af.p = listenerArray;
                 unsigned slotIdx = BSTArrayBase_AddUninitialized(&listenerArray->unk18, &af, listenerArray->unk10, 0x18);  // src: GUESS (low)
                 af.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                 if (slotIdx != 0xFFFFFFFFu) {
                     long long slotOff = 3LL * slotIdx;  // src: GUESS (low)
-                    char* dataPtr = (char*)listenerArray->unk08;  // src: GUESS (low)
+                    char* dataPtr = (char*)listenerArray->dataPtr;  // src: GUESS (low)
                     ((Struct_140c44d70_dataPtr*)(&((unsigned long long*)dataPtr)[slotOff]))->unk00 = listener;
                     ((Struct_140c44d70_dataPtr*)(&((unsigned long long*)dataPtr)[slotOff]))->unk08 = baseTag;
                     ((Struct_140c44d70_dataPtr*)(&((unsigned long long*)dataPtr)[slotOff]))->unk10 = recordFlags;

@@ -63,9 +63,9 @@ namespace {
 // Struct_14124eef0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124eef0_e {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short linkId;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x2];
-    unsigned short unk14;  // 14
+    unsigned short linkVal;  // 14  src: GUESS (low)
     unsigned char _pad_16[0x2];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x14];
@@ -164,10 +164,10 @@ extern "C" void sub_14124eef0(Struct_14124b080* self /* src: GUESS (medium) */, 
         Struct_14124eef0_e* e = (Struct_14124eef0_e*)((char**)self->unk28)[i];
         if (e->unk18 != 4)
             continue;
-        unsigned short linkId = e->unk10;  // src: GUESS (medium) edge link vertex id
+        unsigned short linkId = e->linkId;  // src: GUESS (medium) edge link vertex id
         if (linkId == 0xffff)
             continue;
-        unsigned linkVal = e->unk14;  // src: GUESS (medium) edge link value
+        unsigned linkVal = e->linkVal;  // src: GUESS (medium) edge link value
         EdgeObj o;
         o.b.q = 0;
         o.b.id = linkId;

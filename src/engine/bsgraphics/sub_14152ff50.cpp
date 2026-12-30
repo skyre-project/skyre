@@ -29,7 +29,7 @@ struct Struct_14152ff50_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    int unk18;  // 18
+    int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14152ff50_list) == 0x20, "Struct_14152ff50_list layout");
@@ -49,9 +49,9 @@ extern "C" char sub_14152ff50(NiCamera* other /* src: GUESS (low) */, Struct_141
     if ((char)result) {
         Struct_14152ff50_list* list = (Struct_14152ff50_list*)(state ? *(char**)&state->unk138 : g_pArrayObj);  // src: GUESS (medium) (container with count at +0x18)
         if (list) {
-            char** cur = list->unk18 ? (char**)list->unk08 : (char**)0;  // src: GUESS (medium) (iterator)
+            char** cur = list->count ? (char**)list->unk08 : (char**)0;  // src: GUESS (medium) (iterator)
             for (;;) {
-                unsigned long long count = (unsigned int)list->unk18;  // src: GUESS (medium) (element count)
+                unsigned long long count = (unsigned int)list->count;  // src: GUESS (medium) (element count)
                 result = count ? (long long)list->unk08 + 8 * (long long)count : 0;
                 if (cur == (char**)result)
                     break;

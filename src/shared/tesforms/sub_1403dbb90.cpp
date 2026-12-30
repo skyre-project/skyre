@@ -11,7 +11,7 @@ namespace {
 struct Struct_1403dbb90_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403dbb90_self) == 0x18, "Struct_1403dbb90_self layout");
@@ -49,7 +49,7 @@ struct Ref {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool sub_1403dbb90(Struct_1403dbb90_self* self, Struct_1403d90a0* query /* src: GUESS (medium) */) {
     bool matched = true;  // stays true unless the matcher reports a failure (src: GUESS (low))
-    unsigned count = self->unk10;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
         void** cursor = (void**)self->unk00;  // src: GUESS (medium)
         void** last = cursor + count;  // src: GUESS (medium)

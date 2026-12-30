@@ -11,7 +11,7 @@ struct Struct_140a694a0_rec {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x18];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    long long unk48;                    // 48
+    long long flags;                    // 48  src: GUESS (low)
     unsigned char unk50[0x28];          // 50  src: SHAPE (embedded object: address only)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
 };
@@ -22,15 +22,15 @@ namespace {
 // Struct_140a694a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a694a0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* name;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
     unsigned char unk48[0x28];          // 48
-    long long unk70;                    // 70
+    long long flags;                    // 70  src: GUESS (low)
     unsigned char unk78[0x20];          // 78
     void* unk98;                        // 98
     unsigned char _pad_A0[0x9];
-    char unkA9;                         // A9
-    char unkAA;                         // AA
+    char flagB;                         // A9  src: GUESS (low)
+    char flagA;                         // AA  src: GUESS (low)
     unsigned char _pad_AB[0x5];
 };
 static_assert(sizeof(Struct_140a694a0_entry) == 0xB0, "Struct_140a694a0_entry layout");
@@ -83,15 +83,15 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         BSPlatform_ContentId_ContentId_Copy(keyBuf.d, &entry->unk48);
         Rec_ctor_e7ac0(valueBuf.d, &entry->unk78);
         const char* name = str_Empty_19;  // src: GUESS (medium) default name
-        if (entry->unk20)
-            name = (char*)entry->unk20;
+        if (entry->name)
+            name = (char*)entry->name;
         BSFixedString_ctor_b0f90(nameBuf.d, name);
-        flags = entry->unk70;
+        flags = entry->flags;
         {
             G40 tmpKey;  // src: GUESS (low)
             BSPlatform_ContentId_ContentId_Copy(tmpKey.d, &entry->unk48);
-            char flagA = entry->unkAA;  // src: GUESS (low)
-            char flagB = entry->unkA9;  // src: GUESS (low)
+            char flagA = entry->flagA;  // src: GUESS (low)
+            char flagB = entry->flagB;  // src: GUESS (low)
             const char* name2 = str_Empty_19;  // src: GUESS (low)
             if (entry->unk98)
                 name2 = (const char*)entry->unk98;
@@ -108,7 +108,7 @@ extern "C" unsigned sub_140a694a0(Struct_140a67fa0* entries /* src: GUESS (mediu
         BSPlatform_ContentId_ContentId_Copy(rec, keyBuf.d);
         Rec_ctor_e7ac0(&rec->unk28, valueBuf.d);
         BSFixedString_ctor_b1090(&rec->unk40, (BSStringPool__Entry*)nameBuf.d);
-        rec->unk48 = flags;
+        rec->flags = flags;
         BSPlatform_ContentId_ContentId_Copy(&rec->unk50, keyBuf2.d);
         BSFixedString_ctor_b1090(&rec->unk78, (BSStringPool__Entry*)nameBuf2.d);
         ((char*)rec)[0x80] = flagHi;

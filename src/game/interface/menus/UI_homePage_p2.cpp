@@ -31,7 +31,7 @@ namespace {
 // Struct_1415ff4e0_img: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415ff4e0_img {
     unsigned char _pad_0[0xB0];
-    char* unkB0;  // B0
+    char* tex;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ff4e0_img) == 0xB8, "Struct_1415ff4e0_img layout");
 }
@@ -251,7 +251,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     {
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0xf);
         Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->unkD0;
-        img->unkB0 = (char*)tex;
+        img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
             ht = tex->unk0C;
@@ -268,7 +268,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
     {
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0xf);
         Struct_1415ff4e0_img* img = (Struct_1415ff4e0_img*)this->unkD8;
-        img->unkB0 = (char*)tex;
+        img->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
             ht = tex->unk0C;
@@ -288,7 +288,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
-        ((Struct_1415ff4e0_img*)img)->unkB0 = (char*)tex;
+        ((Struct_1415ff4e0_img*)img)->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
             ht = tex->unk0C;
@@ -317,7 +317,7 @@ void UI_homePage::Initialize(MenuPageHost* owner /* src: GUESS (low) */) {
         UI_Button3_SetText((char*)btn, str_Empty_19);
         UI_image3* img = new UI_image3(nullptr);
         Struct_1415ff4e0_tex* tex = (Struct_1415ff4e0_tex*)FindTex(0x1c);
-        ((Struct_1415ff4e0_img*)img)->unkB0 = (char*)tex;
+        ((Struct_1415ff4e0_img*)img)->tex = (char*)tex;
         float w = 50.0f, ht = 50.0f;
         if (tex) {
             ht = tex->unk0C;

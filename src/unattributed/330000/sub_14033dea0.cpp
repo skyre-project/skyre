@@ -11,7 +11,7 @@ namespace {
 // Struct_14033dea0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14033dea0_refr {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* equipped;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14033dea0_refr) == 0x100, "Struct_14033dea0_refr layout");
 }
@@ -33,7 +33,7 @@ extern "C" char sub_14033dea0(TESObjectREFR* self /* src: GUESS (medium) */, Opa
         if (self->formType == 0x3e)
             refr = (Struct_14033dea0_refr*)self;
         if (refr) {
-            AIProcess* equipped = (AIProcess*)refr->unkF8;  // src: GUESS (medium) — object at +0xf8
+            AIProcess* equipped = (AIProcess*)refr->equipped;  // src: GUESS (medium) — object at +0xf8
             if (equipped) {
                 InventoryEntryData* weaponSlot = equipped->GetCurrentWeapon(0);  // src: GUESS (medium) — AIProcess::GetCurrentWeapon
                 if (weaponSlot) {

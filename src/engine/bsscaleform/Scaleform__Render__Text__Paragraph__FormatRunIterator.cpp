@@ -7,7 +7,7 @@ struct IntervalRangeArray;
 namespace {
 // Struct_140e3b030_ranges: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3b030_ranges {
-    unsigned long long unk00;           // 00
+    unsigned long long entries;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_140e3b030_ranges) == 0x10, "Struct_140e3b030_ranges layout");
@@ -19,9 +19,9 @@ struct Struct_140e3b030_cursor {
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
-    Struct_140e3b030_ranges* unk28;     // 28
-    unsigned long long unk30;           // 30
+    unsigned long long buffer;           // 20  src: GUESS (low)
+    Struct_140e3b030_ranges* ranges;     // 28  src: GUESS (low)
+    unsigned long long index;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
 };
@@ -38,15 +38,15 @@ uint64_t* Scaleform__Render__Text__Paragraph__FormatRunIterator::FormatRunIterat
     cursor->unk08 = 0;
     cursor->unk10 = 0;
     cursor->unk18 = 0;
-    cursor->unk20 = (uint64_t)buffer;
-    GRangeDataArray_GetIteratorByNearestIndex(buffer, &cursor->unk28, (void*)key);  // BSTArrayBase::GetClampedIterator (known name)
+    cursor->buffer = (uint64_t)buffer;
+    GRangeDataArray_GetIteratorByNearestIndex(buffer, &cursor->ranges, (void*)key);  // BSTArrayBase::GetClampedIterator (known name)
     cursor->unk38 = extra;
     cursor->unk40 = 0;
-    int64_t idx = cursor->unk30;  // src: GUESS (medium)
+    int64_t idx = cursor->index;  // src: GUESS (medium)
     if (idx >= 0) {
-        Struct_140e3b030_ranges* ranges = cursor->unk28;  // src: GUESS (medium)
+        Struct_140e3b030_ranges* ranges = cursor->ranges;  // src: GUESS (medium)
         if ((uint64_t)idx < ranges->unk08) {
-            uint64_t* entries = (uint64_t*)ranges->unk00;  // src: GUESS (medium)
+            uint64_t* entries = (uint64_t*)ranges->entries;  // src: GUESS (medium)
             int64_t start = entries[idx * 3];  // src: GUESS (medium)
             if (key >= start) {
                 int64_t len = entries[idx * 3 + 1];  // src: GUESS (medium)
@@ -54,11 +54,11 @@ uint64_t* Scaleform__Render__Text__Paragraph__FormatRunIterator::FormatRunIterat
                     cursor->unk40 = start;
                 } else if (key > start) {
                     cursor->unk40 = start;
-                    uint64_t* curEntries = *(uint64_t**)cursor->unk28;  // src: GUESS (medium)
-                    cursor->unk40 = start + (int64_t)curEntries[cursor->unk30 * 3 + 1];
-                    int64_t curIdx = cursor->unk30;  // src: GUESS (medium)
-                    if (curIdx < (int64_t)(cursor->unk28)->unk08)  // src: GUESS (confidence: low) (read off the code: member Struct_140e3b030_ranges)
-                        cursor->unk30 = curIdx + 1;
+                    uint64_t* curEntries = *(uint64_t**)cursor->ranges;  // src: GUESS (medium)
+                    cursor->unk40 = start + (int64_t)curEntries[cursor->index * 3 + 1];
+                    int64_t curIdx = cursor->index;  // src: GUESS (medium)
+                    if (curIdx < (int64_t)(cursor->ranges)->unk08)  // src: GUESS (confidence: low) (read off the code: member Struct_140e3b030_ranges)
+                        cursor->index = curIdx + 1;
                 }
             }
         }

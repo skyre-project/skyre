@@ -9,7 +9,7 @@ namespace {
 // Struct_1406af0f0_mount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406af0f0_mount {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* process;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406af0f0_mount) == 0x100, "Struct_1406af0f0_mount layout");
 }
@@ -37,7 +37,7 @@ extern "C" __m128 sub_1406af0f0(Actor* self /* src: GUESS (high) */) {
     Struct_1406af0f0_mount* mount = 0;  // src: GUESS (medium) out param of sub_1406d32c0 (Actor::GetMount)
     if (self->GetMount((char**)&mount)) {
         guard.ref = (char*)mount;
-        char* process = mount->unkF8;  // src: GUESS (medium) AIProcess at +0xF8
+        char* process = mount->process;  // src: GUESS (medium) AIProcess at +0xF8
         if (process) {
             result = AIProcess_GetCurrentMovementSpeed(process);
         }

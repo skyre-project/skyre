@@ -13,7 +13,7 @@ struct Struct_14110b650_p3 {
     void* unk30;                        // 30
     void* unk38;                        // 38
     int unk40;                          // 40
-    unsigned char unk44;                // 44
+    unsigned char splitFlag;                // 44  src: GUESS (low)
     unsigned char _pad_45[0x3];
 };
 static_assert(sizeof(Struct_14110b650_p3) == 0x48, "Struct_14110b650_p3 layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_14110b650_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b650_v14 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -34,7 +34,7 @@ namespace {
 // Struct_14110b650_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14110b650_v7 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;                        // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
@@ -57,7 +57,7 @@ namespace {
 // Struct_14110b650_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b650_v13 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -78,7 +78,7 @@ extern "C" long long sub_14110b650(__m128** solverCtx /* src: GUESS (medium) */,
         unk08->unk00 = "LtIntegrate";
         unk08->unk10 = "StIntVel";
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
     Struct_14110b650_p3* jobRec = (Struct_14110b650_p3*)oldJob;
@@ -88,14 +88,14 @@ extern "C" long long sub_14110b650(__m128** solverCtx /* src: GUESS (medium) */,
     int unk40 = jobRec->unk40;
     unsigned char splitFlag = 0;
     hkSolveIntegrateVelocitiesByTheSteps(info, unk40, unk30, unk38, &splitFlag);
-    jobRec->unk44 = splitFlag;
+    jobRec->splitFlag = splitFlag;
     Struct_14110b650_v13* monitorStream = (Struct_14110b650_v13*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b650_v14* timerCommand = (Struct_14110b650_v14*)monitorStream->unk08;
+    Struct_14110b650_v14* timerCommand = (Struct_14110b650_v14*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = "lt";
         unsigned long long endTimeStamp = __rdtsc();
-        timerCommand->unk08 = endTimeStamp;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        timerCommand->endTimeStamp = endTimeStamp;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return hkJobQueue_finishJobAndGetNextJob(object, oldJob, oldJob, 0);
 }

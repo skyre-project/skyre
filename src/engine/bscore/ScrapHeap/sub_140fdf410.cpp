@@ -22,7 +22,7 @@ namespace {
 // Struct_140fdf410_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fdf410_listNode {
     unsigned char _pad_0[0x8];
-    Struct_140fdf410_listNode* unk08;  // 08
+    Struct_140fdf410_listNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fdf410_listNode) == 0x10, "Struct_140fdf410_listNode layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140fdf410_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140fdf410_node) == 0x128, "Struct_140fdf410_node layout");
@@ -50,13 +50,13 @@ extern "C" unsigned int sub_140fdf410(BSFadeNode* self /* src: GUESS (medium) */
             found = true;
             break;
         }
-        listNode = listNode->unk08;
+        listNode = listNode->next;
     }
     flag->unk00 = found ? 1 : 0;
     unsigned int result = found ? 1u : 0u;  // src: GUESS (medium)
     Struct_140fdf410_node* node = (Struct_140fdf410_node*)((void* (*)(void*))(*(const BSFadeNode_vtbl**)self)->AsNode)(self);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
     if (node == 0) return result;
-    unsigned short cnt = node->unk122;  // src: GUESS (medium) (child count)
+    unsigned short cnt = node->count;  // src: GUESS (medium) (child count)
     if (cnt == 0) return result;
     unsigned int i = 0;  // src: GUESS (high) (loop index)
     u64 off = 0;  // src: GUESS (high) (byte offset into child array)

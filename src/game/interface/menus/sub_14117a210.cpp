@@ -10,15 +10,15 @@ namespace {
 // Struct_14117a210_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117a210_self {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float centerX;                        // 04  src: GUESS (low)
+    float centerY;                        // 08  src: GUESS (low)
+    float rectLeft;                        // 0C  src: GUESS (low)
+    float rectTop;                        // 10  src: GUESS (low)
+    float rectRight;                        // 14  src: GUESS (low)
+    float rectBottom;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     float unk28;                        // 28
-    int unk2C;                          // 2C
+    int showCursorResult;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117a210_self) == 0x30, "Struct_14117a210_self layout");
 }
@@ -44,29 +44,29 @@ struct TagScope {
 }
 
 extern "C" int sub_14117a210(Struct_14117a210_self* self /* src: GUESS (high) */, float rectLeft /* src: GUESS (low) */, float rectTop /* src: GUESS (low) */, float rectRight /* src: GUESS (low) */, float rectBottom /* src: GUESS (low) */) {
-    self->unk0C = rectLeft;
-    self->unk10 = rectTop;
-    self->unk14 = rectRight;
-    self->unk18 = rectBottom;
+    self->rectLeft = rectLeft;
+    self->rectTop = rectTop;
+    self->rectRight = rectRight;
+    self->rectBottom = rectBottom;
     int showCursorResult;  // src: GUESS (medium)
     {
         // Tag is set for the duration of the cursor-hide loop and restored on scope exit.
         char* tlsBase = *((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
         TagScope tag(tlsBase, 0x46);  // src: GUESS (medium)
-        float centerX = (self->unk14 + self->unk0C) * kFloat_0p5_copy3;  // src: GUESS (medium)
-        self->unk04 = centerX;
-        float centerY = (self->unk18 + self->unk10) * kFloat_0p5_copy3;  // src: GUESS (medium)
-        self->unk08 = centerY;
+        float centerX = (self->rectRight + self->rectLeft) * kFloat_0p5_copy3;  // src: GUESS (medium)
+        self->centerX = centerX;
+        float centerY = (self->rectBottom + self->rectTop) * kFloat_0p5_copy3;  // src: GUESS (medium)
+        self->centerY = centerY;
         InterfaceStrings* menuMgr = g_pInterfaceStrings;  // src: GUESS (low)
         void* layoutResult = BSInputEventPool_AddMouseEvent(g_BSInputDeviceManager_ctor_ptr, 1, 0, centerX, centerY, 0.0f, 0);  // src: GUESS (low)
         UIMessageQueue_AddScaleformEvent(&menuMgr->cursorMenu, layoutResult);
-        if (self->unk2C >= 0) {
+        if (self->showCursorResult >= 0) {
             do {
                 showCursorResult = ShowCursor(0);
-                self->unk2C = showCursorResult;
+                self->showCursorResult = showCursorResult;
             } while (showCursorResult >= 0);
         }
     }
-    self->unk28 = (self->unk14 - self->unk0C) * kFloat_0p00078125;
+    self->unk28 = (self->rectRight - self->rectLeft) * kFloat_0p00078125;
     return showCursorResult;  // src: GUESS (low)
 }

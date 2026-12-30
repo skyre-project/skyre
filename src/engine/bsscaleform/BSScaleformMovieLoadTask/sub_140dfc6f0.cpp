@@ -59,7 +59,7 @@ namespace {
 // Struct_140dfc6f0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfc6f0_obj {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flagsA;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x10];
@@ -120,7 +120,7 @@ extern "C" void sub_140dfc6f0(u64** table /* src: GUESS (high) */, Opaque_140dfc
                     name = (const char*)sp + 0xc;
                 }
                 i64 len = -1;  // src: GUESS (medium) string length
-                unsigned flagsA = obj->unk10;  // src: GUESS (low) key flags
+                unsigned flagsA = obj->flagsA;  // src: GUESS (low) key flags
                 unsigned flagsB = ((Struct_140dfc6f0_unk18*)obj->unk30->unk18)->unk1C;  // src: GUESS (low) key flags
                 do { ++len; } while (name[len] != 0);
                 u64 hash = GString_BernsteinHashFunctionCIS(name, len, 0x1505);  // src: GUESS (medium) djb2 hash

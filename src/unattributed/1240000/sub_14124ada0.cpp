@@ -14,10 +14,10 @@ static_assert(sizeof(Struct_14124ada0_p) == 0xC, "Struct_14124ada0_p layout");
 namespace {
 // Struct_14124ada0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124ada0_self {
-    unsigned int unk00;  // 00
+    unsigned int hdr;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x78];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
+    unsigned int count;                 // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124ada0_self) == 0x84, "Struct_14124ada0_self layout");
 }
@@ -27,9 +27,9 @@ extern "C" void ZeroInitArrayRange_4ac80(unsigned* self /* src: GUESS (high) arr
 
 extern "C" unsigned int sub_14124ada0(Struct_14124ada0_self* self, unsigned n /* src: GUESS (medium) new element count */) {
     bool r = true;  // src: GUESS (medium) success flag returned to caller
-    unsigned cnt = self->unk80;  // src: GUESS (medium) current element count
+    unsigned cnt = self->count;  // src: GUESS (medium) current element count
     if (n != 0 && n != cnt) {
-        unsigned hdr = self->unk00;  // src: GUESS (medium) header word; top bit selects inline vs heap storage
+        unsigned hdr = self->hdr;  // src: GUESS (medium) header word; top bit selects inline vs heap storage
         unsigned cap = hdr & 0x7FFFFFFFu;  // src: GUESS (medium) capacity with flag bit masked off
         if (n > cap) {
             // Grow: reallocate when storage already exists, otherwise reserve fresh storage.
@@ -39,7 +39,7 @@ extern "C" unsigned int sub_14124ada0(Struct_14124ada0_self* self, unsigned n /*
                 r = BSTSmallArrayHeapAllocatorCore_Allocate(self, n, 0xC, 0x78);
             if (!r)
                 return (bool)(r);
-            ZeroInitArrayRange_4ac80((unsigned*)self, self->unk80, n - self->unk80);
+            ZeroInitArrayRange_4ac80((unsigned*)self, self->count, n - self->count);
         } else if (n >= cnt) {
             unsigned k = n - cnt;  // src: GUESS (high) number of new elements to zero
             char* base = (char*)&self->unk08;  // src: GUESS (medium) element storage base
@@ -57,6 +57,6 @@ extern "C" unsigned int sub_14124ada0(Struct_14124ada0_self* self, unsigned n /*
             }
         }
     }
-    self->unk80 = n;
+    self->count = n;
     return (bool)(r);
 }

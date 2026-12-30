@@ -45,7 +45,7 @@ namespace {
 // Struct_1401c0c70_grp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c0c70_grp {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int gtype;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c0c70_grp) == 0x10, "Struct_1401c0c70_grp layout");
 }
@@ -67,7 +67,7 @@ namespace {
 struct Struct_1401c0c70_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1401c0c70_entry* unk08;  // 08
+    Struct_1401c0c70_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c0c70_entry) == 0x10, "Struct_1401c0c70_entry layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1401c0c10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c0c10_node {
     void* unk00;                        // 00
-    Struct_1401c0c10_node* unk08;       // 08
+    Struct_1401c0c10_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c0c10_node) == 0x10, "Struct_1401c0c10_node layout");
 }
@@ -686,7 +686,7 @@ void TESDataHandler::CloseAllTES(char flag /* src: GUESS (low) nonzero also free
         if (entry == 0) break;
         entry->CloseTES(flag);  // known name: TESFile::CloseTES
         if (flag != 0) entry->DestroyThreadSafeFileMap();  // known name: TESFile::DestroyThreadSafeFileMap
-        node = node->unk08;
+        node = node->next;
     }
 }
 
@@ -717,7 +717,7 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
             Struct_1401c0c70_grp* grp = (Struct_1401c0c70_grp*)&pFile->currentform;
             if (!grp)
                 goto LABEL_42;
-            unsigned int gtype = grp->unk0C;
+            unsigned int gtype = grp->gtype;
             if (gtype < 4)
                 goto LABEL_42;
             if (gtype <= 5)
@@ -745,11 +745,11 @@ bool TESDataHandler::TESDataHandler_ConstructObjectList(TESFile* pFile /* name s
             if (!table)
                 goto LABEL_12;
             Struct_1401c0c70_entry* entry = &((Struct_1401c0c70_entry*)table)[((g_InitGlobalHashTable_int - 1) & hash)];
-            if (!entry->unk08)
+            if (!entry->next)
                 goto LABEL_12;
             char* sentinel = g_LoadHandler_TESDataHandler_ConstructObjectList_pScatterEntry;
             while (entry->unk00 != key) {
-                entry = entry->unk08;
+                entry = entry->next;
                 if ((char*)entry == sentinel)
                     goto LABEL_12;
             }

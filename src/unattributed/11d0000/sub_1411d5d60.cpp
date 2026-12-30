@@ -29,7 +29,7 @@ namespace {
 struct Struct_1411d5d60_slot {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411d5d60_slot) == 0x18, "Struct_1411d5d60_slot layout");
 }
@@ -67,7 +67,7 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                 if (entries) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium) bucket index mask
                     Struct_1411d5d60_slot* slot = (Struct_1411d5d60_slot*)(entries + 0x18ULL * (oldHash & (unsigned)mask));  // src: GUESS (medium) home bucket
-                    if (slot->unk10) {
+                    if (slot->freeSlot) {
                         int freeCount = self->unk08;  // src: GUESS (low) free-slot count
                         Struct_1411d5d60_freeSlot* freeSlot = 0;  // src: GUESS (medium) free node found by scan
                         if (freeCount) {
@@ -90,15 +90,15 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)oldEntries));
                                 freeSlot->unk10 = oldEntries[2];
-                                ret = slot->unk10;
+                                ret = slot->freeSlot;
                                 freeSlot->unk10 = ret;
-                                slot->unk10 = (unsigned long long)freeSlot;
+                                slot->freeSlot = (unsigned long long)freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
-                                ret = slot->unk10;
+                                ret = slot->freeSlot;
                                 self->unk10 = ret;
-                                slot->unk10 = 0;
+                                slot->freeSlot = 0;
                             }
                         } else {
                             unsigned long long* it;  // src: GUESS (medium) chain walk cursor
@@ -106,22 +106,22 @@ extern "C" __int64 sub_1411d5d60(Struct_1411d54e0* self /* src: GUESS (medium) h
                                 home = it;
                             if (freeSlot) {
                                 _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)slot));
-                                freeSlot->unk10 = slot->unk10;
+                                freeSlot->unk10 = slot->freeSlot;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
                             home[2] = (unsigned long long)freeSlot;
                             _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((const __m128i*)oldEntries));
-                            slot->unk10 = oldEntries[2];
+                            slot->freeSlot = oldEntries[2];
                             ret = self->unk10;
-                            slot->unk10 = ret;
+                            slot->freeSlot = ret;
                         }
                     } else {
                         _mm_storeu_si128((__m128i*)slot, _mm_loadu_si128((const __m128i*)oldEntries));
-                        slot->unk10 = oldEntries[2];
+                        slot->freeSlot = oldEntries[2];
                         ret = self->unk10;
-                        slot->unk10 = ret;
+                        slot->freeSlot = ret;
                         --*(int*)&self->unk08;
                     }
                 }

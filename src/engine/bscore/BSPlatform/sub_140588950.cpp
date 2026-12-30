@@ -7,7 +7,7 @@ namespace {
 // Struct_140588950_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140588950_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* text;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140588950_self) == 0x20, "Struct_140588950_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_140588950(Struct_140588950_self* self, BSStr* out /* src: GUESS (medium) */) {
     try {
         const char* src = str_Empty_19;  // src: GUESS (medium)
-        const char* text = (const char*)self->unk18;  // src: GUESS (medium)
+        const char* text = (const char*)self->text;  // src: GUESS (medium)
         if (text)
             src = text;
         BSString_Set_0d710(out, src, 0);

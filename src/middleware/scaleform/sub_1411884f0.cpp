@@ -21,7 +21,7 @@ namespace {
 // Struct_1411884f0_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411884f0_a1 {
     unsigned char _pad_0[0x1C0];
-    float unk1C0;                       // 1C0
+    float combined;                       // 1C0  src: GUESS (low)
     float unk1C4;                       // 1C4
     unsigned int unk1C8;                // 1C8
     float unk1CC;                       // 1CC
@@ -85,7 +85,7 @@ extern "C" long long sub_1411884f0(Struct_1411884f0_a1* renderState /* src: GUES
         MultiplyMatrix4x4(&combined, combined, (M*)renderState->unk618);
         MultiplyMatrix4x4(&combined, combined, m5d8);
         long long result = Matrix4x4_TransposeInPlace(&combined);
-        *(M*)&renderState->unk1C0 = combined;
+        *(M*)&renderState->combined = combined;
         return result;
     } else {
         V v;
@@ -93,7 +93,7 @@ extern "C" long long sub_1411884f0(Struct_1411884f0_a1* renderState /* src: GUES
         v.f[4] = renderState->unk4E0;
         v.f[5] = renderState->unk4E4;
         GMatrix2D_Prepend(v.f, matrix);
-        renderState->unk1C0 = v.f[0];
+        renderState->combined = v.f[0];
         renderState->unk1C4 = v.f[1];
         renderState->unk1CC = v.f[2];
         renderState->unk1D0 = v.f[3];

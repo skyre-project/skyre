@@ -8,7 +8,7 @@
 namespace {
 // Struct_140e54ce0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e54ce0_v15 {
-    char* unk00;  // 00
+    char* purl;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -75,7 +75,7 @@ extern "C" char sub_140e54ce0(GASFnCall* object /* src: GUESS (low) */) {
         } else {
             loader = 0;
         }
-        char* purl = urlNode->unk00;
+        char* purl = urlNode->purl;
         void* movieRoot = ((void* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         GFxMovieRoot_AddCssLoadQueueEntry(movieRoot, pobj, loader, purl, 0);
         unsigned char* unk08 = (unsigned char*)object->Result;

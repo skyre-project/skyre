@@ -19,7 +19,7 @@ namespace {
 struct Struct_1404c8780_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404c8780_entry) == 0x18, "Struct_1404c8780_entry layout");
@@ -31,7 +31,7 @@ struct Struct_1404c8780_form {
     unsigned char _pad_0[0x64];
     unsigned int unk64;  // 64
     unsigned char _pad_68[0x18];
-    unsigned long long unk80;  // 80
+    unsigned long long recBase;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c8780_form) == 0x88, "Struct_1404c8780_form layout");
 }
@@ -39,8 +39,8 @@ static_assert(sizeof(Struct_1404c8780_form) == 0x88, "Struct_1404c8780_form layo
 namespace {
 // Struct_1404c8780_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c8780_out {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long context;           // 00  src: GUESS (low)
+    unsigned long long filter;           // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -62,15 +62,15 @@ struct LockScope {
 
 extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned char index /* src: GUESS (medium) */, Struct_1404c8780_out* out /* src: GUESS (medium) */) {
     Struct_1404c8780_entry* entry = (Struct_1404c8780_entry*)(owner + 8 * (index + 2 * (index + 1LL)));  // src: GUESS (medium)
-    unsigned count = entry->unk10;  // src: GUESS (medium)
+    unsigned count = entry->count;  // src: GUESS (medium)
     char** cursor = count ? (char**)entry->unk00 : nullptr;  // src: GUESS (medium)
     for (;;) {
         __int64 end = count ? (long long)entry->unk00 + 8LL * (unsigned)count : 0LL;  // src: GUESS (medium)
         if ((__int64)cursor == end)
             return end;  // src: GUESS (low)
         Struct_1404c8780_form* form = (Struct_1404c8780_form*)*cursor;  // src: GUESS (medium)
-        unsigned long long filter = out->unk08;  // src: GUESS (low)
-        u64* ctx = (u64*)out->unk00;  // src: GUESS (low)
+        unsigned long long filter = out->filter;  // src: GUESS (low)
+        u64* ctx = (u64*)out->context;  // src: GUESS (low)
         bool need = true;  // src: GUESS (low)
         int status = 1;  // src: GUESS (medium)
         if (TESWorldSpace_GetPersistentCell((char*)form)) {
@@ -84,12 +84,12 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
             status = 1;
             bool matchAll = (filter == 0);  // src: GUESS (medium)
             unsigned long long rec = 0, recEnd = 0;  // src: GUESS (medium)
-            unsigned long long recBase = form->unk80;  // src: GUESS (medium)
+            unsigned long long recBase = form->recBase;  // src: GUESS (medium)
             unsigned long long recLimit;  // src: GUESS (medium)
             if (recBase) {
                 recEnd = recBase + 0x18ULL * form->unk64;
                 unsigned char stop = 0;  // src: GUESS (low)
-                rec = form->unk80;
+                rec = form->recBase;
                 do {
                     if (rec >= recEnd)
                         break;
@@ -122,9 +122,9 @@ extern "C" __int64 sub_1404c8780(char* owner /* src: GUESS (medium) */, unsigned
         out->unk10 = status;
         if (status == 1) {
             ++cursor;
-            count = entry->unk10;
+            count = entry->count;
         } else {
-            count = entry->unk10;
+            count = entry->count;
             cursor = count ? (char**)((char*)entry->unk00 + 8 * count) : nullptr;
         }
     }

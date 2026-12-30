@@ -14,7 +14,7 @@ namespace {
 struct Struct_14117b3e0_self {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long tagged;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_14117b3e0_self) == 0x20, "Struct_14117b3e0_self layout");
@@ -29,7 +29,7 @@ extern "C" void sub_14117b3e0(Struct_14117b3e0_self* obj /* src: GUESS (high) */
         Opaque_14117b3e0_child* child = (Opaque_14117b3e0_child*)self->unk18;  // src: GUESS (medium) (field at +0x18 passed to release helper)
         if (child)
             RefCountImpl_Release(child);
-        uintptr_t tagged = self->unk10;  // src: GUESS (low) (low 2 bits masked off, so tagged)
+        uintptr_t tagged = self->tagged;  // src: GUESS (low) (low 2 bits masked off, so tagged)
         volatile long* rc = (volatile long*)((tagged & ~(uintptr_t)3) + 8);  // src: GUESS (medium) (refcount field 8 bytes into the pointee)
         long old = _InterlockedExchangeAdd(rc, -1);  // src: GUESS (high) (previous refcount value)
         if (old == 1) {

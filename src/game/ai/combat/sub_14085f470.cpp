@@ -35,7 +35,7 @@ namespace {
 struct Struct_14085f470_srcArr {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14085f470_srcArr) == 0x18, "Struct_14085f470_srcArr layout");
@@ -83,7 +83,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
     char* srcEndB;  // src: GUESS (high) source end cursor, grow path
     AllocSlot alloc;  // src: GUESS (medium) allocator functor
 
-    count = srcArr->unk10;
+    count = srcArr->count;
     if (dstArr->unk18 >= count) {
         i = 0;
         if (!count) goto L13;
@@ -96,7 +96,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
                 ++i;
                 srcCur += 0x18;
             } while (srcCur != srcEnd);
-            count = srcArr->unk10;
+            count = srcArr->count;
         }
         // Grow destination only when it is smaller than the copied count.
         if (!count || (dstCount = dstArr->unk18, count == dstCount) || (dstCap = dstArr->unk10, count <= dstCap) || (dstCap ? (grew = BSScrapArrayAllocator_Reallocate(dstArr, count, dstCount, 0, 0, 0x18)) : (grew = BSScrapArrayAllocator_Allocate(dstArr, count, 0x18)), grew)) {
@@ -112,7 +112,7 @@ extern "C" char sub_14085f470(Struct_14085f470_srcArr* srcArr /* src: GUESS (med
                             (ret = BSTArrayBase_SetAllocSize(&dstArr->unk18, &alloc.vt, oldCap, count, 0x18)) != 0)) {
         dstLen = dstArr->unk18;
         k = 0;
-        srcCount2 = srcArr->unk10;
+        srcCount2 = srcArr->count;
         if (!srcCount2) return 1;
         srcPtr = (char*)srcArr->unk00;
         srcEndB = (char*)&((Struct_14085f470_srcPtr_el*)srcPtr)[(__int64)srcCount2];

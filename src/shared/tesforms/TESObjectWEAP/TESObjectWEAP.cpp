@@ -133,7 +133,7 @@ struct Struct_14028d7f0_self {
     unsigned char _pad_AF[0x19];
     void* unkC8;  // C8
     unsigned char _pad_D0[0x38];
-    void* unk108;  // 108
+    void* dispatchObj;  // 108  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14028d7f0_self) == 0x110, "Struct_14028d7f0_self layout");
 }
@@ -546,7 +546,7 @@ namespace {
 // Struct_14028c330_outTriple: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14028c330_outTriple {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float outZ;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14028c330_outTriple) == 0xC, "Struct_14028c330_outTriple layout");
 }
@@ -1264,7 +1264,7 @@ void TESObjectWEAP::QueueModelsImpl(Opaque_14028d7f0_payload__p* payload__p /* s
         }
         TESModelDB_TESQueuedHandles_AddRequest(payload->data, self->unkC8, &arg);
     }
-    Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->unk108;  // src: GUESS (medium)
+    Struct_14028d7f0_dispatchObj* dispatchObj = (Struct_14028d7f0_dispatchObj*)self->dispatchObj;  // src: GUESS (medium)
     if (dispatchObj) {
         BGSPreloadable* dispatchSub = (BGSPreloadable*)&dispatchObj->unk20;  // src: GUESS (medium) [retyped dispatchSub -> BGSPreloadable: GUESS (confidence: medium), read off the code]
         ((void (*)(void*, void*, unsigned int, void*))(*(const BGSPreloadable_vtbl**)dispatchSub)->QueueModelsImpl)(dispatchSub, payload, flags, ctx);
@@ -1454,7 +1454,7 @@ void TESObjectWEAP::GetLinkedRefPosition(void* outTriple__p, TESObjectREFR* refO
         ((unsigned*)outTriple)[1] = *(unsigned int*)&lookupRec->world.translate.y;
         outZ = lookupRec->world.translate.z;
     }
-    outTriple->unk08 = outZ;
+    outTriple->outZ = outZ;
 }
 
 // sub_140241120  name: TESObjectWEAP::IsStateEight  // src: GUESS (confidence: low) (reads byte at +0x19D, returns true only when it equals 8; owner class unclear)

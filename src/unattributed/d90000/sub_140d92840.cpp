@@ -5,7 +5,7 @@ namespace {
 // Struct_140d92840_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d92840_container {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d92840_container) == 0x10, "Struct_140d92840_container layout");
 }
@@ -14,7 +14,7 @@ namespace {
 // Struct_140d92840_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d92840_out {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d92840_out) == 0x10, "Struct_140d92840_out layout");
 }
@@ -24,13 +24,13 @@ extern "C" void* sub_140d92840(Struct_140d92840_container* container /* src: GUE
     long long index = GRangeDataArray_FindNearestRangeIndex(container, key);  // src: GUESS (medium)
     out->unk00 = container;
     if (index >= 0) {
-        unsigned long long count = container->unk08;  // src: GUESS (medium)
+        unsigned long long count = container->count;  // src: GUESS (medium)
         if ((unsigned long long)index < count)
-            out->unk08 = index;
+            out->index = index;
         else
-            out->unk08 = (long long)(count - 1);
+            out->index = (long long)(count - 1);
         return out;  // src: GUESS (low)
     }
-    out->unk08 = 0;
+    out->index = 0;
     return out;  // src: GUESS (low)
 }

@@ -28,7 +28,7 @@ namespace {
 // Struct_141079e20_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141079e20_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141079e20_prev) == 0x18, "Struct_141079e20_prev layout");
 }
@@ -53,7 +53,7 @@ namespace {
 struct Struct_141079e20_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    Struct_141079e20_node* unk10;       // 10
+    Struct_141079e20_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141079e20_node) == 0x18, "Struct_141079e20_node layout");
 }
@@ -108,7 +108,7 @@ top:
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         {
             int count = self->free;  // src: GUESS (medium) live entry count
@@ -139,11 +139,11 @@ top:
             *(char**)&freeSlot->unk10 = nextOfHead;
             head->unk10 = freeSlot;
         } else {
-            for (it = (Struct_141079e20_it*)prev->unk10; (char*)it != (char*)head; it = (Struct_141079e20_it*)it->unk10)
+            for (it = (Struct_141079e20_it*)prev->freeSlot; (char*)it != (char*)head; it = (Struct_141079e20_it*)it->unk10)
                 prev = (Struct_141079e20_prev*)it;
             *(__m128i*)freeSlot = *(__m128i*)head;
             freeSlot->unk10 = head->unk10;
-            prev->unk10 = (char*)freeSlot;
+            prev->freeSlot = (char*)freeSlot;
             oldTail = (char*)self->sentinel;
             head->unk00 = *keyRef;
             *(volatile long**)&head->unk08 = *valueRef;

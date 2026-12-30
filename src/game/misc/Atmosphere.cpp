@@ -105,7 +105,7 @@ namespace {
 // Struct_14040b740_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b740_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14040b740_rtti* unk08;  // 08
+    Struct_14040b740_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14040b740_rtti) == 0x10, "Struct_14040b740_rtti layout");
 }
@@ -287,7 +287,7 @@ void Atmosphere::Initialize(BSMultiBoundNode* skyParam /* src: GUESS (low) */, N
                 if (!rtti)
                     goto done_mesh;
                 while ((char*)rtti != BSTriShape_ms_RTTI) {
-                    rtti = rtti->unk08;
+                    rtti = rtti->next;
                     if (!rtti)
                         goto done_mesh;
                 }

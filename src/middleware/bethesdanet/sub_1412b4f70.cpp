@@ -25,7 +25,7 @@ struct Struct_1412b4f70_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1412b4f70_node) == 0x18, "Struct_1412b4f70_node layout");
 }
@@ -427,10 +427,10 @@ extern "C" const char* sub_1412b4f70(int key /* src: GUESS (medium) */) {
     if (buckets) {
         uint32_t mask = ((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk04 - 1;
         Struct_1412b4f70_node* node = (Struct_1412b4f70_node*)(buckets + 24ULL * (hash & mask));
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             char* sentinel = (char*)((Struct_1412b4f70_DAT_143352188*)BSPlatform_GetErrorName_map)->unk10;
             while (node->unk00 != key) {
-                node = (Struct_1412b4f70_node*)node->unk10;
+                node = (Struct_1412b4f70_node*)node->next;
                 if ((char*)node == sentinel)
                     return result;
             }

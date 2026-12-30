@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1404ddd90_scrap) == 0x20, "Struct_1404ddd90_scrap la
 namespace {
 // Struct_1404ddd90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ddd90_target {
-    Struct_1404ddd90_scrap* unk00;  // 00
+    Struct_1404ddd90_scrap* scrap;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ddd90_target) == 0x8, "Struct_1404ddd90_target layout");
 }
@@ -55,7 +55,7 @@ namespace {
 struct Struct_1404ddd90_srcList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404ddd90_srcList) == 0x18, "Struct_1404ddd90_srcList layout");
@@ -80,7 +80,7 @@ struct LockGuard {
 
 extern "C" void sub_1404ddd90(Struct_1404ddd90_srcList* srcList /* src: GUESS (low) */, Struct_1404ddd90_target* target /* src: GUESS (medium) */) {
     LockGuard g;
-    unsigned entryCount = srcList->unk10;  // src: GUESS (medium)
+    unsigned entryCount = srcList->entryCount;  // src: GUESS (medium)
     if (entryCount) {
         char** iter = (char**)srcList->unk00;  // src: GUESS (medium)
         char** last = iter + entryCount;  // src: GUESS (medium)
@@ -91,7 +91,7 @@ extern "C" void sub_1404ddd90(Struct_1404ddd90_srcList* srcList /* src: GUESS (l
                 Struct_1404ddd90_handle* handle = (Struct_1404ddd90_handle*)(entry ? (char*)&entry->unk28 : 0);  // src: GUESS (low)
                 if (entry)
                     _InterlockedIncrement((volatile long*)&entry->unk30);
-                Struct_1404ddd90_scrap* scrap = target->unk00;  // src: GUESS (medium)
+                Struct_1404ddd90_scrap* scrap = target->scrap;  // src: GUESS (medium)
                 void* allocArgs[2];  // src: GUESS (low)
                 allocArgs[0] = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                 allocArgs[1] = scrap;

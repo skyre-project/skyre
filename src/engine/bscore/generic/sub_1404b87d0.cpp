@@ -10,7 +10,7 @@ namespace {
 // Struct_1404b87d0_bodyCur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b87d0_bodyCur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b87d0_bodyCur) == 0x10, "Struct_1404b87d0_bodyCur layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_1404b87d0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b87d0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b87d0_cur) == 0x10, "Struct_1404b87d0_cur layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1404b87d0_formEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b87d0_formEntry {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* bodyList;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b87d0_formEntry) == 0x28, "Struct_1404b87d0_formEntry layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1404b87d0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b87d0_list {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* formList;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404b87d0_list) == 0x48, "Struct_1404b87d0_list layout");
 }
@@ -60,7 +60,7 @@ extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: G
     if (child) {
         retVal = (*(char (**)(char*, char*, unsigned int, unsigned int, int, char))(*(char**)child + 0x1a8))(
             child, (char*)list, 1, 1, owner->collisionGroup, 1);
-        char* formList = (char*)list->unk40;  // src: GUESS (medium)
+        char* formList = (char*)list->formList;  // src: GUESS (medium)
         if (formList) {
             Struct_1404b87d0_cur* cur = (Struct_1404b87d0_cur*)(*(char* (**)(char*))(*(char**)formList + 0x10))(formList);  // src: GUESS (low)
             char hasFormMatch = 0;  // src: GUESS (medium)
@@ -70,7 +70,7 @@ extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: G
                         hasFormMatch = 1;
                         break;
                     }
-                    cur = (Struct_1404b87d0_cur*)cur->unk08;
+                    cur = (Struct_1404b87d0_cur*)cur->next;
                     if (!cur) break;
                 }
             }
@@ -79,7 +79,7 @@ extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: G
                 retVal = (char)(uintptr_t)formList;
             Struct_1404b87d0_formEntry* formEntry = (Struct_1404b87d0_formEntry*)(hasFormMatch ? formList : 0);  // src: GUESS (medium)
             if (formEntry) {
-                char* bodyList = formEntry->unk20;  // src: GUESS (medium)
+                char* bodyList = formEntry->bodyList;  // src: GUESS (medium)
                 if (bodyList) {
                     Struct_1404b87d0_bodyCur* bodyCur = (Struct_1404b87d0_bodyCur*)(*(char* (**)(char*))(*(char**)bodyList + 0x10))(bodyList);  // src: GUESS (low)
                     char hasBodyMatch = 0;  // src: GUESS (medium)
@@ -89,7 +89,7 @@ extern "C" char sub_1404b87d0(_A0xfb1f2ecb__PhysicsWorldHandler* owner /* src: G
                                 hasBodyMatch = 1;
                                 break;
                             }
-                            bodyCur = (Struct_1404b87d0_bodyCur*)bodyCur->unk08;
+                            bodyCur = (Struct_1404b87d0_bodyCur*)bodyCur->next;
                             if (!bodyCur) break;
                         }
                     }

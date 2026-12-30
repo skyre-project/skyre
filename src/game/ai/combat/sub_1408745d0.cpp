@@ -13,7 +13,7 @@ namespace {
 struct Struct_1408745d0_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    Struct_1408745d0_entry* unk10;      // 10
+    Struct_1408745d0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408745d0_entry) == 0x18, "Struct_1408745d0_entry layout");
 }
@@ -26,9 +26,9 @@ extern "C" CombatBehaviorTree* sub_1408745d0(clib::BSTScatterTable* self, s64* k
     if (buckets != 0) {
         unsigned long long bucketIndex = (self->capacity - 1u) & hash;  // src: GUESS (medium)
         Struct_1408745d0_entry* entry = &((Struct_1408745d0_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             while (entry->unk00 != *k) {
-                entry = entry->unk10;
+                entry = entry->next;
                 // chain walked back to the sentinel means the key is absent
                 if ((char*)entry == (char*)self->sentinel) return nullptr;
             }

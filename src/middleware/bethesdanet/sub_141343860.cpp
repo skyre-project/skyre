@@ -5,9 +5,9 @@ namespace {
 // Struct_141343860_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141343860_ctx {
     unsigned char _pad_0[0x168];
-    void* unk168;  // 168
+    void* connection;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x3020];
-    unsigned long long unk3190;  // 3190
+    unsigned long long requestHandle;  // 3190  src: GUESS (low)
     unsigned char _pad_3198[0x9];
     unsigned char unk31A1[0x7];  // 31A1  src: SHAPE (embedded object: address only)
 };
@@ -23,14 +23,14 @@ extern "C" __declspec(dllimport) int __stdcall WinHttpSendRequest(void* hRequest
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_141343860(unsigned long long dwContext, char* pathText /* src: GUESS (medium) */) {
     Struct_141343860_ctx* ctx = (Struct_141343860_ctx*)dwContext;
-    void* connection = ctx->unk168;
+    void* connection = ctx->connection;
     unsigned long long requestHandle = 0;
     long long result = bnet_WinHttp_OpenRequest(connection, pathText, (void*)bnet_WinHttpStatusCallback, 0, &requestHandle);
     if (result)
         return result;
-    ctx->unk3190 = requestHandle;
+    ctx->requestHandle = requestHandle;
     unsigned dwTotalLength = (*(unsigned (**)(void*))(*(char**)connection + 0x50))(connection);
-    if (WinHttpSendRequest((void*)ctx->unk3190, nullptr, 0, nullptr, 0, dwTotalLength, dwContext)) {
+    if (WinHttpSendRequest((void*)ctx->requestHandle, nullptr, 0, nullptr, 0, dwTotalLength, dwContext)) {
         _InterlockedExchange8((char*)&ctx->unk31A1, 1);
         return 0;
     }

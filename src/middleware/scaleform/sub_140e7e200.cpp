@@ -14,7 +14,7 @@ namespace {
 // Struct_140e7e200_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7e200_a1 {
     unsigned char _pad_0[0x90];
-    char* unk90;                        // 90
+    char* table;                        // 90  src: GUESS (low)
     unsigned int unk98;                 // 98
     unsigned char _pad_9C[0x14];
     char* unkB0;  // B0
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140e7e200_a1) == 0xB8, "Struct_140e7e200_a1 layout")
 namespace {
 // Struct_140e7e200_ep: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7e200_ep {
-    unsigned long long unk00;           // 00
+    unsigned long long nextEntry;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -58,16 +58,16 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
         pairCode = leftCode;
         sp[0] = leftCode;
         sp[1] = rightCode;
-        tbl = (Struct_140e7e200_tbl*)self->unk90;
+        tbl = (Struct_140e7e200_tbl*)self->table;
         if (!tbl)
             goto fail;
         k = ((unsigned char)leftCode + 0x1003F * (((unsigned char*)&pairCode)[1] + 0x150A2C3BULL)) & tbl->unk08;
         e = k + 2 * (k + 1);
         ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[e]);
-        if (ep->unk00 == 0xFFFFFFFFFFFFFFFEULL || ep->unk08 != k)
+        if (ep->nextEntry == 0xFFFFFFFFFFFFFFFEULL || ep->unk08 != k)
             goto fail;
         while (ep->unk08 != k || ep->unk10 != (unsigned short)leftCode) {
-            nextEntry = ep->unk00;
+            nextEntry = ep->nextEntry;
             if (nextEntry == -1)
                 goto fail;
             ep = (Struct_140e7e200_ep*)(&((unsigned long long*)tbl)[(nextEntry + 2 * (nextEntry + 1))]);
@@ -75,7 +75,7 @@ extern "C" long long sub_140e7e200(Struct_140e7e200_a1* self /* src: GUESS (medi
         if (nextEntry < 0 || (result = (long long)(&((unsigned long long*)tbl)[3 * nextEntry + 4])) == 0) {
         fail:
             pairCode = leftCode;
-            return GHashSet_UInt16_Add(&self->unk90, &self->unk90, &pairCode);
+            return GHashSet_UInt16_Add(&self->table, &self->table, &pairCode);
         }
     }
     return result;

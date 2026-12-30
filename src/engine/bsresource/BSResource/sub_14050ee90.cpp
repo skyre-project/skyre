@@ -35,7 +35,7 @@ namespace {
 // Struct_14050ee90_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050ee90_entry {
     unsigned char _pad_0[0xC];
-    int unk0C;                          // 0C
+    int state;                          // 0C  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14050ee90_entry) == 0x18, "Struct_14050ee90_entry layout");
@@ -64,7 +64,7 @@ extern "C" long long BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(void* 
 // the owner's queue at owner+0x128 or run its completion (sub_14050ebe0) and recycle the payload node into a lock-free
 // pool at owner+0x168 (Sleep back-off on contention).
 extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (high) */, Struct_14050ee90_entry* entry /* src: GUESS (high) */) {
-    long state = entry->unk0C;  // src: GUESS (medium) current packed state word
+    long state = entry->state;  // src: GUESS (medium) current packed state word
     long oldState;  // src: GUESS (medium) snapshot used as CAS expected value
     long stateBits;  // src: GUESS (medium) state bits (0x70000000)
     long refCount;  // src: GUESS (medium) low 27 refcount bits
@@ -80,7 +80,7 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
             if (state & 0x8000000) {
                 refCount = state & 0x7FFFFFF;
                 newState = refCount ? (unsigned)(state & 0xF7FFFFFF) : 0x40000000u;
-                state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newState, state);
+                state = _InterlockedCompareExchange((volatile long*)&entry->state, newState, state);
                 if (state == oldState) {
                     if (!refCount)
                         BSResource_PushDeferredRelease(&owner->unk128, entry, owner->unk158 + 1);
@@ -90,7 +90,7 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
             }
             if ((((unsigned)state - 0x10000000u) & 0xEFFFFFFFu) != 0)
                 break;
-            state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0xF0000000u, state);
+            state = _InterlockedCompareExchange((volatile long*)&entry->state, 0xF0000000u, state);
             if (state == oldState) {
                 Struct_14050ee90_node* node = (Struct_14050ee90_node*)entry->unk10;  // src: GUESS (medium) payload node
                 Struct_14050ee90_pool* pool = (Struct_14050ee90_pool*)&owner->unk168;  // src: GUESS (medium) lock-free node pool
@@ -114,7 +114,7 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
                 }
                 for (;;) {
                     long prev = state;  // src: GUESS (medium) CAS expected value
-                    state = _InterlockedCompareExchange((volatile long*)&entry->unk0C, state & 0x7FFFFFF, state);
+                    state = _InterlockedCompareExchange((volatile long*)&entry->state, state & 0x7FFFFFF, state);
                     if (state == prev)
                         return (unsigned)state;
                 }
@@ -122,7 +122,7 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
         }
         if (stateBits == 0x20000000 || stateBits == 0x10000000) {
             newWord = (unsigned)state | 0x80000000u;
-            witness = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newWord, state & 0x7FFFFFFF);
+            witness = _InterlockedCompareExchange((volatile long*)&entry->state, newWord, state & 0x7FFFFFFF);
             bool hit = ((state & 0x7FFFFFFF) == witness);  // src: GUESS (medium) CAS succeeded
             state = witness;
             if (hit)
@@ -135,10 +135,10 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
     int done = BSResourceEntry_LoadModel(owner, entry, payload->payload, payload, stateBits);  // src: GUESS (medium) completion result
     BSResource_EntryDB_BGSBttDB_DBTraits_FreeLoadRequest(&owner->unk168, (unsigned long long)payload);
     if (done) {
-        long cur = entry->unk0C;  // src: GUESS (medium) current state word
+        long cur = entry->state;  // src: GUESS (medium) current state word
         for (;;) {
             long prev = cur;
-            cur = _InterlockedCompareExchange((volatile long*)&entry->unk0C, (cur & 0x7FFFFFF) | 0x50000000, cur);
+            cur = _InterlockedCompareExchange((volatile long*)&entry->state, (cur & 0x7FFFFFF) | 0x50000000, cur);
             if (cur == prev)
                 return (unsigned)cur;
         }
@@ -148,13 +148,13 @@ extern "C" long long sub_14050ee90(Struct_14050ee90_owner* owner /* src: GUESS (
             seenWord = newWord;
             if (newWord & 0x7FFFFFF)
                 break;
-            newWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x40000000, newWord);
+            newWord = _InterlockedCompareExchange((volatile long*)&entry->state, 0x40000000, newWord);
             if (newWord == seenWord) {
                 BSResource_PushDeferredRelease(&owner->unk128, entry, owner->unk158 + 1);
                 return result;
             }
         }
-        result = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->unk0C, (newWord & 0x7FFFFFF) | 0x30000000,
+        result = (unsigned)_InterlockedCompareExchange((volatile long*)&entry->state, (newWord & 0x7FFFFFF) | 0x30000000,
                                                        newWord);
         newWord = result;
         if (newWord == seenWord)

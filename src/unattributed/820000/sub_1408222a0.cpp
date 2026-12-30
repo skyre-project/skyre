@@ -17,7 +17,7 @@ struct Opaque_1408222a0_cmp;
 namespace {
 // Struct_1408222a0_leftEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408222a0_leftEntry {
-    float unk00;  // 00
+    float pivotKey;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_1408222a0_leftEntry) == 0x8, "Struct_1408222a0_leftEntry layout");
@@ -48,11 +48,11 @@ extern "C" void sub_1408222a0(Struct_1408222a0_entries* entries /* src: GUESS (m
         if (lo < hi) {
             for (;;) {
                 base = (char*)entries->unk08;
-                float pivotKey = pivotEntry->unk00;  // src: GUESS (medium)
+                float pivotKey = pivotEntry->pivotKey;  // src: GUESS (medium)
                 Struct_1408222a0_leftEntry* rightEntry;  // src: GUESS (medium)
                 for (;;) {
                     rightEntry = (Struct_1408222a0_leftEntry*)&((Struct_140beb790_unk00_el*)base)[right];
-                    if (pivotKey >= rightEntry->unk00)
+                    if (pivotKey >= rightEntry->pivotKey)
                         break;
                     if (left >= --right)
                         goto partitioned;
@@ -60,7 +60,7 @@ extern "C" void sub_1408222a0(Struct_1408222a0_entries* entries /* src: GUESS (m
                 Struct_1408222a0_leftEntry* leftEntry;  // src: GUESS (medium)
                 for (;;) {
                     leftEntry = (Struct_1408222a0_leftEntry*)&((Struct_140beb790_unk00_el*)base)[left];
-                    if (!(pivotKey >= leftEntry->unk00))
+                    if (!(pivotKey >= leftEntry->pivotKey))
                         break;
                     if (++left >= right)
                         goto partitioned;

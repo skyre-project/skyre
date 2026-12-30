@@ -50,7 +50,7 @@ struct Struct_141083b00_child {
     unsigned char _pad_0[0x430];
     Struct_141083b00_child* unk430;  // 430
     unsigned char _pad_438[0xC190];
-    void* unkC5C8;  // C5C8
+    void* manager;  // C5C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141083b00_child) == 0xC5D0, "Struct_141083b00_child layout");
 }
@@ -109,7 +109,7 @@ long long bhkAcousticSpacePhantomCallbackShape::phantomEnterEvent(long long ente
     Struct_141083b00_child* child = (Struct_141083b00_child*)((Struct_141083b00_a3_b*)((char*)enterSource + delta))->unk10;  // src: GUESS (low)
     if (child)
         child = child->unk430;
-    char* manager = (char*)child->unkC5C8;  // src: GUESS (low)
+    char* manager = (char*)child->manager;  // src: GUESS (low)
     return ((long long (*)(void*, void*))(*(const bhkEntityListener_vtbl**)manager)->ContactPointAddedCallback)(manager, buf);
 }
 

@@ -23,7 +23,7 @@ namespace {
 struct Struct_1409e8110_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1409e8110_entry* unk08;  // 08
+    Struct_1409e8110_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8110_entry) == 0x10, "Struct_1409e8110_entry layout");
 }
@@ -33,7 +33,7 @@ namespace {
 struct Struct_1409e8110_entry2 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1409e8110_entry2* unk08;  // 08
+    Struct_1409e8110_entry2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409e8110_entry2) == 0x10, "Struct_1409e8110_entry2 layout");
 }
@@ -46,11 +46,11 @@ struct Struct_1409e8110_self {
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* bucket;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xC];
     unsigned int unk44;  // 44
     unsigned char _pad_48[0x18];
-    void* unk60;  // 60
+    void* entryBegin;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e8110_self) == 0x68, "Struct_1409e8110_self layout");
 }
@@ -82,12 +82,12 @@ extern "C" char sub_1409e8110(Struct_1409e8110_self* self /* src: GUESS (medium)
     }
     formID1 = keyForm->formID;
     BSCRC32_CRC_4Bytes(&hash, formID1);
-    bucket = (char*)self->unk30;
+    bucket = (char*)self->bucket;
     if (bucket) {
         entry = &((Struct_1409e8110_entry*)bucket)[(unsigned long long)(hash & (self->unk14 - 1))];
-        if (entry->unk08) {
+        if (entry->next) {
             while (entry->unk00 != formID1) {
-                entry = entry->unk08;
+                entry = entry->next;
                 if ((char*)entry == (char*)self->unk20)
                     goto LABEL_8;
             }
@@ -101,12 +101,12 @@ LABEL_8:
 LABEL_9:
     formID2 = altForm->formID;
     BSCRC32_CRC_4Bytes(&hash, formID2);
-    bucket2 = (char*)self->unk30;
+    bucket2 = (char*)self->bucket;
     if (bucket2) {
         entry2 = &((Struct_1409e8110_entry2*)bucket2)[(unsigned long long)(hash & (self->unk14 - 1))];
-        if (entry2->unk08) {
+        if (entry2->next) {
             while (entry2->unk00 != formID2) {
-                entry2 = entry2->unk08;
+                entry2 = entry2->next;
                 if ((char*)entry2 == (char*)self->unk20)
                     goto LABEL_13;
             }
@@ -114,7 +114,7 @@ LABEL_9:
         }
     }
 LABEL_13:
-    entryBegin = (char*)self->unk60;
+    entryBegin = (char*)self->entryBegin;
     cursor = 0;
     found = 0;
     entryEnd = 0;

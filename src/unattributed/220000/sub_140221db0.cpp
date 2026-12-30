@@ -17,7 +17,7 @@ namespace {
 // Struct_140221db0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221db0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140221db0_list) == 0x10, "Struct_140221db0_list layout");
 }
@@ -45,7 +45,7 @@ extern "C" void BSTSmartPointerArray_dtor_22980(void* self);  // 140222980
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_140221db0(Struct_140221db0_list* list /* src: GUESS (medium) list head pair: [0]=first node, [1]=next list entry */) {
-    while (list->unk08 || list->unk00) {
+    while (list->next || list->unk00) {
         Struct_140221db0_node* node = (Struct_140221db0_node*)list->unk00;  // src: GUESS (medium) current node being torn down
         if (node) {
             char* owner = (char*)node->unk30;  // src: GUESS (low) object released first
@@ -77,11 +77,11 @@ extern "C" void sub_140221db0(Struct_140221db0_list* list /* src: GUESS (medium)
             BSTSmartPointerArray_dtor_22980(node);
             operator_delete_sized(node, 0x48);
         }
-        Struct_140221db0_list* next = (Struct_140221db0_list*)list->unk08;  // src: GUESS (medium) next list entry
+        Struct_140221db0_list* next = (Struct_140221db0_list*)list->next;  // src: GUESS (medium) next list entry
         if (next) {
-            list->unk08 = next->unk08;
+            list->next = next->next;
             list->unk00 = next->unk00;
-            next->unk08 = nullptr;
+            next->next = nullptr;
             BSSimpleList_dtor((L*)next);
             operator_delete_sized(next, 0x10);
         } else {

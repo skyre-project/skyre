@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1408f1690_adapter) == 0x120, "Struct_1408f1690_adapt
 namespace {
 // Struct_1408f1690_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f1690_slot {
-    void* unk00;  // 00
+    void* adapter;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f1690_slot) == 0x8, "Struct_1408f1690_slot layout");
 }
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1408f1690_src {
     void* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* request;  // 118  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f1690_src) == 0x120, "Struct_1408f1690_src layout");
 }
@@ -60,27 +60,27 @@ extern "C" char* sub_1408f1690(Struct_1408f1690_slot* slot /* src: GUESS (medium
     CombatPathingRequestAdapter* rawMem = (CombatPathingRequestAdapter*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x120, 0, false);  // src: GUESS (medium)
     CombatPathingRequestAdapter* adapter = rawMem;  // src: GUESS (medium)
     if (rawMem) {
-        Struct_1408f1690_src* src = (Struct_1408f1690_src*)slot->unk00;  // src: GUESS (medium)
+        Struct_1408f1690_src* src = (Struct_1408f1690_src*)slot->adapter;  // src: GUESS (medium)
         // copy-construct the new adapter from the current one
         rawMem->Construct_140887c50((CombatPathingRequest*)src);
         (*(char**)adapter) = CombatPathingRequestAdapter_vftable;
-        adapter->request = src->unk118;
-        Struct_1408f1690_inner* inner = (Struct_1408f1690_inner*)src->unk118;  // src: GUESS (medium)
+        adapter->request = src->request;
+        Struct_1408f1690_inner* inner = (Struct_1408f1690_inner*)src->request;  // src: GUESS (medium)
         if (inner)
             _InterlockedIncrement((volatile long*)&inner->unk08);
     } else {
         adapter = 0;
     }
-    char* old = (char*)slot->unk00;  // src: GUESS (medium)
-    if ((char*)adapter == (char*)slot->unk00)
-        return (char*)slot->unk00;  // src: GUESS (low)
+    char* old = (char*)slot->adapter;  // src: GUESS (medium)
+    if ((char*)adapter == (char*)slot->adapter)
+        return (char*)slot->adapter;  // src: GUESS (low)
     if (adapter)
         _InterlockedIncrement((volatile long*)&(*(unsigned char(*)[272])(&adapter->_refCount)));
-    slot->unk00 = adapter;
+    slot->adapter = adapter;
     if (!old)
         return (char*)adapter;  // src: GUESS (low)
     // last reference released: destroy the old object
     if (_InterlockedExchangeAdd((volatile long*)(old + 8), -1) == 1)
         ((PolymorphicObject*)old)->DeletingDtor(1);
-    return (char*)slot->unk00;  // src: GUESS (low)
+    return (char*)slot->adapter;  // src: GUESS (low)
 }

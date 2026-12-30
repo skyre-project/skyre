@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_14088d360_unk00) == 0x160, "Struct_14088d360_unk00 l
 namespace {
 // Struct_14088d360_tls_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14088d360_tls_slot {
-    Struct_14088d360_unk00* unk00;  // 00
+    Struct_14088d360_unk00* thread;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088d360_tls_slot) == 0x8, "Struct_14088d360_tls_slot layout");
 }
@@ -105,7 +105,7 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
     (void)unused;
     // TLS-indexed per-thread context slot
     Struct_14088d360_tls_slot* tls_slot = (Struct_14088d360_tls_slot*)(((char**)__readgsqword(0x58))[_tls_index] + 0x6A0);  // src: GUESS (medium)
-    Struct_14088d360_ctx* ctx = (Struct_14088d360_ctx*)((Struct_14088d360_unk158*)tls_slot->unk00->unk158)->unk20;  // src: GUESS (medium)
+    Struct_14088d360_ctx* ctx = (Struct_14088d360_ctx*)((Struct_14088d360_unk158*)tls_slot->thread->unk158)->unk20;  // src: GUESS (medium)
 
     Character* obj;  // src: GUESS (medium) (actor/ref pointer, or null when handle is used) [retyped obj -> Character: GUESS (confidence: medium), read off the code]
     unsigned int h;  // src: GUESS (medium) (form handle)
@@ -132,7 +132,7 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
     }
 
     if (obj->actorState1.lifeState < 0x10000000u) {
-        Pair128 p = *(Pair128*)(tls_slot->unk00)->unk128;  // src: GUESS (low)
+        Pair128 p = *(Pair128*)(tls_slot->thread)->unk128;  // src: GUESS (low)
         Struct_14088d360_entry* entry = (Struct_14088d360_entry*)(p.base ? (*p.base + p.offset) : nullptr);  // src: GUESS (low)
 
         unsigned long long curId = (unsigned long long)((TESObjectREFR*)obj)->GetCurrentAmmo();  // src: GUESS (low) (virtual getter on obj)
@@ -145,7 +145,7 @@ void CombatBehaviorEquipRangedWeapon::Enter() {
         CombatBehaviorEquipObject_Enter();
     } else {
         // Out-of-range state: fall back to the combat thread ascend path
-        Opaque_14088d360_thread* thread = (Opaque_14088d360_thread*)tls_slot->unk00;  // src: GUESS (low)
+        Opaque_14088d360_thread* thread = (Opaque_14088d360_thread*)tls_slot->thread;  // src: GUESS (low)
         CombatBehaviorThread_SetStatus(thread, (char*)1);
         CombatBehaviorThread_Ascend(thread);
     }

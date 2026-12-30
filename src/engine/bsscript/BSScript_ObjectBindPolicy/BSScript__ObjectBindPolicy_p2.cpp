@@ -95,7 +95,7 @@ namespace {
 // Struct_14148b450_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148b450_tls {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int tlsValue;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_14148b450_tls) == 0x770, "Struct_14148b450_tls layout");
@@ -298,9 +298,9 @@ __int64 BSScript__ObjectBindPolicy::ReadSingleValue(SkyrimScript__ObjectBindPoli
         break;
     case 1: {
         Struct_14148b450_tls* tls = (Struct_14148b450_tls*)*((char**)__readgsqword(0x58) + g_tls_index);  // src: GUESS (medium)
-        unsigned int savedTlsValue = tls->unk768;  // src: GUESS (low)
+        unsigned int savedTlsValue = tls->tlsValue;  // src: GUESS (low)
         unsigned int savedValue = savedTlsValue;  // src: GUESS (low)
-        tls->unk768 = 0x18;  // Mark TLS state while the value is read
+        tls->tlsValue = 0x18;  // Mark TLS state while the value is read
         unsigned __int64 value;  // src: GUESS (medium)
         unsigned __int64 outValue;  // src: GUESS (medium)
         if (width >= 2) {
@@ -320,7 +320,7 @@ __int64 BSScript__ObjectBindPolicy::ReadSingleValue(SkyrimScript__ObjectBindPoli
             }
             outValue = value;
         }
-        tls->unk768 = savedTlsValue;
+        tls->tlsValue = savedTlsValue;
         returnValue = BSScript_BoundScript_SimpleValue_FromObjectHandle(sink, value);  // src: GUESS (low)
         break;
     }

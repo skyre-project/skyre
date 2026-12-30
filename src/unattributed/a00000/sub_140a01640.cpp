@@ -20,7 +20,7 @@ namespace {
 struct Struct_140a01640_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
@@ -81,7 +81,7 @@ extern "C" char sub_140a01640(BSScript__Internal__VirtualMachine* owner /* src: 
     if (functor) {
         unsigned* formIdPtr = ((Actor*)ref)->GetActorHandle(&refId);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = flags;
+        functor->flags = flags;
         functor->unk00 = SkyrimScript_MoveToPackLocFunctor_vftable;
         functor->unk10 = *formIdPtr;
         functor->unk18 = owner;

@@ -26,7 +26,7 @@ struct TagScope {
 namespace {
 // Struct_1401eaf50_valueCount: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eaf50_valueCount {
-    unsigned char unk00;  // 00
+    unsigned char valueCount;  // 00  src: GUESS (low)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_1401eaf50_valueCount) == 0x8, "Struct_1401eaf50_valueCount layout");
@@ -151,18 +151,18 @@ long long TESModel::LoadModelChildDataChunkIntoArrays(void* entries__p, unsigned
 
     unsigned oldValueCount = 0;  // src: GUESS (medium)
     W4* grownValues = *valueBlock;  // src: GUESS (medium)
-    if (grownValues && valueCount->unk00) {
+    if (grownValues && valueCount->valueCount) {
         if (newValues.size) {
-            unsigned newValueTotal = valueCount->unk00 + newValues.size;  // src: GUESS (medium)
+            unsigned newValueTotal = valueCount->valueCount + newValues.size;  // src: GUESS (medium)
             grownValues = new W4[newValueTotal];
             unsigned idx2 = 0;  // src: GUESS (medium)
-            if (valueCount->unk00) {
+            if (valueCount->valueCount) {
                 do {
                     grownValues[idx2].v = (*valueBlock)[idx2].v;
                     ++idx2;
-                } while (idx2 < valueCount->unk00);
+                } while (idx2 < valueCount->valueCount);
             }
-            oldValueCount = valueCount->unk00;
+            oldValueCount = valueCount->valueCount;
             Opaque_1401eaf50_oldValueBlock* oldValueBlock = (Opaque_1401eaf50_oldValueBlock*)*valueBlock;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldValueBlock, 0);
@@ -178,6 +178,6 @@ long long TESModel::LoadModelChildDataChunkIntoArrays(void* entries__p, unsigned
             ++idx3;
         } while (idx3 < newValues.size);
     }
-    valueCount->unk00 += (unsigned char)newValues.size;
+    valueCount->valueCount += (unsigned char)newValues.size;
     return 0;
 }

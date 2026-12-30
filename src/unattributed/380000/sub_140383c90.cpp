@@ -9,7 +9,7 @@ struct Struct_140383c90_self {
     unsigned char unk20[0x200];         // 20  src: SHAPE (embedded object: address only)
     int unk220;                         // 220
     unsigned char _pad_224[0xC];
-    unsigned int unk230;  // 230
+    unsigned int pendingCount;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140383c90_self) == 0x234, "Struct_140383c90_self layout");
 }
@@ -27,14 +27,14 @@ extern "C" void sub_140383c90(Struct_140383c90_self* self /* src: GUESS (medium)
     u64 written;  // src: GUESS (medium)
     // Reset the vtable, then flush any pending bytes before chaining to the base dtor.
     *(void**)self = OutputInfoStream_vftable;
-    pendingCount = self->unk230;
+    pendingCount = self->pendingCount;
     fileHandle = &self->unk220;
     if (pendingCount) {
         written = 0;
         result = BSSystemFile_DoWrite(fileHandle, &self->unk20, pendingCount, &written);
         *fileHandle &= 0xA0000000;
         *fileHandle |= result;
-        self->unk230 = 0;
+        self->pendingCount = 0;
     }
     BSSystemFile_dtor(fileHandle);
     return NiBinaryStream_dtor_ae160(self);

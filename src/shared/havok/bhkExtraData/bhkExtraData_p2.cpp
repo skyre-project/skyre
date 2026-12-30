@@ -33,7 +33,7 @@ namespace {
 // Struct_1410c21f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410c21f0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410c21f0_node) == 0x10, "Struct_1410c21f0_node layout");
 }
@@ -220,7 +220,7 @@ long long bhkExtraData::FindHKEExtraEntry() {
             if (node) {
                 // walk the list at +8 until the sentinel is found
                 while ((char*)node != bhkExtraData_ms_RTTI) {
-                    node = (Struct_1410c21f0_node*)node->unk08;
+                    node = (Struct_1410c21f0_node*)node->next;
                     if (!node)
                         goto LABEL_6;
                 }

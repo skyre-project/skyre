@@ -26,11 +26,11 @@ namespace {
 // Struct_1403a2aa0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403a2aa0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int entriesLeft;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entryArray;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a2aa0_self) == 0x28, "Struct_1403a2aa0_self layout");
 }
@@ -40,9 +40,9 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1403a2aa0(Struct_1403a2aa0_self* self /* src: GUESS (medium) */) {
-    Struct_1403a2aa0_entryArray* entryArray = (Struct_1403a2aa0_entryArray*)self->unk20;  // src: GUESS (medium) entry array base
+    Struct_1403a2aa0_entryArray* entryArray = (Struct_1403a2aa0_entryArray*)self->entryArray;  // src: GUESS (medium) entry array base
     if (entryArray) {
-        int entriesLeft = self->unk04;  // src: GUESS (medium) entry count
+        int entriesLeft = self->entriesLeft;  // src: GUESS (medium) entry count
         if (entriesLeft) {
             do {
                 --entriesLeft;
@@ -53,17 +53,17 @@ extern "C" void sub_1403a2aa0(Struct_1403a2aa0_self* self /* src: GUESS (medium)
                 }
                 ++entryArray;
             } while (entriesLeft);
-            entryArray = (Struct_1403a2aa0_entryArray*)self->unk20;
+            entryArray = (Struct_1403a2aa0_entryArray*)self->entryArray;
         }
         // One-time init guard for the memory manager before freeing the array.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
-        *(uint64_t*)&self->unk04 = 0;
-        self->unk20 = 0;
+        *(uint64_t*)&self->entriesLeft = 0;
+        self->entryArray = 0;
         self->unk0C = 0;
     } else {
-        *(uint64_t*)&self->unk04 = 0;
+        *(uint64_t*)&self->entriesLeft = 0;
         self->unk0C = 0;
     }
 }

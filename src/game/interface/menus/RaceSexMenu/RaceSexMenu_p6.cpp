@@ -68,9 +68,9 @@ namespace {
 // Struct_14096c470_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14096c470_self {
     unsigned char _pad_0[0x188];
-    unsigned int unk188;  // 188
+    unsigned int subIndex;  // 188  src: GUESS (low)
     unsigned char _pad_18C[0xC];
-    unsigned int unk198;  // 198
+    unsigned int typeIndex;  // 198  src: GUESS (low)
     unsigned char _pad_19C[0x4];
 };
 static_assert(sizeof(Struct_14096c470_self) == 0x1A0, "Struct_14096c470_self layout");
@@ -157,9 +157,9 @@ void RaceSexMenu::ChangePreset_14096c470(float value /* src: GUESS (medium) */, 
     TESNPC* ctxA = (TESNPC*)((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     BSFaceGenNiNode* ctxB = g_pPlayer->GetFaceNodeSkinned();  // src: GUESS (low)
     unsigned long long slotOffset = (unsigned long long)slotIndex * 0x138ull;  // src: GUESS (medium)
-    unsigned long long typeIndex = self->unk198;  // src: GUESS (medium)
+    unsigned long long typeIndex = self->typeIndex;  // src: GUESS (medium)
     char* tableA = *(char**)((char*)self + typeIndex * 0x18ull + 0x140);  // src: GUESS (low)
-    unsigned long long subIndex = self->unk188;  // src: GUESS (low)
+    unsigned long long subIndex = self->subIndex;  // src: GUESS (low)
     char* entry = *(char**)(tableA + subIndex * 0x28ull + 8);  // src: GUESS (low)
     unsigned int slotId = *(unsigned int*)(entry + slotOffset + 0x124);  // src: GUESS (medium)
     unsigned long long ctxC = ((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
@@ -172,9 +172,9 @@ void RaceSexMenu::ChangePreset_14096c470(float value /* src: GUESS (medium) */, 
     BSFaceGenManager_ApplyCharGenMorphToHead_329a0(BSFaceGenManager_pInstance, ctxB, ctxA, &strResult, fabsf(value) - fabsf(scaledValue));  // Menu_DispatchWithFrame
     TESNPC* ctxD = (TESNPC*)((unsigned long long (*)(char* a))Actor_GetActorBase)((char*)g_pPlayer);  // src: GUESS (low)
     ctxD->SetFaceMorphValue(slotId, value);  // TESNPC::SetFaceMorphValue
-    typeIndex = self->unk198;
+    typeIndex = self->typeIndex;
     tableA = *(char**)((char*)self + typeIndex * 0x18ull + 0x140);
-    subIndex = self->unk188;
+    subIndex = self->subIndex;
     entry = *(char**)(tableA + subIndex * 0x28ull + 8);
     *(float*)(entry + slotOffset + 0x130) = value;
     BSFixedString_Release(&strResult);  // BSFixedString::Release

@@ -12,9 +12,9 @@ namespace {
 // Struct_1401dab00_castResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401dab00_castResult {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* spectatorOverRidePackList;                        // 08  src: GUESS (medium)
+    void* observeCorpseOverRidePackList;                        // 10  src: GUESS (medium)
+    void* guardWarnOverRidePackList;                        // 18  src: GUESS (medium)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1401dab00_castResult) == 0x28, "Struct_1401dab00_castResult layout");
@@ -44,9 +44,9 @@ void BGSOverridePackCollection::CopyComponent(BaseFormComponent* rhs /* src: COM
     // RTTI-checked cast of rhs; the result holds the source's override pack pointers
     Struct_1401dab00_castResult* castResult = (Struct_1401dab00_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSOverridePackCollection_TypeDescriptor, 0);  // src: GUESS (medium)
     if (castResult) {
-        this->spectatorOverRidePackList = (BGSListForm*)castResult->unk08;
-        this->observeCorpseOverRidePackList = (BGSListForm*)castResult->unk10;
-        this->guardWarnOverRidePackList = (BGSListForm*)castResult->unk18;
+        this->spectatorOverRidePackList = (BGSListForm*)castResult->spectatorOverRidePackList;
+        this->observeCorpseOverRidePackList = (BGSListForm*)castResult->observeCorpseOverRidePackList;
+        this->guardWarnOverRidePackList = (BGSListForm*)castResult->guardWarnOverRidePackList;
         castResult = (Struct_1401dab00_castResult*)castResult->unk20;
         this->enterCombatOverRidePackList = (BGSListForm*)castResult;
     }

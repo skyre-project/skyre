@@ -5,7 +5,7 @@ namespace {
 // Struct_140293060_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140293060_cursor {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* list;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140293060_cursor) == 0x18, "Struct_140293060_cursor layout");
@@ -17,12 +17,12 @@ struct Struct_140293060_self {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    unsigned long long unk28;  // 28
+    unsigned long long tableBase;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140293060_self) == 0x30, "Struct_140293060_self layout");
 }
 extern "C" unsigned __int64 sub_140293060(Struct_140293060_self* self /* src: GUESS (medium) */, unsigned int* matchKey /* src: GUESS (medium) */) {
-    unsigned __int64 tableBase = self->unk28;  // src: GUESS (medium) table start at +0x28
+    unsigned __int64 tableBase = self->tableBase;  // src: GUESS (medium) table start at +0x28
     Struct_140293060_cursor* cursor = 0;  // src: GUESS (medium) current entry
     unsigned __int64 tableEnd = 0;  // src: GUESS (medium) end of entry table
     unsigned __int64 scanEnd;  // src: GUESS (medium) loop bound for the compaction walk
@@ -43,7 +43,7 @@ extern "C" unsigned __int64 sub_140293060(Struct_140293060_self* self /* src: GU
         scanEnd = 0;
     }
     while ((unsigned __int64)cursor != scanEnd) {
-        unsigned int* list = (unsigned int*)cursor->unk08;  // src: GUESS (medium) per-entry uint array
+        unsigned int* list = (unsigned int*)cursor->list;  // src: GUESS (medium) per-entry uint array
         if (list) {
             unsigned int count = *list;  // src: GUESS (medium) element count stored at element 0
             unsigned int idx = 0;  // src: GUESS (low) write index

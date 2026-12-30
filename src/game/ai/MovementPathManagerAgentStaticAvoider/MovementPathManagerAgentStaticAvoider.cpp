@@ -93,9 +93,9 @@ struct Struct_14121cd50_self {
     unsigned char _pad_0[0x58];
     int unk58;  // 58
     unsigned char _pad_5C[0x4];
-    void* unk60;  // 60
+    void* checkPtr;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x20];
-    unsigned int unk88;  // 88
+    unsigned int count;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_14121cd50_self) == 0x90, "Struct_14121cd50_self layout");
@@ -573,7 +573,7 @@ void MovementPathManagerAgentStaticAvoider::PathManagerUpdate(char* input /* src
 void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** ownerSlot /* src: GUESS (low) */) {
     SKD_FN(14121cd50);
     Struct_14121cd50_self* self /* src: GUESS (medium) */ = (Struct_14121cd50_self*)this;
-    unsigned int count = self->unk88;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     if (!count)
         return;
 
@@ -584,7 +584,7 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         {
             FunctorInit func(obj);
             arrSizePtr = &obj->arr.size;
-            BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, obj->cap, self->unk88, 0x24);
+            BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, obj->cap, self->count, 0x24);
         }
         _InterlockedIncrement(&obj->refCount);
         Struct_14121cd50_owner* owner = (Struct_14121cd50_owner*)*ownerSlot;  // src: GUESS (medium)
@@ -614,10 +614,10 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         BSTArrayBase_SetAllocSize(arrSizePtr, (void***)&func, curCap, req, 0x24);
     }
 
-    for (unsigned int i = 0; i < self->unk88; ++i) {  // src: GUESS (medium)
-        char* srcBase = (char*)&self->unk60;  // src: GUESS (medium)
+    for (unsigned int i = 0; i < self->count; ++i) {  // src: GUESS (medium)
+        char* srcBase = (char*)&self->checkPtr;  // src: GUESS (medium)
         if (self->unk58 >= 0)
-            srcBase = (char*)self->unk60;
+            srcBase = (char*)self->checkPtr;
 
         unsigned int idx;  // src: GUESS (medium)
         {
@@ -639,11 +639,11 @@ void MovementPathManagerAgentStaticAvoider::AddRestrictionsForRepath(void** owne
         }
     }
 
-    char* checkPtr = (char*)&self->unk60;  // src: GUESS (medium)
+    char* checkPtr = (char*)&self->checkPtr;  // src: GUESS (medium)
     if (self->unk58 >= 0)
-        checkPtr = (char*)self->unk60;
+        checkPtr = (char*)self->checkPtr;
     if (checkPtr)
-        self->unk88 = 0;
+        self->count = 0;
 }
 
 // sub_14121d090  name: MovementPathManagerAgentStaticAvoider::ResetErrorTracker  // src: FO4_PDB (MovementPathManagerAgentStaticAvoider::ResetErrorTracker, vtable sim 0.94)

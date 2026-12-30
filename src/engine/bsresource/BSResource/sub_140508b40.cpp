@@ -20,7 +20,7 @@ namespace {
 struct Struct_140508b40_self {
     unsigned char _pad_0[0x40];
     unsigned char unk40[0x1C];          // 40  src: SHAPE (embedded object: address only)
-    int unk5C;                          // 5C
+    int expected;                          // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140508b40_self) == 0x60, "Struct_140508b40_self layout");
 }
@@ -88,7 +88,7 @@ extern "C" bool sub_140508b40(Struct_140508b40_self* self /* src: GUESS (medium)
         Struct_140508b40_table* table = (Struct_140508b40_table*)&self->unk40;  // src: GUESS (medium)
         unsigned int spinCount = 0;  // src: GUESS (medium)
         entry = nullptr;
-        int expected = self->unk5C;  // src: GUESS (medium)
+        int expected = self->expected;  // src: GUESS (medium)
         for (;;) {
             int masked = expected & 0x7FFFFFFF;  // src: GUESS (medium)
             long prev = _InterlockedCompareExchange((volatile long*)&table->unk1C, masked + 1, masked);  // src: GUESS (medium)

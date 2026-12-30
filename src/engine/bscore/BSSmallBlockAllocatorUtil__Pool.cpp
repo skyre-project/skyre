@@ -46,8 +46,8 @@ struct Struct_140ce93f0_page {
     unsigned long long left;            // 00  // src: FO4_PDB (confidence: medium) (BSSmallBlockAllocatorUtil::BlockPage::pLeft)
     Struct_140ce93f0_page* right;       // 08  // src: FO4_PDB (confidence: high) (BSSmallBlockAllocatorUtil::BlockPage::pRight)
     void* blocks;                       // 10  // src: FO4_PDB (confidence: high) (BSSmallBlockAllocatorUtil::BlockPage::pBlocks)
-    unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short capacity;               // 18  src: GUESS (low)
+    unsigned short pageInUse;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140ce93f0_page) == 0x20, "Struct_140ce93f0_page layout");
@@ -119,13 +119,13 @@ u64* BSSmallBlockAllocatorUtil__Pool::AllocateFromPage(void* page__p) {
     Struct_140ce93f0_page* page /* src: GUESS (medium) */ = (Struct_140ce93f0_page*)page__p;
     u64* blk = (u64*)page->blocks;  // src: GUESS (high) popped block
     *(u64*)&page->blocks = *blk;
-    --page->unk1A;
+    --page->pageInUse;
     unsigned int* poolCounters = (unsigned int*)pool;  // src: GUESS (medium) pool counters
     int used = (int)poolCounters[4] - 1;  // src: GUESS (medium) used-block count
     int freeN = (int)poolCounters[5] + 1;  // src: GUESS (medium) free-block count
     poolCounters[4] = used;
     poolCounters[5] = freeN;
-    if (!page->unk1A) {
+    if (!page->pageInUse) {
         u64* node = (u64*)page->right;  // src: GUESS (medium) next page in ring
         if (node == (u64*)page) {
             pool[0] = 0;
@@ -137,16 +137,16 @@ u64* BSSmallBlockAllocatorUtil__Pool::AllocateFromPage(void* page__p) {
             freeN = poolCounters[5];
         }
         if ((u64*)page == (u64*)pool[1]) pool[1] = 0;
-        int pageInUse = page->unk1A;  // src: GUESS (low) blocks in use on page
+        int pageInUse = page->pageInUse;  // src: GUESS (low) blocks in use on page
         poolCounters[4] = used - pageInUse;
-        int cap = page->unk18;  // src: GUESS (low) capacity
+        int cap = page->capacity;  // src: GUESS (low) capacity
         poolCounters[6] -= 0x2000;
         poolCounters[5] = pageInUse + freeN - cap;
-        int pageInUse2 = page->unk1A;  // src: GUESS (low) blocks in use on page
+        int pageInUse2 = page->pageInUse;  // src: GUESS (low) blocks in use on page
         page->right = 0;
         page->left = 0;
         poolCounters[4] += pageInUse2;
-        int cap2 = page->unk18;  // src: GUESS (low) capacity
+        int cap2 = page->capacity;  // src: GUESS (low) capacity
         poolCounters[6] += 0x2000;
         poolCounters[5] += cap2 - pageInUse2;
         if (pool[0]) {

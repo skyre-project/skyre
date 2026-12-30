@@ -22,9 +22,9 @@ struct Struct_141189430_node {
     unsigned char _pad_20[0x18];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    char* unk48;                        // 48
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    char* mgr;                        // 48  src: GUESS (low)
+    void* firstRes;                        // 50  src: GUESS (low)
+    void* secondRes;                        // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
     void* unk68;  // 68
 };
@@ -57,7 +57,7 @@ struct Struct_141189430_a1 {
     unsigned char unkC0;  // C0
     unsigned char _pad_C1[0x3CF];
     void* unk490;                       // 490
-    void* unk498;                       // 498
+    void* context;                       // 498  src: GUESS (low)
     unsigned char _pad_4A0[0x180];
     unsigned char unk620[0x8];          // 620  src: SHAPE (embedded object: address only)
     void* unk628;                       // 628
@@ -80,7 +80,7 @@ extern "C" long long GTexture_CallHandlers_a45a0(void* self, unsigned int event)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (medium) */) {
     if (renderer->unk490 != nullptr) {
-        void* ctx = renderer->unk498;
+        void* ctx = renderer->context;
         unsigned int zero_int = 0;
         void* zero_ptr = nullptr;
         __m128i zero_128_1 = _mm_setzero_si128();
@@ -88,40 +88,40 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
 
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x58))(ctx, 0, 0, nullptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**))(*(char**)ctx + 0x38))(ctx, 0, 1, &zero_ptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**))(*(char**)ctx + 0x80))(ctx, 0, 1, &zero_ptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, __m128i*))(*(char**)ctx + 0x50))(ctx, 0, 2, &zero_128_1);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, __m128i*))(*(char**)ctx + 0x40))(ctx, 0, 2, &zero_128_2);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, void*))(*(char**)ctx + 0x158))(ctx, nullptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, void*, void*, unsigned int))(*(char**)ctx + 0x118))(ctx, nullptr, nullptr, 0xFFFFFFFF);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, void*, unsigned int))(*(char**)ctx + 0x120))(ctx, nullptr, 0);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, void*, unsigned int, unsigned int))(*(char**)ctx + 0x98))(ctx, nullptr, 0, 0);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, void*))(*(char**)ctx + 0x88))(ctx, nullptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void**, unsigned int*, unsigned int*))(*(char**)ctx + 0x90))(ctx, 0, 1, &zero_ptr, &zero_int, &zero_int);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x48))(ctx, 0, 0, nullptr);
 
-        ctx = renderer->unk498;
+        ctx = renderer->context;
         (*(void(__fastcall**)(void*, unsigned int, unsigned int, void*))(*(char**)ctx + 0x58))(ctx, 0, 0, nullptr);
     }
 
@@ -171,22 +171,22 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
                     goto unlink_2;
             }
             if (node->unk38 != nullptr) {
-                char* mgr = node->unk48;
+                char* mgr = node->mgr;
                 if (mgr != nullptr) {
-                    GRendererD3D1xImpl_QueueForRelease(mgr, (long long)node->unk50);
-                    GRendererD3D1xImpl_QueueForRelease(node->unk48, (long long)node->unk58);
+                    GRendererD3D1xImpl_QueueForRelease(mgr, (long long)node->firstRes);
+                    GRendererD3D1xImpl_QueueForRelease(node->mgr, (long long)node->secondRes);
                 } else {
-                    void* firstRes = node->unk50;
+                    void* firstRes = node->firstRes;
                     if (firstRes != nullptr)
                         (*(void(__fastcall**)(void*))(*(char**)firstRes + 0x10))(firstRes);
-                    void* secondRes = node->unk58;
+                    void* secondRes = node->secondRes;
                     if (secondRes != nullptr)
                         (*(void(__fastcall**)(void*))(*(char**)secondRes + 0x10))(secondRes);
                 }
             }
-            node->unk50 = nullptr;
-            node->unk58 = nullptr;
-            node->unk48 = nullptr;
+            node->firstRes = nullptr;
+            node->secondRes = nullptr;
+            node->mgr = nullptr;
             GTexture_CallHandlers((char*)node, 2);
             if (node->unk18 != nullptr) {
                 ((Struct_141189430_unk10*)node->unk10)->unk08 = node->unk18;
@@ -205,7 +205,7 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
                 node->unk10 = nullptr;
                 node->unk18 = nullptr;
             }
-            node->unk48 = nullptr;
+            node->mgr = nullptr;
         }
     }
 
@@ -216,7 +216,7 @@ extern "C" void sub_141189430(Struct_141189430_a1* renderer /* src: GUESS (mediu
 
     bool flag = (renderer->unkC0 == 0);
     renderer->unk490 = nullptr;
-    renderer->unk498 = nullptr;
+    renderer->context = nullptr;
     if (!flag) {
         (*(void(__fastcall**)(char*))((Struct_141189430_unk00*)renderer->unk00)->unk1B0)((char*)renderer);
     }

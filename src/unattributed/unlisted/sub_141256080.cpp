@@ -10,7 +10,7 @@ namespace {
 // Struct_141256080_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256080_self {
     unsigned char _pad_0[0xC0];
-    Struct_141256080_subobject* unkC0;  // C0
+    Struct_141256080_subobject* subobject;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256080_self) == 0xC8, "Struct_141256080_self layout");
 }
@@ -25,7 +25,7 @@ struct Struct_141256080_subobject {
 static_assert(sizeof(Struct_141256080_subobject) == 0x40, "Struct_141256080_subobject layout");
 }
 extern "C" unsigned char sub_141256080(Struct_141256080_self* self /* src: GUESS (high) */) {
-    Struct_141256080_subobject* subobject = self->unkC0;  // src: GUESS (medium) pointer stored at +0xc0
+    Struct_141256080_subobject* subobject = self->subobject;  // src: GUESS (medium) pointer stored at +0xc0
     if (!subobject) return 0;  // no object at +0xc0, so report 0
     return subobject->unk38;
 }

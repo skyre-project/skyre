@@ -23,7 +23,7 @@ namespace {
 struct Struct_140bd9ad0_owner {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int inlineCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xF4];
     unsigned char unk108[0x18];         // 108  src: SHAPE (embedded object: address only)
     unsigned char unk120[0x8];          // 120  src: SHAPE (embedded object: address only)
@@ -35,7 +35,7 @@ namespace {
 // Struct_140bd9ad0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd9ad0_slot {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* graph;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd9ad0_slot) == 0x20, "Struct_140bd9ad0_slot layout");
 }
@@ -43,10 +43,10 @@ static_assert(sizeof(Struct_140bd9ad0_slot) == 0x20, "Struct_140bd9ad0_slot layo
 namespace {
 // Struct_140bd9ad0_heapOwners: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd9ad0_heapOwners {
-    void* unk00;                        // 00
+    void* ownerData;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bd9ad0_heapOwners) == 0x18, "Struct_140bd9ad0_heapOwners layout");
@@ -101,13 +101,13 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
     {
         LockGuard g;
         BSAutoLock_BSSpinLock_ctor(&g.p, &owner->unk120);
-        unsigned inlineCount = owner->unk10;  // src: GUESS (medium)
+        unsigned inlineCount = owner->inlineCount;  // src: GUESS (medium)
         if (inlineCount >= 0x1e) {
             // heap owner array: data at +0, capacity at +8, count at +0x10
             Struct_140bd9ad0_heapOwners* heapOwners = (Struct_140bd9ad0_heapOwners*)&owner->unk108;  // src: GUESS (medium)
-            unsigned cnt = heapOwners->unk10;  // src: GUESS (medium)
+            unsigned cnt = heapOwners->count;  // src: GUESS (medium)
             unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-            char** ownerData = (char**)heapOwners->unk00;  // src: GUESS (medium)
+            char** ownerData = (char**)heapOwners->ownerData;  // src: GUESS (medium)
             for (unsigned k = 0; k < cnt; k++) {  // src: GUESS (high)
                 if ((void*)ownerData[k] == (void*)graph) {
                     foundIdx = k;
@@ -118,12 +118,12 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
                 void* allocFunctor[2];  // src: GUESS (medium)
                 allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocFunctor[1] = heapOwners;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&heapOwners->unk10, allocFunctor,  // src: GUESS (low)
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&heapOwners->count, allocFunctor,  // src: GUESS (low)
                                                                 heapOwners->unk08, 8);  // src: GUESS (medium)
                 allocFunctor[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                 ret = newIdx;
                 if (newIdx != 0xFFFFFFFF) {
-                    ((void**)heapOwners->unk00)[newIdx] = graph;
+                    ((void**)heapOwners->ownerData)[newIdx] = graph;
                     if (graph)
                         _InterlockedIncrement((volatile long*)&graph->_refCount);
                 }
@@ -143,12 +143,12 @@ extern "C" char sub_140bd9ad0(Struct_140bd9ad0_owner* owner /* src: GUESS (low) 
             } else {
                 Struct_140bd9ad0_slot* slot = (Struct_140bd9ad0_slot*)(&((unsigned long long*)owner)[(size_t)inlineCount]);  // src: GUESS (medium)
                 ret = inlineCount + 1;
-                owner->unk10 = inlineCount + 1;
-                Struct_140bd9ad0_oldOwner* oldOwner = (Struct_140bd9ad0_oldOwner*)slot->unk18;  // src: GUESS (medium)
+                owner->inlineCount = inlineCount + 1;
+                Struct_140bd9ad0_oldOwner* oldOwner = (Struct_140bd9ad0_oldOwner*)slot->graph;  // src: GUESS (medium)
                 if (((void*)graph) != oldOwner) {
                     if (graph)
                         _InterlockedIncrement((volatile long*)&graph->_refCount);
-                    slot->unk18 = graph;
+                    slot->graph = graph;
                     if (oldOwner) {
                         long prevRefs = _InterlockedExchangeAdd((volatile long*)&oldOwner->unk08, -1);  // src: GUESS (medium)
                         if (prevRefs == 1)

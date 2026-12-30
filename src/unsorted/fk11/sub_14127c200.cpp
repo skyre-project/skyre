@@ -70,7 +70,7 @@ namespace {
 struct Struct_14127c200_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14127c200_a2) == 0x18, "Struct_14127c200_a2 layout");
@@ -97,7 +97,7 @@ struct Struct_14127c200_req_base {
     unsigned long long unk20;           // 20
     unsigned char unk28;                // 28
     unsigned char _pad_29[0x7];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
     unsigned char unk40[0x8];           // 40
@@ -219,7 +219,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     uint64_t resultHandle = ~0ULL;
 
     Struct_14127c200_g* g = (Struct_14127c200_g*)g_pBSPlatform_BSBethesdaPlatform;
-    if (!g || !g->unk0A || request->unk10 == 0)
+    if (!g || !g->unk0A || request->count == 0)
         return resultHandle;
 
     ReqObj req;
@@ -253,8 +253,8 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
     if (!req_base->unk28)
         req_base->unk28 = 1;
 
-    uint32_t count = request->unk10;
-    req_base->unk30 = count;
+    uint32_t count = request->count;
+    req_base->count = count;
     if (!req_base->unk38)
         req_base->unk38 = 1;
 
@@ -266,7 +266,7 @@ extern "C" uint64_t sub_14127c200(u64 a1, Struct_14127c200_a2* request /* src: G
 
     uint64_t* cur = count ? (uint64_t*)request->unk00 : nullptr;
     while (true) {
-        uint32_t cur_cnt = request->unk10;
+        uint32_t cur_cnt = request->count;
         uint64_t* end_ptr = cur_cnt ? ((uint64_t*)request->unk00 + cur_cnt) : nullptr;
         if (cur == end_ptr)
             break;

@@ -27,7 +27,7 @@ namespace {
 // Struct_14160b470_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14160b470_node {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* subsystem;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160b470_node) == 0x60, "Struct_14160b470_node layout");
 }
@@ -90,7 +90,7 @@ long long TagField::AddTaggedNode(char* str) {
     nodeKey = (unsigned long long)node;
     Vec4 initVec = *(Vec4*)kVec4_0_0_1200_80;  // src: GUESS (low) (default vector copied into node)
     UI_tag_SetRect((UI_tag*)node, &initVec);
-    Struct_14160b470* subsystem = (Struct_14160b470*)node->unk58;  // src: GUESS (low) (sub-object at node+0x58)
+    Struct_14160b470* subsystem = (Struct_14160b470*)node->subsystem;  // src: GUESS (low) (sub-object at node+0x58)
     if (subsystem->unkA8 != *(float*)kFloat_60) {
         Opaque_14160b470_prev* prev = (Opaque_14160b470_prev*)subsystem->unkD8;  // src: GUESS (low) (previously held pointer, freed before reset)
         if (prev)

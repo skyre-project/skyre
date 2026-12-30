@@ -24,7 +24,7 @@ struct Struct_14147a910_a1 {
     unsigned long long unk78;           // 78
     int unk80;                          // 80
     unsigned char _pad_84[0x4];
-    void* unk88;  // 88
+    void* validator;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147a910_a1) == 0x90, "Struct_14147a910_a1 layout");
 }
@@ -123,7 +123,7 @@ extern "C" void sub_14147a910(Struct_14147a910_a1* self /* src: GUESS (medium) *
     if ((uint64_t)(int64_t)cur >= self->unk78) {
         done = true;
     } else {
-        void* validator = self->unk88;
+        void* validator = self->validator;
         if (validator) {
             done = (*(bool (**)(void*, int64_t*))(*(uint64_t*)validator + 0x8))(validator, &received);
         } else {

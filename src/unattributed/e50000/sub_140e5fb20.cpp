@@ -26,8 +26,8 @@ namespace {
 // Struct_140e5fb20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fb20_self {
     Struct_140e5fb20_unk00_el* unk00;   // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 08  src: GUESS (medium)
+    unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5fb20_self) == 0x18, "Struct_140e5fb20_self layout");
 }
@@ -35,8 +35,8 @@ extern "C" void GArrayDataBase_Reserve_5f520(void* self, void* self2, unsigned l
 
 // sub_140e5fb20: resize a 0x20-byte-element vector {data,size,cap}, zero-filling new elements.
 extern "C" void sub_140e5fb20(Struct_140e5fb20_self* self, unsigned long long newSize /* src: GUESS (high) */) {
-    unsigned long long oldSize = self->unk08;  // src: GUESS (medium)
-    unsigned long long cap = self->unk10;  // src: GUESS (medium)
+    unsigned long long oldSize = self->size;  // src: GUESS (medium)
+    unsigned long long cap = self->capacity;  // src: GUESS (medium)
     if (newSize >= oldSize) {
         if (newSize >= cap) {
             unsigned long long grownCap = newSize + (newSize >> 2);  // src: GUESS (medium)
@@ -45,7 +45,7 @@ extern "C" void sub_140e5fb20(Struct_140e5fb20_self* self, unsigned long long ne
     } else if (newSize < (cap >> 1)) {
         GArrayDataBase_Reserve_5f520(self, self, newSize);
     }
-    self->unk08 = newSize;
+    self->size = newSize;
     if (newSize > oldSize) {
         Struct_140e5fb20_elem* elem = (Struct_140e5fb20_elem*)(self->unk00)[oldSize].unk00;  // src: GUESS (medium)
         for (u64 remaining = newSize - oldSize; remaining; --remaining) {  // src: GUESS (high)

@@ -54,7 +54,7 @@ namespace {
 // Struct_14093ed30_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093ed30_target {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int flags;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093ed30_target) == 0xF0, "Struct_14093ed30_target layout");
 }
@@ -355,9 +355,9 @@ void Inventory3DManager::FinishItemLoadTask() {
                 goto cleanup;
             bool wasFlagSet = false;  // src: GUESS (medium)
             if (kind == 0x1F) {
-                unsigned int flags = target->unkEC;  // src: GUESS (medium)
+                unsigned int flags = target->flags;  // src: GUESS (medium)
                 wasFlagSet = ((flags >> 5) & 1) != 0;
-                target->unkEC = flags | 0x20u;
+                target->flags = flags | 0x20u;
                 owner = this->tempRef;
             }
             owner->SetObjectReference((TESBoundObject*)target);
@@ -370,9 +370,9 @@ void Inventory3DManager::FinishItemLoadTask() {
             if (kind == 0x1F) {
                 // restore the flag that was saved before the call
                 if (wasFlagSet)
-                    target->unkEC |= 0x20u;
+                    target->flags |= 0x20u;
                 else
-                    target->unkEC &= ~0x20u;
+                    target->flags &= ~0x20u;
             }
             TESModel* helperObj = (TESModel*)TESObjectREFR_GetTESModel((char*)this->tempRef);  // src: GUESS (low)
             if (helperObj) {

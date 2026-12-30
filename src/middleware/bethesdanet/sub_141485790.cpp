@@ -9,7 +9,7 @@ namespace {
 // Struct_141485790_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141485790_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* socketTask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141485790_a1) == 0x10, "Struct_141485790_a1 layout");
 }
@@ -105,7 +105,7 @@ extern "C" void sub_141485790(Struct_141485790_a1* self /* src: GUESS (medium) *
     StackRecord2 rec(record);
     StackRecord2* volatile pRec = &rec;
     (void)pRec;
-    Struct_141485790_v4* socketTask = (Struct_141485790_v4*)self->unk08;
+    Struct_141485790_v4* socketTask = (Struct_141485790_v4*)self->socketTask;
     if (rec.f18) {
         char* s = rec.sso;
         if (rec.str[2] != rec.str[0]) {

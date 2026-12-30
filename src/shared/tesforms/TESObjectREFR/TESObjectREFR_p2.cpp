@@ -296,8 +296,8 @@ namespace {
 // Struct_1408ed620_vec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408ed620_vec {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posY;                        // 04  src: GUESS (low)
+    float posZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
 };
@@ -317,8 +317,8 @@ namespace {
 // Struct_1402e8520_countData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e8520_countData {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* entries;                        // 08  src: GUESS (low)
+    unsigned int entryCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402e8520_countData) == 0x18, "Struct_1402e8520_countData layout");
@@ -341,12 +341,12 @@ struct Struct_1408ed500_record {
     unsigned char _pad_8[0x30];
     long long unk38;  // 38
     unsigned char _pad_40[0x8];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    float posX;                        // 48  src: GUESS (low)
+    float posY;                        // 4C  src: GUESS (low)
+    float posZ;                        // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
-    char* unk58;                        // 58
-    float unk60;                        // 60
+    char* baseRef;                        // 58  src: GUESS (low)
+    float maxDist;                        // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_1408ed500_record) == 0x68, "Struct_1408ed500_record layout");
@@ -359,9 +359,9 @@ struct Struct_1408ed620_request {
     unsigned char _pad_8[0x30];
     unsigned long long unk38;  // 38
     unsigned char _pad_40[0x8];
-    float unk48;                        // 48
-    float unk4C;                        // 4C
-    float unk50;                        // 50
+    float posX;                        // 48  src: GUESS (low)
+    float posY;                        // 4C  src: GUESS (low)
+    float posZ;                        // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
     unsigned long long unk58;           // 58
     float unk60;                        // 60
@@ -374,7 +374,7 @@ namespace {
 // Struct_140a564c0_believedContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a564c0_believedContainer {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int believedFormID;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     char* unk20;                        // 20
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
@@ -426,7 +426,7 @@ namespace {
 // Struct_1402e6af0_descriptor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e6af0_descriptor {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402e6af0_descriptor) == 0x18, "Struct_1402e6af0_descriptor layout");
 }
@@ -462,7 +462,7 @@ static_assert(sizeof(Struct_1408669a0_lhsRes) == 0x8, "Struct_1408669a0_lhsRes l
 namespace {
 // Struct_140869190_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140869190_holder {
-    void* unk00;  // 00
+    void* handler;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140869190_holder) == 0x8, "Struct_140869190_holder layout");
 }
@@ -494,12 +494,12 @@ namespace {
 // Struct_14086aca0_proj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086aca0_proj {
     unsigned char _pad_0[0x80];
-    unsigned int unk80;                 // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
-    float unk8C;                        // 8C
+    unsigned int flags;                 // 80  src: GUESS (low)
+    float divisor;                        // 84  src: GUESS (low)
+    float projSpeed;                        // 88  src: GUESS (low)
+    float scale;                        // 8C  src: GUESS (low)
     unsigned char _pad_90[0x20];
-    void* unkB0;  // B0
+    void* extraChild;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086aca0_proj) == 0xB8, "Struct_14086aca0_proj layout");
 }
@@ -510,8 +510,8 @@ struct Struct_140a56910_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    int unk14;                          // 14
+    unsigned int appTimer;                 // 10  src: GUESS (low)
+    int handleVal;                          // 14  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
     void* unk20;  // 20
@@ -1479,7 +1479,7 @@ char TESObjectREFR::UpdateInDialogue(char* record__p /* src: GUESS (high) */) {
             char raw[16];
         } handle1;  // src: GUESS (medium) first sound handle
         if (descriptor) {
-            unsigned formId = descriptor->unk14;  // src: GUESS (medium) sound id from descriptor
+            unsigned formId = descriptor->formId;  // src: GUESS (medium) sound id from descriptor
             handle1.h.id = 0xffffffffu;
             handle1.h.flag = 0;
             handle1.h.state = 0;
@@ -1574,9 +1574,9 @@ unsigned int TESObjectREFR::GetInventoryItemCount(char globalSlot /* src: GUESS 
         // known as InventoryChanges::GetCount
         return child->GetCount(slotByte, true);
     } else {
-        unsigned int entryCount = countData->unk10;  // src: GUESS (medium)
+        unsigned int entryCount = countData->entryCount;  // src: GUESS (medium)
         unsigned int sumB = 0;  // src: GUESS (low)
-        int** entries = (int**)countData->unk08;  // src: GUESS (medium)
+        int** entries = (int**)countData->entries;  // src: GUESS (medium)
         unsigned int tail = 0;  // src: GUESS (low)
         unsigned int pairedCount = 0;  // src: GUESS (low)
         if (entryCount >= 2) {
@@ -2396,7 +2396,7 @@ float TESObjectREFR::UpdateHeadingTowardTarget(float dt /* src: GUESS (medium) *
         return step * sign + curAngle;
     }
     Struct_140869190_holder* holder = (Struct_140869190_holder*)Actor_QMovementControllerNPC((char*)self);  // src: GUESS (medium)
-    char* handler = (char*)holder->unk00;  // src: GUESS (medium)
+    char* handler = (char*)holder->handler;  // src: GUESS (medium)
     if (handler) {
         handler = (char*)((IMovementControllerRegisterInterface*)handler)->GetInterface_3((void*)IMovementQueryPathFollowing_TypeString);
     }
@@ -2506,24 +2506,24 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
             if ((char)target->formType != 0x2A)
                 break;
             proj = (Struct_14086aca0_proj*)target->data_110.projectile;
-            projSpeed = sub_14041fba0(((Struct_14086aca0_form*)form)->unk170) * proj->unk88;
+            projSpeed = sub_14041fba0(((Struct_14086aca0_form*)form)->unk170) * proj->projSpeed;
         have_proj:
             if (!proj)
                 break;
             {
-                float scale = proj->unk8C;  // src: GUESS (low)
-                unsigned flags = proj->unk80;
+                float scale = proj->scale;  // src: GUESS (low)
+                unsigned flags = proj->flags;
                 if (!(flags & 1) && (flags & 0x7F0000) != 0x80000) {
                     float divisor;  // src: GUESS (low)
                     if (flags & 0x20000) {
                         divisor = 1.0f;
                     } else {
-                        divisor = proj->unk84;
+                        divisor = proj->divisor;
                         if (!(divisor > 0.0f))
                             goto store18;
                     }
                     if (projSpeed == 0.0f)
-                        projSpeed = proj->unk88;
+                        projSpeed = proj->projSpeed;
                     scale = (projSpeed * projSpeed) / (CombatUtilities_fWorldGravity * divisor);
                 }
             store18:
@@ -2532,7 +2532,7 @@ void TESObjectREFR::CalculateItemRanges(char* form /* src: GUESS (medium) */, fl
                 if (!(clamped < fCombatMaximumProjectileRange))
                     clamped = fCombatMaximumProjectileRange;
                 *outClamp = clamped;
-                BGSExplosion* extraChild = (BGSExplosion*)proj->unkB0;  // src: GUESS (low)
+                BGSExplosion* extraChild = (BGSExplosion*)proj->extraChild;  // src: GUESS (low)
                 if (clamped > fCombatRangedDistance) {
                     float m = *outFloor;
                     *outFloor = m > fCombatRangedMinimumRange ? m : fCombatRangedMinimumRange;
@@ -2584,11 +2584,11 @@ CombatPathT* TESObjectREFR::Create(int* pos /* src: GUESS (medium) */, float max
         if (record) {
             ((CombatPath*)record)->Construct(self);  // src: GUESS (low)
             record->unk38 = 0;
-            record->unk48 = posX;
-            record->unk4C = posY;
-            record->unk50 = posZ;
-            record->unk58 = (char*)baseRef;
-            record->unk60 = maxDist;
+            record->posX = posX;
+            record->posY = posY;
+            record->posZ = posZ;
+            record->baseRef = (char*)baseRef;
+            record->maxDist = maxDist;
             // vtable pointer for the request class
             record->unk00 = CombatPathT_CombatPathRequestStraightPath_CombatPathDestinationLocation_vftable;
         } else {
@@ -2612,8 +2612,8 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
     unsigned outBuf[6];  // scratch output for sub_1402f0b70 (src: GUESS (low))
     Struct_1408ed620_vec* vec = (Struct_1408ed620_vec*)this->GetWorldLocation(outBuf);  // position vector (src: GUESS (low))
     float posX = *(float*)vec;  // src: GUESS (medium)
-    float posY = vec->unk04;  // src: GUESS (medium)
-    float posZ = vec->unk08;  // src: GUESS (medium)
+    float posY = vec->posY;  // src: GUESS (medium)
+    float posZ = vec->posZ;  // src: GUESS (medium)
     unsigned long long extra = vec->unk10;  // src: GUESS (low)
     if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));  // one-time init of the memory manager
@@ -2621,9 +2621,9 @@ char* TESObjectREFR::Create_1408ed620(Opaque_1408ed620_dest* dest /* src: GUESS 
     if (request) {
         ((CombatPath*)request)->Construct((Actor*)this);  // src: GUESS (low)
         request->unk38 = 0;
-        request->unk48 = posX;
-        request->unk4C = posY;
-        request->unk50 = posZ;
+        request->posX = posX;
+        request->posY = posY;
+        request->posZ = posZ;
         request->unk58 = extra;
         request->unk60 = kFloat_Neg1_copy2;
         request->unk00 = CombatPathT_CombatPathRequestRotatePath_CombatPathDestinationLocation_vftable;  // vtable of the request type
@@ -2711,7 +2711,7 @@ void TESObjectREFR::RemoveFromContainer(TESObjectREFR* self /* src: GUESS (mediu
     believedRef = ((long long (*)(char* a))TESObjectREFR_GetInventoryChanges)((char*)believedSlot[0]);
     if (!believedRef || !InventoryChanges_RemoveReference((long long**)believedRef, self, (long long)this, 0)) {
         if ((self->formFlags & 0x20) != 0) {
-            believedFormID = believedContainer->unk14;
+            believedFormID = believedContainer->believedFormID;
             believedName = ((TESForm*)believedContainer)->GetFormEditorID();
             crt_sprintf_s_18990(message, 0x400u, "failed to find in believed container '%s' (%08X).", believedName, believedFormID);
             SkyrimScript_LogFormError(self, message, (BSScript__Internal__VirtualMachine*)vmObj, extraArg, 1);
@@ -2879,7 +2879,7 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
             functor->unk08 = 0;
             functor->unk0C = handle;
             functor->unk00 = SkyrimScript_EnableFunctor_vftable;
-            functor->unk14 = handleVal;
+            functor->handleVal = handleVal;
             functor->unk18 = 0;
             functor->unk20 = extra;
             if (extra)
@@ -2888,8 +2888,8 @@ char TESObjectREFR::Enable(char enable /* src: GUESS (medium) */, char notify /*
                 functor->unk18 |= 1u;
             if (notify)
                 functor->unk18 |= 2u;
-            functor->unk10 = (appTimer);
-            SkyrimScript_SetOrAddKeyValue(functor->unk14, 1);
+            functor->appTimer = (appTimer);
+            SkyrimScript_SetOrAddKeyValue(functor->handleVal, 1);
         } else {
             refHolder[2] = 0;
         }

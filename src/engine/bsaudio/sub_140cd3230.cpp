@@ -7,7 +7,7 @@ namespace {
 struct Struct_140cd3230_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd3230_node) == 0x18, "Struct_140cd3230_node layout");
 }
@@ -20,7 +20,7 @@ struct Struct_140cd3230_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0xC0];
-    unsigned long long unkE0;  // E0
+    unsigned long long buckets;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd3230_self) == 0xE8, "Struct_140cd3230_self layout");
 }
@@ -31,10 +31,10 @@ extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: 
     u64 result = 0;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);  // hash of the key (CRC32Calculator::SizeOf64 per known names)
-    Struct_140cd3230_node* buckets = (Struct_140cd3230_node*)self->unkE0;  // src: GUESS (medium)
+    Struct_140cd3230_node* buckets = (Struct_140cd3230_node*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_140cd3230_node* node = &buckets[hash & (unsigned long long)(self->good - 1)];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             // walk the chain; a match ends the loop with its value, reaching the sentinel ends it with 0
             bool found = false;
             do {
@@ -42,7 +42,7 @@ extern "C" unsigned long long sub_140cd3230(Struct_140cd3230_self* self /* src: 
                     result = node->unk08;  // src: GUESS (low)
                     found = true;
                 } else {
-                    node = (Struct_140cd3230_node*)node->unk10;
+                    node = (Struct_140cd3230_node*)node->next;
                 }
             } while (!found && node != (Struct_140cd3230_node*)self->unk18);
         }

@@ -13,7 +13,7 @@ struct Struct_14045d070_self {
     unsigned char _pad_10[0x8];
     void* sentinel;  // 18
     unsigned char _pad_20[0x1800];
-    void* unk1820;  // 1820
+    void* entries;  // 1820  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045d070_self) == 0x1828, "Struct_14045d070_self layout");
 }
@@ -42,7 +42,7 @@ extern "C" u64 sub_14045d070(Struct_14045d070_self* self /* src: GUESS (high) */
     unsigned long long result = 0;
     unsigned int hash;
     BSCRC32_CRC_8Bytes(&hash, *keyPtr);
-    const Entry14045d070* entries = (const Entry14045d070*)self->unk1820;
+    const Entry14045d070* entries = (const Entry14045d070*)self->entries;
     if (entries) {
         const Entry14045d070* entry = &entries[hash & (self->capacity - 1)];
         if (entry->next) {

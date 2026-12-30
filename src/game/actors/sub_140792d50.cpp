@@ -24,7 +24,7 @@ namespace {
 // Struct_140792d50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140792d50_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x608];
@@ -38,7 +38,7 @@ extern "C" void sub_140792d50(Struct_140792d50_self* self /* src: GUESS (high) *
     try {
         Struct_140792d50_entry* entry = (Struct_140792d50_entry*)self->unk618;  // src: GUESS (medium) entry array base
         if (entry) {
-            int count = self->unk04;  // src: GUESS (medium) live entry count
+            int count = self->count;  // src: GUESS (medium) live entry count
             if (count) {
                 do {
                     --count;
@@ -49,11 +49,11 @@ extern "C" void sub_140792d50(Struct_140792d50_self* self /* src: GUESS (high) *
                     ++entry;
                 } while (count);
             }
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk618 = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_14105c8b0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c8b0_record {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short overrideIndex;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_14105c8b0_record) == 0x10, "Struct_14105c8b0_record layout");
@@ -28,7 +28,7 @@ extern "C" unsigned long DAT_14325a844;
 
 extern "C" long long sub_14105c8b0(Struct_14105c8b0_record* record /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */) {
     try {
-        unsigned int overrideIndex = record->unk08;  // src: GUESS (medium) word at +8 is the override index
+        unsigned int overrideIndex = record->overrideIndex;  // src: GUESS (medium) word at +8 is the override index
         hkMemoryRouter* tlsData = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread context from TLS slot
         hkMemoryAllocator* handler = tlsData->heap;  // src: GUESS (medium) object stored at context +0x58
         if ((unsigned short)overrideIndex != 0xFFFF)  // 0xFFFF means no override

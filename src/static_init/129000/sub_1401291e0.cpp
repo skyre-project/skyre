@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1401291e0_v10) == 0x28, "Struct_1401291e0_v10 layout
 namespace {
 // Struct_1401291e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401291e0_a2 {
-    void* unk00;                        // 00
+    void* lowerNode;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401291e0_a2) == 0x10, "Struct_1401291e0_a2 layout");
@@ -77,11 +77,11 @@ LABEL_10:
         unk00 = keyPtr;
         mapNode = (Struct_1401291e0_v10*)std_Tree_Buynode_29370(object, header, (long long**)&unk00);
         std_Tree_Emplace_hint(object, (Node**)&unk00, (Node*)lowerNode, (unsigned long long*)&mapNode->unk20, (Node*)mapNode);
-        outSlot->unk00 = unk00;
+        outSlot->lowerNode = unk00;
         *(char*)&outSlot->unk08 = 1;
         return outSlot;
     } else {
-        outSlot->unk00 = (char*)lowerNode;
+        outSlot->lowerNode = (char*)lowerNode;
         *(char*)&outSlot->unk08 = 0;
         return outSlot;
     }

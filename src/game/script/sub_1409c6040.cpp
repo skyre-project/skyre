@@ -18,7 +18,7 @@ namespace {
 // Struct_1409c6040_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c6040_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c6040_prevNode) == 0x18, "Struct_1409c6040_prevNode layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned char sub_1409c6040(clib::BSTScatterTable* self, unsigned int
             result = 1;
             if ((char*)nextNode == (char*)self->sentinel) {
                 if (prevNode)
-                    prevNode->unk10 = (char*)self->sentinel;
+                    prevNode->sentinel = (char*)self->sentinel;
                 *link = 0;
             } else {
                 *link = 0;

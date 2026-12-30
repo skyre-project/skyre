@@ -33,7 +33,7 @@ namespace {
 struct Struct_14132e580_query {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14132e580_query) == 0x18, "Struct_14132e580_query layout");
@@ -149,7 +149,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
     (void)a1;
 
     long long result = -1;
-    if (query->unk10 != 0) {
+    if (query->count != 0) {
         ReqBuffer req_buf;  // src: GUESS (medium)
         bnet_Mods_SearchParams_ctor(&req_buf);
         bnet_Mods_SearchParams_SetDefaults((char*)&req_buf);
@@ -179,7 +179,7 @@ extern "C" long long sub_14132e580(s64 a1, Struct_14132e580_query* query /* src:
         content_vec.cap = 0;
         content_vec.size = 0;
 
-        unsigned int count = query->unk10;
+        unsigned int count = query->count;
         if (count != 0) {
             char** it = (char**)query->unk00;
             char** end = it + count;

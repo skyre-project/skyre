@@ -8,7 +8,7 @@
 namespace {
 // Struct_140a88ca0_commentsBefore: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a88ca0_commentsBefore {
-    char* unk00;  // 00
+    char* cstr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -19,7 +19,7 @@ namespace {
 // Struct_140a88ca0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a88ca0_root {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char rootType;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a88ca0_root) == 0x9, "Struct_140a88ca0_root layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_140a88ca0_self {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long nodesSize;           // 20  src: GUESS (medium)
     unsigned long long errors_proxy;           // 28
     unsigned char _pad_30[0x40];
     void* begin;                        // 70
@@ -39,7 +39,7 @@ struct Struct_140a88ca0_self {
     unsigned long long lastValueEnd;           // 88
     unsigned long long lastValue;           // 90
     unsigned char commentsBefore[0x10];          // 98  src: SHAPE (embedded object: address only)
-    unsigned long long unkA8;           // A8
+    unsigned long long length;           // A8  src: GUESS (low)
     unsigned char _pad_B0[0x8];
     unsigned char unkB8;                // B8
     unsigned char unkB9;                // B9
@@ -112,11 +112,11 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
     std_string_assign_0d1b0((long long*)commentsBefore, &str_Empty_19, 0);
     std_deque_Json_Reader_ErrorInfo_Tidy(&self->errors_proxy);
 
-    uint64_t nodesSize = self->unk20;
+    uint64_t nodesSize = self->nodesSize;
     if (nodesSize != 0) {
         do {
             --nodesSize;
-            self->unk20 = nodesSize;
+            self->nodesSize = nodesSize;
             if (nodesSize == 0) {
                 self->unk18 = 0;
             }
@@ -138,18 +138,18 @@ extern "C" bool sub_140a88ca0(Struct_140a88ca0_self* self, const char* beginDoc,
     }
 
     if (self->collectComments) {
-        uint64_t len = self->unkA8;
+        uint64_t len = self->length;
         if (len != 0) {
             char* cstr = (char*)commentsBefore;
             if (commentsBefore->unk18 >= 0x10) {
-                cstr = commentsBefore->unk00;
+                cstr = commentsBefore->cstr;
             }
             Json_Value_setComment((char*)root, cstr, len, 2);
         }
     }
 
     if (self->unkB9) {
-        uint8_t rootType = root->unk08;
+        uint8_t rootType = root->rootType;
         if ((uint8_t)(rootType - 6) > 1u) {
             token.type = 13;
             token.start = beginDoc;

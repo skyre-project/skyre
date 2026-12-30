@@ -13,7 +13,7 @@
 namespace {
 // Struct_140ac63a0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac63a0_e {
-    void* unk00;                        // 00
+    void* parseType;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -88,7 +88,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac63a0(hkTrackerCachedHashMapLayoutHandle
     Struct_140ac63a0_e* e = &((Struct_140ac63a0_e*)trackerTypeLayout->members.data)[(long long)idx];
     trackerTypeLayout->members.size = idx + 1;
     e->unk10 = "m_elem";
-    e->unk00 = parseType;
+    e->parseType = parseType;
     e->unk08 = 0x80000;
     e->unk18 = 0;
     return trackerTypeLayout;

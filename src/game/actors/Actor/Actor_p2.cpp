@@ -572,7 +572,7 @@ namespace {
 // Struct_14068e150_v18: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14068e150_v18 {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* headingProc;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14068e150_v18) == 0x100, "Struct_14068e150_v18 layout");
 }
@@ -657,7 +657,7 @@ namespace {
 // Struct_14069a5a0_p40: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14069a5a0_p40 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* race;  // 158  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14069a5a0_p40) == 0x160, "Struct_14069a5a0_p40 layout");
 }
@@ -666,7 +666,7 @@ namespace {
 // Struct_1406b0340_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b0340_actor {
     unsigned char _pad_0[0xC0];
-    char* unkC0;  // C0
+    char* processState;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b0340_actor) == 0xC8, "Struct_1406b0340_actor layout");
 }
@@ -696,7 +696,7 @@ namespace {
 // Struct_140689370_a49: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140689370_a49 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140689370_a49) == 0x30, "Struct_140689370_a49 layout");
 }
@@ -705,7 +705,7 @@ namespace {
 // Struct_140689370_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140689370_r14 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* proxyController;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140689370_r14) == 0x18, "Struct_140689370_r14 layout");
 }
@@ -780,7 +780,7 @@ struct Struct_14069a5a0_a1 {
     unsigned char unk88[0x30];          // 88  src: SHAPE (embedded object: address only)
     unsigned char unkB8[0x8];           // B8  src: SHAPE (embedded object: address only)
     char* unkC0;                        // C0
-    unsigned int unkC8;                 // C8
+    unsigned int actorFlags;                 // C8  src: GUESS (low)
     unsigned int unkCC;                 // CC
     unsigned char _pad_D0[0xD8];
     unsigned char magicCasters[0x20];         // 1A8  src: SHAPE (embedded object: address only)
@@ -1028,7 +1028,7 @@ struct Struct_1406b1ab0_node {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int index;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1406b1ab0_node) == 0xB8, "Struct_1406b1ab0_node layout");
@@ -3083,7 +3083,7 @@ L394:
         Struct_140689370_p* p = (Struct_140689370_p*)&body->unk20;
         if (p->unk28 == 1 && ((char*)p + (long long)(signed char)p->unk20) != 0) {
             Struct_140689370_r14* rigidBody = (Struct_140689370_r14*)((Struct_140689370_rec*)rec)->unk340;
-            Struct_140689370_r12* proxyController = (Struct_140689370_r12*)rigidBody->unk10;
+            Struct_140689370_r12* proxyController = (Struct_140689370_r12*)rigidBody->proxyController;
             if (proxyController && proxyController->unk28 == 0) {
                 Struct_140689370_a* a = (Struct_140689370_a*)((char* (*)(char*))vf_140689370(rigidBody, SlotOf(bhkRigidBody, GetWorld1)))((char*)rigidBody);  // class: GUESS (confidence: medium) (read, not recorded)
                 Opaque_140689370_rcx0* rcx0 = (Opaque_140689370_rcx0*)(a ? a->unk430 : 0);
@@ -3100,15 +3100,15 @@ L394:
                 hkpCharacterRigidBody_setListener((char*)proxyController, (char*)((Struct_140689370_rec*)rec)->unk330);
                 if (rbx2 && rbx2->unk430) bhkWorld_UnlockForWrite(rbx2->unk430);
                 {
-                    Struct_140689370_res* res = (Struct_140689370_res*)((rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0);
+                    Struct_140689370_res* res = (Struct_140689370_res*)((rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0);
                     Struct_140689370_a* h = res->unk10;
                     *(char**)&vecBuf[0] = (char*)h;
                     *(int*)&vecBuf[2] = 1;
                     if (h && h->unk430) bhkWorld_LockForWrite(h->unk430);
-                    hkpRigidBody* rigidEntity = (hkpRigidBody*)((rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0);
+                    hkpRigidBody* rigidEntity = (hkpRigidBody*)((rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0);
                     rigidEntity->Activate();
                     ((void (*)(char*, void*))vf_140689370(&rigidEntity->motion, SlotOf(hkpMaxSizeMotion, setLinearVelocity)))((char*)&rigidEntity->motion, kVec4_Zero_copy2);
-                    char* bodyEntity = (rigidBody->unk10) ? hkpCharacterRigidBody_getRigidBody(rigidBody->unk10) : 0;
+                    char* bodyEntity = (rigidBody->proxyController) ? hkpCharacterRigidBody_getRigidBody(rigidBody->proxyController) : 0;
                     hkpEntity_Activate(bodyEntity);
                     ((void (*)(char*, void*))(*(const hkpMotion_vtbl**)&((Struct_140403a50_unk08*)bodyEntity)->unk150)->setAngularVelocity)((char*)&((hkpEntity*)bodyEntity)->motion, kVec4_Zero_copy2);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (h && h->unk430) bhkWorld_UnlockForWrite(h->unk430);
@@ -3126,7 +3126,7 @@ L394:
             Struct_140689370_a48* referencedObj = (Struct_140689370_a48*)r8p->referencedObject;
             Struct_140689370_a49* objData = (Struct_140689370_a49*)(referencedObj ? (char*)&referencedObj->unk20 : 0);
             unsigned filterInfo = 0;
-            if (referencedObj && objData) filterInfo = objData->unk2C;
+            if (referencedObj && objData) filterInfo = objData->filterInfo;
             if ((filterInfo & 0x7f) == 0x1e && ((filterInfo >> 0xf) & 1)) bhkWorldObject_SetCollisionFilter(r8p, filterInfo & 0xffff7fffu);
         }
         goto L5b1;
@@ -3942,11 +3942,11 @@ void Actor::UpdateSoundCallBack() {
                 if (headingRefObj) {
                     Struct_14068e150_v18* headingActor = (Struct_14068e150_v18*)((headingRefObj->unk1A == 0x3E) ? (char*)headingRefObj : nullptr);
                     if (headingActor) {
-                        Opaque_14068e150_v19* headingProc = (Opaque_14068e150_v19*)headingActor->unkF8;
+                        Opaque_14068e150_v19* headingProc = (Opaque_14068e150_v19*)headingActor->headingProc;
                         if (headingProc && (char*)headingActor != (char*)g_pPlayer) {
                             unsigned int clearedHandle = (BSUntypedPointerHandle_16_10_hNull);
                             sub_1406f6b80((char*)headingProc, (char*)&clearedHandle);
-                            AIProcess_ClearActionHeadtrackTarget(headingActor->unkF8, 1);
+                            AIProcess_ClearActionHeadtrackTarget(headingActor->headingProc, 1);
                         }
                     }
                 }
@@ -4958,7 +4958,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             }
         }
 
-        if ((actorRef->unkC8 & 0x3C000) == 0x1C000) {
+        if ((actorRef->actorFlags & 0x3C000) == 0x1C000) {
             char* p = (char*)self_->currentProcess;
             uint32_t flg = self_->boolFlags;
             if (p && ((flg >> 8) & 1)) {
@@ -4998,7 +4998,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         self_->boolFlags |= 0x10000000;
     }
 
-    if (!((pSaveLoadGame->globalFlags >> 1) & 1) && (actorRef->unkC8 & 0x1E00000) == 0x800000) {
+    if (!((pSaveLoadGame->globalFlags >> 1) & 1) && (actorRef->actorFlags & 0x1E00000) == 0x800000) {
         ((Actor*)actorRef)->SetLifeState(2);
     }
 
@@ -5008,7 +5008,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     bool needsAnimCleanup = false;  // src: GUESS (low)
     if (!((loadBuffer->changeFlags >> 2) & 1)) {
-        if (self_->IsDead(true) || (actorRef->unkC8 & 0x1E00000) == 0x200000) {
+        if (self_->IsDead(true) || (actorRef->actorFlags & 0x1E00000) == 0x200000) {
             needsAnimCleanup = true;
         }
     }
@@ -5101,7 +5101,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             Actor_UpdateHavokTransforms((Actor*)actorRef);
         }
 
-        if ((actorRef->unkC8 & 0xF0000000u) >= 0x90000000u) {
+        if ((actorRef->actorFlags & 0xF0000000u) >= 0x90000000u) {
             char* vtbl = actorRef->unk00;
             Struct_1401944d0* arg = (Struct_1401944d0*)((TESObjectREFR*)actorRef)->GetBiped2();
             (*(void (**)(char*, void*))(vtbl + 0x668))((char*)actorRef, arg);
@@ -5146,9 +5146,9 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
             char inRagdollState = ((Actor*)actorRef)->ShouldBeRagdolled();  // src: GUESS (medium)
             bool doAdd = false;
             bool passWorld = true;
-            uint32_t bodyFlags = actorRef->unkC8 & 0x3C000;  // src: GUESS (low)
+            uint32_t bodyFlags = actorRef->actorFlags & 0x3C000;  // src: GUESS (low)
 
-            if (bodyFlags || ((actorRef->unkCC >> 4) & 1) || (actorRef->unkC8 & 0xE000000) == 0xC000000) {
+            if (bodyFlags || ((actorRef->unkCC >> 4) & 1) || (actorRef->actorFlags & 0xE000000) == 0xC000000) {
                 passWorld = true;
                 doAdd = true;
             } else if (raceFlag) {
@@ -5256,7 +5256,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
 
     self_->UpdateAlpha();
 
-    uint32_t actorFlags = actorRef->unkC8;
+    uint32_t actorFlags = actorRef->actorFlags;
     if ((actorFlags & 0x3C000) == 0x1C000 || (actorFlags & 0x1E00000) == 0x600000 || self_->IsDead(false)) {
         BSFaceGenAnimationData* fg = self_->GetFaceGenAnimationData();
         if (fg) {
@@ -5296,7 +5296,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
         }
     } else if (self_->currentProcess) {
         if (!Actor_IsOnHorse((Actor*)actorRef)) {
-            uint32_t f = actorRef->unkC8;
+            uint32_t f = actorRef->actorFlags;
             if ((f & 0x3C000) != 0 && ((f & 0x3C000) == 0xC000 || (f & 0x3C000) == 0x1C000)) {
                 if (self_->currentProcess->GetCurrentFurnitureMarkerID_1407253c0() == 0xFFFFFFFF) {
                     ((Actor*)actorRef)->StopInteractingQuick(1);
@@ -5315,7 +5315,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     self_->ApplyPerksFromBase();
     Struct_14069a5a0_p40* baseObject = (Struct_14069a5a0_p40*)self_->data.objectReference;
     if (baseObject) {
-        *(char**)&self_->race = baseObject->unk158;
+        *(char**)&self_->race = baseObject->race;
     }
 
     if (((ActorValueOwner*)&actorRef->unkB8)->GetActorValue(0x36) > 0.0f) {
@@ -5325,7 +5325,7 @@ void Actor::FinishLoadGame(BGSLoadFormBuffer* a2__p) {
     sub_1406c5860(self_);
 
     if (!((pSaveLoadGame->globalFlags >> 1) & 1) && !self_->loadedData) {
-        actorRef->unkC8 &= 0xFFFFFFFu;
+        actorRef->actorFlags &= 0xFFFFFFFu;
         (*(void (**)(char*, int))(actorRef->unkC0 + 0xA8))((char*)&actorRef->unkC0, 0);
         self_->boolFlags &= ~0x4000u;
     }
@@ -5490,14 +5490,14 @@ bool Actor::InitializeAnimationGraphVariables(char** graphHandle /* src: GUESS (
     FixedStrings* footIkVar = FixedStrings_GetSingleton();
     BShkbAnimationGraph_SetGraphVariableBool_d3040(*graphHandle, (long long*)&footIkVar->bHumanoidFootIKEnable, b);
 
-    Opaque_1406b0340_c0* processState = (Opaque_1406b0340_c0*)actor->unkC0;
+    Opaque_1406b0340_c0* processState = (Opaque_1406b0340_c0*)actor->processState;
     if (processState) {
         unsigned long long leftHandForm = AIProcess_GetEquippedLeftHand((char*)processState);
         int leftTypeId = (short)BGSEquipType_GetEquipTypeID((char*)leftHandForm);
         FixedStrings* leftTypeVar = FixedStrings_GetSingleton();
         BShkbAnimationGraph_SetGraphVariableInt_d31d0(*graphHandle, (long long*)&leftTypeVar->iLeftHandType, leftTypeId);
 
-        unsigned long long rightHandForm = AIProcess_GetEquippedRightHand(actor->unkC0);
+        unsigned long long rightHandForm = AIProcess_GetEquippedRightHand(actor->processState);
         int rightTypeId = (short)BGSEquipType_GetEquipTypeID((char*)rightHandForm);
         FixedStrings* rightTypeVar = FixedStrings_GetSingleton();
         BShkbAnimationGraph_SetGraphVariableInt_d31d0(*graphHandle, (long long*)&rightTypeVar->iRightHandType, rightTypeId);
@@ -5600,7 +5600,7 @@ long long Actor::ProcessEvent(float* transform /* src: GUESS (medium) */) {
         core1_tlsAllocTag = 0x3a;
         {
             LockGuard_1406b1ab0 guard((volatile unsigned long*)&node->unkA0);
-            unsigned idx = node->unkB0;
+            unsigned idx = node->index;
             if (idx < node->unk50) {
                 char* entries = (node->unk40 >= 0) ? (char*)node->unk48 : (char*)&node->unk48;  // src: GUESS (low)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)((char**)entries)[(unsigned long long)idx];  // src: GUESS (low)

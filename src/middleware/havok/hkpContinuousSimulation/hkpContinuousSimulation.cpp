@@ -70,7 +70,7 @@ namespace {
 // Struct_1410d63d0_world: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_world {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int numBytes;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d63d0_world) == 0x6C, "Struct_1410d63d0_world layout");
 }
@@ -79,7 +79,7 @@ namespace {
 // Struct_1410d63d0_curTimer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_curTimer {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -90,7 +90,7 @@ namespace {
 // Struct_1410d63d0_curTimerEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d63d0_curTimerEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -241,7 +241,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     Map* table = (Map*)a5__p;
     int64_t count = entityCount;
     Struct_1410d63d0_world* world = (Struct_1410d63d0_world*)((Struct_1410d63d0_a2*)(*entities))->unk130;
-    uint32_t numBytes = world->unk68;
+    uint32_t numBytes = world->numBytes;
     char* bitfield;
     if (numBytes) {
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -271,7 +271,7 @@ void hkpContinuousSimulation::collideEntitiesOfOneIslandNarrowPhaseContinuous_to
     if ((uint64_t)curTimer < (unsigned long long)(void*)tlsTimer->collidable[0]) {
         curTimer->unk00 = (void*)str_TtNarrowPhaseTOI;
         uint64_t tsc = __rdtsc();
-        curTimer->unk08 = (uint32_t)tsc;
+        curTimer->tsc = (uint32_t)tsc;
         *(unsigned long long*)(void**)&tlsTimer->contactMgr = (uint64_t)&curTimer->unk10;
     }
 
@@ -351,7 +351,7 @@ done:
     if ((uint64_t)curTimerEnd < (unsigned long long)(void*)tlsTimerEnd->collidable[0]) {
         curTimerEnd->unk00 = (void*)str_Et;
         uint64_t tsc = __rdtsc();
-        curTimerEnd->unk08 = (uint32_t)tsc;
+        curTimerEnd->tsc = (uint32_t)tsc;
         *(unsigned long long*)(void**)&tlsTimerEnd->contactMgr = (uint64_t)&curTimerEnd->unk10;
     }
 

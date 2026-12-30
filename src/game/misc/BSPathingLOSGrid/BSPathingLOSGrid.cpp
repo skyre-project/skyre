@@ -57,7 +57,7 @@ struct Struct_141201a60_arr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141201a60_arr) == 0x14, "Struct_141201a60_arr layout");
 }
@@ -79,11 +79,11 @@ namespace {
 // Struct_1412014f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412014f0_entry {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char anyOutOfRange;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* buffer;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* unk28;                        // 28
     unsigned int unk30;                 // 30
@@ -212,7 +212,7 @@ struct Struct_141201910_self {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int limit;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141201910_self) == 0x20, "Struct_141201910_self layout");
@@ -348,23 +348,23 @@ char BSPathingLOSGrid::SetLOSMapFromSeenTriangles(void** keyHolder /* src: GUESS
             if (BSNavmeshInfo_GetNavMesh((char*)entry->unk28, &g.p)) {
                 Struct_1412014f0* table = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)g.p, entry->unk30);  // src: GUESS (medium)
                 if (table) {
-                    unsigned int count = entry->unk20;  // src: GUESS (medium)
+                    unsigned int count = entry->count;  // src: GUESS (medium)
                     if (count) {
                         unsigned int n = table->unk10;  // src: GUESS (medium)
                         if (count < n)
-                            n = entry->unk20;
+                            n = entry->count;
                         if (n) {
                             unsigned long long idx = 0;  // src: GUESS (medium)
                             u64 remaining = n;  // src: GUESS (medium)
                             do {
-                                *(unsigned char*)(((unsigned short*)table->unk00)[idx] + lookup) = *(unsigned char*)(idx + (char*)entry->unk10);
+                                *(unsigned char*)(((unsigned short*)table->unk00)[idx] + lookup) = *(unsigned char*)(idx + (char*)entry->buffer);
                                 ++idx;
                                 --remaining;
                             } while (remaining);
                         }
                     } else {
                         unsigned int j = 0;  // src: GUESS (medium)
-                        if (entry->unk08) {
+                        if (entry->anyOutOfRange) {
                             if (table->unk10) {
                                 do {
                                     *(unsigned char*)(((unsigned short*)table->unk00)[(unsigned long long)j] + lookup) = 3;
@@ -400,32 +400,32 @@ char BSPathingLOSGrid::SetSeenTrianglesFromLOSMap(void** ctx /* src: GUESS (low)
             if (BSNavmeshInfo_GetNavMesh((char*)record->unk28, &ref.p)) {
                 Struct_1412014f0* indexTable = BSNavmesh_GetTrianglesForGridCell((BSNavmesh*)ref.p, record->unk30);  // src: GUESS (medium)
                 if (indexTable) {
-                    if (record->unk10)
-                        record->unk20 = 0;
-                    BSTArray_char_BSTArrayHeapAllocator_SetSize(&record->unk10, indexTable->unk10);
-                    record->unk08 = 1;
+                    if (record->buffer)
+                        record->count = 0;
+                    BSTArray_char_BSTArrayHeapAllocator_SetSize(&record->buffer, indexTable->unk10);
+                    record->anyOutOfRange = 1;
                     unsigned j = 0;  // src: GUESS (medium)
                     unsigned char anyOutOfRange = 0;  // src: GUESS (low)
                     if (!indexTable->unk10)
                         goto LABEL_23;
-                    char* buf = (char*)record->unk10;  // src: GUESS (medium)
+                    char* buf = (char*)record->buffer;  // src: GUESS (medium)
                     do {
                         unsigned short idx = ((unsigned short*)indexTable->unk00)[j];  // src: GUESS (medium)
                         ((unsigned char*)buf)[j] = sourceBytes[idx];
-                        buf = (char*)record->unk10;
+                        buf = (char*)record->buffer;
                         if ((unsigned char)(((unsigned char*)buf)[j] - 1) <= 0x7D) {
-                            anyOutOfRange = record->unk08;
+                            anyOutOfRange = record->anyOutOfRange;
                         } else {
-                            record->unk08 = 0;
+                            record->anyOutOfRange = 0;
                             anyOutOfRange = 0;
                         }
                         ++j;
                     } while (j < indexTable->unk10);
                     if (anyOutOfRange) {
                     LABEL_23:
-                        if (record->unk10) {
-                            BSTArrayHeapAllocator_Deallocate(&record->unk10);
-                            record->unk20 = 0;
+                        if (record->buffer) {
+                            BSTArrayHeapAllocator_Deallocate(&record->buffer);
+                            record->count = 0;
                         }
                     }
                 }
@@ -500,14 +500,14 @@ long long BSPathingLOSGrid::Read(char* loadGame /* src: GUESS (medium) */) {
     ((BSPathingStreamRead*)loadGame)->DoRead_4((void*)&readCount);
     unsigned copy = readCount;
     unsigned unk10 = readCount;
-    unsigned oldCount = arr->unk10;
+    unsigned oldCount = arr->count;
     unsigned unk08 = arr->unk08;
     bool store = true;
     if (readCount != 0 && readCount != oldCount && readCount > unk08) {
         store = unk08 ? BSTArrayHeapAllocator_Reallocate((void**)arr, readCount, oldCount, 0, 0, 8)
                       : BSTArrayHeapAllocator_Allocate((void**)arr, readCount, 8);
     }
-    if (store) arr->unk10 = unk10;
+    if (store) arr->count = unk10;
     copy = readCount;
     unsigned index = 0;
     if (copy) {
@@ -616,7 +616,7 @@ unsigned char BSPathingLOSGrid::SetLocationSeen(Struct_141201910* ref /* src: GU
         arr.cap = 0;
         ((char* (*)(void* a))BSTArrayBase_ctor)(&arr.n);
         BSNavmesh_GetGridIndicesForTriangle(resolved, ref->triangle, &arr);
-        unsigned int limit = self->unk18;  // src: GUESS (medium) index bound
+        unsigned int limit = self->limit;  // src: GUESS (medium) index bound
         if (arr.n) {
             u64 off = 0;  // src: GUESS (high) byte offset into arr.data
             u64 cnt = arr.n;  // src: GUESS (high) loop counter

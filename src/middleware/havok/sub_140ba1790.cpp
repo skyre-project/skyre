@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140ba1790_v11) == 0x34, "Struct_140ba1790_v11 layout
 namespace {
 // Struct_140ba1790_a4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ba1790_a4 {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long arrBase;                    // 00  src: GUESS (low)
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140ba1790_a4) == 0x10, "Struct_140ba1790_a4 layout");
@@ -51,7 +51,7 @@ extern "C" float DAT_141b5be60;
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" char sub_140ba1790(float maxT /* src: GUESS (low) */, __m128* dirIn /* src: GUESS (low) */, int rowIdx /* src: GUESS (low) */, Struct_140ba1790_a4* arr /* src: GUESS (low) */) {
     long long rowOff = (long long)rowIdx << 6;
-    char* base = (char*)arr->unk00;
+    char* base = (char*)arr->arrBase;
     __m128 dotVec = _mm_mul_ps(*(__m128*)(base + rowOff), *dirIn);
     __m128 s1 = _mm_shuffle_ps(dotVec, dotVec, 0x55);
     __m128 s2 = _mm_add_ss(s1, dotVec);
@@ -60,14 +60,14 @@ extern "C" char sub_140ba1790(float maxT /* src: GUESS (low) */, __m128* dirIn /
     float dotVal = vt;
     if (dotVal <= kFloat_0p01_copy3 || dotVal >= maxT)
         return 0;
-    if (arr->unk08 == (arr->unk0C & 0x3FFFFFFF))
+    if (arr->index == (arr->unk0C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 0x40);
-    long long arrBase = arr->unk00;
+    long long arrBase = arr->arrBase;
     __m128 invDir = _mm_xor_ps(_mm_set_ss(dotVal), kMask_AllS_copy3);
     invDir = _mm_shuffle_ps(invDir, invDir, 0);
-    int idx = arr->unk08;
-    arr->unk08 = idx + 1;
-    Struct_140ba1790_v11* outRow = (Struct_140ba1790_v11*)(arr->unk00 + ((long long)idx << 6));
+    int idx = arr->index;
+    arr->index = idx + 1;
+    Struct_140ba1790_v11* outRow = (Struct_140ba1790_v11*)(arr->arrBase + ((long long)idx << 6));
     __m128 rowVal = *(__m128*)(arrBase + rowOff);
     *(__m128*)outRow = rowVal;
     (*(__m128*)&outRow->unk10) = *(__m128*)&((Struct_140ba1790_v9*)((char*)arrBase + rowOff))->unk10[0];

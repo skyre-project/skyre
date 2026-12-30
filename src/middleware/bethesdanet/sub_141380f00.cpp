@@ -32,7 +32,7 @@ namespace {
 // Struct_141380f00_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141380f00_v19 {
     unsigned char _pad_0[0xD9D0];
-    void* unkD9D0;  // D9D0
+    void* sessionText;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
     void* unkD9E0;  // D9E0
     unsigned char _pad_D9E8[0x8];
@@ -147,7 +147,7 @@ extern "C" void* sub_141380f00(
             int platformIndex = sub_1412f6190(resolvedPlatform);
             bnet_Telemetry_WideToJsonText(rbx, str_platformId, platformIndex);
             Struct_141380f00_v19* sessionContext = (Struct_141380f00_v19*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
-            void* sessionText = sessionContext->unkD9D0;
+            void* sessionText = sessionContext->sessionText;
             if (sessionContext->unkD9E0 == sessionText) {
                 sessionText = &sessionContext->unkD9F0;
             }

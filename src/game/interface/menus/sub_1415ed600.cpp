@@ -8,7 +8,7 @@ namespace {
 // Struct_1415ed600_page: the page; src: SHAPE (unk<offset>, no class identity)
 struct Struct_1415ed600_page {
     unsigned char _pad_0[0x31C];
-    unsigned int unk31C;                // 31C  how many banners it waits for
+    unsigned int count;                // 31C  how many banners it waits for  src: GUESS (low)
     unsigned int unk320;                // 320  how many have come
     bool unk324;                        // 324  it is done
     unsigned char _pad_325[0x1B];
@@ -25,9 +25,9 @@ extern "C" void sub_1415ed600(Struct_1415ed600_page* page /* src: GUESS (high) *
         return;
 
     const unsigned int count = (unsigned int)(banners->items.last - banners->items.first);  // src: GUESS (high)
-    page->unk31C = count;
+    page->count = count;
     if (count == 0)
         page->unk324 = true;
     else
-        page->unk31C = count > kMostBanners ? kMostBanners : count;
+        page->count = count > kMostBanners ? kMostBanners : count;
 }

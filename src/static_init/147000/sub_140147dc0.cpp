@@ -10,7 +10,7 @@ struct Struct_140147dc0_a1 {
     unsigned char _pad_0[0x110];
     void* unk110;                       // 110
     char* unk118;                       // 118
-    unsigned int unk120;                // 120
+    unsigned int count;                // 120  src: GUESS (low)
     unsigned char _pad_124[0x4];
     void* unk128;                       // 128
 };
@@ -40,7 +40,7 @@ extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* mapTable /* src: GUES
     unsigned char bp = mapTable->unk110 != 0;
     if (mapTable->unk110) {
         unsigned idx = 0;
-        unsigned n = mapTable->unk120;
+        unsigned n = mapTable->count;
         void** node = nullptr;
         if (n) {
             while (1) {
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_140147dc0(Struct_140147dc0_a1* mapTable /* src: GUES
                     node = (void**)node[0];
                 } else {
                     unsigned j = (*(unsigned(**)(void*, void*))(mapTable->unk118 + 8))((char*)&mapTable->unk118, node[1]) + 1;
-                    unsigned cnt = mapTable->unk120;
+                    unsigned cnt = mapTable->count;
                     if (j >= cnt) {
                         node = nullptr;
                     } else {

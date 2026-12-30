@@ -8,7 +8,7 @@ namespace {
 struct Struct_140462430_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140462430_entry) == 0x18, "Struct_140462430_entry layout");
 }
@@ -27,10 +27,10 @@ extern "C" long long sub_140462430(void) {
         unsigned long long bucketIndex = (unsigned long long)keyHash & (unsigned long long)(self->unk0C - 1);  // src: GUESS (medium) index into buckets
         result = 3 * bucketIndex;
         Struct_140462430_entry* entry = (Struct_140462430_entry*)(bucketTable + 0x18 * bucketIndex);  // src: GUESS (medium) first node of bucket, 0x18-byte stride
-        if (entry->unk10) {
+        if (entry->next) {
             result = BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName;
             while (entry->unk00 != BGSProcedureTyped_kProcedureDialogueParamTypes_ProcedureTypeName) {
-                entry = (Struct_140462430_entry*)entry->unk10;
+                entry = (Struct_140462430_entry*)entry->next;
                 if ((char*)entry == (char*)self->unk18)
                     return result;
             }

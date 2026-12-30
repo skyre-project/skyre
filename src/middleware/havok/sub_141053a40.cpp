@@ -54,7 +54,7 @@ namespace {
 struct Struct_141053a40_it {
     char* unk00;  // 00
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* mine;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141053a40_it) == 0x20, "Struct_141053a40_it layout");
 }
@@ -201,7 +201,7 @@ extern "C" void sub_141053a40(NiExtraData* self, bool flag) {
             if ((char*)pos == end) break;
             char* obj = it->unk00;
             (*(void (**)(char*, int))(*(char**)obj + 0x128))(obj, 0);
-            if (it->unk00 == (char*)self) mine = it->unk18;
+            if (it->unk00 == (char*)self) mine = it->mine;
             it = (Struct_141053a40_it*)&pos->unk20;
             Struct_141054cc0* nextp = (Struct_141054cc0*)&page->unk400;
             pos = (Struct_141053a40_pos*)it;

@@ -7,9 +7,9 @@ namespace {
 // Struct_1409a51a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409a51a0_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409a51a0_a1) == 0x20, "Struct_1409a51a0_a1 layout");
@@ -81,16 +81,16 @@ struct FunctorScope {
 extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* itemSource /* src: GUESS (low) */, void* a2, void* a3, void* sortKeyArg /* src: GUESS (low) */) {
     TempArray arr;
     unsigned i = 0;
-    unsigned count = itemSource->unk18;
+    unsigned count = itemSource->count;
     if (count > 0) {
         int mask = 0x221D;
         do {
-            void** items = (void**)itemSource->unk08;
+            void** items = (void**)itemSource->items;
             void* item = items[i];
             if (item) {
                 unsigned type = (*(unsigned (**)(void*))(*(uintptr_t*)item + 0x298))(item);
                 if (type <= 0xD && _bittest((const long*)&mask, type)) {
-                    void** items2 = (void**)itemSource->unk08;
+                    void** items2 = (void**)itemSource->items;
                     unsigned found = 0xFFFFFFFF;
                     unsigned j = 0;
                     unsigned sz = arr.size;
@@ -123,7 +123,7 @@ extern "C" void* sub_1409a51a0(Struct_1409a51a0_a1* itemSource /* src: GUESS (lo
             }
         next_iter:
             ++i;
-        } while (i < itemSource->unk18);
+        } while (i < itemSource->count);
     }
 
     unsigned sz = arr.size;

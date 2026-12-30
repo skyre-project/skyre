@@ -33,7 +33,7 @@ namespace {
 // Struct_140d7a660_buckets: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a660_buckets {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long bucketMask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a660_buckets) == 0x10, "Struct_140d7a660_buckets layout");
 }
@@ -64,7 +64,7 @@ extern "C" void sub_140d7a660(u64* map /* src: GUESS (medium) */, unsigned long 
     unsigned long long newCapacity;  // src: GUESS (medium)
     Struct_140d7a660_buckets* table = (Struct_140d7a660_buckets*)(*map);  // src: GUESS (medium)
     if (table) {
-        unsigned long long bucketMask = table->unk08;  // src: GUESS (medium)
+        unsigned long long bucketMask = table->bucketMask;  // src: GUESS (medium)
         // grow only when the load factor check fails
         if (5ULL * table->unk00 <= 4 * bucketMask + 4)
             goto L6;

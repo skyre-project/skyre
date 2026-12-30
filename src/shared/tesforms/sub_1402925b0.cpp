@@ -48,7 +48,7 @@ namespace {
 struct Struct_1402925b0_v14 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_1402925b0_v14* unk10;  // 10
+    Struct_1402925b0_v14* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402925b0_v14) == 0x18, "Struct_1402925b0_v14 layout");
 }
@@ -59,7 +59,7 @@ struct Struct_1402925b0_v16 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402925b0_v16) == 0x18, "Struct_1402925b0_v16 layout");
 }
@@ -212,9 +212,9 @@ extern "C" void sub_1402925b0(Struct_140291f50* object /* src: GUESS (low) */, i
     char* unkF0 = (char*)object->unkF0;
     if (unkF0) {
         Struct_1402925b0_v14* unkD4 = &((Struct_1402925b0_v14*)unkF0)[(hash & (object->unkD4 - 1))];
-        if (unkD4->unk10 != nullptr) {
+        if (unkD4->next != nullptr) {
             while (unkD4->unk00 != gridKey) {
-                unkD4 = unkD4->unk10;
+                unkD4 = unkD4->next;
                 if ((char*)unkD4 == (char*)object->unkE0)
                     goto LABEL_9;
             }
@@ -228,7 +228,7 @@ LABEL_9:
     char* unk88 = (char*)object->unk88;
     if (unk88) {
         Struct_1402925b0_v16* unk6C = &((Struct_1402925b0_v16*)unk88)[(attachedHash & (object->unk6C - 1))];
-        for (bool i = (unk6C->unk10 == nullptr); !i; i = ((char*)unk6C == (char*)object->unk78)) {
+        for (bool i = (unk6C->next == nullptr); !i; i = ((char*)unk6C == (char*)object->unk78)) {
             if (unk6C->unk00 == gridKey) {
                 unsigned int* unk08 = (unsigned int*)unk6C->unk08;
                 if (unk08) {
@@ -300,7 +300,7 @@ LABEL_9:
                 }
                 break;
             }
-            unk6C = (Struct_1402925b0_v16*)unk6C->unk10;
+            unk6C = (Struct_1402925b0_v16*)unk6C->next;
         }
     }
 }

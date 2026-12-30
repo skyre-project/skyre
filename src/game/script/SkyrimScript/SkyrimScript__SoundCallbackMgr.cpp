@@ -191,7 +191,7 @@ struct Struct_1409cd610_s {
     unsigned char _pad_8[0x4];
     unsigned char unk0C;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409cd610_buf* unk10;        // 10
+    Struct_1409cd610_buf* buffer;        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
 };
@@ -465,10 +465,10 @@ bool SkyrimScript__SoundCallbackMgr::SaveGame(Stream* stream) {
     }
 
     int err;
-    if (s->unk18 && s->unk10) {
+    if (s->unk18 && s->buffer) {
         err = BSStorage_PrepareStreamBuffer(stream, 4);
         if (!err) {
-            Struct_1409cd610_buf* buf = s->unk10;
+            Struct_1409cd610_buf* buf = s->buffer;
             *(unsigned int*)buf->unk10 = count;
             *(char**)&buf->unk10 += 4;
         }

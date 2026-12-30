@@ -119,7 +119,7 @@ namespace {
 struct Struct_1403df6e0_entry {
     Struct_1403df6e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x20];
-    Struct_1403df6e0_tlsSlot* unk28;  // 28
+    Struct_1403df6e0_tlsSlot* tlsSlot;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
     unsigned long unk34;  // 34
 };
@@ -150,7 +150,7 @@ namespace {
 struct Struct_1403df6e0_tlsSlot {
     unsigned int unk00;                    // 00
     unsigned int unk04;                    // 04
-    Struct_1403df6e0_slotTable_el* unk08;  // 08
+    Struct_1403df6e0_slotTable_el* slotTable;  // 08  src: GUESS (low)
     long unk10;                            // 10
 };
 static_assert(sizeof(Struct_1403df6e0_tlsSlot) == 0x18, "Struct_1403df6e0_tlsSlot layout");
@@ -304,7 +304,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
     Struct_1403df6e0_entry* entry = (Struct_1403df6e0_entry*)((void**)((Struct_IOManager_unkE0*)mgr)->unk08)[bucket];  // src: GUESS (medium) (table entry for bucket)
     Struct_1403df6e0_guardObj* guardState = 0;  // src: GUESS (medium) (output of BSAutoLock)
     BSAutoLock_BSSpinLock_ctor((void**)&guardState, &entry->unk34);
-    Struct_1403df6e0_tlsSlot* tlsSlot = entry->unk28;  // src: GUESS (medium) (per-thread slot descriptor)
+    Struct_1403df6e0_tlsSlot* tlsSlot = entry->tlsSlot;  // src: GUESS (medium) (per-thread slot descriptor)
     void* threadValue = TlsGetValue(tlsSlot->unk04);  // src: GUESS (high) (TLS slot read)
     if (!threadValue) {
         threadValue = 0;
@@ -312,7 +312,7 @@ long long QueuedPromoteQuestTask::Finish_1403df6e0() {
         if (slotIndex < tlsSlot->unk00) {
             threadValue = ((void* (*)(void*, unsigned int))(*(const SynchronizedPriorityQueue_vtbl**)entry)->AllocateInterface)(entry, slotIndex);
             size_t slotOffset = (size_t)slotIndex * 2;  // src: GUESS (medium) (pair index into table)
-            Struct_1403df6e0_slotTable_el* slotTable = tlsSlot->unk08;  // src: GUESS (medium) (per-thread cache table)
+            Struct_1403df6e0_slotTable_el* slotTable = tlsSlot->slotTable;  // src: GUESS (medium) (per-thread cache table)
             ((void**)slotTable)[slotOffset + 1] = threadValue;
             slotTable[slotOffset].unk00 = GetCurrentThreadId();
             TlsSetValue(tlsSlot->unk04, threadValue);

@@ -48,7 +48,7 @@ struct Struct_140500470_b {
     float unk5C;                        // 5C
     float unk60;                        // 60
     unsigned char _pad_64[0xB0];
-    unsigned char unk114;  // 114
+    unsigned char hover;  // 114  src: GUESS (low)
     unsigned char _pad_115[0x3];
     float unk118;                       // 118
     float unk11C;                       // 11C
@@ -483,7 +483,7 @@ extern "C" void sub_140500470(void** builder, Opaque_140500470_outPoints* outPoi
                 PushPoint(out, P);
             } else {
                 Struct_140500470_b* b = (Struct_140500470_b*)*builder;
-                hover = b->unk114;
+                hover = b->hover;
                 probe3 = b->unk120;
                 maxSpeed = Max(maxSpeed * 0.75f, step);
                 maxTurn = step / maxSpeed * turnRate;

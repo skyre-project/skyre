@@ -31,7 +31,7 @@ namespace {
 // Struct_14111cb00_pb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14111cb00_pb {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float angle;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14111cb00_pb) == 0xC, "Struct_14111cb00_pb layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_14111cb00(Struct_14111b210* tolerances /* src: GUESS (medium
             key = pr->hi;
         Struct_14111cb00_pa* pa = (Struct_14111cb00_pa*)slotA->p;
         Struct_14111cb00_pb* pb = (Struct_14111cb00_pb*)slotB->p;
-        float angle = pb->unk08;
+        float angle = pb->angle;
         if (fabsf(pa->unk08 - angle) < tolerances->unk0C) {
             struct Vec {
                 void* data;

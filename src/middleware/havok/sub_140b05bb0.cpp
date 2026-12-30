@@ -50,7 +50,7 @@ struct Struct_140b05bb0_v13 {
     unsigned char _pad_0[0x28];
     void* unk28;  // 28
     unsigned char _pad_30[0x28];
-    void* unk58;  // 58
+    void* attacheeContext;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05bb0_v13) == 0x60, "Struct_140b05bb0_v13 layout");
 }
@@ -107,7 +107,7 @@ extern "C" long long sub_140b05bb0(hkbAttachmentModifier* self, Struct_140b05bb0
         }
         Struct_140b05bb0_v13* attachment = (Struct_140b05bb0_v13*)self->attachment;
         char* unkB8 = hostCtx->behavior->eventIDMap;
-        char* attacheeContext = (char*)attachment->unk58;
+        char* attacheeContext = (char*)attachment->attacheeContext;
         if (self->sendToAttacheeOnDetach.id != -1 && attacheeContext) {
             NotifyKey k;
             k.id = self->sendToAttacheeOnDetach.id;

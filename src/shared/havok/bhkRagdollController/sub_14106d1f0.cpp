@@ -13,9 +13,9 @@ struct Struct_14106d1f0_self {
     int unk308;  // 308
     unsigned char _pad_30C[0x4];
     long long unk310;                   // 310
-    long long unk318;                   // 318
+    long long scaled;                   // 318  src: GUESS (low)
     unsigned char _pad_320[0x10];
-    float unk330;  // 330
+    float scale;  // 330  src: GUESS (low)
     unsigned char _pad_334[0x46];
     char unk37A;                        // 37A
     unsigned char unk37B;               // 37B
@@ -34,10 +34,10 @@ extern "C" char sub_14106d1f0(Struct_14106d1f0_self* self /* src: GUESS (high) *
     self->unk37B = (unsigned char)active;
     if (active) {
         if (!wasActive) {
-            float scale = self->unk330;  // src: GUESS (low)
+            float scale = self->scale;  // src: GUESS (low)
             self->unk310 = BSPrecisionTimer_GetTimer();
             s64 scaled = (long long)(BSPrecisionTimer_fFrequencyMS * scale);  // src: GUESS (low) [retyped scaled -> s64: GUESS (confidence: low), read off the code]
-            self->unk318 = scaled;
+            self->scaled = scaled;
             return (char)scaled;
         }
         return 1;
@@ -45,7 +45,7 @@ extern "C" char sub_14106d1f0(Struct_14106d1f0_self* self /* src: GUESS (high) *
         char result = 0;  // src: GUESS (medium)
         if (wasActive) {
             result = bhkRagdollController_ResetConstraintMotors(self->unk50);
-            self->unk318 = 0;
+            self->scaled = 0;
         }
         self->unk308 = -1;
         return result;

@@ -27,7 +27,7 @@ namespace {
 // Struct_1412bde20_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bde20_a2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bde20_a2) == 0x40, "Struct_1412bde20_a2 layout");
 }
@@ -50,7 +50,7 @@ extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */,
         typedef unsigned long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        char* unk38 = callbackOwner->unk38;
+        char* unk38 = callbackOwner->function;
         if (unk38)
             copy = (*(unsigned long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         Pair o;
@@ -65,10 +65,10 @@ extern "C" unsigned long long sub_1412bde20(char* object /* src: GUESS (low) */,
             }
         }
     }
-    char* function = callbackOwner->unk38;
+    char* function = callbackOwner->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackOwner);
-        callbackOwner->unk38 = 0;
+        callbackOwner->function = 0;
     }
     return unk58;
 }

@@ -13,7 +13,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_1403deaf0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403deaf0_list {
-    char* unk00;                        // 00
+    char* ctrl;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -113,7 +113,7 @@ extern "C" unsigned sub_1403deaf0(ConditionEvalContext* self /* src: GUESS (high
                             f.p = (char*)list;
                             unsigned slot = BSTArrayBase_AddUninitialized(&list->unk10, &f,  // src: GUESS (low)
                                                                           list->unk08, 4);  // src: GUESS (low)
-                            ctrl = list->unk00;
+                            ctrl = list->ctrl;
                             ((unsigned*)ctrl)[(size_t)slot] = *value;
                         }
                     }

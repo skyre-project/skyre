@@ -52,7 +52,7 @@ struct Struct_140b7b6e0_entity {
     unsigned char _pad_0[0x100];
     char* unk100;                       // 100
     unsigned short unk108;              // 108
-    unsigned short unk10A;              // 10A
+    unsigned short conCapFlags;              // 10A  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140b7b6e0_entity) == 0x110, "Struct_140b7b6e0_entity layout");
@@ -97,7 +97,7 @@ extern "C" void sub_140b7b6e0(hkpSimulationIsland* self, hkStatisticsCollector* 
         collector->vfptr->addObject(collector, "Entity", entity, 0);
         collector->vfptr->pushDir(collector, "Constraints");
 
-        uint16_t conCapFlags = entity->unk10A;
+        uint16_t conCapFlags = entity->conCapFlags;
         if ((conCapFlags & 0x8000) == 0 || collector->m_includeChildObjects != 0) {
             collector->vfptr->addChunk(
                 collector,

@@ -51,7 +51,7 @@ struct Struct_140ffb260_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ffb260_arr) == 0x18, "Struct_140ffb260_arr layout");
@@ -145,7 +145,7 @@ namespace {
 // Struct_140ffba30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ffba30_node {
     unsigned char _pad_0[0x78];
-    unsigned int unk78;  // 78
+    unsigned int scale;  // 78  src: GUESS (medium)
     unsigned char _pad_7C[0x78];
     char unkF4;  // F4
     unsigned char _pad_F5[0x3];
@@ -251,14 +251,14 @@ char BSMasterParticleSystem::LinkObject_140ffb260(NiStream* kStream /* name src:
     if ((unsigned)tmp) {
         Struct_140ffb260_arr* arr = (Struct_140ffb260_arr*)&this->particles;  // src: GUESS (medium) BSTArray at 0x140
         unsigned long long offset = 0;  // src: GUESS (medium) byte offset into array storage
-        unsigned oldCount = arr->unk10;  // src: GUESS (medium) current element count
+        unsigned oldCount = arr->count;  // src: GUESS (medium) current element count
         // grow storage only when the requested count is larger than capacity
         if ((unsigned)tmp == oldCount ||
             (tmp = arr->unk08, (unsigned)count <= (unsigned)tmp) ||
             ((unsigned)tmp ? (tmp = BSTArrayHeapAllocator_Reallocate((void**)arr, count, oldCount, 0, 0, 8))
                            : (tmp = BSTArrayHeapAllocator_Allocate((void**)arr, count, 8)),
              (char)tmp)) {
-            arr->unk10 = count;
+            arr->count = count;
         }
         if (count) {
             do {
@@ -504,7 +504,7 @@ unsigned long long BSMasterParticleSystem::EmitParticles(NiPSysVolumeEmitter* ta
             Struct_140ffba30_node* node = (Struct_140ffba30_node*)*(char**)((char*)this->emitterObjs.data + byteOffset);  // src: GUESS (medium)
             if (node && !(node->unkF4 & 1)) {
                 ((void (*)(char*, char*))(*(NiPSysVolumeEmitter_vtbl**)target)->SetEmitterObj)((char*)target, (char*)node);
-                *(unsigned int*)&target->scale = node->unk78;
+                *(unsigned int*)&target->scale = node->scale;
                 retVal = ((unsigned long long (*)(char*, float, unsigned, void*))(*(NiPSysVolumeEmitter_vtbl**)target)->EmitParticles)((char*)target, timeStep, arg4, extra);
             }
             byteOffset += 8;

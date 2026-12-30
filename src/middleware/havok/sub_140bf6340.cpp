@@ -11,7 +11,7 @@ struct Struct_140bf6340_a1 {
     unsigned char _pad_0[0x38];
     void* unk38;  // 38
     unsigned char _pad_40[0x78];
-    void* unkB8;  // B8
+    void* ref;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf6340_a1) == 0xC0, "Struct_140bf6340_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" void sub_140bf6340(Struct_140bf6340_a1* self /* src: GUESS (high) */, void* mapper /* src: GUESS (medium) */) {
-    RefObj* oldRef = (RefObj*)self->unkB8;
+    RefObj* oldRef = (RefObj*)self->ref;
     if (oldRef)
         hkReferencedObject_RemoveReference(oldRef);
     if (mapper) {
@@ -31,8 +31,8 @@ extern "C" void sub_140bf6340(Struct_140bf6340_a1* self /* src: GUESS (high) */,
         hkMemoryAllocator* obj = value->heap;
         hkaDefaultAnimationControlMapperData* mapperData = (hkaDefaultAnimationControlMapperData*)obj->blockAlloc(0x48);
         mapperData->memSizeAndFlags = 0x48;
-        self->unkB8 = hkaDefaultAnimationControlMapperData_ctor(mapperData, mapper, self->unk38);
+        self->ref = hkaDefaultAnimationControlMapperData_ctor(mapperData, mapper, self->unk38);
     } else {
-        self->unkB8 = 0;
+        self->ref = 0;
     }
 }

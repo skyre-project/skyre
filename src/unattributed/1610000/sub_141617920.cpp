@@ -28,7 +28,7 @@ namespace {
 // Struct_141617920_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141617920_item {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* nameField;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141617920_item) == 0x68, "Struct_141617920_item layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_141617920_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617920_entry {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* items;                        // 38  src: GUESS (low)
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
     int unk50;  // 50
@@ -59,10 +59,10 @@ namespace {
 struct Struct_141617920_self {
     unsigned char _pad_0[0x68];
     void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* vecAEnd;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
     unsigned char unk80[0x8];           // 80
-    void* unk88;                        // 88
+    void* vecBEnd;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141617920_self) == 0x90, "Struct_141617920_self layout");
 }
@@ -102,7 +102,7 @@ struct StrHolder {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_141617920(Struct_141617920_self* self) {
     Struct_141617920_vecA* vecA = (Struct_141617920_vecA*)&self->unk68;  // src: GUESS (medium)
-    char* vecAEnd = (char*)self->unk70;  // src: GUESS (medium)
+    char* vecAEnd = (char*)self->vecAEnd;  // src: GUESS (medium)
     char* cur = (char*)self->unk68;  // src: GUESS (medium)
     if (cur != vecAEnd) {
         do {
@@ -114,7 +114,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
     vecA->unk08 = cur;
 
     Struct_141617920_vecA* vecB = (Struct_141617920_vecA*)&self->unk80;  // src: GUESS (medium)
-    char* vecBEnd = (char*)self->unk88;  // src: GUESS (medium)
+    char* vecBEnd = (char*)self->vecBEnd;  // src: GUESS (medium)
     char* curB = (char*)vecB->unk00;  // src: GUESS (medium)
     if (curB != vecBEnd) {
         do {
@@ -146,7 +146,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
         }
     }
 
-    Struct_141617920_items* items = (Struct_141617920_items*)entry->unk38;  // src: GUESS (medium)
+    Struct_141617920_items* items = (Struct_141617920_items*)entry->items;  // src: GUESS (medium)
     if ((uintptr_t)entry->unk40 - (uintptr_t)items < 8) {
         SendMarketplaceEvent(0x44u);  // no item present: report error code 0x44
     } else {
@@ -154,7 +154,7 @@ extern "C" void sub_141617920(Struct_141617920_self* self) {
         StrHolder h;  // src: GUESS (medium)
         h.p = 0;
         h.n = 0;
-        char* nameField = (char*)item->unk60;  // src: GUESS (medium)
+        char* nameField = (char*)item->nameField;  // src: GUESS (medium)
         const char* nameSrc = nameField ? (const char*)nameField : (const char*)str_Empty_19;  // src: GUESS (medium)
         BSString_Set_0d710(&h, nameSrc, 0);
         const char* name = h.p;  // src: GUESS (medium)

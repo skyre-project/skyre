@@ -18,7 +18,7 @@ namespace {
 // Struct_140db9bc0_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db9bc0_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     Struct_140db9bc0_unk20* unk20;  // 20
     unsigned char _pad_28[0x48];
@@ -50,8 +50,8 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
             unsigned int unk10;
             if (listenerList) {
                 if ((*(int (**)(char*))(object->unk20)->unk10)((char*)&object->unk20) == 7) {
-                    unk10 = (object->unk10 + 1) & 0x8fffffffu;
-                    object->unk10 = unk10;
+                    unk10 = (object->refCount + 1) & 0x8fffffffu;
+                    object->refCount = unk10;
                     int start = object->unk78 - 1;
                     long long lastIndex = start;
                     if (start >= 0) {
@@ -63,14 +63,14 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
                             }
                             --start;
                             if (--lastIndex < 0) {
-                                unk10 = object->unk10;
+                                unk10 = object->refCount;
                                 goto LABEL_11;
                             }
                         }
                         GASArrayObject_RemoveElements((char*)object, start, 1);
-                        unsigned int refCount = object->unk10;
+                        unsigned int refCount = object->refCount;
                         if (refCount & 0x3ffffff) {
-                            object->unk10 = refCount - 1;
+                            object->refCount = refCount - 1;
                             GRefCountBaseGC_323_ReleaseInternal((char*)object);
                         }
                         result = 1;
@@ -78,7 +78,7 @@ extern "C" char sub_140db9bc0(GASEnvironment* environment, GASEnvironment* pthis
                     }
                 LABEL_11:
                     if (unk10 & 0x3ffffff) {
-                        object->unk10 = unk10 - 1;
+                        object->refCount = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)object);
                     }
                 }

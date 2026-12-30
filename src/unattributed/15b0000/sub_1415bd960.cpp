@@ -19,7 +19,7 @@ namespace {
 struct Struct_1415bd960_source {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bd960_source) == 0x10, "Struct_1415bd960_source layout");
 }
@@ -30,7 +30,7 @@ extern "C" char DAT_141b58020[];
 
 extern "C" void sub_1415bd960(Struct_1415bd960_self* self /* src: GUESS (medium) */, Struct_1415bd960_source* source /* src: GUESS (low) */) {
     self->unk90 = source->unk00;
-    char* srcName = (char*)source->unk08;  // src: GUESS (medium)
+    char* srcName = (char*)source->name;  // src: GUESS (medium)
     const char* text = srcName ? srcName : str_Empty_19;  // src: GUESS (medium)
     try {
         BSString_Set_0d710(&self->unk98, text, 0);

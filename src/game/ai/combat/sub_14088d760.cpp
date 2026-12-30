@@ -63,7 +63,7 @@ struct Struct_14088d760_ctx2 {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* actor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088d760_ctx2) == 0xD8, "Struct_14088d760_ctx2 layout");
 }
@@ -124,7 +124,7 @@ extern "C" void sub_14088d760() {
     Actor* actor;  // src: GUESS (medium) [retyped actor -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handle;  // src: GUESS (medium)
     if (ctx->unkC8 != 0) {
-        actor = (Actor*)ctx->unkD0;
+        actor = (Actor*)ctx->actor;
         handle = 0;
     } else {
         handle = ctx->unk28;

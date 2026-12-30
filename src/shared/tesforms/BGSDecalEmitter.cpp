@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140200bb0_shape) == 0x18, "Struct_140200bb0_shape la
 namespace {
 // Struct_140200bb0_col: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200bb0_col {
-    void* unk00;  // 00
+    void* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x24];
     unsigned int unk2C;  // 2C
 };
@@ -113,7 +113,7 @@ struct Struct_140200bb0_hit {
     unsigned char _pad_C[0x4];
     float unk10;  // 10
     unsigned char _pad_14[0x3C];
-    void* unk50;  // 50
+    void* col;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140200bb0_hit) == 0x58, "Struct_140200bb0_hit layout");
 }
@@ -197,7 +197,7 @@ struct Opaque_140200b00_refObj;
 namespace {
 // Struct_140200b00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140200b00_self {
-    int unk00;                          // 00
+    int flags;                          // 00  src: GUESS (low)
     char unk04;                         // 04
     unsigned char _pad_5[0x3];
     void* unk08;                        // 08
@@ -276,13 +276,13 @@ void BGSDecalEmitter::Update() {
     bool placed = false;  // src: GUESS (medium) (request consumed flag)
     for (long long off = 0, i = 0; i < coll.size; ++i, off += 0x60) {  // retail: bound folded to 0, never runs
         Struct_140200bb0_hit* hit = (Struct_140200bb0_hit*)(coll.data + off);  // src: GUESS (medium) (current hit record)
-        Struct_140200bb0_col* col = (Struct_140200bb0_col*)hit->unk50;  // src: GUESS (medium) (hit collidable)
+        Struct_140200bb0_col* col = (Struct_140200bb0_col*)hit->col;  // src: GUESS (medium) (hit collidable)
         if (!col)
             continue;
         for (long long k = 0; k < 8; ++k)  // shape-key depth (unused)
             if (*(int*)((char*)((Struct_140200bb0_hit_2*)hit)->unk20 + k * 4) == -1)
                 break;
-        Struct_140200bb0_shape* shape = (Struct_140200bb0_shape*)col->unk00;  // src: GUESS (low) (collision shape)
+        Struct_140200bb0_shape* shape = (Struct_140200bb0_shape*)col->shape;  // src: GUESS (low) (collision shape)
         if (!shape || !shape->unk10)
             continue;
         char* tex = ((Struct_140200bb0_req*)this)->decalImpactData ? ((Struct_140200bb0_req*)this)->decalImpactData->unk60 : 0;  // src: GUESS (medium) (decal texture)
@@ -409,7 +409,7 @@ void* BGSDecalEmitter::Construct_140200b00(void* refObj__p, void* owner__p, int 
             self->unk10 = refObj;
         }
         self->unk08 = owner;
-        self->unk00 = flags;
+        self->flags = flags;
         self->unk04 = 0;
         return self;  // src: GUESS (low)
     } catch (...) {

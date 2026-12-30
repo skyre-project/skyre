@@ -11,7 +11,7 @@ struct Struct_140ea6580_p {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* dev;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ea6580_p) == 0x18, "Struct_140ea6580_p layout");
 }
@@ -51,7 +51,7 @@ extern "C" long long sub_140ea6580(int deviceId /* src: GUESS (medium) */, char*
         if ((__int64)p >= (__int64)g_PadDeviceThreads)
             return 0x8001002D;
     }
-    void* dev = p->unk10;
+    void* dev = p->dev;
     if (!dev)
         return 0x8001002D;
 

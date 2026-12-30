@@ -40,7 +40,7 @@ namespace {
 // Struct_14020f6e0_inner_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020f6e0_inner_node {
     unsigned char _pad_0[0x3FC];
-    unsigned int unk3FC;  // 3FC
+    unsigned int index;  // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020f6e0_inner_node) == 0x400, "Struct_14020f6e0_inner_node layout");
 }
@@ -51,7 +51,7 @@ struct Struct_14020f6e0_path {
     long long unk00;                    // 00
     long long unk08;                    // 08
     unsigned char _pad_10[0x40];
-    unsigned int unk50;  // 50
+    unsigned int level;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14020f6e0_path) == 0x58, "Struct_14020f6e0_path layout");
@@ -90,7 +90,7 @@ extern "C" bool sub_14020f6e0(DirTreeNode* tree /* src: GUESS (high) (tree heade
         int raw_count = ((Struct_14020f6e0_node*)node)->unk3FC;  // src: GUESS (high) (sign bit marks a leaf)
         if (raw_count < 0) inner_node = 0;
         if (inner_node) {
-            unsigned idx = inner_node->unk3FC;  // src: GUESS (medium) (child index chosen in inner node)
+            unsigned idx = inner_node->index;  // src: GUESS (medium) (child index chosen in inner node)
             unsigned lo = 0;  // src: GUESS (medium) (binary search lower bound)
             if (idx) {
                 unsigned long long key_val = *key;  // src: GUESS (high) (search key value)
@@ -133,6 +133,6 @@ extern "C" bool sub_14020f6e0(DirTreeNode* tree /* src: GUESS (high) (tree heade
             ++level;
         }
     } while (level < tree->count);
-    path->unk50 = level;
+    path->level = level;
     return found;
 }

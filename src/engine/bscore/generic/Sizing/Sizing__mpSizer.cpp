@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1415f9590_slotAddr) == 0x10, "Struct_1415f9590_slotA
 namespace {
 // Struct_1415f98a0_insertPos: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f98a0_insertPos {
-    char* unk00;                        // 00
+    char* nodeOrNull;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1415f98a0_insertPos) == 0x10, "Struct_1415f98a0_insertPos layout");
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_1415f98a0_insertPos) == 0x10, "Struct_1415f98a0_inse
 namespace {
 // Struct_1415f9460_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f9460_entry {
-    void* unk00;  // 00
+    void* entryFirst;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415f9460_entry) == 0x8, "Struct_1415f9460_entry layout");
 }
@@ -59,9 +59,9 @@ namespace {
 // Struct_1415f9ba0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f9ba0_record {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int extraId;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
-    unsigned int unk10;                 // 10
+    unsigned int flags;                 // 10  src: GUESS (low)
     float unk14;                        // 14
     unsigned char _pad_18[0x4];
     unsigned char unk1C[0x8];  // 1C
@@ -184,13 +184,13 @@ char Sizing__mpSizer::RemoveChild(void* key /* src: GUESS (high) */) {
     Struct_1415f9460_entry* entry;  // src: GUESS (medium) matching entry
     for (;;) {
         entry = (Struct_1415f9460_entry*)*(void***)(entries + index * 8);
-        if (key == entry->unk00)
+        if (key == entry->entryFirst)
             break;
         if (++index >= count)
             return 0;
     }
     long long offset = index * 8;  // src: GUESS (medium) byte offset of the matched slot
-    void* pair = entry->unk00;  // src: GUESS (medium) object released below
+    void* pair = entry->entryFirst;  // src: GUESS (medium) object released below
     void* (*unlinkFn)(void*, void*) = *(void* (**)(void*, void*))(*(char**)this + 0x68);  // src: GUESS (medium) unlink vfunc
     if ((void*)unlinkFn == (void*)::RemovePointerFromArray_e7470) {
         char* end = (char*)this->childrenEnd;  // src: GUESS (medium) end of inline list
@@ -213,7 +213,7 @@ char Sizing__mpSizer::RemoveChild(void* key /* src: GUESS (high) */) {
 LABEL_13:
     char* entriesNow = (char*)this->unk58;  // src: GUESS (medium) entry vector reloaded after unlink
     Struct_1415f9460_entry* entryObj = (Struct_1415f9460_entry*)*(void**)(entriesNow + offset);  // src: GUESS (medium) entry pointer
-    void* entryFirst = entryObj->unk00;  // src: GUESS (medium) object whose vfunc 0x08 is called
+    void* entryFirst = entryObj->entryFirst;  // src: GUESS (medium) object whose vfunc 0x08 is called
     if (entryFirst)
         ((PolymorphicObject*)entryFirst)->DeletingDtor(1);
     entriesNow = (char*)this->unk58;
@@ -283,7 +283,7 @@ void Sizing__mpSizer::sub_1415f96c0() {
     void*** nodeIt = (void***)self->unk58;  // src: GUESS (medium) vector begin cursor
     while (nodeIt != (void***)self->unk60) {
         Struct_1415f9460_entry* wrapper = (Struct_1415f9460_entry*)*nodeIt;  // src: GUESS (medium) wrapper node holding the payload
-        void* payload = wrapper->unk00;  // src: GUESS (medium) object owned by the wrapper
+        void* payload = wrapper->entryFirst;  // src: GUESS (medium) object owned by the wrapper
         if (payload) {
             auto virtFn68 = *reinterpret_cast<__int64 (**)(char*, void*)>(*reinterpret_cast<char**>(self) + 0x68);  // src: GUESS (medium) vtable slot 0x68
             if (virtFn68 == &::RemovePointerFromArray_e7470) {
@@ -309,7 +309,7 @@ void Sizing__mpSizer::sub_1415f96c0() {
         after_remove:
             nodeIt = (void***)self->unk58;
             wrapper = (Struct_1415f9460_entry*)*nodeIt;
-            void* payload2 = wrapper->unk00;  // src: GUESS (medium) payload re-read after removal
+            void* payload2 = wrapper->entryFirst;  // src: GUESS (medium) payload re-read after removal
             if (payload2) {
                 auto dtorFn = *reinterpret_cast<void (**)(void*, uint32_t)>(*reinterpret_cast<char**>(payload2));  // src: GUESS (medium) virtual dtor
                 dtorFn(payload2, 1);
@@ -397,7 +397,7 @@ char* Sizing__mpSizer::InsertSizeNode(unsigned int insertIndex /* src: GUESS (hi
         *(char**)vecEnd = *(char**)(vecEnd - 8);
         *(unsigned long long*)&this->unk60 += 8;
         result = (char*)crt_memmove((void**)&insertPos->unk08, (const void**)insertPos, vecEnd - (char*)insertPos - 8);
-        insertPos->unk00 = nodeOrNull;
+        insertPos->nodeOrNull = nodeOrNull;
     }
     return result;
 }
@@ -447,10 +447,10 @@ long long Sizing__mpSizer::AddRecord(char* src /* src: GUESS (low) */, int tag /
         *(long long*)&record->unk14 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
         (*(long long*)&record->unk1C) = 0;
         ret = flags;
-        record->unk10 = flags;
+        record->flags = flags;
         record->unk28 = this;
         record->unk0C = tag;
-        record->unk08 = extraId;
+        record->extraId = extraId;
         _mm_storeu_ps(&record->unk14, _mm_loadu_ps((const float*)(src + 0xc)));
     } else {
         record = 0;

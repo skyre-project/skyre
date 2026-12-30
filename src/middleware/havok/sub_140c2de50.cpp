@@ -54,15 +54,15 @@ namespace {
 // Struct_140c2de50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2de50_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* planeA;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* planeB;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* planeC;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
-    int unk60;  // 60
+    int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
-    Struct_140c2de50_a1_unk68* unk68;   // 68
+    Struct_140c2de50_a1_unk68* limits;   // 68  src: GUESS (low)
     Struct_140c2de50_a1_unk70* unk70;   // 70
 };
 static_assert(sizeof(Struct_140c2de50_a1) == 0x78, "Struct_140c2de50_a1 layout");
@@ -145,7 +145,7 @@ extern "C" void sub_140c2de50(
         __m128 termC = _mm_mul_ps(_mm_shuffle_ps(planeOffsets, planeOffsets, 0xAA), crossAB);
         __m128 solution = _mm_mul_ps(_mm_add_ps(_mm_add_ps(termA, termB), termC), inverseDeterminant);
 
-        Struct_140c2de50_p68* limits = (Struct_140c2de50_p68*)object->unk68;
+        Struct_140c2de50_p68* limits = (Struct_140c2de50_p68*)object->limits;
         __m128 limit = *(__m128*)&limits->unk20;
         __m128 abs_v38 = _mm_and_ps(solution, kMask_AllA_copy2);
         if ((_mm_movemask_ps(_mm_cmplt_ps(limit, abs_v38)) & 7) == 0) {
@@ -157,20 +157,20 @@ extern "C" void sub_140c2de50(
 fallback:
     if (flag) {
         sub_140c2e170(object);
-        planeA = (__m128*)object->unk08;
-        planeB = (__m128*)object->unk20;
-        planeC = (__m128*)object->unk38;
+        planeA = (__m128*)object->planeA;
+        planeB = (__m128*)object->planeB;
+        planeC = (__m128*)object->planeC;
     }
 
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeA - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeB - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
-    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeC - *(intptr_t*)((Struct_140c2de50_unk68*)object->unk68)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeA - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeB - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
+    *(int32_t*)&((Struct_140c2de50_unk28_el*)object->unk70->unk28)[(((intptr_t)planeC - *(intptr_t*)((Struct_140c2de50_unk68*)object->limits)->unk48) >> 6)].unk0C = 1;
 
-    int32_t count = object->unk60;
+    int32_t count = object->count;
     hkSimplexSolverSolve2d(object, planeA, planeB, velocityIn, solutionOut);
-    if (count == object->unk60) {
+    if (count == object->count) {
         hkSimplexSolverSolve2d(object, planeA, planeC, solutionOut, solutionOut);
-        if (count == object->unk60) {
+        if (count == object->count) {
             hkSimplexSolverSolve2d(object, planeB, planeC, solutionOut, solutionOut);
         }
     }

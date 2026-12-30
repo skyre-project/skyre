@@ -58,7 +58,7 @@ namespace {
 // Struct_140883b10_tls_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883b10_tls_base {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140883b10_tls_base) == 0x6A8, "Struct_140883b10_tls_base layout");
 }
@@ -66,8 +66,8 @@ namespace {
 // Struct_140883b10_proc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883b10_proc {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int firstId;                 // 28  src: GUESS (low)
+    unsigned int secondId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -175,7 +175,7 @@ namespace {
 // Struct_140883e30_handle_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883e30_handle_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int firstId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -187,7 +187,7 @@ namespace {
 // Struct_140883e30_handle_mgr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883e30_handle_mgr2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int secondId;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0xC];
@@ -304,7 +304,7 @@ void CombatBehaviorFallback::Enter() {
     SKD_FN(140883b10);
     clib::BSTArray<void>* pathSlot = (clib::BSTArray<void>*)this;
     Struct_140883b10_tls_base* tls_base = (Struct_140883b10_tls_base*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->unk6A0;
+    Struct_140883b10_ctx* ctx = (Struct_140883b10_ctx*)tls_base->context;
     Struct_140883b10_proc* proc = (ctx->unk158)->unk20;
 
     HandlePair firstPair;
@@ -314,7 +314,7 @@ void CombatBehaviorFallback::Enter() {
         actor1 = (Actor*)proc->unkD0;
         firstId = 0;
     } else {
-        firstId = proc->unk28;
+        firstId = proc->firstId;
         actor1 = nullptr;
     }
     firstPair.handle = firstId;
@@ -324,7 +324,7 @@ void CombatBehaviorFallback::Enter() {
     if (firstId != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&firstPair.handle, &firstGuard.ref);
         actor1 = (Actor*)firstGuard.ref;
-        ctx = (Struct_140883b10_ctx*)tls_base->unk6A0;
+        ctx = (Struct_140883b10_ctx*)tls_base->context;
     }
     firstGuard.ptr = (char*)actor1;
 
@@ -336,7 +336,7 @@ void CombatBehaviorFallback::Enter() {
         actor2 = proc2->unkD8;
         secondId = 0;
     } else {
-        secondId = proc2->unk2C;
+        secondId = proc2->secondId;
         actor2 = nullptr;
     }
     secondPair.handle = secondId;
@@ -364,7 +364,7 @@ void CombatBehaviorFallback::Enter() {
         diff[2] = dz;
 
         float dist = NiPoint3_Normalize_c2d40(diff);
-        Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->unk6A0;
+        Struct_140883b10_cur_ctx* cur_ctx = (Struct_140883b10_cur_ctx*)tls_base->context;
         CombatController* cur_proc = (CombatController*)((Struct_140883b10_unk158_2*)cur_ctx->unk158)->unk20;  // src: GUESS (confidence: low) (read off the code: cur_proc -> CombatController)
         float base_range = ((CombatInventory*)cur_proc->inventory)->optimalMinRange;
         float extra_range = CombatAIFormulas_CalcFallbackDistance((char*)actor1);
@@ -395,7 +395,7 @@ void CombatBehaviorFallback::Enter() {
     }
 
     if (pathSlot->data == nullptr) {
-        char* cur_ctx = (char*)tls_base->unk6A0;
+        char* cur_ctx = (char*)tls_base->context;
         CombatBehaviorThread_SetStatus(cur_ctx, (char*)1);
         CombatBehaviorThread_Ascend(cur_ctx);
     }
@@ -445,7 +445,7 @@ void CombatBehaviorFallback::Update() {
         if (handle_mgr->unkC8) {
             ptr = (char*)handle_mgr->unkD0;
         } else {
-            h = handle_mgr->unk28;
+            h = handle_mgr->firstId;
         }
 
         HandlePair_140883e30 hp;
@@ -480,7 +480,7 @@ void CombatBehaviorFallback::Update() {
         if (handle_mgr1->unkC8) {
             ptr1 = (Character*)handle_mgr1->unkD0;
         } else {
-            firstId = handle_mgr1->unk28;
+            firstId = handle_mgr1->firstId;
         }
 
         HandlePair_140883e30 firstPair;
@@ -501,7 +501,7 @@ void CombatBehaviorFallback::Update() {
         if (handle_mgr2->unkC8) {
             ptr2 = (TESObjectREFR*)handle_mgr2->unkD8;
         } else {
-            secondId = handle_mgr2->unk2C;
+            secondId = handle_mgr2->secondId;
         }
 
         HandlePair_140883e30 secondPair;

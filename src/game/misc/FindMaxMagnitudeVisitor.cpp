@@ -11,7 +11,7 @@ struct Struct_1405ba7b0_effect {
     unsigned char _pad_0[0x90];
     int unk90;  // 90
     unsigned char _pad_94[0x8];
-    float unk9C;  // 9C
+    float magnitude;  // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ba7b0_effect) == 0xA0, "Struct_1405ba7b0_effect layout");
 }
@@ -27,7 +27,7 @@ int32_t FindMaxMagnitudeVisitor::Accept(ActiveEffect* effect__p) {
     // Skip null effects and the visitor's cached entry at +0x8.
     if (effect && (char*)effect != (char*)this->activeEffect) {
         if (*(int*)(((char*)ActiveEffect_QEffectSetting((ActiveEffect*)effect)) + 0xC0) == 0x20 && effect->unk90 == 0x3F) {
-            float magnitude = effect->unk9C;  // src: GUESS (medium)
+            float magnitude = effect->magnitude;  // src: GUESS (medium)
             // Keep the largest magnitude seen so far.
             if (magnitude > this->maxMagnitude)
                 this->maxMagnitude = magnitude;

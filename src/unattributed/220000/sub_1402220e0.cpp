@@ -67,7 +67,7 @@ struct Struct_1402220e0_node {
     unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
     void* unk30;                        // 30
     char* unk38;                        // 38
-    unsigned int unk40;                 // 40
+    unsigned int count;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1402220e0_node) == 0x48, "Struct_1402220e0_node layout");
@@ -165,7 +165,7 @@ extern "C" void sub_1402220e0(ClonedObjectCacheNode* head /* src: GUESS (medium)
             BSTArray_ctor_22890(node, count);
             BSTArray_ctor_22890(&node->unk18, count);
             node->unk38 = (char*)key;
-            node->unk40 = count;
+            node->count = count;
             CloneProc cloneProc;  // src: GUESS (medium)
             *(long long*)&((Struct_1402220e0_d*)cloneProc.d)->unk0C = 0;
             ((Struct_1402220e0_d*)cloneProc.d)->unk14 = 0;

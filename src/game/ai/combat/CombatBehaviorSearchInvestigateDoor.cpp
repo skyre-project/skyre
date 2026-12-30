@@ -48,7 +48,7 @@ namespace {
 // Struct_1408c8280_manager: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8280_manager {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -60,7 +60,7 @@ namespace {
 // Struct_1408c8280_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8280_state {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float angle;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
     float unk54;  // 54
     unsigned char _pad_58[0x2B];
@@ -244,11 +244,11 @@ namespace {
 // Struct_1408c8860_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c8860_aiState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int refHandle;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* handleObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c8860_aiState) == 0xD8, "Struct_1408c8860_aiState layout");
 }
@@ -299,7 +299,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
         target = (Actor*)manager->unkD0;
         handleId = 0;
     } else {
-        handleId = manager->unk28;
+        handleId = manager->handleId;
         target = nullptr;
     }
 
@@ -342,7 +342,7 @@ void CombatBehaviorSearchInvestigateDoor::Enter() {
                 }
                 Struct_1408c8280_state* state = (Struct_1408c8280_state*)(char*)((CombatPath*)curRef)->GetRequest();  // src: GUESS (low); class: GUESS (confidence: low) (read, not recorded)
                 state->unk83 = (state->unk83 & 0xF7) | 4;
-                state->unk48 = angle;
+                state->angle = angle;
                 state->unk54 = scale * kFloat_0p01745329;
                 CombatPath_SetSearchRadius((void*)outRef->path, fCombatSearchDoorSearchRadius);
             } else {
@@ -462,10 +462,10 @@ void CombatBehaviorSearchInvestigateDoor::Exit() {
         } handleKey;  // src: GUESS (low) handle key for lookup
         char* handleOut[2];  // src: GUESS (medium) out-params of handle lookup
         if (aiState->unkC8) {
-            handleObj = (char*)aiState->unkD0;
+            handleObj = (char*)aiState->handleObj;
             handleKey.refHandle = 0;
         } else {
-            handleKey.refHandle = aiState->unk28;
+            handleKey.refHandle = aiState->refHandle;
             handleObj = 0;
         }
         handleKey.ptrValue = (long long)handleObj;

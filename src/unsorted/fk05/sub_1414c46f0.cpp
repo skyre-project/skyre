@@ -26,7 +26,7 @@ namespace {
 // Struct_1414c46f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c46f0_a2 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c46f0_a2) == 0x6C, "Struct_1414c46f0_a2 layout");
 }
@@ -81,7 +81,7 @@ extern "C" bool sub_1414c46f0(
     Opaque_1414c46f0_a6* context /* src: GUESS (low) */,
     Struct_1414c46f0_a7* result /* src: GUESS (low) */,
     bool isUnique /* src: GUESS (low) */) {
-    unsigned int count = node->unk68;
+    unsigned int count = node->count;
     unsigned int low = 0;
     unsigned int high = count;
     unsigned int* keys = (unsigned int*)node;
@@ -121,7 +121,7 @@ extern "C" bool sub_1414c46f0(
         sub_1414cd730(node, high, count);
         keys[high] = localEntry.key;
         *(void**)((char*)node + (size_t)(high + 1) * 8 + 0x20) = localEntry.child;
-        node->unk68 = count + 1;
+        node->count = count + 1;
         *didSplit = 0;
         return true;
     }
@@ -154,7 +154,7 @@ extern "C" bool sub_1414c46f0(
         }
     }
 
-    node->unk68 = 4;
+    node->count = 4;
     newNode->unk68 = 4;
     newNode->unk20 = splitEntry->child;
     splitEntry->child = newNode;

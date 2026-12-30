@@ -20,7 +20,7 @@ struct Struct_140ba3e30_a2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    int state;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     Struct_140ba3e30_a2_unk30* unk30;  // 30
 };
@@ -32,7 +32,7 @@ extern "C" void hkpTriggerVolume_addEvent(hkpTriggerVolume* self, hkReferencedOb
 extern "C" void sub_140ba3e30(hkpContactListener* listenerBase /* src: GUESS (low) */, Struct_140ba3e30_a2* pairEvent /* src: GUESS (low) */) {
     *(char*)&pairEvent->unk30->unk13 |= 8;
     hkReferencedObject* v = (hkReferencedObject*)(*(void**)((char*)pairEvent + 8LL * (1 - pairEvent->unk00) + 8));
-    int state = pairEvent->unk20;
+    int state = pairEvent->state;
     if (state == 0) {
         hkpTriggerVolume_addEvent(SKD_DERIVED(hkpTriggerVolume, listenerBase), v, 3);
     } else if (state == 1) {

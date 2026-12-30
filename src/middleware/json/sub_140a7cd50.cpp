@@ -9,7 +9,7 @@ struct Struct_140a7cd50_a1 {
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long sibling;                    // 18  src: GUESS (medium)
     long long unk20;                    // 20
 };
 static_assert(sizeof(Struct_140a7cd50_a1) == 0x28, "Struct_140a7cd50_a1 layout");
@@ -32,8 +32,8 @@ extern "C" void* sub_140a7cd50(Struct_140a7cd50_a1* dst /* src: GUESS (medium) *
     long long c = dst->unk10;
     dst->unk10 = other->child;
     other->child = c;
-    long long d = dst->unk18;
-    dst->unk18 = other->sibling;
+    long long d = dst->sibling;
+    dst->sibling = other->sibling;
     other->sibling = d;
     long long e = dst->unk20;
     dst->unk20 = other->parent;

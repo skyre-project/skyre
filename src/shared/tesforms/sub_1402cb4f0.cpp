@@ -16,7 +16,7 @@ namespace {
 // Struct_1402cb4f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cb4f0_owner {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* ownerObj;  // 128  src: GUESS (low)
     unsigned char _pad_130[0x30];
     void* unk160;  // 160
     unsigned char _pad_168[0x8];
@@ -68,7 +68,7 @@ extern "C" void sub_1402cb4f0(TESObjectCELL* holder /* src: GUESS (low) */) {
         Struct_1402cb4f0_owner* owner = (Struct_1402cb4f0_owner*)record->unk10;  // src: GUESS (medium)
         if (!owner)
             continue;
-        BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->unk128;  // src: GUESS (medium)
+        BSGrassShaderProperty* ownerObj = (BSGrassShaderProperty*)owner->ownerObj;  // src: GUESS (medium)
         if (!ownerObj || record->unk28 == 0)
             continue;
         for (unsigned int j = 0; j < (unsigned int)record->unk28; j++) {  // src: GUESS (low)

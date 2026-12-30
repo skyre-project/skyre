@@ -7,7 +7,7 @@ namespace {
 // Struct_140275530_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140275530_rec {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float clamped;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140275530_rec) == 0x10, "Struct_140275530_rec layout");
@@ -23,19 +23,19 @@ bool TESObjectREFR::sub_140275530(float rate /* src: GUESS (medium) */, char inc
     Struct_140275530_rec* rec = (Struct_140275530_rec*)((char* (*)(char*))sub_1402e7560)((char*)this);  // src: GUESS (low)
     if (!rec)
         return true;
-    float value = rec->unk08;  // src: GUESS (medium)
+    float value = rec->clamped;  // src: GUESS (medium)
     if (increase) {
         float one = *(float*)kFloat_1_copy10;  // src: GUESS (medium)
         if (value < one) {
-            float cur = rec->unk08;  // src: GUESS (medium)
+            float cur = rec->clamped;  // src: GUESS (medium)
             if (value < 0.0f) {
-                *(unsigned int*)&rec->unk08 = 0;
+                *(unsigned int*)&rec->clamped = 0;
                 cur = 0.0f;
             }
             float step = (*(float*)fLightEnableDisableFadeTime_Light * rate) / *(float*)fLightEnableDisableFadeTime_Light;  // src: GUESS (low)
             float next = cur + step;  // src: GUESS (medium)
             float clamped = next < one ? next : one;  // src: GUESS (medium)
-            rec->unk08 = clamped;
+            rec->clamped = clamped;
             return clamped >= one;
         }
         return true;
@@ -44,7 +44,7 @@ bool TESObjectREFR::sub_140275530(float rate /* src: GUESS (medium) */, char inc
             float step = (*(float*)fLightEnableDisableFadeTime_Light * rate) / *(float*)fLightEnableDisableFadeTime_Light;  // src: GUESS (low)
             float res = value - step;  // src: GUESS (medium)
             res = res > 0.0f ? res : 0.0f;
-            rec->unk08 = res;
+            rec->clamped = res;
             return res <= 0.0f;
         }
         return value <= 0.0f;

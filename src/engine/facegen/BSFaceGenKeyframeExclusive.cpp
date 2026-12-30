@@ -40,7 +40,7 @@ namespace {
 // Struct_140430b50_kf1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140430b50_kf1 {
     Struct_140430b50_unk00* unk00;      // 00
-    int unk08;                          // 08
+    int keyframeType;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140430b50_kf1) == 0x10, "Struct_140430b50_kf1 layout");
@@ -96,7 +96,7 @@ char BSFaceGenKeyframeExclusive::Interpolate_140430b50(void* keyframe1 /* src: G
     if (!keyframe2 || !(*(unsigned char (**)(void*))(*(char**)keyframe2 + 0x68))(keyframe2)) keyframe2 = 0;
     if (!firstKey) return 0;
     if (!keyframe2) return 0;
-    int keyframeType = firstKey->unk08;  // src: GUESS (low) type field at +8
+    int keyframeType = firstKey->keyframeType;  // src: GUESS (low) type field at +8
     if (keyframeType != ((Struct_140430b50_keyframe2*)keyframe2)->unk08) return 0;
     float weight;  // src: GUESS (medium) k clamped to [0,1]
     if (k >= 0.0f)

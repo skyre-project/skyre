@@ -28,7 +28,7 @@ namespace {
 struct Struct_140d6dd80_v8 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handlerList;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140d6dd80_v8) == 0x20, "Struct_140d6dd80_v8 layout");
@@ -61,12 +61,12 @@ extern "C" void sub_140d6dd80(GRenderer* self) {
             while (handlerList != handlerListEnd) {
                 void** nextLink = handlerList + 2;
                 Struct_140d6dd80_v8* handlerNode = (Struct_140d6dd80_v8*)handlerList;
-                handlerList = (void**)handlerNode->unk10;
+                handlerList = (void**)handlerNode->handlerList;
                 if (handlerList) {
                     void* unk08 = handlerNode->unk08;
                     if (unk08) {
-                        ((void**)unk08)[2] = handlerNode->unk10;
-                        ((void**)handlerNode->unk10)[1] = handlerNode->unk08;
+                        ((void**)unk08)[2] = handlerNode->handlerList;
+                        ((void**)handlerNode->handlerList)[1] = handlerNode->unk08;
                     }
                 }
                 handlerNode->unk08 = 0;

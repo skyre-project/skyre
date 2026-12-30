@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_1412c0980_lambdaFunction) == 0x40, "Struct_1412c0980
 // the search result object; src: SHAPE (unk<offset>)
 struct Struct_1412c0980_target {
     unsigned char _pad_0[0x58];
-    uint64_t unk58;                     // 58  // src: GUESS (confidence: low) (last request started)
+    uint64_t request;                     // 58  // src: GUESS (confidence: low) (last request started); name src: GUESS (low)
     uint64_t* requests;                 // 60  // src: GUESS (confidence: medium) (BSTArray data)
     uint32_t requestCapacity;           // 68
     uint32_t _pad_6c;
@@ -161,7 +161,7 @@ extern "C" void* sub_1412c0980(Struct_1412c0980_service* self /* src: GUESS (med
             functor.vtbl = vtbl_1417e1408;
             if (index != 0xFFFFFFFFu)
                 target->requests[index] = request;
-            target->unk58 = request;
+            target->request = request;
         }
         BSTArray_BSString_dtor(params.unk48);
         FreeBlockAndNull(&params.unk38);

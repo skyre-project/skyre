@@ -18,7 +18,7 @@ namespace {
 struct Struct_140220fd0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10
-    void* unk18;                        // 18
+    void* entries;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
     unsigned short unk22;  // 22
     unsigned char _pad_24[0x4];
@@ -38,7 +38,7 @@ extern "C" char sub_140220fd0(Struct_140220fd0_self* self /* src: GUESS (low) */
     unsigned int matchIndex = 0xFFFFFFFF;  // last matching index; stays -1 if none (src: GUESS (low))
     unsigned short entryCount = self->unk22;  // src: GUESS (medium)
     if (entryCount) {
-        char** entries = (char**)self->unk18;  // src: GUESS (medium)
+        char** entries = (char**)self->entries;  // src: GUESS (medium)
         do {
             Struct_140220fd0_entry* entry = (Struct_140220fd0_entry*)entries[index];  // src: GUESS (medium)
             if (entry->unk00 == key && entry->unk08 == value)

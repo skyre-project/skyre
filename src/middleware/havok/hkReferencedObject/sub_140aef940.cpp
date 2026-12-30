@@ -81,7 +81,7 @@ namespace {
 // Struct_140aef940_p4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aef940_p4 {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int nodes;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140aef940_p4) == 0x10, "Struct_140aef940_p4 layout");
@@ -92,7 +92,7 @@ namespace {
 struct Struct_140aef940_p9 {
     Struct_140aef940_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;                    // 10
+    long long depth;                    // 10  src: GUESS (low)
     Struct_140aef940_lVar9* unk18;      // 18
 };
 static_assert(sizeof(Struct_140aef940_p9) == 0x20, "Struct_140aef940_p9 layout");
@@ -126,9 +126,9 @@ extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hk
     if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
     unsigned long long saved18 = lVar9->unk18;
     bool saved20 = lVar9->unk20 != 0;
-    walkCtx->unk10 = depth;
+    walkCtx->depth = depth;
     hkbUtils_collectActiveNodesLeafFirstInternal(key, (long long*)walkCtx, walkCtx->unk00->unk58, indexTable, nodeInfos, depth, (long long*)nodeList, table, false);
-    int nodes = nodeList->unk08;
+    int nodes = nodeList->nodes;
     *(unsigned char*)(nodeList->unk00 + 0x87 + (long long)(nodes - 1) * 0x90) = 0;
     if (indexTable != nullptr) {
         int iVar8 = nodes - 2;
@@ -161,6 +161,6 @@ extern "C" void sub_140aef940(hkbStateMachine* key /* src: GUESS (medium) */, hk
     if (lVar9 == 0) lVar9 = (walkCtx->unk00)->unk80;
     lVar9->unk18 = saved18;
     lVar9->unk20 = saved20;
-    walkCtx->unk10 = 0;
+    walkCtx->depth = 0;
     tt_mark(str_Et);
 }

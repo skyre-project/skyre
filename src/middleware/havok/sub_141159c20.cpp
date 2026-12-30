@@ -19,7 +19,7 @@ namespace {
 // Struct_141159c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159c20_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -30,7 +30,7 @@ namespace {
 // Struct_141159c20_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141159c20_cur2 {
     char* unk00;                        // 00
-    float unk08;                        // 08
+    float totalBytes;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -116,7 +116,7 @@ extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sou
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtwriteObj;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -166,7 +166,7 @@ extern "C" void sub_141159c20(char* archive /* src: GUESS (medium) */, void* sou
     Struct_141159c20_cur2* cur2 = (Struct_141159c20_cur2*)tls2->unk08;
     if ((uint64_t)cur2 < tls2->unk18) {
         cur2->unk00 = str_Mibytes;
-        cur2->unk08 = totalBytes;
+        cur2->totalBytes = totalBytes;
         tls2->unk08 = (uint64_t)&cur2->unk10;
     }
 

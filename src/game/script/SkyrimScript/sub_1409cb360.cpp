@@ -29,8 +29,8 @@ namespace {
 struct Struct_1409cb360_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* foundRef;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cb360_node) == 0x18, "Struct_1409cb360_node layout");
 }
@@ -47,14 +47,14 @@ extern "C" bool sub_1409cb360(clib::BSTScatterTable* table /* src: GUESS (medium
         return false;
     long long bucketIndex = keyHash & (table->capacity - 1);  // src: GUESS (medium)
     Struct_1409cb360_node* node = &((Struct_1409cb360_node*)buckets)[bucketIndex];  // src: GUESS (medium)
-    if (node->unk10 == 0)
+    if (node->next == 0)
         return false;
     while (node->unk00 != *keyPtr) {
-        node = (Struct_1409cb360_node*)node->unk10;
+        node = (Struct_1409cb360_node*)node->next;
         if ((char*)node == (char*)table->sentinel)
             return false;
     }
-    Opaque_1409cb360_foundRef* foundRef = (Opaque_1409cb360_foundRef*)node->unk08;  // src: GUESS (medium)
+    Opaque_1409cb360_foundRef* foundRef = (Opaque_1409cb360_foundRef*)node->foundRef;  // src: GUESS (medium)
     Opaque_1409cb360_foundRef* prevRef = (Opaque_1409cb360_foundRef*)outRef->unk00;  // src: GUESS (medium)
     if (foundRef != prevRef) {
         // Take a reference on the new object, then release the old one.

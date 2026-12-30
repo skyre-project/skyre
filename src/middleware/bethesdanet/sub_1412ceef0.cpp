@@ -21,7 +21,7 @@ namespace {
 struct Struct_1412ceef0_a2 {
     unsigned char _pad_0[0xD0];
     unsigned char unkD0[0x18];          // D0  src: SHAPE (embedded object: address only)
-    char* unkE8;                        // E8
+    char* modPath;                        // E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ceef0_a2) == 0xF0, "Struct_1412ceef0_a2 layout");
 }
@@ -143,7 +143,7 @@ extern "C" long long sub_1412ceef0(
     long long result = -1;
 
     if (BSPlatform_BSBethesdaPlatform_IsAvailable(a1->unk08)) {
-        const char* modPath = modInfo->unkE8;
+        const char* modPath = modInfo->modPath;
         if (modPath && *modPath) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -231,7 +231,7 @@ extern "C" long long sub_1412ceef0(
                             if (overridePath) {
                                 BSString_Set_0d710(&pathStr, overridePath, 0);
                             } else {
-                                const char* src = modInfo->unkE8;
+                                const char* src = modInfo->modPath;
                                 if (!src)
                                     src = str_Empty_19;
                                 BSString_Set_0d710(&pathStr, src, 0);

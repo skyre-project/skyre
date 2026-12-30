@@ -61,7 +61,7 @@ struct Struct_140900580_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140900580_arr) == 0x18, "Struct_140900580_arr layout");
@@ -499,7 +499,7 @@ struct Struct_140901360_self {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* state;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140901360_self) == 0x30, "Struct_140901360_self layout");
 }
@@ -866,7 +866,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
                 Struct_140900580_arr* arr = (Struct_140900580_arr*)&this->pendingRefreshItems;
                 bool found = false;
                 unsigned int idx = 0xFFFFFFFF;
-                unsigned int count = arr->unk10;
+                unsigned int count = arr->count;
                 if (count) {
                     int low = 0;
                     int high = (int)count - 1;
@@ -921,7 +921,7 @@ __int64 BarterMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) */)
                     void* functor[2];
                     functor[0] = vtbl_1417e16e8;
                     functor[1] = arr;
-                    if (BSTArrayBase_InsertUninitialized(&arr->unk10, functor, (char*)arr->unk00, arr->unk08, insIdx, 8)) {
+                    if (BSTArrayBase_InsertUninitialized(&arr->count, functor, (char*)arr->unk00, arr->unk08, insIdx, 8)) {
                         ((uint64_t*)(arr->unk00))[insIdx] = item;
                     }
                 }
@@ -1201,7 +1201,7 @@ void BarterMenu::UpdateItem3D() {
     Struct_140901360_self* self = obj;  // src: GUESS (medium)
     Struct_140901360_owner* owner = (Struct_140901360_owner*)self->unk18;  // src: GUESS (low)
     if (owner) {
-        char* state = (char*)self->unk28;  // src: GUESS (low)
+        char* state = (char*)self->state;  // src: GUESS (low)
         if (((Struct_140901360_unk28*)state)->unk10) {
             Struct_140901360* item = (Struct_140901360*)ItemList_GetSelectedItem((ItemList*)owner->unk30);  // src: GUESS (low)
             if (item) {

@@ -84,7 +84,7 @@ namespace {
 // Struct_1404351a0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404351a0_chain {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* resolved;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404351a0_chain) == 0x60, "Struct_1404351a0_chain layout");
 }
@@ -231,7 +231,7 @@ bool BSFaceGenModel::TryResolveTintedRef(long long** out /* src: GUESS (medium) 
                 (_ReadWriteBarrier(), chain = ((Struct_1404351a0_unk18*)meshData->tri)->unk28) == 0)
                 resolved = 0;
             else
-                resolved = (long long*)chain->unk58;
+                resolved = (long long*)chain->resolved;
             long long* current = *out;  // src: GUESS (medium) reference currently stored in *out
             if (current != resolved) {
                 if (resolved) _InterlockedIncrement((long*)(resolved + 1));

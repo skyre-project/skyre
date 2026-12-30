@@ -31,7 +31,7 @@ namespace {
 // Struct_140d94980_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94980_a3 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long rangeLength;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140d94980_a3) == 0x18, "Struct_140d94980_a3 layout");
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d94980_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94980_v7 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long rangeLength;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140d94980_v7) == 0x18, "Struct_140d94980_v7 layout");
@@ -59,9 +59,9 @@ extern "C" unsigned long long sub_140d94980(Struct_140d990a0* self /* src: GUESS
                     0x18 * (unk08 - insertIndex) - 0x18);
     }
     Struct_140d94980_v7* entry = (Struct_140d94980_v7*)&((Struct_140d94980_unk00_el_b*)self->unk00)[insertIndex];
-    s64 rangeLength = object->unk08;
+    s64 rangeLength = object->rangeLength;
     entry->unk00 = object->unk00;
-    entry->unk08 = rangeLength;
+    entry->rangeLength = rangeLength;
     s64 result = object->unk10;
     entry->unk10 = result;
     return result;

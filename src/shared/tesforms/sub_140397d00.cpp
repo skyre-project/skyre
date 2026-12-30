@@ -5,9 +5,9 @@
 namespace {
 // Struct_140397d00_qwordArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140397d00_qwordArray {
-    long long unk00;  // 00
+    long long dataPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int elemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140397d00_qwordArray) == 0x18, "Struct_140397d00_qwordArray layout");
@@ -17,15 +17,15 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 // Find *key in the qword array (data pointer at +0x0, count at +0x10); remove it by shifting the tail down. Returns found.
 extern "C" bool sub_140397d00(Struct_140397d00_qwordArray* qwordArray /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */) {
-    int elemCount = qwordArray->unk10;  // src: GUESS (medium)
-    int* countField = &qwordArray->unk10;  // src: GUESS (medium)
+    int elemCount = qwordArray->elemCount;  // src: GUESS (medium)
+    int* countField = &qwordArray->elemCount;  // src: GUESS (medium)
     unsigned int scanIndex = 0;  // src: GUESS (medium)
     int foundIndex = -1;  // src: GUESS (medium)
     if (elemCount) {
         while (foundIndex == -1) {
             foundIndex = scanIndex;
             unsigned int checkIndex = scanIndex++;  // src: GUESS (medium)
-            if (((long long*)qwordArray->unk00)[checkIndex] != *key)
+            if (((long long*)qwordArray->dataPtr)[checkIndex] != *key)
                 foundIndex = -1;
             if ((int)scanIndex >= elemCount) {
                 if (foundIndex == -1)
@@ -33,7 +33,7 @@ extern "C" bool sub_140397d00(Struct_140397d00_qwordArray* qwordArray /* src: GU
                 break;
             }
         }
-        long long dataPtr = qwordArray->unk00;  // src: GUESS (medium)
+        long long dataPtr = qwordArray->dataPtr;  // src: GUESS (medium)
         if (elemCount == 1) {
             if (dataPtr)
                 *countField = 0;

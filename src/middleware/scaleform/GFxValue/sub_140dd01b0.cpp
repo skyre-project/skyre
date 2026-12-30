@@ -8,7 +8,7 @@ namespace {
 struct Struct_140dd01b0_p {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x60];          // 68  src: SHAPE (embedded object: address only)
-    char* unkC8;                        // C8
+    char* bufferBlock;                        // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd01b0_p) == 0xD0, "Struct_140dd01b0_p layout");
 }
@@ -18,12 +18,12 @@ extern "C" long long GASObject_Finalize_GC(void*);  // 140d125c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dd01b0(Struct_140dd01b0_p* p) {
-    char* bufferBlock = p->unkC8;
+    char* bufferBlock = p->bufferBlock;
     if (bufferBlock) {
         GMemoryHeap* o = GMemory_pGlobalHeap;
         o->vtbl->Free(o, *(void**)bufferBlock);
         o = GMemory_pGlobalHeap;
-        o->vtbl->Free(o, p->unkC8);
+        o->vtbl->Free(o, p->bufferBlock);
     }
     GArray_GFxStaticTextSnapshotData_CharRef_dtor(&p->unk68);
     return GASObject_Finalize_GC(p);

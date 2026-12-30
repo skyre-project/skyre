@@ -11,7 +11,7 @@ namespace {
 // Struct_1412cf5d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412cf5d0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* pathText;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
@@ -25,7 +25,7 @@ namespace {
 // Struct_1412cf5d0_vt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412cf5d0_vt {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* receiver;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* unk30;  // 30
 };
@@ -145,9 +145,9 @@ extern "C" void sub_1412cf5d0(char*** owner /* src: GUESS (low) */, Struct_1412c
     } else {
         char** p = *owner;
         Struct_1412cf5d0_vt* vt = (Struct_1412cf5d0_vt*)*p;
-        Opaque_1412cf5d0_v8* receiver = (Opaque_1412cf5d0_v8*)vt->unk20;
+        Opaque_1412cf5d0_v8* receiver = (Opaque_1412cf5d0_v8*)vt->receiver;
         CallbackObj cb(p);
-        void* pathText = request->unk08;
+        void* pathText = request->pathText;
         if (request->unk18 == pathText)
             pathText = &request->unk28;
         ResultTemp rt;

@@ -19,7 +19,7 @@ namespace {
 // Struct_14108a1e0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108a1e0_other {
     unsigned char _pad_0[0x10];
-    Struct_14108a1e0_otherRef* unk10;  // 10
+    Struct_14108a1e0_otherRef* otherRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108a1e0_other) == 0x18, "Struct_14108a1e0_other layout");
 }
@@ -46,7 +46,7 @@ extern "C" long long sub_14108a1e0(bhkBvTreeShape* self /* src: GUESS (medium) *
         if (base)
             result = base->unk10;
     }
-    Struct_14108a1e0_otherRef* otherRef = other->unk10;  // src: GUESS (medium)
+    Struct_14108a1e0_otherRef* otherRef = other->otherRef;  // src: GUESS (medium)
     if (refObj)
         *(long long*)((*(char* (**)(char*))(*(char**)refObj + 0x20))(refObj) + 8) = otherRef->unk08;
     hkReferencedObject_AddReference((hkReferencedObject*)otherRef);

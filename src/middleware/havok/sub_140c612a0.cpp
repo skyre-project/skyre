@@ -10,7 +10,7 @@ struct Struct_140c612a0_p {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    int unk18;                          // 18
+    int fixedSize;                          // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
     int unk20;                          // 20
     unsigned int unk24;                 // 24
@@ -65,7 +65,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a17c98;
         *(char**)&p->unk10 = (char*)inner;
-        p->unk18 = fixedSize;
+        p->fixedSize = fixedSize;
         *(uint64_t*)&p->unk20 = 0;
         if (inner) {
             ++inner->unk0C;
@@ -78,7 +78,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a17a38;
@@ -89,7 +89,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a17750;
         *(int*)&p->unk10 = 0;
-        *(uint64_t*)&p->unk18 = 0;
+        *(uint64_t*)&p->fixedSize = 0;
         p->unk20 = 0;
         p->unk24 = 0x80000000u;
         *(uint64_t*)&p->unk28 = 0;
@@ -103,7 +103,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a17ef8;
@@ -114,7 +114,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a18028;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         p->unk28 = 4;
@@ -125,7 +125,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a18028;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         p->unk28 = 12;
@@ -136,7 +136,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         p->unk08 = 0xFFFF;
         *(void**)p = vtbl_141a18028;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         p->unk28 = 16;
@@ -156,7 +156,7 @@ extern "C" char* sub_140c612a0(char* source /* src: GUESS (medium) */, int type 
         Struct_140c612a0_p* p = (Struct_140c612a0_p*)hkThreadAlloc(0x28);
         p->unk08 = 0xFFFF;
         p->unk10 = 0;
-        p->unk18 = 0;
+        p->fixedSize = 0;
         p->unk1C = 0x80000000u;
         *(char**)&p->unk20 = source;
         *(void**)p = vtbl_141a184e8;

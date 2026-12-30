@@ -9,7 +9,7 @@
 namespace {
 // Struct_140ae9760_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae9760_e {
-    float unk00;  // 00
+    float time;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
@@ -56,7 +56,7 @@ extern "C" void sub_140ae9760(hkbClipGenerator* self, float time, EvPtr* ev, boo
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &arr->triggers, 0x20);
     Struct_140ae9760_e* e = &((Struct_140ae9760_e*)arr->triggers.data)[(long long)arr->triggers.size];
     if (e) {
-        e->unk00 = time;
+        e->time = time;
         e->unk08 = id;
         e->unk10 = 0;
         if (ref) hkReferencedObject_AddReference(ref);

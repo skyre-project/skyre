@@ -19,7 +19,7 @@ struct Struct_140e25d80_row_el {
 namespace {
 // Struct_140e25d80_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e25d80_v22 {
-    unsigned long long unk00;           // 00
+    unsigned long long nextPage;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -123,7 +123,7 @@ extern "C" short sub_140e25d80(GFxPathData__PathsIterator* self, GCompoundShape*
     *(unsigned long long*)&self->CurPathsPtr = nextPath;
     long long unk08 = pathPage->unk08;
     if ((long long)(nextPath - (unsigned long long)pathPage - 0xC) >= unk08) {
-        unsigned long long nextPage = pathPage->unk00;
+        unsigned long long nextPage = pathPage->nextPage;
         unk08 = nextPage + 0xC;
         if (!nextPage)
             unk08 = 0;

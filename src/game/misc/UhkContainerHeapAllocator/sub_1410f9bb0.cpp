@@ -8,7 +8,7 @@ namespace {
 // Struct_1410f9bb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9bb0_next {
     unsigned char _pad_0[0xA08];
-    long long unkA08;                   // A08
+    long long prev;                   // A08  src: GUESS (low)
     long long unkA10;                   // A10
 };
 static_assert(sizeof(Struct_1410f9bb0_next) == 0xA18, "Struct_1410f9bb0_next layout");
@@ -18,7 +18,7 @@ namespace {
 // Struct_1410f9bb0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410f9bb0_prev {
     unsigned char _pad_0[0xA10];
-    long long unkA10;  // A10
+    long long next;  // A10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f9bb0_prev) == 0xA18, "Struct_1410f9bb0_prev layout");
 }
@@ -27,16 +27,16 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_1410f9bb0(s64* listHead /* src: GUESS (medium) */) {
     while (*listHead) {
         Struct_1410f9bb0_next* node = (Struct_1410f9bb0_next*)(*listHead);  // src: GUESS (medium)
-        Struct_1410f9bb0_prev* prev = (Struct_1410f9bb0_prev*)node->unkA08;  // src: GUESS (medium)
+        Struct_1410f9bb0_prev* prev = (Struct_1410f9bb0_prev*)node->prev;  // src: GUESS (medium)
         long long next = node->unkA10;  // src: GUESS (medium)
         // Unlink: fix predecessor's next, or the list head when node is first.
         if (prev)
-            prev->unkA10 = next;
+            prev->next = next;
         else
             *listHead = next;
         Struct_1410f9bb0_next* nextNode = (Struct_1410f9bb0_next*)node->unkA10;  // src: GUESS (medium)
         if (nextNode)
-            nextNode->unkA08 = node->unkA08;
+            nextNode->prev = node->prev;
         // Free through the allocator vtable slot 0x10 with the fixed node size 0xa20.
         ((void (*)(void*, long long, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->blockFree)(hkContainerHeapAllocator_s_alloc, (long long)node, 0xa20);
     }

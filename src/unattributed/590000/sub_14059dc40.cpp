@@ -13,7 +13,7 @@ namespace {
 struct Struct_14059dc40_self {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* table;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059dc40_self) == 0x10, "Struct_14059dc40_self layout");
 }
@@ -26,14 +26,14 @@ extern "C" int DAT_14369ac98;
 extern "C" BOOL sub_14059dc40(Struct_14059dc40_self* self /* src: GUESS (medium) */) {
     unsigned index;  // src: GUESS (high)
     for (index = 0; index < self->unk00; ++index) {
-        Struct_14059e680* entry = (Struct_14059e680*)*(char**)((char*)self->unk08 + 0x10 * index + 8);  // src: GUESS (medium)
+        Struct_14059e680* entry = (Struct_14059e680*)*(char**)((char*)self->table + 0x10 * index + 8);  // src: GUESS (medium)
         if (entry) {
             while (entry->unk18)
                 SynchronizedQueue_ReclaimRetiredNodes(entry);
             operator_delete_sized(entry, 0x28);
         }
     }
-    Opaque_14059dc40_table* table = (Opaque_14059dc40_table*)self->unk08;  // src: GUESS (medium)
+    Opaque_14059dc40_table* table = (Opaque_14059dc40_table*)self->table;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(table, false);

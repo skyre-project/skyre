@@ -6,21 +6,21 @@
 namespace {
 // Struct_140e756e0_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e756e0_rgb {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (low)
+    unsigned char green;                // 01  src: GUESS (low)
+    unsigned char blue;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e756e0_rgb) == 0x8, "Struct_140e756e0_rgb layout");
 }
 extern "C" long long sub_140e756e0(Struct_140e756e0_rgb* rgb /* src: GUESS (high) */, float* hue /* src: GUESS (high) */, float* saturation /* src: GUESS (high) */, float* value /* src: GUESS (high) */) {
     float blueF = 0.0f;  // src: GUESS (high)
-    unsigned char blue = rgb->unk02;  // src: GUESS (high)
+    unsigned char blue = rgb->blue;  // src: GUESS (high)
     if (blue) blueF = (float)blue / 255.0f;
     float greenF = 0.0f;  // src: GUESS (high)
-    unsigned char green = rgb->unk01;  // src: GUESS (high)
+    unsigned char green = rgb->green;  // src: GUESS (high)
     if (green) greenF = (float)green / 255.0f;
-    unsigned char red = rgb->unk00;  // src: GUESS (high)
+    unsigned char red = rgb->red;  // src: GUESS (high)
     float redF = 0.0f;  // src: GUESS (high)
     if (red) redF = (float)red / 255.0f;
     float maxGR = greenF > redF ? greenF : redF;  // src: GUESS (medium)

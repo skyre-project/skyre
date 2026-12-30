@@ -10,7 +10,7 @@ namespace {
 // Struct_140d32620_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d32620_v19 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int loCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d32620_v19) == 0x14, "Struct_140d32620_v19 layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_140d32620_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d32620_v21 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int hiCount;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d32620_v21) == 0x14, "Struct_140d32620_v21 layout");
 }
@@ -113,9 +113,9 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     if ((flags & 2) == 0) {
         Struct_140d32620_v19* lo = (Struct_140d32620_v19*)f.lo;
         if (lo) {
-            int loCount = lo->unk10;
+            int loCount = lo->loCount;
             if ((loCount & 0x3FFFFFF) != 0) {
-                lo->unk10 = loCount - 1;
+                lo->loCount = loCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)lo);
                 flags = f.flags;
             }
@@ -125,9 +125,9 @@ extern "C" char sub_140d32620(GFxASCharacter* self, void (*function)(void*), Str
     if ((flags & 1) == 0) {
         Struct_140d32620_v21* hi = (Struct_140d32620_v21*)f.hi;
         if (hi) {
-            int hiCount = hi->unk10;
+            int hiCount = hi->hiCount;
             if ((hiCount & 0x3FFFFFF) != 0) {
-                hi->unk10 = hiCount - 1;
+                hi->hiCount = hiCount - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)hi);
             }
         }

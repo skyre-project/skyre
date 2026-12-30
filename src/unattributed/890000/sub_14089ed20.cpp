@@ -24,7 +24,7 @@ namespace {
 // Struct_14089ed20_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089ed20_owner {
     unsigned char _pad_0[0x158];
-    Struct_14089ed20_subsystem* unk158;  // 158
+    Struct_14089ed20_subsystem* subsystem;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089ed20_owner) == 0x160, "Struct_14089ed20_owner layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_14089ed20() {
     ModuleTlsBlock** tlsArray = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block pointer from gs:[0x58]
     Struct_14089ed20_threadData* threadData = (Struct_14089ed20_threadData*)tlsArray[g_tls_index];  // src: GUESS (medium) per-thread data slot
     Struct_14089ed20_owner* owner = threadData->unk6A0;  // src: GUESS (low) object held in thread data
-    Struct_14089ed20_subsystem* subsystem = owner->unk158;  // src: GUESS (low) subsystem owned by owner
+    Struct_14089ed20_subsystem* subsystem = owner->subsystem;  // src: GUESS (low) subsystem owned by owner
     CombatController* holder = (CombatController*)subsystem->unk20;  // src: GUESS (low) holder whose inner object gets flagged
     // Set the flag byte on the holder's inner object before notifying.
     ((Struct_14089ed20_state*)holder->state)->unk04 = 1;

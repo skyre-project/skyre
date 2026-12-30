@@ -8,8 +8,8 @@ namespace {
 // Struct_140461680_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140461680_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* valueObj;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140461680_entry) == 0x18, "Struct_140461680_entry layout");
 }
@@ -31,15 +31,15 @@ extern "C" unsigned long long sub_140461680(void) {
         unsigned long long bucketOffset = bucketIdx * 3;  // src: GUESS (medium) (index in 24-byte units)
         result = bucketOffset;
         Struct_140461680_entry* entry = (Struct_140461680_entry*)(bucketTable + bucketOffset * 8);  // src: GUESS (medium) (bucket entry pointer)
-        if (entry->unk10) {
+        if (entry->next) {
             result = key;
             // Walk the collision chain until the key matches or the chain sentinel is reached.
             while (entry->unk00 != key) {
-                entry = (Struct_140461680_entry*)entry->unk10;
+                entry = (Struct_140461680_entry*)entry->next;
                 if ((char*)entry == (char*)self->unk18)
                     return result;
             }
-            char* valueObj = (char*)entry->unk08;  // src: GUESS (medium) (entry value object)
+            char* valueObj = (char*)entry->valueObj;  // src: GUESS (medium) (entry value object)
             if (valueObj) {
                 result = (*(unsigned long long (**)(void*))(*(char**)valueObj + 8))(valueObj);
                 void* resultObj = (void*)result;  // src: GUESS (low) (result of first vfunc call)

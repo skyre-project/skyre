@@ -17,7 +17,7 @@ namespace {
 // Struct_140a8bb80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8bb80_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* tokenStart;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140a8bb80_a2) == 0x18, "Struct_140a8bb80_a2 layout");
@@ -43,7 +43,7 @@ extern "C" char sub_140a8bb80(Struct_140a848d0* self /* src: GUESS (medium) */, 
             scan = tokenStart;
         } while (tokenStart != limit);
     }
-    token->unk08 = tokenStart;
+    token->tokenStart = tokenStart;
     char nextChar;
     {
         char* p = cur;

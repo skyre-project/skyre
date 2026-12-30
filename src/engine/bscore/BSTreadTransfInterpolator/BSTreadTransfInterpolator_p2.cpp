@@ -28,7 +28,7 @@ static_assert(sizeof(Struct_140f8ccf0_d_2) == 0x30, "Struct_140f8ccf0_d_2 layout
 namespace {
 // Struct_140f8ccf0_rawBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8ccf0_rawBlock {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f8ccf0_rawBlock) == 0x10, "Struct_140f8ccf0_rawBlock layout");
@@ -127,7 +127,7 @@ unsigned long long BSTreadTransfInterpolator::CopyMembers(BSTreadTransfInterpola
     unsigned i = 0;  // this: GUESS (high)
     char* newData;  // this: GUESS (medium)
     if (rawBlock) {
-        rawBlock->unk00 = count;
+        rawBlock->count = count;
         newData = (char*)&rawBlock->unk08;
         EHVectorConstructorIterator(newData, 0x48, count, BSTreadTransfInterpolator_LinkInfo_ctor, BSFixedString_Release_AtOffset_0x40);
     } else {

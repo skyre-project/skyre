@@ -52,7 +52,7 @@ struct Struct_140de5a90_arr {
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x48];
     unsigned long long unk70;           // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140de5a90_arr) == 0x80, "Struct_140de5a90_arr layout");
@@ -112,7 +112,7 @@ extern "C" void sub_140de5a90(GASFnCall* fnCall /* src: GUESS (low) */) {
                 arr->unk20 + 0x90))((long long)&arr->unk20, (char*)fnCall->Env, proto, true);
             if (isInst) {
                 uint32_t map[20];
-                int32_t count = arr->unk78;
+                int32_t count = arr->count;
                 map[0] = 0;
                 map[1] = 1;
                 map[2] = 2;
@@ -144,7 +144,7 @@ extern "C" void sub_140de5a90(GASFnCall* fnCall /* src: GUESS (low) */) {
                         ++pMap;
                         ++elementIndex;
                         *ARRAY_ELEMENT(float, ((Struct_140de5a90_v5_h*)matrixObject)->unkB4, idx) = d;
-                    } while (elementIndex < arr->unk78);
+                    } while (elementIndex < arr->count);
                 }
             }
         }

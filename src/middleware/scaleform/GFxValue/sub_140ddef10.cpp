@@ -65,17 +65,17 @@ struct Struct_140ddef10_filter {
     unsigned char _pad_14[0x54];
     unsigned char unk68;  // 68
     unsigned char _pad_69[0x1];
-    unsigned short unk6A;               // 6A
-    unsigned short unk6C;               // 6C
+    unsigned short angle;               // 6A  src: GUESS (low)
+    unsigned short dist;               // 6C  src: GUESS (low)
     unsigned char _pad_6E[0x2];
     unsigned int unk70;                 // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float blurX;                        // 74  src: GUESS (low)
+    float blurY;                        // 78  src: GUESS (low)
     unsigned int unk7C;                 // 7C
     unsigned char _pad_80[0x8];
-    unsigned int unk88;  // 88
+    unsigned int color;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
-    float unk90;  // 90
+    float strength;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140ddef10_filter) == 0x98, "Struct_140ddef10_filter layout");
@@ -163,37 +163,37 @@ extern "C" void sub_140ddef10(GASFnCall* fnCall /* src: GUESS (low) */) {
     GASValue_SetAsObject((char*)fnCall->Result, (char*)filter);
 
     filter->unk7C = 1;
-    filter->unk6C = 80;
+    filter->dist = 80;
     UpdateOffset((char*)filter);
 
-    filter->unk6A = 450;
+    filter->angle = 450;
     UpdateOffset((char*)filter);
 
-    filter->unk88 = 0;
+    filter->color = 0;
     filter->unk70 &= 0xFFFFFAFFu;
     filter->unk68 &= 0x9Fu;
     ((Struct_140ddef10_filter_2*)filter)->unk8B = 0xFFu;
-    filter->unk74 = 4.0f;
-    filter->unk78 = 4.0f;
-    filter->unk90 = 1.0f;
+    filter->blurX = 4.0f;
+    filter->blurY = 4.0f;
+    filter->strength = 1.0f;
 
     if (fnCall->NArgs > 0) {
         Val* distanceArg = GASFnCall_Arg((char*)fnCall, 0);
         int16_t dist = 20 * (uint16_t)GASValue_ToInt32(distanceArg, (char*)fnCall->Env);
-        filter->unk6C = dist;
+        filter->dist = dist;
         UpdateOffset((char*)filter);
 
         if (fnCall->NArgs > 1) {
             Val* angleArg = GASFnCall_Arg((char*)fnCall, 1);
             int16_t angle = 10 * (uint16_t)GASValue_ToInt32(angleArg, (char*)fnCall->Env);
-            filter->unk6A = angle;
+            filter->angle = angle;
             UpdateOffset((char*)filter);
 
             if (fnCall->NArgs > 2) {
                 Val* colorArg = GASFnCall_Arg((char*)fnCall, 2);
                 uint32_t color = GASValue_ToUInt32((char*)colorArg, (char*)fnCall->Env);
                 uint8_t oldAlpha = ((Struct_140ddef10_filter_2*)filter)->unk8B;
-                filter->unk88 = color;
+                filter->color = color;
                 ((Struct_140ddef10_filter_2*)filter)->unk8B = oldAlpha;
 
                 if (fnCall->NArgs > 3) {
@@ -204,17 +204,17 @@ extern "C" void sub_140ddef10(GASFnCall* fnCall /* src: GUESS (low) */) {
                     if (fnCall->NArgs > 4) {
                         Val* blurXArg = GASFnCall_Arg((char*)fnCall, 4);
                         float blurX = GASValue_ToNumber(blurXArg, (char*)fnCall->Env);
-                        filter->unk74 = blurX;
+                        filter->blurX = blurX;
 
                         if (fnCall->NArgs > 5) {
                             Val* blurYArg = GASFnCall_Arg((char*)fnCall, 5);
                             float blurY = GASValue_ToNumber(blurYArg, (char*)fnCall->Env);
-                            filter->unk78 = blurY;
+                            filter->blurY = blurY;
 
                             if (fnCall->NArgs > 6) {
                                 Val* strengthArg = GASFnCall_Arg((char*)fnCall, 6);
                                 float strength = GASValue_ToNumber(strengthArg, (char*)fnCall->Env);
-                                filter->unk90 = strength;
+                                filter->strength = strength;
 
                                 if (fnCall->NArgs > 7) {
                                     Val* qualityArg = GASFnCall_Arg((char*)fnCall, 7);

@@ -128,7 +128,7 @@ namespace {
 // Struct_1405eee10_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405eee10_sub {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;  // 32
+    unsigned short index;  // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
     void* unk38;  // 38
 };
@@ -194,7 +194,7 @@ namespace {
 // Struct_1405f04b0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f04b0_ret {
     unsigned char _pad_0[0x4A];
-    bool unk4A;  // 4A
+    bool matchFlag;  // 4A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f04b0_ret) == 0x4B, "Struct_1405f04b0_ret layout");
 }
@@ -276,7 +276,7 @@ namespace {
 // Struct_1405f1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f1560_head {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f1560_head) == 0x10, "Struct_1405f1560_head layout");
 }
@@ -285,8 +285,8 @@ namespace {
 // Struct_1405f04b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f04b0_bucket {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long matchKey;                    // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405f04b0_bucket) == 0x18, "Struct_1405f04b0_bucket layout");
 }
@@ -294,11 +294,11 @@ static_assert(sizeof(Struct_1405f04b0_bucket) == 0x18, "Struct_1405f04b0_bucket 
 namespace {
 // Struct_1405f04b0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f04b0_entry {
-    Struct_1405f04b0_entry* unk00;  // 00
+    Struct_1405f04b0_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     char unk10;  // 10
     unsigned char _pad_11[0x1F];
-    long long unk30;  // 30
+    long long rootTopicInfo;  // 30  src: GUESS (medium)
     unsigned char _pad_38[0x10];
     char unk48;  // 48
     unsigned char _pad_49[0x7];
@@ -678,7 +678,7 @@ struct Struct_1405f0250_candidate {
     unsigned char _pad_0[0x20];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0xC];
-    long long unk30;                    // 30
+    long long handler;                    // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -690,7 +690,7 @@ struct Struct_1405f0250_formList {
     unsigned char _pad_0[0x58];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1405f0250_formList) == 0x70, "Struct_1405f0250_formList layout");
@@ -820,7 +820,7 @@ namespace {
 // Struct_1405ee620_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ee620_desc {
     unsigned char _pad_0[0x32];
-    unsigned short unk32;  // 32
+    unsigned short index;  // 32  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1405ee620_desc) == 0x38, "Struct_1405ee620_desc layout");
@@ -829,7 +829,7 @@ namespace {
 // Struct_1405ee620_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ee620_item {
     unsigned char _pad_0[0x50];
-    Struct_1405ee620_desc* unk50;  // 50
+    Struct_1405ee620_desc* description;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ee620_item) == 0x58, "Struct_1405ee620_item layout");
 }
@@ -1107,7 +1107,7 @@ void MenuTopicManager::UpdateDialogueQueue(bool skipSort /* src: GUESS (low) */,
                     Struct_1405eee10_sub* sub = item->unk50;  // src: GUESS (low)
                     if (!sub)
                         break;
-                    uint16_t idx = sub->unk32;  // src: GUESS (low)
+                    uint16_t idx = sub->index;  // src: GUESS (low)
                     if (g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype[(size_t)idx * 10] != 1)
                         break;
                     node = node->next;
@@ -1335,7 +1335,7 @@ void MenuTopicManager::AdvanceDialogue() {
 long long MenuTopicManager::LoadNextTopicList() {
     SKD_FN(1405f04b0);
     Struct_1405f04b0_entry* entry = (Struct_1405f04b0_entry*)this->selectedResponseNode;  // src: GUESS (medium)
-    if (entry) entry = entry->unk00;
+    if (entry) entry = entry->next;
     long long extra = 0;  // src: GUESS (low)
     TESTopicKeyEntry* cur = nullptr;  // src: GUESS (medium)
     Struct_1405f04b0_refObj* refHandle = 0;  // src: GUESS (medium)
@@ -1345,8 +1345,8 @@ long long MenuTopicManager::LoadNextTopicList() {
         extra = entry->unk50;
         if (!entry->unk48) {
             if (entry->unk10) {
-                *(long long*)&this->rootTopicInfo = entry->unk30;
-                cur = (TESTopicKeyEntry*)sub_1403f4a40((void*)entry->unk30);
+                *(long long*)&this->rootTopicInfo = entry->rootTopicInfo;
+                cur = (TESTopicKeyEntry*)sub_1403f4a40((void*)entry->rootTopicInfo);
             } else {
                 this->rootTopicInfo = nullptr;
                 cur = nullptr;
@@ -1370,12 +1370,12 @@ long long MenuTopicManager::LoadNextTopicList() {
                 BSCRC32_CRC_8Bytes(&hash, key);
                 if (g_TESTopicInfo_ptr) {
                     Struct_1405f04b0_bucket* bucket = ARRAY_ELEMENT(Struct_1405f04b0_bucket, g_TESTopicInfo_ptr, (hash & (unsigned)(g_TESTopicInfo_int - 1)));  // src: GUESS (medium)
-                    if (bucket->unk10) {
+                    if (bucket->next) {
                         while (bucket->unk00 != key) {
-                            bucket = (Struct_1405f04b0_bucket*)bucket->unk10;
+                            bucket = (Struct_1405f04b0_bucket*)bucket->next;
                             if ((char*)bucket == (*(char**)g_TESTopicInfo_InitItemImpl_ptr)) goto lookupDone;
                         }
-                        matchKey = bucket->unk08;
+                        matchKey = bucket->matchKey;
                     }
                 }
             lookupDone:
@@ -1384,7 +1384,7 @@ long long MenuTopicManager::LoadNextTopicList() {
             ret = (Struct_1405f04b0_ret*)MenuTopicManager_CreateMenuTopic(this, node, (Opaque_1405f1560_extra*)extra, false);  // src: GUESS (low)
             if (ret) {
                 bool matchFlag = (((long long)node) == matchKey) && activeFlag;  // src: GUESS (medium)
-                ret->unk4A = matchFlag;
+                ret->matchFlag = matchFlag;
             }
             cur = cur->next;
         } while (cur);
@@ -1548,7 +1548,7 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
         goto L38;
     }
     if (!head) goto L51;
-    for (Struct_1405f1560_head* node = head; node; node = (Struct_1405f1560_head*)node->unk08)
+    for (Struct_1405f1560_head* node = head; node; node = (Struct_1405f1560_head*)node->next)
         if ((unsigned long long*)node->unk00 == (unsigned long long*)newObj) goto L38;
     {
         TESTopic* unkRef = (TESTopic*)newObj->topic;  // src: GUESS (low)
@@ -1558,18 +1558,18 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
                 if (nn) {
                     nn[0] = head->unk00;
                     ((Struct_1405f1560_nn*)nn)->unk08 = 0;
-                    ((Struct_1405f1560_nn*)nn)->unk08 = head->unk08;
-                    head->unk08 = (unsigned long long)nn;
+                    ((Struct_1405f1560_nn*)nn)->unk08 = head->next;
+                    head->next = (unsigned long long)nn;
                     head->unk00 = (unsigned long long)newObj;
                     return newObj;  // src: GUESS (low)
                 }
-                *(volatile unsigned long long*)8 = head->unk08;
-                head->unk08 = 0;
+                *(volatile unsigned long long*)8 = head->next;
+                head->next = 0;
             }
             head->unk00 = (unsigned long long)newObj;
             return newObj;  // src: GUESS (low)
         }
-        for (Struct_1405f1560_head* i = (Struct_1405f1560_head*)head->unk08; i; i = (Struct_1405f1560_head*)i->unk08)
+        for (Struct_1405f1560_head* i = (Struct_1405f1560_head*)head->next; i; i = (Struct_1405f1560_head*)i->next)
             head = i;
         if (!head->unk00) {
             head->unk00 = (unsigned long long)newObj;
@@ -1579,21 +1579,21 @@ void* MenuTopicManager::CreateMenuTopic(TESTopic* topic /* src: GUESS (medium) *
         if (nn) {
             nn[0] = (unsigned long long)newObj;
             ((Struct_1405f1560_nn*)nn)->unk08 = 0;
-            head->unk08 = (unsigned long long)nn;
+            head->next = (unsigned long long)nn;
         } else {
-            head->unk08 = 0;
+            head->next = 0;
         }
         return newObj;  // src: GUESS (low)
     }
 L38:
     if (head) {
-        Struct_1405f1560_head* next = (Struct_1405f1560_head*)head->unk08;  // src: GUESS (low)
+        Struct_1405f1560_head* next = (Struct_1405f1560_head*)head->next;  // src: GUESS (low)
         if (next || head->unk00) {
             Struct_1405f1560_head* cur = head;  // src: GUESS (low)
             Struct_1405f1560_head* prev = head;  // src: GUESS (low)
             while ((unsigned long long*)cur->unk00 != (unsigned long long*)newObj) {
                 prev = cur;
-                cur = (Struct_1405f1560_head*)cur->unk08;
+                cur = (Struct_1405f1560_head*)cur->next;
                 if (!cur) goto L51;
             }
             if (cur == head) {
@@ -1601,13 +1601,13 @@ L38:
                     head->unk00 = 0;
                     goto L51;
                 }
-                head->unk08 = next->unk08;
+                head->next = next->next;
                 head->unk00 = next->unk00;
-                next->unk08 = 0;
+                next->next = 0;
                 cur = next;
             } else {
-                prev->unk08 = cur->unk08;
-                cur->unk08 = 0;
+                prev->next = cur->next;
+                cur->next = 0;
             }
             BSSimpleList_MenuTopic_DeletingDtor(cur, 1);
         }
@@ -1696,12 +1696,12 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
     unsigned int savedFlags = 0;  // src: GUESS (low)
     long long* iter;  // src: GUESS (medium)
     bool noMatch;  // src: GUESS (medium)
-    if (formList->unk68)
+    if (formList->count)
         iter = (long long*)formList->unk58;
     else
         iter = nullptr;
     while (true) {
-        long long count = formList->unk68;  // src: GUESS (medium)
+        long long count = formList->count;  // src: GUESS (medium)
         int flagsTmp = flagBits | 1;  // src: GUESS (low)
         savedFlags = flagsTmp;
         long long endIter;  // src: GUESS (medium)
@@ -1757,7 +1757,7 @@ long long MenuTopicManager::TESForm_FindFirstMatchingRegisteredForm(Actor* filte
                             if ((candidate->unk20 & 2) != 0) {
                                 int kind = candidate->unk38;  // src: GUESS (low)
                                 if (!kind || (!fallbackForm && kind == 1)) {
-                                    TESTopic* handler = (TESTopic*)candidate->unk30;  // src: GUESS (low)
+                                    TESTopic* handler = (TESTopic*)candidate->handler;  // src: GUESS (low)
                                     if (handler) {
                                         char dummy = 0;  // src: GUESS (low)
                                         if (handler->GetBestTopicInfo((uint8_t*)&dummy, filterCtx, (Actor*)(*(long long*)&g_pPlayer), 0, 0, 0)) {
@@ -2029,10 +2029,10 @@ bool MenuTopicManager::ResetSelectedResponse(bool skip) {
             Struct_1405ee620_item* item = (Struct_1405ee620_item*)cur->item;
             if (!item)
                 break;
-            Struct_1405ee620_desc* desc = item->unk50;
+            Struct_1405ee620_desc* desc = item->description;
             if (!desc)
                 break;
-            uint16_t idx = desc->unk32;
+            uint16_t idx = desc->index;
             if (((TableEntry*)g_BGSTopicSubtypeUnion_GetTopicInfo_pTopicSubtype)[idx].state != 1)
                 break;
             cur = cur->next;

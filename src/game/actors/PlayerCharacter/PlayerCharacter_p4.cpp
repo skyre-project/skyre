@@ -87,7 +87,7 @@ namespace {
 // Struct_1407508a0_ClearSlotFlag_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1407508a0_ClearSlotFlag_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* form;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     char* unk30;  // 30
 };
@@ -238,7 +238,7 @@ namespace {
 // Struct_1407508a0_v19: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407508a0_v19 {
     unsigned char _pad_0[0x8];
-    Struct_1407508a0_v23* unk08;        // 08
+    Struct_1407508a0_v23* targetArray;        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1407508a0_v19) == 0x18, "Struct_1407508a0_v19 layout");
@@ -268,9 +268,9 @@ struct Opaque_1407508a0_v51;
 namespace {
 // Struct_1407508a0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407508a0_container {
-    void* unk00;  // 00
+    void* tintItem;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int tintCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1407508a0_container) == 0x18, "Struct_1407508a0_container layout");
@@ -334,7 +334,7 @@ struct Struct_1406ae5c0_refObj {
     unsigned char _pad_54[0x4C];
     unsigned long unkA0;  // A0
     unsigned char _pad_A4[0xC];
-    unsigned int unkB0;  // B0
+    unsigned int slotIndex;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1406ae5c0_refObj) == 0xB8, "Struct_1406ae5c0_refObj layout");
@@ -536,7 +536,7 @@ __forceinline void ClearSlotFlag(RefObj_140741820* base /* src: GUESS (medium) *
         Struct_1407508a0_ClearSlotFlag_entry* entry = (Struct_1407508a0_ClearSlotFlag_entry*)((Struct_140741820_base_el*)base)[idx].unk00;  // src: GUESS (medium)
         Struct_1407508a0_ClearSlotFlag_data* data = (Struct_1407508a0_ClearSlotFlag_data*)entry->unk30;  // src: GUESS (medium)
         if (data) {
-            TESForm* form = (TESForm*)entry->unk10;  // src: GUESS (medium)
+            TESForm* form = (TESForm*)entry->form;  // src: GUESS (medium)
             if (form) {
                 unsigned char ft = form->formType;  // src: GUESS (low)
                 if (ft == 0x1a || ft == 0x1f)
@@ -630,7 +630,7 @@ namespace {
 // Struct_14074a750_inserted: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14074a750_inserted {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14074a750_inserted) == 0x10, "Struct_14074a750_inserted layout");
 }
@@ -710,7 +710,7 @@ namespace {
 struct Struct_1407598e0_v7 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407598e0_v7) == 0x18, "Struct_1407598e0_v7 layout");
 }
@@ -739,7 +739,7 @@ struct TESWorldSpace;
 namespace {
 // Struct_140742b90_fallback: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140742b90_fallback {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 }
 extern "C" TESWorldSpace* TES_GetWorldSpace(TES* a);  // 1401a2610
@@ -1019,7 +1019,7 @@ namespace {
 // Struct_140743d40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140743d40_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entryRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     void* unk30;  // 30
 };
@@ -1207,8 +1207,8 @@ struct TESDataHandler;
 namespace {
 // Struct_14074e600_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14074e600_newNode {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* questObjective;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14074e600_newNode) == 0x10, "Struct_14074e600_newNode layout");
 }
@@ -1327,7 +1327,7 @@ namespace {
 // Struct_1407543b0_container_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407543b0_container_2 {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* list;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407543b0_container_2) == 0xB0, "Struct_1407543b0_container_2 layout");
 }
@@ -1550,7 +1550,7 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
         if ((char*)targetEntry == targetsLimit)
             break;
         if (targetEntry)
-            targetArray = targetEntry->unk08;
+            targetArray = targetEntry->targetArray;
         if (targetArray) {
             char* arrayHeader;
             if (targetArray->unk00) {
@@ -1735,18 +1735,18 @@ void PlayerCharacter::Revert(BGSLoadFormBuffer* buf__p /* src: GUESS (medium) */
     }
 
     Struct_1407508a0_container* container = (Struct_1407508a0_container*)&this->tintMasks;  // src: GUESS (low)
-    uint32_t tintCount = container->unk10;
+    uint32_t tintCount = container->tintCount;
     if (tintCount) {
-        void** tintItem = (void**)container->unk00;
+        void** tintItem = (void**)container->tintItem;
         void** tintEnd = tintItem + tintCount;
         while (tintItem != tintEnd) {
             operator_delete_sized(*tintItem, 0x18);
             ++tintItem;
         }
     }
-    if (container->unk00) {
+    if (container->tintItem) {
         BSTArrayHeapAllocator_Deallocate(container);
-        container->unk10 = 0;
+        container->tintCount = 0;
     }
 
     this->jailSentence = 0;
@@ -1831,7 +1831,7 @@ bool PlayerCharacter::ComputeCurrentMovementType(unsigned* outValue /* src: GUES
                 // Table lookup runs under the recursive lock with tag 0x3a set.
                 TagScope_1406ae5c0 tag(0x3A);  // src: GUESS (medium)
                 LockGuard lock((volatile unsigned long*)&refObj->unkA0);  // src: GUESS (medium)
-                unsigned slotIndex = refObj->unkB0;  // src: GUESS (medium)
+                unsigned slotIndex = refObj->slotIndex;  // src: GUESS (medium)
                 if (slotIndex < refObj->unk50) {
                     char* slotBase = (refObj->unk40 >= 0) ? (char*)refObj->unk48 : (char*)&refObj->unk48;  // src: GUESS (medium)
                     AnimationSystemUtils_GetMotionStateFunctor_call((char*)&ctx, &((void**)slotBase)[(size_t)slotIndex]);
@@ -2088,7 +2088,7 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
                 Struct_14074a750_node* node = (Struct_14074a750_node*)cur->unk00;  // src: GUESS (medium)
                 if (!node)
                     break;
-                cur = (Struct_14074a750_inserted*)cur->unk08;
+                cur = (Struct_14074a750_inserted*)cur->next;
                 if ((long long)node == (long long)item) {
                     unsigned char flags = node->unk18->unkDC;  // src: GUESS (low)
                     if (!((flags >> 3) & 1))
@@ -2105,12 +2105,12 @@ char PlayerCharacter::AddQuestStageItem(BGSQuestObjective* item /* src: GUESS (m
             inserted = newNode;
             if (newNode) {
                 newNode->unk00 = head->unk00;
-                newNode->unk08 = 0;
+                newNode->next = 0;
             } else {
                 cur = 0;
             }
-            cur->unk08 = head->unk08;
-            head->unk08 = (long long)cur;
+            cur->next = head->next;
+            head->next = (long long)cur;
         }
         head->unk00 = (long long)item;
         if ((unsigned char)Script_GetProcessScripts()) {
@@ -2216,9 +2216,9 @@ void PlayerCharacter::SetStolenItemValueCrime(unsigned long long lookupKey /* sr
     if (tbl) {
         unsigned long long idx = (unsigned long long)(((Struct_1407598e0_a1*)this)->unk42C - 1) & (unsigned long long)hash;
         Struct_1407598e0_v7* entry = (Struct_1407598e0_v7*)((unsigned long long*)tbl + 3 * idx);
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != lookupKey) {
-                entry = (Struct_1407598e0_v7*)entry->unk10;
+                entry = (Struct_1407598e0_v7*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)((Struct_1407598e0_a1*)this)->unk438)
                     goto LABEL_8;
             }
@@ -2369,7 +2369,7 @@ TESObjectCELL* PlayerCharacter::GetWaterCell(float radius /* src: GUESS (high) *
                         if (clamped) {
                             Struct_140742b90_fallback* fallback = (Struct_140742b90_fallback*)TES_FindFirstGridCellWithWater((*(char**)&g_tes));  // src: GUESS (medium)
                             if (fallback) {
-                                cell = (TESObjectCELL*)fallback->unk00;
+                                cell = (TESObjectCELL*)fallback->cell;
                             }
                         }
                     }
@@ -2802,12 +2802,12 @@ void* PlayerCharacter::CopyToInventoryActor(void* other__p) {
         for (int idx = 0; idx < 0x2a; ++idx) {  // 42 entries  // src: GUESS (high)
             Struct_140743d40_entry* entry = (Struct_140743d40_entry*)((char*)(table->unk00) + 0x78 * idx);  // src: GUESS (low)
             if (entry->unk30) {
-                char* entryRef = (char*)entry->unk10;  // src: GUESS (low)
+                char* entryRef = (char*)entry->entryRef;  // src: GUESS (low)
                 if (entryRef) {
                     if (entryRef != skipRef) {
                         if (entryRef[0x1A] != 0x1A || (result = (void*)(*(unsigned char (**)(char*))(*(char**)entryRef + 0xC8))(entryRef), (unsigned char)(size_t)result)) {
                             result = (*(void* (**)(void*, void*, int, int, int))((Struct_140743d40_unk00_2*)other_->unk00)->unk2D0)(
-                                other_, entry->unk10, 0, 1, 0);
+                                other_, entry->entryRef, 0, 1, 0);
                         }
                     }
                 }
@@ -3160,19 +3160,19 @@ unsigned int PlayerCharacter::LoadGame_14074e600(BGSLoadGameBuffer* loadBuffer /
                     BGSQuestObjective* questObjective = TESQuestStage_GetStageItem(questStage, bVal);
                     if (questObjective) {
                         Struct_14074e600_newNode* node = (Struct_14074e600_newNode*)&this->questLog;
-                        for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->unk08; next; next = next->unk08)
+                        for (Struct_14074e600_next* next = (Struct_14074e600_next*)node->next; next; next = next->unk08)
                             node = (Struct_14074e600_newNode*)next;
-                        if (node->unk00) {
+                        if (node->questObjective) {
                             Struct_14074e600_newNode* newNode = (Struct_14074e600_newNode*)MMAlloc(0x10);
                             if (newNode) {
-                                newNode->unk00 = questObjective;
-                                newNode->unk08 = nullptr;
-                                node->unk08 = newNode;
+                                newNode->questObjective = questObjective;
+                                newNode->next = nullptr;
+                                node->next = newNode;
                             } else {
-                                node->unk08 = nullptr;
+                                node->next = nullptr;
                             }
                         } else {
-                            node->unk00 = questObjective;
+                            node->questObjective = questObjective;
                         }
                     }
                 }
@@ -3677,7 +3677,7 @@ void PlayerCharacter::SetPlayerStartSpells() {
         EffectSettingCollection_ClearKnownEffects();  // ClearAllPlayerKnownForms
         unsigned index = 0;  // src: GUESS (high) (loop counter into entry list)
         while (1) {
-            Struct_1407543b0_list* list = (Struct_1407543b0_list*)container->unkA8;  // src: GUESS (medium) (entry array holder)
+            Struct_1407543b0_list* list = (Struct_1407543b0_list*)container->list;  // src: GUESS (medium) (entry array holder)
             if (!list || index >= list->unk18)
                 break;
             char* entry = ((char**)list->unk00)[(size_t)index];  // src: GUESS (medium) (entry pointer)

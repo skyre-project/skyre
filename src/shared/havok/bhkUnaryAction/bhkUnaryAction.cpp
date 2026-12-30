@@ -69,7 +69,7 @@ namespace {
 // Struct_141090b50_otherReferencedObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141090b50_otherReferencedObject {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long otherValue;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141090b50_otherReferencedObject) == 0x38, "Struct_141090b50_otherReferencedObject layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_141090df0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141090df0_owner {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* rigidBody;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     void* unk30;  // 30
 };
@@ -140,7 +140,7 @@ namespace {
 struct Struct_141090d30_entry {
     unsigned long long unk00;           // 00
     Struct_141090d30_unk08* unk08;      // 08
-    Struct_141090d30_entry* unk10;      // 10
+    Struct_141090d30_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141090d30_entry) == 0x18, "Struct_141090d30_entry layout");
 }
@@ -216,7 +216,7 @@ bool bhkUnaryAction::IsEqual(NiObject* object) {
         // object is the same bhkUnaryAction layout; +0x10 is its referencedObject.
         Struct_141090b50_otherReferencedObject* otherReferencedObject = (Struct_141090b50_otherReferencedObject*)((bhkUnaryAction*)object)->referencedObject;  // src: GUESS (medium)
         if (otherReferencedObject)
-            otherValue = otherReferencedObject->unk30;
+            otherValue = otherReferencedObject->otherValue;
         return selfValue == otherValue;  // src: GUESS (low)
     }
     return isEqualBase;  // src: GUESS (low)
@@ -251,7 +251,7 @@ unsigned int bhkUnaryAction::MoveToWorld_141090df0(bhkWorld* world /* src: GUESS
                 if (owner)
                     owner = (Struct_141090df0_owner*)owner->unk30;
                 if (owner) {
-                    Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->unk18;  // src: GUESS (low)
+                    Struct_141090df0_rigidBody* rigidBody = (Struct_141090df0_rigidBody*)owner->rigidBody;  // src: GUESS (low)
                     if (rigidBody) {
                         if (!(*(unsigned int (**)(void*))(rigidBody->unk00)->unk138)(rigidBody) && !world->addBatchDepth) {
                             (*(void (**)(void*, void*))(rigidBody->unk00)->unk148)(rigidBody, world);
@@ -296,9 +296,9 @@ long long bhkUnaryAction::CopyMembers_90d30(bhkSerializable* copyArg /* src: GUE
         if (buckets) {
             unsigned long long bucketIndex = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
             Struct_141090d30_entry* entry = (Struct_141090d30_entry*)(buckets + bucketIndex * 24);  // src: GUESS (low)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != (unsigned long long)key) {
-                    entry = entry->unk10;
+                    entry = entry->next;
                     if ((char*)entry == (char*)table->sentinel)
                         return bhkSerializable_CopyMembers(self, copyArg, table);
                 }

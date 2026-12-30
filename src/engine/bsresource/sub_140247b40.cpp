@@ -15,12 +15,12 @@ namespace {
 // Struct_140247b40_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140247b40_table {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140247b40_table) == 0x10, "Struct_140247b40_table layout");
 }
 extern "C" long long sub_140247b40(Struct_140247b40_table* table /* src: GUESS (medium) */, unsigned* key /* src: GUESS (medium) */, long long* target /* src: GUESS (low) */) {
-    int probesLeft = table->unk08;  // src: GUESS (medium) capacity from table[1]
+    int probesLeft = table->probesLeft;  // src: GUESS (medium) capacity from table[1]
     long long found = 0;  // src: GUESS (medium) matching or first-free slot
     unsigned mask = probesLeft - 1;  // src: GUESS (medium) capacity - 1
     unsigned probeIndex = key[0];  // src: GUESS (medium) initial probe index

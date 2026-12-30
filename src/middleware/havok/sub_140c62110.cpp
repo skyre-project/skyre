@@ -35,7 +35,7 @@ struct Struct_140c62110_a1 {
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int nextFree;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c62110_a1) == 0x28, "Struct_140c62110_a1 layout");
@@ -57,7 +57,7 @@ extern "C" void sub_140c62110(Struct_140c62110_a1* self, unsigned long long key 
             i = ((Struct_140c62110_unk00*)((char*)unk00 + nodeOffset))->unk08;
             nodeOffset = 0x10LL * i;
         }
-        ((Struct_140c62110_unk00_el*)unk00)[i].unk08 = self->unk20;
-        self->unk20 = nextFree;
+        ((Struct_140c62110_unk00_el*)unk00)[i].unk08 = self->nextFree;
+        self->nextFree = nextFree;
     }
 }

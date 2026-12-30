@@ -28,8 +28,8 @@ namespace {
 struct Struct_140291560_entry1 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* list;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140291560_entry1) == 0x18, "Struct_140291560_entry1 layout");
 }
@@ -38,8 +38,8 @@ namespace {
 // Struct_140291560_entry2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140291560_entry2 {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int coord;                 // 04  src: GUESS (medium)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140291560_entry2) == 0x10, "Struct_140291560_entry2 layout");
 }
@@ -166,16 +166,16 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
         return;
 
     Struct_140291560_entry1* entry1 = &((Struct_140291560_entry1*)table1)[(hash1 & (queue->unk0C - 1))];
-    if (entry1->unk10 == nullptr)
+    if (entry1->next == nullptr)
         return;
 
     while (entry1->unk00 != packedCoord) {
-        entry1 = (Struct_140291560_entry1*)entry1->unk10;
+        entry1 = (Struct_140291560_entry1*)entry1->next;
         if ((char*)entry1 == (char*)queue->unk18)
             return;
     }
 
-    uint32_t* list = (uint32_t*)entry1->unk08;
+    uint32_t* list = (uint32_t*)entry1->list;
     if (!list)
         return;
 
@@ -217,13 +217,13 @@ extern "C" void sub_140291560(Struct_140291560_queue* queue /* src: GUESS (low) 
                     char* table2 = (char*)queue->unk58;
                     if (table2) {
                         Struct_140291560_entry2* entry2 = &((Struct_140291560_entry2*)table2)[(hash2 & (queue->unk3C - 1))];
-                        if (entry2->unk08 != nullptr) {
+                        if (entry2->next != nullptr) {
                             while (entry2->unk00 != id) {
-                                entry2 = (Struct_140291560_entry2*)entry2->unk08;
+                                entry2 = (Struct_140291560_entry2*)entry2->next;
                                 if ((char*)entry2 == (char*)queue->unk48)
                                     goto not_found;
                             }
-                            item.coord = entry2->unk04;
+                            item.coord = entry2->coord;
                             goto do_add;
                         }
                     }

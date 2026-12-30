@@ -7,8 +7,8 @@ struct BSImagespaceShader;
 namespace {
 // Struct_141546520_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141546520_rec {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int width;                          // 00  src: GUESS (low)
+    int height;                          // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141546520_rec) == 0x8, "Struct_141546520_rec layout");
 }
@@ -37,8 +37,8 @@ extern "C" int sub_141546520(BSImagespaceShader** ctx /* src: GUESS (low) */, in
         return retOnSkip;  // src: GUESS (low)
     long long recIndex = retOnSkip;  // src: GUESS (medium) record index
     Struct_141546520_rec* rec = (Struct_141546520_rec*)(BSGraphics_gRenderTargetManager + recIndex * 28);  // src: GUESS (medium) scale record
-    int width = rec->unk00;  // src: GUESS (low) record width
-    int height = rec->unk04;  // src: GUESS (low) record height
+    int width = rec->width;  // src: GUESS (low) record width
+    int height = rec->height;  // src: GUESS (low) record height
     float rtParams[4];  // src: GUESS (medium) render target parameters
     rtParams[0] = scaleX;
     rtParams[1] = scaleY;

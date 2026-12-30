@@ -94,7 +94,7 @@ namespace {
 // Struct_14110b230_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b230_v17 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -105,7 +105,7 @@ namespace {
 // Struct_14110b230_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b230_v20 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -190,20 +190,20 @@ extern "C" __int64 sub_14110b230(char** solverCtx /* src: GUESS (medium) */, hkJ
     hkJobQueue_addJob_f9700(jobQueue, &arg, 0, 0);
 
     Struct_14110b230_v17* monitorStream = (Struct_14110b230_v17*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b230_v18* timerCommand = (Struct_14110b230_v18*)monitorStream->unk08;
+    Struct_14110b230_v18* timerCommand = (Struct_14110b230_v18*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_StSolverExport;
         timerCommand->unk08 = __rdtsc();
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     ((void (*)(void*, void*, void*, void*))hkExportImpulsesAndRhs_Thunk)(*solverCtx + 0x2C0, unk20->unk60, unk20->unk58, unk20->unk40);
 
     Struct_14110b230_v20* endStream = (Struct_14110b230_v20*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_14110b230_v21* endCommand = (Struct_14110b230_v21*)endStream->unk08;
+    Struct_14110b230_v21* endCommand = (Struct_14110b230_v21*)endStream->endCommand;
     if ((unsigned long long)endCommand < endStream->unk18) {
         endCommand->unk00 = str_lt;
         endCommand->unk08 = __rdtsc();
-        endStream->unk08 = (unsigned long long)&endCommand->unk10;
+        endStream->endCommand = (unsigned long long)&endCommand->unk10;
     }
     return hkJobQueue_finishJobAndGetNextJob(jobQueue, oldJob, oldJob, 0);
 }

@@ -47,7 +47,7 @@ namespace {
 // Struct_140bdc160_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdc160_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int state;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdc160_obj) == 0x10, "Struct_140bdc160_obj layout");
 }
@@ -67,17 +67,17 @@ extern "C" bool sub_140bdc160(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 Struct_140bdc160_manager* manager = (Struct_140bdc160_manager*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium)
                 Struct_140bdc160_obj* obj = (Struct_140bdc160_obj*)*slot;  // src: GUESS (medium)
                 if (obj) {
-                    long state = obj->unk0C;  // src: GUESS (medium)
+                    long state = obj->state;  // src: GUESS (medium)
                     for (;;) {
                         if (state == 0x30000001) {
-                            long prevState = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, state);  // src: GUESS (medium)
+                            long prevState = _InterlockedCompareExchange((volatile long*)&obj->state, 0x40000000, state);  // src: GUESS (medium)
                             if (prevState == state) {
                                 BSResource_EntryQueue_Push_c8620(&manager->unk1F8, obj, manager->unk228 + 1);
                                 break;
                             }
                             state = prevState;
                         } else {
-                            long prevState = _InterlockedCompareExchange((volatile long*)&obj->unk0C, state - 1, state);  // src: GUESS (medium)
+                            long prevState = _InterlockedCompareExchange((volatile long*)&obj->state, state - 1, state);  // src: GUESS (medium)
                             bool retry = prevState != state;  // src: GUESS (medium)
                             state = prevState;
                             if (!retry) break;

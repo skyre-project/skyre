@@ -38,7 +38,7 @@ namespace {
 struct Struct_1411f3dd0_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3dd0_entry) == 0x18, "Struct_1411f3dd0_entry layout");
 }
@@ -79,7 +79,7 @@ extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u6
         char* bucket = (char*)self->unk10C0;  // src: GUESS (medium) (bucket array)
         if (bucket) {
             Struct_1411f3dd0_entry* entry = &((Struct_1411f3dd0_entry*)bucket)[(hash & (unsigned)((int)self->unk10A4 - 1))];  // src: GUESS (medium) (chain head)
-            bool atEnd = entry->unk10 == nullptr;  // src: GUESS (medium) (chain terminator check)
+            bool atEnd = entry->next == nullptr;  // src: GUESS (medium) (chain terminator check)
             while (!atEnd) {
                 if (entry->unk00 == key) {
                     Struct_1411f3dd0_value* value = (Struct_1411f3dd0_value*)entry->unk08;  // src: GUESS (medium) (ref-counted value)
@@ -94,7 +94,7 @@ extern "C" void sub_1411f3dd0(Struct_1411f2e50* owner /* src: GUESS (low) */, u6
                     entryValue->unk40 = newValue;
                     break;
                 }
-                entry = (Struct_1411f3dd0_entry*)entry->unk10;
+                entry = (Struct_1411f3dd0_entry*)entry->next;
                 atEnd = (char*)entry == (char*)self->unk10B0;
             }
         }

@@ -10,7 +10,7 @@ struct Struct_140c4bdb0_a1 {
     unsigned short unk06;               // 06
     float unk08;                        // 08
     unsigned char _pad_C[0x10];
-    unsigned short unk1C;  // 1C
+    unsigned short stride;  // 1C  src: GUESS (low)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_140c4bdb0_a1) == 0x20, "Struct_140c4bdb0_a1 layout");
@@ -33,7 +33,7 @@ extern "C" __int64 sub_140c4bdb0(Struct_140c4bdb0_a1* self /* src: GUESS (medium
         delta = 1.0f;
     }
     unsigned short w0 = self->unk00;
-    unsigned short stride = self->unk1C;
+    unsigned short stride = self->stride;
     char* poseFirst = (char*)self + (int)(curIv * stride + w0);
     char* poseSecond = (char*)self + (int)((curIv + 1) * stride + w0);
     return hkaQuantizedAnimation_sampleFullPose_4bef0(self, poseFirst, poseSecond, (__int64)bonesOut, floatsOut, boneWeightsOut, floatWeightsOut, referencePose, referenceFloats, bonesScratch0, bonesScratch1, floatsScratch0, floatsScratch1, delta, useSlerp, frameSteppingTolerance);

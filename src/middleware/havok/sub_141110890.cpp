@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_141110890_v7) == 0x18, "Struct_141110890_v7 layout")
 namespace {
 // Struct_141110890_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141110890_p {
-    int unk00;  // 00
+    int endpointIndex;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
     int unk10;                          // 10
@@ -47,7 +47,7 @@ extern "C" char DAT_1420bce08[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_141110890(Struct_141110890_p* edgeRec /* src: GUESS (medium) */, int endpointIndex /* name src: FO4_PDB */, Struct_141110890_triangle* triangle /* name src: FO4_PDB */, int triangleIndex /* name src: FO4_PDB */) {
     Struct_141110890_p* p = edgeRec;
-    p->unk00 = endpointIndex;
+    p->endpointIndex = endpointIndex;
     p->unk08 = 0;
     p->unk10 = 0;
     p->unk14 = 0x80000000;

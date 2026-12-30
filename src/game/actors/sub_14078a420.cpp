@@ -20,7 +20,7 @@ namespace {
 // Struct_14078a420_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14078a420_owner {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* slotArray;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
@@ -92,7 +92,7 @@ extern "C" int sub_14078a420(clib::BSTArray<void>* handleList /* src: GUESS (med
                         functor.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     }
                     if (slot != 0xFFFFFFFFu) {
-                        Opaque_14078a420_slotArray* slotArray = (Opaque_14078a420_slotArray*)owner->unk08;  // src: GUESS (medium)
+                        Opaque_14078a420_slotArray* slotArray = (Opaque_14078a420_slotArray*)owner->slotArray;  // src: GUESS (medium)
                         ((char**)slotArray)[slot] = obj;
                         _InterlockedIncrement((volatile long*)&((Actor*)obj)->_refCount);
                         obj = handleObj;

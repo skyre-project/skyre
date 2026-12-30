@@ -84,7 +84,7 @@ namespace {
 struct Struct_1401e9d60_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* subPtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e9d60_entry) == 0x18, "Struct_1401e9d60_entry layout");
 }
@@ -330,7 +330,7 @@ static_assert(sizeof(Struct_1401e9fc0_a1) == 0x1B, "Struct_1401e9fc0_a1 layout")
 namespace {
 // Struct_1401e9ff0_mem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e9ff0_mem {
-    unsigned long long unk00;           // 00
+    unsigned long long keepCount;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1401e9ff0_mem) == 0x10, "Struct_1401e9ff0_mem layout");
@@ -829,7 +829,7 @@ TESGlobal* TESLeveledList::ResolveEntries(TESLevCharacter* loadCtx /* src: GUESS
                         g_BGSBipedModelList_ResolveListFormRef_flag = 0;
                     }
                 }
-                Opaque_1401e9d60_subPtr* subPtr = (Opaque_1401e9d60_subPtr*)entry->unk10;  // src: GUESS (medium)
+                Opaque_1401e9d60_subPtr* subPtr = (Opaque_1401e9d60_subPtr*)entry->subPtr;  // src: GUESS (medium)
                 if (subPtr)
                     ContainerItemExtra_InitItem(subPtr, loadCtx);
                 ++idx;
@@ -989,7 +989,7 @@ void TESLeveledList::RemoveAllScriptAddedLeveledObjects() {
                 allocSize = ~0ull;
             Struct_1401e9ff0_mem* mem = (Struct_1401e9ff0_mem*)mm_alloc(allocSize);  // src: GUESS (medium)
             if (mem) {
-                mem->unk00 = keepCount;
+                mem->keepCount = keepCount;
                 newArr = (char*)&mem->unk08;
                 EHVectorConstructorIterator(newArr, 0x18, keepCount, (void (*)(void*))LEVELED_OBJECT_ctor, (void (*)(void*))LEVELED_OBJECT_dtor);
             } else {

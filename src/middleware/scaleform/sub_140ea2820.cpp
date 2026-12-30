@@ -11,8 +11,8 @@ struct Struct_140ea2820_node {
     char* unk00;                        // 00
     char* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* prev;                        // 18  src: GUESS (low)
+    char* next;                        // 20  src: GUESS (low)
     char* unk28;                        // 28
     char* unk30;                        // 30
 };
@@ -32,8 +32,8 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */
     if (splitFront) {
         node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)queue, tbl, start, diff);
         Struct_140ea0ae0* prev = a2->unk18;
-        node->unk20 = (char*)a2;
-        node->unk18 = (char*)prev;
+        node->next = (char*)a2;
+        node->prev = (char*)prev;
         *(char**)&prev->unk20 = (char*)node;
         a2->unk42 += (uint16_t)diff;
         uint16_t newStart = a2->unk42;
@@ -42,8 +42,8 @@ extern "C" void sub_140ea2820(GFxGlyphSlotQueue* queue /* src: GUESS (medium) */
     } else {
         node = (Struct_140ea2820_node*)GFxGlyphSlotQueue_initNewSlot((char*)queue, tbl, start + newLength, diff);
         Struct_140ea0ae0* next = a2->unk20;
-        node->unk18 = (char*)a2;
-        node->unk20 = (char*)next;
+        node->prev = (char*)a2;
+        node->next = (char*)next;
         *(char**)&next->unk18 = (char*)node;
         *(char**)&a2->unk20 = (char*)node;
     }

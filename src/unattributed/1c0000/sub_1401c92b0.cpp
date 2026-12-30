@@ -34,7 +34,7 @@ struct Opaque_1401c92b0_lastResult;
 namespace {
 // Struct_1401c92b0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c92b0_child {
-    void* unk00;                        // 00
+    void* childShared;                        // 00  src: GUESS (low)
     Struct_1401c92b0_child* unk08;      // 08
 };
 static_assert(sizeof(Struct_1401c92b0_child) == 0x10, "Struct_1401c92b0_child layout");
@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1401c92b0_child) == 0x10, "Struct_1401c92b0_child la
 namespace {
 // Struct_1401c92b0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c92b0_owner {
-    void* unk00;                        // 00
+    void* sharedObj;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1401c92b0_owner) == 0x10, "Struct_1401c92b0_owner layout");
@@ -65,7 +65,7 @@ extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* owner /* src: GUESS (medi
             Struct_1401c92b0_child* child = (Struct_1401c92b0_child*)owner->unk08;  // src: GUESS (medium)
             if (child) {
                 sub_1401c92b0((Struct_1401c92b0_owner*)child, 0, 0);
-                NiRefObject* childShared = (NiRefObject*)child->unk00;  // src: GUESS (medium)
+                NiRefObject* childShared = (NiRefObject*)child->childShared;  // src: GUESS (medium)
                 if (childShared && _InterlockedExchangeAdd((volatile long*)&childShared->_refCount, -1) == 1)
                     childShared->DeleteThis();
                 // Frees the child block (size 0x10); the callee takes arguments in this build.
@@ -74,9 +74,9 @@ extern "C" void* sub_1401c92b0(Struct_1401c92b0_owner* owner /* src: GUESS (medi
         }
         owner->unk08 = node;
     }
-    Struct_1401c92b0_sharedObj* sharedObj = (Struct_1401c92b0_sharedObj*)owner->unk00;  // src: GUESS (medium)
+    Struct_1401c92b0_sharedObj* sharedObj = (Struct_1401c92b0_sharedObj*)owner->sharedObj;  // src: GUESS (medium)
     if (sharedObj) {
-        owner->unk00 = 0;
+        owner->sharedObj = 0;
         if (_InterlockedExchangeAdd((volatile long*)&sharedObj->unk08, -1) == 1)
             return ((void* (*)(void*))(*(const NiRefObject_vtbl**)sharedObj)->DeleteThis)(sharedObj);
     }

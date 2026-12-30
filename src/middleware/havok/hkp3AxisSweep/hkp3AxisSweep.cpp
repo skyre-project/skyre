@@ -253,7 +253,7 @@ namespace {
 // Struct_140c10f90_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v10 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v10) == 0x4, "Struct_140c10f90_v10 layout");
 }
@@ -262,7 +262,7 @@ namespace {
 // Struct_140c10f90_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v14 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v14) == 0x4, "Struct_140c10f90_v14 layout");
 }
@@ -271,7 +271,7 @@ namespace {
 // Struct_140c10f90_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v18 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v18) == 0x4, "Struct_140c10f90_v18 layout");
 }
@@ -280,7 +280,7 @@ namespace {
 // Struct_140c10f90_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v22 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v22) == 0x4, "Struct_140c10f90_v22 layout");
 }
@@ -289,7 +289,7 @@ namespace {
 // Struct_140c10f90_v26: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v26 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v26) == 0x4, "Struct_140c10f90_v26 layout");
 }
@@ -298,7 +298,7 @@ namespace {
 // Struct_140c10f90_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c10f90_v6 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c10f90_v6) == 0x4, "Struct_140c10f90_v6 layout");
 }
@@ -337,7 +337,7 @@ namespace {
 // Struct_140c0ed20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c0ed20_item {
     unsigned char _pad_0[0x24];
-    int unk24;  // 24
+    int index;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c0ed20_item) == 0x28, "Struct_140c0ed20_item layout");
 }
@@ -1060,7 +1060,7 @@ void hkp3AxisSweep::calcAabbCache(void* axes /* src: GUESS (medium) */, void* ou
         do {
             Struct_140c0ed20_item* item = (Struct_140c0ed20_item*)*(char**)(*(char**)axes + off);
             off += 8;
-            int64_t idx = item->unk24;
+            int64_t idx = item->index;
             char* base = (char*)this->nodes.data;
             void* ptr = (char*)&((Struct_140c0ed20_base_el*)base)[idx];
             int64_t curIdx = i++;
@@ -1144,7 +1144,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
             minimumX = (unsigned short)(minimumX - 1);
         } while (copy->unk00 == *(unsigned short*)cursor);
     }
-    copy->unk02 = (unsigned short)index;
+    copy->index = (unsigned short)index;
     node[4] = minimumX;
 
     unsigned short maximumX = node[5];
@@ -1161,7 +1161,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
             maximumX = (unsigned short)(maximumX - 1);
         } while (object->unk00 == *(unsigned short*)srcCursor);
     }
-    object->unk02 = (unsigned short)index;
+    object->index = (unsigned short)index;
     node[5] = maximumX;
 
     unsigned short minimumY = node[0];
@@ -1178,7 +1178,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
             minimumY = (unsigned short)(minimumY - 1);
         } while (endPointY->unk00 == *(unsigned short*)previousMinimumY);
     }
-    endPointY->unk02 = (unsigned short)index;
+    endPointY->index = (unsigned short)index;
     node[0] = minimumY;
 
     unsigned short maximumY = node[2];
@@ -1195,7 +1195,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
             maximumY = (unsigned short)(maximumY - 1);
         } while (maximumEndPointY->unk00 == *(unsigned short*)previousMaximumY);
     }
-    maximumEndPointY->unk02 = (unsigned short)index;
+    maximumEndPointY->index = (unsigned short)index;
     node[2] = maximumY;
 
     unsigned short minimumZ = node[1];
@@ -1212,7 +1212,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
             minimumZ = (unsigned short)(minimumZ - 1);
         } while (endPointZ->unk00 == *(unsigned short*)previousMinimumZ);
     }
-    endPointZ->unk02 = (unsigned short)index;
+    endPointZ->index = (unsigned short)index;
     node[1] = minimumZ;
 
     unsigned short maximumZ = node[3];
@@ -1228,7 +1228,7 @@ long long hkp3AxisSweep::sub_140c10f90(unsigned int index /* src: GUESS (low) */
         i -= 1;
         maximumZ = (unsigned short)(maximumZ - 1);
     }
-    entry->unk02 = (unsigned short)index;
+    entry->index = (unsigned short)index;
     node[3] = maximumZ;
     return (long long)result;
 }

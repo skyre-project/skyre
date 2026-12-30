@@ -53,7 +53,7 @@ struct Struct_1401f7720_info {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401f7720_info) == 0x128, "Struct_1401f7720_info layout");
@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_1401f7720_info) == 0x128, "Struct_1401f7720_info lay
 namespace {
 // Struct_1401f7720_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f7720_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -87,7 +87,7 @@ extern "C" unsigned long long sub_1401f7720(Struct_1401f7720_root* apAVObject /*
     if (found) {
         while (node != 0) {
             Struct_1401f7720_target* target = (Struct_1401f7720_target*)node->unk10;  // src: GUESS (low) object held by the node
-            node = (Struct_1401f7720_node*)node->unk00;
+            node = (Struct_1401f7720_node*)node->next;
             if (target != 0) {
                 for (Struct_1401f7720_entry2* entry2 = (Struct_1401f7720_entry2*)((fn_t)(((void**)target->unk00))[2])(target); entry2 != 0; entry2 = entry2->unk08) {  // src: GUESS (medium) list cursor over target
                     if ((char*)entry2 == BSPSysArrayEmitter_ms_RTTI) {
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_1401f7720(Struct_1401f7720_root* apAVObject /*
     }
     Struct_1401f7720_info* info = (Struct_1401f7720_info*)((fn_t)(((void**)apAVObject->unk00))[3])(apAVObject);  // src: GUESS (medium) child table owner
     if (info != 0) {
-        unsigned short childCount = info->unk122;  // src: GUESS (medium)
+        unsigned short childCount = info->childCount;  // src: GUESS (medium)
         unsigned long long stop = 0;  // src: GUESS (medium) nonzero result ends the loop
         u64 offset = 0;  // src: GUESS (medium) byte offset into child table
         unsigned int index = 0;  // src: GUESS (medium)

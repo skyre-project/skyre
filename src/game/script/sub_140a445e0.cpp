@@ -13,7 +13,7 @@ namespace {
 struct Struct_140a445e0_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int flags;                          // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
@@ -48,7 +48,7 @@ extern "C" bool sub_140a445e0(BSScript__Internal__VirtualMachine* self /* src: G
     if (functor) {
         srcValue = srcRef->GetHandle(&value);
         functor->unk08 = 0;
-        functor->unk0C = flags;
+        functor->flags = flags;
         functor->unk00 = SkyrimScript_ForceAddRemoveRagdollFunctor_vftable;
         functor->unk10 = *srcValue;
         functor->unk18 = self;

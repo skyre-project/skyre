@@ -7,7 +7,7 @@ namespace {
 // Struct_141395f90_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141395f90_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* userObject;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141395f90_a1) == 0x10, "Struct_141395f90_a1 layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_141395f90(Struct_141395f90_a1* self /* src: GUESS (medium) *
     FixedString_FixedString_Move_86720((long long)local.buf, (long long)(source + 3));
     local.f238 = source[0x47];
 
-    Struct_141395f90_v4* userObject = (Struct_141395f90_v4*)self->unk08;
+    Struct_141395f90_v4* userObject = (Struct_141395f90_v4*)self->userObject;
     if (local.f10 == 0) {
         SharedPtr sp;
         char* p = *std_shared_ptr_shared_ptr_FromAt18(&userObject->unk28, &sp);

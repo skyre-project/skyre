@@ -43,7 +43,7 @@ namespace {
 // Struct_1408854b0_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408854b0_subObj {
     unsigned char _pad_0[0x1A0];
-    float unk1A0;  // 1A0
+    float dist;  // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_1408854b0_subObj) == 0x1A8, "Struct_1408854b0_subObj layout");
@@ -126,7 +126,7 @@ namespace {
 // Struct_140885810_innerCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140885810_innerCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int actorId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -138,7 +138,7 @@ namespace {
 // Struct_140885810_innerCtx2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140885810_innerCtx2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int otherId;  // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0xC];
@@ -277,7 +277,7 @@ void CombatBehaviorBackoff::Enter() {
         actor1->IsPointInViewCone(&actor2->data.location.x, kFloat_1p047198)) {
         Struct_140898650* curCtx = (Struct_140898650*)combat_tls6a0;  // src: GUESS (medium)
         Struct_1408854b0_subObj* subObj = (Struct_1408854b0_subObj*)*(char**)&((CombatBehaviorContext*)(((Struct_1408854b0_unk158*)curCtx->unk158)->unk20))->unk10;  // src: GUESS (medium)
-        float dist = subObj->unk1A0;  // src: GUESS (medium)
+        float dist = subObj->dist;  // src: GUESS (medium)
 
         float extraDist = 0.0f;  // src: GUESS (medium)
         float unusedOut = 0.0f;  // src: GUESS (low)
@@ -357,7 +357,7 @@ void CombatBehaviorBackoff::Update() {
             actor1 = (TESObjectREFR*)innerCtx->unkD0;
             actorId = 0;
         } else {
-            actorId = innerCtx->unk28;
+            actorId = innerCtx->actorId;
             actor1 = nullptr;
         }
 
@@ -382,7 +382,7 @@ void CombatBehaviorBackoff::Update() {
             actor2 = (Struct_140885810_actor2*)innerCtx2->unkD8;
             otherId = 0;
         } else {
-            otherId = innerCtx2->unk2C;
+            otherId = innerCtx2->otherId;
             actor2 = nullptr;
         }
 

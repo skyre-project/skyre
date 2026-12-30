@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14062ac20_nameRec_unk00) == 0x80, "Struct_14062ac20_
 namespace {
 // Struct_14062ac20_nameRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062ac20_nameRec {
-    Struct_14062ac20_nameRec_unk00* unk00;  // 00
+    Struct_14062ac20_nameRec_unk00* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062ac20_nameRec) == 0x8, "Struct_14062ac20_nameRec layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14062ac20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062ac20_node {
     unsigned char _pad_0[0x10];
-    Struct_14062ac20_node* unk10;  // 10
+    Struct_14062ac20_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062ac20_node) == 0x18, "Struct_14062ac20_node layout");
 }
@@ -53,7 +53,7 @@ struct Struct_14062ac20_owner {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062ac20_owner) == 0xA0, "Struct_14062ac20_owner layout");
 }
@@ -116,21 +116,21 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
         do {
             BSSaveDataSystemUtility__Entry* entry = (BSSaveDataSystemUtility__Entry*)((char*)entries[0] + offset);  // src: GUESS (medium)
             Struct_14062ac20_nameRec* nameRec = (Struct_14062ac20_nameRec*)BSSaveDataSystemUtility_Entry_GetCharacterNameAddress((char*)entry);  // src: GUESS (medium)
-            const char* name = (const char*)nameRec->unk00;  // src: GUESS (medium)
+            const char* name = (const char*)nameRec->name;  // src: GUESS (medium)
             if (!name)
                 name = str_Empty_19;
             BSFixedString_ctor_b0f90((char**)nameStr, name);
             key.d[0] = BSSaveDataSystemUtility_Entry_GetCharacterID((char*)entry);
             key.d[1] = entry->modded != 0;
             if (key.d[0] && (unsigned)BSFixedString_length((char* const*)nameStr)) {
-                Struct_14062ac20_owner* owner = (Struct_14062ac20_owner*)outTable->unk00;  // src: GUESS (medium)
+                Struct_14062ac20_owner* owner = (Struct_14062ac20_owner*)outTable->name;  // src: GUESS (medium)
                 BSCRC32_CRC_8Bytes(&hash, key.q);
-                char* buckets = (char*)owner->unk98;  // src: GUESS (medium)
+                char* buckets = (char*)owner->buckets;  // src: GUESS (medium)
                 Struct_14062ac20_node* node = 0;  // src: GUESS (medium)
                 unsigned long long idx = (unsigned long long)((owner->unk7C) - 1) & hash;
-                if (buckets && (node = (Struct_14062ac20_node*)(buckets + 0x18 * idx), *(char**)&node->unk10)) {
+                if (buckets && (node = (Struct_14062ac20_node*)(buckets + 0x18 * idx), *(char**)&node->next)) {
                     while (!SaveCharacterID_Equal((char*)node, (char*)&key)) {
-                        node = node->unk10;
+                        node = node->next;
                         if ((char*)node == (char*)owner->unk88)
                             goto L12;
                     }
@@ -139,7 +139,7 @@ extern "C" long long sub_14062ac20(Opaque_14062ac20_form* form /* src: GUESS (lo
                     if (key.d[1] & 1)
                         TranslatePlayerIDToPlayerNameSuffix(nameStr);
                     Opaque_14062ac20_inserted* inserted = (Opaque_14062ac20_inserted*)BSFixedString_ctor_b1040((void**)keyHolder, (void* const*)nameStr);  // src: GUESS (medium)
-                    BSTScatterTable_InsertOrAssign_2b390(&outTable->unk00->unk78, &key, inserted, tmp);
+                    BSTScatterTable_InsertOrAssign_2b390(&outTable->name->unk78, &key, inserted, tmp);
                     BSFixedString_Release((clib::BSFixedString*)keyHolder);
                 }
             }

@@ -11,7 +11,7 @@ namespace {
 // Struct_140242480_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140242480_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140242480_node) == 0x10, "Struct_140242480_node layout");
 }
@@ -44,7 +44,7 @@ unsigned int InventoryUtils___A0x3f954fdf__WornHasKeywordVisitor::ApplyToMatchin
                     self->hasKeyword = (char)target->HasKeyword((BGSKeyword*)self->unk08);
                 return (unsigned int)(bool)(self->hasKeyword == 0);
             }
-            node = (Struct_140242480_node*)node->unk08;
+            node = (Struct_140242480_node*)node->next;
             if (!node)
                 return (unsigned int)(bool)(self->hasKeyword == 0);
         }

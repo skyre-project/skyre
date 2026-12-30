@@ -21,7 +21,7 @@ namespace {
 // Struct_1406efa80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406efa80_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* remainder;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406efa80_self) == 0x10, "Struct_1406efa80_self layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1406efa80_self) == 0x10, "Struct_1406efa80_self layo
 extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 
 extern "C" void sub_1406efa80(Struct_1406efa80_self* self) {
-    long long remainder = (long long)self->unk08;  // src: GUESS (medium) list cursor, starts at current head
+    long long remainder = (long long)self->remainder;  // src: GUESS (medium) list cursor, starts at current head
     if (remainder == 0) {
         self->unk00 = 0;
         return;
@@ -38,12 +38,12 @@ extern "C" void sub_1406efa80(Struct_1406efa80_self* self) {
         long long* nextSlot = (long long*)(remainder + 8);  // src: GUESS (medium) node+8 holds the link
         remainder = *nextSlot;
         *nextSlot = 0;  // detach the rest of the chain before freeing the head
-        Struct_1406efa80_head* head = (Struct_1406efa80_head*)self->unk08;  // src: GUESS (medium) current head being released
+        Struct_1406efa80_head* head = (Struct_1406efa80_head*)self->remainder;  // src: GUESS (medium) current head being released
         if (head != 0) {
             sub_1406efa80((Struct_1406efa80_self*)head);
             operator_delete_sized(head, 0x10);
         }
-        self->unk08 = (void*)remainder;
+        self->remainder = (void*)remainder;
     } while (remainder != 0);
     self->unk00 = 0;
 }

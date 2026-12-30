@@ -45,7 +45,7 @@ struct Struct_1411c37b0_startState;
 namespace {
 // Struct_1411c37b0_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c37b0_query {
-    Struct_1411c37b0_startState* unk00;  // 00
+    Struct_1411c37b0_startState* startState;  // 00  src: GUESS (low)
     void* unk08;                         // 08
 };
 static_assert(sizeof(Struct_1411c37b0_query) == 0x10, "Struct_1411c37b0_query layout");
@@ -57,7 +57,7 @@ struct Struct_1411c37b0_startState {
     long long unk00;                    // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -118,7 +118,7 @@ inline void nudge(float* p /* src: GUESS (high) */, long long nav /* src: GUESS 
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (medium) */, long long unused2 /* src: GUESS (high) */, long long unused3 /* src: GUESS (high) */, Struct_1411c37b0_startState* outState /* src: GUESS (high) */) {
-    Struct_1411c37b0_startState* startState = query->unk00;  // src: GUESS (high)
+    Struct_1411c37b0_startState* startState = query->startState;  // src: GUESS (high)
     long long startNav = startState->unk00;  // src: GUESS (high)
     unsigned char reached = startNav != 0;  // src: GUESS (medium)
     if (!startNav)
@@ -135,7 +135,7 @@ extern "C" long long sub_1411c37b0(Struct_1411c37b0_query* query /* src: GUESS (
     State curState;  // src: GUESS (medium)
     curState.nav = startNav;
     curState.tri = startState->unk08;
-    unsigned edgeIdx = startState->unk10;  // src: GUESS (medium)
+    unsigned edgeIdx = startState->edgeIndex;  // src: GUESS (medium)
     curState.c = edgeIdx;
     curState.pos[0] = startState->unk18;
     curState.pos[1] = startState->unk1C;
@@ -216,7 +216,7 @@ LABEL_29:
     edgeIdx = curState.c;
 LABEL_30:
     outState->unk00 = curState.nav;
-    outState->unk10 = edgeIdx;
+    outState->edgeIndex = edgeIdx;
     outState->unk08 = curState.tri;
     outState->unk18 = curState.pos[0];
     outState->unk20 = curState.pos[2];
@@ -225,7 +225,7 @@ LABEL_30:
         BSNavmesh* navOut = (BSNavmesh*)(outState->unk00);  // src: GUESS (medium)
         unsigned short triOut = outState->unk08;  // src: GUESS (medium)
         tParam = tgt[2];
-        outState->unk10 = 0xFFFFFFFF;
+        outState->edgeIndex = 0xFFFFFFFF;
         BSNavmesh_ComputeTriangleZForLocation(navOut, triOut, tgt, &tParam);
         outState->unk18 = tgt[0];
         outState->unk20 = tParam;

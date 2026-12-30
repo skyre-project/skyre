@@ -62,7 +62,7 @@ namespace {
 // Struct_140f0e540_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f0e540_record {
     unsigned char _pad_0[0x48];
-    void* unk48;                        // 48
+    void* merged;                        // 48  src: GUESS (low)
     unsigned short unk50;               // 50
     unsigned char _pad_52[0x6];
 };
@@ -81,12 +81,12 @@ void NiSkinData::SortAndMergeBoneData() {
     Struct_140f0e540_records* records /* src: GUESS (low) */ = (Struct_140f0e540_records*)this;
     for (unsigned recordIdx = 0; recordIdx < records->bones; ++recordIdx) {  // src: GUESS (medium)
         Struct_140f0e540_record* record = &records->boneData[recordIdx];  // src: GUESS (medium)
-        qsort(record->unk48, record->unk50, 8, CompareIndices_0dfd0);
+        qsort(record->merged, record->unk50, 8, CompareIndices_0dfd0);
         unsigned uniqueCount = 1;  // src: GUESS (medium)
         unsigned keyCount = record->unk50;  // src: GUESS (medium)
         bool allUnique = keyCount == 1;  // src: GUESS (medium)
         if (keyCount > 1) {
-            unsigned short* keyPtr = &((Struct_140f0e540_unk48*)record->unk48)->unk08;  // src: GUESS (medium)
+            unsigned short* keyPtr = &((Struct_140f0e540_unk48*)record->merged)->unk08;  // src: GUESS (medium)
             s64 remaining = (long long)keyCount - 1;  // src: GUESS (medium)
             do {
                 unsigned prevUnique = uniqueCount++;  // src: GUESS (low)
@@ -124,7 +124,7 @@ void NiSkinData::SortAndMergeBoneData() {
             if (uniqueCount) {
                 Struct_140f0e540_dst* dst = (Struct_140f0e540_dst*)merged;  // src: GUESS (medium)
                 do {
-                    char* srcArr = (char*)record->unk48;  // src: GUESS (medium)
+                    char* srcArr = (char*)record->merged;  // src: GUESS (medium)
                     Struct_140f0e540_srcEntry* srcEntry = (Struct_140f0e540_srcEntry*)(srcArr + 8ULL * srcIdx);  // src: GUESS (medium)
                     unsigned short curKey = srcEntry->unk00;  // src: GUESS (medium)
                     float sum = 0.0f;  // src: GUESS (medium)
@@ -141,11 +141,11 @@ void NiSkinData::SortAndMergeBoneData() {
                     --outLeft;
                 } while (outLeft);
             }
-            Opaque_140f0e540_oldArray* oldArray = (Opaque_140f0e540_oldArray*)record->unk48;  // src: GUESS (medium)
+            Opaque_140f0e540_oldArray* oldArray = (Opaque_140f0e540_oldArray*)record->merged;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldArray, false);
-            record->unk48 = merged;
+            record->merged = merged;
             record->unk50 = uniqueCount;
         }
     }

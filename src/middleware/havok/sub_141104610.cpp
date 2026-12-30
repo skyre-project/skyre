@@ -10,7 +10,7 @@ struct Struct_141104610_b {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    long long unk18;                    // 18
+    long long sendFunc;                    // 18  src: GUESS (low)
     long long unk20;                    // 20
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
@@ -32,7 +32,7 @@ extern "C" char DAT_141a97e80[];
 extern "C" void* sub_141104610(Struct_141104610_b* self /* src: GUESS (medium) */, long long sendFunc /* name src: FO4_PDB */) {
     Struct_141104610_b* b = self;
     b->unk08 = 0x1FFFF;
-    b->unk18 = sendFunc;
+    b->sendFunc = sendFunc;
     b->unk00 = hkbBehaviorClient_vftable;
     b->unk10 = hkbBehaviorClient_vftable_10;
     b->unk20 = 0;

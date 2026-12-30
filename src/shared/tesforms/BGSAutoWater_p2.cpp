@@ -73,7 +73,7 @@ namespace {
 struct Struct_1405220c0_lodNode {
     void* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* bound;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405220c0_lodNode) == 0x130, "Struct_1405220c0_lodNode layout");
 }
@@ -227,11 +227,11 @@ after_lock:
     }
 
     Struct_1405220c0_lodNode* lodNode = (Struct_1405220c0_lodNode*)(new Obj138());  // src: GUESS (medium)
-    NiRefObject* oldBound = (NiRefObject*)lodNode->unk128;
+    NiRefObject* oldBound = (NiRefObject*)lodNode->bound;
     if ((char*)oldBound != (char*)holder) {
         if (holder)
             _InterlockedIncrement((volatile long*)&holder->_refCount);
-        lodNode->unk128 = holder;
+        lodNode->bound = holder;
         if (oldBound) {
             if (_InterlockedExchangeAdd((volatile long*)&oldBound->_refCount, -1) == 1)
                 oldBound->DeleteThis();

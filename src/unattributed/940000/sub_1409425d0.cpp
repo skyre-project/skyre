@@ -24,7 +24,7 @@ struct Struct_1409425d0_self {
     unsigned char _pad_0[0x38];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int entryCount;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     unsigned char unk50;  // 50
     unsigned char _pad_51[0x7];
@@ -38,7 +38,7 @@ extern "C" void sub_1409425d0(Struct_1409425d0_self* self /* src: GUESS (medium)
     if (self->unk50 != 0)
         return;
 
-    uint32_t entryCount = self->unk48;  // src: GUESS (medium)
+    uint32_t entryCount = self->entryCount;  // src: GUESS (medium)
     if (!entryCount)
         return;
 

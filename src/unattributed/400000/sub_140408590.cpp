@@ -40,8 +40,8 @@ static_assert(sizeof(Struct_140408590_secondSlot) == 0x28, "Struct_140408590_sec
 namespace {
 // Struct_140408590_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140408590_owner {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* secondSlot;                        // 00  src: GUESS (low)
+    void* firstSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140408590_owner) == 0x10, "Struct_140408590_owner layout");
 }
@@ -50,7 +50,7 @@ extern "C" __int64 sub_140408590(Struct_140408590_owner* owner /* src: GUESS (me
     __int64 releaseResult = 0;  // src: GUESS (medium) (value returned by last vfunc call)
     try {
         long decrement = -1;  // src: GUESS (high) (added to rc with InterlockedExchangeAdd)
-        Struct_140408590_firstSlot* firstSlot = (Struct_140408590_firstSlot*)owner->unk08;  // src: GUESS (medium) (second sub-object slot)
+        Struct_140408590_firstSlot* firstSlot = (Struct_140408590_firstSlot*)owner->firstSlot;  // src: GUESS (medium) (second sub-object slot)
         if (firstSlot) {
             Struct_140408590_firstObj* firstObj = (Struct_140408590_firstObj*)&firstSlot->unk20;  // src: GUESS (medium) (object at +0x20)
             long prevCount = _InterlockedExchangeAdd((volatile long*)&firstObj->unk08, decrement);  // src: GUESS (medium) (rc at +0x28)
@@ -58,7 +58,7 @@ extern "C" __int64 sub_140408590(Struct_140408590_owner* owner /* src: GUESS (me
             if ((((unsigned int)(prevCount - 1)) & 0x3FF) == 0)
                 releaseResult = (*(__int64 (**)(void*))(*(char**)firstObj + 8))(firstObj);
         }
-        Struct_140408590_secondSlot* secondSlot = (Struct_140408590_secondSlot*)owner->unk00;  // src: GUESS (medium) (first sub-object slot)
+        Struct_140408590_secondSlot* secondSlot = (Struct_140408590_secondSlot*)owner->secondSlot;  // src: GUESS (medium) (first sub-object slot)
         if (secondSlot) {
             Struct_140408590_secondObj* secondObj = (Struct_140408590_secondObj*)&secondSlot->unk20;  // src: GUESS (medium) (object at +0x20)
             long prevCount = _InterlockedExchangeAdd((volatile long*)&secondObj->unk08, decrement);  // src: GUESS (medium) (rc at +0x28)

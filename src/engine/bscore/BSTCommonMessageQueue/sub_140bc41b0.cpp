@@ -7,9 +7,9 @@
 namespace {
 // Struct_140bc41b0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc41b0_arr {
-    unsigned int unk00;  // 00
+    unsigned int capFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0xC];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc41b0_arr) == 0x14, "Struct_140bc41b0_arr layout");
 }
@@ -22,11 +22,11 @@ extern "C" bool sub_140bc41b0(Struct_140bc41b0_arr* arr /* src: GUESS (medium) *
         // Release every held pointer, then the caller sees size 0.
         unsigned* slotPtr = (unsigned*)arr + 2;  // src: GUESS (medium)
         unsigned* data = slotPtr;  // src: GUESS (medium)
-        if ((int)arr->unk00 >= 0) data = *(unsigned**)slotPtr;
+        if ((int)arr->capFlags >= 0) data = *(unsigned**)slotPtr;
         if (data) {
-            unsigned long long remaining = arr->unk10;  // src: GUESS (medium)
-            if ((int)arr->unk00 >= 0) slotPtr = *(unsigned**)slotPtr;
-            if (arr->unk10) {
+            unsigned long long remaining = arr->size;  // src: GUESS (medium)
+            if ((int)arr->capFlags >= 0) slotPtr = *(unsigned**)slotPtr;
+            if (arr->size) {
                 do {
                     long long* refObj = *(long long**)slotPtr;  // src: GUESS (medium)
                     if (refObj) {
@@ -40,11 +40,11 @@ extern "C" bool sub_140bc41b0(Struct_140bc41b0_arr* arr /* src: GUESS (medium) *
             }
         }
     } else {
-        unsigned oldSize = arr->unk10;  // src: GUESS (medium)
+        unsigned oldSize = arr->size;  // src: GUESS (medium)
         if (newSize == oldSize) {
             ok = true;
         } else {
-            unsigned capFlags = arr->unk00;  // src: GUESS (medium)
+            unsigned capFlags = arr->capFlags;  // src: GUESS (medium)
             if ((capFlags & 0x7fffffff) < newSize) {
                 // Grow: first allocation when capacity is 0, otherwise reallocate.
                 if ((capFlags & 0x7fffffff) == 0)
@@ -52,8 +52,8 @@ extern "C" bool sub_140bc41b0(Struct_140bc41b0_arr* arr /* src: GUESS (medium) *
                 else
                     ok = BSTSmallArrayHeapAllocatorCore_Reallocate(arr, newSize, oldSize, 0, 0, 8, 8) != 0;
                 if (!ok) return false;
-                oldSize = arr->unk10;
-                capFlags = arr->unk00;
+                oldSize = arr->size;
+                capFlags = arr->capFlags;
             } else if (newSize < oldSize) {
                 // Shrink: the trailing elements are released here, so skip the zero-fill.
                 sub_140bc3d50(arr, newSize, oldSize - newSize);
@@ -77,6 +77,6 @@ extern "C" bool sub_140bc41b0(Struct_140bc41b0_arr* arr /* src: GUESS (medium) *
     }
 done:
     // Element count lives at dword index 4 (offset +0x10).
-    arr->unk10 = newSize;
+    arr->size = newSize;
     return ok;
 }

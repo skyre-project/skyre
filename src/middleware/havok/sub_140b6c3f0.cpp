@@ -30,7 +30,7 @@ namespace {
 // Struct_140b6c3f0_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6c3f0_V2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -41,7 +41,7 @@ namespace {
 // Struct_140b6c3f0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6c3f0_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long recPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -61,23 +61,23 @@ extern "C" uint64_t sub_140b6c3f0(hkpWorld* self) {
         result = (uint64_t)self->worldDeletionListeners.data;
         if (((char**)result)[i]) {
             Struct_140b6c3f0_Value* Value = (Struct_140b6c3f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6c3f0_v5* recPtr = (Struct_140b6c3f0_v5*)Value->unk08;
+            Struct_140b6c3f0_v5* recPtr = (Struct_140b6c3f0_v5*)Value->recPtr;
             if ((uint64_t)recPtr < Value->unk18) {
                 recPtr->unk00 = str_TtworldDelCb;
                 uint64_t t = __rdtsc();
                 recPtr->unk08 = t;
-                Value->unk08 = (uint64_t)&recPtr->unk10;
+                Value->recPtr = (uint64_t)&recPtr->unk10;
             }
             char* listener = ((char**)self->worldDeletionListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 0x10))(listener, self, Value);
             Struct_140b6c3f0_V2* V2 = (Struct_140b6c3f0_V2*)TlsGetValue(hkMonitorStream_m_instance);
             result = (uint64_t)V2;
-            Struct_140b6c3f0_v9* endRec = (Struct_140b6c3f0_v9*)V2->unk08;
+            Struct_140b6c3f0_v9* endRec = (Struct_140b6c3f0_v9*)V2->endRec;
             if ((uint64_t)endRec < V2->unk18) {
                 endRec->unk00 = str_Et;
                 result = __rdtsc();
                 endRec->unk08 = result;
-                V2->unk08 = (uint64_t)&endRec->unk10;
+                V2->endRec = (uint64_t)&endRec->unk10;
             }
         }
     }

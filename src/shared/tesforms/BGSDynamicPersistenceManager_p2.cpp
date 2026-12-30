@@ -44,7 +44,7 @@ namespace {
 struct Struct_1402044e0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_1402044e0_node* unk08;  // 08
+    Struct_1402044e0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402044e0_node) == 0x10, "Struct_1402044e0_node layout");
 }
@@ -181,13 +181,13 @@ unsigned BGSDynamicPersistenceManager::PromoteReferences(clib::BSTArray<void>* a
             Struct_1402044e0_node* node = 0;
             if (hashSet.data) {
                 node = &((Struct_1402044e0_node*)hashSet.data)[((hashSet.buckets - 1) & hashValue)];
-                if (!node->unk08)
+                if (!node->next)
                     node = 0;
             }
             bool found = false;
             if (node) {
                 while (node->unk00 != *entry) {
-                    node = node->unk08;
+                    node = node->next;
                     if ((char*)node == (char*)hashSet.sentinel)
                         goto notfound;
                 }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140591b30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140591b30_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140591b30_self) == 0x20, "Struct_140591b30_self layout");
 }
@@ -24,8 +24,8 @@ extern "C" void* DAT_1432049c0;
 
 extern "C" void sub_140591b30(Opaque_140591b30_unused* unused /* src: GUESS (low) */, Struct_140591b30_self* self /* src: GUESS (medium) */) {
     const char* name = str_Empty_19;  // src: GUESS (medium) default name when the object has none
-    if (self->unk18)  // name string stored at +0x18
-        name = (const char*)self->unk18;
+    if (self->name)  // name string stored at +0x18
+        name = (const char*)self->name;
     try {
         sub_1405f59a0(g_pRequester, 0x14, (void*)name);
     } catch (...) {

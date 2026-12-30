@@ -12,11 +12,11 @@ struct Struct_141392b80_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    void* unk48;                        // 48
+    void* firstBuffer;                        // 48  src: GUESS (low)
     void* unk50;                        // 50
     void* unk58;                        // 58
     unsigned char _pad_60[0x30];
-    void* unk90;                        // 90
+    void* secondBuffer;                        // 90  src: GUESS (low)
     void* unk98;                        // 98
     void* unkA0;                        // A0
     unsigned char _pad_A8[0x40];
@@ -56,19 +56,19 @@ extern "C" char* sub_141392b80(Struct_141392b80_self* self, char flags) {
     bnet_Buffer_Close_90b30((char*)&self->unkF0);
     if (self->unkE8)
         self->unkE8 = 0;
-    void* secondBuffer = self->unk90;
+    void* secondBuffer = self->secondBuffer;
     if (secondBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(secondBuffer);
-        self->unk90 = nullptr;
+        self->secondBuffer = nullptr;
         self->unk98 = nullptr;
         self->unkA0 = nullptr;
     }
-    void* firstBuffer = self->unk48;
+    void* firstBuffer = self->firstBuffer;
     if (firstBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             g_bnet_ModDetails_dtor_ptr(firstBuffer);
-        self->unk48 = nullptr;
+        self->firstBuffer = nullptr;
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }

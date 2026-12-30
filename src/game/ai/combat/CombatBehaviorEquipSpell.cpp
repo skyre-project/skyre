@@ -64,7 +64,7 @@ struct Struct_14088d510_ctx2 {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetObj;  // D0  src: GUESS (low)
 };
 }
 namespace {
@@ -72,7 +72,7 @@ namespace {
 struct Struct_14088d510_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* entryData;                        // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
 };
@@ -126,7 +126,7 @@ void CombatBehaviorEquipSpell::Enter() {
     Character* targetObj;  // src: GUESS (medium) [retyped targetObj -> Character: GUESS (confidence: medium), read off the code]
     unsigned int handle;  // src: GUESS (medium)
     if (ctx->unkC8 != 0) {
-        targetObj = (Character*)ctx->unkD0;
+        targetObj = (Character*)ctx->targetObj;
         handle = 0;
     } else {
         handle = ctx->unk28;
@@ -153,14 +153,14 @@ void CombatBehaviorEquipSpell::Enter() {
         entry = (Struct_14088d510_entry*)(*slotPair.base + slotPair.offset);
     }
 
-    CombatInventoryItem* entryData = (CombatInventoryItem*)entry->unk08;  // src: GUESS (low)
+    CombatInventoryItem* entryData = (CombatInventoryItem*)entry->entryData;  // src: GUESS (low)
     TESBoundObject* spellLookup = targetObj->currentProcess->GetEquippedItem((BGSEquipSlot*)entryData->itemSlot.unk00);  // src: GUESS (low)
-    entryData = (CombatInventoryItem*)entry->unk08;
+    entryData = (CombatInventoryItem*)entry->entryData;
     SpellItem* entryTarget = (SpellItem*)entryData->item;  // src: GUESS (low)
     if (spellLookup != (void*)entryTarget) {
         int handedness = MagicSystem_GetMagicCastingSource((long long)entryData->itemSlot.unk00);  // src: GUESS (medium)
         ActorEquipManager_EquipSpellForSlot(ActorEquipManager_pInstance, targetObj, entryTarget, handedness);
-        entryData = (CombatInventoryItem*)entry->unk08;
+        entryData = (CombatInventoryItem*)entry->entryData;
     }
 
     Struct_14088d510_ctx2* ctx2 = (Struct_14088d510_ctx2*)((Struct_14088d510_unk158_b*)(((Struct_14088d510_unk00*)tls_slot->unk00)->unk158))->unk20;  // src: GUESS (low)

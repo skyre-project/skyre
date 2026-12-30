@@ -11,7 +11,7 @@ namespace {
 struct Struct_1413ab230_a1 {
     unsigned char _pad_0[0x158];
     unsigned char unk158[0x38];         // 158  src: SHAPE (embedded object: address only)
-    char* unk190;                       // 190
+    char* taskQueues;                       // 190  src: GUESS (low)
     void* unk198;                       // 198
     unsigned char _pad_1A0[0x8];
     unsigned char unk1A8[0x10];         // 1A8  src: SHAPE (embedded object: address only)
@@ -36,7 +36,7 @@ struct Struct_1413ab230_v10 {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* place;                        // 40  src: GUESS (low)
     char* unk48;                        // 48
 };
 static_assert(sizeof(Struct_1413ab230_v10) == 0x50, "Struct_1413ab230_v10 layout");
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_1413ab230_v10) == 0x50, "Struct_1413ab230_v10 layout
 namespace {
 // Struct_1413ab230_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ab230_v11 {
-    void* unk00;                        // 00
+    void* pendingCallback;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1413ab230_v11) == 0x10, "Struct_1413ab230_v11 layout");
@@ -165,7 +165,7 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
     pair.obj = pendingCallback;
     pair.deleter = bnet_DeleteObject_09e30;
 
-    Struct_1412dd9e0* taskQueues = (Struct_1412dd9e0*)self->unk190;
+    Struct_1412dd9e0* taskQueues = (Struct_1412dd9e0*)self->taskQueues;
     if (taskQueues) {
         void* cs1 = &taskQueues->unk10;
         LockCS(cs1);
@@ -173,15 +173,15 @@ extern "C" void sub_1413ab230(Struct_1413ab230_a1* self /* src: GUESS (medium) *
         LockCS(cs2);
         Struct_1413ab230_v10* queueShard = (Struct_1413ab230_v10*)((char*)taskQueues + ((int64_t)taskQueues->unk08 << 6));
         LockCS(&queueShard->unk10);
-        Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)queueShard->unk40;
+        Struct_1413ab230_v11* place = (Struct_1413ab230_v11*)queueShard->place;
         if (queueShard->unk48 == (char*)place) {
             std_vector_Emplace_reallocate_dbc10((__int64*)&queueShard->unk38, (char*)place, (unsigned long long*)&pair);
         } else {
-            place->unk00 = pendingCallback;
+            place->pendingCallback = pendingCallback;
             place->unk08 = (void*)bnet_DeleteObject_09e30;
             pair.obj = nullptr;
             pair.deleter = nullptr;
-            queueShard->unk40 += 0x10;
+            queueShard->place += 0x10;
         }
         UnlockCS(&queueShard->unk10);
         UnlockCS(cs2);

@@ -33,7 +33,7 @@ struct Struct_140d46660_node {
     unsigned char _pad_0[0x30];
     char* pParent;  // 30
     unsigned char _pad_38[0xC0];
-    Struct_140d46660_state* unkF8;  // F8
+    Struct_140d46660_state* state;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d46660_node) == 0x100, "Struct_140d46660_node layout");
 }
@@ -171,7 +171,7 @@ extern "C" void sub_140d46660(GFxMovieRoot* self) {
             if (count) {
                 do {
                     Struct_140d46660_node* node = (Struct_140d46660_node*)((char**)self->PreDisplayList)[idx];
-                    Struct_140d46660_state* state = node->unkF8;
+                    Struct_140d46660_state* state = node->state;
                     if (state && (*(unsigned char (**)(char*))(*(char**)node + 0x20))((char*)node)) {
                         char* sub = node->pParent;
                         unsigned long long matrix[4];

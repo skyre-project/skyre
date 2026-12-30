@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_140d48a80_semaphoreObj) == 0x18, "Struct_140d48a80_s
 namespace {
 // Struct_140d48a80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d48a80_node {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     Struct_140d48a80_unk10* unk10;      // 10
 };
@@ -72,8 +72,8 @@ extern "C" long long sub_140d48a80(CRITICAL_SECTION* table /* src: GUESS (medium
     if (isEmptySlot || node->unk08 != bucket)
         goto LABEL_11;
     while (node->unk08 != bucket || node->unk10->unk10 != (int)hashKey) {
-        prevIdx = node->unk00;
-        if (node->unk00 == -1)
+        prevIdx = node->index;
+        if (node->index == -1)
             goto LABEL_11;
         node = (Struct_140d48a80_node*)&((Struct_140d48a80_entryBase_el*)entryBase)[(prevIdx + 2 * (prevIdx + 1))];
     }

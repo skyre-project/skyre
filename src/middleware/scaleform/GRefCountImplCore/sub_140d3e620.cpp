@@ -22,7 +22,7 @@ namespace {
 // Struct_140d3e620_p60: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d3e620_p60 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* ploader;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3e620_p60) == 0x30, "Struct_140d3e620_p60 layout");
 }
@@ -35,8 +35,8 @@ struct Struct_140d3e620_self {
     unsigned char _pad_C[0x4];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* loadStates;                        // 18  src: GUESS (low)
+    unsigned int loadFlags;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     unsigned long long unk30;           // 30
@@ -76,7 +76,7 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     self->unk00 = GFxTask_vftable;
     self->unk14 = 0;
     self->unk00 = DAT_141a2ad28;
-    self->unk18 = 0;
+    self->loadStates = 0;
     GString_ctor_fc9d0((unsigned long long*)&self->unk28);
     GString_ctor_fc640(&self->unk30, (unsigned long long*)url);
     GString_ctor_fc9d0(&self->unk38);
@@ -85,19 +85,19 @@ extern "C" void* sub_140d3e620(GFxMoviePreloadTask* moviePreloadTask, GFxMovieRo
     void* stateMemory = GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x98, 0);
     if (stateMemory) {
         Struct_140d3e620_p60* rootDef = (Struct_140d3e620_p60*)(void*)src->pLevel0Def;
-        void* ploader = rootDef->unk28;
+        void* ploader = rootDef->ploader;
         void* pstates = (*(void* (**)(void*))(src->unk10))(&src->unk10);
         loadStates = GFxLoadStates_ctor_f71d0(stateMemory, ploader, pstates, 0);
     }
-    void* unk18 = self->unk18;
+    void* unk18 = self->loadStates;
     if (unk18)
         RefCountImpl_Release(unk18);
-    self->unk18 = loadStates;
+    self->loadStates = loadStates;
     unsigned loadFlags = (*(unsigned*)(unsigned int*)&((GFxMovieDefImpl__BindTaskData*)((char*)((GFxMovieDefImpl*)((void*)src->pLevel0Def))->pBindData))->LoadFlags & 0xfffffffcu) | 0x10000u;
-    self->unk20 = loadFlags;
+    self->loadFlags = loadFlags;
     if (quietOpen) {
         loadFlags |= 0x200000u;
-        self->unk20 = loadFlags;
+        self->loadFlags = loadFlags;
     }
     if ((void*)src->pLevel0Movie == 0) {
         GString_Clear((unsigned long long*)&self->unk28);

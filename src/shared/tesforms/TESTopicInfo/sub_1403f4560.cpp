@@ -7,7 +7,7 @@ namespace {
 // Struct_1403f4560_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403f4560_self {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* rest;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f4560_self) == 0x10, "Struct_1403f4560_self layout");
 
@@ -16,7 +16,7 @@ struct ListHeadGuard_1403f4560 {
     Struct_1403f4560_self* owner;
     TESTopicKeyEntry* rest;
     explicit ListHeadGuard_1403f4560(Struct_1403f4560_self* a_owner) : owner(a_owner), rest(nullptr) {}
-    ~ListHeadGuard_1403f4560() { owner->unk08 = rest; }
+    ~ListHeadGuard_1403f4560() { owner->rest = rest; }
 };
 }
 
@@ -25,14 +25,14 @@ extern "C" void* sub_1403f4560(Struct_1403f4560_self* self /* src: GUESS (medium
 
 // body: MUDCRAB (leaves/SimpleListDeletingDtor.cpp)
 extern "C" void* sub_1403f4560(Struct_1403f4560_self* self /* src: GUESS (medium) */, unsigned int freeSelf /* src: GUESS (medium) */) noexcept {
-    TESTopicKeyEntry* cur = (TESTopicKeyEntry*)self->unk08;  // src: GUESS (medium) list head at +8
+    TESTopicKeyEntry* cur = (TESTopicKeyEntry*)self->rest;  // src: GUESS (medium) list head at +8
     if (cur) {
         do {
             ListHeadGuard_1403f4560 restore(self);
             TESTopicKeyEntry** nextSlot = &cur->next;  // src: GUESS (medium) link field of current node
             cur = cur->next;
             *nextSlot = 0;
-            TESTopicKeyEntry* child = (TESTopicKeyEntry*)self->unk08;  // src: GUESS (medium) re-read list head
+            TESTopicKeyEntry* child = (TESTopicKeyEntry*)self->rest;  // src: GUESS (medium) re-read list head
             if (child)
                 sub_1403f4560((Struct_1403f4560_self*)child, 1);
             restore.rest = cur;

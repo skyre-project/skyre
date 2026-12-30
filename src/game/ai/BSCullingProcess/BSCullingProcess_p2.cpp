@@ -78,7 +78,7 @@ namespace {
 // Struct_140fee050_nextLink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee050_nextLink {
     unsigned char _pad_0[0x100];
-    long long unk100;  // 100
+    long long nextLink;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee050_nextLink) == 0x108, "Struct_140fee050_nextLink layout");
 }
@@ -86,19 +86,19 @@ namespace {
 // Struct_140fee1d0_headChunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fee1d0_headChunk {
     unsigned char _pad_0[0x100];
-    void* unk100;  // 100
+    void* cursorEnd;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee1d0_headChunk) == 0x108, "Struct_140fee1d0_headChunk layout");
 }
 namespace {
 // Struct_140fee1d0_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fee1d0_group {
-    void* unk00;  // 00
+    void* nextChunk;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* headChunk;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* tailPtr;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fee1d0_group) == 0x30, "Struct_140fee1d0_group layout");
 }
@@ -177,7 +177,7 @@ void BSCullingProcess::Reset() {
         if (node) {
             __int64 nextLink;  // src: GUESS (medium) next node in list
             do {
-                nextLink = node->unk100;
+                nextLink = node->nextLink;
                 if ((__int64)node == ((Struct_140fee050_unk100*)bucket)->unk10) {
                     ((Struct_140fee050_unk100*)bucket)->unk20 = 0;
                     ((Struct_140fee050_unk100*)bucket)->unk28 = 0;
@@ -186,7 +186,7 @@ void BSCullingProcess::Reset() {
                 } else {
                     ((Struct_140fee050_unk100*)bucket)->unk28 = nextLink;
                 }
-                node->unk100 = ((Struct_140fee050_unk100*)bucket)->unk18;
+                node->nextLink = ((Struct_140fee050_unk100*)bucket)->unk18;
                 ((Struct_140fee050_unk100*)bucket)->unk18 = *bucket;
                 *bucket = nextLink;
                 node = (Struct_140fee050_nextLink*)nextLink;
@@ -242,17 +242,17 @@ unsigned long BSCullingProcess::ProcessNonRecurse(NiBackToFrontAccumulator* accu
         Struct_140fee1d0_group* group = (Struct_140fee1d0_group*)this->alphaGroups.items[groupIdx];  // src: GUESS (medium) chunked list header
         void** cursor = (void**)group->unk20;  // src: GUESS (medium) current read position
         void** cursorEnd = cursor;  // src: GUESS (medium) end of the current chunk
-        Struct_140fee1d0_headChunk* headChunk = (Struct_140fee1d0_headChunk*)group->unk10;  // src: GUESS (medium) first chunk
-        if (headChunk && (unsigned long long)cursor >= (unsigned long long)&headChunk->unk100 && headChunk->unk100)
-            cursorEnd = (void**)headChunk->unk100;
-        void** tailPtr = (void**)group->unk28;  // src: GUESS (medium) tail pointer
+        Struct_140fee1d0_headChunk* headChunk = (Struct_140fee1d0_headChunk*)group->headChunk;  // src: GUESS (medium) first chunk
+        if (headChunk && (unsigned long long)cursor >= (unsigned long long)&headChunk->cursorEnd && headChunk->cursorEnd)
+            cursorEnd = (void**)headChunk->cursorEnd;
+        void** tailPtr = (void**)group->tailPtr;  // src: GUESS (medium) tail pointer
         void** nextChunk;  // src: GUESS (medium) chunk link to continue from
         if (tailPtr == cursor) {
-            if (headChunk && (unsigned long long)cursor >= (unsigned long long)&headChunk->unk100 && headChunk->unk100)
-                cursor = (void**)headChunk->unk100;
+            if (headChunk && (unsigned long long)cursor >= (unsigned long long)&headChunk->cursorEnd && headChunk->cursorEnd)
+                cursor = (void**)headChunk->cursorEnd;
             nextChunk = nullptr;
         } else {
-            nextChunk = (void**)group->unk00;
+            nextChunk = (void**)group->nextChunk;
             cursor = nullptr;
             if (nextChunk)
                 cursor = tailPtr;

@@ -26,7 +26,7 @@ struct Struct_140555290_target {
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
+    unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_140555290_target) == 0xB8, "Struct_140555290_target layout");
@@ -80,7 +80,7 @@ extern "C" bool sub_140555290(void* self /* src: GUESS (high) */, Opaque_1405552
         *tlsSlot = 0x3A;
         {
             LockGuard lockGuard((void*)&target->unkA0);  // src: GUESS (medium)
-            unsigned int index = target->unkB0;  // src: GUESS (medium)
+            unsigned int index = target->index;  // src: GUESS (medium)
             if (index < target->unk50) {
                 Opaque_140555290_items* items = (Opaque_140555290_items*)((target->unk40 >= 0) ? target->unk48 : (char*)&target->unk48);  // src: GUESS (medium)
                 BShkbAnimationGraph* entry = (BShkbAnimationGraph*)(((void**)items)[index]);  // src: GUESS (medium)

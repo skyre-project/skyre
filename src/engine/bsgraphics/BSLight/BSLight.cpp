@@ -98,7 +98,7 @@ namespace {
 // Struct_141575af0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141575af0_owner {
     unsigned char _pad_0[0x128];
-    Struct_141575af0_ownerObj* unk128;  // 128
+    Struct_141575af0_ownerObj* ownerObj;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141575af0_owner) == 0x130, "Struct_141575af0_owner layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_141575af0_ownerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141575af0_ownerObj {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
+    void* notifyTarget;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141575af0_ownerObj) == 0x78, "Struct_141575af0_ownerObj layout");
 }
@@ -144,7 +144,7 @@ namespace {
 // Struct_141576ad0_ambientRtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141576ad0_ambientRtti {
     unsigned char _pad_0[0x8];
-    Struct_141576ad0_ambientRtti* unk08; // 08
+    Struct_141576ad0_ambientRtti* next; // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141576ad0_ambientRtti) == 0x10, "Struct_141576ad0_ambientRtti layout");
 }
@@ -153,7 +153,7 @@ namespace {
 // Struct_141576ad0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141576ad0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_141576ad0_rtti* unk08;       // 08
+    Struct_141576ad0_rtti* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141576ad0_rtti) == 0x10, "Struct_141576ad0_rtti layout");
 }
@@ -317,7 +317,7 @@ namespace {
 struct Struct_141578590_list {
     unsigned char _pad_0[0x18];
     void* geomList;                        // 18
-    void* unk20;                        // 20
+    void* wrapper;                        // 20  src: GUESS (low)
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
 };
@@ -329,9 +329,9 @@ struct Struct_141578590_node {
     Struct_141578590_unk00* unk00;                        // 00
     long unk08;                         // 08
     unsigned char _pad_C[0x10C];
-    void* unk118;                       // 118
+    void* children;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141578590_node) == 0x128, "Struct_141578590_node layout");
@@ -384,8 +384,8 @@ void BSLight::Destruct() {
         listNode = (void**)*listNode;
         Struct_141575af0_owner* owner = (Struct_141575af0_owner*)*(char**)entryPtr;  // src: GUESS (medium) owner referenced by node
         if (owner) {
-            Struct_141575af0_ownerObj* ownerObj = owner->unk128;  // src: GUESS (low) owner's sub-object
-            char* notifyTarget = (char*)ownerObj->unk70;  // src: GUESS (low) notify target
+            Struct_141575af0_ownerObj* ownerObj = owner->ownerObj;  // src: GUESS (low) owner's sub-object
+            char* notifyTarget = (char*)ownerObj->notifyTarget;  // src: GUESS (low) notify target
             if (notifyTarget)
                 CALL1(BSShaderPropertyLightData_RemoveLight(notifyTarget, self_));
         }
@@ -612,7 +612,7 @@ char BSLight::SetLight(NiLight* light /* src: GUESS (high) */) {
   Struct_141576ad0_rtti* rtti;   // src: GUESS (medium) walks light's RTTI parent chain
   if (light && (rtti = (Struct_141576ad0_rtti*)light->GetRTTI()) != 0) {
     while (rtti != (void*)NiPointLight_ms_RTTI) {
-      rtti = rtti->unk08;
+      rtti = rtti->next;
       if (!rtti)
         goto L11;
     }
@@ -637,7 +637,7 @@ char BSLight::SetLight(NiLight* light /* src: GUESS (high) */) {
     Struct_141576ad0_ambientRtti* ambientRtti = (Struct_141576ad0_ambientRtti*)light->GetRTTI();  // src: GUESS (medium) RTTI of light for ambient check
     if (ambientRtti) {
       while (ambientRtti != (void*)NiAmbientLight_ms_RTTI) {
-        ambientRtti = ambientRtti->unk08;
+        ambientRtti = ambientRtti->next;
         if (!ambientRtti)
           goto L23;
       }
@@ -805,13 +805,13 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
       }
     }
     wrapper->unk00 = 0;
-    wrapper->unk08 = list->unk20;
-    result = list->unk20;
+    wrapper->unk08 = list->wrapper;
+    result = list->wrapper;
     if (result)
       *(void**)result = wrapper;
     else
       list->geomList = wrapper;
-    list->unk20 = wrapper;
+    list->wrapper = wrapper;
     ++list->unk28;
     // Release the temporary reference taken above; destroy the node on last release.
     if (_InterlockedExchangeAdd(&node->unk08, -1) == 1)
@@ -819,11 +819,11 @@ void* BSLight::UpdateGeometryForShadowLight_Recurse(void* node__p) {
   } else {
     result = (*(void* (**)(void*))(node->unk00)->unk18)(node);
     if (result) {
-      unsigned long long childCount = node->unk122;  // src: GUESS (medium)
-      if (node->unk122) {
+      unsigned long long childCount = node->childCount;  // src: GUESS (medium)
+      if (node->childCount) {
         u64 childIndex = 0;  // src: GUESS (medium)
         do {
-          void** children = (void**)node->unk118;  // src: GUESS (medium)
+          void** children = (void**)node->children;  // src: GUESS (medium)
           Opaque_141578590_child* child = (Opaque_141578590_child*)children[childIndex];  // src: GUESS (medium)
           if (child)
             result = BSLight_UpdateGeometryForShadowLight_Recurse(list, (Struct_141578590_node*)child);

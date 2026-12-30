@@ -15,7 +15,7 @@ namespace {
 // Struct_1413928b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413928b0_self {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* controlBlock;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413928b0_self) == 0x18, "Struct_1413928b0_self layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1413928b0_self) == 0x18, "Struct_1413928b0_self layo
 extern "C" void operator_delete_sized();  // 1415a743c
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1413928b0(Struct_1413928b0_self* self, char flag) {
-    Struct_1413928b0_v3* controlBlock = (Struct_1413928b0_v3*)self->unk10;
+    Struct_1413928b0_v3* controlBlock = (Struct_1413928b0_v3*)self->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (*(void (**)(void*))(controlBlock->unk00))(controlBlock);

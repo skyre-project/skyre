@@ -10,9 +10,9 @@
 namespace {
 // Struct_140baf1f0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140baf1f0_a1 {
-    float unk00;  // 00
+    float timeScale;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int eventId;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -31,8 +31,8 @@ extern "C" void* hkStringPtr_ctor_a77f0(void* self, void* a);  // 140aa77f0
 struct Opaque_140baf1f0_a4;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140baf1f0(Struct_140baf1f0_a1* self /* src: GUESS (medium) */, float timeScale /* src: GUESS (medium) */, int eventId /* src: GUESS (medium) */, Opaque_140baf1f0_a4* a4) {
-    self->unk00 = timeScale;
-    self->unk08 = eventId;
+    self->timeScale = timeScale;
+    self->eventId = eventId;
     self->unk10 = 0;
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     hkMemoryAllocator* mm = tls->heap;

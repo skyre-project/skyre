@@ -18,7 +18,7 @@ struct Struct_140b95510_a1 {
     unsigned char _pad_0[0x50];
     char unk50;  // 50
     unsigned char _pad_51[0x7];
-    long long unk58;  // 58
+    long long code;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b95510_a1) == 0x60, "Struct_140b95510_a1 layout");
 }
@@ -38,7 +38,7 @@ extern "C" char* sub_140b95510(Struct_140b95510_a1* self, char* out /* src: GUES
     slf_v12_t1& hitCount = *reinterpret_cast<slf_v12_t1*>(slf_v12 + 0x0 + 0x44);
     static_assert(sizeof(slf_v12_t1) <= 0x4, "splitlocal_fix: v13 overruns its retail slot");
     if (DAT_1432654f9 || (hkpProcessFlyingColors(&DAT_1432654f9, 0, 0, (long long)bvToWorld), DAT_1432654f9)) {
-        self->unk58 = (long long)code;
+        self->code = (long long)code;
         long long unk20 = code->unk20;
         hkpMoppObbVirtualMachine_initQuery((char*)self, extent, (long long)bvToWorld, radius, obbBuf);
         hitCount = 0;

@@ -67,7 +67,7 @@ namespace {
 // Struct_1414d58f0_frameBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d58f0_frameBase {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int slotKind;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d58f0_frameBase) == 0x2C, "Struct_1414d58f0_frameBase layout");
 }
@@ -2033,13 +2033,13 @@ char BSScript__Internal__CodeTasklet::ResolveVariableTarget(int* operand /* src:
                 msg = "Static functions cannot set state";
             } else {
                 Struct_1414d58f0_frameBase* frameBase = (Struct_1414d58f0_frameBase*)this->topFrame;  // src: GUESS (medium)
-                unsigned slotKind = frameBase->unk28;  // src: GUESS (medium)
+                unsigned slotKind = frameBase->slotKind;  // src: GUESS (medium)
                 if (slotKind >= 0x10) {
                     slotKind = 1;
-                    if (*(unsigned char*)&frameBase->unk28 & 1) slotKind = 0xB;
+                    if (*(unsigned char*)&frameBase->slotKind & 1) slotKind = 0xB;
                 }
-                if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->unk28)) {
-                    s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->unk28);  // src: GUESS (medium)
+                if (slotKind == 1 && !BSScript_Variant_IsNoneOrNullObject((unsigned long long*)&frameBase->slotKind)) {
+                    s64* memberArray = (s64*)((void* (*)(void* p))BSScript_Variable_AsObjectReference)((char*)&frameBase->slotKind);  // src: GUESS (medium)
                     *resolved = *memberArray + 0x10 * ((index - 2) + 3LL);
                     return 1;
                 }

@@ -92,7 +92,7 @@ namespace {
 // Struct_1408f8ca0_firstState: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408f8ca0_firstState {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float cameraOffset;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f8ca0_firstState) == 0x6C, "Struct_1408f8ca0_firstState layout");
 }
@@ -128,7 +128,7 @@ namespace {
 struct Struct_1408fbbf0_smallArr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* arrData;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fbbf0_smallArr) == 0x10, "Struct_1408fbbf0_smallArr layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1408fbbf0_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fbbf0_slotBase {
     unsigned char _pad_0[0xB8];
-    void* unkB8;  // B8
+    void* state;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fbbf0_slotBase) == 0xC0, "Struct_1408fbbf0_slotBase layout");
 }
@@ -432,7 +432,7 @@ void PlayerCamera::UpdateCameraHeading() {
         Struct_1408f8ca0_firstState* firstState = (Struct_1408f8ca0_firstState*)this->cameraStates[0];  // src: GUESS (medium) (slot 0 of state array)
         TESCameraState* activeState = this->currentState;  // src: GUESS (medium) (current state pointer)
         if (((char*)activeState) == (char*)firstState) {
-            float cameraOffset = firstState->unk68;  // src: GUESS (low) (float in state at 0x68)
+            float cameraOffset = firstState->cameraOffset;  // src: GUESS (low) (float in state at 0x68)
             float yawResult = ((Actor*)g.p)->GetHeading(0) + cameraOffset;  // src: GUESS (medium) (yaw value)
             this->yaw = yawResult;
         } else {
@@ -909,12 +909,12 @@ void PlayerCamera::LoadGame(BGSLoadGameBuffer* stream) {
                 slotIdx = BSTArrayBase_AddUninitialized((unsigned*)((int*)smallArr + 0x1C), &allocFunc, (unsigned)smallArr->unk00 & 0x7FFFFFFFu, 8);
             }
             if (slotIdx != 0xFFFFFFFFu) {
-                char** arrData = (char**)&smallArr->unk08;  // src: GUESS (low) inline or heap storage of the array
+                char** arrData = (char**)&smallArr->arrData;  // src: GUESS (low) inline or heap storage of the array
                 if (smallArr->unk00 >= 0) {
-                    arrData = (char**)smallArr->unk08;
+                    arrData = (char**)smallArr->arrData;
                 }
-                arrData[slotIdx] = (char*)slotBase->unkB8;
-                Struct_1408fbbf0_state* state = (Struct_1408fbbf0_state*)slotBase->unkB8;  // src: GUESS (low) camera state being stored
+                arrData[slotIdx] = (char*)slotBase->state;
+                Struct_1408fbbf0_state* state = (Struct_1408fbbf0_state*)slotBase->state;  // src: GUESS (low) camera state being stored
                 if (state) {
                     _InterlockedIncrement((volatile long*)&state->unk08);
                 }

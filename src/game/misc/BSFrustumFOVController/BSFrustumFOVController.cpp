@@ -46,7 +46,7 @@ namespace {
 // Struct_140f8d840_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8d840_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f8d840_entry) == 0x10, "Struct_140f8d840_entry layout");
 }
@@ -196,7 +196,7 @@ char BSFrustumFOVController::InterpTargetIsCorrectType(void* pkTarget /* name sr
     if (!entry)
         return 0;
     while ((char*)entry != NiCamera_ms_RTTI) {
-        entry = (Struct_140f8d840_entry*)entry->unk08;
+        entry = (Struct_140f8d840_entry*)entry->next;
         if (!entry)
             return 0;
     }

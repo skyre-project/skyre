@@ -6,8 +6,8 @@ namespace {
 // Struct_140a8e2a0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a8e2a0_i {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long size;           // 10  src: GUESS (low)
+    unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
 };
@@ -45,9 +45,9 @@ extern "C" __int64 sub_140a8e2a0(Struct_140a8e2a0_a1* path /* src: GUESS (high) 
                 Json_Value_size(current);
             current = (Struct_140a8e2a0_a2*)Json_Value_at_7da10(current, i->unk20);
         } else if (v == 2) {
-            unsigned long long cap = i->unk18;
+            unsigned long long cap = i->capacity;
             char* begin = (cap >= 0x10) ? *(char**)i : (char*)i;
-            unsigned long long size = i->unk10;
+            unsigned long long size = i->size;
             void* r = Json_Value_find(current, begin, begin + size);
             current = (Struct_140a8e2a0_a2*)(r ? (__int64)r : (__int64)Json_Value_nullRef);
         }

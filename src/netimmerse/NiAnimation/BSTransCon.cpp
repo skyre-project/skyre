@@ -36,7 +36,7 @@ struct Struct_140221700_self {
     unsigned char unk10;  // 10
     unsigned char _pad_11[0x37];
     Struct_140221700_unk48_el* unk48;   // 48
-    void* unk50;                        // 50
+    void* slots;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140221700_self) == 0x58, "Struct_140221700_self layout");
 }
@@ -98,7 +98,7 @@ struct Struct_140221830_self {
     unsigned char _pad_11[0x37];
     Struct_140221830_unk48_el* unk48;   // 48
     void* unk50;                        // 50
-    unsigned short unk58;               // 58
+    unsigned short count;               // 58  src: GUESS (low)
     unsigned char _pad_5A[0x6];
 };
 static_assert(sizeof(Struct_140221830_self) == 0x60, "Struct_140221830_self layout");
@@ -111,7 +111,7 @@ void BSTransCon::UpdateTarget(uint16_t slotIndex /* src: GUESS (medium) */, floa
     Struct_140221700_self* self /* src: GUESS (medium) */ = (Struct_140221700_self*)this;
     TransformData xform;  // src: GUESS (medium) local transform output of vfunc
     xform.pos[1] = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    void** slots = (void**)self->unk50;  // src: GUESS (medium) slot node array
+    void** slots = (void**)self->slots;  // src: GUESS (medium) slot node array
     xform.pos[0] = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
     _mm_storeu_ps(xform.rot, _mm_loadu_ps((const float*)g_NiQuaternion));
     xform.scale = kFloat_NegMax_copy4;
@@ -155,7 +155,7 @@ void BSTransCon::UpdateAllButTarget(float dt /* src: GUESS (low) */, bool wantUn
     Struct_140221830_self* self /* src: GUESS (medium) */ = (Struct_140221830_self*)this;
     if (((self->unk10 >> 3) & 1) == 0)
         return;
-    uint16_t count = self->unk58;  // src: GUESS (medium) active slot count
+    uint16_t count = self->count;  // src: GUESS (medium) active slot count
     if (!count)
         return;
 

@@ -17,7 +17,7 @@ struct HashMapEntry;
 namespace {
 // Struct_1401c5de0_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401c5de0_val {
-    void* unk00;  // 00
+    void* valObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401c5de0_val) == 0x8, "Struct_1401c5de0_val layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1401c5de0_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c5de0_candidate {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c5de0_candidate) == 0x18, "Struct_1401c5de0_candidate layout");
 }
@@ -74,7 +74,7 @@ retry:
             freeIdx = bucketMask & (freeIdx - 1);
             self->good = freeIdx;
             candidate = (Struct_1401c5de0_candidate*)&((HashMapEntry*)buckets)[freeIdx];
-            if (candidate->unk10) candidate = freeNode;
+            if (candidate->next) candidate = freeNode;
             freeNode = candidate;
         } while (!candidate);
         self->free = count - 1;
@@ -91,15 +91,15 @@ retry:
             for (chainNode = (void**)*(void**)&((HashMapEntry*)homeBucket)->next; chainNode != (void**)bucket; chainNode = (void**)((Struct_1401c5de0_chainNode*)chainNode)->unk10)
                 homeBucket = chainNode;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-            freeNode->unk10 = bucket->next;
+            freeNode->next = bucket->next;
             *(void**)&((HashMapEntry*)homeBucket)->next = freeNode;
             sub_1401c7b40(bucket, (HashMapEntry*)(self->sentinel), key, val);
         }
     } else {
         Opaque_1401c5de0_oldHead* oldHead = (Opaque_1401c5de0_oldHead*)*(void***)&self->sentinel;  // src: GUESS (medium) (previous list head saved before reuse)
         BSFixedString_ctor_b1040(bucket, key);
-        *(void**)&bucket->unk08 = val->unk00;
-        Struct_1401c7b40* valObj = (Struct_1401c7b40*)val->unk00;  // src: GUESS (medium) (value object whose refcount is bumped)
+        *(void**)&bucket->unk08 = val->valObj;
+        Struct_1401c7b40* valObj = (Struct_1401c7b40*)val->valObj;  // src: GUESS (medium) (value object whose refcount is bumped)
         if (valObj) {
             // Lock-free refcount increment (+0x1000) via compare-exchange loop.
             int refCount = valObj->unk10;  // src: GUESS (medium) (refcount field at +0x10)

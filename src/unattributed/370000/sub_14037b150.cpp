@@ -13,7 +13,7 @@ struct TESObjectREFR;
 namespace {
 // Struct_14037b150_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14037b150_holder {
-    void* unk00;  // 00
+    void* controller;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14037b150_holder) == 0x8, "Struct_14037b150_holder layout");
 }
@@ -32,7 +32,7 @@ extern "C" char sub_14037b150(SCRIPT_PARAMETER* params /* src: GUESS (low) */, S
         if (Script_ParseParameters(params, (char*)data, off, self, secondRef, scriptObj, locals, &iSprint)) {
             if (*(long long*)Actor_QMovementControllerNPC((Actor*)self)) {
                 Struct_14037b150_holder* holder = (Struct_14037b150_holder*)Actor_QMovementControllerNPC((Actor*)self);  // src: GUESS (medium)
-                char* controller = (char*)holder->unk00;  // src: GUESS (medium)
+                char* controller = (char*)holder->controller;  // src: GUESS (medium)
                 (*(void (**)(char*, bool))(*(char**)controller + 0x50))(controller, iSprint != 0);
                 return 1;
             }

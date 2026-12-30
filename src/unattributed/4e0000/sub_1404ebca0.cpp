@@ -25,7 +25,7 @@ namespace {
 // Struct_1404ebca0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ebca0_listHead {
     unsigned char _pad_0[0xA000];
-    char* unkA000;  // A000
+    char* listNext;  // A000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ebca0_listHead) == 0xA008, "Struct_1404ebca0_listHead layout");
 }
@@ -85,7 +85,7 @@ extern "C" void sub_1404ebca0(Struct_14021eab0* pool /* src: GUESS (medium) */) 
     if (pool->unk18) {
         do {
             listHead = (Struct_1404ebca0_listHead*)pool->unk18;
-            listNext = listHead->unkA000;
+            listNext = listHead->listNext;
             Free_e3eb0(pool, listHead);
             *(char**)&pool->unk18 = listNext;
         } while (listNext);

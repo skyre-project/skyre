@@ -30,7 +30,7 @@ namespace {
 // Struct_1401eda00_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eda00_link {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long link;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401eda00_link) == 0x10, "Struct_1401eda00_link layout");
 }
@@ -41,7 +41,7 @@ struct Struct_1401eda00_kids {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401eda00_kids) == 0x128, "Struct_1401eda00_kids layout");
@@ -77,7 +77,7 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
     if (node && list) {
         Struct_1401eda00_kids* kids = (Struct_1401eda00_kids*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low)
         if (kids) {
-            unsigned short childCount = kids->unk122;  // src: GUESS (medium)
+            unsigned short childCount = kids->childCount;  // src: GUESS (medium)
             u64 byteOff = 0;  // src: GUESS (medium)
             if (childCount) {
                 u64 remaining = childCount;  // src: GUESS (medium)
@@ -106,12 +106,12 @@ extern "C" long long sub_1401eda00(Struct_1401eda00_node* node /* src: GUESS (me
                         Struct_1401eda00_link* link = newLink;  // src: GUESS (medium)
                         if (newLink) {
                             newLink->unk00 = list->unk00;
-                            newLink->unk08 = 0;
+                            newLink->link = 0;
                         } else {
                             link = nullptr;
                         }
-                        link->unk08 = list->unk08;
-                        list->unk08 = (long long)link;
+                        link->link = list->link;
+                        list->link = (long long)link;
                     }
                     list->unk00 = (long long)entry;
                 }

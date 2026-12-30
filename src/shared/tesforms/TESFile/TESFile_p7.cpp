@@ -170,7 +170,7 @@ struct Struct_1401cff50_table {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401cff50_table) == 0x28, "Struct_1401cff50_table layout");
 }
@@ -359,7 +359,7 @@ void TESFile::SetTypeForTransientFormID(unsigned key /* src: GUESS (medium) */, 
             if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&(*(int*)&MemoryManager_Instance_uiinitFence));
             unsigned long long* entries = (unsigned long long*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x18ull * cap, 0, false);  // src: GUESS (medium) 24-byte entries
-            table->unk20 = entries;
+            table->entries = entries;
             if (entries) {
                 unsigned remaining = table->unk04;  // src: GUESS (medium) entries left to clear
                 if (remaining) {

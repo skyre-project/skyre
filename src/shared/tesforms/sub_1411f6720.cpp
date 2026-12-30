@@ -36,7 +36,7 @@ struct Struct_1411f6720_self {
     unsigned char _pad_10A8[0x8];
     void* unk10B0;  // 10B0
     unsigned char _pad_10B8[0x8];
-    void* unk10C0;  // 10C0
+    void* table;  // 10C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f6720_self) == 0x10C8, "Struct_1411f6720_self layout");
 }
@@ -45,8 +45,8 @@ namespace {
 // Struct_1411f6720_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411f6720_entry {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entryValue;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f6720_entry) == 0x18, "Struct_1411f6720_entry layout");
 }
@@ -74,15 +74,15 @@ extern "C" void sub_1411f6720(Struct_1411f6720_self* self /* src: GUESS (medium)
     unsigned long long key = *keyPtr;  // src: GUESS (high)
     unsigned hashIndex;  // src: GUESS (medium) hash of key
     BSCRC32_CRC_8Bytes(&hashIndex, key);
-    char* table = (char*)self->unk10C0;  // src: GUESS (medium) bucket array
+    char* table = (char*)self->table;  // src: GUESS (medium) bucket array
     if (table) {
         Struct_1411f6720_entry* entry = (Struct_1411f6720_entry*)(table + 0x18 * (unsigned long long)(hashIndex & (self->unk10A4 - 1)));  // src: GUESS (medium) bucket walk start
-        bool done = entry->unk10 == 0;  // src: GUESS (low) loop termination flag
+        bool done = entry->next == 0;  // src: GUESS (low) loop termination flag
         for (; !done; done = ((char*)entry == (char*)self->unk10B0)) {
             if (entry->unk00 == key) {
-                Struct_1411f6720_entryValue* entryValue = (Struct_1411f6720_entryValue*)entry->unk08;  // src: GUESS (medium) refcounted object in entry
+                Struct_1411f6720_entryValue* entryValue = (Struct_1411f6720_entryValue*)entry->entryValue;  // src: GUESS (medium) refcounted object in entry
                 if (entryValue) {
-                    found = (Struct_1411f6720_found*)entry->unk08;
+                    found = (Struct_1411f6720_found*)entry->entryValue;
                     _InterlockedIncrement((volatile long*)&entryValue->unk28);
                     heldRef = (char*)entryValue;
                 }
@@ -92,7 +92,7 @@ extern "C" void sub_1411f6720(Struct_1411f6720_self* self /* src: GUESS (medium)
                 found->unk40 = newValue;
                 break;
             }
-            entry = (Struct_1411f6720_entry*)entry->unk10;
+            entry = (Struct_1411f6720_entry*)entry->next;
         }
     }
     if (found) {

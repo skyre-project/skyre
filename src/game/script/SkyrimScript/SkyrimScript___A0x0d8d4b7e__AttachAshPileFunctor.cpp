@@ -20,7 +20,7 @@ namespace {
 // Struct_1409ff330_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409ff330_handleObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int firstValue;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ff330_handleObj) == 0x18, "Struct_1409ff330_handleObj layout");
 }
@@ -59,7 +59,7 @@ unsigned int SkyrimScript___A0x0d8d4b7e__AttachAshPileFunctor::Save(SaveStorageW
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&this->targetActorHandle, &handleObj);
     g.p = (char*)handleObj;
     unsigned firstValue = 0;  // src: GUESS (low)
-    if (handleObj) firstValue = handleObj->unk14;
+    if (handleObj) firstValue = handleObj->firstValue;
     bool firstPassed = passedFirst && GameScript_WriteFormIDToSave(other, firstValue);  // src: GUESS (low)
     TESForm* secondObj = (TESForm*)this->ashObject;  // src: GUESS (low)
     if (secondObj) secondValue = secondObj->formID;

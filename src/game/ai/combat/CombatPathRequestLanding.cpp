@@ -39,11 +39,11 @@ struct Struct_1408db0f0_object {
     void* unk00;                        // 00
     long unk08;                         // 08
     unsigned char _pad_C[0xF4];
-    unsigned int unk100;  // 100
+    unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x24];
-    unsigned int unk128;  // 128
+    unsigned int landingRefHandle;  // 128  src: GUESS (medium)
     unsigned char _pad_12C[0xC];
-    unsigned int unk138;                // 138
+    unsigned int landingType;                // 138  src: GUESS (medium)
     unsigned int unk13C;                // 13C
     unsigned char unk140;               // 140
     unsigned char _pad_141[0x7];
@@ -54,7 +54,7 @@ namespace {
 // Struct_1408db0f0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408db0f0_owner {
     unsigned char _pad_0[0x48];
-    float unk48;  // 48
+    float distance;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x2B];
@@ -98,17 +98,17 @@ void CombatPathRequestLanding::SetupRequest(CombatPathT* source /* src: GUESS (l
     float distance = request->heading;  // src: GUESS (low)
     owner->unk83 &= 0xF7;
     owner->unk83 |= 4;
-    owner->unk48 = distance;
+    owner->distance = distance;
     owner->unk54 = 0;
     Struct_1408db0f0_object* object = (Struct_1408db0f0_object*)request->unk00->unk118;  // src: GUESS (medium)
     // temporary reference held while the object's path fields are written
     if (object)
         _InterlockedIncrement(&object->unk08);
-    object->unk100 = source->actor;
-    object->unk138 = request->landingType;
+    object->actor = source->actor;
+    object->landingType = request->landingType;
     object->unk13C = *(uint32_t*)&request->searchRadius;
     object->unk140 = (0.0f != request->searchRadius) ? 1 : 0;
-    object->unk128 = request->landingRefHandle;
+    object->landingRefHandle = request->landingRefHandle;
     request->unk00->unkBA |= 1;
     if (_InterlockedExchangeAdd(&object->unk08, -1) == 1)
         ((PolymorphicObject*)object)->DeletingDtor(1);

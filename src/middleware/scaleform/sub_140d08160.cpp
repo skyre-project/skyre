@@ -29,7 +29,7 @@ namespace {
 struct Struct_140d08160_res {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* pLib;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d08160_res) == 0x18, "Struct_140d08160_res layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140d08160(GFxResourceLib__ResourceSlot* self, Struct_140d081
     if (e) {
         e->unk08 = (char*)res;
         e->unk00 = 0;
-        res->unk10 = self->pLib;
+        res->pLib = self->pLib;
         GEvent_SetEvent(((Struct_140d08160_unk10*)self)->unk40);
     }
     LeaveCriticalSection(&owner->unk18);

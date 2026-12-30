@@ -10,7 +10,7 @@ struct Struct_1402f8410_self {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    int capacity;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f8410_self) == 0x28, "Struct_1402f8410_self layout");
 }
@@ -19,12 +19,12 @@ extern "C" char DAT_1420bce08[];
 extern "C" void sub_1402f8410(Struct_1402f8410_self* self) {
     try {
         self->unk20 = 0;
-        int cap = self->unk24;
+        int cap = self->capacity;
         if (cap >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk18, (unsigned)(8 * (cap & 0x3fffffff)));
         }
         self->unk18 = 0;
-        self->unk24 = 0x80000000u;
+        self->capacity = 0x80000000u;
     } catch (...) {
         throw;
     }

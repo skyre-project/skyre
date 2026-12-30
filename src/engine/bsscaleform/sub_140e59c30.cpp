@@ -7,7 +7,7 @@ namespace {
 // Struct_140e59c30_group: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e59c30_group {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long elemData;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
 };
 static_assert(sizeof(Struct_140e59c30_group) == 0x30, "Struct_140e59c30_group layout");
@@ -27,7 +27,7 @@ namespace {
 // Struct_140e59c30_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e59c30_self {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
+    unsigned long long groupList;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
     unsigned long long unk68;           // 68
 };
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140e59c30_self) == 0x70, "Struct_140e59c30_self layo
 
 extern "C" uint64_t* sub_140e59c30(Struct_140e59c30_self* self /* src: GUESS (low) */, uint32_t divisor /* src: GUESS (medium) */) {
     // Table 1: a list of groups, each holding an array of 16-byte elements.
-    Struct_140e59c30_groupList* groupList = (Struct_140e59c30_groupList*)self->unk58;  // src: GUESS (low)
+    Struct_140e59c30_groupList* groupList = (Struct_140e59c30_groupList*)self->groupList;  // src: GUESS (low)
     u64 groupIdx = 0;  // src: GUESS (low)
     if (groupList->unk18 > 0) {
         do {
@@ -45,7 +45,7 @@ extern "C" uint64_t* sub_140e59c30(Struct_140e59c30_self* self /* src: GUESS (lo
             if (group->unk28 > 0) {
                 u64 elemOffset = 0;  // src: GUESS (low)
                 do {
-                    uint64_t elemData = group->unk20;  // src: GUESS (low)
+                    uint64_t elemData = group->elemData;  // src: GUESS (low)
                     elemOffset += 0x10;
                     elemIdx++;
                     *(uint64_t*)(elemData + elemOffset - 8) /= (uint64_t)divisor;

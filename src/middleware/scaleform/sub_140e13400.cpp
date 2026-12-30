@@ -30,8 +30,8 @@ static_assert(sizeof(Struct_140e13400_v10) == 0x10, "Struct_140e13400_v10 layout
 namespace {
 // Struct_140e13400_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13400_t {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e13400_t) == 0x10, "Struct_140e13400_t layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140e13400_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e13400_v12 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeSlot;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -68,8 +68,8 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
     bool need = true;
     Struct_140e13400_t* t = (Struct_140e13400_t*)(*self);
     if (t) {
-        unsigned long long cnt = t->unk00;
-        unsigned long long mask = t->unk08;
+        unsigned long long cnt = t->count;
+        unsigned long long mask = t->mask;
         if (5 * cnt <= 4 * mask + 4) {
             need = false;
         } else {
@@ -86,7 +86,7 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
     Struct_140e13400_v12* unk00 = (Struct_140e13400_v12*)((Struct_140e13400_v10_el*)hashTable)[b].unk00;
     unsigned long long result;
     if (unk10 == 0xFFFFFFFFFFFFFFFEull) {
-        unk00->unk10 = 0xFFFFFFFFFFFFFFFFull;
+        unk00->freeSlot = 0xFFFFFFFFFFFFFFFFull;
         result = *keyPtr;
     } else {
         unsigned long long freeSlot = b;
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
             freeEntry->unk18 = unk00->unk18;
             freeEntry->unk20 = unk00->unk20;
             result = *keyPtr;
-            unk00->unk10 = freeSlot;
+            unk00->freeSlot = freeSlot;
         } else {
             unsigned long long* chainLink = &((Struct_140e13400_v10_el*)hashTable)[unk18].unk10;
             unsigned long long i = *chainLink;
@@ -113,7 +113,7 @@ extern "C" unsigned long long sub_140e13400(void** self, void* pmemAddr /* src: 
             freeEntry->unk20 = unk00->unk20;
             *chainLink = freeSlot;
             result = *keyPtr;
-            unk00->unk10 = 0xFFFFFFFFFFFFFFFFull;
+            unk00->freeSlot = 0xFFFFFFFFFFFFFFFFull;
         }
     }
     unk00->unk20 = result;

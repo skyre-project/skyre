@@ -35,7 +35,7 @@ struct Struct_140ed8530_self {
     unsigned char _pad_8[0x8];
     void* ops;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ed8530_self) == 0x28, "Struct_140ed8530_self layout");
@@ -216,7 +216,7 @@ struct Struct_140ed9b20_obj;
 namespace {
 // Struct_140ed9b20_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed9b20_objRef {
-    Struct_140ed9b20_obj* unk00;  // 00
+    Struct_140ed9b20_obj* cleanup;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed9b20_objRef) == 0x8, "Struct_140ed9b20_objRef layout");
 }
@@ -225,7 +225,7 @@ namespace {
 struct Struct_140ed9b20_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int previous;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ed9b20_obj) == 0x18, "Struct_140ed9b20_obj layout");
@@ -233,10 +233,10 @@ static_assert(sizeof(Struct_140ed9b20_obj) == 0x18, "Struct_140ed9b20_obj layout
 namespace {
 // Struct_140eda0f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eda0f0_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long context;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int chunkSize;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x1C];
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
@@ -278,10 +278,10 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
     SKD_FN(140ed8530);
     Struct_140ed8530_self* self /* src: GUESS (high) */ = (Struct_140ed8530_self*)this;
     char comp = 0;  // src: GUESS (low)
-    unsigned int count = self->unk20;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     if (count > 1) {
         BSResource_CacheDrive_Task_SortOps(&self->ops, &comp, 0, count - 1);
-        count = self->unk20;
+        count = self->count;
     }
 
     SizeInfo info;  // src: GUESS (medium)
@@ -293,7 +293,7 @@ __int64 BSResource__CacheDrive__Task::AccumulateTotals(u64* totalSize /* src: GU
     *totalSize = 0;
 
     for (;;) {
-        unsigned int curCount = self->unk20;  // src: GUESS (medium)
+        unsigned int curCount = self->count;  // src: GUESS (medium)
         char** end = curCount ? ((char**)self->ops + curCount) : nullptr;  // src: GUESS (medium)
         if (it == end)
             break;
@@ -426,28 +426,28 @@ int BSResource__CacheDrive__Task::SetDestStreamSize(void* objRef__p, long long a
     SKD_FN(140ed9b20);
     Struct_140ed9b20_objRef* objRef /* src: GUESS (medium) */ = (Struct_140ed9b20_objRef*)objRef__p;
     long long outVal = 0;  // src: GUESS (medium) out-param for the vfunc calls
-    Struct_140ed9b20_obj* obj = objRef->unk00;  // src: GUESS (medium) object whose flags word is at +0x10
+    Struct_140ed9b20_obj* obj = objRef->cleanup;  // src: GUESS (medium) object whose flags word is at +0x10
 
     // Set the active bit (0x8) before beginning; preserve concurrent flag changes.
     long previous;  // src: GUESS (medium) flags value read before the CAS
     do {
-        previous = obj->unk10;
-    } while (_InterlockedCompareExchange((volatile long*)&obj->unk10, previous | 8, previous) != previous);
+        previous = obj->previous;
+    } while (_InterlockedCompareExchange((volatile long*)&obj->previous, previous | 8, previous) != previous);
 
     int status = (*(int (**)(void*))((Struct_140ed9b20_unk00*)obj->unk00)->unk08)(obj);  // src: GUESS (medium) initial vfunc check
     if (!status) {
-        status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, arg, 0, &outVal);  // src: GUESS (medium) first step
+        status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->cleanup + 0x40))(objRef->cleanup, arg, 0, &outVal);  // src: GUESS (medium) first step
         if (!status)
-            status = (*(int (**)(void*))(*(char**)objRef->unk00 + 0x48))(objRef->unk00);  // second step
+            status = (*(int (**)(void*))(*(char**)objRef->cleanup + 0x48))(objRef->cleanup);  // second step
         if (!status)
-            status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->unk00 + 0x40))(objRef->unk00, 0, 0, &outVal);  // third step
+            status = (*(int (**)(void*, long long, long long, long long*))(*(char**)objRef->cleanup + 0x40))(objRef->cleanup, 0, 0, &outVal);  // third step
         if (status) {
             // On failure, clear flag bits 0x0E in the flags word; preserve unrelated concurrent updates.
-            Struct_140ed9b20_obj* cleanup = objRef->unk00;  // src: GUESS (medium) same object, re-fetched for cleanup
+            Struct_140ed9b20_obj* cleanup = objRef->cleanup;  // src: GUESS (medium) same object, re-fetched for cleanup
             long current;
             do {
-                current = cleanup->unk10;
-            } while (_InterlockedCompareExchange((volatile long*)&cleanup->unk10, current & ~14L, current) != current);
+                current = cleanup->previous;
+            } while (_InterlockedCompareExchange((volatile long*)&cleanup->previous, current & ~14L, current) != current);
             (*(void (**)(void*))((Struct_140ed9b20_unk00_2*)cleanup->unk00)->unk10)(cleanup);  // release via vfunc +0x10
         }
     }
@@ -472,9 +472,9 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
     if (res != 0)
         return res;
 
-    uint64_t ctx = request->unk00;
+    uint64_t ctx = request->context;
     uint64_t remaining = (uint64_t)srcStream[1];
-    uint64_t chunkSize = request->unk18;
+    uint64_t chunkSize = request->chunkSize;
     size_t bytesRead = 0;
     size_t bytesWritten = 0;
 
@@ -505,7 +505,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
                             (*(int(__fastcall**)(volatile long*, uint64_t, uint64_t, uint64_t*))(*(uint64_t*)d + 0x38))(
                                 d, request->unk10, n, &bytesWritten) == 0 &&
                             bytesWritten == bytesRead) {
-                            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x18))(*listener, request->unk00);
+                            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x18))(*listener, request->context);
                             remaining -= bytesRead;
                             if (copyTask->initialCachingCompleted == 0)
                                 goto notify_progress;
@@ -516,7 +516,7 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
             }
 
             BSResource_CacheDrive_VMessage(str_CopyErrorS, *(uint64_t*)(*listener + 0x18));
-            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x28))(*listener, request->unk00);
+            (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x28))(*listener, request->context);
             res = 3;
             if (copyTask->initialCachingCompleted == 0) {
             notify_progress:
@@ -556,8 +556,8 @@ uint32_t BSResource__CacheDrive__Task::BSResource_CacheDrive_Task_CopyStreamData
 
     if (copyTask->cancel == 0) {
         BSResource_CacheDrive_VMessage(str_OnCompleteS, *(uint64_t*)(*listener + 0x18));
-        EmptyFunction_dbc10(request->unk00);
-        (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x20))(*listener, request->unk00);
+        EmptyFunction_dbc10(request->context);
+        (*(void(__fastcall**)(uint64_t, uint64_t))(*(uint64_t*)(*listener) + 0x20))(*listener, request->context);
     }
 
 cleanup:

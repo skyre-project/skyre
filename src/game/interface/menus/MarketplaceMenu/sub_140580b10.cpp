@@ -7,7 +7,7 @@ namespace {
 struct Struct_140580b10_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x18];
-    void* unk20;                        // 20
+    void* buffer;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
 };
@@ -21,7 +21,7 @@ extern "C" void operator_delete_sized(void*, unsigned long long);  // 1415a743c
 extern "C" void** sub_140580b10(Struct_140580b10_self* self /* src: GUESS (high) (first store writes this object's vptr) */) {
     void* buffer;  // src: GUESS (medium) (owned heap buffer at self[4..6])
     self->unk00 = MarketplaceMenu_InputHandler_vftable;
-    buffer = self->unk20;
+    buffer = self->buffer;
     if (buffer) {
         // Large blocks (>= 0x1000) store their allocation base 8 bytes before the user pointer.
         if ((((unsigned long long)self->unk30 - (unsigned long long)buffer) & ~(unsigned long long)3) >= 0x1000) {
@@ -30,7 +30,7 @@ extern "C" void** sub_140580b10(Struct_140580b10_self* self /* src: GUESS (high)
             buffer = *(void**)((char*)buffer - 8);
         }
         ((void (*)(void*))operator_delete_sized)(buffer);
-        self->unk20 = 0;
+        self->buffer = 0;
         self->unk28 = 0;
         self->unk30 = 0;
     }

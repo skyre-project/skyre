@@ -10,7 +10,7 @@ struct Struct_140e1afe0_self {
     void* unk50;  // 50
     unsigned char _pad_58[0x8];
     int unk60;                          // 60
-    unsigned int unk64;                 // 64
+    unsigned int tableOff;                 // 64  src: GUESS (low)
     unsigned char _pad_68[0x1C];
     unsigned int unk84;  // 84
 };
@@ -30,7 +30,7 @@ float GFxFontDataCompactedGfx::GetKerningAdjustment(unsigned int leftChar /* src
 
     if (hi >= 0) {
         const uint8_t* base = *(const uint8_t**)self->unk50;
-        unsigned int tableOff = self->unk64;
+        unsigned int tableOff = self->tableOff;
         for (;;) {
             int mid = (lo + hi) / 2;
             unsigned int off = tableOff + 6 * mid;

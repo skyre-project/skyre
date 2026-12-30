@@ -12,7 +12,7 @@ struct Struct_141534760_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_141534760_node) == 0x128, "Struct_141534760_node layout");
@@ -39,7 +39,7 @@ extern "C" int sub_141534760(char* self /* src: GUESS (medium) */, __int64 ctx /
     }
 
     unsigned int i = 0;  // src: GUESS (high) loop index
-    unsigned int count = node->unk122;  // src: GUESS (medium) child count, 16-bit field at 0x122
+    unsigned int count = node->count;  // src: GUESS (medium) child count, 16-bit field at 0x122
     if (!count) {
         return 0;
     }

@@ -47,7 +47,7 @@ namespace {
 struct Struct_1409b66e0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (medium)
     Struct_1409b66e0_bucket* unk10;     // 10
 };
 static_assert(sizeof(Struct_1409b66e0_bucket) == 0x18, "Struct_1409b66e0_bucket layout");
@@ -76,10 +76,10 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
             do {
                 if (chainNode->unk00 == *key) {
                     volatile long* newRef = *value;  // src: GUESS (medium)
-                    volatile long* oldRef = (volatile long*)chainNode->unk08;  // src: GUESS (medium)
+                    volatile long* oldRef = (volatile long*)chainNode->ref;  // src: GUESS (medium)
                     if (newRef != oldRef) {
                         if (newRef) _InterlockedIncrement(newRef);
-                        *(volatile long**)&chainNode->unk08 = newRef;
+                        *(volatile long**)&chainNode->ref = newRef;
                         BSTSmartPointerIntrusiveRefCount_Release_b9000((void*)oldRef);
                     }
                     return 1;
@@ -111,7 +111,7 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
             if ((char*)bucket == (char*)occupantHome) {
                 char* nextLink = (char*)bucket->unk10;  // src: GUESS (medium)
                 freeNode->unk00 = *key;
-                *(volatile long**)&freeNode->unk08 = *value;
+                *(volatile long**)&freeNode->ref = *value;
                 if (*value) _InterlockedIncrement(*value);
                 *(char**)&freeNode->unk10 = nextLink;
                 bucket->unk10 = freeNode;
@@ -123,7 +123,7 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 occupantHome->unk10 = (char*)freeNode;
                 char* nextLink = (char*)table->sentinel;  // src: GUESS (medium)
                 bucket->unk00 = *key;
-                *(volatile long**)&bucket->unk08 = *value;
+                *(volatile long**)&bucket->ref = *value;
                 if (*value) _InterlockedIncrement(*value);
                 *(char**)&bucket->unk10 = nextLink;
             }
@@ -132,7 +132,7 @@ extern "C" char sub_1409b66e0(clib::BSTScatterTableBody* table /* src: GUESS (me
             // Empty home bucket: store the new entry directly.
             char* head = (char*)table->sentinel;  // src: GUESS (medium)
             bucket->unk00 = *key;
-            *(volatile long**)&bucket->unk08 = *value;
+            *(volatile long**)&bucket->ref = *value;
             if (*value) _InterlockedIncrement(*value);
             *(char**)&bucket->unk10 = head;
             --*(int*)&table->free;

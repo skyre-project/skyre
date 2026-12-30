@@ -34,7 +34,7 @@ namespace {
 // Struct_140df3b80_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140df3b80_v4 {
     void* unk00;                        // 00
-    Struct_140df3b80_v4* unk08;         // 08
+    Struct_140df3b80_v4* next;         // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140df3b80_v4) == 0x18, "Struct_140df3b80_v4 layout");
@@ -54,12 +54,12 @@ extern "C" void sub_140df3b80(GVClass_141a2aa40* self) {
     void** unk38 = (void**)&unk68->unk38;
     if ((void**)unk40 != unk38) {
         while (unk40->unk10 != (void*)self) {
-            unk40 = unk40->unk08;
+            unk40 = unk40->next;
             if ((void**)unk40 == unk38)
                 goto LABEL_6;
         }
-        ((void**)unk40->unk00)[1] = unk40->unk08;
-        ((void**)unk40->unk08)[0] = unk40->unk00;
+        ((void**)unk40->unk00)[1] = unk40->next;
+        ((void**)unk40->next)[0] = unk40->unk00;
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, unk40);
     }
 LABEL_6:

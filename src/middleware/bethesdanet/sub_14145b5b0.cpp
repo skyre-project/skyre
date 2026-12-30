@@ -22,7 +22,7 @@ struct Struct_14145b5b0_v3 {
     bool unk2220;  // 2220
     unsigned char _pad_2221[0x37];
     unsigned char unk2258[0x8];         // 2258  src: SHAPE (embedded object: address only)
-    char* unk2260;                      // 2260
+    char* req;                      // 2260  src: GUESS (low)
     long long unk2268;                  // 2268
     long long unk2270;                  // 2270
     long long unk2278;                  // 2278
@@ -63,9 +63,9 @@ extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* 
         (*(void (**)(char*, uint64_t))(*(uint64_t*)task + 0x28))((char*)task, stage);
     }
 
-    Struct_14145b5b0_req* req = (Struct_14145b5b0_req*)task->unk2260;
+    Struct_14145b5b0_req* req = (Struct_14145b5b0_req*)task->req;
     req->unk78 = record[0];
-    req = (Struct_14145b5b0_req*)task->unk2260;
+    req = (Struct_14145b5b0_req*)task->req;
     req->unk88 = record[2];
 
     long long src = record[3];
@@ -75,16 +75,16 @@ extern "C" void sub_14145b5b0(char** queue /* src: GUESS (medium) */, uint64_t* 
 
     uint64_t temp_buf[68];
     FixedString_ctor_90280(temp_buf, src);
-    FixedString_FixedString_Copy_627a0((long long)(task->unk2260 + 0x90), (long long)temp_buf);
+    FixedString_FixedString_Copy_627a0((long long)(task->req + 0x90), (long long)temp_buf);
 
     if (temp_buf[0] && g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr) {
         g_bnet_ModDetails_dtor_ptr((void*)temp_buf[0]);
     }
 
     UniquePtrPair pair;
-    pair.ptr = (long long)task->unk2260;
+    pair.ptr = (long long)task->req;
     pair.deleter = (void (*)(long long))task->unk2268;
-    task->unk2260 = 0;
+    task->req = 0;
     task->unk2268 = 0;
 
     bnet_JobQueueSet_Push_dd9e0((char**)&task->unk2258, (long long*)&pair);

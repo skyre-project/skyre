@@ -312,7 +312,7 @@ namespace {
 // Struct_140508860_workBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140508860_workBlock {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long workTag;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140508860_workBlock) == 0x10, "Struct_140508860_workBlock layout");
 }
@@ -906,7 +906,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
     Struct_140508860_workBlock* workBlock = (Struct_140508860_workBlock*)job->unk10;  // src: GUESS (high)
     unsigned spinCount = 0;  // src: GUESS (medium)
     job->unk10 = 0;
-    long long workTag = workBlock->unk08;  // src: GUESS (medium)
+    long long workTag = workBlock->workTag;  // src: GUESS (medium)
     unsigned phaseOk = 1;  // src: GUESS (medium)
     long long resultObj = 0;  // src: GUESS (high)
     if (phase == 0x10000000) {
@@ -925,7 +925,7 @@ unsigned BSResource::FinishJob(void* self__p, Struct_140508860* job /* src: GUES
     if (resultObj) subL((LObj*)resultObj);
     unsigned long long ringBase = (unsigned long long)&self->unk438;  // src: GUESS (medium)
     if ((unsigned long long)workBlock >= ringBase && (unsigned long long)workBlock < ringBase + 0x4000) {
-        BSFixedString_Release(&workBlock->unk08);
+        BSFixedString_Release(&workBlock->workTag);
         unsigned long long slot = ringBase + 8ull * (unsigned)_InterlockedExchangeAdd((volatile long*)(ringBase + 0x6000), 1);  // src: GUESS (medium)
         while (_InterlockedCompareExchange64((volatile long long*)(slot + 0x4000), (long long)workBlock, 0)) {
             unsigned long sleepMs;  // src: GUESS (medium)

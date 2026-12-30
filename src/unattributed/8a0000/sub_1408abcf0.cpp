@@ -57,7 +57,7 @@ namespace {
 // Struct_1408abcf0_searchCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408abcf0_searchCtx {
     unsigned char _pad_0[0x19C];
-    float unk19C;  // 19C
+    float dist;  // 19C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408abcf0_searchCtx) == 0x1A0, "Struct_1408abcf0_searchCtx layout");
 }
@@ -243,7 +243,7 @@ extern "C" void sub_1408abcf0(Struct_1408abcf0_result* result /* src: GUESS (med
                 char** scrapData = scrapArr.data;  // src: GUESS (medium) element storage
                 TESObjectREFR* elem = (TESObjectREFR*)scrapData[idx];  // src: GUESS (medium) candidate element
                 if (elem->Get3D2()) {
-                    float dist = searchCtx->unk19C;  // src: GUESS (medium) max search distance
+                    float dist = searchCtx->dist;  // src: GUESS (medium) max search distance
                     if (CombatUtilities_CalculateDistanceSquared_6a730(ref2Ptr, scrapData[idx]) < (dist * dist) &&
                         CombatBehaviorPerchAttack_CheckTargetAngle(result, (float*)scrapData[idx], (float*)ref2Ptr) &&
                         Actor_ReserveFurniture((long long)ref1Ptr, (long long)scrapData[idx])) {

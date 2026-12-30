@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1415f5080_self) == 0xE8, "Struct_1415f5080_self layo
 namespace {
 // Struct_1415f5080_source: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415f5080_source {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -38,7 +38,7 @@ extern "C" float sub_1415f5080(Struct_1415f5080_self* self /* src: GUESS (high) 
         source = (Struct_1415f5080_source*)&self->unk58;
     // Inline buffer (>= 0x10 capacity) is stored by pointer, so dereference it.
     if (source->unk18 >= 0x10u)
-        source = (Struct_1415f5080_source*)source->unk00;
+        source = (Struct_1415f5080_source*)source->next;
     float out[2];  // src: GUESS (medium)
     // Measures the wrapped text extent; the height is returned in out[1].
     MeasureTextExtent(g_pGFxDrawTextManager, out, source,

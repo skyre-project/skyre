@@ -138,7 +138,7 @@ namespace {
 // Struct_141074bc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141074bc0_node {
     unsigned char _pad_0[0x4A];
-    unsigned char unk4A;                // 4A
+    unsigned char motionFlag;                // 4A  src: GUESS (low)
     unsigned char _pad_4B[0x5];
 };
 static_assert(sizeof(Struct_141074bc0_node) == 0x50, "Struct_141074bc0_node layout");
@@ -148,7 +148,7 @@ namespace {
 // Struct_141076180_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141076180_target {
     unsigned char _pad_0[0x430];
-    void* unk430;                       // 430
+    void* handler;                       // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141076180_target) == 0x438, "Struct_141076180_target layout");
 }
@@ -160,7 +160,7 @@ namespace {
 // Struct_141076280_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141076280_rtti {
     unsigned char _pad_0[0x8];
-    Struct_141076280_rtti* unk08;       // 08
+    Struct_141076280_rtti* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076280_rtti) == 0x10, "Struct_141076280_rtti layout");
 }
@@ -221,9 +221,9 @@ namespace {
 // Struct_141074bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141074bc0_src {
     unsigned char _pad_0[0xA0];
-    int unkA0;                          // A0
+    int lastRootPositionX;                          // A0  src: GUESS (medium)
     int unkA4;                          // A4
-    int unkA8;                          // A8
+    int lastRootPositionZ;                          // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
 };
 static_assert(sizeof(Struct_141074bc0_src) == 0xB0, "Struct_141074bc0_src layout");
@@ -232,7 +232,7 @@ namespace {
 // Struct_141076280_sd3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141076280_sd3 {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* warnMapper;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_141076280_sd3) == 0x30, "Struct_141076280_sd3 layout");
@@ -242,7 +242,7 @@ namespace {
 struct Struct_141076280_entry {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141076280_entry) == 0x18, "Struct_141076280_entry layout");
 }
@@ -431,7 +431,7 @@ namespace {
 struct Struct_14106fcc0_boneNames {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14106fcc0_boneNames) == 0x18, "Struct_14106fcc0_boneNames layout");
@@ -466,7 +466,7 @@ namespace {
 // Struct_14106fcc0_u358: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14106fcc0_u358 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* skel;                        // 18  src: GUESS (low)
     Struct_14106fcc0_u358_unk20* unk20; // 20
 };
 static_assert(sizeof(Struct_14106fcc0_u358) == 0x28, "Struct_14106fcc0_u358 layout");
@@ -707,7 +707,7 @@ struct Struct_1410723d0_skel {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned char _pad_20[0x10];
-    int unk30;                          // 30
+    int boneCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1410723d0_skel) == 0x38, "Struct_1410723d0_skel layout");
@@ -717,7 +717,7 @@ namespace {
 struct Struct_1410723d0_list {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1410723d0_list) == 0x30, "Struct_1410723d0_list layout");
@@ -734,11 +734,11 @@ namespace {
 // Struct_1410723d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410723d0_self {
     unsigned char _pad_0[0x50];
-    Struct_1410723d0_list* unk50;                        // 50
+    Struct_1410723d0_list* list;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x298];
-    void* unk2F0;                       // 2F0
+    void* poseMatch;                       // 2F0  src: GUESS (low)
     unsigned char unk2F8[0x8];          // 2F8
-    void* unk300;                       // 300
+    void* anim;                       // 300  src: GUESS (low)
     unsigned char _pad_308[0x50];
     Struct_1410723d0_self_unk358* unk358; // 358
     unsigned char _pad_360[0x11];
@@ -1016,7 +1016,7 @@ namespace {
 // Struct_141075be0_v28: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141075be0_v28 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* wrappedData;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141075be0_v28) == 0x20, "Struct_141075be0_v28 layout");
 }
@@ -1232,7 +1232,7 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
                     unsigned char motionFlag = 1;  // src: GUESS (medium) (4 when ragdoll flag set)
                     if (*(unsigned char*)&this->isFullyDynamic)
                         motionFlag = 4;
-                    node->unk4A = motionFlag;
+                    node->motionFlag = motionFlag;
                     ragdollData = this->ragdollInstance;
                 }
             }
@@ -1242,9 +1242,9 @@ void bhkRagdollController::SetFullyDynamic(unsigned char mode /* src: GUESS (med
     }
     if (*(unsigned char*)&this->isFullyDynamic) {
         Struct_141074bc0_src* src = (Struct_141074bc0_src*)*(char**)&this->rootNode;  // src: GUESS (medium) (source transform for copied values)
-        *(int*)&this->lastRootPositionX = src->unkA0;
+        *(int*)&this->lastRootPositionX = src->lastRootPositionX;
         ((Struct_141074bc0_this*)this)->unk324 = src->unkA4;
-        this->lastRootPositionZ = src->unkA8;
+        this->lastRootPositionZ = src->lastRootPositionZ;
         this->UpdateConstraintsWorld(*(unsigned char*)&this->isFullyDynamic);
         return;
     } else {
@@ -1277,7 +1277,7 @@ void bhkRagdollController::UpdateConstraintsWorld(char enable /* src: GUESS (med
       } else if (!firstTarget) {
         return;
       }
-      bhkWorld* handler = (bhkWorld*)target->unk430;  // src: GUESS (low)
+      bhkWorld* handler = (bhkWorld*)target->handler;  // src: GUESS (low)
       if (handler) {
         // Loop over the entry array; the enable path links entries whose target is unset,
         // the disable path unlinks entries whose target is set.
@@ -1328,10 +1328,10 @@ unsigned int bhkRagdollController::Init(NiNode* ownerNode /* src: GUESS (medium)
 
     if (g_bhkRagdollController_ptr) {
         Struct_141076280_entry* entry = (Struct_141076280_entry*)(g_bhkRagdollController_ptr + 0x18ULL * (hash & (g_bhkRagdollController_Init_int - 1)));
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             void* sentinel = g_bhkRagdollController_Init_ptr;
             while ((const char*)entry->unk00 != keyStr) {
-                entry = (Struct_141076280_entry*)entry->unk10;
+                entry = (Struct_141076280_entry*)entry->next;
                 if (entry == sentinel)
                     goto not_found;
             }
@@ -1442,7 +1442,7 @@ not_found:
                     bool match = false;
                     if (rtti) {
                         while ((char*)rtti != bhkRigidBodyT_ms_RTTI) {
-                            rtti = rtti->unk08;
+                            rtti = rtti->next;
                             if (!rtti)
                                 goto rtti_done;
                         }
@@ -1617,7 +1617,7 @@ rtti_done:
 
                 Struct_141076280_sd3* mapperHolder = (Struct_141076280_sd3*)*shareDataPtr;
                 if (mapperHolder) {
-                    Opaque_141076280_m20* warnMapper = (Opaque_141076280_m20*)mapperHolder->unk20;
+                    Opaque_141076280_m20* warnMapper = (Opaque_141076280_m20*)mapperHolder->warnMapper;
                     if (warnMapper && mapperHolder->unk28) {
                         Struct_14106df60* instanceRef = this->ragdollInstance;
                         if (instanceRef) {
@@ -1797,7 +1797,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     Struct_14106fcc0_boneNames* boneNames /* src: GUESS (low) */ = (Struct_14106fcc0_boneNames*)boneNames__p;
     TagScope_14106fcc0 tag(0x36);
 
-    uint32_t count = boneNames->unk10;
+    uint32_t count = boneNames->count;
     if (!count || !((Struct_14106fcc0_self*)this)->unk371) {
         return;
     }
@@ -1806,7 +1806,7 @@ void bhkRagdollController::InitFootIK(void* boneNames__p) {
     hkaFootPlacementIkSolver_Setup_ctor(&info);
     bool ok = bhkRagdollController_ExtractBipedSetupData((char*)((Struct_14106fcc0_self*)this), &info, boneNames);
     Struct_14106fcc0_u358* unk358 = ((Struct_14106fcc0_self*)this)->shareData;
-    Struct_140bf2450* skel = (Struct_140bf2450*)(unk358->unk18);
+    Struct_140bf2450* skel = (Struct_140bf2450*)(unk358->skel);
     if (!ok) {
         return;
     }
@@ -2033,11 +2033,11 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
 
     __m128 identity = kVec4_0_0_1_0;  // src: GUESS (medium) identity transform for the pose match
     bool ok = true;  // src: GUESS (medium) all tracked bones are usable
-    Struct_1410723d0_list* list = self->unk50;  // src: GUESS (low) bone-type list
+    Struct_1410723d0_list* list = self->list;  // src: GUESS (low) bone-type list
     unsigned int trackIdx = 0;  // src: GUESS (low) loop index into animation tracks
 
     if (list) {
-        int count = list->unk28;
+        int count = list->count;
         if (count > 0) {
             int i = 0;
             ptrdiff_t off = 0;
@@ -2061,11 +2061,11 @@ void bhkRagdollController::InitPoseMatching(const char* name /* src: GUESS (low)
                 }
                 ++i;
                 off += 8;
-            } while (i < list->unk28);
+            } while (i < list->count);
         }
     }
 
-    if (!ok || !self->unk50) {
+    if (!ok || !self->list) {
 check_bones:
         if (boneNonAccum != -1 && boneHead != -1 && upperArm != -1)
             return;
@@ -2077,18 +2077,18 @@ check_bones:
         typedef void* (__fastcall* AllocFn)(void*, int);
         Opaque_1410723d0_mem* mem = (Opaque_1410723d0_mem*)(*(AllocFn*)((char*)*heap + 8))(heap, 0x30);
         Opaque_1410723d0_poseMatch* poseMatch = (Opaque_1410723d0_poseMatch*)(mem ? hkaPoseMatchingUtility_ctor(mem, boneNonAccum, boneHead, upperArm, &identity) : nullptr);  // src: GUESS (medium) pose-matching object
-        self->unk2F0 = poseMatch;
+        self->poseMatch = poseMatch;
     }
 
-    BSTHashMap_BSFixedString_NiPointer_Find(g_bhkRagdollController_InitPoseMatching_data, &name, &self->unk300);
-    bhkPoseArray* anim = (bhkPoseArray*)self->unk300;  // src: GUESS (medium) animation track container
+    BSTHashMap_BSFixedString_NiPointer_Find(g_bhkRagdollController_InitPoseMatching_data, &name, &self->anim);
+    bhkPoseArray* anim = (bhkPoseArray*)self->anim;  // src: GUESS (medium) animation track container
     if (!anim)
         return;
 
     if (anim->numPose > 0) {
         do {
             Struct_1410723d0_track* track = (Struct_1410723d0_track*)((void***)anim->poseA)[trackIdx];  // src: GUESS (low) track entry
-            int boneCount = skel->unk30;  // src: GUESS (medium) number of bones in skeleton
+            int boneCount = skel->boneCount;  // src: GUESS (medium) number of bones in skeleton
             int bufBytes = (boneCount * 0x30 + 0x7F) & ~0x7F;  // src: GUESS (low) aligned buffer size
 
             LifoBuf buf1(boneCount, bufBytes);
@@ -2103,13 +2103,13 @@ check_bones:
             }
 
             hkaSkeletonUtils_transformLocalPoseToModelPose(boneCount, (long long)skel->unk18, (__int64)buf1.m_data, (__int64)buf2.m_data);
-            hkaPoseMatchingUtility_addCandidatePose((char*)self->unk2F0, buf2.m_data, 0, 0.0f);
+            hkaPoseMatchingUtility_addCandidatePose((char*)self->poseMatch, buf2.m_data, 0, 0.0f);
 
             buf2.Release(bufBytes);
             buf1.Release(bufBytes);
 
             ++trackIdx;
-            anim = (bhkPoseArray*)self->unk300;
+            anim = (bhkPoseArray*)self->anim;
         } while (trackIdx < anim->numPose);
     }
 
@@ -2460,7 +2460,7 @@ void bhkRagdollController::Update(const char* poseOverride /* src: GUESS (medium
                     if ((int)motorIndex - 1 >= 0) {
                         Struct_141075be0_v28* motorTarget = (Struct_141075be0_v28*)*(char**)((char*)motorOwner->unk20 + motorIndex * 8 - 8);
                         if (motorTarget) {
-                            char* wrappedData = (char*)motorTarget->unk18;
+                            char* wrappedData = (char*)motorTarget->wrappedData;
                             if ((*(unsigned int (**)(char*))(*(char**)wrappedData + 0x58))(wrappedData) == 0xD)
                                 wrappedData = (char*)hkpMalleableConstraintData_getWrappedConstraintData(wrappedData);
                             if (wrappedData) {

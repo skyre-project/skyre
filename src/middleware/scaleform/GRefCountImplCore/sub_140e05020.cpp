@@ -23,10 +23,10 @@ struct Struct_140e05020_a2 {
     void* unk00;                        // 00
     float unk08;                        // 08
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float scaledScaleX;                        // 10  src: GUESS (low)
     float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float scaledShearX;                        // 18  src: GUESS (low)
+    float centeredTranslation;                        // 1C  src: GUESS (low)
     int unk20;                          // 20
     int unk24;                          // 24
 };
@@ -86,24 +86,24 @@ extern "C" char sub_140e05020(GFxFillStyle* self, Struct_140e05020_a2* ptexture,
     ptexture->unk24 = 1;
     GFxMatrix2D_SetIdentity(&ptexture->unk08);
     bool zf = (self->Type == 0x10);
-    float unk10 = ptexture->unk10;
-    float scaledShearX = ptexture->unk18 * 0.000030517578f;
+    float unk10 = ptexture->scaledScaleX;
+    float scaledShearX = ptexture->scaledShearX * 0.000030517578f;
     ptexture->unk08 = ptexture->unk08 * 0.000030517578f;
     float unk0C = ptexture->unk0C * 0.000030517578f;
-    ptexture->unk18 = scaledShearX;
-    float unk1C = ptexture->unk1C;
+    ptexture->scaledShearX = scaledShearX;
+    float unk1C = ptexture->centeredTranslation;
     ptexture->unk0C = unk0C;
     float scaledScaleX = unk10 * 0.000030517578f;
     ptexture->unk14 = ptexture->unk14 * 0.000030517578f;
     float scaledTranslation = unk1C * 0.000030517578f;
-    ptexture->unk10 = scaledScaleX;
+    ptexture->scaledScaleX = scaledScaleX;
     float centeredTranslation;
     if (zf)
         centeredTranslation = scaledTranslation + 0.0f;
     else
         centeredTranslation = scaledTranslation + 0.5f;
-    ptexture->unk1C = centeredTranslation;
-    ptexture->unk10 = scaledScaleX + 0.5f;
+    ptexture->centeredTranslation = centeredTranslation;
+    ptexture->scaledScaleX = scaledScaleX + 0.5f;
     blk.v30 = *(int*)&self->unk34;
     blk.lo = *(unsigned long long*)&self->ImageMatrix_M_;
     blk.hi = *(unsigned long long*)&self->unk28;

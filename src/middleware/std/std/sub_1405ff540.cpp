@@ -14,7 +14,7 @@ struct Struct_1405ff540_obj {
     unsigned long long unk140;          // 140
     int unk148;                         // 148
     unsigned char _pad_14C[0x4];
-    long long unk150;                   // 150
+    long long size;                   // 150  src: GUESS (low)
     unsigned long long unk158;          // 158
 };
 static_assert(sizeof(Struct_1405ff540_obj) == 0x160, "Struct_1405ff540_obj layout");
@@ -78,7 +78,7 @@ extern "C" __int64 sub_1405ff540(char* src /* src: GUESS (medium) */, __int64 si
             if (String)
                 fallbackName = String;
             BSString_Assign_9ebc0((char*)&obj->unk38, fallbackName, 0);
-            obj->unk150 = size;
+            obj->size = size;
             obj->unk158 = 0;
         } else {
             obj = nullptr;

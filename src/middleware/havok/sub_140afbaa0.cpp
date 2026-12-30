@@ -46,7 +46,7 @@ struct Struct_140afbaa0_v8 {
     unsigned char _pad_8[0xC];
     unsigned short unk14;  // 14
     unsigned char _pad_16[0x1C];
-    unsigned short unk32;               // 32
+    unsigned short boneCount;               // 32  src: GUESS (low)
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
 };
@@ -100,7 +100,7 @@ extern "C" void sub_140afbaa0(
         if ((uint64_t)handle->unk20 == *ctxKey) {
             Struct_140afbaa0_v8* poseData = (Struct_140afbaa0_v8*)*nodeSlot;
             if (poseData->unk04 > 2)
-                boneCount = (int16_t)poseData->unk32;
+                boneCount = (int16_t)poseData->boneCount;
             else
                 boneCount = 0;
             poseBase = (char*)poseData + (int16_t)poseData->unk34;

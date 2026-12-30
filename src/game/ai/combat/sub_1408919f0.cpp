@@ -44,7 +44,7 @@ struct Struct_1408919f0_table {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408919f0_table) == 0x28, "Struct_1408919f0_table layout");
 }
@@ -85,7 +85,7 @@ extern "C" char* sub_1408919f0(char* dst /* src: GUESS (high) */, clib::BSTScatt
     } else {
         entries = 0;
     }
-    table->unk20 = entries;
+    table->entries = entries;
     if (used && entries) {
         unsigned n = table->unk04;  // src: GUESS (low) (remaining slot count to clear)
         if (n) {

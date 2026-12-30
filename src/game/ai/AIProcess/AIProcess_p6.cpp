@@ -392,7 +392,7 @@ namespace {
 // Struct_1406fc370_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406fc370_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* eptr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406fc370_entry) == 0x10, "Struct_1406fc370_entry layout");
 }
@@ -552,7 +552,7 @@ namespace {
 // Struct_1406fde70_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406fde70_slot {
     unsigned char _pad_0[0x8];
-    Struct_1406fde70_otherRef* unk08;  // 08
+    Struct_1406fde70_otherRef* otherRef;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -1216,7 +1216,7 @@ void AIProcess::FinishLoadGame(BGSLoadFormBuffer* loadBuffer /* src: GUESS (medi
                         unsigned int entryHeader = ((unsigned int*)entry)[0];
                         if (!_bittest((const long*)&entryHeader, 26) || (entryHeader & 0x3F00000) != tag)
                             goto do_2b7b0;
-                        Struct_1406fc370_eptr* eptr = (Struct_1406fc370_eptr*)entry->unk08;
+                        Struct_1406fc370_eptr* eptr = (Struct_1406fc370_eptr*)entry->eptr;
                         if ((eptr->unk08 >> 11) != idx) {
                         do_2b7b0:
                             AIProcess_SetupAnimationForSitSleep((char*)this, (char*)actor, (char*)targetForm);
@@ -1400,7 +1400,7 @@ void AIProcess::NotifyGuardAboutActivation(Actor* actor /* src: GUESS (medium) *
                 bool foundMatch = false;  // src: GUESS (medium)
                 for (;;) {
                     Struct_1406fde70_slot* slot = (Struct_1406fde70_slot*)slots[slotIndex];  // src: GUESS (low)
-                    Struct_1406fde70_otherRef* otherRef = slot->unk08;  // src: GUESS (low)
+                    Struct_1406fde70_otherRef* otherRef = slot->otherRef;  // src: GUESS (low)
                     unsigned handle = slot->unk18;  // src: GUESS (low)
                     char* resolved[2];  // src: GUESS (low)
                     resolved[0] = 0;

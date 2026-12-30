@@ -18,7 +18,7 @@ namespace {
 struct Struct_14011f560_a2 {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14011f560_a2) == 0x18, "Struct_14011f560_a2 layout");
@@ -38,8 +38,8 @@ extern "C" char* sub_14011f560(Struct_14011f560_a1* arrayRoot /* src: GUESS (med
   BSTArrayBase_ctor((char*)&arrayRoot->unk10);
   functorBuf[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
   functorBuf[1] = arrayRoot;
-  BSTArrayBase_InitialReserve((char*)&arrayRoot->unk10, (void***)functorBuf, sourceList->unk10, 8);
-  unsigned int cnt = sourceList->unk10;
+  BSTArrayBase_InitialReserve((char*)&arrayRoot->unk10, (void***)functorBuf, sourceList->count, 8);
+  unsigned int cnt = sourceList->count;
   if (cnt) {
     void** p = (void**)sourceList->unk00;
     void** e = p + cnt;

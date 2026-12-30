@@ -25,7 +25,7 @@ struct Struct_140d192f0_a1 {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x20];
-    long long unk30;                    // 30
+    long long envHandle;                    // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -48,7 +48,7 @@ struct Struct_140d192f0_o {
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d192f0_o) == 0x20, "Struct_140d192f0_o layout");
@@ -77,7 +77,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
     GASValue_DropRefs((GASValue*)destSlot);
     *destSlot = 0;
     if (holder->unk38 == 1) {
-        long long envHandle = holder->unk30;
+        long long envHandle = holder->envHandle;
         char* argSlot = GASFnCall_Arg((long long)holder, 0);
         long long textValue = 0;
         unsigned long long keyString = 0;
@@ -85,7 +85,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         GASValue_ToStringImpl(argSlot, &textValue, envHandle, -1, 0);
         GString_ctor_fc9d0(&keyString);
         Struct_140d192f0_o* o = (Struct_140d192f0_o*)textValue;
-        unsigned int cnt = o->unk18;
+        unsigned int cnt = o->count;
         unsigned char* srcBytes = (unsigned char*)o->unk00;
         char* outPos = buf;
         char* lim = buf + 255;
@@ -119,7 +119,7 @@ extern "C" char sub_140d192f0(Struct_140d192f0_a1* holder /* src: GUESS (medium)
         }
         *outPos = 0;
         GString_AppendString_fdd30(&keyString, buf, -1);
-        Struct_140d192f0_o2* o2 = (Struct_140d192f0_o2*)holder->unk30;
+        Struct_140d192f0_o2* o2 = (Struct_140d192f0_o2*)holder->envHandle;
         unsigned long long k = keyString & ~3ULL;
         long long stringMgr = o2->unkF0->unk4F8;
         unsigned long long r8 = *(unsigned long long*)k & 0x7FFFFFFFFFFFFFFFULL;

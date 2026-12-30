@@ -12,7 +12,7 @@ namespace {
 // Struct_140e40730_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e40730_out {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long index;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e40730_out) == 0x10, "Struct_140e40730_out layout");
 }
@@ -21,13 +21,13 @@ extern "C" unsigned long long* sub_140e40730(IntervalRangeArray* container /* sr
     u64 index = IntervalMap_FindRangeIndex(container, (long long)key);  // src: GUESS (medium) lookup result used as position [retyped index -> u64: GUESS (confidence: low), read off the code]
     out->unk00 = (unsigned long long)container;
     if ((long long)index < 0) {  // negative lookup result clamps to first element
-        out->unk08 = 0;
+        out->index = 0;
         return (unsigned long long*)out;
     }
     if ((unsigned long long)container->count <= index) {  // clamp to last element using size at +8
-        out->unk08 = (unsigned long long)container->count - 1;
+        out->index = (unsigned long long)container->count - 1;
         return (unsigned long long*)out;
     }
-    out->unk08 = index;
+    out->index = index;
     return (unsigned long long*)out;
 }

@@ -18,9 +18,9 @@ namespace {
 struct Struct_140551570_alloc {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned long long unk10;           // 10
+    unsigned long long freeListHead;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    void* nextPooled;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     int unk38;                          // 38
@@ -59,7 +59,7 @@ extern "C" void sub_140551570(Struct_140551570_alloc* alloc) {  // src: GUESS (m
                 if (*freeListHead == alloc->unk18) {
                     alloc->unk28 = 0;
                     alloc->unk30 = 0;
-                    alloc->unk10 = (unsigned long long)freeListHead;
+                    alloc->freeListHead = (unsigned long long)freeListHead;
                     alloc->unk18 = 0;
                 } else {
                     alloc->unk30 = node;
@@ -78,7 +78,7 @@ extern "C" void sub_140551570(Struct_140551570_alloc* alloc) {  // src: GUESS (m
             if (node == alloc->unk18) {
                 alloc->unk28 = 0;
                 alloc->unk30 = 0;
-                alloc->unk10 = (unsigned long long)freeListHead;
+                alloc->freeListHead = (unsigned long long)freeListHead;
                 alloc->unk18 = 0;
             } else {
                 alloc->unk30 = nextNode;
@@ -88,16 +88,16 @@ extern "C" void sub_140551570(Struct_140551570_alloc* alloc) {  // src: GUESS (m
             node = nextNode;
         } while (nextNode);
     }
-    alloc->unk10 = (unsigned long long)freeListHead;
+    alloc->freeListHead = (unsigned long long)freeListHead;
     alloc->unk18 = 0;
     alloc->unk28 = 0;
     alloc->unk30 = 0;
-    if (alloc->unk20) {
+    if (alloc->nextPooled) {
         unsigned long long nextPooled;  // src: GUESS (medium)
         do {
-            nextPooled = *(unsigned long long*)((unsigned long long)alloc->unk20 + 0x300);
-            DeallocateFromScrapHeap(alloc, alloc->unk20);
-            *(unsigned long long*)&alloc->unk20 = nextPooled;
+            nextPooled = *(unsigned long long*)((unsigned long long)alloc->nextPooled + 0x300);
+            DeallocateFromScrapHeap(alloc, alloc->nextPooled);
+            *(unsigned long long*)&alloc->nextPooled = nextPooled;
         } while (nextPooled);
     }
 }

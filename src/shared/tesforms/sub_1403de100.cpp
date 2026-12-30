@@ -15,7 +15,7 @@ namespace {
 // Struct_1403de100_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403de100_child {
     void* unk00;                        // 00
-    Struct_1403de100_child* unk08;      // 08
+    Struct_1403de100_child* next;      // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403de100_child) == 0x10, "Struct_1403de100_child layout");
 }
@@ -38,8 +38,8 @@ extern "C" void sub_1403de100(Struct_1403de100_list* list /* src: GUESS (medium)
     Struct_1403de100_child* node = (Struct_1403de100_child*)list->unk08;  // src: GUESS (medium) current list node
     if (node) {
         do {
-            lastLink = (Opaque_1403de100_lastLink*)(&node->unk08);
-            node = node->unk08;
+            lastLink = (Opaque_1403de100_lastLink*)(&node->next);
+            node = node->next;
             *(void**)lastLink = 0;
             Struct_1403de100_child* child = (Struct_1403de100_child*)list->unk08;  // src: GUESS (medium) subtree to tear down before freeing
             if (child) {

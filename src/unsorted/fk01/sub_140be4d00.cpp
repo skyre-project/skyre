@@ -119,7 +119,7 @@ namespace {
 // Struct_140be4d00_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_elem {
     unsigned char _pad_0[0x50];
-    Struct_140be4d00_p50* unk50;  // 50
+    Struct_140be4d00_p50* stateTransitions;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4d00_elem) == 0x58, "Struct_140be4d00_elem layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_140be4d00_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4d00_v18 {
     unsigned short unk00;               // 00
-    unsigned short unk02;               // 02
+    unsigned short index;               // 02  src: GUESS (low)
     unsigned short unk04;               // 04
     unsigned char _pad_6[0x2];
 };
@@ -303,14 +303,14 @@ extern "C" bool sub_140be4d00(Struct_140be3ac0* context, hkbStateMachine* stateM
                     Struct_140be4d00_b0* globalTable = (Struct_140be4d00_b0*)unk58->globalTransitionData.unk00;
                     curStateMachine = (hkbStateMachine*)hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)&globalTable->unk50, (int64_t)unk04, 0);
                 }
-                int64_t idx = (int16_t)transitionInfo->unk02;
+                int64_t idx = (int16_t)transitionInfo->index;
                 hkbStateMachine__TransitionInfoArray* wildcardTransitions = curStateMachine->wildcardTransitions;
                 transitionData = (Struct_140be4d00_v22*)((Struct_140be4d00_data_el*)wildcardTransitions->transitions.data)[idx].unk00;
             } else {
                 char* arr90 = (char*)stateMachine->states.data;
                 Struct_140be4d00_elem* elem = (Struct_140be4d00_elem*)((char**)arr90)[(int64_t)unk00];
-                Struct_140be4d00_p50* stateTransitions = elem->unk50;
-                int64_t idx = (int16_t)transitionInfo->unk02;
+                Struct_140be4d00_p50* stateTransitions = elem->stateTransitions;
+                int64_t idx = (int16_t)transitionInfo->index;
                 transitionData = (Struct_140be4d00_v22*)(stateTransitions->unk10)[idx].unk00;
             }
 

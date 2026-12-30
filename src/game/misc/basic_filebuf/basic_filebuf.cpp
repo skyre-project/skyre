@@ -48,7 +48,7 @@ namespace {
 struct Struct_140a75350_seek_args {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long conversionState;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140a75350_seek_args) == 0x18, "Struct_140a75350_seek_args layout");
 }
@@ -175,7 +175,7 @@ unsigned long long* basic_filebuf::seekpos(Struct_140a75350* out__p, void* seek_
         out->unk00 = 0xFFFFFFFFFFFFFFFFULL;
         result_value = 0;
     } else {
-        *(unsigned long long*)&this->conversionState = seek_args->unk10;
+        *(unsigned long long*)&this->conversionState = seek_args->conversionState;
         std_basic_filebuf_char_std_char_traits_char_Reset_back(this);
         result_value = *(unsigned long long*)&this->conversionState;
         out->unk00 = position;

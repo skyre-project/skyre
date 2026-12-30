@@ -40,7 +40,7 @@ namespace {
 struct Struct_14059dd40_list {
     Struct_14059dd40_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int keptCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
 };
@@ -63,7 +63,7 @@ struct TagScope {
 }
 
 extern "C" void sub_14059dd40(Struct_14059dd40_list* list /* src: GUESS (low) */) {
-    if (list->unk18) {
+    if (list->keptCount) {
         int* tagSlot = (int*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (medium)
         do {
             TagScope tag(tagSlot);  // src: GUESS (low)
@@ -96,8 +96,8 @@ extern "C" void sub_14059dd40(Struct_14059dd40_list* list /* src: GUESS (low) */
                 }
             }
             list->unk20 = kept;
-            list->unk18 = keptCount;
+            list->keptCount = keptCount;
             MemoryManager_AutoScrapBuffer_dtor(&buf);
-        } while (list->unk18);
+        } while (list->keptCount);
     }
 }

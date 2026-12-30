@@ -29,7 +29,7 @@ namespace {
 // Struct_14019eaa0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019eaa0_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long relinked;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019eaa0_node) == 0x10, "Struct_14019eaa0_node layout");
 }
@@ -55,7 +55,7 @@ extern "C" void sub_14019eaa0(long long* self) {
     unsigned keptCount = 0;  // src: GUESS (medium) number of surviving nodes
     Struct_14019eaa0_node* node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->unk20;  // src: GUESS (medium) current pending node
     while (node != 0) {
-        ((Struct_14019eaa0_self*)self)->unk20 = node->unk08;
+        ((Struct_14019eaa0_self*)self)->unk20 = node->relinked;
         unsigned long long* slot = table;  // src: GUESS (low) snapshot cursor
         bool inSnapshot = false;  // src: GUESS (medium) node still present in snapshot
         for (unsigned i = 0; i < tableLen; i++, slot++) {  // src: GUESS (medium) snapshot scan index
@@ -65,11 +65,11 @@ extern "C" void sub_14019eaa0(long long* self) {
             }
         }
         if (inSnapshot) {
-            node->unk08 = relinked;
+            node->relinked = relinked;
             relinked = (unsigned long long)node;
             keptCount++;
         } else {
-            node->unk08 = 0;
+            node->relinked = 0;
             operator_delete_sized(node, 0x10);
         }
         node = (Struct_14019eaa0_node*)((Struct_14019eaa0_self*)self)->unk20;

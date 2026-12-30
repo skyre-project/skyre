@@ -77,9 +77,9 @@ namespace {
 // Struct_1408e3ed0_nodeRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e3ed0_nodeRef {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short tableIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    int unk10;  // 10
+    int queryKind;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1408e3ed0_nodeRef) == 0x18, "Struct_1408e3ed0_nodeRef layout");
@@ -88,7 +88,7 @@ namespace {
 // Struct_1408e3ed0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408e3ed0_owner {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long flagTable;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
     Struct_1408e3ed0_unk40_el* unk40;  // 40
     unsigned char _pad_48[0x8];
@@ -121,7 +121,7 @@ namespace {
 // Struct_1408e3fc0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e3fc0_owner {
     unsigned char _pad_0[0x98];
-    Struct_1408e3fc0_list* unk98;  // 98
+    Struct_1408e3fc0_list* list;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e3fc0_owner) == 0xA0, "Struct_1408e3fc0_owner layout");
 }
@@ -133,7 +133,7 @@ struct Struct_1408e3fc0_e {
     float unk08;                        // 08
     unsigned char _pad_C[0xC];
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float strength;                        // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e3fc0_e) == 0x20, "Struct_1408e3fc0_e layout");
 }
@@ -189,11 +189,11 @@ char CombatPathingSearchPolicyStandard::CanCrossEdge(void* nodeRef__p, void* sea
     CombatPathingSearchPolicyStandard* queryFlags /* src: GUESS (low) */ = (CombatPathingSearchPolicyStandard*)this;
     Struct_1408e3ed0_nodeRef* nodeRef /* src: GUESS (low) */ = (Struct_1408e3ed0_nodeRef*)nodeRef__p;
     Struct_1408e3ed0_searchCtx* searchCtx /* src: GUESS (low) */ = (Struct_1408e3ed0_searchCtx*)searchCtx__p;
-    int queryKind = nodeRef->unk10;  // src: GUESS (low)
+    int queryKind = nodeRef->queryKind;  // src: GUESS (low)
     if ((unsigned)queryKind <= 2) {
-        __int64 tableIndex = nodeRef->unk08;  // src: GUESS (low)
+        __int64 tableIndex = nodeRef->tableIndex;  // src: GUESS (low)
         Struct_1408e3ed0_owner* owner = (Struct_1408e3ed0_owner*)nodeRef->unk00;  // src: GUESS (low)
-        __int64 flagTable = owner->unk28;  // src: GUESS (low)
+        __int64 flagTable = owner->flagTable;  // src: GUESS (low)
         int flagBits = ((Struct_1408e3ed0_flagTable_el*)flagTable)[tableIndex].unk0C;  // src: GUESS (low)
         if (_bittest((long*)&flagBits, queryKind)) {
             unsigned int entryIndex = ((unsigned short*)((Struct_1408e3ed0_flagTable_h*)flagTable)->unk06)[(queryKind + 8 * tableIndex)];  // src: GUESS (low)
@@ -241,7 +241,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
     float segDy = segEnd->unk14 - pa[1];  // src: GUESS (medium)
     float segDz = segEnd->unk18 - pa[2];  // src: GUESS (medium)
     Struct_1408e3fc0_owner* owner = (Struct_1408e3fc0_owner*)self->request;  // src: GUESS (medium)
-    Struct_1408e3fc0_list* list = owner->unk98;  // src: GUESS (medium)
+    Struct_1408e3fc0_list* list = owner->list;  // src: GUESS (medium)
     float acc = sqrt_ss(segDy * segDy + segDx * segDx + segDz * segDz);  // src: GUESS (medium)
     if (!list) return acc;
     float dv[3] = {segDx, segDy, segDz};  // src: GUESS (medium)
@@ -259,7 +259,7 @@ float CombatPathingSearchPolicyStandard::CalculateCost(void* segStart__p, Struct
         s.r = e->unk18;
         float entryT, t1;  // src: GUESS (medium)
         if (0.0f < e->unk18 && CombatMathUtilities_CalculateIntersection(&seg, &s, &entryT, &t1)) {
-            float strength = e->unk1C;  // src: GUESS (medium)
+            float strength = e->strength;  // src: GUESS (medium)
             if (strength == flt_max()) {
                 float x = segEnd->unk10 - s.c[0];  // src: GUESS (low)
                 float y = segEnd->unk14 - s.c[1];  // src: GUESS (low)

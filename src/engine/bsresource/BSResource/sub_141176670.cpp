@@ -31,7 +31,7 @@ namespace {
 // Struct_141176670_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141176670_head {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long stripeHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141176670_head) == 0x20, "Struct_141176670_head layout");
 }
@@ -60,9 +60,9 @@ extern "C" char sub_141176670(char* self) {
         Struct_141176670_head* head = (Struct_141176670_head*)(*stripeHead);  // src: GUESS (high) (current head node)
         if (head) {
             node = (Struct_1411760b0*)head;
-            *stripeHead = head->unk18;
+            *stripeHead = head->stripeHead;
             popped = 1;
-            head->unk18 = 0;
+            head->stripeHead = 0;
             // list emptied: point the tail at the head slot
             if (!*stripeHead)
                 *(long long**)&((Struct_141176670_self_el*)((Struct_141176670_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;

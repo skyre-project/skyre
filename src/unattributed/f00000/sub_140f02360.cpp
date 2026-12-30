@@ -10,7 +10,7 @@ namespace {
 // Struct_140f02360_tlsTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f02360_tlsTable {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f02360_tlsTable) == 0x18, "Struct_140f02360_tlsTable layout");
 }
@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140f02360_newEntry) == 0x10, "Struct_140f02360_newEn
 namespace {
 // Struct_140f02360_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02360_entry {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -71,7 +71,7 @@ extern "C" long long* sub_140f02360() {
             ((unsigned int*)tlsTable)[2] = 0x25;  // bucket count
             ((unsigned int*)tlsTable)[6] = 0;
             Opaque_140f02360_buckets* buckets = (Opaque_140f02360_buckets*)crt_NiMalloc(0x128);  // src: GUESS (medium) (bucket array allocation)
-            tlsTable->unk10 = buckets;
+            tlsTable->buckets = buckets;
             crt_memset(buckets, 0, 8ULL * ((unsigned int*)tlsTable)[2]);
             *(char**)tlsTable = NiTMap_long_BSNiUpdateTracker_Ptr_vftable;
         } else {
@@ -80,10 +80,10 @@ extern "C" long long* sub_140f02360() {
         g_GetPerThreadEntry_ptr = tlsTable;
     }
     unsigned bucketIdx = (*(unsigned (**)(unsigned int*, DWORD))(*(char**)tlsTable + 8))((unsigned int*)tlsTable, threadId);  // src: GUESS (medium) (hash of thread id)
-    Struct_140f02360_entry* entry = (Struct_140f02360_entry*)*(char**)((char*)tlsTable->unk10 + 8ULL * bucketIdx);  // src: GUESS (medium) (bucket head)
+    Struct_140f02360_entry* entry = (Struct_140f02360_entry*)*(char**)((char*)tlsTable->buckets + 8ULL * bucketIdx);  // src: GUESS (medium) (bucket head)
     if (entry) {
         while (!(*(unsigned char (**)(unsigned int*, DWORD, unsigned))(*(char**)tlsTable + 0x10))((unsigned int*)tlsTable, threadId, entry->unk08)) {
-            entry = (Struct_140f02360_entry*)entry->unk00;
+            entry = (Struct_140f02360_entry*)entry->next;
             if (!entry) goto L11;
         }
         return (long long*)entry->unk10;
@@ -103,7 +103,7 @@ L11:
     Struct_140f02360_entry* entry2 = (Struct_140f02360_entry*)*(char**)(tbl->unk10 + bucketOffset);  // src: GUESS (low) (bucket head)
     if (entry2) {
         while (!(*(unsigned char (**)(char*, DWORD, unsigned))(*(char**)tbl + 0x10))((char*)tbl, threadId, entry2->unk08)) {
-            entry2 = (Struct_140f02360_entry*)entry2->unk00;
+            entry2 = (Struct_140f02360_entry*)entry2->next;
             if (!entry2) goto L20;
         }
         entry2->unk10 = newEntry;

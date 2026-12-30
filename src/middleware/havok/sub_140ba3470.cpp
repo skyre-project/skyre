@@ -27,7 +27,7 @@ namespace {
 struct Struct_140ba3470_a1 {
     unsigned char _pad_0[0x30];
     Struct_140ba3470_a1_unk30* unk30;   // 30
-    void* unk38;                        // 38
+    void* otherBody;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x10];
     unsigned char unk50;  // 50
     unsigned char _pad_51[0xF];
@@ -43,7 +43,7 @@ extern "C" void hkVector4_setTransformedInversePos(__m128* out, const __m128* M,
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140ba3470(Struct_140ba3470_a1* self /* src: GUESS (medium) */, const __m128* pointA /* src: GUESS (medium) */, const __m128* pointB /* src: GUESS (medium) */) {
-    Struct_140ba3470_v3* otherBody = (Struct_140ba3470_v3*)self->unk38;
+    Struct_140ba3470_v3* otherBody = (Struct_140ba3470_v3*)self->otherBody;
     hkVector4_setTransformedInversePos((__m128*)&self->unk50, (const __m128*)&self->unk30->unk170, pointA);
     hkVector4_setTransformedInversePos((__m128*)&self->unk60, (const __m128*)&otherBody->unk170, pointB);
 

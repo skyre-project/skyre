@@ -12,7 +12,7 @@ struct Opaque_1401ac870_extra;
 namespace {
 // Struct_1401ac870_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ac870_entry {
-    void* unk00;  // 00
+    void* entryCell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ac870_entry) == 0x8, "Struct_1401ac870_entry layout");
 }
@@ -73,7 +73,7 @@ unsigned int TES::VisitCellsInRadius_1401ac870(void* extra__p, float* bounds /* 
                 if (status != 1)
                     break;
                 Struct_1401ac870_entry* entry = (Struct_1401ac870_entry*)GridCellArray_Get(list, (char*)(unsigned long long)outer, (char*)(unsigned long long)inner);
-                TESObjectCELL* entryCell = (TESObjectCELL*)(entry->unk00);  // src: GUESS (medium)
+                TESObjectCELL* entryCell = (TESObjectCELL*)(entry->entryCell);  // src: GUESS (medium)
                 if (entryCell) {
                     if (entryCell->cellState == 7) {
                         status = 1;

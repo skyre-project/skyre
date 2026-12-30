@@ -237,7 +237,7 @@ namespace {
 // Struct_140855b90_child: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140855b90_child {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -365,10 +365,10 @@ struct Struct_1408564d0_self {
     char unk05;                         // 05
     unsigned char unk06[0x1];           // 06
     unsigned char unk07[0x1];           // 07
-    unsigned short unk08;               // 08
+    unsigned short hasLOS;               // 08  src: GUESS (medium)
     char targetObstructed;              // 0A  // src: FO4_PDB (confidence: medium) (CombatState::bTargetObstructed)
     unsigned char _pad_B[0x1];
-    unsigned int unk0C;                  // 0C
+    unsigned int losValue;                  // 0C  src: GUESS (medium)
     float unk10;                         // 10
     float unk14;                         // 14
     float unk18;                         // 18
@@ -437,7 +437,7 @@ struct Struct_140856970_self {
     unsigned char _pad_0[0x80];
     void* unreachableLocations;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_140856970_self) == 0x98, "Struct_140856970_self layout");
@@ -597,9 +597,9 @@ namespace {
 // Struct_140857470_arr1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140857470_arr1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int size;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140857470_arr1) == 0x14, "Struct_140857470_arr1 layout");
 }
@@ -653,8 +653,8 @@ struct Opaque_140856190_targetKey;
 namespace {
 // Struct_140856190_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140856190_dst {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* ref;                        // 00  src: GUESS (low)
+    float initVal;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140856190_dst) == 0x10, "Struct_140856190_dst layout");
@@ -666,9 +666,9 @@ struct Struct_140856190_manager {
     unsigned char unk08[0x4];           // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140856190_manager) == 0x38, "Struct_140856190_manager layout");
@@ -708,7 +708,7 @@ struct Struct_1408562e0_entry {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408562e0_entry) == 0x18, "Struct_1408562e0_entry layout");
 }
@@ -721,7 +721,7 @@ struct Struct_1408562e0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* bucketHead;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1408562e0_table) == 0x38, "Struct_1408562e0_table layout");
@@ -754,23 +754,23 @@ extern "C" uint32_t DAT_143255840;
 namespace {
 // Struct_1408568a0_srcRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408568a0_srcRecord {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posX;                        // 00  src: GUESS (low)
+    float posY;                        // 04  src: GUESS (low)
+    float posZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long ptrValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408568a0_srcRecord) == 0x18, "Struct_1408568a0_srcRecord layout");
 }
 namespace {
 // Struct_1408568a0_newRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408568a0_newRec {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float posX;                        // 00  src: GUESS (low)
+    float posY;                        // 04  src: GUESS (low)
+    float posZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
-    float unk18;                        // 18
+    long long ptrValue;                    // 10  src: GUESS (low)
+    float tailValue;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408568a0_newRec) == 0x20, "Struct_1408568a0_newRec layout");
@@ -878,7 +878,7 @@ __int64 CombatState::DoInitialUpdate() {
         target = (Struct_140855b90_target*)child->unkD0;
         handleId = 0;
     } else {
-        handleId = child->unk28;
+        handleId = child->handleId;
         target = 0;
     }
     if (handleId) {
@@ -1048,13 +1048,13 @@ void CombatState::TargetChanged() {
     *(uint16_t*)&self->unk05 = 0;
     char* flagsPtr = (char*)&self->unk07;  // src: GUESS (low)
     *flagsPtr = 0;
-    self->unk08 = 0;
+    self->hasLOS = 0;
     self->targetObstructed = 1;
     self->unk10 = (*(float*)&NiPoint3_ZERO);
     self->unk14 = g_HighProcessData_ctor_float;
     self->unk18 = g_HighProcessData_ctor_float_2;
     self->unk1C = kFloat_NegMax;
-    self->unk0C = 0;
+    self->losValue = 0;
 
     CombatController* ownerState = (CombatController*)self->unk98;  // src: GUESS (medium)
     HandleEntry ownerEntry;  // src: GUESS (medium)
@@ -1091,13 +1091,13 @@ void CombatState::TargetChanged() {
                 CombatGroup_GetTargetDetectionData(*(void**)self->unk98, targetRef, &hitCount, &self->unk20, flagsPtr, (char*)&self->unk06);
                 self->unk05 = hitCount > 0;
                 self->targetObstructed = (char)stateEntry->has360LOS == 0;
-                self->unk08 = 0;
-                self->unk0C = 0;
+                self->hasLOS = 0;
+                self->losValue = 0;
                 if (*flagsPtr) {
-                    *(char*)&self->unk08 = stateEntry->hasLOS;
+                    *(char*)&self->hasLOS = stateEntry->hasLOS;
                     char stateFlag = stateEntry->has360LOS;  // src: GUESS (low)
                     ((CombatState*)self)->unk09 = stateFlag;
-                    self->unk0C = stateEntry->losValue;
+                    self->losValue = stateEntry->losValue;
                     if (stateFlag) {
                         self->unk1C = (*(float*)&AITimer_fTimer);
                         self->unk10 = stateEntry->lastSeenLocation.x;
@@ -1131,7 +1131,7 @@ char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS
         sightRadiusSq = 16384.0f;
     else
         sightRadiusSq = radius * radius;
-    count = self->unk90;
+    count = self->count;
     index = 0;
     if (!count)
         return 0;
@@ -1142,15 +1142,15 @@ char CombatState::IsLocationUnreachable(void* pos__p, float radius /* src: GUESS
             moveCount = 1;
             if (count - index == 1)
                 moveCount = count - index - 1;
-            BSTArrayBase_MoveItems(&self->unk90, records, index, count - moveCount, moveCount, 0x20);
-            --self->unk90;
+            BSTArrayBase_MoveItems(&self->count, records, index, count - moveCount, moveCount, 0x20);
+            --self->count;
             --index;
             goto LABEL_10;
         }
         if (BGSWorldLocation_GetDistanceSquared(rec, pos) < sightRadiusSq)
             return 1;
     LABEL_10:
-        count = self->unk90;
+        count = self->count;
         if (++index >= count)
             return 0;
     }
@@ -1367,9 +1367,9 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
     unsigned int zero = 0;  // src: GUESS (low)
 
     if (count1 != 0) {
-        unsigned int curSize = arr1->unk10;  // src: GUESS (medium)
+        unsigned int curSize = arr1->size;  // src: GUESS (medium)
         if (count1 != curSize) {
-            unsigned int cap = arr1->unk08;  // src: GUESS (medium)
+            unsigned int cap = arr1->capacity;  // src: GUESS (medium)
             if (count1 > cap) {
                 bool ok;  // src: GUESS (medium)
                 if (cap == 0) {
@@ -1378,9 +1378,9 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
                     ok = BSTArrayHeapAllocator_Reallocate((void**)arr1, count1, curSize, 0, 0, 0x20);
                 }
                 if (ok) {
-                    unsigned int oldSz = arr1->unk10;  // src: GUESS (medium)
+                    unsigned int oldSz = arr1->size;  // src: GUESS (medium)
                     sub_140857fd0(arr1, oldSz, count1 - oldSz);
-                    arr1->unk10 = count1;
+                    arr1->size = count1;
                 }
             } else {
                 if (count1 >= curSize) {
@@ -1399,13 +1399,13 @@ void CombatState::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) 
                         } while (diff != 0);
                     }
                 }
-                arr1->unk10 = count1;
+                arr1->size = count1;
             }
         } else {
-            arr1->unk10 = count1;
+            arr1->size = count1;
         }
     } else {
-        arr1->unk10 = count1;
+        arr1->size = count1;
     }
 
     if (count1 != 0) {
@@ -1504,12 +1504,12 @@ void CombatState::RegisterTrackedReference(TESObjectREFR* ref /* src: GUESS (med
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)targetKey);
 
     uint32_t slotOffset;  // src: GUESS (medium) (table offset of the key's slot)
-    Entry* buckets = (Entry*)manager->unk28;  // src: GUESS (medium)
+    Entry* buckets = (Entry*)manager->buckets;  // src: GUESS (medium)
     if (buckets) {
         uint32_t mask = manager->unk0C - 1;  // src: GUESS (low)
         Entry* cur = &buckets[hash & mask];  // src: GUESS (medium)
         if (cur->next != nullptr) {
-            Entry* sentinel = (Entry*)manager->unk18;  // src: GUESS (low)
+            Entry* sentinel = (Entry*)manager->sentinel;  // src: GUESS (low)
             while (cur->key != targetKey) {
                 cur = cur->next;
                 if (cur == sentinel)
@@ -1534,8 +1534,8 @@ allocate_slot: {
 
 store_result:
     Struct_140856190_dst* dst = (Struct_140856190_dst*)((char*)manager->unk30 + slotOffset);  // src: GUESS (medium)
-    dst->unk08 = initVal;
-    dst->unk00 = ref;
+    dst->initVal = initVal;
+    dst->ref = ref;
 }
 
 // sub_1408562e0  name: CombatState::InitializeCachedFloatSlots  // src: GUESS (confidence: low) (two keyed BSTHashMap lookup-or-insert passes; writes default float and a float pair into slots)
@@ -1564,10 +1564,10 @@ long long CombatState::InitializeCachedFloatSlots() {
     long long result;  // src: GUESS (medium) (block base returned)
 
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimeStamp[0]);
-    bucketHead = (char*)table->unk28;
-    if (bucketHead && (entry = (Struct_1408562e0_entry*)(bucketHead + 0x18ULL * (hash & (unsigned)(table->unk0C - 1))), *(char**)&entry->unk10)) {
+    bucketHead = (char*)table->bucketHead;
+    if (bucketHead && (entry = (Struct_1408562e0_entry*)(bucketHead + 0x18ULL * (hash & (unsigned)(table->unk0C - 1))), *(char**)&entry->next)) {
         while (entry->unk00 != (void*)&g_CombatBlackboardKey_AITimeStamp[0]) {
-            entry = (Struct_1408562e0_entry*)entry->unk10;
+            entry = (Struct_1408562e0_entry*)entry->next;
             if ((char*)entry == (char*)table->unk18)
                 goto L5;
         }
@@ -1587,10 +1587,10 @@ long long CombatState::InitializeCachedFloatSlots() {
     valueB = fCombatAcquireWeaponDisarmedAcquireTime;
     table2 = (Struct_1408562e0_table*)self->unk98->blackboard;
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)&g_CombatBlackboardKey_AITimer[0]);
-    bucketHead2 = (char*)table2->unk28;
-    if (bucketHead2 && (entry2 = (Struct_1408562e0_entry*)(bucketHead2 + 0x18ULL * (hash & (unsigned)(table2->unk0C - 1))), *(char**)&entry2->unk10)) {
+    bucketHead2 = (char*)table2->bucketHead;
+    if (bucketHead2 && (entry2 = (Struct_1408562e0_entry*)(bucketHead2 + 0x18ULL * (hash & (unsigned)(table2->unk0C - 1))), *(char**)&entry2->next)) {
         while (entry2->unk00 != (void*)&g_CombatBlackboardKey_AITimer[0]) {
-            entry2 = (Struct_1408562e0_entry*)entry2->unk10;
+            entry2 = (Struct_1408562e0_entry*)entry2->next;
             if ((char*)entry2 == (char*)table2->unk18)
                 goto L10;
         }
@@ -1635,10 +1635,10 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
     Struct_1408568a0_srcRecord* srcRecord /* src: GUESS (medium) */ = (Struct_1408568a0_srcRecord*)srcRecord__p;
     try {
         float tailValue = AITimer_fTimer;  // src: GUESS (low) constant loaded from global, stored at record +0x18
-        float posX = srcRecord->unk00;  // src: GUESS (medium) first float of input record
-        float posY = srcRecord->unk04;  // src: GUESS (medium) second float of input record
-        float posZ = srcRecord->unk08;  // src: GUESS (medium) third float of input record
-        long long ptrValue = srcRecord->unk10;  // src: GUESS (medium) qword copied to record +0x10
+        float posX = srcRecord->posX;  // src: GUESS (medium) first float of input record
+        float posY = srcRecord->posY;  // src: GUESS (medium) second float of input record
+        float posZ = srcRecord->posZ;  // src: GUESS (medium) third float of input record
+        long long ptrValue = srcRecord->ptrValue;  // src: GUESS (medium) qword copied to record +0x10
         char* arrayAddr = (char*)&self->unreachableLocations;  // src: GUESS (medium) address of BSTArray field
         void* allocFunctor[3];  // src: GUESS (medium) allocator functor, vtable + array address
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
@@ -1648,11 +1648,11 @@ long long CombatState::AppendRecord(void* srcRecord__p) {
         long long ret = recIndex;  // src: GUESS (medium) return value: record pointer or index
         if (recIndex != 0xFFFFFFFFu) {  // -1 means append failed
             Struct_1408568a0_newRec* newRec = (Struct_1408568a0_newRec*)(*(char**)arrayAddr + 0x20LL * recIndex);  // src: GUESS (medium) new 0x20-byte element
-            newRec->unk00 = posX;
-            newRec->unk04 = posY;
-            newRec->unk08 = posZ;
-            newRec->unk10 = ptrValue;
-            newRec->unk18 = tailValue;
+            newRec->posX = posX;
+            newRec->posY = posY;
+            newRec->posZ = posZ;
+            newRec->ptrValue = ptrValue;
+            newRec->tailValue = tailValue;
             ret = (long long)newRec;
         }
         return ret;  // src: GUESS (low)

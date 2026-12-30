@@ -19,7 +19,7 @@ struct Struct_14045e110_packageDataRef {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* initResult;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045e110_packageDataRef) == 0x20, "Struct_14045e110_packageDataRef layout");
 }
@@ -104,7 +104,7 @@ BGSProcedureAcquireExecState* BGSProcedureAcquireExecState::Construct() {
     char* initResult = 0;  // src: GUESS (medium)
     if (allocated)
         initResult = PackageTarget_ctor((char*)allocated);
-    packageDataRef->unk18 = initResult;
+    packageDataRef->initResult = initResult;
     packageDataRef->unk00 = BGSPackageDataRef_vftable;
     packageDataRef->unk08 = BGSPackageDataRef_vftable_IPackageData;
     return this;

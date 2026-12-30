@@ -36,10 +36,10 @@ namespace {
 // Struct_141012660_windowInit: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141012660_windowInit {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long hInstance;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk20;           // 20
+    unsigned long long lpszClassName;           // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141012660_windowInit) == 0x28, "Struct_141012660_windowInit layout");
 }
@@ -55,18 +55,18 @@ extern "C" HWND sub_141012660(Struct_141012660_windowInit* windowInit /* src: GU
     RECT windowRect;  // src: GUESS (high) (SetRect/AdjustWindowRect target)
     WNDCLASSA wndClass;  // src: GUESS (high) (RegisterClassA argument)
 
-    ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk2810 = windowInit->unk08;
-    ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk2808 = windowInit->unk20;
+    ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk2810 = windowInit->hInstance;
+    ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk2808 = windowInit->lpszClassName;
     wndProc = *(LRESULT(__stdcall**)(HWND, UINT, WPARAM, LPARAM))((Struct_141012660_windowInit_2*)windowInit)->unk10;
     wndClass.style = 3;
     wndClass.lpfnWndProc = wndProc;
-    wndClass.hInstance = (HINSTANCE)windowInit->unk08;
+    wndClass.hInstance = (HINSTANCE)windowInit->hInstance;
     wndClass.hIcon = *(HICON*)windowInit->unk18;
     *(unsigned long long*)&wndClass.cbClsExtra = 0;
     wndClass.hCursor = nullptr;
     wndClass.lpszMenuName = nullptr;
     wndClass.hbrBackground = (HBRUSH)GetStockObject(4);
-    wndClass.lpszClassName = (LPCSTR)windowInit->unk20;
+    wndClass.lpszClassName = (LPCSTR)windowInit->lpszClassName;
     RegisterClassA(&wndClass);
 
     windowStyle = 0x80000000;
@@ -86,8 +86,8 @@ extern "C" HWND sub_141012660(Struct_141012660_windowInit* windowInit /* src: GU
     } else {
         *(HWND*)&((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk48 = CreateWindowExA(
             0,
-            (LPCSTR)windowInit->unk20,
-            (LPCSTR)windowInit->unk20,
+            (LPCSTR)windowInit->lpszClassName,
+            (LPCSTR)windowInit->lpszClassName,
             windowStyle,
             ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk50,
             ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk54,
@@ -95,7 +95,7 @@ extern "C" HWND sub_141012660(Struct_141012660_windowInit* windowInit /* src: GU
             ((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk5C,
             nullptr,
             nullptr,
-            (HINSTANCE)windowInit->unk08,
+            (HINSTANCE)windowInit->hInstance,
             nullptr);
     }
     ShowWindow((HWND)((Struct_141012660_DAT_143330188*)BSGraphics_pData)->unk48, 5);

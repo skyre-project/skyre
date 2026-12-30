@@ -8,7 +8,7 @@ namespace {
 struct Struct_141514160_holderBytes {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141514160_holderBytes) == 0x18, "Struct_141514160_holderBytes layout");
@@ -22,7 +22,7 @@ extern "C" void sub_141514160(clib::BSTArray<void>* holder /* src: GUESS (low) *
     Struct_141514160_holderBytes* holderBytes = (Struct_141514160_holderBytes*)holder;  // src: GUESS (medium) (byte view for the +0x10 count slot)
     volatile long** entries = (volatile long**)holder->data;  // src: GUESS (medium) (element pointer array)
     if (entries) {
-        unsigned count = holderBytes->unk10;  // src: GUESS (medium) (element count)
+        unsigned count = holderBytes->count;  // src: GUESS (medium) (element count)
         if (count) {
             do {
                 volatile long* refObj = *entries;  // src: GUESS (medium) (refcounted element, refcount at +8)
@@ -35,8 +35,8 @@ extern "C" void sub_141514160(clib::BSTArray<void>* holder /* src: GUESS (low) *
             } while (count);
         }
         BSTArrayHeapAllocator_Deallocate(holder);
-        holderBytes->unk10 = 0;
+        holderBytes->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&holderBytes->unk10);
+    BSTArrayBase_dtor_e0ca0(&holderBytes->count);
     BSTArrayHeapAllocator_dtor(holder);
 }

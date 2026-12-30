@@ -105,8 +105,8 @@ static_assert(sizeof(Struct_140ad01b0_v8) == 0x18, "Struct_140ad01b0_v8 layout")
 namespace {
 // Struct_140ad01b0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ad01b0_v12 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long stateTemplate;                    // 00  src: GUESS (low)
+    long long nodeTemplate;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -152,17 +152,17 @@ extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, l
     hkbStateMachine* stateMachine = (hkbStateMachine*)hkbBehaviorGraph_getOrCreateNodeClone(self, key);
     stateMachine->nextStartStateIndexOverride = hkbStateMachine_getStateIndex(stateMachine, *(unsigned*)&((Struct_140ad01b0_transitionInfo*)transitionInfo)->unk34);
     for (;;) {
-        char* stateTemplate = (char*)stateInfo->unk00;
+        char* stateTemplate = (char*)stateInfo->stateTemplate;
         if ((*(char*)&self->isActive)) {
             if (stateTemplate == ((char*)self) || hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->activeNodeTemplateToIndexMap.unk00, stateTemplate, -1) != -1) break;
         }
-        char* nodeClone = hkbBehaviorGraph_getOrCreateNodeClone(self, (void*)stateInfo->unk00);
+        char* nodeClone = hkbBehaviorGraph_getOrCreateNodeClone(self, (void*)stateInfo->stateTemplate);
         int unk2C = curInfo->unk2C;
         curInfo = (Struct_140ad01b0_v4*)stateInfo;
         ((Struct_140ad01b0_nodeClone*)nodeClone)->unkFC = unk2C;
         stateInfo = &((Struct_140ad01b0_v12*)(F_(char*, unk00, 0x10)))[(long long)stateInfo->unk28];
     }
-    hkbStateMachine* nestedMachine = (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce3b0(self, (void*)stateInfo->unk00);
+    hkbStateMachine* nestedMachine = (hkbStateMachine*)hkbBehaviorGraph_getNodeClone_ce3b0(self, (void*)stateInfo->stateTemplate);
     char rec[0x10];
     ((Struct_140ad01b0_rec*)rec)->unk04 = 0xFFFF;
     ((Struct_140ad01b0_rec*)rec)->unk06 = 0xFFFE;
@@ -176,7 +176,7 @@ extern "C" long long sub_140ad01b0(hkbBehaviorGraph* self, long long* context, l
     long long ci = curInfo->unk2C;
     ((Struct_140ad01b0_rec*)rec)->unk04 = ty;
     ((Struct_140ad01b0_rec*)rec)->unk0A = ty;
-    long long nodeTemplate = stateInfo->unk08;
+    long long nodeTemplate = stateInfo->nodeTemplate;
     *(unsigned*)&((Struct_140ad01b0_rec*)rec)->unk06 = dw;
     ((Struct_140ad01b0_rec*)rec)->unk0C = ((Struct_140ad01b0_ci*)(((long long*)nestedMachine->states.data)[ci]))->unk68;
     char* generatorClone;

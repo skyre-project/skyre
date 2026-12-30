@@ -11,7 +11,7 @@ namespace {
 struct Struct_1408533b0_hashTable {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    char* table;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408533b0_hashTable) == 0x28, "Struct_1408533b0_hashTable layout");
 }
@@ -21,8 +21,8 @@ namespace {
 struct Struct_1408533b0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long foundMask;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408533b0_node) == 0x18, "Struct_1408533b0_node layout");
 }
@@ -58,7 +58,7 @@ extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src:
         keyBuf = BSUntypedPointerHandle_16_10_hNull;
     }
 
-    Struct_140851a00* table = (Struct_140851a00*)hashTable->unk20;  // src: GUESS (medium)
+    Struct_140851a00* table = (Struct_140851a00*)hashTable->table;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
 
     unsigned long long buckets = (unsigned long long)table->unk28;  // src: GUESS (medium)
@@ -66,14 +66,14 @@ extern "C" long long sub_1408533b0(Struct_1408533b0_hashTable* hashTable /* src:
         unsigned idx = (table->unk0C - 1) & hash;  // src: GUESS (medium)
         Struct_1408533b0_node* node = (Struct_1408533b0_node*)(buckets + 0x18ULL * idx);  // src: GUESS (medium)
         bool chainEnd;  // src: GUESS (low)
-        for (chainEnd = node->unk10 == 0; !chainEnd;
+        for (chainEnd = node->next == 0; !chainEnd;
              chainEnd = (unsigned long long)node == (unsigned long long)table->unk18) {
             if (node->unk00 == key) {
-                foundMask = node->unk08;
+                foundMask = node->foundMask;
                 found = true;
                 break;
             }
-            node = (Struct_1408533b0_node*)node->unk10;
+            node = (Struct_1408533b0_node*)node->next;
         }
     }
     if (found)

@@ -7,7 +7,7 @@ namespace {
 struct Struct_1404d1fe0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d1fe0_self) == 0x18, "Struct_1404d1fe0_self layout");
@@ -29,7 +29,7 @@ struct RelGuard {
 // Find *key in self's pointer array, release the match (refcount), erase it, return found.
 extern "C" bool sub_1404d1fe0(Struct_1404d1fe0_self* self /* src: GUESS (high) */, unsigned long long* key /* src: GUESS (high) */) {
     unsigned matchIdx = 0xFFFFFFFFu;  // src: GUESS (medium) match index, -1 = not found
-    unsigned count = self->unk10;  // src: GUESS (medium) element count
+    unsigned count = self->count;  // src: GUESS (medium) element count
     unsigned i = 0;  // src: GUESS (medium) loop index
     if (count) {
         do {
@@ -44,8 +44,8 @@ extern "C" bool sub_1404d1fe0(Struct_1404d1fe0_self* self /* src: GUESS (high) *
         {
             RelGuard g{((void**)*(char**)self)[matchIdx]};  // releases the matched entry
         }
-        BSTArrayBase_MoveItems(&self->unk10, *(char**)self, matchIdx, self->unk10 - (int)moved, moved, 8);
-        self->unk10 -= 1;
+        BSTArrayBase_MoveItems(&self->count, *(char**)self, matchIdx, self->count - (int)moved, moved, 8);
+        self->count -= 1;
         return true;
     }
     return false;

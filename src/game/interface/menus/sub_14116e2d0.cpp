@@ -13,7 +13,7 @@ namespace {
 struct Struct_14116e2d0_bucket {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116e2d0_bucket) == 0x18, "Struct_14116e2d0_bucket layout");
 }
@@ -27,7 +27,7 @@ struct Struct_14116e2d0_self {
     unsigned char _pad_358[0x8];
     void* unk360;  // 360
     unsigned char _pad_368[0x8];
-    void* unk370;  // 370
+    void* buckets;  // 370  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116e2d0_self) == 0x378, "Struct_14116e2d0_self layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_14116e2d0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116e2d0_node) == 0x18, "Struct_14116e2d0_node layout");
 }
@@ -89,14 +89,14 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
         } hashOut;  // src: GUESS (medium)
         hashOut.ptr = 0;
         BSCRC32_CRC_8Bytes(&hashOut.hash, (uint64_t)key->data);
-        char* buckets = (char*)self->unk370;
+        char* buckets = (char*)self->buckets;
         if (buckets) {
             Struct_14116e2d0_bucket* bucket =
                 &((Struct_14116e2d0_bucket*)buckets)[(unsigned long long)(hashOut.hash & (self->unk354 - 1))];
-            if (bucket->unk10) {
+            if (bucket->next) {
                 unsigned long long keyVal = (uint64_t)key->data;
                 while (bucket->unk00 != keyVal) {
-                    bucket = (Struct_14116e2d0_bucket*)bucket->unk10;
+                    bucket = (Struct_14116e2d0_bucket*)bucket->next;
                     if ((char*)bucket == (char*)self->unk360)
                         goto miss;
                 }
@@ -137,9 +137,9 @@ extern "C" long long sub_14116e2d0(Struct_14116e2d0_self* self /* src: GUESS (me
                 if (MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2) {
                     Struct_14116e2d0_node* node =  // src: GUESS (medium)
                         &((Struct_14116e2d0_node*)MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry_2)[(unsigned long long)(hashOut.hash & ((unsigned)MenuManager_FindOrCreateMenuRecord_static_qword - 1))];
-                    if (node->unk10) {
+                    if (node->next) {
                         while (node->unk00 != (uint64_t)key->data) {
-                            node = (Struct_14116e2d0_node*)node->unk10;
+                            node = (Struct_14116e2d0_node*)node->next;
                             if ((char*)node == MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry)
                                 goto found;
                         }

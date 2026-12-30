@@ -197,7 +197,7 @@ struct Opaque_1401b6850_self;
 namespace {
 // Struct_1401b6850_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401b6850_entry {
-    Struct_1401b6850_entry* unk00;  // 00
+    Struct_1401b6850_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1401b6850_item* unk10;  // 10
 };
@@ -281,7 +281,7 @@ namespace {
 struct Struct_1401bb980_entry {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* nextNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401bb980_entry) == 0x18, "Struct_1401bb980_entry layout");
 }
@@ -360,7 +360,7 @@ namespace {
 // Struct_1401beba0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401beba0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401beba0_node) == 0x10, "Struct_1401beba0_node layout");
 }
@@ -781,7 +781,7 @@ void TESDataHandler::CleanUpBadForms() {
     // walk the pending list; each entry carries the queued object at +0x10
     for (Struct_1401b6850_entry* pending = (Struct_1401b6850_entry*)((Struct_g_TESDataHandler_1401b6850*)self)->unkD38; pending != 0;) {  // src: GUESS (medium)
         Struct_1401b6850_entry* entry = pending;  // src: GUESS (medium)
-        pending = pending->unk00;
+        pending = pending->next;
         Struct_1401b6850_item* item = entry->unk10;  // src: GUESS (medium)
         TESObjectREFR* handle = (TESObjectREFR*)(((long long (*)(void*))(*(const TESForm_vtbl**)item)->AsReference2)(item));  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
         if (handle == nullptr) {
@@ -1004,13 +1004,13 @@ long long TESDataHandler::FindCellForRef(long long* ref /* src: GUESS (high) */)
                 if ((longlong)cell->unk80 != 0) {
                     entry = (Struct_1401bb980_entry*)((longlong)cell->unk80 +
                                                       (ulonglong)(cell->unk64 - 1U & bucketHash[0]) * 0x18);
-                    nextNode = (longlong)entry->unk10;
+                    nextNode = (longlong)entry->nextNode;
                     while (nextNode != 0) {
                         if (*(int*)entry == refKey) {
                             found = (longlong*)entry->unk08;
                             break;
                         }
-                        entry = (Struct_1401bb980_entry*)*(int**)&entry->unk10;
+                        entry = (Struct_1401bb980_entry*)*(int**)&entry->nextNode;
                         nextNode = (longlong)entry - (longlong)cell->unk70;
                     }
                 }
@@ -1116,7 +1116,7 @@ int TESDataHandler::CountCheckedFiles(int mode /* src: GUESS (medium) */) {
                 if (passed != 0) matchCount++;
             }
         }
-        node = (Struct_1401beba0_node*)node->unk08;  // next pointer of the list node
+        node = (Struct_1401beba0_node*)node->next;  // next pointer of the list node
         if (node == 0) return matchCount;
     } while (true);
 }

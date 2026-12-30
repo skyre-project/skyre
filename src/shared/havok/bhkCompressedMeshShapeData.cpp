@@ -96,7 +96,7 @@ namespace {
 struct Struct_1410a6150_hkArrFree_1410a7d20_arr {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410a6150_hkArrFree_1410a7d20_arr) == 0x10, "Struct_1410a6150_hkArrFree_1410a7d20_arr layout");
 }
@@ -351,13 +351,13 @@ template <unsigned ELEM>
 __forceinline void hkArrFree(char* arrArg) {
     Struct_1410a6150_hkArrFree_1410a7d20_arr* arr = (Struct_1410a6150_hkArrFree_1410a7d20_arr*)arrArg;
     arr->unk08 = 0;
-    int cap = arr->unk0C;
+    int cap = arr->capacity;
     if (cap >= 0) {
         ((void (*)(void*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(  // class: GUESS (confidence: medium) (read, not recorded)
             hkContainerHeapAllocator_s_alloc, *(void**)arr, ((unsigned)cap & 0x3fffffffu) * ELEM);
     }
     *(void**)arr = 0;
-    arr->unk0C = 0x80000000u;
+    arr->capacity = 0x80000000u;
 }
 __forceinline void emptyArr(char* arrArg) {
     Struct_1410a6150_emptyArr_arr* arr = (Struct_1410a6150_emptyArr_arr*)arrArg;
@@ -396,13 +396,13 @@ template <unsigned ELEM>
 __forceinline void hkArrFree_1410a7d20(char* arrArg /* src: GUESS (medium) */) {
     Struct_1410a6150_hkArrFree_1410a7d20_arr* arr = (Struct_1410a6150_hkArrFree_1410a7d20_arr*)arrArg;
     arr->unk08 = 0;
-    int cap = arr->unk0C;  // src: GUESS (medium) capacity word
+    int cap = arr->capacity;  // src: GUESS (medium) capacity word
     if (cap >= 0) {
         ((void (*)(void*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(  // class: GUESS (confidence: medium) (read, not recorded)
             hkContainerHeapAllocator_s_alloc, *(void**)arr, ((unsigned)cap & 0x3fffffffu) * ELEM);
     }
     *(void**)arr = 0;
-    arr->unk0C = 0x80000000u;
+    arr->capacity = 0x80000000u;
 }
 }
 namespace {

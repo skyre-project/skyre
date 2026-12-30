@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140e6e3c0_a1) == 0x8, "Struct_140e6e3c0_a1 layout");
 namespace {
 // Struct_140e6e3c0_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e6e3c0_v2 {
-    long long unk00;                    // 00
+    long long count;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140e6e3c0_v2) == 0x10, "Struct_140e6e3c0_v2 layout");
@@ -30,7 +30,7 @@ extern "C" long long* sub_140e6e3c0(Struct_140e6e3c0_a1* object /* src: GUESS (l
     if (!unk00)
         return GHashSetBase_GFxGlyphParam_setRawCapacity(object, heapOwner, 8);
     unsigned long long unk08 = unk00->unk08;
-    unsigned long long count = unk00->unk00;
+    unsigned long long count = unk00->count;
     if (5 * count <= 4 * unk08 + 4)
         return (long long*)count;
     return GHashSetBase_GFxGlyphParam_setRawCapacity(object, heapOwner, 2 * unk08 + 2);

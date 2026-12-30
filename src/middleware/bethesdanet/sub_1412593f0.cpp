@@ -6,19 +6,19 @@ namespace {
 // Struct_1412593f0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412593f0_s {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412593f0_s) == 0x40, "Struct_1412593f0_s layout");
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1412593f0(Struct_1412593f0_s* s) {
-    char* pendingCallback = s->unk38;
+    char* pendingCallback = s->pendingCallback;
     long long r;
     if (pendingCallback) {
         bool f = pendingCallback != (char*)s;
         r = (*(long long (**)(void*, bool))(*(char**)pendingCallback + 0x20))(pendingCallback, f);
-        s->unk38 = 0;
+        s->pendingCallback = 0;
     }
     return r;
 }

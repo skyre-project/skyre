@@ -10,18 +10,18 @@ struct Struct_140f2bcc0_self {
     unsigned char _pad_12C[0x14];
     float unk140;                       // 140
     float unk144;                       // 144
-    float unk148;                       // 148
+    float firstInterval;                       // 148  src: GUESS (low)
     float unk14C;                       // 14C
     float unk150;                       // 150
-    float unk154;                       // 154
+    float axisDot;                       // 154  src: GUESS (low)
     float unk158;                       // 158
     float unk15C;                       // 15C
     unsigned char _pad_160[0x4];
     float unk164;                       // 164
     float unk168;                       // 168
     unsigned char _pad_16C[0x4];
-    float unk170;                       // 170
-    float unk174;                       // 174
+    float secondInterval;                       // 170  src: GUESS (low)
+    float thirdInterval;                       // 174  src: GUESS (low)
     unsigned char _pad_178[0xA0];
     unsigned int unk218;                // 218
     unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
@@ -55,10 +55,10 @@ extern "C" bool sub_140f2bcc0(Struct_140f2bcc0_self* self /* src: GUESS (medium)
     float firstPlusThird = firstInterval + thirdInterval;  // src: GUESS (medium)
 
     // Cache the projected interval values back into the object.
-    self->unk170 = secondInterval;
-    self->unk174 = thirdInterval;
-    self->unk148 = firstInterval;
-    self->unk154 = axisDot;
+    self->secondInterval = secondInterval;
+    self->thirdInterval = thirdInterval;
+    self->firstInterval = firstInterval;
+    self->axisDot = axisDot;
 
     Vec3f offsetVec;  // src: GUESS (medium) contact normal, reused for both hit paths
     offsetVec.x = neg_r;

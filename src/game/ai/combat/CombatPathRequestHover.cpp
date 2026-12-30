@@ -34,7 +34,7 @@ namespace {
 // Struct_1408db470_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db470_holder {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actor;  // 100  src: GUESS (medium)
     unsigned char _pad_104[0x34];
     unsigned char unk138[0x8];  // 138  src: SHAPE (embedded object: address only)
 };
@@ -76,7 +76,7 @@ struct Struct_1408db520_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408db520_list) == 0x20, "Struct_1408db520_list layout");
@@ -118,7 +118,7 @@ void CombatPathRequestHover::SetupRequest(CombatPathT* src /* src: GUESS (medium
     Struct_1408db470_self* self = obj;
     Struct_1408db470_holder* holder = (self->unk00)->unk118;  // src: GUESS (medium) held ref target at this->+0x118
     RefGuard guard(((char*)holder));  // src: GUESS (high) RAII ref release on scope exit
-    holder->unk100 = src->actor;
+    holder->actor = src->actor;
     for (unsigned int idx = 0; idx < self->unk18; ++idx)  // src: GUESS (high) loop index over element count
         BSTArray_BSPathingGoal_BSTArrayHeapAllocator_Add(&holder->unk138, (char*)self->unk08 + 0x50 * idx);
 }
@@ -135,7 +135,7 @@ void CombatPathRequestHover::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medi
     if ((char*)list == (char*)0xFFFFFFFFFFFFFFF8ull)
         count = 0;
     else
-        count = list->unk18;
+        count = list->count;
     // writes the entry count into the buffer (BGSSaveGameBuffer::SaveVariableSizedValue)
     BGSSaveGameBuffer_SaveVariableSizedValue(buf, count);
     if ((unsigned)count) {

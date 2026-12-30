@@ -35,7 +35,7 @@ namespace {
 // Struct_140ac3d70_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac3d70_e {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short offset;  // 02  src: GUESS (low)
     unsigned char _pad_4[0x4];
     long long unk08;  // 08
 };
@@ -78,7 +78,7 @@ extern "C" unsigned long long sub_140ac3d70(Struct_140ac3d70_a1* calc /* src: GU
         for (int k = 0; k < (int)rec->unk28; ++k) {
             Struct_140ac3d70_e* e = (Struct_140ac3d70_e*)&((Struct_140ac3d70_unk18_el*)rec->unk18)[k];
             if (type == hkTrackerTypeTreeParser_parseType_b9aa0(e->unk08, calc->typeCache)) {
-                offset = e->unk02;
+                offset = e->offset;
                 found = 1;
                 break;
             }

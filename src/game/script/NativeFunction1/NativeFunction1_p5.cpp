@@ -83,9 +83,9 @@ static_assert(sizeof(Struct_140a59620_vtbl3) == 0x48, "Struct_140a59620_vtbl3 la
 namespace {
 // Struct_140a1e3d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a1e3d0_entry {
-    unsigned int unk00;  // 00
+    unsigned int type;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float keyValue;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a1e3d0_entry) == 0xC, "Struct_140a1e3d0_entry layout");
 }
@@ -191,7 +191,7 @@ static_assert(sizeof(Struct_1409fe3c0_tls) == 0x2A10, "Struct_1409fe3c0_tls layo
 namespace {
 // Struct_1409fe3c0_frameVar: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409fe3c0_frameVar {
-    unsigned int unk00;  // 00
+    unsigned int varType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     float unk08;  // 08
     unsigned char _pad_C[0x4];
@@ -1151,7 +1151,7 @@ long long NativeFunction1::Invoke(int* lookupKey /* src: GUESS (low) */, void* h
     float floatArg;  // src: GUESS (medium)
     if ((int)ctx->size > 0) {
         Struct_1409fe3c0_frameVar* frameVar = (Struct_1409fe3c0_frameVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)ctx->parent, ctx, 0, slot);  // src: GUESS (medium)
-        unsigned varType = frameVar->unk00;  // src: GUESS (low)
+        unsigned varType = frameVar->varType;  // src: GUESS (low)
         unsigned typeTag;  // src: GUESS (low)
         if (varType < 0x10) {
             typeTag = varType;
@@ -3006,9 +3006,9 @@ unsigned int NativeFunction1::CallWithFloatParam(int* ctx /* src: GUESS (low) */
     if (*((int*)ref + 0xE) != 0) {
         // record lookup only when the ref's slot at +0x38 is set
         Struct_140a1e3d0_entry* entry = (Struct_140a1e3d0_entry*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)*ref, ref, 0, key);  // src: GUESS (medium)
-        unsigned type = entry->unk00;  // src: GUESS (medium)
+        unsigned type = entry->type;  // src: GUESS (medium)
         if (type < 0x10 && type == 4)
-            keyValue = entry->unk08;
+            keyValue = entry->keyValue;
         else
             keyValue = 0.0f;
     } else {
@@ -3533,7 +3533,7 @@ char NativeFunction1::MarshallAndDispatch_Global_Float(void* arSelf /* name src:
     float value;  // src: GUESS (medium)
     if (arStackFrame->size) {
         Struct_1409fe3c0_frameVar* varPtr = (Struct_1409fe3c0_frameVar*)BSScript_Stack_GetStackFrameVariable((BSScript__Stack*)arStackFrame->parent, arStackFrame, 0, varIdx);  // src: GUESS (medium)
-        unsigned tag = varPtr->unk00;  // src: GUESS (medium)
+        unsigned tag = varPtr->varType;  // src: GUESS (medium)
         if (tag >= 0x10) {
             bool isNumericTag = (tag - 0xb <= 4) || (tag & 1);  // src: GUESS (low)
             tag = isNumericTag ? 0xb : 1;

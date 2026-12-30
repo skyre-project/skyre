@@ -37,7 +37,7 @@ namespace {
 // Struct_140926ce0_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926ce0_params {
     unsigned char _pad_0[0x18];
-    Struct_140926ce0_menu* unk18;  // 18
+    Struct_140926ce0_menu* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     Struct_140926ce0_params_unk28* unk28;  // 28
     unsigned int unk30;                    // 30
@@ -67,7 +67,7 @@ extern "C" void Inventory3DManager_UnloadInventoryItem(Inventory3DManager* mgr);
 extern "C" void sub_140926ce0(Struct_140926ce0_params* params /* src: GUESS (medium) */) {
     if (params->unk30 <= 0)
         return;
-    Struct_140926ce0_menu* menu = params->unk18;  // src: GUESS (medium) submenu object
+    Struct_140926ce0_menu* menu = params->menu;  // src: GUESS (medium) submenu object
     unsigned sel;  // src: GUESS (medium) selected item index
     if (!menu->unk160) {
         if (params->unk28->unk10) {

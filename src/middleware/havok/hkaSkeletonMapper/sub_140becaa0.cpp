@@ -74,10 +74,10 @@ static_assert(sizeof(Struct_140becaa0_cur) == 0x18, "Struct_140becaa0_cur layout
 namespace {
 // Struct_140becaa0_c: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140becaa0_c {
-    short unk00;                        // 00
-    short unk02;                        // 02
-    short unk04;                        // 04
-    short unk06;                        // 06
+    short startA;                        // 00  src: GUESS (low)
+    short endA;                        // 02  src: GUESS (low)
+    short startB;                        // 04  src: GUESS (low)
+    short endB;                        // 06  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -220,10 +220,10 @@ extern "C" void sub_140becaa0(hkaSkeletonMapper* mapper /* src: GUESS (high) */,
         long long off = 0;
         for (; nChains > 0; --nChains, off += 0x70) {
             Struct_140becaa0_c* c = (Struct_140becaa0_c*)((char*)mapper->mapping.chainMappings.data + off);
-            short startA = c->unk00;
-            short endA = c->unk02;
-            short startB = c->unk04;
-            short endB = c->unk06;
+            short startA = c->startA;
+            short endA = c->endA;
+            short startB = c->startB;
+            short endB = c->endB;
             QsT* startOut = &poseOut[startB];
             MulQsT(startOut, &poseA[startA], (QsT*)&c->unk10);
 

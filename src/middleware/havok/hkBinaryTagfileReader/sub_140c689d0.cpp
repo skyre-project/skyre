@@ -10,7 +10,7 @@ struct Struct_140c689d0_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    void* dataWorldDict;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     void* unk38;                        // 38
     int unk40;                          // 40
@@ -38,7 +38,7 @@ extern "C" void hkIArchive_ctor_c0470(void* self, void* a, int b);  // 140cc0470
 extern "C" char* sub_140c689d0(Struct_140c689d0_a1* object /* src: GUESS (low) */, hkBufferedStreamReader* bufferedStreamReader, hkDataWorldDict* dataWorldDict) {
     object->unk00 = -1;
     hkIArchive_ctor_c0470(&object->unk08, bufferedStreamReader, 0);
-    object->unk28 = dataWorldDict;
+    object->dataWorldDict = dataWorldDict;
     object->unk30 = 0;
     object->unk38 = 0;
     object->unk40 = 0;

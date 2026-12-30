@@ -22,7 +22,7 @@ struct Struct_140ccbe60_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccbe60_node) == 0x18, "Struct_140ccbe60_node layout");
 }
@@ -50,13 +50,13 @@ extern "C" float sub_140ccbe60(BSAudioManager* self /* src: GUESS (high) */, uns
     Struct_140ccbe60_node* buckets = (Struct_140ccbe60_node*)self->stateMap.entries;  // src: GUESS (medium)
     if (buckets) {
         Struct_140ccbe60_node* node = &buckets[hash & (self->stateMap.capacity - 1)];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             do {
                 if (node->unk00 == key) {
                     result = (Struct_140ccbe60_value*)node->unk08;  // src: GUESS (medium)
                     break;
                 }
-                node = (Struct_140ccbe60_node*)node->unk10;
+                node = (Struct_140ccbe60_node*)node->next;
             } while (node != (Struct_140ccbe60_node*)self->stateMap.sentinel);
         }
     }

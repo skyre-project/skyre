@@ -11,7 +11,7 @@ struct Opaque_1402cda60_ref;
 namespace {
 // Struct_1402cda60_refHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cda60_refHolder {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cda60_refHolder) == 0x8, "Struct_1402cda60_refHolder layout");
 }
@@ -19,10 +19,10 @@ extern "C" unsigned char TESObjectREFR_GetVisibleDistant(TESObjectREFR* a);  // 
 extern "C" NiNode* TESObjectREFR_Get3D2(void* ref);  // 1402ebce0
 
 extern "C" long long sub_1402cda60(Struct_1402cda60_refHolder* refHolder /* src: GUESS (low) */) {
-    Opaque_1402cda60_ref* ref = (Opaque_1402cda60_ref*)refHolder->unk00;  // src: GUESS (medium)
+    Opaque_1402cda60_ref* ref = (Opaque_1402cda60_ref*)refHolder->ref;  // src: GUESS (medium)
     if (ref) {
         if (TESObjectREFR_GetVisibleDistant((TESObjectREFR*)ref)) {
-            NiNode* node = TESObjectREFR_Get3D2(refHolder->unk00);  // src: GUESS (low)
+            NiNode* node = TESObjectREFR_Get3D2(refHolder->ref);  // src: GUESS (low)
             if (node) {
                 // slot 0x28 returns a sub-object; its flags are updated below
                 BSFadeNode* target = node->AsFadeNode();  // src: GUESS (low)

@@ -15,7 +15,7 @@ struct Struct_1415cf3c0_s;
 namespace {
 // Struct_1415cf3c0_s: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415cf3c0_s {
-    Struct_1415cf3c0_s* unk00;  // 00
+    Struct_1415cf3c0_s* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -122,7 +122,7 @@ extern "C" void sub_1415cf3c0(Opaque_1415cf3c0_ctx* ctx /* src: GUESS (low) */, 
                 while (true) {
                     const Struct_1415cf3c0_s* s = (Struct_1415cf3c0_s*)(byteOff + begin);
                     if ((u64)s->unk18 >= 0x10)
-                        s = s->unk00;
+                        s = s->next;
                     if (!FindMarketplaceCategory((const char*)s)) {
                         Entry* e = (Entry*)sub_1415cfca0((void*)s, true);
                         unsigned count = 0xA;

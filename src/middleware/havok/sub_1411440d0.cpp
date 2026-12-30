@@ -36,7 +36,7 @@ namespace {
 struct Struct_1411440d0_a1 {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int vCount;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1411440d0_a1) == 0x40, "Struct_1411440d0_a1 layout")
 namespace {
 // Struct_1411440d0_f: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411440d0_f {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -84,7 +84,7 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) 
         return;
 
     int cap1 = geom->vertices.capacityAndFlags & 0x3FFFFFFF;
-    int add1 = patch->unk20;
+    int add1 = patch->vCount;
     int64_t cnt1 = geom->vertices.size;
     int req1 = (int)cnt1 + add1;
     if (cap1 < req1) {
@@ -108,7 +108,7 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) 
     }
     geom->triangles.size += add2;
 
-    int vCount = patch->unk20;
+    int vCount = patch->vCount;
     Map map;
     map.mask = 0xFFFFFFFF;
     Struct_1411440d0_dstF* dstF = (Struct_1411440d0_dstF*)&((Struct_1411440d0_unk10_el*)geom->triangles.data)[cnt2];
@@ -136,7 +136,7 @@ extern "C" void sub_1411440d0(Struct_1411440d0_a1* patch /* src: GUESS (medium) 
                 p[0] = i2;
                 p[1] = t;
             }
-            f = (Struct_1411440d0_f*)f->unk00;
+            f = (Struct_1411440d0_f*)f->next;
             p += 4;
         } while (f);
     }

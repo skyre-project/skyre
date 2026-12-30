@@ -8,7 +8,7 @@ namespace {
 // Struct_140222650_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140222650_self {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140222650_self) == 0x10, "Struct_140222650_self layout");
@@ -18,7 +18,7 @@ extern "C" void sub_1402220e0(void** head, NiAVObject* key, unsigned count);
 
 extern "C" void* sub_140222650(Struct_140222650_self* self, BSFadeNode* data /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     self->unk00 = data;
-    self->unk08 = count;
+    self->count = count;
     self->unk0C = 0;
     if (data && count) {
         // bind only when both a buffer and a count are present

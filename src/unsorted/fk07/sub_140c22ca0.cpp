@@ -36,14 +36,14 @@ static_assert(sizeof(Struct_140c22ca0_a3) == 0x20, "Struct_140c22ca0_a3 layout")
 namespace {
 // Struct_140c22ca0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c22ca0_a4 {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c22ca0_a4) == 0x8, "Struct_140c22ca0_a4 layout");
 }
 
 extern "C" char* sub_140c22ca0(const float* inVec /* src: GUESS (low) */, const float* scaleVals /* src: GUESS (low) */, Struct_140c22ca0_a3* out /* src: GUESS (medium) */, Struct_140c22ca0_a4* object /* src: GUESS (low) */) {
     out->unk1C = scaleVals[2] * inVec[0];
-    Struct_140c22ca0_p* p = (Struct_140c22ca0_p*)object->unk00;
+    Struct_140c22ca0_p* p = (Struct_140c22ca0_p*)object->next;
     *(float*)p = *(float*)p + 1.1920929e-7f;
     *(uint8_t*)p = 0x0F;
     p->unk20 = inVec[2] * scaleVals[1];
@@ -52,6 +52,6 @@ extern "C" char* sub_140c22ca0(const float* inVec /* src: GUESS (low) */, const 
     p->unk2C = ((const uint32_t*)inVec)[4];
     p->unk30 = ((const uint32_t*)inVec)[5];
     char* next = (char*)((Struct_140c22ca0_p_2*)p)->unk40;
-    object->unk00 = next;
+    object->next = next;
     return next;
 }

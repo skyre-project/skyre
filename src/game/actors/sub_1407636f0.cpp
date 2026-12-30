@@ -25,10 +25,10 @@ namespace {
 struct Struct_1407636f0_packagePtr {
     unsigned char _pad_0[0x58];
     unsigned char unk58[0xD0];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk128;                // 128
-    float unk12C;                       // 12C
-    float unk130;                       // 130
-    float unk134;                       // 134
+    unsigned int doorHandle;                // 128  src: GUESS (low)
+    float targetX;                       // 12C  src: GUESS (low)
+    float targetY;                       // 130  src: GUESS (low)
+    float targetZ;                       // 134  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407636f0_packagePtr) == 0x138, "Struct_1407636f0_packagePtr layout");
 }
@@ -201,7 +201,7 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
             }
             unsigned int pkgType2 = (*(unsigned int (**)(char*))(*(char**)packagePtr + 8))((char*)packagePtr);  // src: GUESS (low)
             if (pkgType2 == (unsigned int)PathingRequestFlyLand_GetClassType()) {
-                unsigned int doorHandle = packagePtr->unk128;  // src: GUESS (medium)
+                unsigned int doorHandle = packagePtr->doorHandle;  // src: GUESS (medium)
                 RefGuard doorRef;
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&doorHandle, &doorRef.p);
                 TESObjectREFR* doorRefPtr = (TESObjectREFR*)(doorRef.p);  // src: GUESS (medium)
@@ -210,9 +210,9 @@ extern "C" void sub_1407636f0(float deltaTime /* src: GUESS (medium) */) {
                     if (doorRefPtr->GetWorldSpace() == worldSpace1) {
                         if (TES_IsCellLoaded(g_tes, (TESObjectCELL*)(*(char**)&doorRefPtr->parentCell), 0) &&
                             mainRefPtr->IsInCombat()) {
-                            targetX = packagePtr->unk12C;
-                            targetY = packagePtr->unk130;
-                            targetZ = packagePtr->unk134;
+                            targetX = packagePtr->targetX;
+                            targetY = packagePtr->targetY;
+                            targetZ = packagePtr->targetZ;
                             positionFromPackage = true;
                         } else {
                             g_PlayerCharacter_UpdatePlayerActions_flag = 1;

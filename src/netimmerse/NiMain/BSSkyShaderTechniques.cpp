@@ -51,7 +51,7 @@ namespace {
 struct Struct_14055abc0_src {
     unsigned char _pad_0[0x120];
     void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* prop;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055abc0_src) == 0x130, "Struct_14055abc0_src layout");
 }
@@ -217,7 +217,7 @@ void BSSkyShaderTechniques::GetString(Struct_14055a900* auiIndex /* name src: FO
         BSMultiStreamInstanceTriShape* cloudTriC = auiIndex->unk60;  // src: GUESS (low)
         cloudTriC->AttachProperty((NiAlphaProperty*)(src->unk120));
 
-        BSShaderProperty* prop = (BSShaderProperty*)src->unk128;  // src: GUESS (medium)
+        BSShaderProperty* prop = (BSShaderProperty*)src->prop;  // src: GUESS (medium)
         BSMultiStreamInstanceTriShape* cloudTriD = auiIndex->unk60;  // src: GUESS (low)
         if (prop) {
             prop->SetupGeometry(cloudTriD);

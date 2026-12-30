@@ -64,7 +64,7 @@ namespace {
 struct Struct_141561b70_v12 {
     int unk00;                          // 00
     int unk04;                          // 04
-    Struct_141561b70_v12* unk08;        // 08
+    Struct_141561b70_v12* next;        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141561b70_v12) == 0x10, "Struct_141561b70_v12 layout");
 }
@@ -107,7 +107,7 @@ top:
                 inserted = false;
                 return inserted;
             }
-            unk08 = unk08->unk08;
+            unk08 = unk08->next;
         } while ((char*)unk08 != (char*)self->sentinel);
         free = self->free;
         keyPtr = nullptr;

@@ -5,7 +5,7 @@ namespace {
 // Struct_141609360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141609360_self {
     unsigned char _pad_0[0x40];
-    long long unk40;                    // 40
+    long long insertPos;                    // 40  src: GUESS (low)
     long long unk48;                    // 48
     unsigned char _pad_50[0x18];
     long long unk68;  // 68
@@ -18,10 +18,10 @@ extern "C" long long sub_141609360(Struct_141609360_self* self /* src: GUESS (me
     long long objValue = (long long)obj;  // src: GUESS (medium) — copy whose address is passed to the grow helper
     self->unk68 = (long long)obj;  // stores obj at offset 0x68
     long long vcallResult = (*(long long (**)(void*, void*))(*(char**)obj + 0x48))(obj, self);  // src: GUESS (low) — vslot 0x48 callback on obj
-    char* insertPos = (char*)self->unk40;  // src: GUESS (medium) — next free slot in the vector at this+0x40
+    char* insertPos = (char*)self->insertPos;  // src: GUESS (medium) — next free slot in the vector at this+0x40
     if ((char*)self->unk48 == insertPos)  // src: GUESS (medium) — capacity end at this+0x48; full, so grow
         return (long long)std_vector_void_Reallocate_insert_2cb60((long long*)self + 7, insertPos, &objValue);
     *(long long*)insertPos = (long long)obj;
-    self->unk40 += 8;
+    self->insertPos += 8;
     return vcallResult;  // src: GUESS (low)
 }

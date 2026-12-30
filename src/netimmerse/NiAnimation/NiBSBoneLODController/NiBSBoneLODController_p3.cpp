@@ -29,7 +29,7 @@ namespace {
 // Struct_140febae0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140febae0_child {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140febae0_child) == 0xF8, "Struct_140febae0_child layout");
 }
@@ -199,13 +199,13 @@ char NiBSBoneLODController::SetBoneLOD(int lodIndex /* src: GUESS (medium) */) {
                 do {
                     Struct_140febae0_child* child = (Struct_140febae0_child*)*(char**)((char*)entry->unk00 + 8 * childIdx);  // src: GUESS (low)
                     if (child) {
-                        unsigned oldFlags = child->unkF4;  // src: GUESS (low)
+                        unsigned oldFlags = child->flags;  // src: GUESS (low)
                         unsigned newFlags;  // src: GUESS (low)
                         if (reachedTarget)
                             newFlags = oldFlags | 2;
                         else
                             newFlags = oldFlags & 0xFFFFFFFDu;
-                        child->unkF4 = newFlags;
+                        child->flags = newFlags;
                     }
                     ++childIdx;
                 } while (childIdx < entry->unk0C);

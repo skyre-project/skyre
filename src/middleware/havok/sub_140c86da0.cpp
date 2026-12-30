@@ -58,7 +58,7 @@ namespace {
 // Struct_140c86da0_sphData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c86da0_sphData {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float sphRadius;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c86da0_sphData) == 0x24, "Struct_140c86da0_sphData layout");
 }
@@ -66,9 +66,9 @@ static_assert(sizeof(Struct_140c86da0_sphData) == 0x24, "Struct_140c86da0_sphDat
 namespace {
 // Struct_140c86da0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c86da0_a1 {
-    void* unk00;  // 00
+    void* sphData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sphereMotion;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c86da0_a1) == 0x18, "Struct_140c86da0_a1 layout");
 }
@@ -76,9 +76,9 @@ static_assert(sizeof(Struct_140c86da0_a1) == 0x18, "Struct_140c86da0_a1 layout")
 namespace {
 // Struct_140c86da0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c86da0_a2 {
-    void* unk00;  // 00
+    void* boxData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* mat;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c86da0_a2) == 0x18, "Struct_140c86da0_a2 layout");
 }
@@ -118,10 +118,10 @@ struct alignas(16) Contact {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low) */, Struct_140c86da0_a2* boxBody /* src: GUESS (low) */, Struct_140c86da0_a3* input /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereBox);
-    Struct_140c86da0_v11* sphereMotion = (Struct_140c86da0_v11*)sphereBody->unk10;
-    Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)boxBody->unk00;
-    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->unk00;
-    char* mat = (char*)boxBody->unk10;
+    Struct_140c86da0_v11* sphereMotion = (Struct_140c86da0_v11*)sphereBody->sphereMotion;
+    Struct_140c86da0_boxData* boxData = (Struct_140c86da0_boxData*)boxBody->boxData;
+    Struct_140c86da0_sphData* sphData = (Struct_140c86da0_sphData*)sphereBody->sphData;
+    char* mat = (char*)boxBody->mat;
     __m128 localPos;
     hkVector4_setTransformedInversePos(&localPos, (const __m128*)mat, (const __m128*)&sphereMotion->unk30);
 
@@ -163,7 +163,7 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
         contactDir = _mm_shuffle_ps(row, _mm_unpackhi_ps(row, zeroVec), 0xc4);
         if (localPos.m128_f32[idx] < 0.0f) contactDir = _mm_xor_ps(contactDir, *(const __m128*)kMask_AllS);
         contactN = contactDir;
-        sphRadius = sphData->unk20;
+        sphRadius = sphData->sphRadius;
         depth = (depth - boxData->unk20) - sphRadius;
     } else {
         __m128 sq = _mm_mul_ps(clampDelta, clampDelta);
@@ -178,7 +178,7 @@ extern "C" void sub_140c86da0(Struct_140c86da0_a1* sphereBody /* src: GUESS (low
         t2 = _mm_sub_ss(t2, t4);
         t1 = _mm_mul_ss(t1, t2);
         __m128 inv = _mm_andnot_ps(m8, t1);
-        sphRadius = sphData->unk20;
+        sphRadius = sphData->sphRadius;
         inv = _mm_shuffle_ps(inv, inv, 0);
         float rsum = sphRadius + boxData->unk20;
         float len = sum * inv.m128_f32[0];

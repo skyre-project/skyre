@@ -25,7 +25,7 @@ namespace {
 struct Struct_1402dcfd0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* bucketTable;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -33,12 +33,12 @@ static_assert(sizeof(Struct_1402dcfd0_self) == 0x20, "Struct_1402dcfd0_self layo
 }
 extern "C" bool sub_1402dcfd0(Struct_1402dcfd0_self* self /* src: GUESS (medium) (hash map object) */, BSFadeNode* key /* src: GUESS (medium) (key being removed) */) {
     unsigned bucketIdx = ((unsigned int (*)(void*))(*(NiTMapBase_vtbl**)self)->KeyToHashIndex)(self);  // src: GUESS (medium) (hash slot of key)
-    void*** bucketTable = (void***)self->unk10;  // src: GUESS (medium) (bucket array at +0x10)
+    void*** bucketTable = (void***)self->bucketTable;  // src: GUESS (medium) (bucket array at +0x10)
     Struct_1402dcfd0_bucketHead* bucketHead = (Struct_1402dcfd0_bucketHead*)bucketTable[bucketIdx];  // src: GUESS (medium) (first node in bucket)
     if (!bucketHead) return false;
     if (((char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)self)->IsKeysEqual)(self, key, bucketHead->unk08)) {
         // matched the head node: unlink it, then free node and its payload
-        ((void**)self->unk10)[bucketIdx] = bucketHead->unk00;
+        ((void**)self->bucketTable)[bucketIdx] = bucketHead->unk00;
         ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, bucketHead);
         ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->DeleteItem)(self, bucketHead);
         --self->unk18;

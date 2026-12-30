@@ -28,7 +28,7 @@ namespace {
 struct Struct_141619ba0_obj {
     Struct_141619ba0_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    unsigned long long unk58;           // 58
+    unsigned long long childBegin;           // 58  src: GUESS (low)
     unsigned long long unk60;           // 60
 };
 static_assert(sizeof(Struct_141619ba0_obj) == 0x68, "Struct_141619ba0_obj layout");
@@ -42,7 +42,7 @@ extern "C" void sub_141619ba0(Struct_141619ba0_child* owner /* src: GUESS (low) 
     // DAT_141b5a398 is the vtable address of the known list-owning class.
     if ((char*)obj->unk00 == Sizing_mpBoxSizer_vftable) {
         // Known vtable: walk the child list directly.
-        unsigned long long childBegin = obj->unk58;  // src: GUESS (medium)
+        unsigned long long childBegin = obj->childBegin;  // src: GUESS (medium)
         long long count = (long long)(obj->unk60 - childBegin) >> 3;  // src: GUESS (medium)
         if ((unsigned long long)index < (unsigned long long)count) {
             Struct_141619ba0_child* child = (Struct_141619ba0_child*)*(char**)(childBegin + 8ull * index);  // src: GUESS (medium)

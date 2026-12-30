@@ -6,7 +6,7 @@
 namespace {
 // Struct_141023380_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141023380_slot {
-    void* unk00;  // 00
+    void* alloc;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141023380_slot) == 0x8, "Struct_141023380_slot layout");
 }
@@ -20,7 +20,7 @@ extern "C" int DAT_14369ac98;
 // MemoryManager::Deallocate is sub_140cde6a0; the call passes aligned=false.
 extern "C" void sub_141023380(Struct_141023380_slot* slot /* src: GUESS (medium) */) {
     try {
-        Opaque_141023380_alloc* alloc = (Opaque_141023380_alloc*)slot->unk00;  // src: GUESS (medium)
+        Opaque_141023380_alloc* alloc = (Opaque_141023380_alloc*)slot->alloc;  // src: GUESS (medium)
         if (alloc) {
             // 2 means the singleton is already initialised
             if (MemoryManager_Instance_uiinitFence != 2)

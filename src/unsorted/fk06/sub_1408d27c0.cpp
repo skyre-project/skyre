@@ -60,7 +60,7 @@ namespace {
 // Struct_1408d27c0_a3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d27c0_a3 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* basePtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d27c0_a3) == 0x10, "Struct_1408d27c0_a3 layout");
 }
@@ -78,7 +78,7 @@ namespace {
 // Struct_1408d27c0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d27c0_v10 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     char* unk28;  // 28
 };
@@ -89,7 +89,7 @@ namespace {
 // Struct_1408d27c0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d27c0_v5 {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short tri;  // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
     float unk14;                        // 14
@@ -117,8 +117,8 @@ namespace {
 // Struct_1408d27c0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d27c0_v6 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* meshPtr;                        // 08  src: GUESS (low)
+    unsigned short triIndex;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_1408d27c0_v6) == 0x18, "Struct_1408d27c0_v6 layout");
@@ -129,7 +129,7 @@ namespace {
 struct Struct_1408d27c0_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d27c0_entry) == 0x18, "Struct_1408d27c0_entry layout");
 }
@@ -137,7 +137,7 @@ static_assert(sizeof(Struct_1408d27c0_entry) == 0x18, "Struct_1408d27c0_entry la
 namespace {
 // Struct_1408d27c0_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d27c0_item {
-    void* unk00;                        // 00
+    void* itemMesh;                        // 00  src: GUESS (low)
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x6];
     float unk10;                        // 10
@@ -156,8 +156,8 @@ static_assert(sizeof(Struct_1408d27c0_item) == 0x38, "Struct_1408d27c0_item layo
 namespace {
 // Struct_1408d27c0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d27c0_node {
-    float unk00;                        // 00
-    float unk04;                        // 04
+    float totalCost;                        // 00  src: GUESS (low)
+    float hCost;                        // 04  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -291,8 +291,8 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
     uint32_t prevTriIndex;
     char* prevMeshPtr;
     if (prevNode) {
-        prevTriIndex = prevNode->unk10;
-        prevMeshPtr = (char*)prevNode->unk08;
+        prevTriIndex = prevNode->triIndex;
+        prevMeshPtr = (char*)prevNode->meshPtr;
     } else {
         prevMeshPtr = nullptr;
         prevTriIndex = 0xFFFF;
@@ -307,7 +307,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
     for (uint32_t i = 0; i < 3; ++i) {
         EdgeRef edgeRef;
         edgeRef.mesh = *(void**)curInfo;
-        edgeRef.tri = curInfo->unk08;
+        edgeRef.tri = curInfo->tri;
         edgeRef.edge = i;
 
         NeighborInfo nbr;
@@ -316,7 +316,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
             uint16_t adjTri = nbr.tri;
             if (prevMeshPtr != (char*)adjMesh || (uint16_t)prevTriIndex != adjTri) {
                 uint16_t* triPtr = (uint16_t*)&((Struct_1408d27c0_unk28_el*)adjMesh->unk28)[adjTri];
-                float* verts = (float*)adjMesh->unk10;
+                float* verts = (float*)adjMesh->verts;
                 size_t firstOffset = 3ULL * triPtr[0];
                 size_t secondOffset = 3ULL * triPtr[1];
                 size_t thirdOffset = 3ULL * triPtr[2];
@@ -430,7 +430,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
             float cost = CombatPathingSearchPolicyStandard_CalculateCost(p1F0, (char*)(curNode + 2), (char*)item);
             if (cost < max_flt) {
                 float totalCost = cost + *curNode;
-                BSNavmesh* itemMesh = (BSNavmesh*)item->unk00;
+                BSNavmesh* itemMesh = (BSNavmesh*)item->itemMesh;
                 uint32_t meshId = itemMesh->QNavmeshID();
                 uint64_t key = (meshId << 16) | item->unk08;
                 long long keyLocal = key;
@@ -444,12 +444,12 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                 if (table) {
                     uint32_t mask = search->nodeMapCapacity - 1;
                     Struct_1408d27c0_entry* entry = &((Struct_1408d27c0_entry*)table)[(hashVal & mask)];
-                    if (entry->unk10 != 0) {
+                    if (entry->next != 0) {
                         uint64_t* sentinel = ((uint64_t*)search->nodeMapSentinel);
                         do {
                             if (entry->unk00 == key) {
                                 node = (Struct_1408d27c0_node*)entry->unk08;
-                                if (node->unk00 > totalCost) {
+                                if (node->totalCost > totalCost) {
                                     uint64_t* prev = (uint64_t*)node->unk50;
                                     if (prev) {
                                         *prev = (uint64_t)node->unk58;
@@ -460,20 +460,20 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                                     }
                                     node->unk50 = 0;
                                     node->unk58 = 0;
-                                    node->unk00 = totalCost;
+                                    node->totalCost = totalCost;
                                     state = 1;
                                 } else {
                                     state = 2;
                                 }
                                 goto found_in_table;
                             }
-                            entry = (Struct_1408d27c0_entry*)entry->unk10;
+                            entry = (Struct_1408d27c0_entry*)entry->next;
                         } while ((uint64_t*)entry != sentinel);
                     }
                 }
 
                 node = (Struct_1408d27c0_node*)PagePool_Allocate((char*)&search->nodeHeap);
-                *(uint32_t*)&node->unk04 = 0;
+                *(uint32_t*)&node->hCost = 0;
                 node->unk18 = 0;
                 *(uint32_t*)&node->unk20 = 0;
                 node->unk48 = 0;
@@ -482,7 +482,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                 {
                     NavSearchNodePage* nodeLocal = (NavSearchNodePage*)node;
                     node->unk40 = key;
-                    node->unk00 = totalCost;
+                    node->totalCost = totalCost;
                     typedef bool (*InsertFn)(long long, long long*, long long*, void*);
                     ((InsertFn)BSTScatterTable_InsertOrAssign_e8cf0)((long long)((Struct_1408d27c0_a1*)search)->unk48, &keyLocal, (long long*)&nodeLocal, &saved_v7);
                 }
@@ -505,7 +505,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                         allocIdx = BSTArrayBase_AddUninitialized((unsigned int*)outQueue + 8, &fn.base, *(unsigned int*)outQueue & 0x7FFFFFFFU, 8);
                     }
                 } else {
-                    node->unk08 = (uint64_t)item->unk00;
+                    node->unk08 = (uint64_t)item->itemMesh;
                     node->unk10 = item->unk08;
                     float ix = item->unk10;
                     ((Struct_1408d27c0_node_2*)node)->unk18 = ix;
@@ -529,7 +529,7 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                             hCost = _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(distSq))) - maxR;
                         }
                     }
-                    node->unk04 = hCost;
+                    node->hCost = hCost;
                     node->unk28 = item->unk20;
                     node->unk30 = item->unk28;
                     node->unk38 = item->unk30;
@@ -540,9 +540,9 @@ extern "C" char sub_1408d27c0(CombatNavmeshSearchT* search /* src: GUESS (low) *
                 }
 
                 if (allocIdx != 0xFFFFFFFF) {
-                    char* basePtr = (char*)&outQueue->unk08;
+                    char* basePtr = (char*)&outQueue->basePtr;
                     if ((int32_t)*(unsigned int*)outQueue >= 0) {
-                        basePtr = outQueue->unk08;
+                        basePtr = outQueue->basePtr;
                     }
                     ((char**)basePtr)[allocIdx] = (char*)node;
                 }

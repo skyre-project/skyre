@@ -53,7 +53,7 @@ struct Struct_140ec7380_wc {
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
-    unsigned int unk20;                 // 20
+    unsigned int capacity;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned long long unk28;           // 28
 };
@@ -259,7 +259,7 @@ unsigned BSResource__CompressedArchiveStream::Read(char* dst, size_t n, unsigned
             break;
         *(unsigned long long*)&st->bufferOffset = 0;
         if (slen >= span) {
-            unsigned cap = wc->unk20;
+            unsigned cap = wc->capacity;
             unsigned want = (unsigned)(remain + 0xfff) & 0xfffff000u;
             fetched = 0;
             if (want && want < cap)

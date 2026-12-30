@@ -34,7 +34,7 @@ struct Struct_1403dbcf0_item {
     unsigned char _pad_45[0x4F];
     unsigned int unk94;  // 94
     unsigned char _pad_98[0x18];
-    long long unkB0;  // B0
+    long long itemList;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403dbcf0_item) == 0xB8, "Struct_1403dbcf0_item layout");
 }
@@ -112,7 +112,7 @@ LABEL_9:
     // Lock the item's spin lock while its list is scanned.
     BSAutoLock_BSSpinLock_ctor(&guard, (void*)((long long)item + 0x120));
     cursor = nullptr;
-    itemList = item->unkB0;
+    itemList = item->itemList;
     if (itemList) {
         rangeEnd = (unsigned long long)itemList + 0x10ULL * item->unk94;
         stopScan = 0;

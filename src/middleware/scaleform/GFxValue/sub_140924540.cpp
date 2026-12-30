@@ -27,7 +27,7 @@ struct Struct_140924540_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140924540_arr) == 0x18, "Struct_140924540_arr layout");
@@ -56,7 +56,7 @@ namespace {
 struct Struct_140924540_v17 {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int subCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140924540_v17) == 0x18, "Struct_140924540_v17 layout");
@@ -156,7 +156,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
     Struct_140924540_arr* arr = (Struct_140924540_arr*)&menu->recipes;
     if (arr->unk00) {
         BSTArrayHeapAllocator_Deallocate((void**)arr);
-        arr->unk10 = 0;
+        arr->count = 0;
     }
 
     char* furnitureRef = (char*)menu->furniture;
@@ -173,7 +173,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
             unsigned idx;
             {
                 AllocFunctorScope functor(((char*)arr));
-                idx = BSTArrayBase_AddUninitialized(&arr->unk10, &functor.f, arr->unk08, 0x10);
+                idx = BSTArrayBase_AddUninitialized(&arr->count, &functor.f, arr->unk08, 0x10);
             }
             if (idx != 0xFFFFFFFF) {
                 Elem* e = &((Elem*)arr->unk00)[(uint64_t)idx];
@@ -184,7 +184,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
         ++formCursor;
     }
 
-    unsigned count = arr->unk10;
+    unsigned count = arr->count;
     if (count > 1) {
         QuickSortBSTArray16(arr, sub_14091fa20, 0, count - 1);
         count = menu->recipes.size;
@@ -192,7 +192,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
 
     Elem* cur = count ? (Elem*)arr->unk00 : nullptr;
     for (;;) {
-        unsigned n = arr->unk10;
+        unsigned n = arr->count;
         Elem* end = n ? &((Elem*)arr->unk00)[(uint64_t)n] : nullptr;
         if (cur == end)
             break;
@@ -209,7 +209,7 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
                 BSTHashMap_CopyFrom_18f50((long long)&map, (long long)&menu->materialFilterFlags);
                 map.f30 = 0;
                 map.foundVal = 0xFFFFFFFF;
-                unsigned subCount = description->unk10;
+                unsigned subCount = description->subCount;
                 for (unsigned i = 0; i < subCount; ++i) {
                     Struct_140924540_entry* entry = (Struct_140924540_entry*)((char**)description->unk08)[i];
                     unsigned key = entry->unk14;
@@ -228,10 +228,10 @@ extern "C" void sub_140924540(CraftingSubMenus__ConstructibleObjectMenu* menu /*
                     }
                 next_iter:
                     if (map.foundVal != 0xFFFFFFFF) {
-                        i = description->unk10;
+                        i = description->subCount;
                         subCount = i;
                     } else {
-                        subCount = description->unk10;
+                        subCount = description->subCount;
                     }
                 }
 

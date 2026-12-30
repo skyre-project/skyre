@@ -17,7 +17,7 @@ namespace {
 struct Struct_1415d7330_source {
     unsigned int unk00;                 // 00  width
     unsigned int unk04;                 // 04  height
-    int unk08;                          // 08  channels in the file
+    int fileChannels;                          // 08  channels in the file  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d7330_source) == 0xC, "Struct_1415d7330_source layout");
 
@@ -180,7 +180,7 @@ extern "C" int sub_1415d7330(Struct_1415d7330_png* png /* src: GUESS (high) */, 
                              unsigned int height /* src: GUESS (high) */, int depth /* src: GUESS (high) */, int color /* src: GUESS (high) */) {
     const Struct_1415d7330_source* source = png->unk00;
     const unsigned int stride = width * channels;  // src: GUESS (high)
-    const int fileChannels = source->unk08;  // src: GUESS (high)
+    const int fileChannels = source->fileChannels;  // src: GUESS (high)
 
     png->unk18 = (unsigned char*)game::Allocate(width * height * channels);
     if (!png->unk18)

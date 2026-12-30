@@ -15,9 +15,9 @@ namespace {
 // Struct_140e3c060_prevNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c060_prevNode {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
-    unsigned long long unk38;  // 38
+    unsigned long long offset;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3c060_prevNode) == 0x40, "Struct_140e3c060_prevNode layout");
 }
@@ -32,8 +32,8 @@ extern "C" void* sub_140e3c060(GFxStyledText* self, Struct_140e426f0* payload /*
     unsigned long long count = (unsigned long long)((self->Paragraphs_Size));  // src: GUESS (high) (array count)
     if (count) {
         Struct_140e3c060_prevNode* prevNode = (Struct_140e3c060_prevNode*)((unsigned long long**)(self->Paragraphs))[count - 1];  // src: GUESS (medium) (previous tail node)
-        unsigned long long prevLen = prevNode->unk08;  // src: GUESS (low) (length of previous node's string)
-        long long prevOffset = prevNode->unk38;  // src: GUESS (low) (previous node's +0x38 offset)
+        unsigned long long prevLen = prevNode->length;  // src: GUESS (low) (length of previous node's string)
+        long long prevOffset = prevNode->offset;  // src: GUESS (low) (previous node's +0x38 offset)
         if (prevLen) {
             unsigned long long lastIdx = prevLen - 1;  // src: GUESS (low) (index of last character)
             unsigned short* lastChar;  // src: GUESS (low) (last character pointer)

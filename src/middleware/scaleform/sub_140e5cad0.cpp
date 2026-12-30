@@ -22,7 +22,7 @@ struct Struct_140e5cad0_a1 {
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
     long long unk68;                    // 68
-    unsigned int unk70;                 // 70
+    unsigned int version;                 // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
 };
 static_assert(sizeof(Struct_140e5cad0_a1) == 0x78, "Struct_140e5cad0_a1 layout");
@@ -107,7 +107,7 @@ extern "C" __int64 sub_140e5cad0(Struct_140e5cad0_a1* self /* src: GUESS (medium
         version = 0;
         RDV(stream, &version, 4);
         result = version;
-        self->unk70 = version;
+        self->version = version;
     }
     return result;
 }

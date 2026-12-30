@@ -78,7 +78,7 @@ struct Opaque_140cda740_srcBytes;
 namespace {
 // Struct_140cda740_buf: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cda740_buf {
-    unsigned int unk00;  // 00
+    unsigned int halfBytes;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140cda740_buf) == 0x8, "Struct_140cda740_buf layout");
@@ -191,7 +191,7 @@ char BSXAudio2GameSound::InitialSubmit() {
         char lastResult;  // src: GUESS (low)
         do {
             Struct_140cda740_buf* buf = (Struct_140cda740_buf*)bufs[idx];  // src: GUESS (low)
-            buf->unk00 = halfBytes;
+            buf->halfBytes = halfBytes;
             Opaque_140cda740_srcBytes* srcBytes = (Opaque_140cda740_srcBytes*)(base + halfBytes * idx);  // src: GUESS (low)
             memcpy_s(bufs[idx] + 0x108, 0x10000, srcBytes, halfBytes);
             ((Struct_140cda740_idx*)bufs[idx])->unk10128 = bufs[idx] + 0x108;

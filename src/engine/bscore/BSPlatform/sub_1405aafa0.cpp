@@ -53,10 +53,10 @@ struct Struct_1405aafa0_content {
     unsigned char _pad_8[0xD8];
     Struct_1405aafa0_entry* unkE0;  // E0  // src: GUESS (confidence: medium) (entry array data)
     unsigned char _pad_e8[0x8];
-    unsigned int unkF0;  // F0  // src: GUESS (confidence: medium) (entry count)
+    unsigned int count;  // F0  // src: GUESS (confidence: medium) (entry count); name src: GUESS (low)
 };
 static_assert(offsetof(Struct_1405aafa0_content, unkE0) == 0xE0, "Struct_1405aafa0_content layout");
-static_assert(offsetof(Struct_1405aafa0_content, unkF0) == 0xF0, "Struct_1405aafa0_content layout");
+static_assert(offsetof(Struct_1405aafa0_content, count) == 0xF0, "Struct_1405aafa0_content layout");
 }
 
 extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int reserve);  // 14010d710
@@ -109,7 +109,7 @@ extern "C" void sub_1405aafa0(Opaque_1405aafa0_contentKey* key /* src: GUESS (hi
 
     Struct_1405aafa0_content* content = (Struct_1405aafa0_content*)FindMarketplaceContent(key);
     if (content && ContentReady(content)) {
-        unsigned int count = content->unkF0;
+        unsigned int count = content->count;
         if (count) {
             Struct_1405aafa0_entry* src = content->unkE0;
             Struct_1405aafa0_entry* end = src + count;

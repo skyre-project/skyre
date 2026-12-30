@@ -7,7 +7,7 @@ struct Struct_1408e71a0_arr {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408e71a0_arr) == 0x20, "Struct_1408e71a0_arr layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1408e71a0_arr) == 0x20, "Struct_1408e71a0_arr layout
 extern "C" void MemSwapViaTemp(void* dst /* src: GUESS (medium) */, void* src /* src: GUESS (medium) */, void* tmp /* src: GUESS (medium) */, unsigned int n);  // 140ce0f40
 
 extern "C" void sub_1408e71a0(Struct_1408e71a0_arr* arr /* src: GUESS (medium) */) {
-    unsigned count = arr->unk18;  // src: GUESS (medium)
+    unsigned count = arr->count;  // src: GUESS (medium)
     if (count > 1) {
         unsigned lo = 0;  // src: GUESS (high)
         unsigned hi = count - 1;  // src: GUESS (high)

@@ -31,7 +31,7 @@ namespace {
 // Struct_1406006b0_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1406006b0_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* secondaryText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
 };
 static_assert(sizeof(Struct_1406006b0_cur) == 0x28, "Struct_1406006b0_cur layout");
@@ -42,7 +42,7 @@ namespace {
 struct Struct_1406006b0_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406006b0_a1) == 0x18, "Struct_1406006b0_a1 layout");
@@ -100,7 +100,7 @@ struct Functor {  // BSTArrayAllocatorFunctor<BSTArrayHeapAllocator>
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low) */) {
     bool needsPrompt = false;
-    unsigned count = modChanges->unk10;
+    unsigned count = modChanges->count;
     if (count) {
         char* end = (char*)&((Struct_1406006b0_unk00_el*)modChanges->unk00)[count];
         if (modChanges->unk00 != end) {
@@ -115,7 +115,7 @@ extern "C" void sub_1406006b0(Struct_1406006b0_a1* modChanges /* src: GUESS (low
                 BSString_Set_0d710(&item.s1, primaryText ? primaryText : str_Empty_19, 0);
                 item.s2.data = 0;
                 item.s2.size_cap = 0;
-                const char* secondaryText = cur->unk10;
+                const char* secondaryText = cur->secondaryText;
                 BSString_Set_0d710(&item.s2, secondaryText ? secondaryText : str_Empty_19, 0);
                 if (!InstalledContent_ProcessModChange(g_pInstalledContent, &item, false))
                     needsPrompt = true;

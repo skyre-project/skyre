@@ -32,10 +32,10 @@ namespace {
 // Struct_140fb19b0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb19b0_rec {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
+    float age;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
-    unsigned short unk18;  // 18
+    unsigned short gen;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140fb19b0_rec) == 0x20, "Struct_140fb19b0_rec layout");
@@ -108,7 +108,7 @@ namespace {
 // Struct_140fb1850_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb1850_tlsData {
     unsigned char _pad_0[0x768];
-    unsigned int unk768;  // 768
+    unsigned int state;  // 768  src: GUESS (medium)
     unsigned char _pad_76C[0x4];
 };
 static_assert(sizeof(Struct_140fb1850_tlsData) == 0x770, "Struct_140fb1850_tlsData layout");
@@ -227,15 +227,15 @@ char NiPSysGrowFadeModifier::Update(char* unused /* src: GUESS (low) */, char* p
         size_t recIdx64 = recIdx;  // src: GUESS (medium)
         float growScale = 1.0f;  // src: GUESS (medium)
         Struct_140fb19b0_rec* rec = (Struct_140fb19b0_rec*)(((Struct_140fb19b0_particleData*)particleData)->unk90 + (recIdx64 << 5));  // src: GUESS (medium)
-        unsigned short gen = rec->unk18;  // src: GUESS (medium)
+        unsigned short gen = rec->gen;  // src: GUESS (medium)
         if (gen == this->growGeneration) {
-            float age = rec->unk0C;  // src: GUESS (medium)
+            float age = rec->age;  // src: GUESS (medium)
             float growT = this->growTime;  // src: GUESS (medium)
             if (age < growT && growT != 0.0f)
                 growScale = age / growT;
         }
         float fadeScale = 1.0f;  // src: GUESS (medium)
-        float fadeAge = rec->unk10 - rec->unk0C;  // src: GUESS (medium)
+        float fadeAge = rec->unk10 - rec->age;  // src: GUESS (medium)
         if (gen == this->fadeGeneration) {
             float fadeT = this->fadeTime;  // src: GUESS (medium)
             if (fadeAge < fadeT && fadeT != 0.0f)
@@ -313,8 +313,8 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
     SKD_FN(140fb1850);
     unsigned long tlsSlot = g_tls_index;  // src: GUESS (medium) (TLS slot index)
     Struct_140fb1850_tlsData* tlsData = (Struct_140fb1850_tlsData*)*((void**)__readgsqword(0x58) + tlsSlot);  // src: GUESS (medium) (per-thread data block)
-    unsigned savedState = tlsData->unk768;  // src: GUESS (low) (saved flag word, restored on exit)
-    tlsData->unk768 = 0x42;
+    unsigned savedState = tlsData->state;  // src: GUESS (low) (saved flag word, restored on exit)
+    tlsData->state = 0x42;
     NiPSysGrowFadeModifier* result;  // src: GUESS (medium) (returned object or null)
     try {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -333,9 +333,9 @@ NiPSysGrowFadeModifier* NiPSysGrowFadeModifier::CreateObject() {
             result = 0;
         }
     } catch (...) {
-        tlsData->unk768 = savedState;
+        tlsData->state = savedState;
         throw;
     }
-    tlsData->unk768 = savedState;
+    tlsData->state = savedState;
     return result;
 }

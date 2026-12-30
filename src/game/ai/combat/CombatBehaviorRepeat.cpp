@@ -12,7 +12,7 @@ namespace {
 // Struct_140870fc0_tlsBase: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870fc0_tlsBase {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatMgr;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870fc0_tlsBase) == 0x6A8, "Struct_140870fc0_tlsBase layout");
 }
@@ -53,14 +53,14 @@ void CombatBehaviorRepeat::Update() {
             *(uint32_t*)&self->repeatTimer.targetTime = 0;
             // Per-thread base; slot +0x6A0 holds the combat manager.
             Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-            CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
+            CombatBehaviorThread_Descend(tlsBase->combatMgr, nullptr);
         }
         return;
     }
 
     // Per-thread base; slot +0x6A0 holds the combat manager.
     Struct_140870fc0_tlsBase* tlsBase = (Struct_140870fc0_tlsBase*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_140870fc0_combatMgr* combatMgr = (Struct_140870fc0_combatMgr*)tlsBase->unk6A0;  // src: GUESS (medium)
+    Struct_140870fc0_combatMgr* combatMgr = (Struct_140870fc0_combatMgr*)tlsBase->combatMgr;  // src: GUESS (medium)
     if (combatMgr->unk148 == 1) {
         if (((self->flags >> 1) & 1) == 0) {
             CombatBehaviorThread_Ascend(combatMgr);
@@ -78,7 +78,7 @@ void CombatBehaviorRepeat::Update() {
         self->repeatTimer.startTime = AITimer_fTimer;
         self->repeatTimer.targetTime = duration;
     } else {
-        CombatBehaviorThread_Descend(tlsBase->unk6A0, nullptr);
+        CombatBehaviorThread_Descend(tlsBase->combatMgr, nullptr);
     }
 }
 

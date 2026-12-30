@@ -24,7 +24,7 @@ namespace {
 // Struct_140abff50_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abff50_v8 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long snapshotBase;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x98];
     long long unkE0;  // E0
 };
@@ -78,7 +78,7 @@ extern "C" void sub_140abff50(Struct_140abff50_v8* scanSnapshot, unsigned long l
             if (deref12) {
                 typeLayout = hkTrackerLayoutCalculator_getLayout(unkE0, deref12);
             }
-            __int64 snapshotBase = curScanSnapshot->unk40;
+            __int64 snapshotBase = curScanSnapshot->snapshotBase;
             int slotIndex = block->unk20 - 1;
             unsigned long long* base = &((unsigned long long*)snapshotBase)[block->unk1C];
             if (slotIndex >= 0) {

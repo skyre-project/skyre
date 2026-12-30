@@ -81,7 +81,7 @@ struct Struct_140d92310_fontDef2 {
     unsigned char _pad_0[0x30];
     unsigned short unk30;  // 30
     unsigned char _pad_32[0x1E];
-    float unk50;  // 50
+    float rectValA;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x1C];
     unsigned short unk70;  // 70
     unsigned char _pad_72[0x2];
@@ -239,7 +239,7 @@ LABEL_21:
     }
     Struct_140d92310_fontDef2* fontDef2 = (Struct_140d92310_fontDef2*)textField->unk110;  // src: GUESS (medium)
     if ((fontDef2->unk70 & 0x200) != 0) {
-        float rectValA = fontDef2->unk50;  // src: GUESS (low)
+        float rectValA = fontDef2->rectValA;  // src: GUESS (low)
         paramRec[0xD] |= 0x10;
         unsigned short flagsWord = paramRec[0xD] | 0x20;  // src: GUESS (low)
         paramRec[0xB] = (unsigned short)(long long)(rectValA / 20.0f);

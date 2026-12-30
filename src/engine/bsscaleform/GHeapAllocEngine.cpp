@@ -38,7 +38,7 @@ struct Struct_1411955e0_a2 {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0xC];
-    unsigned long long unk30;           // 30
+    unsigned long long size;           // 30  src: GUESS (medium)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_1411955e0_a2) == 0x40, "Struct_1411955e0_a2 layout");
@@ -57,7 +57,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     Struct_1411955e0_a2* allocRecord = (Struct_1411955e0_a2*)a2__p;
     unsigned int alignShift = allocRecord->unk1C;
     if ((allocRecord->unk20 & 0x80000000u) != 0) {
-        unsigned long long oldSize = allocRecord->unk30;
+        unsigned long long oldSize = allocRecord->size;
         void* pNew = GHeapAllocEngine_Alloc_93770(((Struct_141193720*)this), requestedSize, 1ULL << (unsigned char)alignShift);
         if (pNew) {
             if (oldSize < requestedSize)
@@ -69,7 +69,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
     }
 
     unsigned long long pageSize = ((Struct_141193720*)this)->unk6F0;
-    unsigned long long oldSize = allocRecord->unk30;
+    unsigned long long oldSize = allocRecord->size;
     u64 align = 1ULL << alignShift;
     unsigned long long alignedSize = ((requestedSize - 1 + align) & ~(align - 1)) + pageSize - 1;
     unsigned long long newSize = alignedSize - (alignedSize % pageSize);
@@ -123,7 +123,7 @@ void* GHeapAllocEngine::reallocSysDirect(void* a2__p, char* oldBlock /* src: GUE
                 }
                 ((Struct_141193720*)this)->unk718 += newSize - oldSize;
                 ((Struct_141193720*)this)->unk728 += newSize - oldSize;
-                allocRecord->unk30 = newSize;
+                allocRecord->size = newSize;
                 void* res = allocRecord->unk38;
                 LeaveCriticalSection(cs);
                 return res;

@@ -9,7 +9,7 @@ namespace {
 // Struct_140596780_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140596780_cur {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140596780_cur) == 0x30, "Struct_140596780_cur layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_140596780(void) {
         Struct_140596780_cur* cur = (Struct_140596780_cur*)g_MissingContent_CancelAndClear_pNode;
         if (cur) {
             do {
-                char* next = (char*)cur->unk28;
+                char* next = (char*)cur->next;
                 BSPlatform_ContentId_dtor((char*)cur);
                 operator_delete_sized(cur, 0x30);
                 cur = (Struct_140596780_cur*)next;

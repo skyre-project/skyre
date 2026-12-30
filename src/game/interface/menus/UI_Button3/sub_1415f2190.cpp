@@ -19,7 +19,7 @@ namespace {
 // Struct_1415f2190_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f2190_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* peer;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x28];
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
@@ -30,7 +30,7 @@ extern "C" void GRefCountNTSImpl_Release(void* p);  // 140cf3270
 
 extern "C" void sub_1415f2190(Struct_1415f2190_self* self /* src: GUESS (high) */, int newValue /* src: GUESS (high) */) {
     if (self->unk98 != newValue) {
-        Struct_1415f2190_peer* peer = (Struct_1415f2190_peer*)self->unk68;  // src: GUESS (medium) +0x68 peer object
+        Struct_1415f2190_peer* peer = (Struct_1415f2190_peer*)self->peer;  // src: GUESS (medium) +0x68 peer object
         self->unk98 = newValue;
         if (peer && peer->unk98 != newValue) {
             Opaque_1415f2190_oldPtr* oldPtr = (Opaque_1415f2190_oldPtr*)peer->unkD8;  // src: GUESS (medium) ptr at +0xd8, released below

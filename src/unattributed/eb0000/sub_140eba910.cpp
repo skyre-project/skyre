@@ -20,7 +20,7 @@ struct Struct_140eba910_elems;
 namespace {
 // Struct_140eba910_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eba910_array {
-    Struct_140eba910_elems* unk00;  // 00
+    Struct_140eba910_elems* elems;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eba910_array) == 0x8, "Struct_140eba910_array layout");
 }
@@ -40,7 +40,7 @@ extern "C" void sub_140eba910(Struct_140eba910_array* array /* src: GUESS (mediu
     uint32_t curSize = *sizePtr;  // src: GUESS (medium)
     if (removeCount == curSize) {
         // removing everything: release each element, then clear size
-        char** elems = (char**)array->unk00;  // src: GUESS (medium)
+        char** elems = (char**)array->elems;  // src: GUESS (medium)
         if (elems) {
             if (curSize) {
                 size_t remaining = curSize;  // src: GUESS (medium)
@@ -60,7 +60,7 @@ extern "C" void sub_140eba910(Struct_140eba910_array* array /* src: GUESS (mediu
         }
     } else {
         DestroySmartPtrRange(array, startIdx, removeCount);
-        BSTArrayBase_MoveItems(sizePtr, array->unk00, startIdx, startIdx + removeCount, *sizePtr - startIdx - removeCount, 8);
+        BSTArrayBase_MoveItems(sizePtr, array->elems, startIdx, startIdx + removeCount, *sizePtr - startIdx - removeCount, 8);
         *sizePtr -= removeCount;
     }
 }

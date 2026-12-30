@@ -296,7 +296,7 @@ struct Struct_1402fdbf0_targetAlias {
     unsigned char _pad_0[0x10];
     unsigned short unk10;  // 10
     unsigned char _pad_12[0x3E];
-    void* unk50;  // 50
+    void* seqArray;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x2];
     unsigned short unk5A;  // 5A
     unsigned char _pad_5C[0x4];
@@ -682,7 +682,7 @@ __int64 TESObjectREFR::UpdateAnimation_Controllers() {
                 if (target->sequenceArray.freeIdx == 0)
                     goto LABEL_16;
                 do {
-                    char** seqArray = (char**)targetAlias->unk50;  // src: GUESS (medium)
+                    char** seqArray = (char**)targetAlias->seqArray;  // src: GUESS (medium)
                     NiControllerSequence* item = (NiControllerSequence*)(seqArray[idx]);  // src: GUESS (medium)
                     if (item && item->state) {
                         if (BSAnimGroupSequence_PlaySounds(item, (char*)this)) {

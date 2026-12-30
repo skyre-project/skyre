@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_1402cee30_handed) == 0x60, "Struct_1402cee30_handed 
 namespace {
 // Struct_1402cee30_queryCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cee30_queryCtx {
-    void* unk00;  // 00
+    void* query;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cee30_queryCtx) == 0x8, "Struct_1402cee30_queryCtx layout");
 }
@@ -84,7 +84,7 @@ extern "C" int sub_1402cee30(clib::BSTScatterTableBody* refSet /* src: GUESS (me
         Struct_1402cee30_handed* ref = (Struct_1402cee30_handed*)cursor->ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->unk28);
-        float** query = (float**)queryCtx->unk00;  // src: GUESS (medium) query struct: point, radius^2, output
+        float** query = (float**)queryCtx->query;  // src: GUESS (medium) query struct: point, radius^2, output
         if (ref && !(ref->unk10 & 0x820)) {
             char* base = (char*)ref->unk40;  // src: GUESS (medium) reference's base object
             if (((TESObjectDOOR*)base)->formType == 0x1d && base != pJailMarker && TESObjectREFR_GetTeleport((TESObjectREFR*)ref)) {

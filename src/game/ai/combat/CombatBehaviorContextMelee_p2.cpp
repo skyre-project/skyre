@@ -22,7 +22,7 @@ namespace {
 // Struct_1408b8b40_innerObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b8b40_innerObj {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* stateObj;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b8b40_innerObj) == 0x28, "Struct_1408b8b40_innerObj layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_1408b8b40_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b8b40_subObj {
     unsigned char _pad_0[0x158];
-    Struct_1408b8b40_innerObj* unk158;  // 158
+    Struct_1408b8b40_innerObj* innerObj;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b8b40_subObj) == 0x160, "Struct_1408b8b40_subObj layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_1408b8b40_stateObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b8b40_stateObj {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -91,8 +91,8 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_1408b8b40_tlsObj* tlsObj = (Struct_1408b8b40_tlsObj*)((char**)tlsBase)[(unsigned long long)g_tls_index];  // src: GUESS (low)
     Struct_1408b8b40_subObj* subObj = tlsObj->unk6A0;  // src: GUESS (low)
-    Struct_1408b8b40_innerObj* innerObj = subObj->unk158;  // src: GUESS (low)
-    Struct_1408b8b40_stateObj* stateObj = (Struct_1408b8b40_stateObj*)innerObj->unk20;  // src: GUESS (low)
+    Struct_1408b8b40_innerObj* innerObj = subObj->innerObj;  // src: GUESS (low)
+    Struct_1408b8b40_stateObj* stateObj = (Struct_1408b8b40_stateObj*)innerObj->stateObj;  // src: GUESS (low)
     char* tempRef = 0;  // src: GUESS (medium) (released by RelGuard)
     Actor* target;  // src: GUESS (low) [retyped target -> Actor: GUESS (confidence: medium), read off the code]
     unsigned handleId;  // src: GUESS (low)
@@ -116,7 +116,7 @@ void CombatBehaviorContextMelee::FinishedAttack_b8b40() {
         target = (Actor*)stateObj->unkD0;
         handleId = 0;
     } else {
-        handleId = stateObj->unk28;
+        handleId = stateObj->handleId;
         target = 0;
     }
     handleRec = handleId;

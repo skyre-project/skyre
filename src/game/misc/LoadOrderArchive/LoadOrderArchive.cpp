@@ -128,7 +128,7 @@ struct UI_Button3;
 namespace {
 // Struct_141617230_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617230_target {
-    void* unk00;  // 00
+    void* prev;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     float unk0C;                        // 0C
     float unk10;                        // 10
@@ -424,8 +424,8 @@ void** LoadOrderArchive::UpdateNodes(float f /* src: GUESS (medium) */) {
     bounds[1] = node->unk10;
     bounds[2] = node->unk14;
     bounds[3] = node->unk18;
-    void** prev = (void**)target->unk00;  // src: GUESS (medium)
-    if ((void**)target->unk00 != (void**)UI_image3_vftable) {
+    void** prev = (void**)target->prev;  // src: GUESS (medium)
+    if ((void**)target->prev != (void**)UI_image3_vftable) {
         // target has a custom setter: defer to its vtable slot 8
         return (void**)((void* (*)(void*, void*))((void**)prev)[8])(target, bounds);
     }

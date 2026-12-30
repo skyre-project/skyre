@@ -30,7 +30,7 @@ namespace {
 // Struct_140ff1ba0_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff1ba0_geom {
     unsigned char _pad_0[0x128];
-    Struct_140ff1ba0_oldProp* unk128;  // 128
+    Struct_140ff1ba0_oldProp* prop;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff1ba0_geom) == 0x130, "Struct_140ff1ba0_geom layout");
 }
@@ -233,12 +233,12 @@ void* BSTestObjects::CreateBox(const float* scale /* src: GUESS (medium) */, voi
         (*(SetupPropFn*)((Struct_140ff1ba0_unk00*)prop->unk00)->unk138)(prop, geom);
     }
 
-    Struct_140ff1ba0_oldProp* oldProp = geom->unk128;
+    Struct_140ff1ba0_oldProp* oldProp = geom->prop;
     if (oldProp != prop) {
         if (prop) {
             _InterlockedIncrement((volatile long*)&prop->unk08);
         }
-        geom->unk128 = prop;
+        geom->prop = prop;
         if (oldProp) {
             if (_InterlockedExchangeAdd((volatile long*)&oldProp->unk08, -1) == 1) {
                 typedef void(__fastcall * DeleteThisFn)(void*);

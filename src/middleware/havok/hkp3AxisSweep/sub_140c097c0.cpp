@@ -94,7 +94,7 @@ namespace {
 // Struct_140c097c0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c097c0_arr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int outIndex;                          // 08  src: GUESS (low)
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140c097c0_arr) == 0x10, "Struct_140c097c0_arr layout");
@@ -361,7 +361,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
         Struct_140c097c0_arr* arr = &((Struct_140c097c0_arr*)sweep->axis)[axis];
         unsigned int* start = (unsigned int*)arr->unk00;
         unsigned int* p = start;
-        unsigned int* e = (unsigned int*)((char*)&((unsigned int*)start)[arr->unk08]);
+        unsigned int* e = (unsigned int*)((char*)&((unsigned int*)start)[arr->outIndex]);
         int outIdx = 0;
         char* nodes = *(char**)nodesArr;
         unsigned int* w = start;
@@ -377,7 +377,7 @@ extern "C" long long sub_140c097c0(hkp3AxisSweep* sweep /* src: GUESS (medium) *
             ++w;
         }
         growTo((char*)arr, outIdx, 4);
-        arr->unk08 = outIdx;
+        arr->outIndex = outIdx;
     }
 
     int nb = sweep->numMarkers;

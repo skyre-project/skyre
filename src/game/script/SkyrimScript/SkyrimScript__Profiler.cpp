@@ -31,7 +31,7 @@ struct Struct_1409c43f0_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409c43f0_e) == 0x18, "Struct_1409c43f0_e layout");
 }
@@ -305,7 +305,7 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
         unsigned long long tbl = *(unsigned long long*)((char*)this + 0x38);
         if (tbl) {
             Struct_1409c43f0_e* e = (Struct_1409c43f0_e*)((char*)tbl + 0x18ULL * (hash & (unsigned)(*(int*)((char*)this + 0x1C) - 1)));
-            while (e->unk10 != 0) {
+            while (e->next != 0) {
                 if (e->unk00 == id) {
                     payload = e->unk08;
                     BSTHashMap_Erase_c6040(&this->stackLogs, &idCopy);
@@ -315,7 +315,7 @@ long long SkyrimScript__Profiler::EndProfileCall(unsigned id /* src: GUESS (medi
                     }
                     break;
                 }
-                e = (Struct_1409c43f0_e*)e->unk10;
+                e = (Struct_1409c43f0_e*)e->next;
                 if ((char*)e == *(char**)((char*)this + 0x28)) break;
             }
         }

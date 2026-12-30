@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14099a1a0_entry_unk08) == 0xC, "Struct_14099a1a0_ent
 namespace {
 // Struct_14099a1a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14099a1a0_entry {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     Struct_14099a1a0_entry_unk08* unk08;  // 08
 };
@@ -145,7 +145,7 @@ char MapMarker::CreatePlayerMarker() {
     unsigned slot = key & 0xfffff;  // src: GUESS (medium) low 20 bits index the table
     unsigned tag = key & 0x3f00000;  // src: GUESS (medium) tag bits 20-25
     Struct_14099a1a0_entry* entry = ARRAY_ELEMENT(Struct_14099a1a0_entry, BSPointerHandleManager_5_HandleEntries, slot);  // src: GUESS (medium) 16-byte cache entry
-    unsigned flags = entry->unk00;  // src: GUESS (medium) entry flags word
+    unsigned flags = entry->flags;  // src: GUESS (medium) entry flags word
     if ((flags & 0x4000000) != 0 && (flags & 0x3f00000) == tag && (entry->unk08->unk08 >> 11) == slot) {
         return 0;
     }

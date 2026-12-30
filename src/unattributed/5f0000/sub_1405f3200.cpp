@@ -17,7 +17,7 @@ namespace {
 struct Struct_1405f3200_srcArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405f3200_srcArray) == 0x18, "Struct_1405f3200_srcArray layout");
@@ -29,7 +29,7 @@ struct Struct_1405f3200_record {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08
-    int unk18;                          // 18
+    int flags;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     void* unk28;                        // 28
     unsigned int unk30;                 // 30
@@ -61,7 +61,7 @@ extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (me
         nameField->unk00 = 0;
         nameField->unk08 = 0;
         BSString_Set_0d710(nameField, name, 0);  // BSString::Set
-        record->unk18 = flags;
+        record->flags = flags;
         record->unk28 = 0;
         record->unk30 = 0;
         BSTArrayHeapAllocator_ctor(&record->unk38);  // src: GUESS (low)
@@ -69,9 +69,9 @@ extern "C" char* sub_1405f3200(Struct_1405f3200_record* record /* src: GUESS (me
         void* ctorArgs[2];  // src: GUESS (low) (argument pair for array init)
         ctorArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         ctorArgs[1] = &record->unk38;
-        BSTArrayBase_InitialReserve(&record->unk48, ctorArgs, srcArray->unk10, 0x40);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&record->unk48, ctorArgs, srcArray->count, 0x40);  // src: GUESS (low)
         ctorArgs[0] = BSTArrayBase_IAllocatorFunctor_vftable;
-        unsigned srcCount = srcArray->unk10;  // src: GUESS (medium) (entry count)
+        unsigned srcCount = srcArray->count;  // src: GUESS (medium) (entry count)
         if (srcCount) {
             char* srcCur = (char*)srcArray->unk00;  // src: GUESS (medium) (first entry)
             char* srcEnd = srcCur + ((unsigned long long)srcCount << 6);  // src: GUESS (medium) (one past last)

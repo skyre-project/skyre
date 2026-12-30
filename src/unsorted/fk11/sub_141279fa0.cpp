@@ -49,22 +49,22 @@ static_assert(sizeof(Struct_141279fa0_a1) == 0x188, "Struct_141279fa0_a1 layout"
 namespace {
 // Struct_141279fa0_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141279fa0_v2 {
-    void* unk00;  // 00
+    void* pathText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x138];         // 20
-    void* unk158;                       // 158
+    void* trimmedText;                       // 158  src: GUESS (low)
     unsigned char _pad_160[0x8];
     void* unk168;  // 168
     unsigned char _pad_170[0x8];
     unsigned char unk178[0x40];         // 178
-    void* unk1B8;                       // 1B8
+    void* firstText;                       // 1B8  src: GUESS (low)
     unsigned char _pad_1C0[0x8];
     void* unk1C8;  // 1C8
     unsigned char _pad_1D0[0x8];
     unsigned char unk1D8[0x100];        // 1D8
-    void* unk2D8;                       // 2D8
+    void* secondText;                       // 2D8  src: GUESS (low)
     unsigned char _pad_2E0[0x8];
     void* unk2E8;  // 2E8
     unsigned char _pad_2F0[0x8];
@@ -82,12 +82,12 @@ struct Struct_141279fa0_v2 {
     unsigned char unk525;               // 525
     unsigned char unk526;               // 526
     unsigned char _pad_527[0x1];
-    void* unk528;  // 528
+    void* fourthText;  // 528  src: GUESS (low)
     unsigned char _pad_530[0x8];
     void* unk538;  // 538
     unsigned char _pad_540[0x8];
     unsigned char unk548[0x28];         // 548
-    void* unk570;                       // 570
+    void* thirdText;                       // 570  src: GUESS (low)
     unsigned char _pad_578[0x8];
     void* unk580;  // 580
     unsigned char _pad_588[0x8];
@@ -101,14 +101,14 @@ struct Struct_141279fa0_v2 {
     unsigned char _pad_6F8[0x8];
     unsigned long long unk700;          // 700
     unsigned char unk708[0x180];        // 708
-    void* unk888;                       // 888
+    void* categoryCursor;                       // 888  src: GUESS (low)
     void* unk890;                       // 890
     unsigned char _pad_898[0x8];
     unsigned long long unk8A0;          // 8A0
     uint64_t unk8A8;                    // 8A8
     unsigned char _pad_8B0[0x40];
     unsigned char unk8F0[0x5A8];        // 8F0
-    void* unkE98;                       // E98
+    void* firstEntryCursor;                       // E98  src: GUESS (low)
     void* unkEA0;                       // EA0
     unsigned char _pad_EA8[0x8];
     void* unkEB0;                       // EB0
@@ -236,32 +236,32 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
     BSPlatform_BSUserContent_Reset_75330((char*)target);
     sub_140ce80e0((char*)&targetCopy->unk88, 0, 0, 0);
 
-    char* trimmedText = (char*)sourceCopy->unk158;
+    char* trimmedText = (char*)sourceCopy->trimmedText;
     if ((char*)sourceCopy->unk168 == trimmedText)
         trimmedText = (char*)&sourceCopy->unk178;
     CopyTrimmedText_7b1e0(trimmedText, (BSStr*)&targetCopy->unk08);
 
-    const char* firstText = (const char*)sourceCopy->unk1B8;
+    const char* firstText = (const char*)sourceCopy->firstText;
     if ((const char*)sourceCopy->unk1C8 == firstText)
         firstText = (char*)&sourceCopy->unk1D8;
     BSString_Set_0d710((BSStr*)&targetCopy->unk18, firstText, 0);
 
-    const char* secondText = (const char*)sourceCopy->unk2D8;
+    const char* secondText = (const char*)sourceCopy->secondText;
     if ((const char*)sourceCopy->unk2E8 == secondText)
         secondText = (char*)&sourceCopy->unk2F8;
     BSString_Set_0d710((BSStr*)&targetCopy->unk28, secondText, 0);
 
-    const char* thirdText = (const char*)sourceCopy->unk570;
+    const char* thirdText = (const char*)sourceCopy->thirdText;
     if ((const char*)sourceCopy->unk580 == thirdText)
         thirdText = (char*)&sourceCopy->unk590;
     BSString_Set_0d710((BSStr*)&targetCopy->unk38, thirdText, 0);
 
-    const char* fourthText = (const char*)sourceCopy->unk528;
+    const char* fourthText = (const char*)sourceCopy->fourthText;
     if ((const char*)sourceCopy->unk538 == fourthText)
         fourthText = (char*)&sourceCopy->unk548;
     BSString_Set_0d710((BSStr*)&targetCopy->unk48, fourthText, 0);
 
-    char* pathText = (char*)sourceCopy->unk00;
+    char* pathText = (char*)sourceCopy->pathText;
     if ((char*)sourceCopy->unk10 == pathText)
         pathText = (char*)&sourceCopy->unk20;
     {
@@ -308,7 +308,7 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
         } while (p6e8 != p6e8_end);
     }
 
-    uint64_t* categoryCursor = (uint64_t*)sourceCopy->unk888;
+    uint64_t* categoryCursor = (uint64_t*)sourceCopy->categoryCursor;
     if (categoryCursor == (uint64_t*)sourceCopy->unk890)
         categoryCursor = &sourceCopy->unk8A8;
     uint64_t* p888_end = categoryCursor + sourceCopy->unk8A0;
@@ -338,7 +338,7 @@ extern "C" void sub_141279fa0(Struct_141279fa0_a1* target /* src: GUESS (low) */
         } while (categoryCursor != p888_end);
     }
 
-    char* firstEntryCursor = (char*)sourceCopy->unkE98;
+    char* firstEntryCursor = (char*)sourceCopy->firstEntryCursor;
     int64_t diff1 = (char*)sourceCopy->unkEA0 - firstEntryCursor;
     char* pe98_end = firstEntryCursor + 0xe0 * (diff1 / 0xe0);
     if (firstEntryCursor != pe98_end) {

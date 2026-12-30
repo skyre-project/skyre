@@ -39,7 +39,7 @@ namespace {
 // Struct_140d89370_holderAgain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89370_holderAgain {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* holderBase;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89370_holderAgain) == 0x18, "Struct_140d89370_holderAgain layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140d89370_holderBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89370_holderBase {
     unsigned char _pad_0[0x30];
-    long long unk30;                    // 30
+    long long ctxA;                    // 30  src: GUESS (low)
     long long unk38;                    // 38
 };
 static_assert(sizeof(Struct_140d89370_holderBase) == 0x40, "Struct_140d89370_holderBase layout");
@@ -78,16 +78,16 @@ extern "C" void sub_140d89370(GASFnCall* self /* src: GUESS (medium) */) {
                 if (((unsigned int (*)(void*))(*(const GASObjectInterface_vtbl**)&entry->unk20)->GASObjectInterface_02)(&entry->unk20) == 0x1e) {  // class: GUESS (confidence: medium) (read, not recorded)
                     char* ptrSlot = refNode ? (char*)&refNode->unk80 : (char*)0x118;  // src: GUESS (low)
                     Struct_140d89370_holderAgain* holder = (Struct_140d89370_holderAgain*)*(char**)ptrSlot;  // src: GUESS (low)
-                    Struct_140d89370_holderBase* holderBase = (Struct_140d89370_holderBase*)holder->unk10;  // src: GUESS (low)
-                    long long ctxA = holderBase->unk30;  // src: GUESS (low)
+                    Struct_140d89370_holderBase* holderBase = (Struct_140d89370_holderBase*)holder->holderBase;  // src: GUESS (low)
+                    long long ctxA = holderBase->ctxA;  // src: GUESS (low)
                     long long keyBuf[11];  // src: GUESS (low)
                     unsigned int* key = GFxTextFormat_Merge((void*)holderBase->unk38, keyBuf, &entry->unk68);  // src: GUESS (low)
-                    GFxStyledText_SetDefaultTextFormat_45180(holder->unk10, key);
+                    GFxStyledText_SetDefaultTextFormat_45180(holder->holderBase, key);
                     GFxTextFormat_dtor(keyBuf);
                     Struct_140d89370_holderAgain* holderAgain = (Struct_140d89370_holderAgain*)*(char**)ptrSlot;  // src: GUESS (low)
                     char fmtBuf[32];  // src: GUESS (low)
                     Fmt* fmtOut = (Fmt*)GFxTextParagraphFormat_Merge((Fmt*)ctxA, fmtBuf, &entry->unkB0);  // src: GUESS (low)
-                    GFxStyledText_SetDefaultParagraphFormat_450a0(holderAgain->unk10, fmtOut);
+                    GFxStyledText_SetDefaultParagraphFormat_450a0(holderAgain->holderBase, fmtOut);
                     GFxTextParagraphFormat_FreeTabStops(fmtBuf);
                 }
             }

@@ -23,7 +23,7 @@ struct Struct_14055b740_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055b740_self) == 0x30, "Struct_14055b740_self layout");
 }
@@ -37,7 +37,7 @@ extern "C" bool sub_14055b740(Struct_14055b740_self* table /* src: GUESS (medium
     unsigned hash;  // src: GUESS (medium) (hash output of sub_140ce2570)
     BSCRC32_CRC_4Bytes(&hash, hashKey);
     bool found = false;  // src: GUESS (high) (result flag returned to caller)
-    char* buckets = (char*)self->unk28;  // src: GUESS (medium) (bucket array base)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) (bucket array base)
     if (buckets) {
         uint64_t bucketIndex = hash & (self->unk0C - 1);  // src: GUESS (medium) (mask by bucket count - 1)
         Struct_14055b740_node* node = (Struct_14055b740_node*)(buckets + (bucketIndex << 5));  // src: GUESS (medium) (32-byte bucket entries)

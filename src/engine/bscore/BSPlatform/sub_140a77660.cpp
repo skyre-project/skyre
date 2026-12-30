@@ -15,7 +15,7 @@ struct Struct_140a77660_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140a77660_src) == 0x20, "Struct_140a77660_src layout");
@@ -28,7 +28,7 @@ extern "C" unsigned int BSTArray_AppendPointer_2e490(void* self, void* elem);  /
 extern "C" bool BSTArray_BSFixedString_Resize_82620(void* self, unsigned int n);  // 140582620
 
 extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     if (dst->size >= srcCount) {
         // dst already big enough: assign over existing slots, then resize to srcCount
         unsigned copyIdx = 0;  // src: GUESS (medium)
@@ -44,7 +44,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
                 } while (srcCur != srcEnd);
             }
         }
-        BSTArray_BSFixedString_Resize_82620(dst, src->unk18);
+        BSTArray_BSFixedString_Resize_82620(dst, src->count);
         return 1;
     }
     unsigned dstCapacity = dst->capacity;  // src: GUESS (medium)
@@ -59,7 +59,7 @@ extern "C" char sub_140a77660(Struct_140a77660_src* src /* src: GUESS (medium) *
     }
     unsigned dstSize = dst->size;  // src: GUESS (medium)
     unsigned appendIdx = 0;  // src: GUESS (medium)
-    unsigned srcCount2 = src->unk18;  // src: GUESS (medium)
+    unsigned srcCount2 = src->count;  // src: GUESS (medium)
     if (srcCount2) {
         char** srcIt2 = (char**)src->unk08;  // src: GUESS (medium)
         char** srcEnd2 = srcIt2 + srcCount2;  // src: GUESS (medium)

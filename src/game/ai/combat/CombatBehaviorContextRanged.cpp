@@ -58,7 +58,7 @@ namespace {
 // Struct_14055d650_newRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14055d650_newRef {
     unsigned char _pad_0[0xA0];
-    float unkA0;  // A0
+    float fCombatRangedAimVariance;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055d650_newRef) == 0xA4, "Struct_14055d650_newRef layout");
 }
@@ -66,7 +66,7 @@ namespace {
 // Struct_14055d650_itemForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055d650_itemForm {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* itemModel;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055d650_itemForm) == 0x98, "Struct_14055d650_itemForm layout");
 }
@@ -76,11 +76,11 @@ namespace {
 // Struct_14055d650_ctxSettingsAlt: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055d650_ctxSettingsAlt {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleRaw;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* resolvedPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055d650_ctxSettingsAlt) == 0xD8, "Struct_14055d650_ctxSettingsAlt layout");
 }
@@ -126,7 +126,7 @@ namespace {
 // Struct_14055dea0_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055dea0_child {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055dea0_child) == 0x18, "Struct_14055dea0_child layout");
 }
@@ -149,10 +149,10 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
     mainCtx = (Struct_14055d650_mainCtx*)((char**)tlsArray)[g_tls_index];
     Struct_14055d650_ctxSettingsAlt* ctxSettings = (mainCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
     if (ctxSettings->unkC8) {
-        resolvedPtr = (Actor*)ctxSettings->unkD0;
+        resolvedPtr = (Actor*)ctxSettings->resolvedPtr;
         handleRaw = 0;
     } else {
-        handleRaw = ctxSettings->unk28;
+        handleRaw = ctxSettings->handleRaw;
         resolvedPtr = nullptr;
     }
     handleId = handleRaw;
@@ -171,7 +171,7 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         CombatProjectileAimController* allocated = (CombatProjectileAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0xD0, 0, false);  // src: GUESS (medium)
         if (allocated) {
-            SpellItem* itemModel = (SpellItem*)itemForm->unk90;  // src: GUESS (low)
+            SpellItem* itemModel = (SpellItem*)itemForm->itemModel;  // src: GUESS (low)
             BGSProjectile* projectile = (BGSProjectile*)(*(char**)&ammo->data_110.projectile);  // src: GUESS (low)
             Struct_14055d650_ctxSettingsAlt* ctxSettingsAlt = (mainCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
             float maxRange = invItem->GetMaxRange();  // src: GUESS (low)
@@ -189,7 +189,7 @@ volatile int** CombatBehaviorContextRanged::Construct_14055d650(CombatInventoryI
         }
         ((Struct_14055d650_outRef*)(*outRef))->unk10 = (char*)itemForm;
         Struct_14055d650_newRef* newRef = (Struct_14055d650_newRef*)*outRef;  // src: GUESS (low)
-        newRef->unkA0 = fCombatRangedAimVariance;
+        newRef->fCombatRangedAimVariance = fCombatRangedAimVariance;
         ((CombatAimController*)newRef)->Update();
     }
     return outRef;  // src: GUESS (low)
@@ -203,6 +203,6 @@ void CombatBehaviorContextRanged::SaveGame(BGSSaveGameBuffer* stream /* src: GUE
     CombatObject_Save(stream, (VObj*)(*holder));
     Struct_14055dea0_child* child = (Struct_14055dea0_child*)(*holder);  // src: GUESS (medium)
     if (child)
-        child = (Struct_14055dea0_child*)child->unk10;
+        child = (Struct_14055dea0_child*)child->next;
     stream->WriteTag3((unsigned long long)child);
 }

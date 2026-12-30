@@ -16,7 +16,7 @@ namespace {
 // Struct_140ffeb50_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ffeb50_obj {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* ioStream;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ffeb50_obj) == 0x2A0, "Struct_140ffeb50_obj layout");
 }
@@ -24,20 +24,20 @@ typedef int (*StreamFn)(void*, void*, unsigned, int*, int);
 
 extern "C" int sub_140ffeb50(char* buf /* src: GUESS (low) */, Struct_140ffeb50_obj* obj /* src: GUESS (medium) */) {
     // Each read goes through the stream's read slot (+0x10); byte counts are tallied at stream+8.
-    Struct_140ffeb50_ioStream* ioStream = (Struct_140ffeb50_ioStream*)obj->unk298;  // src: GUESS (medium)
+    Struct_140ffeb50_ioStream* ioStream = (Struct_140ffeb50_ioStream*)obj->ioStream;  // src: GUESS (medium)
     int bytesIo = 2;  // src: GUESS (low)
     int read1 = (((StreamFn)ioStream->unk10))(ioStream, buf + 4, 2, &bytesIo, 1);  // src: GUESS (low)
     bytesIo = 2;
     ioStream->unk08 += read1;
-    Struct_140ffeb50_ioStream* stream2 = (Struct_140ffeb50_ioStream*)obj->unk298;  // src: GUESS (medium)
+    Struct_140ffeb50_ioStream* stream2 = (Struct_140ffeb50_ioStream*)obj->ioStream;  // src: GUESS (medium)
     int read2 = (((StreamFn)stream2->unk10))(stream2, buf + 6, 2, &bytesIo, 1);  // src: GUESS (low)
     bytesIo = 2;
     stream2->unk08 += read2;
-    Struct_140ffeb50_ioStream* stream3 = (Struct_140ffeb50_ioStream*)obj->unk298;  // src: GUESS (medium)
+    Struct_140ffeb50_ioStream* stream3 = (Struct_140ffeb50_ioStream*)obj->ioStream;  // src: GUESS (medium)
     int read3 = (((StreamFn)stream3->unk10))(stream3, buf + 8, 2, &bytesIo, 1);  // src: GUESS (low)
     bytesIo = 4;
     stream3->unk08 += read3;
-    Struct_140ffeb50_ioStream* stream4 = (Struct_140ffeb50_ioStream*)obj->unk298;  // src: GUESS (medium)
+    Struct_140ffeb50_ioStream* stream4 = (Struct_140ffeb50_ioStream*)obj->ioStream;  // src: GUESS (medium)
     int result = (((StreamFn)stream4->unk10))(stream4, buf, 4, &bytesIo, 1);  // src: GUESS (low)
     stream4->unk08 += result;
     return result;

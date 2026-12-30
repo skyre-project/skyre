@@ -17,7 +17,7 @@ struct Struct_140e41280_entry {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x28];
-    unsigned long long unk38;  // 38
+    unsigned long long rangeStart;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e41280_entry) == 0x40, "Struct_140e41280_entry layout");
 }
@@ -41,7 +41,7 @@ extern "C" void* sub_140e41280(GFxStyledText* self, Struct_140e41280_out* out /*
     while (count > 0) {
         unsigned long long mid = (count >> 1) + lo;  // src: GUESS (low)
         Struct_140e41280_entry* entry = (Struct_140e41280_entry*)(*(char***)rangeTable)[mid];  // src: GUESS (low)
-        unsigned long long rangeStart = entry->unk38;  // src: GUESS (low)
+        unsigned long long rangeStart = entry->rangeStart;  // src: GUESS (low)
         if ((key >= rangeStart && key < rangeStart + entry->unk08) ||
             (int)rangeStart - (int)key >= 0) {
             count >>= 1;
@@ -52,7 +52,7 @@ extern "C" void* sub_140e41280(GFxStyledText* self, Struct_140e41280_out* out /*
     }
     if (lo < (unsigned long long)self->Paragraphs_Size) {
         Struct_140e41280_entry* entry = (Struct_140e41280_entry*)(*(char***)rangeTable)[lo];  // src: GUESS (low)
-        unsigned long long rangeStart = entry->unk38;  // src: GUESS (low)
+        unsigned long long rangeStart = entry->rangeStart;  // src: GUESS (low)
         if ((key >= rangeStart && key < rangeStart + entry->unk08) ||
             (unsigned)rangeStart == (unsigned)key) {
             P result;  // src: GUESS (low)

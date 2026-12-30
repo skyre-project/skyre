@@ -6,7 +6,7 @@ namespace {
 // Struct_140ea4be0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ea4be0_v3 {
     unsigned char _pad_0[0x48];
-    int unk48;  // 48
+    int flags;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140ea4be0_v3) == 0x50, "Struct_140ea4be0_v3 layout");
@@ -17,6 +17,6 @@ extern "C" int sub_140ea4be0(int handle /* src: GUESS (medium) */, int flags /* 
     Struct_140ea4be0_v3* entry = (Struct_140ea4be0_v3*)FindEntryById(handle, 0);
     if (!entry)
         return 0x8001002D;
-    entry->unk48 = flags;
+    entry->flags = flags;
     return 0;
 }

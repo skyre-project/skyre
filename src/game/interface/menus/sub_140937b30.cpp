@@ -22,7 +22,7 @@ struct Struct_140937b30_src {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* name;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -40,7 +40,7 @@ extern "C" void sub_140937b30(void* unused /* src: GUESS (high) */, Struct_14093
     if (src) {
         dst->unk48 = src->unk30;
         dst->unk50 = src->unk38;
-        char* name = (char*)src->unk18;  // src: GUESS (medium)
+        char* name = (char*)src->name;  // src: GUESS (medium)
         char* text = str_Empty_19;  // src: GUESS (medium) (default string when name is null)
         if (name)
             text = name;

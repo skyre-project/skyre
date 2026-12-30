@@ -24,7 +24,7 @@ namespace {
 // Struct_140a740a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a740a0_ctx {
     unsigned char _pad_0[0x8];
-    Struct_140a740a0_cache* unk08;  // 08
+    Struct_140a740a0_cache* cache;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a740a0_ctx) == 0x10, "Struct_140a740a0_ctx layout");
 }
@@ -73,7 +73,7 @@ extern "C" long long sub_140a740a0(Struct_140a740a0_ctx* ctx /* src: GUESS (low)
     long long facetTmp;  // src: GUESS (low) facet pointer staging
     long long facet;  // src: GUESS (medium) facet found in cache
     unsigned long long catId = sub_1000000000000014c(import_id_codecvt_DDU_Mbstatet_std_2V0locale_2_A);  // src: GUESS (medium) category id from locale::id
-    Struct_140a740a0_cache* cache = ctx->unk08;  // src: GUESS (low) cache table owner
+    Struct_140a740a0_cache* cache = ctx->cache;  // src: GUESS (low) cache table owner
     if (catId >= cache->unk18) {
         facet = 0;
     } else {

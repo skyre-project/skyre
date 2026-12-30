@@ -54,7 +54,7 @@ namespace {
 // Struct_1405152e0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405152e0_cur {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405152e0_cur) == 0x20, "Struct_1405152e0_cur layout");
 }
@@ -255,8 +255,8 @@ extern "C" int sub_1405152e0(Struct_1405137e0* loaderQueue /* src: GUESS (medium
         Struct_1405152e0_cur* cur = (Struct_1405152e0_cur*)head;
         if (cur) {
             do {
-                Opaque_1405152e0_next* next = (Opaque_1405152e0_next*)cur->unk18;
-                cur->unk18 = nullptr;
+                Opaque_1405152e0_next* next = (Opaque_1405152e0_next*)cur->next;
+                cur->next = nullptr;
                 BSResource_ReleaseQueueEntryRef(loaderQueue, cur);
                 cur = (Struct_1405152e0_cur*)next;
             } while (cur);

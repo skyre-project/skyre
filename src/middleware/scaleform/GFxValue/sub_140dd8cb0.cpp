@@ -39,7 +39,7 @@ namespace {
 // Struct_140dd8cb0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8cb0_ctx {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* heapContainer;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd8cb0_ctx) == 0xF8, "Struct_140dd8cb0_ctx layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140dd8cb0_heapContainer: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd8cb0_heapContainer {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* allocObj;  // 520  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd8cb0_heapContainer) == 0x528, "Struct_140dd8cb0_heapContainer layout");
 }
@@ -183,13 +183,13 @@ extern "C" unsigned int sub_140dd8cb0(GFxButtonCharacter* buttonCharacter /* src
                                     arr = (ActionArray*)buttonCharacter->unk110;
                                     Struct_140dd8cb0_item* item = (Struct_140dd8cb0_item*)arr->data[idx].items[j];
                                     if (item->unk18 >= 1 && *(uint8_t*)item->unk10 != 0) {
-                                        Struct_140dd8cb0_heapContainer* heapContainer = (Struct_140dd8cb0_heapContainer*)ctx->unkF0;
-                                        void* allocObj = heapContainer->unk520;
+                                        Struct_140dd8cb0_heapContainer* heapContainer = (Struct_140dd8cb0_heapContainer*)ctx->heapContainer;
+                                        void* allocObj = heapContainer->allocObj;
                                         char* mem = (*(char* (**)(void*, uint64_t, uint64_t))(*(char**)allocObj + 0x50))(allocObj, 0x40, 0);
                                         char* constructed = nullptr;
                                         if (mem) {
                                             arr = (ActionArray*)buttonCharacter->unk110;
-                                            constructed = (char*)GASActionBuffer_ctor(mem, (void**)&ctx->unkF0, arr->data[idx].items[j]);
+                                            constructed = (char*)GASActionBuffer_ctor(mem, (void**)&ctx->heapContainer, arr->data[idx].items[j]);
                                         }
                                         GFxSprite_AddActionBuffer((char*)target, constructed, 4);
                                         if (constructed)

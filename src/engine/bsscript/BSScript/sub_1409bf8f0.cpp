@@ -44,7 +44,7 @@ namespace {
 // Struct_1409bf8f0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bf8f0_prev {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* freeSlot;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bf8f0_prev) == 0x20, "Struct_1409bf8f0_prev layout");
 }
@@ -73,7 +73,7 @@ struct Struct_1409bf8f0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    Struct_1409bf8f0_freeSlot* unk18;   // 18
+    Struct_1409bf8f0_freeSlot* next;   // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bf8f0_freeSlot) == 0x20, "Struct_1409bf8f0_freeSlot layout");
 }
@@ -156,15 +156,15 @@ top:
             freeSlot->unk08 = 0;
             freeSlot->unk10 = 0;
             BSScript_Variable_Assign(&freeSlot->unk08, value);
-            *(unsigned long long*)&freeSlot->unk18 = savedNext;
+            *(unsigned long long*)&freeSlot->next = savedNext;
             bucket->unk18 = freeSlot;
         } else {
             // Occupant belongs to another chain: move it to the free slot and take its place.
-            for (it = (Struct_1409bf8f0_it*)prev->unk18; (char*)it != (char*)bucket; it = (Struct_1409bf8f0_it*)it->unk18)
+            for (it = (Struct_1409bf8f0_it*)prev->freeSlot; (char*)it != (char*)bucket; it = (Struct_1409bf8f0_it*)it->unk18)
                 prev = (Struct_1409bf8f0_prev*)it;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
             _mm_storeu_si128((__m128i*)&freeSlot->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
-            prev->unk18 = (char*)freeSlot;
+            prev->freeSlot = (char*)freeSlot;
             savedHead = (char*)self->sentinel;
             BSFixedString_ctor_b1040(bucket, g.p);
             bucket->unk08 = 0;

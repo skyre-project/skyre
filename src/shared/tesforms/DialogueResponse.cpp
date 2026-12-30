@@ -72,8 +72,8 @@ namespace {
 // field names: those of DialogueResponse at the same offsets
 struct Struct_1405ed270_obj {
     void* text;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short maxLength;               // 08  src: GUESS (low)
+    unsigned short capacity;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char animFaceArchType[0x4];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
@@ -188,7 +188,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
     size_t textLen = strlen(text);  // src: GUESS (medium)
     uint32_t reqSize = (uint32_t)textLen + 1;  // src: GUESS (medium) includes terminator
     char* oldData = (char*)obj->text;  // src: GUESS (medium)
-    uint32_t cap = obj->unk0A;  // src: GUESS (medium)
+    uint32_t cap = obj->capacity;  // src: GUESS (medium)
     char* curData = oldData;  // src: GUESS (medium)
     char* newData = oldData;  // src: GUESS (medium)
     uint16_t maxLen = 0xFFFF;  // src: GUESS (low)
@@ -201,7 +201,7 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
         obj->text = alloc;
         uint32_t newCap32 = alloc ? reqSize : 0;  // src: GUESS (medium)
         uint16_t newCap16 = (newCap32 <= 0xFFFF) ? (uint16_t)newCap32 : 0xFFFF;  // src: GUESS (medium)
-        obj->unk0A = newCap16;
+        obj->capacity = newCap16;
         cap = newCap16;
         if (newCap16 < reqSize)
             reqSize = newCap16;
@@ -229,10 +229,10 @@ void DialogueResponse::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium)
             ((char*)obj->text)[copyLen] = 0;
             if (copyLen <= 0xFFFF)
                 maxLen = copyLen;
-            obj->unk08 = maxLen;
+            obj->maxLength = maxLen;
             newData = (char*)obj->text;
         } else {
-            obj->unk08 = 0;
+            obj->maxLength = 0;
         }
         {
             // frees the old buffer when it was replaced

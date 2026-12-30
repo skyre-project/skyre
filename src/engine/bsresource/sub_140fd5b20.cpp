@@ -7,7 +7,7 @@
 namespace {
 // Struct_140fd5b20_expected: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd5b20_expected {
-    void* unk00;  // 00
+    void* exp;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd5b20_expected) == 0x8, "Struct_140fd5b20_expected layout");
 }
@@ -38,16 +38,16 @@ __forceinline void Release(BSResource__StreamBase* p /* src: GUESS (medium) refc
 }
 extern "C" bool sub_140fd5b20(Struct_140fd4ce0* self, Struct_140fd5b20_expected* newp /* src: GUESS (medium) new pointer value */, Struct_140fd5b20_expected* expected /* src: GUESS (medium) in/out expected pointer */) {
     char* old = (char*)self->unk20;  // src: GUESS (medium) pointer value read before the swap
-    Opaque_140fd5b20_cur* cur = (Opaque_140fd5b20_cur*)_InterlockedCompareExchange64((volatile long long*)&self->unk20, (long long)newp->unk00, (long long)old);  // src: GUESS (medium) value actually found at self+0x20
-    Opaque_140fd5b20_cur* exp = (Opaque_140fd5b20_cur*)expected->unk00;  // src: GUESS (medium) expected pointer snapshot
+    Opaque_140fd5b20_cur* cur = (Opaque_140fd5b20_cur*)_InterlockedCompareExchange64((volatile long long*)&self->unk20, (long long)newp->exp, (long long)old);  // src: GUESS (medium) value actually found at self+0x20
+    Opaque_140fd5b20_cur* exp = (Opaque_140fd5b20_cur*)expected->exp;  // src: GUESS (medium) expected pointer snapshot
     if (cur != exp) {
         // CAS failed: take a ref on the observed value and hand it back to the caller.
         if (cur) AddRef((BSResource__StreamBase*)cur);
-        expected->unk00 = cur;
+        expected->exp = cur;
         if (exp) Release((BSResource__StreamBase*)exp);
     }
-    if ((char*)expected->unk00 == old) {
-        char* nv = (char*)newp->unk00;  // src: GUESS (medium) new value being installed
+    if ((char*)expected->exp == old) {
+        char* nv = (char*)newp->exp;  // src: GUESS (medium) new value being installed
         if (old != nv) {
             if (nv) AddRef((BSResource__StreamBase*)nv);
             if (old) Release((BSResource__StreamBase*)old);

@@ -22,9 +22,9 @@ namespace {
 // Struct_14055b7c0_root: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b7c0_root {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short count;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_14055b7c0_root) == 0x128, "Struct_14055b7c0_root layout");
@@ -48,7 +48,7 @@ namespace {
 // Struct_14055b7c0_subChild: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14055b7c0_subChild {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x30];
     unsigned char unk48[0x24];          // 48
     float unk6C;                        // 6C
@@ -112,7 +112,7 @@ struct MainArray {
 
 extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUESS (low) */, int key /* src: GUESS (low) */,
                                       Struct_14055b7c0_root* root /* src: GUESS (medium) */, float angleSeed /* src: GUESS (low) */) {
-    uint16_t count = root->unk124;  // src: GUESS (medium) child count at +0x124
+    uint16_t count = root->count;  // src: GUESS (medium) child count at +0x124
     MainArray arr;  // src: GUESS (medium) local result array passed to registration
     arr.data = nullptr;
     arr.size = 0;
@@ -127,9 +127,9 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
     NiAVObject_Update((void**)root, &dummy);  // NiAVObject::Update on the root
 
     uint32_t i = 0;  // src: GUESS (medium) loop index over root children
-    if (root->unk124 != 0) {
+    if (root->count != 0) {
         do {
-            void** children = (void**)root->unk118;  // src: GUESS (medium) root child array
+            void** children = (void**)root->children;  // src: GUESS (medium) root child array
             void* child = children[i];  // src: GUESS (medium) current root child
             Struct_14055b7c0_node* node = (Struct_14055b7c0_node*)(*(char* (**)(void*))(*(char**)child + 0x18))(child);  // src: GUESS (medium) child node
             unsigned int idx = atoi((const char*)node->unk10);  // src: GUESS (medium) index parsed from node name
@@ -163,7 +163,7 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
                     }
                     curBase[j].angle = ang;
 
-                    const char* name = (const char*)subChild->unk10;  // src: GUESS (medium) node name string
+                    const char* name = (const char*)subChild->name;  // src: GUESS (medium) node name string
                     float val;  // src: GUESS (low) numeric value parsed from name
                     if (name != nullptr) {
                         val = atoi(name);
@@ -176,7 +176,7 @@ extern "C" unsigned int sub_14055b7c0(Struct_14055b7c0_owner* owner /* src: GUES
                 } while (j < node->unk124);
             }
             ++i;
-        } while (i < root->unk124);
+        } while (i < root->count);
     }
 
     return BSTHashMap_SetAt_5bf40(&owner->unk08, &key, &arr, &root);

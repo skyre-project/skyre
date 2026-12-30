@@ -44,10 +44,10 @@ static_assert(sizeof(Struct_1404340f0_ref) == 0xC, "Struct_1404340f0_ref layout"
 namespace {
 // Struct_1404340f0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404340f0_ctx {
-    void* unk00;  // 00
+    void* resolver;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
-    float unk18;                        // 18
+    float scale;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404340f0_ctx) == 0x20, "Struct_1404340f0_ctx layout");
@@ -59,7 +59,7 @@ struct Struct_1404340f0_owner {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404340f0_owner) == 0x20, "Struct_1404340f0_owner layout");
@@ -71,16 +71,16 @@ extern "C" long long BSFixedString_length(void* self);  // 140eb1380
 extern "C" void* DAT_14219e5e0;
 
 extern "C" long long sub_1404340f0(Struct_1404340f0_owner* owner /* src: GUESS (medium) */, Struct_1404340f0_ctx* ctx /* src: GUESS (medium) */) {
-    unsigned count = owner->unk18;  // src: GUESS (medium)
+    unsigned count = owner->count;  // src: GUESS (medium)
     if (count) {
         char** cur = (char**)owner->unk08;  // src: GUESS (medium)
         char** end = cur + count;  // src: GUESS (medium)
         for (; cur != end; ++cur) {
             Struct_1404340f0_entry* entry = (Struct_1404340f0_entry*)*cur;  // src: GUESS (medium)
             if (entry) {
-                float scale = ctx->unk18;  // src: GUESS (medium)
+                float scale = ctx->scale;  // src: GUESS (medium)
                 char* target = (char*)ctx->unk10;  // src: GUESS (medium)
-                NiAVObject* resolver = (NiAVObject*)ctx->unk00;  // src: GUESS (medium)
+                NiAVObject* resolver = (NiAVObject*)ctx->resolver;  // src: GUESS (medium)
                 BSFaceGenManager* manager = (BSFaceGenManager*)BSFaceGenManager_pInstance;  // src: GUESS (medium)
                 if ((unsigned)BSFixedString_length(&entry->unk38)) {
                     if (resolver) {

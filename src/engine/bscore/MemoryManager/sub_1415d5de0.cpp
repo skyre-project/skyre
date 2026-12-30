@@ -15,10 +15,10 @@ struct Opaque_1415d5de0_resultPtr;
 namespace {
 // Struct_1415d5de0_probeResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d5de0_probeResult {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int outFirst;                          // 00  src: GUESS (low)
+    int outSecond;                          // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int outOptional;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d5de0_probeResult) == 0x10, "Struct_1415d5de0_probeResult layout");
 }
@@ -38,10 +38,10 @@ extern "C" void* sub_1415d5de0(Opaque_1415d5de0_probeSeed* probeSeed /* src: GUE
     if (stbi_parse_png_file(loc, (int)outFirst, (int)outSecond)) {
         Struct_1415d5de0_probeResult* probeResult = (Struct_1415d5de0_probeResult*)loc[0];  // src: GUESS (medium) probe output block
         resultPtr = (Opaque_1415d5de0_resultPtr*)loc[3];
-        *outFirst = probeResult->unk00;
-        *outSecond = probeResult->unk04;
+        *outFirst = probeResult->outFirst;
+        *outSecond = probeResult->outSecond;
         if (outOptional)
-            *outOptional = probeResult->unk0C;
+            *outOptional = probeResult->outOptional;
     } else {
         failedPtr = (Opaque_1415d5de0_failedPtr*)loc[3];
     }

@@ -7,7 +7,7 @@ namespace {
 struct Struct_14148ff60_pending {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    int unk68;                          // 68
+    int count;                          // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148ff60_pending) == 0x6C, "Struct_14148ff60_pending layout");
 }
@@ -32,7 +32,7 @@ extern "C" void sub_14148ff60(Struct_14148fc20* self /* src: GUESS (high) */) {
     char scratch;  // src: GUESS (medium) out-param for sub_14148fc20, value unused
     Struct_14148ff60_pending* pending = (Struct_14148ff60_pending*)*(char**)&self->unk10;  // src: GUESS (medium)
     if (pending) {
-        int count = pending->unk68;  // src: GUESS (medium)
+        int count = pending->count;  // src: GUESS (medium)
         if (count) {
             char* cursor = (char*)&pending->unk30;  // src: GUESS (medium)
             do {

@@ -17,7 +17,7 @@ struct Struct_1414c56a0_freeNode_2 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c56a0_freeNode_2) == 0x18, "Struct_1414c56a0_freeNode_2 layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_1414c56a0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c56a0_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c56a0_home) == 0x18, "Struct_1414c56a0_home layout");
 }
@@ -60,7 +60,7 @@ struct Struct_1414c56a0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_1414c56a0_node* unk10;  // 10
+    Struct_1414c56a0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c56a0_node) == 0x18, "Struct_1414c56a0_node layout");
 }
@@ -115,7 +115,7 @@ extern "C" char sub_1414c56a0(clib::BSTScatterTableBody* self /* src: GUESS (med
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeNode = 0;
@@ -137,14 +137,14 @@ extern "C" char sub_1414c56a0(clib::BSTScatterTableBody* self /* src: GUESS (med
             next = (char*)slot->unk10;
             BSFixedString_ctor_b1040(freeNode, key);
             freeNode->unk08 = *value;
-            freeNode->unk10 = next;
+            freeNode->next = next;
             *(char**)&slot->unk10 = (char*)freeNode;
         } else {
-            for (iter = (Struct_1414c56a0_iter*)home->unk10; (char*)iter != (char*)slot; iter = (Struct_1414c56a0_iter*)iter->unk10)
+            for (iter = (Struct_1414c56a0_iter*)home->freeNode; (char*)iter != (char*)slot; iter = (Struct_1414c56a0_iter*)iter->unk10)
                 home = (Struct_1414c56a0_home*)iter;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)slot));
-            *(unsigned long long*)&freeNode->unk10 = (unsigned long long)slot->unk10;
-            home->unk10 = (char*)freeNode;
+            *(unsigned long long*)&freeNode->next = (unsigned long long)slot->unk10;
+            home->freeNode = (char*)freeNode;
             savedHead = (char*)self->sentinel;
             BSFixedString_ctor_b1040(slot, key);
             slot->unk08 = *value;

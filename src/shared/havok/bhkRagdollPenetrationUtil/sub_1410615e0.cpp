@@ -9,9 +9,9 @@ namespace {
 struct Struct_1410615e0_record {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int capFlags;                          // 0C  src: GUESS (low)
     unsigned long long unk10;           // 10
-    int unk18;                          // 18
+    int elemCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410615e0_record) == 0x20, "Struct_1410615e0_record layout");
@@ -25,7 +25,7 @@ extern "C" void* sub_1410615e0(Struct_1410615e0_record* record /* src: GUESS (me
     unsigned long long end = record->unk10;  // src: GUESS (low) end pointer
     if (end == (unsigned long long)record->unk00)
         record->unk08 = 0;
-    int elemCount = record->unk18;  // src: GUESS (medium) element count, 4 bytes each
+    int elemCount = record->elemCount;  // src: GUESS (medium) element count, 4 bytes each
     hkMemoryRouter* tlsBuf = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium) per-thread buffer
     int allocSize = (4 * elemCount + 0x7f) & 0xffffff80;  // src: GUESS (medium) rounded to 128
     int alignedSize = (allocSize + 0xf) & 0xfffffff0;  // src: GUESS (medium) rounded to 16
@@ -36,13 +36,13 @@ extern "C" void* sub_1410615e0(Struct_1410615e0_record* record /* src: GUESS (me
     else
         *(unsigned long long*)&tlsBuf->stack.cur = end;
     record->unk08 = 0;
-    int capFlags = record->unk0C;  // src: GUESS (low) capacity with ownership bit 0x80000000
+    int capFlags = record->capFlags;  // src: GUESS (low) capacity with ownership bit 0x80000000
     if (capFlags >= 0)
         tlsBuf = (hkMemoryRouter*)((void* (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             hkContainerHeapAllocator_s_alloc,
             record->unk00,
             (capFlags & 0x3fffffff) * 4);
     record->unk00 = 0;
-    record->unk0C = 0x80000000;
+    record->capFlags = 0x80000000;
     return tlsBuf;  // src: GUESS (low)
 }

@@ -12,16 +12,16 @@ struct Struct_140e2dd20_a1 {
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned char _pad_58[0x10];
-    unsigned long long unk68;           // 68
+    unsigned long long count;           // 68  src: GUESS (low)
     unsigned long long unk70;           // 70
     unsigned char _pad_78[0x8];
-    void* unk80;                        // 80
+    void* blocks;                        // 80  src: GUESS (low)
     unsigned long long unk88;           // 88
     unsigned char _pad_90[0x10];
-    void* unkA0;                        // A0
-    unsigned long long unkA8;           // A8
+    void* entryBlocks;                        // A0  src: GUESS (low)
+    unsigned long long numPages;           // A8  src: GUESS (low)
     unsigned char _pad_B0[0x10];
-    void* unkC0;                        // C0
+    void* spanBlocks;                        // C0  src: GUESS (low)
     unsigned long long unkC8;           // C8
     unsigned char _pad_D0[0x18];
     unsigned long long unkE8;  // E8
@@ -68,9 +68,9 @@ extern "C" unsigned int sub_140e2dd20(
     unsigned int end /* src: GUESS (low) */,
     unsigned int previousResult /* src: GUESS (low) */) {
     unsigned int i = startIndex;
-    packerState->unk68 = 0;
+    packerState->count = 0;
     packerState->unk88 = 0;
-    packerState->unkA8 = 0;
+    packerState->numPages = 0;
     packerState->unkC8 = 0;
     packerState->unkE8 = 0;
 
@@ -88,17 +88,17 @@ extern "C" unsigned int sub_140e2dd20(
 
                 if (w != 0 && h != 0 && w <= packerState->unk50 && h <= packerState->unk54) {
                     uint64_t wh = ((uint64_t)h << 32) | (uint64_t)w;
-                    uint64_t cnt = packerState->unk68;
+                    uint64_t cnt = packerState->count;
                     uint64_t blk = cnt >> 8;
                     if (blk >= packerState->unk70) {
-                        GArrayPagedBase_GRectPacker_RectType_allocatePage(&packerState->unk68, blk);
+                        GArrayPagedBase_GRectPacker_RectType_allocatePage(&packerState->count, blk);
                     }
-                    uint64_t cur = packerState->unk68;
-                    PackedEntry** blocks = (PackedEntry**)packerState->unk80;
+                    uint64_t cur = packerState->count;
+                    PackedEntry** blocks = (PackedEntry**)packerState->blocks;
                     PackedEntry* dst = &blocks[blk][(uint8_t)cur];
                     *(uint64_t*)&dst->x = wh;
                     dst->idx = i;
-                    ++packerState->unk68;
+                    ++packerState->count;
                 } else {
                     Struct_140e2ce70* arr = (Struct_140e2ce70*)&packerState->unkE8;
                     uint64_t cnt = arr->unk00;
@@ -118,18 +118,18 @@ extern "C" unsigned int sub_140e2dd20(
 
     GRectPacker_Pack(&packerState->unk50);
 
-    uint64_t numPages = packerState->unkA8;
+    uint64_t numPages = packerState->numPages;
     unsigned int pageIdx = 0;
     if (numPages != 0) {
         uint64_t p = 0;
         do {
-            PageSpan** spanBlocks = (PageSpan**)packerState->unkC0;
+            PageSpan** spanBlocks = (PageSpan**)packerState->spanBlocks;
             PageSpan* span = &spanBlocks[p >> 4][p & 0xF];
             unsigned int j = 0;
             if (span->count != 0) {
                 do {
                     unsigned int entryIdx = span->start + j;
-                    PackedEntry** entryBlocks = (PackedEntry**)packerState->unkA0;
+                    PackedEntry** entryBlocks = (PackedEntry**)packerState->entryBlocks;
                     PackedEntry* e = &entryBlocks[entryIdx >> 8][(uint8_t)entryIdx];
                     Item30* item = &(*records)[e->idx];
 
@@ -154,7 +154,7 @@ extern "C" unsigned int sub_140e2dd20(
                     item->maxY = newMaxY;
                 } while (j < span->count);
             }
-            numPages = packerState->unkA8;
+            numPages = packerState->numPages;
             ++pageIdx;
             p = pageIdx;
         } while (p < numPages);

@@ -35,11 +35,11 @@ namespace {
 // Struct_140e17a90_e14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17a90_e14 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long freeIndex;                    // 10  src: GUESS (low)
+    long long slotIndex;                    // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int bindingType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     long long unk30;  // 30
 };
@@ -54,9 +54,9 @@ struct Struct_140e17a90_e19 {
     long long unk18;                    // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int bindingType;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long bindingResource;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e17a90_e19) == 0x38, "Struct_140e17a90_e19 layout");
 }
@@ -119,11 +119,11 @@ LABEL_6:
     unk10 = ((Struct_140e17a90_tab_el*)tab)[slotIndex].unk10;
     e14 = (Struct_140e17a90_e14*)&((Struct_140e17a90_tab_el*)tab)[slotIndex];
     if (unk10 == -2) {
-        e14->unk10 = -1;
+        e14->freeIndex = -1;
         e14->unk20 = *(int*)sourceEntry->unk00;
         result = (Struct_140e17a90_result*)sourceEntry->unk08;
         unk00 = result->unk00;
-        e14->unk28 = unk00;
+        e14->bindingType = unk00;
         unk08 = result->unk08;
         e14->unk30 = unk08;
         if (!unk00 && unk08)
@@ -134,30 +134,30 @@ LABEL_6:
             freeIndex = curTab->unk08 & (freeIndex + 1);
         } while (((Struct_140e17a90_tab_el*)curTab)[freeIndex].unk10 != -2);
         e19 = (Struct_140e17a90_e19*)&((Struct_140e17a90_tab_el*)curTab)[freeIndex];
-        unk18 = e14->unk18;
+        unk18 = e14->slotIndex;
         if (unk18 == slotIndex) {
             e19->unk10 = unk10;
-            e19->unk18 = e14->unk18;
+            e19->unk18 = e14->slotIndex;
             e19->unk20 = e14->unk20;
-            unk28 = e14->unk28;
-            e19->unk28 = unk28;
+            unk28 = e14->bindingType;
+            e19->bindingType = unk28;
             unk30 = e14->unk30;
-            e19->unk30 = unk30;
+            e19->bindingResource = unk30;
             if (!unk28 && unk30)
                 GFxResource_AddRef_077d0((void*)unk30);
             result = (Struct_140e17a90_result*)GHashNode_assign_18470(&e14->unk20, sourceEntry, unk10, heapAddr);
-            e14->unk10 = freeIndex;
+            e14->freeIndex = freeIndex;
         } else {
             chainLink = &((long long*)curTab)[(5 * unk18 + 2)];
             for (i = *chainLink; *chainLink != slotIndex; i = *chainLink)
                 chainLink = &((long long*)curTab)[(5 * i + 2)];
             e19->unk10 = unk10;
-            e19->unk18 = e14->unk18;
+            e19->unk18 = e14->slotIndex;
             e19->unk20 = e14->unk20;
-            bindingType = e14->unk28;
-            e19->unk28 = bindingType;
+            bindingType = e14->bindingType;
+            e19->bindingType = bindingType;
             bindingResource = e14->unk30;
-            e19->unk30 = bindingResource;
+            e19->bindingResource = bindingResource;
             if (!bindingType && bindingResource)
                 GFxResource_AddRef_077d0((void*)bindingResource);
             *chainLink = freeIndex;
@@ -168,17 +168,17 @@ LABEL_6:
                 if (newResource)
                     GFxResource_AddRef_077d0((void*)newResource);
             }
-            if (!e14->unk28) {
+            if (!e14->bindingType) {
                 heldResource = e14->unk30;
                 if (heldResource)
                     GFxResource_Release_07fb0((void**)heldResource);
             }
-            e14->unk28 = sourceValue->unk00;
+            e14->bindingType = sourceValue->unk00;
             result = (Struct_140e17a90_result*)sourceValue->unk08;
             e14->unk30 = (long long)result;
-            e14->unk10 = -1;
+            e14->freeIndex = -1;
         }
     }
-    e14->unk18 = slotIndex;
+    e14->slotIndex = slotIndex;
     return (long long)result;
 }

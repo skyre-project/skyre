@@ -84,8 +84,8 @@ struct Struct_140d53280_v18 {
     long long unk00;                    // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* rootSprite;                        // 10  src: GUESS (low)
+    void* priorHandle;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x28];
     long long unk48;  // 48
     unsigned char _pad_50[0x18];
@@ -179,7 +179,7 @@ L17:
                 void* unk18 = n->unk18;
                 if (unk18)
                     GRefCountNTSImpl_Release(unk18);
-                unk25A8->unk18 = 0;
+                unk25A8->priorHandle = 0;
                 unk25A8->unk68 = 0;
             }
             Struct_140d53280_v18* unk2578 = (Struct_140d53280_v18*)self->unk2578;
@@ -214,15 +214,15 @@ L17:
             unk25A8->unk08 = 4;
             if (rootSprite)
                 ++rootSprite->unk08;
-            void* unk10 = unk25A8->unk10;
+            void* unk10 = unk25A8->rootSprite;
             if (unk10)
                 GRefCountNTSImpl_Release(unk10);
-            unk25A8->unk10 = rootSprite;
-            void* priorHandle = unk25A8->unk18;
+            unk25A8->rootSprite = rootSprite;
+            void* priorHandle = unk25A8->priorHandle;
             if (priorHandle)
                 GRefCountNTSImpl_Release(priorHandle);
             result = (long long)GASStageCtorFunction_NotifyOnResize_b1060;
-            unk25A8->unk18 = 0;
+            unk25A8->priorHandle = 0;
             unk25A8->unk48 = (long long)GASStageCtorFunction_NotifyOnResize_b1060;
         }
     }

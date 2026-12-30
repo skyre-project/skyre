@@ -10,8 +10,8 @@ namespace {
 // Struct_140fca5c0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fca5c0_entryObj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* ownerPtr;                        // 20  src: GUESS (low)
+    void* refHandle;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fca5c0_entryObj) == 0x30, "Struct_140fca5c0_entryObj layout");
 }
@@ -71,10 +71,10 @@ extern "C" void sub_140fca5c0(Struct_140fca5c0_base* self /* src: GUESS (medium)
                 Struct_140fca5c0_entryObj* entryObj = (Struct_140fca5c0_entryObj*)entries->unk00;  // src: GUESS (medium)
                 if (entryObj) {
                     // release the refcounted handle held by the entry
-                    NiRefObject* refHandle = (NiRefObject*)entryObj->unk28;  // src: GUESS (medium)
+                    NiRefObject* refHandle = (NiRefObject*)entryObj->refHandle;  // src: GUESS (medium)
                     if (refHandle && _InterlockedExchangeAdd((volatile long*)&refHandle->_refCount, -1) == 1)
                         refHandle->DeleteThis();
-                    Struct_140fca5c0_ownerPtr* ownerPtr = (Struct_140fca5c0_ownerPtr*)entryObj->unk20;  // src: GUESS (medium)
+                    Struct_140fca5c0_ownerPtr* ownerPtr = (Struct_140fca5c0_ownerPtr*)entryObj->ownerPtr;  // src: GUESS (medium)
                     if (ownerPtr) {
                         long cur = ownerPtr->unk10;  // src: GUESS (low)
                         long prev;  // src: GUESS (low)

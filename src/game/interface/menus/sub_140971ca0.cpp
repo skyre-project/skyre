@@ -12,7 +12,7 @@ namespace {
 // Struct_140971ca0_slot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140971ca0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* nameObj;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x68];
 };
 static_assert(sizeof(Struct_140971ca0_slot) == 0x78, "Struct_140971ca0_slot layout");
@@ -85,7 +85,7 @@ extern "C" void sub_140971ca0(char useSecondSlot /* src: GUESS (medium) */) {
                 bool flagB = sub_14021cb60(obj, slotIndex);  // src: GUESS (low) slot flag
                 if (((char*)slot - 8) != 0 && *(long long*)slot != 0 &&
                     *(unsigned char*)((long long)TESActorBase_GetSex((TESNPC*)dataHandle) + *(long long*)slot + 0x42) > 1) {
-                    TESModel* nameObj = (TESModel*)slot->unk08;  // src: GUESS (medium) object whose vfunc 0x20 gives the name
+                    TESModel* nameObj = (TESModel*)slot->nameObj;  // src: GUESS (medium) object whose vfunc 0x20 gives the name
                     const char* name = nameObj->GetModel();  // src: GUESS (medium) resolved file name
                     u64 nameLen = -1;  // src: GUESS (high) strlen result
                     do

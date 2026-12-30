@@ -13,14 +13,14 @@ struct Struct_14112d130_assembler {
     unsigned char unk50[0xC];           // 50  // passed by address to sub_14112e7b0
     float unk5C;                        // 5C  // scale of a cell size
     unsigned char _pad_60[0x18];
-    float unk78;  // 78  // largest cell size
+    float best;  // 78  // largest cell size  src: GUESS (low)
     unsigned char _pad_7C[0x4];
     float unk80[3];  // 80  // cell size per axis
 };
 static_assert(offsetof(Struct_14112d130_assembler, unk34) == 0x34, "unk34");
 static_assert(offsetof(Struct_14112d130_assembler, unk50) == 0x50, "unk50");
 static_assert(offsetof(Struct_14112d130_assembler, unk5C) == 0x5C, "unk5C");
-static_assert(offsetof(Struct_14112d130_assembler, unk78) == 0x78, "unk78");
+static_assert(offsetof(Struct_14112d130_assembler, best) == 0x78, "unk78");
 static_assert(sizeof(Struct_14112d130_assembler) == 0x8C, "Struct_14112d130_assembler layout");
 
 // a tree node; src: SHAPE (unk<offset>)
@@ -46,10 +46,10 @@ static_assert(sizeof(Struct_14112d130_node) == 0x90, "Struct_14112d130_node layo
 struct Struct_14112d130_state {
     int unk00;                          // 00  // level
     int unk04;                          // 04
-    int unk08;                          // 08  // depth
+    int depth;                          // 08  // depth  src: GUESS (low)
     unsigned char _pad_C[0x54];
 };
-static_assert(offsetof(Struct_14112d130_state, unk08) == 0x8, "unk08");
+static_assert(offsetof(Struct_14112d130_state, depth) == 0x8, "unk08");
 static_assert(sizeof(Struct_14112d130_state) == 0x60, "Struct_14112d130_state layout");
 }
 
@@ -62,11 +62,11 @@ extern "C" float DAT_141820e24;  // 0.9
 
 extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (high) */, Struct_14112d130_node* node /* src: GUESS (high) */,
                              Struct_14112d130_state* parent /* src: GUESS (medium) */, Struct_14112d130_state* state /* src: GUESS (high) */) {
-    const int depth = state->unk08;
+    const int depth = state->depth;
 
     if (node->unk08) {
         const int levelCells = 1 << depth;
-        float best = self->unk78;
+        float best = self->best;
         for (long long axis = 0; axis < 3; ++axis) {
             if (!node->unk3D)
                 node->unk3F[axis] = 1;
@@ -109,7 +109,7 @@ extern "C" int sub_14112d130(Struct_14112d130_assembler* self /* src: GUESS (hig
         Struct_14112d130_state childState;
         hkpMoppAssemblerNodeInfo_ctor(&childState, state, child, self->unk50);
         results[i] = sub_14112d130(self, child, state, &childState);
-        minChildDepth = minChildDepth < childState.unk08 ? minChildDepth : childState.unk08;
+        minChildDepth = minChildDepth < childState.depth ? minChildDepth : childState.depth;
     }
 
     int limit = depth + 2 < minChildDepth + 2 ? depth + 2 : minChildDepth + 2;

@@ -25,7 +25,7 @@ struct Struct_140c07d00_e {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     int unk10;                          // 10
-    int unk14;                          // 14
+    int capacity;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c07d00_e) == 0x18, "Struct_140c07d00_e layout");
 }
@@ -51,14 +51,14 @@ extern "C" void* sub_140c07d00(hkReferencedObject* sweep /* src: GUESS (high) */
         size_t off = 0;
         do {
             Struct_140c07d00_e* e = (Struct_140c07d00_e*)((char*)self_->markers + off);
-            int cap = e->unk14;
+            int cap = e->capacity;
             e->unk10 = 0;
             if (cap >= 0)
                 heap_free(e->unk08, 2 * ((unsigned int)cap & 0x3FFFFFFFu));
             ++i;
             e->unk08 = 0;
             off += 0x18;
-            e->unk14 = 0x80000000;
+            e->capacity = 0x80000000;
         } while (i < self_->numMarkers);
     }
     hkp3AxisSweep__hkpBpMarker* base = self_->markers;

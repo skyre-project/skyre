@@ -19,7 +19,7 @@ struct Struct_14072b890_target {
     unsigned char _pad_0[0x2D4];
     float unk2D4;  // 2D4
     unsigned char _pad_2D8[0x20];
-    unsigned int unk2F8;  // 2F8
+    unsigned int counter;  // 2F8  src: GUESS (low)
     unsigned char _pad_2FC[0x36];
     char unk332;  // 332
     unsigned char _pad_333[0x5];
@@ -31,7 +31,7 @@ extern "C" PlayerCharacter* DAT_143230778;
 extern "C" void* sub_14072b890(Struct_14072b890_owner* owner /* src: GUESS (low) */, Actor* context /* src: GUESS (low) */, float deltaTime /* src: GUESS (medium) */) {
     Struct_14072b890_target* target = (Struct_14072b890_target*)owner->unk08;  // src: GUESS (medium) (owner+0x8 holds the target object)
     if (target) {
-        if (target->unk2F8) {
+        if (target->counter) {
             // Skip when context flags 0x1C0000 are set or target+0x332 is nonzero.
             if (!(context->actorState1.lifeState & 0x1C0000) && !target->unk332) {
                 // Tick the recovery timer down by the frame delta.
@@ -42,8 +42,8 @@ extern "C" void* sub_14072b890(Struct_14072b890_owner* owner /* src: GUESS (low)
                     Struct_14072b890_target* cur = (Struct_14072b890_target*)owner->unk08;  // src: GUESS (medium) (re-read target after timer expiry)
                     if (cur) {
                         if (!cur->unk332) {
-                            unsigned prevCounter = cur->unk2F8;  // src: GUESS (medium) (counter cleared below)
-                            cur->unk2F8 = 0;
+                            unsigned prevCounter = cur->counter;  // src: GUESS (medium) (counter cleared below)
+                            cur->counter = 0;
                             if (prevCounter > 1)
                                 context->Kill((Actor*)g_pPlayer, 0.0f, 1, 0);
                             target = (Struct_14072b890_target*)owner->unk08;

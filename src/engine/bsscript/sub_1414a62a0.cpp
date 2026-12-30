@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_1414a62a0_getter) == 0x18, "Struct_1414a62a0_getter 
 namespace {
 // Struct_1414a62a0_arpProperty: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a62a0_arpProperty {
-    void* unk00;  // 00
+    void* prop;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a62a0_arpProperty) == 0x8, "Struct_1414a62a0_arpProperty layout");
 }
@@ -172,13 +172,13 @@ extern "C" unsigned char sub_1414a62a0(BSScript__CompiledScriptLoader* self, voi
         if (blk) *blk++ = mm;
         if (blk) propCopy = (BSScript__UnlinkedTypes__Property*)BSScript_UnlinkedTypes_Property_ctor(blk);
     }
-    arpProperty->unk00 = propCopy;
+    arpProperty->prop = propCopy;
     BSScript_UnlinkedTypes_Property_Swap(propCopy, &prop);
     return ok;
 LOG:
     BSScript_ErrorLogger_PostError_99f20(self->errorHandler, *StoreName(self->scriptStore), msg, 3);
 FAIL:
     ok = 0;
-    arpProperty->unk00 = 0;
+    arpProperty->prop = 0;
     return ok;
 }

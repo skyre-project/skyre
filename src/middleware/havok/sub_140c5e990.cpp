@@ -64,7 +64,7 @@ namespace {
 // Struct_140c5e990_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c5e990_v9 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* arrayDict;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5e990_v9) == 0x10, "Struct_140c5e990_v9 layout");
 }
@@ -112,20 +112,20 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
     else
         classRef = 0;
     arrayDict = (Struct_140c5e990_v13*)hkDataArrayDict_create(self->world, memberInfo->unk18, classRef, memberInfo->unk1C, 0);
-    memberSlot->unk08 = arrayDict;
+    memberSlot->arrayDict = arrayDict;
     ++arrayDict->unk0C;
-    (*(void (**)(void*, int))(*(char**)memberSlot->unk08 + 0x20))(memberSlot->unk08, arraySize);
+    (*(void (**)(void*, int))(*(char**)memberSlot->arrayDict + 0x20))(memberSlot->arrayDict, arraySize);
     if ((memberInfo->unk20 != 0 || memberInfo->unk18 == 9) && arraySize > 0) {
         do {
             unk18 = memberInfo->unk18;
             if ((unsigned)(unk18 - 1) <= 1) {
-                char* o = (char*)memberSlot->unk08;
+                char* o = (char*)memberSlot->arrayDict;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0xa0))(o, index, *(void**)memberInfo->unk20);
             } else if (unk18 == 3) {
-                char* o = (char*)memberSlot->unk08;
+                char* o = (char*)memberSlot->arrayDict;
                 (*(void (**)(void*, int, float))(*(char**)o + 0x70))(o, index, *(float*)memberInfo->unk20);
             } else if ((unsigned)(unk18 - 4) <= 3) {
-                char* o = (char*)memberSlot->unk08;
+                char* o = (char*)memberSlot->arrayDict;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0x50))(o, index, memberInfo->unk20);
             } else if (unk18 == 9) {
                 hkDataClass_ctor((char*)&tempClass, classRef);
@@ -133,11 +133,11 @@ extern "C" int sub_140c5e990(StructArrayImplementation* self, Struct_140c5e990_a
                 memberClass = (*(char* (**)(char*, void*))(*(char**)q + 0x20))(q, &tempClass);
                 hkRefPtr_ctor((char*)&memberArray, memberClass);
                 ((void (*)(void*))hkDataClass_dtor)(&tempClass);
-                char* o = (char*)memberSlot->unk08;
+                char* o = (char*)memberSlot->arrayDict;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0xb0))(o, index, memberArray);
                 hkRefPtr_Release((char*)&memberArray);
             } else if (unk18 == 0xA) {
-                char* o = (char*)memberSlot->unk08;
+                char* o = (char*)memberSlot->arrayDict;
                 (*(void (**)(void*, int, void*))(*(char**)o + 0x60))(o, index, memberInfo->unk20);
             }
             ++index;

@@ -14,7 +14,7 @@ struct Struct_140d75b00_rbx {
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140d75b00_rbx) == 0x30, "Struct_140d75b00_rbx layout");
@@ -65,7 +65,7 @@ extern "C" void* sub_140d75b00(void* self, int initialCount /* src: GUESS (mediu
     rbx->unk00 = GSemaphoreWaitableIncrement_vftable;
     rbx->unk20 = self;
     rbx->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
-    rbx->unk28 = initialCount;
+    rbx->count = initialCount;
     GWaitable_AddWaitHandler(self, (void*)sub_140d75f10, rbx);
     return rbx;
 }

@@ -10,7 +10,7 @@ struct Struct_14159f8a0_out_str {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long capacity;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159f8a0_out_str) == 0x20, "Struct_14159f8a0_out_str layout");
 }
@@ -97,7 +97,7 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
     } while (extra[check_len] != 0);
 
     if (check_len != 0) {
-        size_t cap = txt->unk18;  // src: GUESS (medium) (string capacity field)
+        size_t cap = txt->capacity;  // src: GUESS (medium) (string capacity field)
         size_t cur = txt->unk10;  // src: GUESS (medium) (string size field)
         if (cap - cur >= 3) {
             txt->unk10 = cur + 3;
@@ -115,7 +115,7 @@ extern "C" bool sub_14159f8a0(Struct_14159f8a0_out_str* txt /* name src: FO4_PDB
             ++extra_len;
         } while (extra[extra_len] != 0);
 
-        size_t cap2 = txt->unk18;  // src: GUESS (medium) (string capacity field)
+        size_t cap2 = txt->capacity;  // src: GUESS (medium) (string capacity field)
         size_t cur2 = txt->unk10;  // src: GUESS (medium) (string size field)
         if (extra_len <= cap2 - cur2) {
             txt->unk10 = cur2 + extra_len;

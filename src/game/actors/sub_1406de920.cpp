@@ -32,9 +32,9 @@ namespace {
 struct Struct_1406de920_equipState {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* equipSlot;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* restoredItem;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406de920_equipState) == 0x28, "Struct_1406de920_equipState layout");
 }
@@ -81,9 +81,9 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
     if (equipSlot != 0) {
         unsigned int weaponStateBefore = actor->actorState2.weaponState;
         isHanded = sub_1406de4c0(ctx, actor, item, equipSlot);
-        if (isHanded == 0 || (slotToEquip = (BGSEquipSlot*)equipState->unk10, slotToEquip == 0)) {
-            if ((*(unsigned char*)&equipSlot->flags & 1) != 0 || ((int)equipSlot->parentSlots.size == 0 || ((slotToEquip = (BGSEquipSlot*)equipState->unk10) == 0))) {
-                equipState->unk10 = equipSlot;
+        if (isHanded == 0 || (slotToEquip = (BGSEquipSlot*)equipState->equipSlot, slotToEquip == 0)) {
+            if ((*(unsigned char*)&equipSlot->flags & 1) != 0 || ((int)equipSlot->parentSlots.size == 0 || ((slotToEquip = (BGSEquipSlot*)equipState->equipSlot) == 0))) {
+                equipState->equipSlot = equipSlot;
                 slotToEquip = equipSlot;
             }
         }
@@ -92,7 +92,7 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
         if (lVar5b != 0) {
             TESBoundObject* leftItem = (TESBoundObject*)AIProcess_GetEquippedLeftHand(lVar5b);
             TESBoundObject* rightItem = (TESBoundObject*)AIProcess_GetEquippedRightHand(lVar5b);
-            restoredItem = (long long)equipState->unk20;
+            restoredItem = (long long)equipState->restoredItem;
             ((Struct_1406de920_ret*)(moduleTls()))->unk680 = (char*)slotToEquip;  // retail: the slot being equipped, read by sub_1406df300
             ActorEquipManager_UnequipSlot(ctx, actor, slotToEquip, restoredItem);
             AIProcess_SetEquippedItem(lVar5b, item, slotToEquip);
@@ -133,18 +133,18 @@ extern "C" void sub_1406de920(Struct_1406de5c0* ctx /* src: GUESS (low) */, Acto
 LAB_1406deb73:
     if (actor != 0) {
         if (equipState->unk00 != nullptr && *(long long*)((long long*)equipState->unk00 + 1) == 0) equipState->unk00 = 0;
-        if ((char)(long long*)equipState->unk20 == 0)
+        if ((char)(long long*)equipState->restoredItem == 0)
             actor->EquipObject(item, (Struct_1406de920*)equipState);
         else
             Actor_QueueEquipObject(actor, (char*)item, equipState);
-        if (item->formType == FormType::kScroll && equipState->unk10 != nullptr) {
+        if (item->formType == FormType::kScroll && equipState->equipSlot != nullptr) {
             BGSEquipSlot* handSlot = (BGSEquipSlot*)BGSEquipSlot_GetLeftHandSlot();  // src: GUESS (confidence: medium) (read off the code: handSlot -> BGSEquipSlot)
-            char cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, handSlot);
+            char cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->equipSlot, handSlot);
             u64 sel;
             bool skip = false;
             if (cVar2b == 0) {
                 handSlot = (BGSEquipSlot*)BGSEquipSlot_GetRightHandSlot();
-                cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->unk10, handSlot);
+                cVar2b = BGSEquipSlot_CheckForSlotConflict(equipState->equipSlot, handSlot);
                 if (cVar2b == 0) skip = true;
                 sel = 1;
             } else {

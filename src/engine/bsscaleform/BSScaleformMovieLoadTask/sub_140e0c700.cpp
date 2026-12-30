@@ -44,7 +44,7 @@ namespace {
 struct Struct_140e0c700_slot {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int aux;                          // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0c700_slot) == 0x10, "Struct_140e0c700_slot layout");
 }
@@ -62,9 +62,9 @@ static_assert(sizeof(Struct_140e0c700_importNode) == 0x10, "Struct_140e0c700_imp
 namespace {
 // Struct_140e0c700_imports: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0c700_imports {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long impData;           // 00  src: GUESS (low)
+    unsigned long long impCount;           // 08  src: GUESS (low)
+    unsigned long long impCapacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0c700_imports) == 0x18, "Struct_140e0c700_imports layout");
 }
@@ -203,7 +203,7 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
             Struct_140e0c700_slot* slot = (Struct_140e0c700_slot*)&((u64(*)[2])recData)[newCount - 1];  // src: GUESS (medium) new entry slot
             GString_ctor_fc640(slot, &nameStr);
             slot->unk08 = pending.id;
-            slot->unk0C = pending.aux;
+            slot->aux = pending.aux;
             ReleaseStr(nameStr);
             if (lookup.flag == 0 && lookup.ptr)
                 GFxResource_Release_07fb0((void*)lookup.ptr);
@@ -227,8 +227,8 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     importNode->unk08 = ((Struct_140e0c700_importRec*)importRec)->unk24;
 
     Struct_140e0c700_imports* imports = (Struct_140e0c700_imports*)&loader->unk3D0;  // src: GUESS (medium) loader's import-node array
-    unsigned long long impCount = imports->unk08;  // src: GUESS (medium) nodes before append
-    unsigned long long impCap = imports->unk10;  // src: GUESS (medium) array capacity
+    unsigned long long impCount = imports->impCount;  // src: GUESS (medium) nodes before append
+    unsigned long long impCap = imports->impCapacity;  // src: GUESS (medium) array capacity
     u64 impCount1 = impCount + 1;  // src: GUESS (medium) nodes after append
     unsigned long long impNewCap;  // src: GUESS (medium) capacity to grow to
     bool impGrow;  // src: GUESS (medium) whether the node array must grow
@@ -241,8 +241,8 @@ extern "C" void sub_140e0c700(Struct_140df8650* loader /* src: GUESS (medium) */
     }
     if (impGrow)
         GArrayDataBase_unsigned_char_Reserve_2d810(imports, imports, impNewCap);
-    unsigned long long* impData = (unsigned long long*)imports->unk00;  // src: GUESS (medium) node array base
-    imports->unk08 = impCount1;
+    unsigned long long* impData = (unsigned long long*)imports->impData;  // src: GUESS (medium) node array base
+    imports->impCount = impCount1;
     impData[impCount1 - 1] = (unsigned long long)importNode;
     ReleaseStr(sourceUrl);
 }

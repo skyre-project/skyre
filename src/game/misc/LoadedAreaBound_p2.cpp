@@ -68,7 +68,7 @@ struct Struct_140400180_e {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
-    Struct_140400180_e* unk10;  // 10
+    Struct_140400180_e* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140400180_e) == 0x18, "Struct_140400180_e layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140400180_col: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140400180_col {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int layer;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140400180_col) == 0x30, "Struct_140400180_col layout");
 }
@@ -106,7 +106,7 @@ struct Struct_140400180_phantom {
     void* unk00;  // 00
     unsigned char _pad_8[0x108];
     void* unk110;                       // 110
-    int unk118;                         // 118
+    int count;                         // 118  src: GUESS (low)
     unsigned char _pad_11C[0x4];
 };
 static_assert(sizeof(Struct_140400180_phantom) == 0x120, "Struct_140400180_phantom layout");
@@ -228,9 +228,9 @@ __forceinline void ClearTable(Table* t) {
         if (n) {
             do {
                 --n;
-                if (((Struct_140400180_e*)e)->unk10) {
+                if (((Struct_140400180_e*)e)->next) {
                     EmptyFunction_03550(e, (char*)&((Struct_140400180_e*)e)->unk08);
-                    ((Struct_140400180_e*)e)->unk10 = nullptr;
+                    ((Struct_140400180_e*)e)->next = nullptr;
                 }
                 e += 0x18;
             } while (n);
@@ -321,12 +321,12 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             slotActive = 1;
         Struct_140400180_phantom* phantom = (Struct_140400180_phantom*)((Struct_140400180_i*)(((char**)(&this->boundaryPhantoms))[(unsigned long long)i]))->unk10;
         ((hkpPhantom*)phantom)->ensureDeterministicOrder();
-        long long count = phantom->unk118;
+        long long count = phantom->count;
         if (!count)
             continue;
 
         LocalArray chars((int)count);
-        LocalArray bodies(phantom->unk118);
+        LocalArray bodies(phantom->count);
         for (long long k = 0; k < count; ++k) {
             Struct_140400180_cd* cd = (Struct_140400180_cd*)((char**)phantom->unk110)[k];
             unsigned char kind = cd->unk28;
@@ -345,7 +345,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             if (!slotActive)
                 continue;
             Struct_140400180_col* col = (Struct_140400180_col*)((char*)chars.data[k] + 0x20);
-            unsigned layer = col->unk2C;
+            unsigned layer = col->layer;
             TESForm* ref = TESHavokUtilities_FindCollidableRef((char*)col);
             if ((layer & 0x7f) != 0x1e || !ref)
                 continue;
@@ -405,14 +405,14 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 char* ents = (char*)this->contactBodyEntries;
                 if (ents) {
                     Struct_140400180_e* e = (Struct_140400180_e*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)(h & (this->contactBodyCapacity - 1))];
-                    if (e->unk10) {
+                    if (e->next) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {
                                 if (e->unk08 & mask)
                                     skipImpulse = true;
                                 break;
                             }
-                            e = e->unk10;
+                            e = e->next;
                             if ((char*)e == (char*)this->contactBodySentinel)
                                 break;
                         }
@@ -435,13 +435,13 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
                 char* lents = local.t.entries;
                 if (lents) {
                     Struct_140400180_e* e = &((Struct_140400180_e*)lents)[(unsigned long long)(hashKey & (local.t.capacity - 1))];
-                    if (e->unk10) {
+                    if (e->next) {
                         for (;;) {
                             if (*(char**)e == (char*)rb) {
                                 value = e->unk08 | mask;
                                 break;
                             }
-                            e = e->unk10;
+                            e = e->next;
                             if ((char*)e == local.t.sentinel)
                                 break;
                         }
@@ -462,7 +462,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
         if (ents) {
             end = (char*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)local.t.capacity];
             e = (Struct_140400180_e*)ents;
-            while ((char*)e < end && !e->unk10)
+            while ((char*)e < end && !e->next)
                 ++e;
         }
         char* stop = ents ? (char*)&((Struct_LoadedAreaBound_unk70_el*)ents)[(unsigned long long)local.t.capacity] : 0;
@@ -470,7 +470,7 @@ void LoadedAreaBound::Update(TESObjectCELL* world, GridCellArray* hint /* src: G
             BSTHashMap_unsigned_long_long_unsigned_short_Insert(dst, e, &e->unk08, &slotActive);
             do
                 ++e;
-            while ((char*)e < end && !e->unk10);
+            while ((char*)e < end && !e->next);
         }
     }
     BSTScatterTable_clear_030f0(&local.t);

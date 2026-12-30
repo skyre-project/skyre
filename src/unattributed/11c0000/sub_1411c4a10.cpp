@@ -41,7 +41,7 @@ namespace {
 // Struct_1411c4a10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c4a10_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -64,7 +64,7 @@ __forceinline void ReleaseRef(char* obj) {
 }
 
 extern "C" void sub_1411c4a10(Struct_1411c4a10_self* self /* src: GUESS (medium) */) {
-    Struct_1411c4a10_records* records = (Struct_1411c4a10_records*)self->unk08;  // src: GUESS (medium)
+    Struct_1411c4a10_records* records = (Struct_1411c4a10_records*)self->records;  // src: GUESS (medium)
     unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (records) {
         if (*count) {

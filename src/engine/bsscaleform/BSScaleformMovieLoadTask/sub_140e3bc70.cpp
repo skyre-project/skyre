@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_140e3bc70_rangeList) == 0x10, "Struct_140e3bc70_rang
 namespace {
 // Struct_140e3bc70_rangeData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3bc70_rangeData {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long range;                    // 00  src: GUESS (low)
+    long long rangeCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3bc70_rangeData) == 0x10, "Struct_140e3bc70_rangeData layout");
 }
@@ -36,7 +36,7 @@ struct Struct_140e3bc70_self {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* rangeList;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_140e3bc70_self) == 0x40, "Struct_140e3bc70_self layout");
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140e3bc70_self) == 0x40, "Struct_140e3bc70_self layo
 
 extern "C" void sub_140e3bc70(Struct_140e3bc70_self* self, long long n /* src: GUESS (medium) */) {
     for (; n != 0; n = n - 1) {
-        Struct_140e3bc70_rangeList* rangeList = (Struct_140e3bc70_rangeList*)self->unk30;  // src: GUESS (medium)
+        Struct_140e3bc70_rangeList* rangeList = (Struct_140e3bc70_rangeList*)self->rangeList;  // src: GUESS (medium)
         if (rangeList == nullptr || rangeList->unk08 <= (unsigned long long)((self->unk38))) {
             *(unsigned long long*)&(self->unk38) = (rangeList != nullptr) ? rangeList->unk08 : 0;
         } else {
@@ -53,11 +53,11 @@ extern "C" void sub_140e3bc70(Struct_140e3bc70_self* self, long long n /* src: G
             unsigned long long rangeIndex = (unsigned long long)((self->unk28));  // src: GUESS (medium)
             if ((long long)rangeIndex >= 0) {
                 Struct_140e3bc70_rangeData* rangeVec = (Struct_140e3bc70_rangeData*)(self->unk20);  // src: GUESS (medium)
-                unsigned long long rangeCount = rangeVec->unk08;  // src: GUESS (medium)
+                unsigned long long rangeCount = rangeVec->rangeCount;  // src: GUESS (medium)
                 if (rangeIndex < rangeCount) {
                     Struct_140e3bc70_rangeData* rangeData = (Struct_140e3bc70_rangeData*)*(long long*)&(self->unk20);  // src: GUESS (low)
                     rangeData = (Struct_140e3bc70_rangeData*)self->unk20;
-                    char* range = (char*)(rangeData->unk00);  // src: GUESS (medium)
+                    char* range = (char*)(rangeData->range);  // src: GUESS (medium)
                     unsigned long long rangeEnd = ((Struct_140e3bc70_range_el*)range)[rangeIndex].unk08 + ((Struct_140e3bc70_range_el*)range)[rangeIndex].unk00;  // src: GUESS (medium)
                     if (rangeEnd <= cursor && (long long)rangeIndex < (long long)rangeCount) {
                         *(unsigned long long*)&(self->unk28) = rangeIndex + 1;

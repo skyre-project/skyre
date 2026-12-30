@@ -74,7 +74,7 @@ struct Struct_14027ffd0_targetBound {
     unsigned char _pad_0[0x7C];
     unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    int fallbackFlags;                          // 9C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14027ffd0_targetBound) == 0xA0, "Struct_14027ffd0_targetBound layout");
 }
@@ -508,7 +508,7 @@ bool TESObjectBOOK::Activate(TESObjectREFR* targetRef__p /* src: GUESS (high) */
             Struct_14027ffd0_targetBound* targetBound = (Struct_14027ffd0_targetBound*)vcall380((char*)targetRef);  // src: GUESS (low)
             fallbackRotLo = _mm_loadu_ps((const float*)&targetBound->unk7C);
             fallbackRotHi = _mm_loadu_ps((const float*)&targetBound->unk8C);
-            fallbackFlags = targetBound->unk9C;
+            fallbackFlags = targetBound->fallbackFlags;
             fallbackRadius = ((Struct_14027ffd0_ret*)(vcall380((char*)targetRef)))->unk78;
         }
         // splitlocal_fix: retail stack record rsp+0x58..0x64 {v22 +0x0, v23 +0x8} as ONE object (were separate locals)

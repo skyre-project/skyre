@@ -36,7 +36,7 @@ struct Opaque_140883400_owner;
 namespace {
 // Struct_140883400_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883400_ctxSlot {
-    void* unk00;  // 00
+    void* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140883400_ctxSlot) == 0x8, "Struct_140883400_ctxSlot layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140883400_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140883400_target {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140883400_target) == 0x10, "Struct_140883400_target layout");
 }
@@ -73,13 +73,13 @@ namespace {
 // Struct_140883400_ctxInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140883400_ctxInfo {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int idA;                 // 28  src: GUESS (low)
+    unsigned int idB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* handleA;                        // D0  src: GUESS (low)
+    void* handleB;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140883400_ctxInfo) == 0xE0, "Struct_140883400_ctxInfo layout");
 }
@@ -95,7 +95,7 @@ long long CombatBehaviorReposition::Enter() {
     SKD_FN(140883400);
     Opaque_140883400_owner* owner /* src: GUESS (low) */ = (Opaque_140883400_owner*)this;
     Struct_140883400_ctxSlot* ctxSlot = (Struct_140883400_ctxSlot*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x6A0);  // src: GUESS (low)
-    Struct_140883400_ctx* ctx = (Struct_140883400_ctx*)ctxSlot->unk00;  // src: GUESS (low)
+    Struct_140883400_ctx* ctx = (Struct_140883400_ctx*)ctxSlot->context;  // src: GUESS (low)
     Struct_140883400_ctxInfo* ctxInfo = ctx->unk158->unk20;  // src: GUESS (low)
     Struct_140883400_target* target = 0;  // src: GUESS (low)
     char* handleA;  // src: GUESS (low)
@@ -110,10 +110,10 @@ long long CombatBehaviorReposition::Enter() {
     char* tmpA[2];  // src: GUESS (low)
     unsigned idA;  // src: GUESS (low)
     if (ctxInfo->unkC8) {
-        handleA = (char*)ctxInfo->unkD0;
+        handleA = (char*)ctxInfo->handleA;
         idA = 0;
     } else {
-        idA = ctxInfo->unk28;
+        idA = ctxInfo->idA;
         handleA = 0;
     }
     keyA = idA;
@@ -122,17 +122,17 @@ long long CombatBehaviorReposition::Enter() {
     if (idA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&keyA, tmpA);
         handleA = tmpA[0];
-        ctx = (Struct_140883400_ctx*)ctxSlot->unk00;
+        ctx = (Struct_140883400_ctx*)ctxSlot->context;
     }
     tmpA[1] = handleA;
     Struct_140883400_ctxInfo* info2 = ctx->unk158->unk20;  // src: GUESS (low)
     char* handleB;  // src: GUESS (low)
     unsigned idB;  // src: GUESS (low)
     if (info2->unkC8) {
-        handleB = (char*)info2->unkD8;
+        handleB = (char*)info2->handleB;
         idB = 0;
     } else {
-        idB = info2->unk2C;
+        idB = info2->idB;
         handleB = 0;
     }
     unsigned keyB = idB;  // src: GUESS (low)
@@ -149,19 +149,19 @@ long long CombatBehaviorReposition::Enter() {
     if (CombatTargetMapUtilities_ReserveCurrentLocation(handleA /* src: GUESS (low) */, handleB /* src: GUESS (low) */, &refSlot)) {
         volatile long* newRef = refSlot;  // src: GUESS (low)
         char* pair[2];  // src: GUESS (low)
-        pair[0] = ((Struct_140883400_unk00*)ctxSlot->unk00)->unk128;
-        pair[1] = ((Struct_140883400_unk00*)ctxSlot->unk00)->unk130;
+        pair[0] = ((Struct_140883400_unk00*)ctxSlot->context)->unk128;
+        pair[1] = ((Struct_140883400_unk00*)ctxSlot->context)->unk130;
         if (pair[0])
             target = (Struct_140883400_target*)(*(char**)pair[0] + (unsigned)(unsigned long long)pair[1]);
-        NiRefObject* oldRef = (NiRefObject*)target->unk08;  // src: GUESS (low)
+        NiRefObject* oldRef = (NiRefObject*)target->ref;  // src: GUESS (low)
         if ((volatile long*)oldRef != refSlot) {
             if (refSlot)
                 _InterlockedIncrement(refSlot + 2);
-            *(volatile long**)&target->unk08 = newRef;
+            *(volatile long**)&target->ref = newRef;
             if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
                 oldRef->DeleteThis();
         }
-        CombatBehaviorThread_Ascend((char*)ctxSlot->unk00);
+        CombatBehaviorThread_Ascend((char*)ctxSlot->context);
     } else {
         result = CombatBehaviorAdvance_Enter(owner);
     }

@@ -73,7 +73,7 @@ namespace {
 // Struct_140d63740_a2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d63740_a2 {
     unsigned char _pad_0[0xB];
-    char unk0B;  // 0B
+    char index;  // 0B  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d63740_a2) == 0xC, "Struct_140d63740_a2 layout");
 }
@@ -109,7 +109,7 @@ namespace {
 // Struct_140d63740_st: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d63740_st {
     unsigned char _pad_0[0x58];
-    unsigned char unk58;  // 58
+    unsigned char caps;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d63740_st) == 0x59, "Struct_140d63740_st layout");
 }
@@ -152,7 +152,7 @@ struct Event16 {
 extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_140d63740_a2* event /* src: GUESS (medium) */) {
     Struct_140d63740_st* st = (Struct_140d63740_st*)((self->unk348 & 0x40) ? (char*)self->pDef : (char*)0);
     if (st) {
-        unsigned char caps = st->unk58;
+        unsigned char caps = st->caps;
         if ((caps & 7) != 0) {
             unsigned int ev = *(unsigned int*)event;
             const char* label = 0;
@@ -193,7 +193,7 @@ extern "C" char sub_140d63740(GFxSprite* self /* src: GUESS (medium) */, Struct_
                 if (self->ASEnvironment_StringContext_SWFVersion < 6) {
                     handled = 0;
                 } else {
-                    unsigned int idx = (unsigned int)(int)event->unk0B;
+                    unsigned int idx = (unsigned int)(int)event->index;
                     char* r2 = ((char* (*)(char*))self->vtbl->vf15)((char*)self);
                     unsigned long long slot = (unsigned long long)((Struct_140d63740_r2*)((char*)r2 + idx))->unk2B4C + 0x7b;
                     GFxSprite* focus = 0;

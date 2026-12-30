@@ -37,9 +37,9 @@ namespace {
 // Struct_1415958a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415958a0_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1415958a0_node) == 0x128, "Struct_1415958a0_node layout");
@@ -69,7 +69,7 @@ extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Stru
     if (!node)
         return 0;
 
-    unsigned int count = node->unk122;  // src: GUESS (medium)
+    unsigned int count = node->count;  // src: GUESS (medium)
     if (!count)
         return 0;
 
@@ -78,7 +78,7 @@ extern "C" unsigned int sub_1415958a0(void* root /* src: GUESS (medium) */, Stru
         // Stop early once a child reports 1 (done).
         if (res == 1)
             return 1;
-        void** children = (void**)node->unk118;  // src: GUESS (medium)
+        void** children = (void**)node->children;  // src: GUESS (medium)
         res = sub_1415958a0(children[i], stats);
     }
     return res;

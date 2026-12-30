@@ -177,7 +177,7 @@ namespace {
 struct Struct_1409ac6d0_slotPool {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk378;                // 378
+    unsigned int slotCount;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ac6d0_slotPool) == 0x37C, "Struct_1409ac6d0_slotPool layout");
 }
@@ -354,7 +354,7 @@ void JournalMenu::CloseMenu() {
         sub_14095f710((char*)g_pMenuControls, cameraState->unkD8, cameraState->unkDC);
         InterfaceStrings* srcRoot = g_pInterfaceStrings;  // src: GUESS (low)
         Struct_1409ac6d0_slotPool* slotPool = (Struct_1409ac6d0_slotPool*)g_pUIMessageQueue;  // src: GUESS (medium)
-        unsigned slotCount = slotPool->unk378;  // src: GUESS (medium)
+        unsigned slotCount = slotPool->slotCount;  // src: GUESS (medium)
         if (slotCount < 0x40) {
             Struct_1409ac6d0_pendingObj* newSlot = &((Struct_1409ac6d0_pendingObj*)slotPool)[((unsigned long long)slotCount + 0x1C)];  // src: GUESS (medium)
             // BSFixedString::operator= on the new slot's name field
@@ -362,9 +362,9 @@ void JournalMenu::CloseMenu() {
             newSlot->unk08 = 3;
             newSlot->unk10 = 0;
             newSlot->unk18 = 1;
-            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->unk378 + 0x1C)].unk00;  // src: GUESS (low)
+            Opaque_1409ac6d0_slotRef* slotRef = (Opaque_1409ac6d0_slotRef*)((Struct_1409ac6d0_slotPool_el*)slotPool)[((unsigned long long)slotPool->slotCount + 0x1C)].unk00;  // src: GUESS (low)
             ((BSTCommonStaticMessageQueue*)&slotPool->unk08)->Push(&slotRef);  // src: GUESS (confidence: medium) (read off the code: vcall BSTCommonStaticMessageQueue)
-            ++*(int*)&slotPool->unk378;
+            ++*(int*)&slotPool->slotCount;
         } else {
             // Pool is full: fall back to a fresh allocation via MemoryManager
             if (MemoryManager_Instance_uiinitFence != 2)

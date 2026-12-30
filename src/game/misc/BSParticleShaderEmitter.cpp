@@ -66,7 +66,7 @@ namespace {
 // Struct_1415351a0_pSlot: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1415351a0_pSlot {
     unsigned int unk00;                 // 00
-    float unk04;                        // 04
+    float age;                        // 04  src: GUESS (low)
     float unk08;                        // 08
     float unk0C;                        // 0C
     unsigned int unk10;                 // 10
@@ -241,14 +241,14 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
     ptrdiff_t count = 0x4E;  // src: GUESS (high) 78 slots
 
     do {
-        float newAge = dt + pSlot->unk04;  // src: GUESS (medium) advanced slot age
+        float newAge = dt + pSlot->age;  // src: GUESS (medium) advanced slot age
         BSParticleShaderProperty* curCfg = ((BSParticleShaderCollisionEmitter*)this)->property;  // src: GUESS (medium) emitter property block
         if (newAge < 0.0f || (newAge * pSlot->unk14) > curCfg->particleLifetime) {
             if (((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 != fltMax) {
                 *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 = 0x7F7FFFFF;
                 *(uint32_t*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk04 = 0x7F7FFFFF;
                 pSlot->unk00 = 0x7F7FFFFF;
-                pSlot->unk04 = neg10000;
+                pSlot->age = neg10000;
                 *(uint64_t*)&pSlot->unk08 = 0;
                 pSlot->unk10 = 0;
                 --(((BSParticleShaderCollisionEmitter*)this)->particleCount);
@@ -272,7 +272,7 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                     pSlot->unk08 = vx;
                     pSlot->unk0C = vy;
                     *(float*)&pSlot->unk10 = vz;
-                    *(uint32_t*)&pSlot->unk04 = 0;
+                    *(uint32_t*)&pSlot->age = 0;
 
                     ((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk00 = (vx * scale) + pos.x;
                     *(float*)&((Struct_1415351a0_pSlot_b*)pSlot)[-1].unk04 = (vy * scale) + pos.y;
@@ -298,7 +298,7 @@ uint64_t BSParticleShaderEmitter::UpdateParticles(float dt /* src: GUESS (low) *
                 }
             }
         } else {
-            pSlot->unk04 = newAge;
+            pSlot->age = newAge;
         }
         ++pSlot;
         animOff += 8;

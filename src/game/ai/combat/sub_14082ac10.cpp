@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_14082ac10_unk08_el) == 0x10, "Struct_14082ac10_unk08
 namespace {
 // Struct_14082ac10_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082ac10_ctxPtr {
-    void* unk00;  // 00
+    void* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082ac10_ctxPtr) == 0x8, "Struct_14082ac10_ctxPtr layout");
 }
@@ -39,7 +39,7 @@ static_assert(sizeof(Struct_14082ac10_container) == 0x20, "Struct_14082ac10_cont
 namespace {
 // Struct_14082ac10_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14082ac10_dst {
-    float unk00;  // 00
+    float score;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -51,7 +51,7 @@ namespace {
 struct Struct_14082ac10_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int reqCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14082ac10_list) == 0x18, "Struct_14082ac10_list layout");
@@ -81,14 +81,14 @@ struct Entry {
 }
 
 extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium) */, Struct_14082ac10_container* container /* src: GUESS (medium) */, Struct_14082ac10_ctxPtr* ctxPtr /* src: GUESS (medium) */) {
-    unsigned int reqCount = list->unk10;  // src: GUESS (medium)
+    unsigned int reqCount = list->reqCount;  // src: GUESS (medium)
     if (!reqCount)
         return;
 
     unsigned int* countPtr = (unsigned int*)&container->unk18;
     if (container->unk08 != nullptr) {
         *countPtr = 0;
-        reqCount = list->unk10;
+        reqCount = list->reqCount;
     }
 
     void* functor[2];
@@ -99,14 +99,14 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
     }
 
     unsigned int idx = 0;  // src: GUESS (medium)
-    if (list->unk10 == 0)
+    if (list->reqCount == 0)
         return;
 
     float step = kFloat_0p0001;
     do {
         void** srcData = (void**)list->unk00;
         CombatInventoryItem* item = (CombatInventoryItem*)(srcData[idx]);
-        CombatInventory* ctx = (CombatInventory*)ctxPtr->unk00;
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->context;
         if (item->itemScore > 0.0f && CombatInventory_CheckMinimumRange(ctx, item)) {
             float score = item->itemScore;
             float bonus;
@@ -154,12 +154,12 @@ extern "C" void sub_14082ac10(Struct_14082ac10_list* list /* src: GUESS (medium)
                     *reset.p = vtbl_1417e1408;
                     if (ok) {
                         Struct_14082ac10_dst* dst = &((Struct_14082ac10_dst*)container->unk08)[ins];
-                        dst->unk00 = entry.score;
+                        dst->score = entry.score;
                         dst->unk08 = entry.ptr;
                     }
                 }
             }
         }
         ++idx;
-    } while (idx < list->unk10);
+    } while (idx < list->reqCount);
 }

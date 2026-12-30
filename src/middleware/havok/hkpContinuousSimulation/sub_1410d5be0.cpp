@@ -80,7 +80,7 @@ struct Struct_1410d5be0_a1 {
     Struct_1410d5be0_unk18* unk18;  // 18
     unsigned char _pad_20[0x20];
     Struct_1410d5be0_base* unk40;       // 40
-    int unk48;                          // 48
+    int oldn;                          // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
 };
 static_assert(sizeof(Struct_1410d5be0_a1) == 0x50, "Struct_1410d5be0_a1 layout");
@@ -95,7 +95,7 @@ struct Struct_1410d5be0_dst {
     unsigned char _pad_9[0x7];
     long long unk10;                    // 10
     long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long contactMgr;                    // 20  src: GUESS (medium)
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned int unk48;                 // 48
@@ -119,7 +119,7 @@ extern "C" void* DAT_14325a898;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* queue /* src: GUESS (medium) */, Struct_1410d5be0_a2* toiInput /* src: GUESS (medium) */, hkpAgentNnEntry* agentEntry /* src: GUESS (medium) */) {
-    if (queue->unk48 == (int)(queue->unk4C & 0x3fffffffu)) {
+    if (queue->oldn == (int)(queue->unk4C & 0x3fffffffu)) {
         void* errStream[4];
         char buf[0x200];
         hkErrStream_ctor(errStream, buf, 0x200);
@@ -130,10 +130,10 @@ extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* queue /* src: GUESS (medium) 
         hkOstream_dtor_aeed0(errStream);
         return;
     } else {
-        int oldn = queue->unk48;
+        int oldn = queue->oldn;
         Struct_1410d5be0_base* base = queue->unk40;
         int nw = oldn + 1;
-        queue->unk48 = nw;
+        queue->oldn = nw;
         long long byteOffset = 0x90LL * oldn;
         int cnt = nw - oldn;
         if (cnt > 0) {
@@ -160,7 +160,7 @@ extern "C" void sub_1410d5be0(Struct_1410d5be0_a1* queue /* src: GUESS (medium) 
         }
         (*(__m128*)&dst->unk28) = *(__m128*)toiInput->unk3050;
         (*(__m128*)&dst->unk38) = *(__m128*)toiInput->unk3060;
-        dst->unk20 = (long long)(void*)agentEntry->contactMgr;
+        dst->contactMgr = (long long)(void*)agentEntry->contactMgr;
         dst->unk48 = toiInput->unk3070;
         dst->unk4C = toiInput->unk3074;
         dst->unk50 = toiInput->unk3078;

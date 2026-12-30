@@ -43,13 +43,13 @@ struct Struct_140c573e0_d {
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
     long long unk30;                    // 30
-    int unk38;                          // 38
+    int numVertices;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     long long unk40;                    // 40
-    unsigned short unk48;               // 48
+    unsigned short vertexStriding;               // 48  src: GUESS (medium)
     unsigned char _pad_4A[0x2];
     unsigned int unk4C;                 // 4C
-    unsigned short unk50;               // 50
+    unsigned short indexStriding;               // 50  src: GUESS (medium)
     unsigned char unk52;                // 52
     unsigned char unk53;                // 53
     unsigned char _pad_54[0xC];
@@ -79,11 +79,11 @@ extern "C" int sub_140c573e0(__m128* self, hkpExtendedMeshShape__TrianglesSubpar
     unsigned int unk28 = part->numTriangleShapes;
     d->unk28 = unk28;
     d->unk30 = *(int64_t*)&part->vertexBase;
-    d->unk38 = part->numVertices;
+    d->numVertices = part->numVertices;
     d->unk40 = *(int64_t*)&part->indexBase;
-    d->unk48 = part->vertexStriding;
+    d->vertexStriding = part->vertexStriding;
     d->unk4C = *(uint32_t*)&part->triangleOffset;
-    d->unk50 = part->indexStriding;
+    d->indexStriding = part->indexStriding;
     d->unk52 = *(uint8_t*)&part->stridingType;
     d->unk53 = *(uint8_t*)&part->flipAlternateTriangles;
     *(__m128*)&d->unk60 = *(__m128*)((Struct_140c573e0_a2*)part)->unk60;

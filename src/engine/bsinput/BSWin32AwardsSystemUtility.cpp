@@ -8,7 +8,7 @@ struct BSAwardsSystemUtility;
 namespace {
 // Struct_14159f200_steamCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159f200_steamCtx {
-    void* unk00;  // 00
+    void* iface;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159f200_steamCtx) == 0x8, "Struct_14159f200_steamCtx layout");
 }
@@ -40,10 +40,10 @@ void* BSWin32AwardsSystemUtility::DoClearAward(int achievementId /* src: GUESS (
         char achievementKey[40];  // src: GUESS (high) formatted as NEW_ACHIEVEMENT_<id>_0
         crt_sprintf_s_18990(achievementKey, 0x20, "NEW_ACHIEVEMENT_%d_0", achievementId);
         Struct_14159f200_steamCtx* steamCtx = (Struct_14159f200_steamCtx*)import_SteamInternal_ContextInit(g_BSWin32AwardsSystemUtility_data);  // src: GUESS (medium)
-        ret = (*(void* (**)(void*, char*))(*(char**)steamCtx->unk00 + 0x40))(steamCtx->unk00, achievementKey);
+        ret = (*(void* (**)(void*, char*))(*(char**)steamCtx->iface + 0x40))(steamCtx->iface, achievementKey);
         if ((unsigned char)(unsigned long long)ret) {
             Struct_14159f200_steamCtx* steamCtx2 = (Struct_14159f200_steamCtx*)import_SteamInternal_ContextInit(g_BSWin32AwardsSystemUtility_data);  // src: GUESS (medium)
-            return (*(void* (**)(void*))(*(char**)steamCtx2->unk00 + 0x50))(steamCtx2->unk00);
+            return (*(void* (**)(void*))(*(char**)steamCtx2->iface + 0x50))(steamCtx2->iface);
         }
     }
     return ret;  // src: GUESS (low)
@@ -58,11 +58,11 @@ void* BSWin32AwardsSystemUtility::ClearNewAchievement(int achievementIndex /* sr
     if (*(void**)steamResult) {
         crt_sprintf_s_18990(achievementKey, 0x20ULL, "NEW_ACHIEVEMENT_%d_0", achievementIndex);
         Struct_14159f200_steamCtx* accessor = (Struct_14159f200_steamCtx*)SteamInternal_ContextInit(g_BSWin32AwardsSystemUtility_data);  // src: GUESS (low) (Steam interface holder)
-        void* iface = accessor->unk00;  // src: GUESS (low) (interface object for vtable calls)
+        void* iface = accessor->iface;  // src: GUESS (low) (interface object for vtable calls)
         steamResult = (*(void* (**)(void*, char*))(*(char**)iface + 0x38))(iface, achievementKey);
         if ((unsigned char)steamResult) {
             Struct_14159f200_steamCtx* accessor2 = (Struct_14159f200_steamCtx*)SteamInternal_ContextInit(g_BSWin32AwardsSystemUtility_data);  // src: GUESS (low) (Steam interface holder)
-            void* iface2 = accessor2->unk00;  // src: GUESS (low) (interface object for vtable calls)
+            void* iface2 = accessor2->iface;  // src: GUESS (low) (interface object for vtable calls)
             return (*(void* (**)(void*))(*(char**)iface2 + 0x50))(iface2);
         }
     }

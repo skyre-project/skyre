@@ -20,7 +20,7 @@ namespace {
 // Struct_1403ece30_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ece30_baseForm {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* nameSrc;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ece30_baseForm) == 0x48, "Struct_1403ece30_baseForm layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_1403ece30_linked: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ece30_linked {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* baseForm;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ece30_linked) == 0x28, "Struct_1403ece30_linked layout");
 }
@@ -53,13 +53,13 @@ extern "C" void sub_1403ece30(char* owner /* src: GUESS (medium) */, char* outNa
         if (response) {
             linked = (Struct_1403ece30_linked*)response->unk28;
             if (linked) {
-                baseForm = (Struct_1403ece30_baseForm*)linked->unk20;
+                baseForm = (Struct_1403ece30_baseForm*)linked->baseForm;
                 respRef = (TESForm*)response->unk28;
             }
             flagByte = (unsigned char)owner[0x10];
             if (owner[0x10]) {
                 if (baseForm) {
-                    char* nameSrc = baseForm->unk40;  // src: GUESS (medium)
+                    char* nameSrc = baseForm->nameSrc;  // src: GUESS (medium)
                     if (nameSrc) {
                         nameBuf[0] = 0;
                         __int64 cursor1 = (__int64)(*(char* (**)(char*))(*(char**)nameSrc + 0x190))(nameSrc);  // src: GUESS (medium)

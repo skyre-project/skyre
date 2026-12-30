@@ -29,7 +29,7 @@ namespace {
 // Struct_1414dc5c0_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414dc5c0_table {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
@@ -44,7 +44,7 @@ extern "C" void EmptyFunction_dcc50(void*, void*);  // 1414dcc50
 extern "C" void sub_1414dc5c0(Struct_1414dc5c0_table* table /* src: GUESS (medium) */) noexcept {
     Struct_1414dc5c0_entry* entry = (Struct_1414dc5c0_entry*)table->unk20;  // src: GUESS (medium)
     if (entry) {
-        unsigned count = table->unk04;  // src: GUESS (medium)
+        unsigned count = table->count;  // src: GUESS (medium)
         if (count) {
             do {
                 --count;
@@ -62,11 +62,11 @@ extern "C" void sub_1414dc5c0(Struct_1414dc5c0_table* table /* src: GUESS (mediu
         }
         // free the entry array, then zero the bookkeeping fields
         ScrapHeap_Deallocate(table->unk18, entry);
-        *(long long*)&table->unk04 = 0;
+        *(long long*)&table->count = 0;
         table->unk20 = 0;
         table->unk0C = 0;
     } else {
-        *(long long*)&table->unk04 = 0;
+        *(long long*)&table->count = 0;
         table->unk0C = 0;
     }
 }

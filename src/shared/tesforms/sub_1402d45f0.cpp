@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1402d45f0_navmesh) == 0x38, "Struct_1402d45f0_navmes
 namespace {
 // Struct_1402d45f0_navmeshArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d45f0_navmeshArray {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402d45f0_navmeshArray) == 0x18, "Struct_1402d45f0_navmeshArray layout");
@@ -40,9 +40,9 @@ struct ReadLock {
 extern "C" char** sub_1402d45f0(Struct_1402d45f0_navmeshArray* navmeshArray /* src: GUESS (medium) */, char** out /* src: GUESS (high) */, int formId /* src: GUESS (high) */) {
     ReadLock lk(NavMeshArray_ArrayAccessLock);  // src: GUESS (high) scope guard for the read lock
     unsigned index = 0;  // src: GUESS (high) loop counter
-    unsigned count = navmeshArray->unk10;  // src: GUESS (medium) array length
+    unsigned count = navmeshArray->count;  // src: GUESS (medium) array length
     if (count) {
-        char** items = (char**)navmeshArray->unk00;  // src: GUESS (medium) element array
+        char** items = (char**)navmeshArray->items;  // src: GUESS (medium) element array
         do {
             Struct_1402d45f0_navmesh* navmesh = (Struct_1402d45f0_navmesh*)items[index];  // src: GUESS (medium) current entry
             // match on the form ID stored at +0x14

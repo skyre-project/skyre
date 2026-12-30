@@ -83,7 +83,7 @@ struct Struct_140ea02a0_rbx {
     void* unk38;                        // 38
     unsigned short unk40;               // 40
     unsigned short unk42;               // 42
-    unsigned short unk44;               // 44
+    unsigned short glyphWidth;               // 44  src: GUESS (low)
     unsigned short unk46;               // 46
 };
 static_assert(sizeof(Struct_140ea02a0_rbx) == 0x48, "Struct_140ea02a0_rbx layout");
@@ -98,7 +98,7 @@ struct Struct_140ea02a0_rdi {
     unsigned long long unk20;           // 20
     unsigned short unk28;               // 28
     unsigned char _pad_2A[0x2];
-    unsigned short unk2C;               // 2C
+    unsigned short glyphWidth;               // 2C  src: GUESS (low)
     unsigned short unk2E;               // 2E
 };
 static_assert(sizeof(Struct_140ea02a0_rdi) == 0x30, "Struct_140ea02a0_rdi layout");
@@ -132,13 +132,13 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) 
         Struct_140ea02a0_rdi* rdi = (Struct_140ea02a0_rdi*)rbx->unk10;
         char* r12 = (char*)rbx->unk30;
         if (rdi->unk00 == 0) {
-            unsigned int edx = rbx->unk44;
+            unsigned int edx = rbx->glyphWidth;
             if (edx > 2 * glyphWidth) {
                 if (rdi->unk18 == 0) {
                     if (rdi->unk20 == 0) {
                         void** n = (void**)GFxGlyphSlotQueue_initNewSlot((char*)self, rbx->unk38, (unsigned int)rbx->unk42 + glyphWidth,
                                                                          edx - glyphWidth);
-                        rbx->unk44 = glyphWidth;
+                        rbx->glyphWidth = glyphWidth;
                         rbx->unk10->unk2C = glyphWidth;
                         linkRing((char*)self, n);
                         void** rax = (void**)rbx->unk20;
@@ -151,7 +151,7 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) 
                 } else if (rdi->unk20 == 0) {
                     Struct_140ea02a0_r10* r10 = (Struct_140ea02a0_r10*)rbx->unk38;
                     if (rdi->unk2E == r10->unk04) {
-                        unsigned int esi = rdi->unk2C;
+                        unsigned int esi = rdi->glyphWidth;
                         if (esi > 2 * glyphWidth) {
                             unsigned int r8d = rdi->unk28;
                             unsigned int r9d = rbx->unk42;
@@ -178,8 +178,8 @@ extern "C" void* sub_140ea02a0(Struct_140ea02a0_a1* self /* src: GUESS (medium) 
                                     rax[3] = n;
                                     rbx->unk20 = n;
                                 }
-                                rdi->unk2C = glyphWidth;
-                                rbx->unk44 -= (unsigned short)esi;
+                                rdi->glyphWidth = glyphWidth;
+                                rbx->glyphWidth -= (unsigned short)esi;
                                 linkRing((char*)self, n);
                                 linkList(r14, n);
                             }

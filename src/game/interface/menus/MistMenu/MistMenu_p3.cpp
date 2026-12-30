@@ -34,7 +34,7 @@ struct Struct_1409668f0_ret {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    char* unk28;  // 28
+    char* delegate;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409668f0_ret) == 0x30, "Struct_1409668f0_ret layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1409669d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409669d0_a1 {
     unsigned char _pad_0[0xC0];
-    long long unkC0;  // C0
+    long long handleData;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409669d0_a1) == 0xC8, "Struct_1409669d0_a1 layout");
 }
@@ -93,7 +93,7 @@ long long MistMenu::GetProbeDelta(void* out__p) {
         ret = (Struct_1409668f0_ret*)(flagBits + 0xD0000000u);
         if ((((unsigned int)(long long)ret) & 0xEFFFFFFFu) == 0) {
             ret = (Struct_1409668f0_ret*)*(long long*)&this->loadScreenModelHandle.entry;
-            Struct_1409668f0_delegate* delegate = (Struct_1409668f0_delegate*)ret->unk28;  // src: GUESS (low)
+            Struct_1409668f0_delegate* delegate = (Struct_1409668f0_delegate*)ret->delegate;  // src: GUESS (low)
             if (delegate) {
                 ret = (Struct_1409668f0_ret*)NiCamera_ScreenSpaceBoundBoundNoClip(UI3DSceneManager_pInstance->camera,  // src: GUESS (low)
                                                                                   &delegate->unkE4,
@@ -125,12 +125,12 @@ long long MistMenu::ComputeClampedBoundsRatio(u64* outRatio /* src: GUESS (high)
     hi[0] = NiPoint3_ZERO;
     hi[1] = g_HighProcessData_ctor_float;
     hi[2] = g_HighProcessData_ctor_float_2;
-    handleData = (Struct_1409669d0_handleData*)self->unkC0;
+    handleData = (Struct_1409669d0_handleData*)self->handleData;
     if (handleData) {
         unsigned int flags = handleData->unk0C & 0x70000000u;  // src: GUESS (low) (type bits of field 0xC)
         flags += 0xd0000000u;
         if (!(flags & 0xefffffffu)) {
-            handleData = (Struct_1409669d0_handleData*)self->unkC0;
+            handleData = (Struct_1409669d0_handleData*)self->handleData;
             Struct_1409669d0_node* node = (Struct_1409669d0_node*)handleData->unk28;  // src: GUESS (low) (pointer at handleData+0x28)
             if (node) {
                 float clampRange = kFloat_1em5;  // src: GUESS (low) (float constant passed through)

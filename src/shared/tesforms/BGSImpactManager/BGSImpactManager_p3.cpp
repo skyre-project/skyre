@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140642750_head) == 0x8, "Struct_140642750_head layou
 namespace {
 // Struct_140642750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140642750_node {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     unsigned char _pad_10[0x8];
     int unk18;  // 18
@@ -83,11 +83,11 @@ long long BGSImpactManager::CleanCollisionSoundHistory(int now /* src: GUESS (lo
         if ((unsigned int)result <= iCollisionSoundTimeDelta_Audio)
             break;
         flags = nextFlags & 0xFFFFFFFE;
-        Opaque_140642750_next* next = (Opaque_140642750_next*)node->unk00;  // src: GUESS (medium) saved successor
-        *(long long*)node->unk08 = node->unk00;
-        ((Struct_140642750_unk00*)node->unk00)->unk08 = node->unk08;
+        Opaque_140642750_next* next = (Opaque_140642750_next*)node->next;  // src: GUESS (medium) saved successor
+        *(long long*)node->unk08 = node->next;
+        ((Struct_140642750_unk00*)node->next)->unk08 = node->unk08;
         node->unk08 = 0;
-        node->unk00 = 0;
+        node->next = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         result = 0;

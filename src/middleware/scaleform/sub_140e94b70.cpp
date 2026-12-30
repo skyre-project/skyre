@@ -17,7 +17,7 @@ namespace {
 // Struct_140e94b70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e94b70_a1 {
     unsigned char _pad_0[0x1F8];
-    void* unk1F8;  // 1F8
+    void* verts;  // 1F8  src: GUESS (low)
     unsigned char _pad_200[0xF8];
     unsigned char unk2F8[0x20];         // 2F8  src: SHAPE (embedded object: address only)
     unsigned char unk318[0x20];         // 318  src: SHAPE (embedded object: address only)
@@ -102,7 +102,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* tessellator /* src: GUESS (me
         unsigned long long li = leftSize - 1;
         unsigned lv = left->pages[li >> 8][li & 0xff];
         unsigned rv = At(loop->pages, count - 1);
-        float** verts = (float**)tessellator->unk1F8;
+        float** verts = (float**)tessellator->verts;
         float ly = VertexAt(verts, lv)[1];
         if (ly > VertexAt(verts, rv)[1])
             end = count;
@@ -189,7 +189,7 @@ extern "C" void sub_140e94b70(Struct_140e94b70_a1* tessellator /* src: GUESS (me
         unsigned B = At(pages, next);
         unsigned C = At(pages, newPrev);
         unsigned D = At(pages, newNext);
-        float** verts = (float**)tessellator->unk1F8;
+        float** verts = (float**)tessellator->verts;
         const float* pa = VertexAt(verts, A);
         const float* pb = VertexAt(verts, B);
         const float* pc = VertexAt(verts, C);

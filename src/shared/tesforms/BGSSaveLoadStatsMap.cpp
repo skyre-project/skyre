@@ -17,7 +17,7 @@ namespace {
 // Struct_1406332f0_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406332f0_entryList {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406332f0_entryList) == 0x10, "Struct_1406332f0_entryList layout");
 }
@@ -25,10 +25,10 @@ static_assert(sizeof(Struct_1406332f0_entryList) == 0x10, "Struct_1406332f0_entr
 namespace {
 // Struct_1406332f0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406332f0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* entryList;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406332f0_node) == 0x18, "Struct_1406332f0_node layout");
 }
@@ -178,9 +178,9 @@ void BGSSaveLoadStatsMap::Destruct() {
                 goto L16;
         }
         do {
-            Struct_1406332f0_entryList* entryList = (Struct_1406332f0_entryList*)node->unk10;  // src: GUESS (medium)
-            if (node->unk00) {
-                node = (Struct_1406332f0_node*)node->unk00;
+            Struct_1406332f0_entryList* entryList = (Struct_1406332f0_entryList*)node->entryList;  // src: GUESS (medium)
+            if (node->next) {
+                node = (Struct_1406332f0_node*)node->next;
             } else {
                 // advance to the next non-empty bucket using the map's hash function
                 unsigned nextBucket = ((unsigned (*)(char*, unsigned))(*(const BGSSaveLoadStatsMap_vtbl**)this)->hash_function)((char*)this, node->unk08) + 1;  // src: GUESS (medium)
@@ -200,7 +200,7 @@ void BGSSaveLoadStatsMap::Destruct() {
                     }
                 }
             }
-            for (; entryList; entryList = (Struct_1406332f0_entryList*)entryList->unk08)
+            for (; entryList; entryList = (Struct_1406332f0_entryList*)entryList->next)
                 ((void (*)(void*, unsigned))operator_delete_sized)(entryList->unk00, 0x22u);
         } while (node);
     }
@@ -209,7 +209,7 @@ L16: {
     if (sentinel) {
         do {
             ((void (*)(void*, unsigned))operator_delete_sized)(sentinel->unk00, 0x10cu);
-            sentinel = (Struct_1406332f0_entryList*)sentinel->unk08;
+            sentinel = (Struct_1406332f0_entryList*)sentinel->next;
         } while (sentinel);
     }
 }

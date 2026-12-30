@@ -26,7 +26,7 @@ namespace {
 // Struct_140bb8630_srcBase: the fields this code uses; src: SHAPE (11 accesses, class not known)
 struct Struct_140bb8630_srcBase {
     unsigned char _pad_0[0x48];
-    signed char unk48;  // 48
+    signed char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     signed char unk50;                  // 50
     signed char unk51;                  // 51
@@ -63,7 +63,7 @@ BSIsActiveModifier* BSIsActiveModifier::Construct_140bb8630(BSIsActiveModifier* 
     Struct_140bb8630_srcBase* srcBase = (Struct_140bb8630_srcBase*)src;  // src: GUESS (medium)
     hkbNode_ctor(this, (const hkbNode*)src);
     (*(void**)dst) = hkbModifier_vftable;
-    *(char*)&dst->enable = srcBase->unk48;
+    *(char*)&dst->enable = srcBase->enable;
     (*(void**)dst) = BSIsActiveModifier_vftable;
     ((Struct_140bb8630_dst_v*)dst)->unk50 = srcBase->unk50;
     ((Struct_140bb8630_dst_v*)dst)->unk51 = srcBase->unk51;

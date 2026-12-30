@@ -68,7 +68,7 @@ namespace {
 // Struct_1405caca0_caster: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1405caca0_caster {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* cell;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405caca0_caster) == 0x68, "Struct_1405caca0_caster layout");
 }
@@ -307,7 +307,7 @@ bool MagicCaster::FindTargets(float eff, unsigned* outCount, char* extra, char a
         TESObjectCELL* cell = 0;  // rsp+0x68
         MagicCaster_GetDefaultProjectileOrigin((char*)self, pos, (char*)caster);
         if (caster)
-            cell = (TESObjectCELL*)(caster->unk60);
+            cell = (TESObjectCELL*)(caster->cell);
 
         Ctx ctx;  // rbp+0x30
         ctx.z08 = 0;

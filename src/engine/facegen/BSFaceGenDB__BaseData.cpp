@@ -6,7 +6,7 @@
 namespace {
 // Struct_1404279d0_charsPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404279d0_charsPtr {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -24,7 +24,7 @@ void* BSFaceGenDB__BaseData::BaseData(BSResourceFaceGenBinaryFile* sourceStr /* 
     Struct_1404279d0_charsPtr* charsPtr = (Struct_1404279d0_charsPtr*)&sourceStr->fileName;  // src: GUESS (medium)
     result->refCount = 0;
     if (charsPtr->unk18 >= 0x10u)
-        charsPtr = (Struct_1404279d0_charsPtr*)charsPtr->unk00;  // capacity >= 0x10 means the chars live on the heap
+        charsPtr = (Struct_1404279d0_charsPtr*)charsPtr->next;  // capacity >= 0x10 means the chars live on the heap
     BSFixedString_ctor_b0f90(&result->name, (char*)charsPtr);
     return result;
 }

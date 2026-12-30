@@ -13,7 +13,7 @@ namespace {
 struct Struct_140295d80_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_140295d80_entry* unk08;  // 08
+    Struct_140295d80_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140295d80_entry) == 0x10, "Struct_140295d80_entry layout");
 }
@@ -45,9 +45,9 @@ extern "C" bool sub_140295d80(Struct_140295d80* self, TESObjectREFR* obj) {
     BSCRC32_CRC_4Bytes(hash, key);
     if (self->unk28 != nullptr) {
         Struct_140295d80_entry* entry = &((Struct_140295d80_entry*)self->unk28)[(unsigned long long)((self->unk0C - 1u) & hash[0])];  // src: GUESS (medium) bucket walk
-        while (entry->unk08 != 0) {
+        while (entry->next != 0) {
             if (entry->unk00 == key) return false;
-            entry = entry->unk08;
+            entry = entry->next;
             if ((long long*)entry == (long long*)self->unk18) break;
         }
     }

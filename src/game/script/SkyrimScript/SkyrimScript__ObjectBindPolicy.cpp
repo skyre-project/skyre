@@ -114,7 +114,7 @@ namespace {
 // Struct_1409bc830_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bc830_node {
     long long unk00;                    // 00
-    Struct_1409bc830_node* unk08;       // 08
+    Struct_1409bc830_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409bc830_node) == 0x10, "Struct_1409bc830_node layout");
 }
@@ -167,7 +167,7 @@ struct Struct_1409bcba0_list {
     unsigned char _pad_0[0x58];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1409bcba0_list) == 0x70, "Struct_1409bcba0_list layout");
@@ -793,13 +793,13 @@ int SkyrimScript__ObjectBindPolicy::RegisterBoundHandle(long long handleId /* sr
                 bool found = false;
                 if (bucket) {
                     Struct_1409bc830_node* node = ARRAY_ELEMENT(Struct_1409bc830_node, bucket, (key[0] & (this->boundHandles.capacity - 1)));
-                    if (node->unk08) {
+                    if (node->next) {
                         do {
                             if (node->unk00 == handleId) {
                                 found = true;
                                 break;
                             }
-                            node = node->unk08;
+                            node = node->next;
                         } while ((char*)node != (char*)this->boundHandles.sentinel);
                     }
                 }
@@ -916,7 +916,7 @@ void SkyrimScript__ObjectBindPolicy::RemoveBinding(unsigned long long key /* src
     if (((BSScript__IObjectHandlePolicy*)registry)->HandleIsType(0x4D, key)) {
         Struct_1409bcba0_list* list = (Struct_1409bcba0_list*)(char*)((BSScript__IObjectHandlePolicy*)registry)->GetObjectForHandle(0x4D, key);  // src: GUESS (low)
         if (list) {
-            unsigned int count = list->unk68;  // src: GUESS (medium)
+            unsigned int count = list->count;  // src: GUESS (medium)
             if (count) {
                 unsigned long long* p = (unsigned long long*)list->unk58;
                 unsigned long long* end = p + count;  // src: GUESS (medium)

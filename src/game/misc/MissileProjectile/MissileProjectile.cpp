@@ -142,7 +142,7 @@ namespace {
 // Struct_1407f2150_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2150_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1407f2150_rtti* unk08;  // 08
+    Struct_1407f2150_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407f2150_rtti) == 0x10, "Struct_1407f2150_rtti layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1407f2310_launchRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2310_launchRef {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int launchRefFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x5C];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -162,7 +162,7 @@ namespace {
 // Struct_1407f2310_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f2310_v12 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* worldHolder;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -183,7 +183,7 @@ namespace {
 // Struct_1407f4f90_impact: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407f4f90_impact {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int resultKind;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f4f90_impact) == 0x44, "Struct_1407f4f90_impact layout");
 }
@@ -445,7 +445,7 @@ void MissileProjectile::Process3D() {
 
     // Walk the RTTI parent chain looking for the target type.
     while ((char*)rtti != NiNode_ms_RTTI) {
-        rtti = rtti->unk08;
+        rtti = rtti->next;
         if (!rtti)
             return;
     }
@@ -552,7 +552,7 @@ void MissileProjectile::UpdateImpl(float dt) {
             if (!Node((char*)launchRef)) {
                 expire = true;
             } else {
-                unsigned launchRefFlags = launchRef->unk10;
+                unsigned launchRefFlags = launchRef->launchRefFlags;
                 if (launchRefFlags & 0x820) {
                     expire = true;
                 } else if ((launchRefFlags & 0x1000000) && ExtraDataList_GetObjectHealth(&launchRef->unk70) <= 0.0f) {
@@ -565,7 +565,7 @@ void MissileProjectile::UpdateImpl(float dt) {
         } else if (this->flags & 0x80) {
             Struct_1407f2310_v12* havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
             if (havokObject) {
-                Struct_1407f2310* worldHolder = (Struct_1407f2310*)havokObject->unk10;
+                Struct_1407f2310* worldHolder = (Struct_1407f2310*)havokObject->worldHolder;
                 if (worldHolder && worldHolder->unk430) {
                     bhkWorld_LockForRead((char*)worldHolder->unk430);
                     havokObject = (Struct_1407f2310_v12*)launcher->hitHavokObject;
@@ -806,7 +806,7 @@ char* MissileProjectile::AddImpact(TESObjectREFR* ref /* src: COMMONLIB (high) *
     }
     Struct_1407f4f90_impact* impact = (Struct_1407f4f90_impact*)Projectile_AddImpact((char*)this, ref, (int*)targetLoc, (int*)velocity, collidable, shapeKey, isSpellCast);  // src: GUESS (low)
     if (impact) {
-        int resultKind = impact->unk40;  // src: GUESS (medium) result kind
+        int resultKind = impact->resultKind;  // src: GUESS (medium) result kind
         if (!resultKind)
             resultKind = 1;
         this->impactResult = resultKind;

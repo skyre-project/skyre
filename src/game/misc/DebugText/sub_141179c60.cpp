@@ -18,7 +18,7 @@ namespace {
 // Struct_141179c60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179c60_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141179c60_node) == 0x10, "Struct_141179c60_node layout");
 }
@@ -35,7 +35,7 @@ extern "C" void sub_141179c60(DebugText* self /* src: GUESS (high) */, int id /*
             if (node) {
                 // Walk the chain looking for the sentinel node.
                 while ((char*)node != g_DebugText_ClearFloatingText_data) {
-                    node = (Struct_141179c60_node*)node->unk08;
+                    node = (Struct_141179c60_node*)node->next;
                     if (!node)
                         goto LABEL_10;
                 }

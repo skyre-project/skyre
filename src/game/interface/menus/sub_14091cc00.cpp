@@ -10,9 +10,9 @@ namespace {
 struct Struct_14091cc00_self {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* sortedIds;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14091cc00_self) == 0x28, "Struct_14091cc00_self layout");
@@ -90,7 +90,7 @@ extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (med
     unsigned enchantId = obj->formID;  // src: GUESS (medium) key read from obj+0x14
     bool found = false;  // src: GUESS (medium) set when binary search hits
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index in sorted list
-    int count = self->unk20;  // src: GUESS (medium) element count
+    int count = self->count;  // src: GUESS (medium) element count
     if (count) {
         int lo = 0;  // src: GUESS (high) binary search low bound
         int hi = count - 1;  // src: GUESS (high) binary search high bound
@@ -100,7 +100,7 @@ extern "C" unsigned sub_14091cc00(Struct_14091cc00_self* self /* src: GUESS (med
         } else {
             while (foundIdx == 0xFFFFFFFF) {
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (high) midpoint
-                unsigned* sortedIds = (unsigned int*)self->unk10;  // src: GUESS (medium) sorted id array
+                unsigned* sortedIds = (unsigned int*)self->sortedIds;  // src: GUESS (medium) sorted id array
                 unsigned elem = sortedIds[mid];
                 if (enchantId > elem) {
                     lo = mid + 1;

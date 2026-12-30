@@ -29,8 +29,8 @@ namespace {
 struct Struct_1408c45b0_tgtRef {
     unsigned char _pad_0[0x54];
     float unk54;                        // 54
-    float unk58;                        // 58
-    float unk5C;                        // 5C
+    float tgtY;                        // 58  src: GUESS (low)
+    float tgtZ;                        // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c45b0_tgtRef) == 0x60, "Struct_1408c45b0_tgtRef layout");
 }
@@ -60,12 +60,12 @@ struct Struct_1408c45b0_ctx1 {
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
     unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int tgtHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    Struct_1408c45b0_tgtRef* unkD8;     // D8
+    void* ref;                        // D0  src: GUESS (low)
+    Struct_1408c45b0_tgtRef* tgtRef;     // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c45b0_ctx1) == 0xE0, "Struct_1408c45b0_ctx1 layout");
 }
@@ -131,7 +131,7 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     Actor* srcRef;  // src: GUESS (medium)
     unsigned int srcHandle;  // src: GUESS (medium)
     if (ctx1->unkC8 != 0) {
-        srcRef = (Actor*)ctx1->unkD0;
+        srcRef = (Actor*)ctx1->ref;
         srcHandle = 0;
     } else {
         srcHandle = ctx1->unk28;
@@ -154,10 +154,10 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
     Struct_1408c45b0_tgtRef* tgtRef;  // src: GUESS (medium)
     unsigned int tgtHandle;  // src: GUESS (medium)
     if (ctx2->unkC8 != 0) {
-        tgtRef = ctx2->unkD8;
+        tgtRef = ctx2->tgtRef;
         tgtHandle = 0;
     } else {
-        tgtHandle = ctx2->unk2C;
+        tgtHandle = ctx2->tgtHandle;
         tgtRef = nullptr;
     }
 
@@ -175,9 +175,9 @@ void CombatBehaviorMaintainOptimalRange::Enter() {
 
     CombatController* ctx = (CombatController*)(mgr->unk158)->unk20;  // src: GUESS (medium)
 
-    float tgtZ = tgtRef->unk5C;  // src: GUESS (medium)
+    float tgtZ = tgtRef->tgtZ;  // src: GUESS (medium)
     float dz = srcRef->data.location.z - tgtZ;
-    float tgtY = tgtRef->unk58;  // src: GUESS (medium)
+    float tgtY = tgtRef->tgtY;  // src: GUESS (medium)
     float dy = srcRef->data.location.y - tgtY;
     float dx = srcRef->data.location.x - tgtRef->unk54;
 

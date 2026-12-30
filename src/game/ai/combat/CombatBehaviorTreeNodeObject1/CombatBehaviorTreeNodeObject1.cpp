@@ -208,10 +208,10 @@ static_assert(sizeof(Struct_1408cf2e0_record) == 0x10, "Struct_1408cf2e0_record 
 namespace {
 // Struct_140879080_res: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879080_res {
-    unsigned int unk00;  // 00
+    unsigned int resId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    float unk10;                        // 10
+    void* resPtr;                        // 08  src: GUESS (low)
+    float resVal;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140879080_res) == 0x18, "Struct_140879080_res layout");
@@ -272,10 +272,10 @@ namespace {
 // Struct_140879080_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879080_dst {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int resId;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    float unk18;                        // 18
+    void* resPtr;                        // 10  src: GUESS (low)
+    float resVal;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -394,14 +394,14 @@ __int64 CombatBehaviorTreeNodeObject1::FillCombatTargetRecord(char* src /* src: 
 
     // Raw function pointer stored at this+0x28, not a vtable slot.
     Struct_140879080_res* res = (Struct_140879080_res*)(*(FunctionPointer<char*(char*)>*)((Struct_140879080_this*)this)->unk28)(target);  // src: GUESS (medium)
-    unsigned int resId = res->unk00;  // src: GUESS (low)
-    Opaque_140879080_resPtr* resPtr = (Opaque_140879080_resPtr*)res->unk08;  // src: GUESS (low)
-    float resVal = res->unk10;  // src: GUESS (low)
+    unsigned int resId = res->resId;  // src: GUESS (low)
+    Opaque_140879080_resPtr* resPtr = (Opaque_140879080_resPtr*)res->resPtr;  // src: GUESS (low)
+    float resVal = res->resVal;  // src: GUESS (low)
 
     dst->unk00 = 0;
-    dst->unk08 = resId;
-    dst->unk18 = resVal;
-    dst->unk10 = resPtr;
+    dst->resId = resId;
+    dst->resVal = resVal;
+    dst->resPtr = resPtr;
     dst->unk20 = 0;
     dst->unk28 = 0;
 

@@ -5,7 +5,7 @@
 namespace {
 // Struct_14159ed70_outPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159ed70_outPtr {
-    void* unk00;  // 00
+    void* steamClient;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159ed70_outPtr) == 0x8, "Struct_14159ed70_outPtr layout");
 }
@@ -18,6 +18,6 @@ extern "C" __declspec(dllimport) void* SteamInternal_CreateInterface(const char*
 
 extern "C" void* sub_14159ed70(Struct_14159ed70_outPtr* outPtr /* src: GUESS (medium) */) {
     Opaque_14159ed70_steamClient* steamClient = (Opaque_14159ed70_steamClient*)SteamInternal_CreateInterface(str_SteamClient020);  // src: GUESS (high) (interface name in DAT string)
-    outPtr->unk00 = steamClient;
+    outPtr->steamClient = steamClient;
     return steamClient;  // src: GUESS (low)
 }

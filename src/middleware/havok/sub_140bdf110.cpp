@@ -41,7 +41,7 @@ namespace {
 struct Struct_140bdf110_a3 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bdf110_a3) == 0x18, "Struct_140bdf110_a3 layout");
@@ -107,8 +107,8 @@ extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbChar
         int size = unk98->animationNames.size;
         if (size >= 0) {
             unsigned int v4_dw = unk98->animationFilenames.size;
-            if (!v4_dw || animationIds->unk10 == v4_dw) {
-                unsigned int count = animationIds->unk10;
+            if (!v4_dw || animationIds->count == v4_dw) {
+                unsigned int count = animationIds->count;
                 if (count == (unsigned int)size && count != 0) {
                     unsigned int i = 0;
                     do {
@@ -179,7 +179,7 @@ extern "C" void sub_140bdf110(const char* object /* src: GUESS (low) */, hkbChar
                             dst->unk04 = xy >> 32;
                         }
                         ++i;
-                    } while (i < animationIds->unk10);
+                    } while (i < animationIds->count);
                 }
             }
         }

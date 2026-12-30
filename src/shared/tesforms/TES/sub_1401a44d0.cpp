@@ -22,7 +22,7 @@ struct Opaque_1401a44d0_unusedC;
 namespace {
 // Struct_1401a44d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a44d0_slot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a44d0_slot) == 0x8, "Struct_1401a44d0_slot layout");
 }
@@ -44,18 +44,18 @@ struct LocalRef {
 }
 
 extern "C" void sub_1401a44d0(TES* self /* src: GUESS (low) */, void* lookupKey /* src: GUESS (low) */, Struct_1401a44d0_slot* slot /* src: GUESS (medium) */, Opaque_1401a44d0_unusedC* unusedC /* src: GUESS (low) */, unsigned char flag /* src: GUESS (medium) */) {
-    Opaque_1401a44d0_curRef* prevRef = (Opaque_1401a44d0_curRef*)slot->unk00;  // src: GUESS (medium)
+    Opaque_1401a44d0_curRef* prevRef = (Opaque_1401a44d0_curRef*)slot->ref;  // src: GUESS (medium)
     if (prevRef != 0) {
-        slot->unk00 = 0;
+        slot->ref = 0;
         RelB((NiRefObject*)prevRef);
     }
     LocalRef localRef;  // src: GUESS (medium)
     int lookupResult = BSTextureDB_Demand(lookupKey, &localRef.p, flag ^ 1, 0, 3, 0, 0);  // src: GUESS (medium)
     if (lookupResult == 0) {
-        Opaque_1401a44d0_curRef* curRef = (Opaque_1401a44d0_curRef*)slot->unk00;  // src: GUESS (medium)
+        Opaque_1401a44d0_curRef* curRef = (Opaque_1401a44d0_curRef*)slot->ref;  // src: GUESS (medium)
         if (curRef != localRef.p) {
             if (localRef.p != 0) _InterlockedIncrement((volatile long*)((Struct_1401a44d0_p*)localRef.p)->unk08);
-            slot->unk00 = localRef.p;
+            slot->ref = localRef.p;
             if (curRef != 0) RelB((NiRefObject*)curRef);
         }
     }

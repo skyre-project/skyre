@@ -14,7 +14,7 @@ namespace {
 // Struct_140dcc5b0_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcc5b0_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcc5b0_base) == 0x10, "Struct_140dcc5b0_base layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140dcc5b0_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dcc5b0_t {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcc5b0_t) == 0x10, "Struct_140dcc5b0_t layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_140dcc5b0(void** tableHandle /* src: GUESS (medium) */, long
     Struct_140dcc5b0_t* t = (Struct_140dcc5b0_t*)*tableHandle;
     uint64_t new_cap;
     if (t) {
-        uint64_t mask = t->unk08;
+        uint64_t mask = t->mask;
         if (5 * t->unk00 <= 4 * mask + 4)
             goto insert;
         new_cap = 2 * mask + 2;
@@ -45,7 +45,7 @@ extern "C" void sub_140dcc5b0(void** tableHandle /* src: GUESS (medium) */, long
 
 insert:
     Struct_140dcc5b0_t* table = (Struct_140dcc5b0_t*)*tableHandle;
-    uint64_t idx = table->unk08 & hashMask;
+    uint64_t idx = table->mask & hashMask;
     ++table->unk00;
     Struct_140dcc5b0_base* base = (Struct_140dcc5b0_base*)*tableHandle;
     uint64_t* entry = (uint64_t*)&((Struct_140dcc5b0_base_el*)base)[idx];
@@ -55,7 +55,7 @@ insert:
         entry[3] = *keyValuePair[0];
         entry[4] = *keyValuePair[1];
     } else {
-        uint64_t mask = base->unk08;
+        uint64_t mask = base->mask;
         uint64_t free_idx = idx;
         do {
             free_idx = (free_idx + 1) & mask;

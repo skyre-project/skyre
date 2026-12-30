@@ -13,7 +13,7 @@ struct Struct_1406c24d0_self {
     unsigned char _pad_14[0x4];
     void* sentinel;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* table;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406c24d0_self) == 0x1A8, "Struct_1406c24d0_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" bool sub_1406c24d0(Struct_1406c24d0_self* self /* src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, *keyPtr);
 
-    Entry* table = (Entry*)self->unk1A0;  // src: GUESS (medium)
+    Entry* table = (Entry*)self->table;  // src: GUESS (medium)
     bool found = false;  // src: GUESS (high)
     if (table) {
         Entry* cur = &table[hash & (self->capacity - 1)];  // src: GUESS (medium)

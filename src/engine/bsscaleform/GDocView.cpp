@@ -24,7 +24,7 @@ namespace {
 // Struct_140e4f5a0_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4f5a0_entries {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryCount;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4f5a0_entries) == 0x10, "Struct_140e4f5a0_entries layout");
 }
@@ -39,7 +39,7 @@ void GDocView::OnDocumentParagraphRemoving(void* request__p) {
     bool matchFound = false;  // src: GUESS (medium)
     Struct_140e4f5a0_entries* entries = (Struct_140e4f5a0_entries*)&self->unk48;  // src: GUESS (medium)
     while (entries) {
-        uint64_t entryCount = entries->unk08;  // src: GUESS (medium)
+        uint64_t entryCount = entries->entryCount;  // src: GUESS (medium)
         if ((uint64_t)entryIndex >= entryCount || (int32_t)entryIndex < 0)
             break;
         int32_t* entry = *(int32_t**)(entries->unk00 + 8ULL * entryIndex);  // src: GUESS (medium)
@@ -52,7 +52,7 @@ void GDocView::OnDocumentParagraphRemoving(void* request__p) {
                 entry[2] |= 0xFFFFFF;
             else
                 entry[2] = -1;
-            entryCount = entries->unk08;
+            entryCount = entries->entryCount;
         } else if (matchFound) {
             break;
         }

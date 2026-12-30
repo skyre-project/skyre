@@ -8,11 +8,11 @@
 namespace {
 // Struct_1412445e0_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412445e0_query {
-    int unk00;                          // 00
+    int queryType;                          // 00  src: GUESS (low)
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float targetZ;                        // 10  src: GUESS (low)
     float unk14;                        // 14
 };
 static_assert(sizeof(Struct_1412445e0_query) == 0x18, "Struct_1412445e0_query layout");
@@ -42,9 +42,9 @@ extern "C" bool sub_1412445e0(Struct_1412445e0_query* query /* src: GUESS (mediu
     float targetZ = rot1.z;  // src: GUESS (medium)
     *(uint64_t*)&targetAngles.x = 0;
 
-    int queryType = query->unk00;  // src: GUESS (medium)
+    int queryType = query->queryType;  // src: GUESS (medium)
     if (queryType == 1) {
-        targetZ = query->unk10;
+        targetZ = query->targetZ;
     } else if ((unsigned int)(queryType - 2) <= 1) {
         NiPoint3 diff;  // src: GUESS (medium)
         float dx = query->unk04 - pos.x;  // src: GUESS (low)
@@ -60,7 +60,7 @@ extern "C" bool sub_1412445e0(Struct_1412445e0_query* query /* src: GUESS (mediu
         if (dist >= 0.1f) {
             targetAngles.z = NiPoint3_GetZAngleFromVector(&diff.x);
             WrapAngleToRange(&targetAngles.z, -3.1415927f, 3.1415927f);
-            if (query->unk00 == 2) {
+            if (query->queryType == 2) {
                 float s = diff.z / dist;  // src: GUESS (low)
                 float pitch;  // src: GUESS (low)
                 if (s <= -1.0f) {

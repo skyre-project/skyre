@@ -10,7 +10,7 @@ namespace {
 struct Struct_141608810_nameString {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long size;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_141608810_nameString) == 0x20, "Struct_141608810_nameString layout");
@@ -31,9 +31,9 @@ extern "C" void sub_141608810(UI_Text2* self /* src: GUESS (low) */, Struct_1416
     const void* nameData = nameString;  // src: GUESS (medium)
     if (nameString->unk18 >= 0x10)
         nameData = (const void*)nameString->unk00;
-    unsigned long long size = nameString->unk10;  // src: GUESS (medium)
-    unsigned long long* otherSizePtr = &otherString->unk10;  // src: GUESS (medium)
-    if (size != otherString->unk10 || crt_memcmp(nameData, otherData, size)) {
+    unsigned long long size = nameString->size;  // src: GUESS (medium)
+    unsigned long long* otherSizePtr = &otherString->size;  // src: GUESS (medium)
+    if (size != otherString->size || crt_memcmp(nameData, otherData, size)) {
         // Release the old cached buffer before replacing the string.
         Opaque_141608810_oldBuf* oldBuf = (Opaque_141608810_oldBuf*)base->debugText;  // src: GUESS (medium)
         if (oldBuf)

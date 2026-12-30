@@ -9,7 +9,7 @@ namespace {
 struct Struct_14103b670_descriptor {
     unsigned char _pad_0[0x1];
     unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char altFlag;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x1];
     unsigned char unk04;                // 04
     unsigned char unk05;                // 05
@@ -60,7 +60,7 @@ __forceinline int BitLength(int val, bool isSigned) {
 extern "C" bool sub_14103b670(const BC7BlockEncodeParams* fmt /* src: GUESS (medium) */, const int* comps /* src: GUESS (medium) */) {
     uint8_t signedFlag = fmt->isSigned;  // src: GUESS (medium)
     const Struct_14103b670_descriptor* descriptor = (Struct_14103b670_descriptor*)&g_RefineEndpointPairComponent_data[20ULL * (const uint8_t)fmt->mode];  // src: GUESS (medium)
-    uint8_t altFlag = descriptor->unk02;  // src: GUESS (low)
+    uint8_t altFlag = descriptor->altFlag;  // src: GUESS (low)
 
     int redFirstBits = BitLength(comps[0], signedFlag != 0);  // src: GUESS (medium)
     int greenFirstBits = BitLength(comps[1], signedFlag != 0);  // src: GUESS (medium)

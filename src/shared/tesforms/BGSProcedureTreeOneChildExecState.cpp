@@ -40,7 +40,7 @@ struct Struct_14048b260_owner {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x1800];
-    void* unk1820;  // 1820
+    void* entries;  // 1820  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048b260_owner) == 0x1828, "Struct_14048b260_owner layout");
 }
@@ -185,7 +185,7 @@ void BGSProcedureTreeOneChildExecState::LoadGame(BGSLoadGameBuffer* buf /* src: 
     Struct_14048b260_owner* map = (Struct_14048b260_owner*)BGSProcedureTreeExecStateFactory_QInstance();
     unsigned hash;
     BSCRC32_CRC_8Bytes(&hash, typeName.k);
-    HNode* entries = (HNode*)map->unk1820;
+    HNode* entries = (HNode*)map->entries;
     if (entries) {
         const HNode* entry = &entries[hash & (map->unk0C - 1)];
         if (entry->next) {

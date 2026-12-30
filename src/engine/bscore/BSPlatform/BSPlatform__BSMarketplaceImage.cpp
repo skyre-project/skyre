@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1412ea910_asyncReq) == 0x50, "Struct_1412ea910_async
 namespace {
 // Struct_1412ea910_chunk: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412ea910_chunk {
-    unsigned long long unk00;           // 00
+    unsigned long long buffer;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -147,7 +147,7 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
         Struct_1412ea910_chunk* chunk = (Struct_1412ea910_chunk*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x20, 0, false);  // src: GUESS (medium) 32-byte buffer descriptor
         if (chunk) {
             uint64_t cap = sub_1412b71a0();  // src: GUESS (low) capacity value
-            chunk->unk00 = payload;
+            chunk->buffer = payload;
             chunk->unk08 = payloadSize;
             chunk->unk10 = 0;
             chunk->unk18 = cap;
@@ -155,8 +155,8 @@ __int64 BSPlatform__BSMarketplaceImage::MediaImageDownload(uint64_t payload /* s
             chunk = nullptr;
         }
 
-        if (chunk->unk00 && chunk->unk08 > 0) {
-            req.buf = chunk->unk00;
+        if (chunk->buffer && chunk->unk08 > 0) {
+            req.buf = chunk->buffer;
             uint64_t sz = chunk->unk18;  // src: GUESS (low) buffer size
             if (chunk->unk08 > sz) {
                 sz = chunk->unk08;

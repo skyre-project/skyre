@@ -6,9 +6,9 @@ namespace {
 // Struct_140216ca0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140216ca0_map {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int mapCapacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140216ca0_map) == 0x18, "Struct_140216ca0_map layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140216ca0_map) == 0x18, "Struct_140216ca0_map layout
 namespace {
 // Struct_140216ca0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140216ca0_node {
-    char* unk00;                        // 00
+    char* next;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     char* unk10;                        // 10
 };
@@ -31,9 +31,9 @@ namespace {
 struct Struct_140216ca0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int bucketCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* bucketArray;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140216ca0_self) == 0x20, "Struct_140216ca0_self layout");
 }
@@ -60,9 +60,9 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void sub_140216ca0(Struct_140216ca0_self* self /* src: GUESS (medium) */) {
     Struct_140216ca0_map* map = (Struct_140216ca0_map*)&self->unk08;  // src: GUESS (medium)
     unsigned bucketIndex = 0;  // src: GUESS (medium)
-    unsigned bucketCount = self->unk10;  // src: GUESS (medium)
+    unsigned bucketCount = self->bucketCount;  // src: GUESS (medium)
     if (bucketCount) {
-        Opaque_140216ca0_bucketArray* bucketArray = (Opaque_140216ca0_bucketArray*)self->unk18;  // src: GUESS (medium)
+        Opaque_140216ca0_bucketArray* bucketArray = (Opaque_140216ca0_bucketArray*)self->bucketArray;  // src: GUESS (medium)
         Struct_140216ca0_node* node;  // src: GUESS (medium)
         for (;;) {
             node = (Struct_140216ca0_node*)((char**)bucketArray)[bucketIndex];
@@ -71,17 +71,17 @@ extern "C" void sub_140216ca0(Struct_140216ca0_self* self /* src: GUESS (medium)
         }
         do {
             Struct_140216ca0_value* value = (Struct_140216ca0_value*)node->unk10;  // src: GUESS (medium)
-            char* next = node->unk00;  // src: GUESS (low)
+            char* next = node->next;  // src: GUESS (low)
             if (next) {
                 node = (Struct_140216ca0_node*)next;
             } else {
                 unsigned long long key = node->unk08;  // src: GUESS (low)
                 unsigned nextIdx = ((unsigned (*)(void*, unsigned long long))((void**)map->unk00)[1])(map, key) + 1;  // src: GUESS (medium)
-                unsigned mapCap = map->unk08;  // src: GUESS (medium)
+                unsigned mapCap = map->mapCapacity;  // src: GUESS (medium)
                 if (nextIdx >= mapCap) {
                     node = nullptr;
                 } else {
-                    char** buckets = (char**)map->unk10;  // src: GUESS (medium)
+                    char** buckets = (char**)map->buckets;  // src: GUESS (medium)
                     for (;;) {
                         node = (Struct_140216ca0_node*)buckets[nextIdx];
                         if (node) break;

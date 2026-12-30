@@ -9,7 +9,7 @@ namespace {
 // Struct_140e5fe30_array: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e5fe30_array {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140e5fe30_array) == 0x18, "Struct_140e5fe30_array layout");
@@ -19,7 +19,7 @@ extern "C" void GArrayDataBase_Reserve_8_eb300(void* self, void* val, unsigned l
 
 extern "C" void sub_140e5fe30(Struct_140e5fe30_array* array /* src: GUESS (medium) */, Opaque_140e5fe30_val* val /* src: GUESS (low) */, unsigned long long newSize /* src: GUESS (medium) */) {
     Struct_140e5fe30_array* self = array;  // src: GUESS (medium) object base, fields at +0x8 size and +0x10 capacity
-    unsigned long long size = self->unk08;  // src: GUESS (medium) current element count
+    unsigned long long size = self->size;  // src: GUESS (medium) current element count
     if (newSize < size) {
         void** elem = (void**)(self->unk00) + (size - 1);  // src: GUESS (medium) last element of the data buffer
         u64 remaining = size - newSize;  // src: GUESS (medium) elements to destroy
@@ -39,5 +39,5 @@ extern "C" void sub_140e5fe30(Struct_140e5fe30_array* array /* src: GUESS (mediu
         // grow past capacity: reallocate with headroom (newSize * 1.25)
         GArrayDataBase_Reserve_8_eb300(array, val, newSize + (newSize >> 2));
     }
-    self->unk08 = newSize;
+    self->size = newSize;
 }

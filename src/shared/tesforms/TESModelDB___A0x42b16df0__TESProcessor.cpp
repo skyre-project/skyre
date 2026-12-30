@@ -37,7 +37,7 @@ namespace {
 // Struct_1401d18c0_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d18c0_chainHead {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d18c0_chainHead) == 0x10, "Struct_1401d18c0_chainHead layout");
 }
@@ -82,7 +82,7 @@ long long TESModelDB___A0x42b16df0__TESProcessor::Update3DNode(unsigned int* ctx
             char inChain = 0;  // src: GUESS (medium)
             if (chainHead) {
                 while ((char*)chainHead != NiControllerManager_ms_RTTI) {
-                    chainHead = (Struct_1401d18c0_chainHead*)chainHead->unk08;
+                    chainHead = (Struct_1401d18c0_chainHead*)chainHead->next;
                     if (!chainHead) goto L6;
                 }
                 inChain = 1;

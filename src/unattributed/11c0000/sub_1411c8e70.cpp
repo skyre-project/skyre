@@ -10,7 +10,7 @@ namespace {
 // Struct_1411c8e70_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c8e70_next {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* slotPtr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c8e70_next) == 0x30, "Struct_1411c8e70_next layout");
 }
@@ -50,7 +50,7 @@ extern "C" char sub_1411c8e70(BSNavmeshInfoSearch* self /* src: GUESS (high) */,
         char* newHead;  // src: GUESS (medium)
         popped = (Struct_1411c8e70_popped*)*slotPtr;
         if (next) {
-            next->unk28 = slotPtr;
+            next->slotPtr = slotPtr;
             newHead = *(char**)(*slotPtr + 0x30);
         } else {
             newHead = 0;

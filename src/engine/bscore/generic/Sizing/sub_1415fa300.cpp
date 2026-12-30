@@ -12,8 +12,8 @@ namespace {
 // Struct_1415fa300_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fa300_out {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float secondValue;                        // 08  src: GUESS (low)
+    float firstValue;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fa300_out) == 0x10, "Struct_1415fa300_out layout");
 }
@@ -25,7 +25,7 @@ extern "C" void* sub_1415fa300(Struct_1415f9d60* arg1 /* src: GUESS (low) */, St
     float secondValue = Sizing_GetItemWidth(arg1);  // src: GUESS (low)
     // out is cleared first, then the two results land at +0xC and +0x8
     out->unk00 = 0;
-    out->unk0C = firstValue;
-    out->unk08 = secondValue;
+    out->firstValue = firstValue;
+    out->secondValue = secondValue;
     return out;  // src: GUESS (low)
 }

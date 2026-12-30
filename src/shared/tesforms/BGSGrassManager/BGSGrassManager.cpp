@@ -141,9 +141,9 @@ struct Struct_140207980_fn {
 namespace {
 // Struct_1402081a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402081a0_entry {
-    unsigned long long unk00;  // 00
+    unsigned long long outVal;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long grassObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402081a0_entry) == 0x18, "Struct_1402081a0_entry layout");
 }
@@ -338,9 +338,9 @@ static_assert(sizeof(Struct_140208cc0_replayPtr) == 0x10, "Struct_140208cc0_repl
 namespace {
 // Struct_140208cc0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140208cc0_slot {
-    int unk00;                          // 00
-    int unk04;                          // 04
-    char* unk08;                        // 08
+    int nameKey;                          // 00  src: GUESS (low)
+    int extKey;                          // 04  src: GUESS (low)
+    char* recPtr;                        // 08  src: GUESS (low)
     unsigned char unk10[0x1F0];         // 10  src: SHAPE (embedded object: address only)
     char* unk200;                       // 200
 };
@@ -412,11 +412,11 @@ struct Struct_140209020_a2 {
     long long land;                     // 10  // src: FO4_PDB (confidence: high) (CreateGrassParams::pLand)
     void* unk18;                        // 18
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* table;                        // 28  src: GUESS (low)
     float unk30;                        // 30
-    float unk34;                        // 34
+    float heightSpan;                        // 34  src: GUESS (low)
     int unk38;                          // 38
-    float unk3C;                        // 3C
+    float heightMid;                        // 3C  src: GUESS (low)
     unsigned int unk40;                 // 40
     unsigned int unk44;                 // 44
 };
@@ -463,7 +463,7 @@ namespace {
 // Struct_140208f60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140208f60_self {
     unsigned char _pad_0[0x60];
-    float unk60;  // 60
+    float scale;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     void* unk68;  // 68
 };
@@ -475,11 +475,11 @@ struct Struct_140208f60_cur {
     unsigned char _pad_0[0x118];
     unsigned long long unk118;  // 118
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short count;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2A];
     unsigned char unk150;  // 150
     unsigned char _pad_151[0x2F];
-    float unk180;  // 180
+    float scaledX;  // 180  src: GUESS (low)
     unsigned char _pad_184[0x4];
 };
 static_assert(sizeof(Struct_140208f60_cur) == 0x188, "Struct_140208f60_cur layout");
@@ -750,17 +750,17 @@ unsigned char BGSGrassManager::AddCellGrassFromFile(TESObjectCELL* targetCell /*
                     Struct_1402081a0_entry* entry = (Struct_1402081a0_entry*)TESObjectCELL_GetGrassData(cell, (char*)grassObj);
                     if (!entry) {
                         entry = (Struct_1402081a0_entry*)(new GrassNode());
-                        volatile long* oldObj = (volatile long*)entry->unk10;
+                        volatile long* oldObj = (volatile long*)entry->grassObj;
                         if (oldObj != (volatile long*)grassObj) {
                             _InterlockedIncrement((volatile long*)&grassObj->_refCount);
-                            entry->unk10 = (uint64_t)grassObj;
+                            entry->grassObj = (uint64_t)grassObj;
                             if (oldObj) {
                                 if (_InterlockedExchangeAdd(oldObj + 2, -1) == 1) {
                                     ((NiRefObject*)oldObj)->DeleteThis();
                                 }
                             }
                         }
-                        entry->unk00 = outVal;
+                        entry->outVal = outVal;
                         BSFixedString_assign_b11e0((char**)((uint64_t*)entry + 1), (char**)&fs.ptr);
 
                         IAllocatorFunctor_1402081a0 func1;
@@ -992,9 +992,9 @@ long long BGSGrassManager::CreateCellGrassDirectory() {
                 }
                 l.write = (char*)&slot->unk10;
                 ++l.count;
-                slot->unk00 = nameKey;
-                slot->unk04 = extKey;
-                slot->unk08 = recPtr;
+                slot->nameKey = nameKey;
+                slot->extKey = extKey;
+                slot->recPtr = recPtr;
             }
         }
     }
@@ -1057,7 +1057,7 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
     unsigned saved = core1_tlsAllocTag;
     core1_tlsAllocTag = 0x22;
     Struct_140209020_X* X = (Struct_140209020_X*)settings->unk20;
-    float* table = (float*)settings->unk28;
+    float* table = (float*)settings->table;
     TESObjectLAND* ctx = (TESObjectLAND*)settings->land;
 
     float cnt = (float)(long long)manager->unk78;
@@ -1142,8 +1142,8 @@ unsigned BGSGrassManager::CreateGrass(void* a2__p) {
                     }
                     bool reject = !ok;
                     if (ok) {
-                        float heightMid = settings->unk3C;
-                        float heightSpan = settings->unk34;
+                        float heightMid = settings->heightMid;
+                        float heightSpan = settings->heightSpan;
                         int sw = settings->unk38;
                         if ((unsigned long long)(long long)sw > 5) {
                             reject = false;
@@ -1329,13 +1329,13 @@ long long BGSGrassManager::UpdateGrassScale(void* ctx__p, void* extra__p) {
     Struct_140208f60_self* self /* src: GUESS (high) */ = (Struct_140208f60_self*)this;
     Opaque_140208f60_ctx* ctx /* src: GUESS (low) */ = (Opaque_140208f60_ctx*)ctx__p;
     Opaque_140208f60_extra* extra /* src: GUESS (low) */ = (Opaque_140208f60_extra*)extra__p;
-    float scale = self->unk60;  // src: GUESS (low)
+    float scale = self->scale;  // src: GUESS (low)
     float scaledX = scale * g_BGSGrassManager_UpdateGrassScale_float;  // src: GUESS (low)
     float clamped = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(scale), _mm_set_ss(fGrassStartFadeDistance_Grass)));  // src: GUESS (medium)
     sub_14151dca0(0.0f, 0.0f, clamped * g_BGSGrassManager_UpdateGrassScale_float, scaledX);
     Struct_140208f60_cur* cur = (Struct_140208f60_cur*)self->unk68;  // src: GUESS (medium)
     unsigned long long offset = 0;  // src: GUESS (medium)
-    unsigned short count = cur->unk124;  // src: GUESS (medium)
+    unsigned short count = cur->count;  // src: GUESS (medium)
     if (count) {
         u64 remaining = count;  // src: GUESS (high)
         do {
@@ -1346,7 +1346,7 @@ long long BGSGrassManager::UpdateGrassScale(void* ctx__p, void* extra__p) {
                 if (cur) {
                     // only entries of type 0xA get the updated value
                     if (cur->unk150 == 0xA)
-                        cur->unk180 = scaledX;
+                        cur->scaledX = scaledX;
                 }
             }
             offset += 8;

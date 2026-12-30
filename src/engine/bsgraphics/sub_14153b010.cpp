@@ -6,7 +6,7 @@ namespace {
 // Struct_14153b010_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14153b010_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -20,7 +20,7 @@ extern "C" void BSCompoundFrustum_dtor(BSCompoundFrustum* p);  // 140ff72a0: Pai
 
 extern "C" void sub_14153b010(Struct_14153b010_self* self /* src: GUESS (medium) */) {
     try {
-        char* entries = self->unk08;  // src: GUESS (medium) array base at +0x8
+        char* entries = self->entries;  // src: GUESS (medium) array base at +0x8
         unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*countPtr) {

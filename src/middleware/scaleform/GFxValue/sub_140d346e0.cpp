@@ -107,7 +107,7 @@ namespace {
 // Struct_140d346e0_cd8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d346e0_cd8 {
     unsigned char _pad_0[0xF0];
-    Struct_140d346e0_v37* unkF0;  // F0
+    Struct_140d346e0_v37* pathHandle;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d346e0_cd8) == 0xF8, "Struct_140d346e0_cd8 layout");
 }
@@ -405,7 +405,7 @@ extern "C" bool sub_140d346e0(GFxASCharacter* self /* src: GUESS (medium) */, in
                 pathHandle = (Struct_140d346e0_v37*)GFxASCharacter_CreateCharacterHandle((GFxASCharacter*)cur);
                 if (!pathHandle) {
                     Struct_140d346e0_cd8* cd8 = (Struct_140d346e0_cd8*)(*(char* (**)(char*))(*(char**)cur + 0xD8))((char*)cur);
-                    pathHandle = cd8->unkF0;
+                    pathHandle = cd8->pathHandle;
                 }
             }
             GStringBuffer_Insert(sb, *(char**)pathHandle->unk10, 0, -1);

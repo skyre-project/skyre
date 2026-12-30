@@ -11,7 +11,7 @@ struct Struct_140ceed20_entry {
     unsigned char _pad_0[0x30];
     void* unk30;  // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140ceed20_entry) == 0x48, "Struct_140ceed20_entry layout");
@@ -32,7 +32,7 @@ void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
     }
     do {
         Struct_140ceed20_entry* entry = (Struct_140ceed20_entry*)*it;  // src: GUESS (medium) current entry
-        unsigned count = entry->unk40;  // src: GUESS (medium) element count
+        unsigned count = entry->count;  // src: GUESS (medium) element count
         if (count) {
             int* first = (int*)entry->unk30;  // src: GUESS (medium) element array, 24-byte stride
             int* last = &first[6 * count];  // src: GUESS (medium) one past last element
@@ -51,7 +51,7 @@ void ControlMap::SetGamePadType_eed20(int keyBase /* src: GUESS (medium) */) {
                 LABEL_10:
                     keyPtr += 6;
                 } while (keyPtr - 2 != last);
-                count = entry->unk40;
+                count = entry->count;
             }
         }
         int (*cmp)(void*, void*) = CompareFormatVersion;  // src: GUESS (low) comparator for sort

@@ -21,7 +21,7 @@ struct Struct_141492d30_out {
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141492d30_out) == 0x20, "Struct_141492d30_out layout");
@@ -58,8 +58,8 @@ extern "C" void sub_141492d30(char* head /* src: GUESS (medium) */, Struct_14149
     // retail swaps a2+0x18 with the temp's size dword at +0x18 (v15, rsp+0x40 = v12+0x18), not +0x14: ours handed
     // the caller a garbage element count, and its teardown released garbage strings (save crash in
     // sub_140eb2360 under sub_1414a1a00, 11-08)
-    unsigned tmp32 = out->unk18;  // src: GUESS (high) swap scratch
-    out->unk18 = temp.size;
+    unsigned tmp32 = out->size;  // src: GUESS (high) swap scratch
+    out->size = temp.size;
     temp.size = tmp32;
     unsigned long long tmp64 = out->unk00;  // src: GUESS (high) swap scratch
     out->unk00 = temp.a;

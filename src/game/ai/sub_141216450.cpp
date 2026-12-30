@@ -47,7 +47,7 @@ namespace {
 // Struct_141216450_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141216450_pair {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* idList;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141216450_pair) == 0x10, "Struct_141216450_pair layout");
 }
@@ -63,7 +63,7 @@ extern "C" char sub_141216450(MovementControllerAI* self, unsigned int (*resolve
         held = (MovementTweenerArbiter*)((uintptr_t)slotRef->unk00 & ~(uintptr_t)1);
         if (held)
             _InterlockedIncrement((volatile long*)&held->_refCount);
-        Struct_141216450_list* idList = (Struct_141216450_list*)pair->unk08;  // src: GUESS (medium)
+        Struct_141216450_list* idList = (Struct_141216450_list*)pair->idList;  // src: GUESS (medium)
         Struct_141216450_holder* holder = (Struct_141216450_holder*)pair->unk00;  // src: GUESS (medium)
         for (unsigned int idPos = 0; idPos < idList->unk18; idPos++) {  // src: GUESS (medium)
             unsigned int resolvedIdx = sub_141217010(&((unsigned long long*)idList->unk08)[(uintptr_t)idPos]);  // src: GUESS (medium)

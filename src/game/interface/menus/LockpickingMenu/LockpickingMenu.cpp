@@ -31,7 +31,7 @@ namespace {
 // Struct_14094dc60_lock: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14094dc60_lock {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* lockSource;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094dc60_lock) == 0x18, "Struct_14094dc60_lock layout");
 }
@@ -759,12 +759,12 @@ long long LockpickingMenu::OpenLockpickingMenu() {
             Struct_14094dc60_lock* lock = (Struct_14094dc60_lock*)lockRef;  // src: GUESS (medium) same lock data, kept for null test
             REFR_LOCK* lockSource;  // src: GUESS (medium) lock owner, from +0x10 or GetLock
             if (lockRef)
-                lockSource = (REFR_LOCK*)lockRef->unk10;
+                lockSource = (REFR_LOCK*)lockRef->lockSource;
             else
                 lockSource = (REFR_LOCK*)TESObjectREFR_GetLock((char*)this);
             int lockLevel = lockSource->GetLockLevel((TESObjectREFR*)this);  // src: GUESS (medium) lock level
             TESForm* lockpick = BGSDefaultObjectManager_GetDefaultObject(5);  // src: GUESS (low) lockpick form, index 5
-            if (lock && (lockLevel == 5 || REFR_LOCK_IsBroken(lock->unk10))) {
+            if (lock && (lockLevel == 5 || REFR_LOCK_IsBroken(lock->lockSource))) {
                 SendHUDMessage_ShowHUDMessage((const char*)sImpossibleLock, str_DRSLocked, true);
             } else if ((int)g_pPlayer->GetItemCount((TESBoundObject*)pLockpick) ||
                        (lockpick && (int)g_pPlayer->GetItemCount((TESBoundObject*)lockpick) > 0)) {

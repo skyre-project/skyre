@@ -52,7 +52,7 @@ namespace {
 // Struct_140281ed0_lockInfo: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140281ed0_lockInfo {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140281ed0_lockInfo) == 0x18, "Struct_140281ed0_lockInfo layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_140281c10_lock: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140281c10_lock {
     unsigned char _pad_0[0x8];
-    Struct_140281c10_lock_unk08* unk08;  // 08
+    Struct_140281c10_lock_unk08* keyForm;  // 08  src: GUESS (low)
     char unk10;                          // 10
     unsigned char _pad_11[0x7];
 };
@@ -387,7 +387,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
 
     Struct_140281c10_lock* lock = (Struct_140281c10_lock*)targetRef->GetLock();  // src: GUESS (high) -- GetLock
     if (lock && (lock->unk10 & 1) != 0 && !isOwner) {
-        TESKey* keyForm = (TESKey*)lock->unk08;  // src: GUESS (low) -- lock key form
+        TESKey* keyForm = (TESKey*)lock->keyForm;  // src: GUESS (low) -- lock key form
         if (keyForm && Actor_HasObjects(actor, keyForm, 0, 1, 0, &outCount)) {
             if (!g_TESObjectCONT_Activate_ptr && actor == TESObjectREFR_pPlayerRefr) {
                 g_TESObjectCONT_Activate_ptr = (char*)targetRef;
@@ -397,7 +397,7 @@ bool TESObjectCONT::Activate(TESObjectREFR* targetRef /* src: COMMONLIB (high) *
                     targetRef->AddLockChange();
                 }
                 const char* fmt = sOpenWithKey;  // src: GUESS (medium) -- HUD message format
-                TESFullName* obj = (TESFullName*)&lock->unk08->unk30;  // src: GUESS (low)
+                TESFullName* obj = (TESFullName*)&lock->keyForm->unk30;  // src: GUESS (low)
                 const char* name = obj->GetFullName();  // src: GUESS (medium) -- display name
                 char buffer[260];  // src: GUESS (medium) -- HUD message text
                 crt_sprintf_s_18990(buffer, 0xFF, fmt, name);
@@ -453,9 +453,9 @@ int TESObjectCONT::GetActivateText(TESObjectREFR* activator /* src: GUESS (high)
         lockInfo = (Struct_140281ed0_lockInfo*)activator->GetLock();
     } else {
         lockInfo = (Struct_140281ed0_lockInfo*)activator->GetExtraLock();
-        lockInfo = (Struct_140281ed0_lockInfo*)lockInfo->unk10;
+        lockInfo = (Struct_140281ed0_lockInfo*)lockInfo->next;
     }
-    bool hasLockFlag = !(lockInfo == nullptr || (*((unsigned char*)&lockInfo->unk10) & 1) == 0);  // src: GUESS (low)
+    bool hasLockFlag = !(lockInfo == nullptr || (*((unsigned char*)&lockInfo->next) & 1) == 0);  // src: GUESS (low)
     int lockLevel = (lockInfo == nullptr) ? 6 : REFR_LOCK_GetLockLevel(lockInfo, activator);  // src: GUESS (medium) GetLockLevel
     int itemCount = activator->GetInventoryItemCount(0, 0);  // src: GUESS (medium) GetInventoryItemCount
     char isCrime = activator->IsCrimeToActivate();  // src: GUESS (medium) IsCrimeToActivate

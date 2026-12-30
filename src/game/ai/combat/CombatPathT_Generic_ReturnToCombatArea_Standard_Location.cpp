@@ -67,7 +67,7 @@ struct Struct_1408c0740_newReq {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
+    void* ref;                       // 138  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned int unk144;                // 144
     unsigned int unk148;                // 148
@@ -87,7 +87,7 @@ struct Struct_1408c0740_src {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    Struct_1408c0740_srcRef* unk138;    // 138
+    Struct_1408c0740_srcRef* ref;    // 138  src: GUESS (low)
     unsigned int unk140;                // 140
     unsigned int unk144;                // 144
     unsigned int unk148;                // 148
@@ -280,11 +280,11 @@ void* CombatPathT_Generic_ReturnToCombatArea_Standard_Location::CloneCombatPathi
         newReq->unk128 = src->unk128;
         newReq->unk12C = src->unk12C;
         newReq->unk130 = src->unk130;
-        newReq->unk138 = src->unk138;
-        srcRef = src->unk138;
+        newReq->ref = src->ref;
+        srcRef = src->ref;
         if (srcRef)
             _InterlockedIncrement((volatile long*)&srcRef->unk08);
-        newReq->unk138 = srcRef;
+        newReq->ref = srcRef;
         newReq->unk140 = src->unk140;
         newReq->unk144 = src->unk144;
         newReq->unk148 = src->unk148;

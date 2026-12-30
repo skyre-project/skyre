@@ -32,8 +32,8 @@ namespace {
 // Struct_140e035d0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e035d0_slot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long freeSlot;           // 10  src: GUESS (low)
+    unsigned long long homeSlot;           // 18  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
 };
@@ -71,7 +71,7 @@ LABEL_6:
     Struct_140e035d0_slot* slot = (Struct_140e035d0_slot*)((Struct_140e035d0_tb_el*)tb)[homeSlot].unk00;
     __int64 result;
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        slot->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         result = *key;
     } else {
         unsigned __int64 freeSlot = homeSlot;
@@ -79,27 +79,27 @@ LABEL_6:
             freeSlot = tb->unk08 & (freeSlot + 1);
         while (((Struct_140e035d0_tb_el*)tb)[freeSlot].unk10 != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140e035d0_v16* unk00 = (Struct_140e035d0_v16*)((Struct_140e035d0_tb_el*)tb)[freeSlot].unk00;
-        unsigned __int64 unk18 = slot->unk18;
+        unsigned __int64 unk18 = slot->homeSlot;
         if (unk18 == homeSlot) {
             unk00->unk10 = unk10;
-            unk00->unk18 = slot->unk18;
+            unk00->unk18 = slot->homeSlot;
             unk00->unk20 = slot->unk20;
             result = *key;
-            slot->unk10 = freeSlot;
+            slot->freeSlot = freeSlot;
         } else {
             unsigned long long* previousLink = &((unsigned long long*)tb)[3 * unk18 + 2];
             unsigned __int64 i = *previousLink;
             for (; *previousLink != homeSlot; i = *previousLink)
                 previousLink = &((unsigned long long*)tb)[3 * i + 2];
             unk00->unk10 = unk10;
-            unk00->unk18 = slot->unk18;
+            unk00->unk18 = slot->homeSlot;
             unk00->unk20 = slot->unk20;
             *previousLink = freeSlot;
             result = *key;
-            slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            slot->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
     slot->unk20 = result;
-    slot->unk18 = homeSlot;
+    slot->homeSlot = homeSlot;
     return result;
 }

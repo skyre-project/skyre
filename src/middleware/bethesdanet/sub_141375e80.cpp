@@ -9,7 +9,7 @@ struct Struct_141375e80_a1 {
     unsigned int unk188;                // 188
     unsigned char _pad_18C[0x8C];
     void* unk218;                       // 218
-    unsigned int unk220;                // 220
+    unsigned int off;                // 220  src: GUESS (low)
     unsigned int unk224;                // 224
     unsigned char _pad_228[0xFC1];
     unsigned char unk11E9[0x7];  // 11E9  src: SHAPE (embedded object: address only)
@@ -58,7 +58,7 @@ extern "C" void sub_141375e80(Struct_141375e80_a1* self /* src: GUESS (medium) *
         return;
     case 0x40000u: {
         unsigned int cnt = *(unsigned int*)eventData;
-        unsigned int off = self->unk220;
+        unsigned int off = self->off;
         unsigned int rem = self->unk188 - off;
         if (rem) {
             if (rem >= cnt)

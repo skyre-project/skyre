@@ -11,11 +11,11 @@ namespace {
 struct Struct_1403b5e30_base {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
-    int unk08;                          // 08
+    int available;                          // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     Struct_1403b5e30_bucket* unk10;     // 10
     unsigned char _pad_18[0x8];
-    Struct_1403b5e30_bucket* unk20;     // 20
+    Struct_1403b5e30_bucket* buckets;     // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b5e30_base) == 0x28, "Struct_1403b5e30_base layout");
 }
@@ -46,7 +46,7 @@ void SetEntry_1403b5e30(Struct_1403b5e30_bucket* slot, const u64& key, const uns
 // takes the next free node, searching down from the last one handed out; a node is free when its link is null
 Struct_1403b5e30_bucket* GetNewEntry_1403b5e30(Struct_1403b5e30_base* base, Struct_1403b5e30_bucket* table) {
     Struct_1403b5e30_bucket* result = 0;
-    const unsigned int available = base->unk08;
+    const unsigned int available = base->available;
     if (available != 0) {
         const unsigned int mask = base->unk04 - 1;
         do {
@@ -55,7 +55,7 @@ Struct_1403b5e30_bucket* GetNewEntry_1403b5e30(Struct_1403b5e30_base* base, Stru
             if (candidate->unk10 == 0)
                 result = candidate;
         } while (result == 0);
-        base->unk08 = available - 1;
+        base->available = available - 1;
     }
     return result;
 }
@@ -68,13 +68,13 @@ extern "C" char sub_1403b5e30(Table* self, u64* key, unsigned* val, bool* /* unu
     BSCRC32_CRC_8Bytes(&keyHash, *key);
     const unsigned hash = keyHash;  // src: GUESS (medium) (low bits pick the bucket)
     for (;;) {
-        Struct_1403b5e30_bucket* buckets = base->unk20;  // src: GUESS (medium) (bucket array base)
+        Struct_1403b5e30_bucket* buckets = base->buckets;  // src: GUESS (medium) (bucket array base)
         if (buckets) {
             Struct_1403b5e30_bucket* bucket = &buckets[hash & (base->unk04 - 1)];  // src: GUESS (medium) (bucket for key)
             if (!bucket->unk10) {
                 // empty bucket: the new entry takes it and the sentinel ends its chain
                 SetEntry_1403b5e30(bucket, *key, *val, base->unk10);
-                --base->unk08;
+                --base->available;
                 return 1;
             }
 

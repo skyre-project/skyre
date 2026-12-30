@@ -25,13 +25,13 @@ struct Struct_140ae0ec0_a1 {
     unsigned char _pad_0[0x38];
     unsigned char unk38;  // 38
     unsigned char _pad_39[0x17];
-    void* unk50;                        // 50
+    void* buffer;                        // 50  src: GUESS (low)
     int unk58;                          // 58
     unsigned int unk5C;                 // 5C
     unsigned char _pad_60[0x8];
     void* unk68;                        // 68
     int unk70;                          // 70
-    unsigned int unk74;                 // 74
+    unsigned int capacity;                 // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae0ec0_a1) == 0x78, "Struct_140ae0ec0_a1 layout");
 }
@@ -54,17 +54,17 @@ extern "C" void sub_140ae0ec0(Obj* self) {
             p -= 0x80;
         } while (i >= 0);
     }
-    unsigned cap = node->unk74;
+    unsigned cap = node->capacity;
     node->unk70 = 0;
     if ((int)cap >= 0) {
         void* mgr = &hkContainerHeapAllocator_s_alloc;
         ((hkMemoryAllocator*)mgr)->bufFree(node->unk68, (cap & 0x3fffffffu) << 7);
     }
     node->unk68 = 0;
-    node->unk74 = 0x80000000u;
+    node->capacity = 0x80000000u;
 
     int k = node->unk58 - 1;
-    char* buf = (char*)node->unk50;
+    char* buf = (char*)node->buffer;
     if (k >= 0) {
         char* e = (char*)&((Struct_140ae0ec0_buf_el*)buf)[(long long)k].unk58[0];
         do {
@@ -77,9 +77,9 @@ extern "C" void sub_140ae0ec0(Obj* self) {
     node->unk58 = 0;
     if ((int)cap2 >= 0) {
         void* mgr = &hkContainerHeapAllocator_s_alloc;
-        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mgr)->bufFree)((hkMemoryAllocator*)mgr, node->unk50, (cap2 & 0x3fffffffu) * 0x60u);
+        ((void (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)mgr)->bufFree)((hkMemoryAllocator*)mgr, node->buffer, (cap2 & 0x3fffffffu) * 0x60u);
     }
-    node->unk50 = 0;
+    node->buffer = 0;
     node->unk5C = 0x80000000u;
     hkStringPtr_dtor(&node->unk38);
     return hkbNode_dtor_d1a70(self);

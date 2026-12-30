@@ -7,13 +7,13 @@ namespace {
 // Struct_1411b32b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b32b0_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int index;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int outW;                 // 24  src: GUESS (low)
+    unsigned int outH;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
     unsigned int unk34;                 // 34
     void* unk38;                        // 38
@@ -28,33 +28,33 @@ extern "C" int sub_1411b32b0(Struct_1411b32b0_self* self /* src: GUESS (medium) 
         unsigned long long q;
         unsigned d;
     } out;  // src: GUESS (medium) (fetched entry)
-    unsigned index = self->unk0C;  // src: GUESS (medium) (current iterator index)
+    unsigned index = self->index;  // src: GUESS (medium) (current iterator index)
     if (index < self->unk18 && BSGraphics_MapBuffer(BSGraphics_gRenderer, *(void**)((char*)self->unk38 + 8 * index), 4, &out)) {
         if (outQword) (*outQword) = out.q;
         if (outDword) *outDword = out.d;
         // stride includes one extra column when the +0x24 value is nonzero
-        unsigned stride = self->unk1C + (self->unk24 != 0);  // src: GUESS (medium) (column stride)
-        unsigned row = self->unk0C / stride;  // src: GUESS (medium) (row index)
-        unsigned col = self->unk0C % stride;  // src: GUESS (medium) (column index)
+        unsigned stride = self->unk1C + (self->outW != 0);  // src: GUESS (medium) (column stride)
+        unsigned row = self->index / stride;  // src: GUESS (medium) (row index)
+        unsigned col = self->index % stride;  // src: GUESS (medium) (column index)
         if (outX) *outX = col * self->unk34;
         if (outY) *outY = row * self->unk34;
         if (outW) {
             if (col < self->unk1C)
                 *outW = self->unk34;
             else
-                *outW = self->unk24;  // src: GUESS (low)
+                *outW = self->outW;  // src: GUESS (low)
         }
         if (outH) {
             if (row >= self->unk20) {
-                *outH = self->unk28;
-                ++self->unk0C;
+                *outH = self->outH;
+                ++self->index;
                 return 1;
             }
             *outH = self->unk34;
         }
-        ++self->unk0C;
+        ++self->index;
         return 1;
     }
-    self->unk0C = 0;
+    self->index = 0;
     return 0;
 }

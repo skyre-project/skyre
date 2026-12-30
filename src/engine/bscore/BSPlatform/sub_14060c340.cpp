@@ -10,9 +10,9 @@ namespace {
 // Struct_14060c340_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14060c340_rec {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* valA;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    char* unk18;  // 18
+    char* valB;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14060c340_rec) == 0x20, "Struct_14060c340_rec layout");
 }
@@ -87,12 +87,12 @@ LABEL_15:
     out[1] = ((unsigned*)rec)[1];
     const char* defaultStr = str_Empty_19;  // src: GUESS (medium) default string value
     const char* valA = defaultStr;  // src: GUESS (low) first string field
-    if (rec->unk08)
-        valA = rec->unk08;
+    if (rec->valA)
+        valA = rec->valA;
     BSString_Set_0d710(out + 2, valA, 0);
     const char* valB = defaultStr;  // src: GUESS (low) second string field
-    if (rec->unk18)
-        valB = rec->unk18;
+    if (rec->valB)
+        valB = rec->valB;
     BSString_Set_0d710(out + 6, valB, 0);
     return 1;
 }

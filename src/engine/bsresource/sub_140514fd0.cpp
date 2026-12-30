@@ -34,7 +34,7 @@ namespace {
 // Struct_140514fd0_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140514fd0_last {
     unsigned char _pad_0[0x400];
-    unsigned long long unk400;  // 400
+    unsigned long long endPtr;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140514fd0_last) == 0x408, "Struct_140514fd0_last layout");
 }
@@ -154,7 +154,7 @@ extern "C" void sub_140514fd0(Table* table) {
             uint64_t val = *slot;
             if (val && (char*)val != g_BSResource_EntryDB_FindOrCreateEntry_12f80_pEntry) {
                 uint64_t* w;
-                if (!last || (w = q.writePtr, w == (uint64_t*)&last->unk400)) {
+                if (!last || (w = q.writePtr, w == (uint64_t*)&last->endPtr)) {
                     w = q.freeList;
                     if (w) {
                         q.freeList = (uint64_t*)((Struct_140514fd0_w*)w)->unk400;
@@ -185,8 +185,8 @@ extern "C" void sub_140514fd0(Table* table) {
             uint64_t* curChunk;
             if (r == endPtr) {
                 curPtr = endPtr;
-                if (last && curPtr >= (uint64_t*)&last->unk400 && last->unk400)
-                    curPtr = (uint64_t*)last->unk400;
+                if (last && curPtr >= (uint64_t*)&last->endPtr && last->endPtr)
+                    curPtr = (uint64_t*)last->endPtr;
                 curChunk = nullptr;
             } else {
                 curPtr = nullptr;
@@ -194,8 +194,8 @@ extern "C" void sub_140514fd0(Table* table) {
                 if (curChunk)
                     curPtr = r;
             }
-            if (last && endPtr >= (uint64_t*)&last->unk400 && last->unk400)
-                endPtr = (uint64_t*)last->unk400;
+            if (last && endPtr >= (uint64_t*)&last->endPtr && last->endPtr)
+                endPtr = (uint64_t*)last->endPtr;
 
             memset(table->entries, 0, (size_t)table->capacity * 8);
 

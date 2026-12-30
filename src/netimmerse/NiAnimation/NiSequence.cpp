@@ -122,7 +122,7 @@ namespace {
 // Struct_140f874e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f874e0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f874e0_rtti* unk08;  // 08
+    Struct_140f874e0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f874e0_rtti) == 0x10, "Struct_140f874e0_rtti layout");
 }
@@ -492,7 +492,7 @@ void NiSequence::CreateFromKFFile_140f874e0(NiStream* self /* src: GUESS (high) 
                 matches = true;
                 break;
             }
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         }
         RefObj_140f874e0* casted = matches ? candidate : nullptr;  // src: GUESS (medium) candidate if type check passed
         if (!casted)

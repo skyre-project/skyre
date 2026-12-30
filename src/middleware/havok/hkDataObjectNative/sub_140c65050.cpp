@@ -17,7 +17,7 @@ namespace {
 // Struct_140c65050_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c65050_v3 {
     unsigned char _pad_0[0x18];
-    unsigned char unk18;  // 18
+    unsigned char memberType;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c65050_v3) == 0x19, "Struct_140c65050_v3 layout");
 }
@@ -65,7 +65,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c65050(Struct_140c65050_a1
     classMember = (Struct_140c65050_v3*)hkClassMemberAccessor_getClassMember((char*)accessor);
     resolvedPair[0] = 0;
     resolvedPair[1] = 0;
-    memberType = classMember->unk18;
+    memberType = classMember->memberType;
     if (memberType == 0x14) {
         Struct_140c65050_b* b = (Struct_140c65050_b*)self->unk20;
         unk10 = b->unk10;

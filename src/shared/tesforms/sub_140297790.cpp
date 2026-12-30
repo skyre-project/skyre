@@ -33,8 +33,8 @@ static_assert(sizeof(Struct_140297790_cur) == 0x10, "Struct_140297790_cur layout
 namespace {
 // Struct_140297790_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140297790_query {
-    void* unk00;                        // 00
-    float unk08;                        // 08
+    void* queryPos;                        // 00  src: GUESS (low)
+    float radius;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned long long unk18;           // 18
@@ -97,9 +97,9 @@ extern "C" unsigned int sub_140297790(Struct_140297790_table* table /* src: GUES
             RelGuard g = {entryPtr};
             if (entry) {
                 float* entryF = (float*)entry;  // src: GUESS (medium)
-                float* queryPos = (float*)query->unk00;  // src: GUESS (medium)
-                float radius = query->unk08;  // src: GUESS (medium)
-                if (query->unk08 == maxFloat ||
+                float* queryPos = (float*)query->queryPos;  // src: GUESS (medium)
+                float radius = query->radius;  // src: GUESS (medium)
+                if (query->radius == maxFloat ||
                     ((entryF[0x15] - queryPos[0]) * (entryF[0x15] - queryPos[0]) +
                      (entryF[0x16] - queryPos[1]) * (entryF[0x16] - queryPos[1]) +
                      (entryF[0x17] - queryPos[2]) * (entryF[0x17] - queryPos[2])) < radius * radius) {

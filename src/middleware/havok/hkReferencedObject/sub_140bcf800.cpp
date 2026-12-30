@@ -22,7 +22,7 @@ namespace {
 struct Struct_140bcf800_n {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcf800_n) == 0x18, "Struct_140bcf800_n layout");
 }
@@ -58,10 +58,10 @@ extern "C" bool sub_140bcf800(BShkbAnimationGraph* self, long long* key) {
             if (b) {
                 unsigned long long idx = (m->eventIdMapCapacity - 1u) & h[0];
                 Struct_140bcf800_n* n = &((Struct_140bcf800_n*)b)[idx];
-                if (n->unk10 != 0) {
+                if (n->next != 0) {
                     long long k = *key;
                     while (n->unk00 != k) {
-                        n = (Struct_140bcf800_n*)n->unk10;
+                        n = (Struct_140bcf800_n*)n->next;
                         if ((long long*)n == (long long*)m->eventIdMapSentinel) return r;
                     }
                     Q* q = (Q*)self->characterInstance.unk80;

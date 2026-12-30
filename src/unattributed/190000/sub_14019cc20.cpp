@@ -18,7 +18,7 @@ struct Struct_14019cc20_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019cc20_entry) == 0x18, "Struct_14019cc20_entry layout");
 struct Struct_14019cc20_value;
@@ -45,10 +45,10 @@ extern "C" unsigned char sub_14019cc20(clib::BSTScatterTable* self /* src: GUESS
         // bucket count minus one is used as the index mask
         u64 bucketIndex = (self->capacity - 1U) & hash;  // src: GUESS (medium)
         Struct_14019cc20_entry* entry = buckets + bucketIndex;  // src: GUESS (medium)
-        if (buckets[bucketIndex].unk10 != 0) {
+        if (buckets[bucketIndex].next != 0) {
             // walk the chain until the key matches or the sentinel node is reached
             while (entry->unk00 != *key) {
-                entry = (Struct_14019cc20_entry*)entry->unk10;
+                entry = (Struct_14019cc20_entry*)entry->next;
                 if (&entry->unk00 == (int*)self->sentinel) return 0;
             }
             Struct_14019cc20_value* oldValue = (Struct_14019cc20_value*)out->unk00;  // src: GUESS (medium)

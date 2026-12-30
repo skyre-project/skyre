@@ -122,7 +122,7 @@ namespace {
 struct Struct_140fcf0a0_aPlanes {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x58];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
+    unsigned int mask;                 // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcf0a0_aPlanes) == 0x64, "Struct_140fcf0a0_aPlanes layout");
 }
@@ -451,7 +451,7 @@ void* BSMultiBoundAABB::Create() {
 unsigned int BSMultiBoundAABB::CompletelyWithinFrustum_140fcf0a0(void* aPlanes__p) {
     SKD_FN(140fcf0a0);
     const Struct_140fcf0a0_aPlanes* aPlanes /* name src: FO4_PDB */ = (const Struct_140fcf0a0_aPlanes*)aPlanes__p;
-    unsigned int mask = aPlanes->unk60;
+    unsigned int mask = aPlanes->mask;
     ptrdiff_t idx = 0;
     const float* p = (const float*)&aPlanes->unk08;
     unsigned int bit = 1;

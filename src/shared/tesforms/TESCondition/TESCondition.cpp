@@ -27,7 +27,7 @@ struct Struct_1404a6ab0_srcNode;
 namespace {
 // Struct_1404a6ab0_srcNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a6ab0_srcNode {
-    Struct_1404a6ab0_srcNode* unk00;  // 00
+    Struct_1404a6ab0_srcNode* next;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a6ab0_srcNode) == 0x8, "Struct_1404a6ab0_srcNode layout");
 }
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_1404a6ab0_srcNode) == 0x8, "Struct_1404a6ab0_srcNode
 namespace {
 // Struct_1403ba390_condNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ba390_condNode {
-    long long unk00;  // 00
+    long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x28];
     unsigned char unk30;  // 30
     unsigned char _pad_31[0x7];
@@ -107,7 +107,7 @@ struct Struct_1404a6d90_node;
 namespace {
 // Struct_1404a6d90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a6d90_node {
-    Struct_1404a6d90_node* unk00;  // 00
+    Struct_1404a6d90_node* listHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a6d90_node) == 0x8, "Struct_1404a6d90_node layout");
 }
@@ -121,7 +121,7 @@ struct Struct_1404a6c70_listHead;
 namespace {
 // Struct_1404a6c70_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a6c70_listHead {
-    Struct_1404a6c70_listHead* unk00;  // 00
+    Struct_1404a6c70_listHead* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a6c70_listHead) == 0x8, "Struct_1404a6c70_listHead layout");
 }
@@ -199,7 +199,7 @@ bool TESCondition::EvaluateChain(ConditionEvalContext* record__p /* src: GUESS (
             }
         }
     L4b0:
-        condNode = (Struct_1403ba390_condNode*)condNode->unk00;
+        condNode = (Struct_1403ba390_condNode*)condNode->next;
     } while (condNode != 0);
     if (inOrGroup) {
         if (!ok || lastNodeResult == 0) {
@@ -302,7 +302,7 @@ void TESCondition::Copy(char** srcList /* src: GUESS (medium) */, Opaque_14048a4
         TESConditionItem_Copy((char*)copy, (char*)srcNode, (char*)ctx);
         *nextSlot = copy;
         nextSlot = (void**)copy;
-        srcNode = srcNode->unk00;
+        srcNode = srcNode->next;
     }
 }
 
@@ -384,7 +384,7 @@ bool TESCondition::EvaluateConditionList(char* ctx__p /* src: GUESS (medium) */)
             }
         }
     L_bd:
-        node = (Struct_1403ba390_condNode*)node->unk00;
+        node = (Struct_1403ba390_condNode*)node->next;
     } while (node != 0);
     if (inFlagged) {
         if (result == false || nodeResult == 0) {
@@ -491,7 +491,7 @@ void TESCondition::ClearAllConditionItems() {
     Struct_1404a6d90_node* node = (Struct_1404a6d90_node*)*listHead;  // src: GUESS (medium)
     if (!node) return;
     do {
-        *listHead = node->unk00;
+        *listHead = node->listHead;
         ((void (*)(TESConditionItem_1404a6d90* a))TESConditionItem_dtor)((TESConditionItem_1404a6d90*)node);
         ((void (*)(void* block, unsigned long long size))operator_delete_sized)(node, 0x38);
         node = (Struct_1404a6d90_node*)*listHead;
@@ -517,7 +517,7 @@ void* TESCondition::ForceTrailingAnd() {
 void* TESCondition::RemoveConditionItem(void** target /* src: GUESS (medium) */) {
     SKD_FN(1404a6c70);
     Struct_1404a6c70_listHead* listHead /* src: GUESS (medium) */ = (Struct_1404a6c70_listHead*)this;
-    void** node = (void**)listHead->unk00;  // src: GUESS (medium)
+    void** node = (void**)listHead->next;  // src: GUESS (medium)
     Struct_1404a6c70_listHead* prev = 0;  // src: GUESS (medium)
     void** next;  // src: GUESS (medium)
     if (!node)
@@ -533,9 +533,9 @@ void* TESCondition::RemoveConditionItem(void** target /* src: GUESS (medium) */)
     }
     // Splice the target out of the list, then clear and free it.
     if (prev)
-        *(void**)&prev->unk00 = next;
+        *(void**)&prev->next = next;
     else
-        *(void**)&listHead->unk00 = next;
+        *(void**)&listHead->next = next;
     *target = 0;
     ((void (*)(TESConditionItem_1404a6c70* a))TESConditionItem_dtor)((TESConditionItem_1404a6c70*)target);
     return ((void* (*)(void*, int))operator_delete_sized)(target, 0x38);

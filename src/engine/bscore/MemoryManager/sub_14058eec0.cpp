@@ -11,7 +11,7 @@ namespace {
 // Struct_14058eec0_dest: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058eec0_dest {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ctrl;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14058eec0_dest) == 0x10, "Struct_14058eec0_dest layout");
 }
@@ -22,8 +22,8 @@ extern "C" void* sub_14058eec0(Struct_14058eec0_dest* dest /* src: GUESS (high) 
     src[0] = 0;
     src[1] = 0;
     dest->unk00 = srcPtr;
-    volatile long* oldCtrl = (volatile long*)dest->unk08;  // src: GUESS (medium)
-    dest->unk08 = srcCtrl;
+    volatile long* oldCtrl = (volatile long*)dest->ctrl;  // src: GUESS (medium)
+    dest->ctrl = srcCtrl;
     if (!oldCtrl)
         return dest;  // src: GUESS (low)
     // Control block: vtable at +0, use count at +8, weak count at +12.

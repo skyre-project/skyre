@@ -18,7 +18,7 @@ struct Struct_140cfd550_newBuf_b {
 namespace {
 // Struct_140cfd550_newBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cfd550_newBuf {
-    unsigned long long unk00;           // 00
+    unsigned long long length;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
 };
@@ -61,7 +61,7 @@ extern "C" __int64 sub_140cfd550(GStringDH* slot /* src: GUESS (medium) */, cons
         newBuf = (Struct_140cfd550_newBuf*)(*(void* (**)(void*, unsigned __int64, int))(*(char**)pool + 0x50))(pool, srcLen + 0x10, 0);
         *(char*)&((Struct_140cfd550_newBuf_b*)((char*)newBuf + srcLen))->unk0C = 0;
         newBuf->unk08 = 1;
-        newBuf->unk00 = srcLen;
+        newBuf->length = srcLen;
     } else {
         // empty string: share the static empty buffer, bumping its refcount
         _InterlockedExchangeAdd(&g_GString_data, 1);

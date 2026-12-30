@@ -358,9 +358,9 @@ namespace {
 // Struct_1401f1d10_listAfter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f1d10_listAfter {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entries;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int index;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1401f1d10_listAfter) == 0x28, "Struct_1401f1d10_listAfter layout");
@@ -377,7 +377,7 @@ namespace {
 // Struct_1401f1d10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f1d10_self {
     unsigned char _pad_0[0x8];
-    Struct_1401f1d10_self_unk08* unk08;  // 08
+    Struct_1401f1d10_self_unk08* list;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f1d10_self) == 0x10, "Struct_1401f1d10_self layout");
 }
@@ -966,35 +966,35 @@ void TESSpellList::RemoveSpell_1401f1c60(void* item__p, bool ordered /* src: GUE
 void TESSpellList::RemoveSpell_1401f1d10(unsigned long long value /* src: GUESS (high) */, bool preserveOrder /* src: GUESS (high) */) {
     SKD_FN(1401f1d10);
     Struct_1401f1d10_self* self /* src: GUESS (medium) */ = (Struct_1401f1d10_self*)this;
-    Struct_1401f1d10_listAfter* list = (Struct_1401f1d10_listAfter*)self->unk08;  // src: GUESS (medium)
+    Struct_1401f1d10_listAfter* list = (Struct_1401f1d10_listAfter*)self->list;  // src: GUESS (medium)
     if (list) {
         unsigned index = 0;  // src: GUESS (high)
-        if (list->unk20) {
-            Struct_1401f1d10_listAfter* listAfter = (Struct_1401f1d10_listAfter*)self->unk08;  // src: GUESS (low)
+        if (list->index) {
+            Struct_1401f1d10_listAfter* listAfter = (Struct_1401f1d10_listAfter*)self->list;  // src: GUESS (low)
             do {
-                unsigned long long* entries = (unsigned long long*)list->unk10;  // src: GUESS (medium)
+                unsigned long long* entries = (unsigned long long*)list->entries;  // src: GUESS (medium)
                 if (entries[index] == value) {
-                    unsigned lastIndex = list->unk20 - 1;  // src: GUESS (high)
+                    unsigned lastIndex = list->index - 1;  // src: GUESS (high)
                     if (preserveOrder) {
                         if (index < lastIndex) {
                             do {
-                                unsigned long long* shiftEntries = (unsigned long long*)self->unk08->unk10;  // src: GUESS (low)
+                                unsigned long long* shiftEntries = (unsigned long long*)self->list->unk10;  // src: GUESS (low)
                                 shiftEntries[index] = shiftEntries[index + 1];
                                 index = index + 1;
-                                list = (Struct_1401f1d10_listAfter*)self->unk08;
-                            } while (index < list->unk20 - 1);
+                                list = (Struct_1401f1d10_listAfter*)self->list;
+                            } while (index < list->index - 1);
                         }
                     } else {
                         entries[index] = entries[lastIndex];
-                        list = (Struct_1401f1d10_listAfter*)self->unk08;
+                        list = (Struct_1401f1d10_listAfter*)self->list;
                     }
-                    index = list->unk20;
-                    list->unk20 = index - 1;
-                    listAfter = (Struct_1401f1d10_listAfter*)self->unk08;
+                    index = list->index;
+                    list->index = index - 1;
+                    listAfter = (Struct_1401f1d10_listAfter*)self->list;
                 }
                 index = index + 1;
                 list = listAfter;
-            } while (index < listAfter->unk20);
+            } while (index < listAfter->index);
         }
     }
 }

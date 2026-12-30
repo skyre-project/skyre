@@ -20,7 +20,7 @@ struct Struct_14122e6e0_a1 {
     unsigned char _pad_1C[0x4];
     float unk20;  // 20
     unsigned char _pad_24[0x74];
-    int unk98;  // 98
+    int segCount;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
     int type;  // A0
     unsigned char _pad_A4[0x4];
@@ -36,7 +36,7 @@ struct Struct_14122e6e0_a2 {
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x18];
-    char unk34;  // 34
+    char segOk;  // 34  src: GUESS (low)
     unsigned char _pad_35[0x3];
 };
 static_assert(sizeof(Struct_14122e6e0_a2) == 0x38, "Struct_14122e6e0_a2 layout");
@@ -50,7 +50,7 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GU
     Struct_14122e6e0_a2* polygon = inputPolygon;  // src: GUESS (low) second polyline owner
     unsigned int segIndex = 0;  // src: GUESS (medium) current segment of polyline
     unsigned int nextSeg = 0;  // src: GUESS (medium) segIndex + 1
-    int segCount = polyline->unk98;  // src: GUESS (medium) point count of polyline
+    int segCount = polyline->segCount;  // src: GUESS (medium) point count of polyline
     bool keepGoing = 1;  // src: GUESS (medium) false once a pair test succeeds
     long long ret = (unsigned int)(segCount - 1);  // src: GUESS (medium) segment count minus one
     if (segCount != 1) {
@@ -85,12 +85,12 @@ extern "C" long long sub_14122e6e0(Struct_14122e6e0_a1* inputPolyline /* src: GU
                     edgeStart[0] = pts2[3 * pairIdx];
                     edgeStart[1] = pts2[3 * pairIdx + 1];
                     bool segOk = BSNavmeshMath_Find2DIntersection_facd0((const NiPoint3*)edgeStart, (const NiPoint3*)q3, q2, q1);  // src: GUESS (medium) pair test result
-                    polygon->unk34 = segOk;
+                    polygon->segOk = segOk;
                     pairIdx = nextIdx;
                     keepGoing = !segOk;
                 } while (pairIdx < (unsigned int)(polygon->unk18 - 1));
             }
-            segCount = polyline->unk98;
+            segCount = polyline->segCount;
             segIndex = nextSeg;
             ret = (unsigned int)(segCount - 1);
         } while (nextSeg < (unsigned int)ret);

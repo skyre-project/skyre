@@ -53,7 +53,7 @@ namespace {
 // Struct_1410dbcb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbcb0_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -93,7 +93,7 @@ struct Struct_1410dbcb0_dst {
     unsigned char _pad_9[0x7];
     void* unk10;                        // 10
     void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    unsigned long long contactHandler;           // 20  src: GUESS (medium)
     float unk28;                        // 28
     unsigned char _pad_2C[0xC];
     float unk38;  // 38
@@ -213,7 +213,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = "TtAgentJob.addToi";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -285,7 +285,7 @@ extern "C" void sub_1410dbcb0(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     _mm_storeu_ps(&dst->unk28, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3050));
     _mm_storeu_ps(&dst->unk38, _mm_loadu_ps((const float*)((Struct_1410dbcb0_a2*)collisionOut)->unk3060));
 
-    dst->unk20 = (unsigned long long)narrowJob->contactHandler;
+    dst->contactHandler = (unsigned long long)narrowJob->contactHandler;
     dst->unk48 = collisionOut->toi.properties.extendedUserDatas[0];
     dst->unk4C = collisionOut->toi.properties.extendedUserDatas[1];
     dst->unk50 = collisionOut->toi.properties.extendedUserDatas[2];

@@ -4,7 +4,7 @@
 namespace {
 // Struct_140125440_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140125440_p {
-    char* unk00;                        // 00
+    char* buffer;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -17,7 +17,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" void* sub_140125440(void* self) {
     Struct_140125440_p* p = (Struct_140125440_p*)self;
     if (p->unk18 >= 0x10) {
-        char* buf = p->unk00;
+        char* buf = p->buffer;
         if (p->unk18 + 1 >= 0x1000) {
             unsigned long long base = *(unsigned long long*)(buf - 8);
             if ((unsigned long long)(buf - base - 8) > 0x1f)

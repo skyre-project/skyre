@@ -39,7 +39,7 @@ struct Struct_14063f540_table {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* buckets;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063f540_table) == 0x28, "Struct_14063f540_table layout");
 }
@@ -82,7 +82,7 @@ extern "C" void sub_14063f540(Struct_14063f540_self* self, TESForm* obj /* src: 
     int key = (obj->formID);  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&hash, key);
-    char* buckets = (char*)table->unk20;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_14063f540_entry* entry = (Struct_14063f540_entry*)(buckets + (unsigned long long)((table->unk04 - 1u) & hash) * 0x20);  // src: GUESS (medium)
         while (entry->unk18 != 0) {

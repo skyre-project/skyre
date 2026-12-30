@@ -11,7 +11,7 @@ struct Struct_1401fff20_self {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1401fff20_self) == 0x30, "Struct_1401fff20_self layout");
@@ -53,13 +53,13 @@ extern "C" __int64 sub_1401fff20(Struct_1401fff20_self* self /* src: GUESS (medi
         Sleep(0);
     }
     _mm_mfence();
-    if (self->unk28) {
+    if (self->count) {
         BSGraphics_Renderer_Lock(BSGraphics_gRenderer);
         void** it = nullptr;  // src: GUESS (medium) (array cursor)
-        if (self->unk28)
+        if (self->count)
             it = (void**)self->unk18;
         for (;;) {
-            unsigned long long count = self->unk28;  // src: GUESS (medium) (element count)
+            unsigned long long count = self->count;  // src: GUESS (medium) (element count)
             void** end = count ? (void**)self->unk18 + count : 0;  // src: GUESS (medium) (one past last)
             if (it == end)
                 break;

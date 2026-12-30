@@ -18,7 +18,7 @@ namespace {
 // Struct_1409780f0_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409780f0_params {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
     int unk30;                          // 30
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1409780f0_params) == 0x38, "Struct_1409780f0_params 
 
 // params is the GFx callback block: handler at +0x18, arg count at +0x30, args at +0x28.
 extern "C" void sub_1409780f0(Struct_1409780f0_params* params /* src: GUESS (medium) */) {
-    StatsMenu* menu = (StatsMenu*)params->unk18;  // src: GUESS (medium)
+    StatsMenu* menu = (StatsMenu*)params->menu;  // src: GUESS (medium)
     if (!menu || params->unk30 != 1)
         return;
     Struct_1409780f0_args* args = (Struct_1409780f0_args*)params->unk28;  // src: GUESS (medium)

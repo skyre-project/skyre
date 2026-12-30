@@ -11,12 +11,12 @@ struct Struct_140e9f1e0_a1 {
     unsigned int TextureWidth;                 // 00
     unsigned int TextureHeight;                 // 04
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int maxSlotHeight;                          // 0C  src: GUESS (low)
+    int slotPadding;                          // 10  src: GUESS (low)
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x53C];
-    void* unk558;                       // 558
+    void* image;                       // 558  src: GUESS (low)
     unsigned int unk560;                // 560
     unsigned int unk564;                // 564
     unsigned long long unk568;          // 568
@@ -61,9 +61,9 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
         ++widthShift;
     for (; heightBits; heightBits >>= 1)
         ++i;
-    self->unk0C = maxSlotHeight;
+    self->maxSlotHeight = maxSlotHeight;
     unsigned unk08 = 0x20;
-    self->unk10 = slotPadding;
+    self->slotPadding = slotPadding;
     slotPadding = 3;
     if (maxNumTextures <= 0x20)
         unk08 = maxNumTextures;
@@ -80,10 +80,10 @@ extern "C" long long sub_140e9f1e0(Struct_140e9f1e0_a1* self, unsigned texWidth 
         image = GImage_ctor((GImage*)imageMem, 9, (texUpdWidth + 3) & 0xFFFFFFFCu, texUpdHeight);
     else
         image = (void*)unk00;
-    char* unk558 = (char*)self->unk558;
+    char* unk558 = (char*)self->image;
     if (unk558)
         GRefCountNTSImpl_Release(unk558);
-    self->unk558 = image;
+    self->image = image;
     self->unk560 = unk560;
     self->unk564 = unk564;
     self->unk568 = 0;

@@ -46,7 +46,7 @@ struct Struct_1405ddae0_outObj {
     unsigned char _pad_0[0x20];
     Struct_1405ddae0_unk20* unk20;      // 20
     unsigned char unk28[0xD8];          // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk100;                // 100
+    unsigned int innerHandle;                // 100  src: GUESS (low)
     unsigned char _pad_104[0x4];
 };
 static_assert(sizeof(Struct_1405ddae0_outObj) == 0x108, "Struct_1405ddae0_outObj layout");
@@ -157,7 +157,7 @@ bool ScriptedRefEffect::CheckTarget(void* self__p) {
         FindExplosionFunctor_call(Explosion_Manager_pInstance + 8, &callArgs.filterKey);
         Struct_1405ddae0_outObj* outObj = (Struct_1405ddae0_outObj*)outRef;  // src: GUESS (medium) (object returned by sub_1405dd770)
         if (outObj) {
-            unsigned innerHandle = outObj->unk100;  // src: GUESS (medium) (handle stored at +0x100)
+            unsigned innerHandle = outObj->innerHandle;  // src: GUESS (medium) (handle stored at +0x100)
             char* innerPtr = 0;  // src: GUESS (low) (out-param of GetSmartPointer)
             BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&innerHandle, &innerPtr);
             Struct_1405ddae0_checkedObj* checkedObj = (Struct_1405ddae0_checkedObj*)innerPtr;  // src: GUESS (medium) (object whose virtual check decides result)

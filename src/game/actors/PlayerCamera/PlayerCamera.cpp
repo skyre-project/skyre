@@ -128,7 +128,7 @@ namespace {
 // Struct_1408fa5d0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fa5d0_v17 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* holderObj;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fa5d0_v17) == 0x28, "Struct_1408fa5d0_v17 layout");
 }
@@ -137,7 +137,7 @@ namespace {
 // Struct_1408fa5d0_v46: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fa5d0_v46 {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* fadeProcess;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408fa5d0_v46) == 0x100, "Struct_1408fa5d0_v46 layout");
 }
@@ -151,7 +151,7 @@ namespace {
 // Struct_1408fa5d0_rtti1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fa5d0_rtti1 {
     unsigned char _pad_0[0x8];
-    Struct_1408fa5d0_rtti1* unk08;  // 08
+    Struct_1408fa5d0_rtti1* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fa5d0_rtti1) == 0x10, "Struct_1408fa5d0_rtti1 layout");
 }
@@ -160,7 +160,7 @@ namespace {
 // Struct_1408fa5d0_rtti2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408fa5d0_rtti2 {
     unsigned char _pad_0[0x8];
-    Struct_1408fa5d0_rtti2* unk08;  // 08
+    Struct_1408fa5d0_rtti2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408fa5d0_rtti2) == 0x10, "Struct_1408fa5d0_rtti2 layout");
 }
@@ -181,7 +181,7 @@ namespace {
 // Struct_1408fa5d0_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408fa5d0_v13 {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* vatsNode;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x58];
     float unkA0;                        // A0
     float unkA4;                        // A4
@@ -1201,7 +1201,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                 VATSCameraPlaybackState* vatsPlayback = vatsState->unk30;
                 Struct_1408fa5d0_v13* vatsRoot;
                 if (vatsPlayback && (vatsRoot = (Struct_1408fa5d0_v13*)vatsPlayback->unk88) != nullptr) {
-                    NiObject* vatsNode = (NiObject*)vatsRoot->unk40;
+                    NiObject* vatsNode = (NiObject*)vatsRoot->vatsNode;
                     if (!vatsNode)
                         goto LABEL_25;
                     Struct_1408fa5d0_rtti1* rtti1 = (Struct_1408fa5d0_rtti1*)vatsNode->GetRTTI();
@@ -1211,12 +1211,12 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                             isScaleNode = true;
                             break;
                         }
-                        rtti1 = rtti1->unk08;
+                        rtti1 = rtti1->next;
                     }
                     Struct_1408fa5d0_v17* scaleHolder = (Struct_1408fa5d0_v17*)(isScaleNode ? (char*)vatsNode : nullptr);
                     if (!scaleHolder)
                         goto LABEL_25;
-                    NiObject* holderObj = (NiObject*)scaleHolder->unk20;
+                    NiObject* holderObj = (NiObject*)scaleHolder->holderObj;
                     if (!holderObj)
                         goto LABEL_25;
                     Struct_1408fa5d0_rtti2* rtti2 = (Struct_1408fa5d0_rtti2*)holderObj->GetRTTI();
@@ -1226,7 +1226,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                             isRigidBody = true;
                             break;
                         }
-                        rtti2 = rtti2->unk08;
+                        rtti2 = rtti2->next;
                     }
                     char* rigidBodyPtr = isRigidBody ? (char*)holderObj : nullptr;
                     if (rigidBodyPtr) {
@@ -1359,7 +1359,7 @@ bool PlayerCamera::ApplyCameraCaster(float* cameraPos /* src: GUESS (low) */, bo
                 }
             } else {
                 if (fadePrevRef) {
-                    AIProcess* fadeProcess = (AIProcess*)fadePrevRef->unkF8;
+                    AIProcess* fadeProcess = (AIProcess*)fadePrevRef->fadeProcess;
                     if (fadeProcess) {
                         if (fadeProcess->GetFadeState() == 2)
                             Actor_FadeIn((char*)fadePrevRef);

@@ -15,7 +15,7 @@ namespace {
 struct Struct_140611fc0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x38];          // 08
-    long long unk40;                    // 40
+    long long handler;                    // 40  src: GUESS (low)
     char unk48;                         // 48
     unsigned char _pad_49[0x7];
 };
@@ -29,14 +29,14 @@ extern "C" __int64 sub_140611fc0(Struct_140611fc0_self* self /* src: GUESS (medi
     // Latch the flag into the object on first use.
     if (!self->unk48)
         self->unk48 = flag;
-    __int64 handler = self->unk40;  // src: GUESS (medium)
+    __int64 handler = self->handler;  // src: GUESS (medium)
     flagCopy = flag;
     keyCopy = key;
     if (!handler) {
         std_Xbad_function_call();
     }
     status = (*(__int64 (**)(__int64, int*, char*))(*(__int64*)handler + 0x10))(handler, &keyCopy, &flagCopy);
-    __int64 current = self->unk40;  // src: GUESS (medium)
+    __int64 current = self->handler;  // src: GUESS (medium)
     Struct_140611fc0_slot* slot = (Struct_140611fc0_slot*)&self->unk08;  // src: GUESS (medium)
     if (current) {
         // Second argument is 1 when current is not the slot address, else 0.

@@ -28,11 +28,11 @@ static_assert(sizeof(Struct_1411a3940_unk08) == 0x8, "Struct_1411a3940_unk08 lay
 namespace {
 // Struct_1411a3940_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a3940_dst {
-    int unk00;  // 00
+    int comp;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* kcopy;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long tlen;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411a3940_dst) == 0x20, "Struct_1411a3940_dst layout");
 }
@@ -96,21 +96,21 @@ extern "C" int sub_1411a3940(PngReadContext* png, Struct_1411a3940_info* info, S
                     size_t tlen;
                     if (txt == 0 || *txt == 0) {
                         tlen = 0;
-                        dst->unk00 = -1;
+                        dst->comp = -1;
                     } else {
                         tlen = -1;
                         do { ++tlen; } while (txt[tlen] != 0);
-                        dst->unk00 = comp;
+                        dst->comp = comp;
                     }
                     char* kcopy = (char*)png_malloc_warn(png, (int)tlen + 4 + (int)klen);
-                    dst->unk08 = kcopy;
+                    dst->kcopy = kcopy;
                     if (kcopy == 0) return 1;
                     crt_memcpy(kcopy, F_(char*, src, -8), klen);
-                    F_(char, *(char**)&dst->unk08, klen) = 0;
-                    dst->unk10 = (char*)((Struct_1411a3940_unk08*)dst->unk08)->unk01 + klen;
+                    F_(char, *(char**)&dst->kcopy, klen) = 0;
+                    dst->unk10 = (char*)((Struct_1411a3940_unk08*)dst->kcopy)->unk01 + klen;
                     if (tlen != 0) crt_memcpy(dst->unk10, F_(char*, src, 0), tlen);
                     F_(char, *(char**)&dst->unk10, tlen) = 0;
-                    dst->unk18 = tlen;
+                    dst->tlen = tlen;
                     info->unk34 += 1;
                 } else {
                     png_warning_a16f0(png, str_iTXtChunkNotSupported);

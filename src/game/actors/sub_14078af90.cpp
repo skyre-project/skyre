@@ -24,7 +24,7 @@ struct Struct_14078af90_out {
     float unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078af90_out) == 0x18, "Struct_14078af90_out layout");
 }
@@ -71,7 +71,7 @@ extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GU
                 distSq = distSq + dz * dz;
             }
             if (distSq < radius * radius) {
-                char* handler = (char*)out->unk10;  // src: GUESS (low)
+                char* handler = (char*)out->handler;  // src: GUESS (low)
                 char accepted = (*(char (**)(void*, void*))(*(char**)handler + 8))(handler, ref);  // src: GUESS (low)
                 ret = accepted;
                 if (accepted && distSq < out->unk00) {
@@ -99,7 +99,7 @@ extern "C" char sub_14078af90(Struct_14078af90_self* self, float* pos /* src: GU
     if (playerDistSq < radius * radius) {
         TESObjectREFR* globalHeld = globalRef;  // src: GUESS (low)
         if (globalRef) addref((char*)globalRef);
-        char* handler = (char*)out->unk10;  // src: GUESS (low)
+        char* handler = (char*)out->handler;  // src: GUESS (low)
         char accepted = (*(char (**)(void*, void*))(*(char**)handler + 8))(handler, globalRef);  // src: GUESS (low)
         ret = accepted;
         if (accepted && playerDistSq < out->unk00) {

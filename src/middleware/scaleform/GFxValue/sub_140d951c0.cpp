@@ -50,7 +50,7 @@ namespace {
 // Struct_140d951c0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d951c0_ctx {
     unsigned char _pad_0[0xF0];
-    Struct_140d951c0_gstate* unkF0;  // F0
+    Struct_140d951c0_gstate* gstate;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d951c0_ctx) == 0xF8, "Struct_140d951c0_ctx layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // Struct_140d951c0_gstate: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d951c0_gstate {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d951c0_gstate) == 0x528, "Struct_140d951c0_gstate layout");
 }
@@ -99,8 +99,8 @@ extern "C" void** GASObject_ctor_10f50(void** self, char* ctx);  // 140d10f50
 
 extern "C" void sub_140d951c0(Struct_140d951c0* ctxHolder /* src: GUESS (medium) */, const GFxTextHighlightInfo* highlightInfo /* src: GUESS (medium) */) {
     Struct_140d951c0_ctx* ctx = (Struct_140d951c0_ctx*)ctxHolder->unk30;
-    Struct_140d951c0_gstate* gstate = ctx->unkF0;
-    void* heap = gstate->unk520;
+    Struct_140d951c0_gstate* gstate = ctx->gstate;
+    void* heap = gstate->heap;
     void** mem = (*(void** (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x68, 0);
     GASObject* obj;
     if (mem)

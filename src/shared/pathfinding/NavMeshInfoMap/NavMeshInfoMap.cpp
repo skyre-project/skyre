@@ -86,7 +86,7 @@ struct Struct_1404c4ed0_self {
     unsigned char _pad_70[0x8];
     void* unk78;  // 78
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* bucket;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x30];
     unsigned char unkC0[0x8];  // C0  src: SHAPE (embedded object: address only)
 };
@@ -99,7 +99,7 @@ struct Struct_1404c4e10_v8 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4e10_v8) == 0x18, "Struct_1404c4e10_v8 layout");
 }
@@ -110,7 +110,7 @@ struct Struct_1404c4ed0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c4ed0_node) == 0x18, "Struct_1404c4ed0_node layout");
 }
@@ -119,8 +119,8 @@ namespace {
 // Struct_1404c5190_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404c5190_slot {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long list;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5190_slot) == 0x18, "Struct_1404c5190_slot layout");
 }
@@ -444,7 +444,7 @@ namespace {
 // Struct_1404c6980_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c6980_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* group;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1404c6980_cursor) == 0x18, "Struct_1404c6980_cursor layout");
@@ -462,7 +462,7 @@ namespace {
 struct Struct_1404c6980_group {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int memberCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404c6980_group) == 0x18, "Struct_1404c6980_group layout");
@@ -473,7 +473,7 @@ struct Struct_1404c6980_self {
     unsigned char _pad_0[0xBC];
     unsigned int unkBC;  // BC
     unsigned char _pad_C0[0x18];
-    void* unkD8;  // D8
+    void* records;  // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404c6980_self) == 0xE0, "Struct_1404c6980_self layout");
 }
@@ -814,9 +814,9 @@ long long NavMeshInfoMap::GetNavMeshInfoFixID_1404c4e10(unsigned formId /* src: 
     if (unk88) {
         unsigned long long idx = (unsigned long long)(infoMap->unk6C - 1) & (unsigned long long)hash;
         unk10 = (Struct_1404c4e10_v8*)(unk88 + 0x18 * idx);
-        if (unk10->unk10) {
+        if (unk10->next) {
             while (unk10->unk00 != compiledId) {
-                unk10 = (Struct_1404c4e10_v8*)unk10->unk10;
+                unk10 = (Struct_1404c4e10_v8*)unk10->next;
                 if ((char*)unk10 == (char*)infoMap->unk78)
                     goto LABEL_7;
             }
@@ -837,15 +837,15 @@ long long NavMeshInfoMap::GetNavmeshInfo_1404c4ed0(unsigned int key /* src: GUES
     long long result = 0;  // src: GUESS (high) returned value
     unsigned bucketHash;  // src: GUESS (low) hash of key from sub_140ce2570
     BSCRC32_CRC_4Bytes(&bucketHash, key);
-    char* bucket = (char*)self->unk88;  // src: GUESS (medium) node array base
+    char* bucket = (char*)self->bucket;  // src: GUESS (medium) node array base
     if (bucket) {
         Struct_1404c4ed0_node* node = &((Struct_1404c4ed0_node*)bucket)[(bucketHash & (self->unk6C - 1))];  // src: GUESS (medium) bucket slot
-        for (bool atEnd = node->unk10 == 0; !atEnd; atEnd = (char*)node == (char*)self->unk78) {  // src: GUESS (low) chain end check
+        for (bool atEnd = node->next == 0; !atEnd; atEnd = (char*)node == (char*)self->unk78) {  // src: GUESS (low) chain end check
             if (node->unk00 == key) {
                 result = node->unk08;
                 break;
             }
-            node = (Struct_1404c4ed0_node*)node->unk10;
+            node = (Struct_1404c4ed0_node*)node->next;
         }
     }
     return result;
@@ -932,13 +932,13 @@ void NavMeshInfoMap::BuildListOfConnectedInfos_1404c5190(char* apNavMeshInfo /* 
             if (tbl2) {
                 unsigned mask = (((Struct_1404c5190_a1_2*)mapOwner)->unk9C) - 1;
                 Struct_1404c5190_slot* slot = (Struct_1404c5190_slot*)(tbl2 + 0x18ULL * (hash & mask));
-                if (slot->unk10 != 0) {
+                if (slot->next != 0) {
                     while (1) {
                         if (slot->unk00 == 0) {
-                            list = (ArrayObj*)slot->unk08;
+                            list = (ArrayObj*)slot->list;
                             break;
                         }
-                        slot = (Struct_1404c5190_slot*)slot->unk10;
+                        slot = (Struct_1404c5190_slot*)slot->next;
                         if ((uint64_t*)slot == (uint64_t*)mapOwner->infoMap.entries)
                             break;
                     }
@@ -1121,7 +1121,7 @@ void NavMeshInfoMap::AddNavMeshInfo(unsigned* info /* src: GUESS (medium) */) {
 unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
     SKD_FN(1404c6980);
     Struct_1404c6980_self* self /* src: GUESS (medium) */ = (Struct_1404c6980_self*)this;
-    char* records = (char*)self->unkD8;  // src: GUESS (medium) (array base at a[0xD8])
+    char* records = (char*)self->records;  // src: GUESS (medium) (array base at a[0xD8])
     Struct_1404c6980_cursor* cursor = 0;  // src: GUESS (medium) (walks records, skipping entries with null +0x10)
     char* recordsEnd = 0;  // src: GUESS (medium) (one past last record)
     unsigned char result = 1;  // src: GUESS (medium) (cleared when a group is too sparse)
@@ -1142,11 +1142,11 @@ unsigned char NavMeshInfoMap::CheckAllNavmeshBoundingBoxes() {
         if (records) end = records + (size_t)(self->unkBC) * 0x18;
         if ((char*)cursor == end) break;
         Struct_1404c6980_group* group = 0;  // src: GUESS (medium) (group pointer from record +8)
-        if (cursor) group = (Struct_1404c6980_group*)cursor->unk08;
+        if (cursor) group = (Struct_1404c6980_group*)cursor->group;
         do {
             ++cursor;
         } while ((char*)cursor < recordsEnd && !cursor->unk10);
-        unsigned int memberCount = group->unk10;  // src: GUESS (medium) (group member count)
+        unsigned int memberCount = group->memberCount;  // src: GUESS (medium) (group member count)
         if (memberCount > 1) {
             unsigned int liveCount = 0;  // src: GUESS (medium) (members with non-null +0x30)
             unsigned int index = 0;  // src: GUESS (medium) (member loop index)

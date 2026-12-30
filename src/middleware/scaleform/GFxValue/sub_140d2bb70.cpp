@@ -19,7 +19,7 @@ namespace {
 // Struct_140d2bb70_sinkHolder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2bb70_sinkHolder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* sink;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x2];
     char unk12;  // 12
     unsigned char _pad_13[0x5];
@@ -50,7 +50,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* logger /* src: GUESS (high) *
 
     Struct_140d2bb70_sinkHolder* sinkHolder = (Struct_140d2bb70_sinkHolder*)logger->pASLogger;
     if (sinkHolder) {
-        void* sink = sinkHolder->unk08;
+        void* sink = sinkHolder->sink;
         if (sink) {
             if (sinkHolder->unk12 != 0) {
                 uint64_t len = ~0ULL;
@@ -71,7 +71,7 @@ extern "C" void sub_140d2bb70(Struct_140d2bb70_a1* logger /* src: GUESS (high) *
                 fb.cap = 0x100;
 
                 G_Format(&fb, str_01, (long long)&sv, &sinkHolder->unk18);
-                void* s = sinkHolder->unk08;
+                void* s = sinkHolder->sink;
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)s + 8))(s, 0x22, outBuf, va);
             } else {
                 (*(void (**)(void*, uint32_t, const char*, va_list))(*(char**)sink + 8))(sink, 0x22, fmt, va);

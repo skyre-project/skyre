@@ -5,7 +5,7 @@ namespace {
 // Struct_140b00cd0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b00cd0_a1 {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* mirroredSkeletonInfo;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b00cd0_a1) == 0xA8, "Struct_140b00cd0_a1 layout");
 }
@@ -16,8 +16,8 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 extern "C" void sub_140b00cd0(Struct_140b00cd0_a1* self, char* mirroredSkeletonInfo /* src: GUESS (medium) */) {
     if (mirroredSkeletonInfo)
         hkReferencedObject_AddReference(mirroredSkeletonInfo);
-    char* unkA0 = self->unkA0;
+    char* unkA0 = self->mirroredSkeletonInfo;
     if (unkA0)
         hkReferencedObject_RemoveReference((RefObj*)unkA0);
-    self->unkA0 = mirroredSkeletonInfo;
+    self->mirroredSkeletonInfo = mirroredSkeletonInfo;
 }

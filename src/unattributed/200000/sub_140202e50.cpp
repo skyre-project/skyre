@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140202e50_iter) == 0x8, "Struct_140202e50_iter layou
 namespace {
 // Struct_140202e50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140202e50_self {
-    void* unk00;  // 00
+    void* elemData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140202e50_self) == 0x18, "Struct_140202e50_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void** sub_140202e50(Struct_140202e50_self* self, Struct_140202e50_iter* outIter /* src: GUESS (medium) */, Struct_140202e50_iter* iter /* src: GUESS (medium) */) {
-    char* elemData = (char*)self->unk00;  // src: GUESS (medium)
+    char* elemData = (char*)self->elemData;  // src: GUESS (medium)
     long long elemIndex = ((char*)iter->unk00 - elemData) >> 3;  // src: GUESS (medium) (element index from iterator)
     int tailCount = self->unk10 - (int)elemIndex - 1;  // src: GUESS (medium) (elements after the erased one)
     int moveCount = 1;  // src: GUESS (medium)
@@ -35,11 +35,11 @@ extern "C" void** sub_140202e50(Struct_140202e50_self* self, Struct_140202e50_it
     // release the element's reference; destroy it when the count hits zero
     if (releasedElem && _InterlockedExchangeAdd((volatile long*)&releasedElem->_refCount, -1) == 1)
         releasedElem->DeleteThis();
-    BSTArrayBase_MoveItems(&self->unk10, self->unk00, elemIndex, self->unk10 - moveCount, moveCount, 8);
+    BSTArrayBase_MoveItems(&self->unk10, self->elemData, elemIndex, self->unk10 - moveCount, moveCount, 8);
     bool wasLast = (self->unk10)-- == 1;  // src: GUESS (medium)
     if (wasLast)
         outIter->unk00 = 0;
     else
-        outIter->unk00 = (char*)self->unk00 + byteOffset;
+        outIter->unk00 = (char*)self->elemData + byteOffset;
     return (void**)outIter;  // src: GUESS (low)
 }

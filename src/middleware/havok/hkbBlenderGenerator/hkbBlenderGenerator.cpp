@@ -157,8 +157,8 @@ namespace {
 // Struct_140b01990_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01990_p {
     unsigned char _pad_0[0x40];
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float period;                        // 40  src: GUESS (low)
+    float time;                        // 44  src: GUESS (low)
     unsigned char _pad_48[0x20];
     int unk68;  // 68
 };
@@ -299,7 +299,7 @@ namespace {
 // Struct_140b01df0_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01df0_p20 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* ctrlData;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01df0_p20) == 0x40, "Struct_140b01df0_p20 layout");
 }
@@ -307,7 +307,7 @@ namespace {
 // Struct_140b01df0_p50: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b01df0_p50 {
     unsigned char _pad_0[0x20];
-    Struct_140b01df0_p20* unk20;  // 20
+    Struct_140b01df0_p20* clipInfo;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01df0_p50) == 0x28, "Struct_140b01df0_p50 layout");
 }
@@ -315,9 +315,9 @@ namespace {
 // Struct_140b01df0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b01df0_p {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* info;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x30];
-    void* unk88;  // 88
+    void* bindingSet;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b01df0_p) == 0x90, "Struct_140b01df0_p layout");
 }
@@ -395,14 +395,14 @@ unsigned long long hkbBlenderGenerator::update(char** context /* src: GUESS (med
     Struct_140b01990_p* p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, idx);
     if (((char*)p)[0x89])
         p = (Struct_140b01990_p*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, base, p->unk68);
-    float newTime = deltaTime + p->unk44;
-    float period = p->unk40;
-    p->unk44 = newTime;
+    float newTime = deltaTime + p->time;
+    float period = p->period;
+    p->time = newTime;
     if (period != 0.0f && newTime > 1.0f / period) {
         float inv = 1.0f / period;
         float q = newTime / inv;
         int t = (int)q;
-        p->unk44 = newTime - (float)t * inv;
+        p->time = newTime - (float)t * inv;
     }
     if (hkbBlenderGenerator_updateChildrenActiveFlags((char*)this))
         *(char*)&((hkbBehaviorGraph*)(*(char**)&((hkbCharacter*)(*context))->behaviorGraph))->updateActiveNodes = 1;
@@ -773,10 +773,10 @@ uint64_t hkbBlenderGenerator::Generate_140b01df0(void* a2__p, void* a3__p, void*
     Opaque_140b01df0_a4* output = (Opaque_140b01df0_a4*)a4__p;
     (void)unusedArg;
     Struct_140b01df0_p* p = (Struct_140b01df0_p*)a2->unk00;
-    Struct_140b01df0_p50* info = (Struct_140b01df0_p50*)p->unk50;
-    Opaque_140b01df0_arg4* bindingSet = (Opaque_140b01df0_arg4*)p->unk88;
-    Struct_140b01df0_p20* clipInfo = info->unk20;
-    Opaque_140b01df0_arg5* ctrlData = (Opaque_140b01df0_arg5*)clipInfo->unk38;
+    Struct_140b01df0_p50* info = (Struct_140b01df0_p50*)p->info;
+    Opaque_140b01df0_arg4* bindingSet = (Opaque_140b01df0_arg4*)p->bindingSet;
+    Struct_140b01df0_p20* clipInfo = info->clipInfo;
+    Opaque_140b01df0_arg5* ctrlData = (Opaque_140b01df0_arg5*)clipInfo->ctrlData;
     return hkbBlenderGeneratorUtils_generateInternal(this, generatorState, output, bindingSet, ctrlData);
 }
 

@@ -10,7 +10,7 @@ namespace {
 // Struct_14123d670_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123d670_cur {
     unsigned char _pad_0[0x90];
-    char* unk90;  // 90
+    char* next;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123d670_cur) == 0x98, "Struct_14123d670_cur layout");
 }
@@ -19,7 +19,7 @@ namespace {
 // Struct_14123d670_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14123d670_next {
     unsigned char _pad_0[0x88];
-    void* unk88;  // 88
+    void* slotPtr;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14123d670_next) == 0x90, "Struct_14123d670_next layout");
 }
@@ -69,10 +69,10 @@ extern "C" char sub_14123d670(BSPathSmootherPOVSearch* self /* src: GUESS (mediu
     }
     {
         // unlink the first node in this slot's list
-        Struct_14123d670_next* next = (Struct_14123d670_next*)cur->unk90;  // src: GUESS (medium)
+        Struct_14123d670_next* next = (Struct_14123d670_next*)cur->next;  // src: GUESS (medium)
         node = (Struct_14123d670_node*)*slotPtr;
         if (next) {
-            next->unk88 = slotPtr;
+            next->slotPtr = slotPtr;
             cur = (Struct_14123d670_cur*)*(char**)(*slotPtr + 0x90);
         } else {
             cur = 0;

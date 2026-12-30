@@ -52,7 +52,7 @@ struct Struct_140d49150_obj {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x50];  // +20
     unsigned long long unk70;           // 70
-    unsigned int unk78;                 // 78
+    unsigned int arrLength;                 // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d49150_obj) == 0x80, "Struct_140d49150_obj layout");
@@ -128,7 +128,7 @@ extern "C" bool sub_140d49150(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
                     holder->CurIndex = 0;
                     GArrayDataBase_GASString_Resize((Arr*)((Struct_140d49150_unk24A8*)movieRoot->pRetValHolder)->unk10, 1);
 
-                    unsigned int arrLen = obj->unk78;
+                    unsigned int arrLen = obj->arrLength;
                     switch (type) {
                     case 0: {
                         unsigned int count = maxCount;

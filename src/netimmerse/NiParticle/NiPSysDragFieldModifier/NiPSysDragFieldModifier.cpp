@@ -18,7 +18,7 @@ namespace {
 // Struct_140fac190_foundNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fac190_foundNode {
     unsigned char _pad_0[0x30];
-    long long unk30;  // 30
+    long long linked;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fac190_foundNode) == 0x38, "Struct_140fac190_foundNode layout");
 }
@@ -28,7 +28,7 @@ namespace {
 struct Struct_140fac190_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fac190_node) == 0x18, "Struct_140fac190_node layout");
 }
@@ -433,9 +433,9 @@ long long NiPSysDragFieldModifier::ProcessClone(NiCloningProcess* kCloning /* na
     if (buckets) {
         linked = 3LL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1));
         node = (Struct_140fac190_node*)(buckets + 0x18ULL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fac190_node*)node->unk10;
+                node = (Struct_140fac190_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)cloneMap->cloneMap.sentinel)
                     goto LABEL_7;
             }
@@ -447,9 +447,9 @@ LABEL_7:
     if (linkKey) {
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)this->fieldObj);
         linkBuckets = (unsigned long long)cloneMap->cloneMap.entries;
-        if (linkBuckets && (node2 = (Struct_140fac190_node*)(linkBuckets + 0x18ULL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1))), node2->unk10)) {
+        if (linkBuckets && (node2 = (Struct_140fac190_node*)(linkBuckets + 0x18ULL * (hash & (unsigned)(cloneMap->cloneMap.capacity - 1))), node2->next)) {
             while (node2->unk00 != linkKey) {
-                node2 = (Struct_140fac190_node*)node2->unk10;
+                node2 = (Struct_140fac190_node*)node2->next;
                 if ((unsigned long long*)node2 == (unsigned long long*)cloneMap->cloneMap.sentinel)
                     goto LABEL_12;
             }
@@ -458,7 +458,7 @@ LABEL_7:
         LABEL_12:
             linked = (long long)this->fieldObj;
         }
-        foundNode->unk30 = linked;
+        foundNode->linked = linked;
     }
     return linked;  // src: GUESS (low)
 }

@@ -10,7 +10,7 @@ namespace {
 struct Struct_140ac01e0_cur {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x14];
-    int unk1C;                          // 1C
+    int baseOffset;                          // 1C  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -35,7 +35,7 @@ struct Struct_140ac01e0_a1 {
     unsigned char _pad_0[0x40];
     unsigned long long unk40;  // 40
     unsigned char _pad_48[0x98];
-    unsigned long long unkE0;  // E0
+    unsigned long long context;  // E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac01e0_a1) == 0xE8, "Struct_140ac01e0_a1 layout");
 }
@@ -94,7 +94,7 @@ extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* scanState /* src: GUESS (low)
     q.count = count;
     q.data[writeIdx] = startKey;
 
-    hkTrackerLayoutCalculator* ctx = (hkTrackerLayoutCalculator*)scanState->unkE0;  // src: GUESS (confidence: low) (read off the code: ctx -> hkTrackerLayoutCalculator)
+    hkTrackerLayoutCalculator* ctx = (hkTrackerLayoutCalculator*)scanState->context;  // src: GUESS (confidence: low) (read off the code: ctx -> hkTrackerLayoutCalculator)
     if (count != 0) {
         int32_t head = q.head;
         do {
@@ -110,7 +110,7 @@ extern "C" void sub_140ac01e0(Struct_140ac01e0_a1* scanState /* src: GUESS (low)
                 uint64_t tag = cur->unk00;
                 if (tag)
                     info = (Struct_140ac01e0_info*)hkTrackerLayoutCalculator_getLayout((int64_t)ctx, tag);
-                int64_t baseOffset = cur->unk1C;
+                int64_t baseOffset = cur->baseOffset;
                 int32_t idx = cur->unk20 - 1;
                 if (idx >= 0) {
                     uint64_t* edgePtr = (uint64_t*)((int64_t)scanState->unk40 + 8 * baseOffset + 8LL * idx);

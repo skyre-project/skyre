@@ -4,10 +4,10 @@
 namespace {
 // Struct_14133e400_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14133e400_p {
-    void* unk00;                        // 00
+    void* callback;                        // 00  src: GUESS (low)
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* context;                        // 30  src: GUESS (low)
+    void* waiter;                        // 38  src: GUESS (low)
     unsigned char unk40;                // 40
     unsigned char _pad_41[0x7];
     unsigned long long unk48;           // 48
@@ -23,10 +23,10 @@ extern "C" void* bnet_CriticalSection_ctor(void* cs);  // 1412ed460
 
 extern "C" void* sub_14133e400(void* self, void* callback /* src: GUESS (medium) */, void* context /* src: GUESS (medium) */, void* waiter /* src: GUESS (medium) */) {
     Struct_14133e400_p* p = (Struct_14133e400_p*)self;
-    p->unk00 = callback;
+    p->callback = callback;
     bnet_CriticalSection_ctor(&p->unk08);
-    p->unk30 = context;
-    p->unk38 = waiter;
+    p->context = context;
+    p->waiter = waiter;
     p->unk40 = 0;
     p->unk48 = 0;
     p->unk50 = 0;

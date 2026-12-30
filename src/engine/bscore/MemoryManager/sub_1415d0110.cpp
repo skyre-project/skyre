@@ -24,7 +24,7 @@ namespace {
 // Struct_1415d0110_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d0110_entry {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* entryName;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d0110_entry) == 0x68, "Struct_1415d0110_entry layout");
 }
@@ -77,8 +77,8 @@ extern "C" char sub_1415d0110(Struct_1415d0110_container* container /* src: GUES
         BSString_Set_0d710(&entryStr, entrySrc, 0);
         Struct_1415d0110_entry* entry = (Struct_1415d0110_entry*)((char**)container->unk38)[idx];  // src: GUESS (medium)
         const char* entryName = str_Empty_19;  // src: GUESS (medium)
-        if (entry->unk60)
-            entryName = (const char*)entry->unk60;
+        if (entry->entryName)
+            entryName = (const char*)entry->entryName;
         const char* entryChars = str_Empty_19;  // src: GUESS (medium)
         char* entryData = (char*)entryStr.p;  // src: GUESS (medium)
         if (entryData)

@@ -9,7 +9,7 @@ namespace {
 struct Struct_1402c99d0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402c99d0_bucket) == 0x10, "Struct_1402c99d0_bucket layout");
 }
@@ -56,26 +56,26 @@ extern "C" unsigned long sub_1402c99d0(unsigned* key /* src: GUESS (medium) */) 
     BSCRC32_CRC_4Bytes(&hash, *key);
     if (g_BSTHashMap_Remove_c99d0_ptr_2) {
         bucket = &((Struct_1402c99d0_bucket*)g_BSTHashMap_Remove_c99d0_ptr_2)[(size_t)(hash & (unsigned)(g_ClearFormCaches_int - 1))];
-        if (bucket->unk08) {
+        if (bucket->next) {
             prev = 0;
             while (bucket->unk00 != *key) {
                 prev = (Struct_1402c99d0_prev*)bucket;
-                bucket = (Struct_1402c99d0_bucket*)bucket->unk08;
+                bucket = (Struct_1402c99d0_bucket*)bucket->next;
                 if ((char*)bucket == (char*)g_BSTHashMap_Remove_c99d0_ptr)
                     goto LABEL_16;
             }
-            next = (Struct_1402c99d0_next*)bucket->unk08;
+            next = (Struct_1402c99d0_next*)bucket->next;
             if ((char*)next == (char*)g_BSTHashMap_Remove_c99d0_ptr) {
                 if (prev)
                     prev->unk08 = (char*)g_BSTHashMap_Remove_c99d0_ptr;
-                bucket->unk08 = 0;
+                bucket->next = 0;
             } else {
-                bucket->unk08 = 0;
+                bucket->next = 0;
                 if (next) {
                     _mm_storeu_ps((float*)bucket, _mm_loadu_ps((float*)next));
                 } else {
                     *(char**)bucket = 0;
-                    bucket->unk08 = 0;
+                    bucket->next = 0;
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                 }

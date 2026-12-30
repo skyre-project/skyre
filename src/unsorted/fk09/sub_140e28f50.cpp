@@ -13,10 +13,10 @@ static_assert(sizeof(Struct_140e28f50_a1) == 0x10, "Struct_140e28f50_a1 layout")
 namespace {
 // Struct_140e28f50_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e28f50_p {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char flags;                // 00  src: GUESS (low)
+    unsigned char firstOut;                // 01  src: GUESS (low)
+    unsigned char secondOut;                // 02  src: GUESS (low)
+    unsigned char thirdOut;                // 03  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140e28f50_p) == 0x8, "Struct_140e28f50_p layout");
@@ -26,13 +26,13 @@ static_assert(sizeof(Struct_140e28f50_p) == 0x8, "Struct_140e28f50_p layout");
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140e28f50(const Struct_140e28f50_a1* source /* src: GUESS (medium) */, uint32_t* firstOut /* src: GUESS (medium) */, uint32_t* secondOut /* src: GUESS (medium) */, uint32_t* thirdOut /* src: GUESS (medium) */) {
     const Struct_140e28f50_p* p = (Struct_140e28f50_p*)source->unk08;
-    uint8_t flags = p->unk00;
+    uint8_t flags = p->flags;
     uint8_t type;
 
     if ((flags & 1) == 0 && (type = flags & 6, type != 2)) {
         if ((flags & 7) != 0) {
             if (type == 4) {
-                const uint16_t* wordBase = reinterpret_cast<const uint16_t*>((uintptr_t)&p->unk02 & ~uintptr_t(1));
+                const uint16_t* wordBase = reinterpret_cast<const uint16_t*>((uintptr_t)&p->secondOut & ~uintptr_t(1));
                 *firstOut = wordBase[0];
                 *secondOut = wordBase[1];
                 *thirdOut = wordBase[2];
@@ -44,8 +44,8 @@ extern "C" void sub_140e28f50(const Struct_140e28f50_a1* source /* src: GUESS (m
             }
         }
     } else {
-        *firstOut = (const uint8_t)p->unk01;
-        *secondOut = (const uint8_t)p->unk02;
-        *thirdOut = (const uint8_t)p->unk03;
+        *firstOut = (const uint8_t)p->firstOut;
+        *secondOut = (const uint8_t)p->secondOut;
+        *thirdOut = (const uint8_t)p->thirdOut;
     }
 }

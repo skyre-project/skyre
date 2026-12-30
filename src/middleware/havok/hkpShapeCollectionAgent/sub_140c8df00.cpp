@@ -25,7 +25,7 @@ namespace {
 // Struct_140c8df00_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c8df00_rec {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int index;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8df00_rec) == 0x1C, "Struct_140c8df00_rec layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_140c8df00_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8df00_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long eventRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -87,7 +87,7 @@ namespace {
 // Struct_140c8df00_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8df00_v19 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -112,12 +112,12 @@ static_assert(sizeof(CdBody) == 0x20, "CdBody");
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, hkpCdBodyPairCollector* collector /* src: GUESS (medium) */) {
     Struct_140c8df00_Value* Value = (Struct_140c8df00_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8df00_v10* eventRec = (Struct_140c8df00_v10*)Value->unk08;
+    Struct_140c8df00_v10* eventRec = (Struct_140c8df00_v10*)Value->eventRec;
     if ((unsigned long long)eventRec < Value->unk18) {
         eventRec->unk00 = str_TtShapeCollection;
         unsigned long long t = __rdtsc();
         eventRec->unk08 = t;
-        Value->unk08 = (unsigned long long)&eventRec->unk10;
+        Value->eventRec = (unsigned long long)&eventRec->unk10;
     }
     hkpShape* obj = bodyA->shape;
     void** container = (void**)obj->getContainer();
@@ -140,7 +140,7 @@ extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
             char* dispatchTbl = (char*)input->dispatcher;
             p.shape = (long long)rec;
             p.key = i;
-            long long idx = rec->unk18;
+            long long idx = rec->index;
             unsigned char k = *(unsigned char*)(dispatchTbl + shapeBType + (idx << 5) + 0x2b0);
             (*(void (**)(void*, void*, void*, void*))(dispatchTbl + 0x28 * (long long)k + 0xab8))(&p, bodyB, input, collector);
             if (collector->earlyOut)
@@ -150,13 +150,13 @@ extern "C" void* sub_140c8df00(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCd
 
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c8df00_v19* monStream = (Struct_140c8df00_v19*)result;
-    Struct_140c8df00_v20* monEntry = (Struct_140c8df00_v20*)monStream->unk08;
+    Struct_140c8df00_v20* monEntry = (Struct_140c8df00_v20*)monStream->monEntry;
     if ((unsigned long long)monEntry < monStream->unk18) {
         monEntry->unk00 = desc_1419c09c0;
         unsigned long long t2 = __rdtsc();
         result = (void*)t2;
         monEntry->unk08 = t2;
-        monStream->unk08 = (unsigned long long)&monEntry->unk10;
+        monStream->monEntry = (unsigned long long)&monEntry->unk10;
     }
     return result;
 }

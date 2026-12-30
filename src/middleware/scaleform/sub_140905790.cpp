@@ -24,7 +24,7 @@ namespace {
 // Struct_140905790_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140905790_a1 {
     Struct_140905790_unk00_el* unk00;   // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140905790_a1) == 0x18, "Struct_140905790_a1 layout");
@@ -46,7 +46,7 @@ extern "C" void BSTArrayBase_Resize_05c70(void* /*vec*/, void* /*vec*/, unsigned
 extern "C" void GFxValue_ObjectInterface_ObjectAddRef(void* /*unused*/, Struct_1405759c0* tag, int* obj);  // 140cf6830
 
 extern "C" unsigned long long sub_140905790(Struct_140905790_a1* object /* src: GUESS (low) */, Struct_140905790_a2* val /* src: GUESS (low) */) {
-    unsigned long long unk08 = object->unk08;
+    unsigned long long unk08 = object->size;
     unsigned long long newSize = unk08 + 1;
     unsigned long long grow;
     if (newSize >= unk08) {
@@ -62,7 +62,7 @@ extern "C" unsigned long long sub_140905790(Struct_140905790_a1* object /* src: 
     BSTArrayBase_Resize_05c70(object, object, grow);
 LABEL_7: {
     char* data = (char*)object->unk00;
-    object->unk08 = newSize;
+    object->size = newSize;
     Struct_1405759c0* e = (Struct_1405759c0*)&((Struct_140905790_data_el*)data)[(newSize - 1)];
     *(void**)&e->unk00 = 0;
     e->unk08 = val->unk08;

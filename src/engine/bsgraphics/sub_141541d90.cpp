@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141541d90_ref) == 0x10, "Struct_141541d90_ref layout
 namespace {
 // Struct_141541d90_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141541d90_entry {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141541d90_entry) == 0x8, "Struct_141541d90_entry layout");
 }
@@ -59,11 +59,11 @@ extern "C" void sub_141541d90(Struct_141541d90_self* self, Struct_141541d90_entr
                                                            self->unk20, 8u);
             if (index != 0xFFFFFFFFu) {
                 Struct_141541d90_entry* entry = (Struct_141541d90_entry*)((char*)*arrayPtr + 8 * (size_t)index);  // src: GUESS (medium) (element slot in the buffer)
-                entry->unk00 = src->unk00;
-                Opaque_141541d90_ref* ref = (Opaque_141541d90_ref*)src->unk00;  // src: GUESS (medium) (pointer being stored)
+                entry->ref = src->ref;
+                Opaque_141541d90_ref* ref = (Opaque_141541d90_ref*)src->ref;  // src: GUESS (medium) (pointer being stored)
                 if (ref)
                     _InterlockedIncrement((volatile long*)((Struct_141541d90_ref*)ref)->unk08);  // AddRef on the stored object
-                entry->unk00 = ref;
+                entry->ref = ref;
             }
         }
     } catch (...) {

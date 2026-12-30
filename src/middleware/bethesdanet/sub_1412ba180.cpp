@@ -17,7 +17,7 @@ namespace {
 // Struct_1412ba180_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412ba180_a2 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long callbackPtr;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412ba180_a2) == 0x40, "Struct_1412ba180_a2 layout");
 }
@@ -128,11 +128,11 @@ extern "C" long long sub_1412ba180(unsigned long long* inputs /* src: GUESS (low
         std_shared_ptr_dtor_84e80(sharedHolder);
     }
 
-    long long callbackPtr = src->unk38;
+    long long callbackPtr = src->callbackPtr;
     if (callbackPtr) {
         unsigned char dl = (callbackPtr != (long long)src);
         (*(void (**)(void*, unsigned char))(*(char**)callbackPtr + 0x20))((void*)callbackPtr, dl);
-        src->unk38 = 0;
+        src->callbackPtr = 0;
     }
     return resultId;
 }

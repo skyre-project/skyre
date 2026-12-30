@@ -136,7 +136,7 @@ namespace {
 // Struct_140163c40_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140163c40_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140163c40_node) == 0x10, "Struct_140163c40_node layout");
 }
@@ -404,7 +404,7 @@ long long ExtraDataList::GetInitializedExtraPayload(void* initArg /* src: GUESS 
         if (node != 0) {
             do {
                 long long entry = node->unk00;  // src: GUESS (medium)
-                node = (Struct_140163c40_node*)node->unk08;
+                node = (Struct_140163c40_node*)node->next;
                 hasNonNull = nonNullCount + 1;
                 if (entry == 0) hasNonNull = nonNullCount;
                 nonNullCount = hasNonNull;

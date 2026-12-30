@@ -16,7 +16,7 @@ namespace {
 // Struct_1411f6610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f6610_self {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int depth;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
@@ -30,7 +30,7 @@ extern "C" void BSRecursiveLock_Lock(void* lock, unsigned int spins);  // 1401b4
 extern "C" bool sub_1411f6610(Struct_1411f6610_self* self /* src: GUESS (high) */) {
     Struct_1411f6610_lock* lock = (Struct_1411f6610_lock*)&self->unk30;  // src: GUESS (medium) lock word at +0, owner thread id; recursion count at +4
     BSRecursiveLock_Lock(lock, 0);
-    unsigned depth = self->unk28;  // src: GUESS (medium) nesting depth read before release
+    unsigned depth = self->depth;  // src: GUESS (medium) nesting depth read before release
     bool isZeroDepth = depth == 0;  // src: GUESS (high)
     if (!depth)
         ++self->unk38;

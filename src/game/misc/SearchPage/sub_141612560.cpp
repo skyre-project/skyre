@@ -74,22 +74,22 @@ struct Struct_141612560_self {
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float scale;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x28];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
-    void* unk58;                        // 58
+    void* panel;                        // 58  src: GUESS (low)
     void* unk60;                        // 60
     unsigned char _pad_68[0x30];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x4];
     unsigned short unkA0;  // A0
     unsigned char _pad_A2[0x6];
-    void* unkA8;  // A8
+    void* widget;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x28];
-    void* unkD8;                        // D8
+    void* contentBase;                        // D8  src: GUESS (low)
     unsigned char unkE0;                // E0
     unsigned char unkE1;                // E1
     unsigned char _pad_E2[0x2];
@@ -217,19 +217,19 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
     float scale = (g_MenuManager_UpdateViewportLayout_float + kFloat_1_copy10) * kFloat_2160;  // src: GUESS (medium)
     (*(uint64_t*)&self->unk0C) = 0;
     self->unk14 = 0x45700000;
-    self->unk18 = scale;
+    self->scale = scale;
     self->unk50 = 0xA;
 
     Obj90* panel = new Obj90(((char*)self));  // src: GUESS (medium)
-    self->unk58 = panel;
+    self->panel = panel;
     UI_bottomBar_Initialize(panel, parent);
     (*(void (**)(char*))(self->unk00)->unk88)((char*)self);
 
     MissingContent* content = new MissingContent();  // src: GUESS (medium)
-    self->unkD8 = content;
+    self->contentBase = content;
     MissingContent_SetupUI(content, parent);
 
-    Struct_141612560_contentBase* contentBase = (Struct_141612560_contentBase*)self->unkD8;  // src: GUESS (medium)
+    Struct_141612560_contentBase* contentBase = (Struct_141612560_contentBase*)self->contentBase;  // src: GUESS (medium)
     if ((void**)contentBase->unk00 == vtbl_141b5ba50) {
         contentBase->unk08 = 0;
     } else {
@@ -242,7 +242,7 @@ extern "C" void sub_141612560(Struct_141612560_self* self /* src: GUESS (medium)
     self->unk98 = 0;
 
     Struct_141612560_widget* widget = (Struct_141612560_widget*)new ObjB8(((char*)self));  // src: GUESS (medium)
-    self->unkA8 = widget;
+    self->widget = widget;
 
     UIImageTextureSlot* found = nullptr;  // src: GUESS (medium)
     UIMenuListNode* cursor = (UIMenuListNode*)g_pListNode_2;  // src: GUESS (low)
@@ -272,13 +272,13 @@ found_done:
     rect.h = h;
     (*(void (**)(char*, void*))(widget->unk00)->unk40)((char*)widget, &rect);
 
-    ((Struct_141612560_unkA8*)self->unkA8)->unk59 = 1;
-    uint32_t* words = (uint32_t*)self->unkA8;  // src: GUESS (medium)
+    ((Struct_141612560_unkA8*)self->widget)->unk59 = 1;
+    uint32_t* words = (uint32_t*)self->widget;  // src: GUESS (medium)
     words[0x1B] = 0x42480000;
     words[0x1D] = 0x42480000;
     words[0x1F] = 0x42480000;
     words[0x21] = 0x42480000;
-    uint32_t* res = (uint32_t*)self->unkA8;
+    uint32_t* res = (uint32_t*)self->widget;
     res[0x1C] = 0x3F000000;
     res[0x1E] = 0x3E99999A;
     res[0x20] = 0x3F000000;

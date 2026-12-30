@@ -190,7 +190,7 @@ namespace {
 // Struct_14101a9e0_tag: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101a9e0_tag {
     unsigned char _pad_0[0x8];
-    Struct_14101a9e0_tag* unk08;  // 08
+    Struct_14101a9e0_tag* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14101a9e0_tag) == 0x10, "Struct_14101a9e0_tag layout");
 }
@@ -199,7 +199,7 @@ namespace {
 // Struct_14105c060_arrayData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105c060_arrayData {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c060_arrayData) == 0x14, "Struct_14105c060_arrayData layout");
 }
@@ -237,7 +237,7 @@ namespace {
 // Struct_1401eec60_geom: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401eec60_geom {
     unsigned char _pad_0[0x120];
-    Struct_141517920_extra* unk120;  // 120
+    Struct_141517920_extra* prop;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401eec60_geom) == 0x128, "Struct_1401eec60_geom layout");
 }
@@ -255,7 +255,7 @@ namespace {
 // Struct_1402f78b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f78b0_cur {
     unsigned char _pad_0[0x8];
-    Struct_1402f78b0_cur* unk08;  // 08
+    Struct_1402f78b0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f78b0_cur) == 0x10, "Struct_1402f78b0_cur layout");
 }
@@ -296,7 +296,7 @@ struct Struct_14101a9e0_child;
 namespace {
 // Struct_14101a9e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14101a9e0_entry {
-    Struct_14101a9e0_entry* unk00;  // 00
+    Struct_14101a9e0_entry* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_14101a9e0_child* unk10;  // 10
 };
@@ -328,7 +328,7 @@ struct Struct_1402f77f0_container {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402f77f0_container) == 0x128, "Struct_1402f77f0_container layout");
@@ -355,7 +355,7 @@ struct Struct_141534900_uvData {
     unsigned char _pad_8[0x38];
     void* unk40;  // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_141534900_uvData) == 0x58, "Struct_141534900_uvData layout");
@@ -366,11 +366,11 @@ namespace {
 struct Struct_1402f78b0_target {
     void* unk00;  // 00
     unsigned char _pad_8[0xEC];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (medium)
     unsigned char _pad_F8[0x20];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402f78b0_target) == 0x128, "Struct_1402f78b0_target layout");
@@ -564,7 +564,7 @@ unsigned int NiObject::TraverseScenegraphGeometries(const unsigned char* enable 
     Struct_1401eec60_geom* geom = (Struct_1401eec60_geom*)getGeom(self);  // src: GUESS (medium)
     if (geom) {
         // property block at +0x120 holds the state byte at +0x32
-        Struct_141517920_extra* prop = geom->unk120;  // src: GUESS (medium)
+        Struct_141517920_extra* prop = geom->prop;  // src: GUESS (medium)
         if (prop) {
             int cur = prop->unk32;  // src: GUESS (medium)
             if (*enable) {
@@ -830,7 +830,7 @@ unsigned long long NiObject::sub_1402f77f0(unsigned long long context /* src: GU
     Struct_1402f77f0_container* container = (Struct_1402f77f0_container*)(long long)this->AsNode();  // src: GUESS (medium)
     if (container != 0) {
         // +0x122: child count, +0x118: child pointer array
-        unsigned short childCount = container->unk122;  // src: GUESS (medium)
+        unsigned short childCount = container->childCount;  // src: GUESS (medium)
         u64 classValue = result;  // src: GUESS (medium)
         if (childCount != 0) {
             unsigned int index = 0;  // src: GUESS (high)
@@ -862,20 +862,20 @@ int NiObject::TraverseScenegraphNodes(char* flagPtr /* src: GUESS (medium) */) {
 
     Struct_1402f78b0_cur* cur = (Struct_1402f78b0_cur*)((NiObject*)target)->GetRTTI();  // src: GUESS (medium) walk list from vtbl slot 2; class: GUESS (confidence: medium) (read, not recorded)
     while (cur && cur != (void*)BSValueNode_ms_RTTI)
-        cur = cur->unk08;  // src: GUESS (medium) next pointer at +8
+        cur = cur->next;  // src: GUESS (medium) next pointer at +8
     if (cur) {
         // sentinel found: update the enable bit stored in the node
-        unsigned int flags = target->unkF4;  // src: GUESS (medium) flags word at +0xf4
+        unsigned int flags = target->flags;  // src: GUESS (medium) flags word at +0xf4
         if (*flagPtr == 0)
             flags &= ~1u;
         else
             flags |= 1u;
-        target->unkF4 = flags;
+        target->flags = flags;
         return 0;
     }
 
     int result = 0;
-    unsigned short childCount = target->unk122;  // src: GUESS (medium) child count at +0x122
+    unsigned short childCount = target->childCount;  // src: GUESS (medium) child count at +0x122
     for (unsigned int idx = 0; idx < childCount; idx++) {
         if (result == 1)
             return 1;  // early out once a child reports success
@@ -974,7 +974,7 @@ unsigned long long NiObject::TraverseScenegraphAVObjects_03e60(unsigned long lon
 
     Struct_1402f77f0_container* childContainer = (Struct_1402f77f0_container*)(long long)this->AsNode();  // src: GUESS (low)
     if (childContainer != 0) {
-        unsigned short n = childContainer->unk122;  // src: GUESS (low)
+        unsigned short n = childContainer->childCount;  // src: GUESS (low)
         u64 running = result;  // src: GUESS (medium)
         if (n != 0) {
             unsigned int i = 0;  // src: GUESS (medium)
@@ -1066,7 +1066,7 @@ unsigned long long NiObject::sub_14043d930(char* flag /* src: GUESS (medium) */)
             // no data on this node: visit children until one reports success
             Struct_1402f77f0_container* child = (Struct_1402f77f0_container*)(char*)(*(const BSDynamicTriShape_vtbl**)self)->AsNode(self);  // src: GUESS (medium)
             if (child == 0) return 0;
-            unsigned short childCount = child->unk122;  // src: GUESS (medium)
+            unsigned short childCount = child->childCount;  // src: GUESS (medium)
             unsigned long long index = result;  // src: GUESS (medium)
             unsigned long long byteOffset = result;  // src: GUESS (medium)
             unsigned long long lastResult = result;  // src: GUESS (medium)
@@ -1317,12 +1317,12 @@ long long NiObject::CollectGeometryPasses(void* out /* src: GUESS (low) */, unsi
         Struct_14101a9e0_entry* entry = ((Struct_14101a9e0_this*)this)->unk168;  // src: GUESS (low)
         while (entry) {
             Struct_14101a9e0_child* child = entry->unk10;  // src: GUESS (low)
-            entry = entry->unk00;
+            entry = entry->next;
             if (child) {
                 Struct_14101a9e0_tag* tag = (Struct_14101a9e0_tag*)((NiObject*)child)->GetRTTI();  // src: GUESS (low); class: RECORDED (receiver seen in the original game)
                 if (tag) {
                     while ((char*)tag != NiPSysMeshEmitter_ms_RTTI) {
-                        tag = tag->unk08;
+                        tag = tag->next;
                         if (!tag)
                             goto LABEL_14;
                     }
@@ -1414,7 +1414,7 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
                 Struct_14105c060_arrayData* arrayData = (Struct_14105c060_arrayData*)&rigidBody->constraints;  // src: GUESS (medium)
                 RefObj** arr = (RefObj**)*(void**)arrayData;
                 if (arr) {
-                    uint32_t count = arrayData->unk10;  // src: GUESS (medium)
+                    uint32_t count = arrayData->count;  // src: GUESS (medium)
                     if (count) {
                         size_t remaining = count;  // src: GUESS (low)
                         do {
@@ -1427,7 +1427,7 @@ uint32_t NiObject::sub_14105c060(__int64 userData /* src: GUESS (low) */) {
                         } while (remaining);
                     }
                     BSTArrayHeapAllocator_Deallocate((void**)arrayData);
-                    arrayData->unk10 = 0;
+                    arrayData->count = 0;
                 }
             }
         }
@@ -1829,7 +1829,7 @@ unsigned int NiObject::ApplyEffectShaderDataToNodeTree(char** ctx /* src: GUESS 
                 char* extra = ctx[1];  // src: GUESS (low)
                 unsigned char alphaFlag = *((unsigned char*)((Struct_14101a9e0_unk00*)ctx)->unk10);  // src: GUESS (low)
                 ((BSMaterialObject*)uvData)->EnsureLoaded();
-                unsigned int count = uvData->unk50;  // src: GUESS (medium)
+                unsigned int count = uvData->count;  // src: GUESS (medium)
                 if (count) {
                     char** it = (char**)uvData->unk40;  // src: GUESS (medium)
                     char** end = it + count;  // src: GUESS (medium)

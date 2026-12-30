@@ -43,7 +43,7 @@ namespace {
 // Struct_14148cd00_prevBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_prevBucket {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* freeNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148cd00_prevBucket) == 0x20, "Struct_14148cd00_prevBucket layout");
 }
@@ -55,7 +55,7 @@ struct Struct_14148cd00_bucket;
 namespace {
 // Struct_14148cd00_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14148cd00_bucket {
-    unsigned long long unk00;           // 00
+    unsigned long long keyVal;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -69,7 +69,7 @@ namespace {
 struct Struct_14148cd00_value {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* refHandle;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148cd00_value) == 0x10, "Struct_14148cd00_value layout");
 }
@@ -120,16 +120,16 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 freeNode = (Struct_14148cd00_bucket*)candidate;
             } while (!candidate);
             map->free = count - 1;
-            BSCRC32_CRC_8Bytes(&hashOut2, bucket->unk00);
+            BSCRC32_CRC_8Bytes(&hashOut2, bucket->keyVal);
             Struct_14148cd00_prevBucket* prevBucket = (Struct_14148cd00_prevBucket*)&((Struct_Holder_cap_el*)buckets)[(hashOut2 & (unsigned)(map->capacity - 1))];  // src: GUESS (medium)
             if ((char*)bucket == (char*)prevBucket) {
                 char* next = (char*)bucket->unk18;  // src: GUESS (medium)
-                freeNode->unk00 = *key;
+                freeNode->keyVal = *key;
                 bool isRefcounted = value->unk00 == 1;  // src: GUESS (medium)
                 freeNode->unk08 = value->unk00;
-                freeNode->unk10 = value->unk08;
+                freeNode->unk10 = value->refHandle;
                 if (isRefcounted) {
-                    volatile long* refHandle = (volatile long*)value->unk08;  // src: GUESS (medium)
+                    volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (medium)
                     if (refHandle)
                         _InterlockedIncrement(refHandle);
                 }
@@ -137,19 +137,19 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 bucket->unk18 = freeNode;
             } else {
                 Struct_14148cd00_it* it;  // src: GUESS (medium)
-                for (it = (Struct_14148cd00_it*)prevBucket->unk18; (char*)it != (char*)bucket; it = (Struct_14148cd00_it*)it->unk18)
+                for (it = (Struct_14148cd00_it*)prevBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14148cd00_it*)it->unk18)
                     prevBucket = (Struct_14148cd00_prevBucket*)it;
                 // retail movups (8-aligned heap entries): unaligned copy
                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
                 _mm_storeu_si128((__m128i*)&freeNode->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
-                prevBucket->unk18 = (char*)freeNode;
+                prevBucket->freeNode = (char*)freeNode;
                 char* head = (char*)map->sentinel;  // src: GUESS (medium)
-                bucket->unk00 = *key;
+                bucket->keyVal = *key;
                 bool isRefcounted = value->unk00 == 1;  // src: GUESS (low)
                 bucket->unk08 = value->unk00;
-                bucket->unk10 = value->unk08;
+                bucket->unk10 = value->refHandle;
                 if (isRefcounted) {
-                    volatile long* refHandle = (volatile long*)value->unk08;  // src: GUESS (low)
+                    volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (low)
                     if (refHandle)
                         _InterlockedIncrement(refHandle);
                 }
@@ -157,12 +157,12 @@ extern "C" char sub_14148cd00(clib::BSTScatterTableBody* map /* src: GUESS (medi
             }
         } else {
             char* head2 = (char*)map->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = keyVal;
+            bucket->keyVal = keyVal;
             bool isRefcounted = value->unk00 == 1;  // src: GUESS (low)
             bucket->unk08 = value->unk00;
-            bucket->unk10 = value->unk08;
+            bucket->unk10 = value->refHandle;
             if (isRefcounted) {
-                volatile long* refHandle = (volatile long*)value->unk08;  // src: GUESS (low)
+                volatile long* refHandle = (volatile long*)value->refHandle;  // src: GUESS (low)
                 if (refHandle)
                     _InterlockedIncrement(refHandle);
             }

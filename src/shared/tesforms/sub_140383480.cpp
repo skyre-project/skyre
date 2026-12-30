@@ -41,7 +41,7 @@ namespace {
 // Struct_140383480_mainSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140383480_mainSlot {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140383480_mainSlot) == 0x10, "Struct_140383480_mainSlot layout");
 }
@@ -63,7 +63,7 @@ extern "C" unsigned char sub_140383480(clib::BSTScatterTableBody* tbl /* src: GU
         if (*(unsigned long long*)&((Struct_140383480_unk08*)mainSlot)->unk08) {
             Struct_140383480_mainSlot* probe = (Struct_140383480_mainSlot*)mainSlot;  // src: GUESS (medium) (chain walker)
             while (probe->unk00 != *key) {
-                probe = (Struct_140383480_mainSlot*)probe->unk08;
+                probe = (Struct_140383480_mainSlot*)probe->next;
                 if ((unsigned long long*)probe == (unsigned long long*)tbl->sentinel) {
                     unsigned freeCount = tbl->free;  // src: GUESS (medium) (free slot count)
                     unsigned long long* freeSlot = nullptr;  // src: GUESS (medium) (free slot found)

@@ -65,7 +65,7 @@ namespace {
 // Struct_1410dbf30_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dbf30_v8 {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int maskBytes;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dbf30_v8) == 0x6C, "Struct_1410dbf30_v8 layout");
 }
@@ -161,7 +161,7 @@ extern "C" void sub_1410dbf30(hkpMultiThreadedSimulation* sim /* src: GUESS (med
     }
 
     Struct_1410dbf30_v8* island = (Struct_1410dbf30_v8*)((Struct_1410dbf30_a2*)(*items))->unk130;
-    unsigned int maskBytes = island->unk68;
+    unsigned int maskBytes = island->maskBytes;
     char* cellMask;
     if (maskBytes != 0) {
         hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

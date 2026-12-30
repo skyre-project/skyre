@@ -82,7 +82,7 @@ namespace {
 struct Struct_141499f20_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_141499f20_n* unk10;  // 10
+    Struct_141499f20_n* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141499f20_n) == 0x18, "Struct_141499f20_n layout");
 }
@@ -97,7 +97,7 @@ struct Struct_141499f20_self {
     unsigned char _pad_78[0x8];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    void* unk90;  // 90
+    void* buckets;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141499f20_self) == 0x98, "Struct_141499f20_self layout");
 }
@@ -167,7 +167,7 @@ struct Struct_14149a790_self {
     unsigned char _pad_8[0x58];
     unsigned long unk60;  // 60
     unsigned char _pad_64[0x10];
-    int unk74;                          // 74
+    int count;                          // 74  src: GUESS (low)
     void* unk78;                        // 78
     unsigned char _pad_80[0x10];
     Struct_14149a790_entry* unk90;  // 90
@@ -196,7 +196,7 @@ struct Struct_14149a3c0_self {
     unsigned char _pad_78[0x8];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned long long unk90;  // 90
+    unsigned long long slots;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149a3c0_self) == 0x98, "Struct_14149a3c0_self layout");
 }
@@ -206,7 +206,7 @@ struct Struct_14149a3c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x8];
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a3c0_node) == 0x18, "Struct_14149a3c0_node layout");
 }
@@ -296,16 +296,16 @@ void BSScript__ErrorLogger::PostError(const char* file /* src: GUESS (high) */, 
         unsigned tid = GetCurrentThreadId();  // src: GUESS (high) thread id used as map key
         unsigned hash;  // src: GUESS (medium) hash of tid
         BSCRC32_CRC_4Bytes(&hash, tid);
-        char* buckets = (char*)self->unk90;  // src: GUESS (low) hash bucket array
+        char* buckets = (char*)self->buckets;  // src: GUESS (low) hash bucket array
         if (buckets) {
             Struct_141499f20_n* n = (Struct_141499f20_n*)(buckets + (unsigned long long)(self->unk74 - 1 & hash) * 0x18);  // src: GUESS (low) current map node
-            bool end = n->unk10 == nullptr;  // src: GUESS (low) end-of-chain flag
+            bool end = n->next == nullptr;  // src: GUESS (low) end-of-chain flag
             while (!end) {
                 if (n->unk00 == tid) {
                     cnt = *(Counts*)((Struct_141499f20_n_2*)n)->unk04;
                     break;
                 }
-                n = n->unk10;
+                n = n->next;
                 end = (char*)n == (char*)self->unk80;
             }
         }
@@ -344,7 +344,7 @@ unsigned int BSScript__ErrorLogger::Reset() {
     Struct_14149a790_entry* entry = self->unk90;  // src: GUESS (medium) entry array base
     unsigned int ret;  // src: GUESS (medium) vfunc return value, later reused for lock release
     if (entry) {
-        int count = self->unk74;  // src: GUESS (medium) entry count
+        int count = self->count;  // src: GUESS (medium) entry count
         if (count) {
             do {
                 --count;
@@ -361,7 +361,7 @@ unsigned int BSScript__ErrorLogger::Reset() {
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
         self->unk90 = 0;
     }
-    self->unk74 = 0;
+    self->count = 0;
     self->unk78 = 0;
     ret = ((unsigned int (*)(char*))(*(const BSScript__ErrorLogger_vtbl**)self)->ResetImpl)((char*)self);
     Struct_14149a790_guard* recursiveLock = guard;  // src: GUESS (medium) recursive lock record: owner tid at +0, count at +4
@@ -480,17 +480,17 @@ unsigned int BSScript__ErrorLogger::GetCurrentThreadSlotValue() {
     unsigned int tid = GetCurrentThreadId();  // src: GUESS (medium) current thread id, the key being searched
     unsigned hashed;  // src: GUESS (medium) hash of thread id used as bucket index
     ((void (*)(void* out, unsigned long long key))BSCRC32_CRC_4Bytes)(&hashed, tid);
-    Struct_14149a3c0_node* slots = (Struct_14149a3c0_node*)self->unk90;  // src: GUESS (medium) bucket array base
+    Struct_14149a3c0_node* slots = (Struct_14149a3c0_node*)self->slots;  // src: GUESS (medium) bucket array base
     if (slots) {
         unsigned long long idx = (unsigned long long)(self->unk74 - 1) & (unsigned long long)hashed;  // src: GUESS (medium) bucket index mask
         Struct_14149a3c0_node* node = &slots[idx];  // src: GUESS (medium) current chain node
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             for (;;) {
                 if (node->unk00 == tid) {
                     result = node->unk0C;
                     break;
                 }
-                node = (Struct_14149a3c0_node*)node->unk10;
+                node = (Struct_14149a3c0_node*)node->next;
                 if ((char*)node == (char*)self->unk80) break;
             }
         }

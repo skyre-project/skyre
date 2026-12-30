@@ -12,7 +12,7 @@ namespace {
 // Struct_1415e2c40_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415e2c40_obj {
     unsigned char _pad_0[0x80];
-    unsigned long long unk80;  // 80
+    unsigned long long text;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e2c40_obj) == 0x88, "Struct_1415e2c40_obj layout");
 }
@@ -29,7 +29,7 @@ extern "C" MarketplaceContentEntry* MarketplaceContent_assign(MarketplaceContent
 extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_1415e2c40(Struct_1415e2c40_obj* obj /* src: GUESS (medium) */) {
-    unsigned long long cached = FindMarketplaceItem(&obj->unk80);  // src: GUESS (medium)
+    unsigned long long cached = FindMarketplaceItem(&obj->text);  // src: GUESS (medium)
     if (!cached) {
         struct {
             BSStr a;
@@ -39,8 +39,8 @@ extern "C" unsigned long long sub_1415e2c40(Struct_1415e2c40_obj* obj /* src: GU
         str.data = nullptr;
         str.len = 0;
         const char* text = str_Empty_19;  // src: GUESS (medium)
-        if (obj->unk80)
-            text = (const char*)obj->unk80;
+        if (obj->text)
+            text = (const char*)obj->text;
         BSString_Set_0d710(&str, text, 0);
         MarketplaceContentEntry* ret = (MarketplaceContentEntry*)MarketplaceItems_GetOrCreate(&str);  // src: GUESS (medium)
         MarketplaceContent_assign(ret, obj);

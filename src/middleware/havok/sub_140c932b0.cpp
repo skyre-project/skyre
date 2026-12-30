@@ -10,7 +10,7 @@ struct Struct_140c932b0_a2 {
     unsigned char unk01;                // 01
     unsigned char _pad_2[0x1E];
     unsigned char unk20;                // 20
-    unsigned char unk21;                // 21
+    unsigned char count;                // 21  src: GUESS (low)
     unsigned char unk22;                // 22
     unsigned char _pad_23[0x5];
 };
@@ -33,7 +33,7 @@ inline int codeA(int b) {  // low nibble form
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c932b0(long long a1, Struct_140c932b0_a2* manifold /* src: GUESS (low) */, int featA /* src: GUESS (low) */, int featB /* src: GUESS (low) */) {
-    unsigned char cnt = manifold->unk21;
+    unsigned char cnt = manifold->count;
     if (cnt < 3) return;
     if (manifold->unk20 >= 4) {
         manifold->unk22 = 1;

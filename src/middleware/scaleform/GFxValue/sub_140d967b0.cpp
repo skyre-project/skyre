@@ -42,7 +42,7 @@ struct Struct_140d967b0_a1 {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
-    unsigned char unk0C;                // 0C
+    unsigned char flags;                // 0C  src: GUESS (low)
     unsigned char _pad_D[0x3];
 };
 static_assert(sizeof(Struct_140d967b0_a1) == 0x10, "Struct_140d967b0_a1 layout");
@@ -85,7 +85,7 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
     styleOut->unk00 = current->unk00;
     styleOut->unk04 = current->unk04;
     styleOut->unk08 = current->unk08;
-    styleOut->unk0C = current->unk0C;
+    styleOut->flags = current->unk0C;
 
     if ((*(int32_t*)(uint32_t*)&fnCall->NArgs) < 1)
         return (char*)styleOut;
@@ -128,12 +128,12 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            styleOut->unk0C &= ~0x10u;
+            styleOut->flags &= ~0x10u;
         } else {
             tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
-                styleOut->unk0C |= 0x10u;
+                styleOut->flags |= 0x10u;
                 styleOut->unk04 = col | 0xFF000000u;
             }
         }
@@ -159,12 +159,12 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            styleOut->unk0C &= ~0x08u;
+            styleOut->flags &= ~0x08u;
         } else {
             tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
-                styleOut->unk0C |= 0x08u;
+                styleOut->flags |= 0x08u;
                 styleOut->unk00 = col | 0xFF000000u;
             }
         }
@@ -190,12 +190,12 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         if (--s->refCount == 0)
             GASStringNode_ReleaseNode(s);
         if (cmp == 0) {
-            styleOut->unk0C &= ~0x20u;
+            styleOut->flags &= ~0x20u;
         } else {
             tmp.d = GASValue_ToNumber(&val, (char*)(Struct_140d192f0*)fnCall->Env);
             if ((tmp.u & 0x7FF0000000000000ULL) != 0x7FF0000000000000ULL) {
                 uint32_t col = GASValue_ToUInt32(val.data, (char*)(Struct_140d192f0*)fnCall->Env);
-                styleOut->unk0C |= 0x20u;
+                styleOut->flags |= 0x20u;
                 styleOut->unk08 = col | 0xFF000000u;
             }
         }
@@ -220,19 +220,19 @@ extern "C" char* sub_140d967b0(Struct_140d967b0_a1* styleOut /* src: GUESS (medi
         const char* cstr = styleObj->pStr;
         uint8_t flags;
         if (strcmp(cstr, "dotted") == 0) {
-            flags = (styleOut->unk0C & 0xF8u) | 3u;
+            flags = (styleOut->flags & 0xF8u) | 3u;
         } else if (strcmp(cstr, "single") == 0) {
-            flags = (styleOut->unk0C & 0xF8u) | 1u;
+            flags = (styleOut->flags & 0xF8u) | 1u;
         } else if (strcmp(cstr, "thick") == 0) {
-            flags = (styleOut->unk0C & 0xF8u) | 2u;
+            flags = (styleOut->flags & 0xF8u) | 2u;
         } else if (strcmp(cstr, "ditheredSingle") == 0) {
-            flags = (styleOut->unk0C & 0xF8u) | 4u;
+            flags = (styleOut->flags & 0xF8u) | 4u;
         } else {
-            flags = styleOut->unk0C & 0xF8u;
+            flags = styleOut->flags & 0xF8u;
             if (strcmp(cstr, "ditheredThick") == 0)
                 flags |= 5u;
         }
-        styleOut->unk0C = flags;
+        styleOut->flags = flags;
         if (--styleObj->refCount == 0)
             GASStringNode_ReleaseNode(styleObj);
     }

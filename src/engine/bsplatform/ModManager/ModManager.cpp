@@ -39,16 +39,16 @@ static_assert(sizeof(Struct_140577690_target) == 0x18, "Struct_140577690_target 
 namespace {
 // Struct_140577690_req: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140577690_req {
-    void* unk00;  // 00
+    void* memberName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long bufStart;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     int unk30;  // 30
     unsigned char _pad_34[0x3C];
     void* unk70;                        // 70
-    unsigned long long unk78;           // 78
+    unsigned long long callbackContext;           // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577690_req) == 0x80, "Struct_140577690_req layout");
 }
@@ -211,7 +211,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         int heightCopy = 0;
         int comp = 0;
 
-        int64_t bufStart = req->unk20;
+        int64_t bufStart = req->bufStart;
         StbiCtx stbi;
         stbi.f10 = 0;
         stbi.f30 = 0;
@@ -332,7 +332,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
         uint32_t flags = target->unk08 & 0x8F;
         if (flags - 6 <= 2) {
             GFxVal val;
-            const char* memberName = (const char*)req->unk00;
+            const char* memberName = (const char*)req->memberName;
             const char* memberKey = memberName ? memberName : defStr;
             if (GFxValue_ObjectInterface_GetMember((void**)target->unk00, (VObj*)target->unk10, (void*)memberKey, (char*)&val, flags == 8)) {
                 const char* textureName = (const char*)req->unk10;
@@ -340,7 +340,7 @@ void ModManager::LoadPNGIntoScaleformTexture(void* req__p, void* texture__p, voi
                     defStr = textureName;
                 const char* argName = defStr;
                 bool hasTex = (texture != nullptr);
-                int64_t callbackContext = req->unk78;
+                int64_t callbackContext = req->callbackContext;
                 void* fn = req->unk70;
                 if (!fn)
                     std_Xbad_function_call();

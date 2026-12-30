@@ -49,7 +49,7 @@ namespace {
 // Struct_1405ed830_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ed830_link {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* linkNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ed830_link) == 0x10, "Struct_1405ed830_link layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1405edcd0_chainNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405edcd0_chainNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* chainNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405edcd0_chainNode) == 0x10, "Struct_1405edcd0_chainNode layout");
 }
@@ -233,9 +233,9 @@ DialogueResponseEntry* MenuTopic::Construct_1405ed830(TESQuest* sourceStream /* 
                             if (linkNode) {
                                 linkNode->unk00 = child;
                                 linkNode->unk08 = 0;
-                                link->unk08 = linkNode;
+                                link->linkNode = linkNode;
                             } else {
-                                link->unk08 = 0;
+                                link->linkNode = 0;
                             }
                         } else {
                             link->unk00 = (char*)child;
@@ -283,10 +283,10 @@ void MenuTopic::FillResponseList(TESTopic* ctx /* src: GUESS (low) */, TESTopicI
                         Struct_1405edcd0_chainNode* chainNode = (Struct_1405edcd0_chainNode*)((void* (*)(MemoryManager* memoryManager, unsigned long long size, unsigned int align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                         if (chainNode) {
                             chainNode->unk00 = newRecord;
-                            chainNode->unk08 = 0;
-                            tail->unk08 = chainNode;
+                            chainNode->chainNode = 0;
+                            tail->chainNode = chainNode;
                         } else {
-                            tail->unk08 = 0;
+                            tail->chainNode = 0;
                         }
                     } else {
                         tail->unk00 = newRecord;

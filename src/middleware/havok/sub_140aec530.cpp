@@ -54,7 +54,7 @@ namespace {
 // Struct_140aec530_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aec530_base {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aec530_base) == 0x8, "Struct_140aec530_base layout");
 }
@@ -67,7 +67,7 @@ extern "C" void sub_140aec530(const float* weights1, const float* weights2, char
     Struct_140aec530_base* base = (Struct_140aec530_base*)*trackDataPtr;
     int idx = 0;
     intptr_t wIdx = 0;
-    intptr_t count = base->unk04;
+    intptr_t count = base->count;
     if (count <= 0)
         return;
 

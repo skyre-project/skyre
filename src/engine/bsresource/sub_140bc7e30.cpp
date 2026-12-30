@@ -32,7 +32,7 @@ namespace {
 // Struct_140bc7e30_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc7e30_head {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long stripeHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc7e30_head) == 0x20, "Struct_140bc7e30_head layout");
 }
@@ -60,9 +60,9 @@ extern "C" char sub_140bc7e30(char* self) {
         Struct_140bc7e30_head* head = (Struct_140bc7e30_head*)(*stripeHead);  // src: GUESS (medium) (current list head)
         if (head) {
             node = (BSResourceCacheEntry*)head;
-            *stripeHead = head->unk18;
+            *stripeHead = head->stripeHead;
             hadNode = 1;
-            head->unk18 = 0;
+            head->stripeHead = 0;
             // List emptied: point the tail pointer back at the head link.
             if (!*stripeHead)
                 *(long long**)&((Struct_140bc7e30_self_el*)((Struct_140bc7e30_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;

@@ -73,7 +73,7 @@ struct Struct_1402f7c40_freeArray_B {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     int unk20;                          // 20
-    int unk24;                          // 24
+    int capacity;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f7c40_freeArray_B) == 0x28, "Struct_1402f7c40_freeArray_B layout");
 }
@@ -139,7 +139,7 @@ namespace {
 // Struct_1402f7c40_warnOld_B: the fields this code uses; src: SHAPE (4 accesses, class not known)
 struct Struct_1402f7c40_warnOld_B {
     unsigned char _pad_0[0x108];
-    char* unk108;                       // 108
+    char* message;                       // 108  src: GUESS (low)
     unsigned int unk110;                // 110
 };
 static_assert(sizeof(Struct_1402f7c40_warnOld_B) == 0x118, "Struct_1402f7c40_warnOld_B layout");
@@ -259,9 +259,9 @@ namespace {
 // Struct_141056a60_refObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141056a60_refObj {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* shape;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x138];
-    unsigned char unk160;  // 160
+    unsigned char state;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_141056a60_refObj) == 0x168, "Struct_141056a60_refObj layout");
@@ -321,7 +321,7 @@ struct Struct_1410583d0_body {
     unsigned char _pad_0[0x10];
     long long unk10;  // 10
     unsigned char _pad_18[0x148];
-    unsigned char unk160;  // 160
+    unsigned char state;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410583d0_body) == 0x168, "Struct_1410583d0_body layout");
@@ -378,7 +378,7 @@ namespace {
 // Struct_1410589b0_helper: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410589b0_helper {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* vfn;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410589b0_helper) == 0x438, "Struct_1410589b0_helper layout");
 }
@@ -455,7 +455,7 @@ struct Struct_1410583d0_rec {
     float unk28;                        // 28
     float unk2C;                        // 2C
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* world;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410583d0_rec) == 0x40, "Struct_1410583d0_rec layout");
 }
@@ -592,7 +592,7 @@ __forceinline void initDefaults(char* BArg) {
 __forceinline void freeArray(char* BArg) {
     Struct_1402f7c40_freeArray_B* B = (Struct_1402f7c40_freeArray_B*)BArg;
     B->unk20 = 0;
-    int cap = B->unk24;
+    int cap = B->capacity;
     if (cap >= 0)
         ((void (*)(void*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(hkContainerHeapAllocator_s_alloc, B->unk18, 8 * (unsigned)(cap & 0x3fffffff));
 }
@@ -604,12 +604,12 @@ __forceinline void readRaw(char* a2, char* B) {
 
 __forceinline void warnOld(char* a2, char* BArg) {
     Struct_1402f7c40_warnOld_B* B = (Struct_1402f7c40_warnOld_B*)BArg;
-    B->unk108 = nullptr;
+    B->message = nullptr;
     B->unk110 = 0;
     BSString_Format_c9390((char*)B, "File %s contains an old hkpRigidBody! Converting cinfo at runtime is slow and should be done by the build process.", (char*)&((BSStream*)a2)->inputFilePath);
     const char* msg = str_Empty_19;
-    if (B->unk108)
-        msg = B->unk108;
+    if (B->message)
+        msg = B->message;
     char* obj = *(char**)hkSingleton_hkError_s_instance;
     ((void (*)(void*, int, unsigned int, const char*, const char*, int))(*(const hkError_vtbl**)obj)->message)(obj, 0, 0x234F2250u, msg,  // class: GUESS (confidence: low) (read, not recorded)
                                                                                                                "e:\\buildagent\\work\\f683c548f9575350\\scripts\\_workspace\\code\\bshavok\\bhkrigidbody.cpp", 0x316);
@@ -917,9 +917,9 @@ long long bhkRigidBody::LinkObject_141056a60(NiStream* stream) {
     if (stream->header.version < 0x53u) {
         Struct_141056a60_refObj* refObj = (Struct_141056a60_refObj*)this->referencedObject;  // src: GUESS (medium)
         if (refObj) {
-            unsigned char state = refObj->unk160;  // src: GUESS (low)
+            unsigned char state = refObj->state;  // src: GUESS (low)
             if (state && (state <= 3 || state == 6)) {
-                Struct_141056a60_shape* shape = (Struct_141056a60_shape*)refObj->unk20;  // src: GUESS (low)
+                Struct_141056a60_shape* shape = (Struct_141056a60_shape*)refObj->shape;  // src: GUESS (low)
                 if (shape && shape->unk18 == 9) {
                     char* sub = (char*)&shape->unk20;  // src: GUESS (low)
                     int count = ((hkpShapeContainer*)sub)->getNumChildShapes();  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
@@ -1288,7 +1288,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         if (bhkWorldObject_GetWorld1(this))
             this->RemoveFromCurrentWorld();
         if (rec)
-            rec->unk38 = world;
+            rec->world = world;
         moved = 1;
     } else {
         moved = this->MoveToWorld_141047d00(world);
@@ -1296,7 +1296,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
         if (!attach) {
             Struct_1410583d0_body* body = (Struct_1410583d0_body*)this->referencedObject;  // src: GUESS (medium)
             if (body && body->unk10 != 0) {
-                unsigned char state = body->unk160;  // src: GUESS (medium)
+                unsigned char state = body->state;  // src: GUESS (medium)
                 if ((unsigned char)(state - 1) <= 2 || state == 6)
                     attach = true;
             }
@@ -1306,7 +1306,7 @@ unsigned int bhkRigidBody::MoveToWorld_1410583d0(bhkWorld* world /* src: GUESS (
                 bhkRigidBody_AddActConToWorld(this, world);
         }
         if (rec)
-            rec->unk38 = world;
+            rec->world = world;
     }
     core1_tlsAllocTag = oldTag;
     return (unsigned int)(unsigned char)(moved);
@@ -1381,13 +1381,13 @@ void bhkRigidBody::SetRotation(void* rotation /* src: GUESS (high) */) {
         Hold h((char*)this->bhkWorldObject::GetWorld2());
         Struct_1410589b0_helper* helper = (Struct_1410589b0_helper*)h.p;  // src: GUESS (medium)
         if (helper) {
-            Opaque_1410589b0_vfn* vfn = (Opaque_1410589b0_vfn*)helper->unk430;  // src: GUESS (medium)
+            Opaque_1410589b0_vfn* vfn = (Opaque_1410589b0_vfn*)helper->vfn;  // src: GUESS (medium)
             if (vfn)
                 bhkWorld_LockForWrite((char*)vfn);
         }
         hkpRigidBody_setRotation_4cec0(referenced, rotation);  // src: GUESS (low)
         if (helper) {
-            Opaque_1410589b0_vfn* vfn2 = (Opaque_1410589b0_vfn*)helper->unk430;  // src: GUESS (medium)
+            Opaque_1410589b0_vfn* vfn2 = (Opaque_1410589b0_vfn*)helper->vfn;  // src: GUESS (medium)
             if (vfn2)
                 bhkWorld_UnlockForWrite((char*)vfn2);
         }

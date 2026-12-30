@@ -7,7 +7,7 @@ namespace {
 // Struct_1412c32a0_b: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412c32a0_b {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* ref;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x20];
     void* unk60;  // 60
     unsigned char _pad_68[0x8];
@@ -35,9 +35,9 @@ extern "C" void sub_1412c32a0(_Ref_count_obj* self) {
     }
     ((void (*)(void*))BSTArrayBase_dtor_e0ca0)(&b->unk70);
     ((void (*)(void*))BSTArrayHeapAllocator_dtor)(&b->unk60);
-    char* heldRef = (char*)b->unk38;
+    char* heldRef = (char*)b->ref;
     if (heldRef) {
         (*(void (**)(void*, bool))(*(char**)heldRef + 0x20))(heldRef, heldRef != (char*)b);
-        b->unk38 = 0;
+        b->ref = 0;
     }
 }

@@ -23,7 +23,7 @@ struct Struct_141461210_a1 {
     void* unk18;  // 18
     unsigned char _pad_20[0x20];
     unsigned long long unk40;           // 40
-    unsigned long long unk48;           // 48
+    unsigned long long ctrl;           // 48  src: GUESS (medium)
     unsigned long long unk50;           // 50
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned char unk68[0x28];          // 68  src: SHAPE (embedded object: address only)
@@ -95,14 +95,14 @@ extern "C" void* sub_141461210(
     operation->unk00 = vtbl_141b1cc68;
     operation->unk18 = vtbl_141b1cca0;
     operation->unk40 = 0;
-    operation->unk48 = 0;
+    operation->ctrl = 0;
 
     volatile long* ctrl = sharedArg->ctrl;
     if (ctrl) {
         _InterlockedIncrement(ctrl + 2);
     }
     *(void**)&operation->unk40 = sharedArg->ptr;
-    *(volatile long**)&operation->unk48 = sharedArg->ctrl;
+    *(volatile long**)&operation->ctrl = sharedArg->ctrl;
     operation->unk50 = *extraA;
 
     (*(void(__fastcall**)(void*, char*))(*(uint64_t*)extraB + 0x18))(extraB, (char*)&operation->unk58);

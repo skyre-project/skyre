@@ -30,7 +30,7 @@ namespace {
 // Struct_1402355e0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402355e0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402355e0_node) == 0x10, "Struct_1402355e0_node layout");
 }
@@ -132,7 +132,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                                     if (d && *(char**)d == (char*)ammo)
                                         dl = false;
                                     else
-                                        node = (Struct_1402355e0_node*)node->unk08;
+                                        node = (Struct_1402355e0_node*)node->next;
                                     if (!node)
                                         break;
                                 }
@@ -161,7 +161,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
             } while (remaining);
         }
         candidate = nullptr;
-        for (Struct_1402355e0_node* node = (Struct_1402355e0_node*)inventory->entryList; node; node = (Struct_1402355e0_node*)node->unk08) {
+        for (Struct_1402355e0_node* node = (Struct_1402355e0_node*)inventory->entryList; node; node = (Struct_1402355e0_node*)node->next) {
             Struct_1402355e0_e* e = (Struct_1402355e0_e*)*(char**)node;
             if (!e)
                 continue;
@@ -217,7 +217,7 @@ extern "C" ActorAmmoRecord* sub_1402355e0(InventoryChanges* inventory /* src: GU
                 if (d && *(char**)d == (char*)bestAmmo)
                     dl = false;
                 else
-                    node = (Struct_1402355e0_node*)node->unk08;
+                    node = (Struct_1402355e0_node*)node->next;
                 if (!node)
                     break;
             }

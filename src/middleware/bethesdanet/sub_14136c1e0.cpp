@@ -33,7 +33,7 @@ namespace {
 // Struct_14136c1e0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136c1e0_v9 {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* collectionRecord;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x440];
     unsigned char unk4C8;  // 4C8
     unsigned char _pad_4C9[0x7];
@@ -136,8 +136,8 @@ extern "C" uint64_t* sub_14136c1e0(unsigned long long* self /* src: GUESS (mediu
                 void* (*oldDel)(char*) = *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->unk88;
                 *(void* (**)(char*))((Struct_14136c1e0_v9_2*)targetState)->unk88 = &bnet_Mods_DeleteCollectionResponse;
                 uptr.deleter = oldDel;
-                char* oldPtr = targetState->unk80;
-                targetState->unk80 = (char*)collectionRecord;
+                char* oldPtr = targetState->collectionRecord;
+                targetState->collectionRecord = (char*)collectionRecord;
                 uptr.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);

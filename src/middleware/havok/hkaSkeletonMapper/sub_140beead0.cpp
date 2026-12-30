@@ -57,10 +57,10 @@ static_assert(sizeof(Struct_140beead0_DAT_1420bce08) == 0x28, "Struct_140beead0_
 namespace {
 // Struct_140beead0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beead0_chain {
-    short unk00;                        // 00
-    short unk02;                        // 02
-    short unk04;                        // 04
-    short unk06;                        // 06
+    short startA;                        // 00  src: GUESS (low)
+    short endA;                        // 02  src: GUESS (low)
+    short startB;                        // 04  src: GUESS (low)
+    short endB;                        // 06  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x30];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
@@ -71,8 +71,8 @@ static_assert(sizeof(Struct_140beead0_chain) == 0x48, "Struct_140beead0_chain la
 namespace {
 // Struct_140beead0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140beead0_entry {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short boneA;                        // 00  src: GUESS (low)
+    short boneB;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -161,7 +161,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t boneA = entry->unk00;
+        int16_t boneA = entry->boneA;
         if (boneA < 0 || boneA >= m_mapping->skeletonA->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid mapped bone found");
@@ -170,7 +170,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t boneB = entry->unk02;
+        int16_t boneB = entry->boneB;
         if (boneB < 0 || boneB >= m_mapping->skeletonB->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid mapped bone found");
@@ -179,8 +179,8 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        mappedCount[(int16_t)entry->unk02]++;
-        if (mappedCount[(int16_t)entry->unk02] > 1) {
+        mappedCount[(int16_t)entry->boneB]++;
+        if (mappedCount[(int16_t)entry->boneB] > 1) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Improperly mapped bone found");
             void* errObj = hkSingleton_hkError_s_instance;
@@ -208,7 +208,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        if ((int16_t)chain->unk02 <= (int16_t)chain->unk00) {
+        if ((int16_t)chain->endA <= (int16_t)chain->startA) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid chain found");
             void* errObj = hkSingleton_hkError_s_instance;
@@ -216,7 +216,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        if ((int16_t)chain->unk06 <= (int16_t)chain->unk04) {
+        if ((int16_t)chain->endB <= (int16_t)chain->startB) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid chain found");
             void* errObj = hkSingleton_hkError_s_instance;
@@ -224,7 +224,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t endA = chain->unk02;
+        int16_t endA = chain->endA;
         if (endA < 0 || endA >= m_mapping->skeletonA->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid bone found");
@@ -233,7 +233,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t startA = chain->unk00;
+        int16_t startA = chain->startA;
         if (startA < 0 || startA >= m_mapping->skeletonA->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid bone found");
@@ -242,7 +242,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t endB = chain->unk06;
+        int16_t endB = chain->endB;
         if (endB < 0 || endB >= m_mapping->skeletonB->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid bone found");
@@ -251,7 +251,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        int16_t startB = chain->unk04;
+        int16_t startB = chain->startB;
         if (startB < 0 || startB >= m_mapping->skeletonB->bones.size) {
             hkErrStream_ctor(err.stream, err.buf, 0x200);
             hkOstream_write_char_const((char*)err.stream, "Invalid bone found");
@@ -260,7 +260,7 @@ extern "C" void sub_140beead0(hkaSkeletonMapperData* m_mapping /* name src: FO4_
             hkOstream_dtor_aeed0(err.stream);
         }
 
-        for (int b = (int16_t)chain->unk06; b >= (int16_t)chain->unk04;) {
+        for (int b = (int16_t)chain->endB; b >= (int16_t)chain->startB;) {
             int64_t idx = b;
             if (++mappedCount[idx] > 1) {
                 hkErrStream_ctor(err.stream, err.buf, 0x200);

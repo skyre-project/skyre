@@ -18,7 +18,7 @@ struct Struct_1412f7b20_self {
     unsigned char _pad_D918[0x8];
     unsigned char unkD920[0x80];        // D920  src: SHAPE (embedded object: address only)
     unsigned char unkD9A0[0x30];        // D9A0  src: SHAPE (embedded object: address only)
-    void* unkD9D0;                      // D9D0
+    void* buffer;                      // D9D0  src: GUESS (low)
     void* unkD9D8;                      // D9D8
     void* unkD9E0;                      // D9E0
 };
@@ -40,11 +40,11 @@ extern "C" void bnet_Network_dtor(void* self);  // 141346800
 extern "C" void sub_1412f7b20(Struct_1412f7b20_self* self) {
     if (!self)
         return;
-    void* buffer = self->unkD9D0;
+    void* buffer = self->buffer;
     if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-        self->unkD9D0 = 0;
+        self->buffer = 0;
         self->unkD9D8 = 0;
         self->unkD9E0 = 0;
     }

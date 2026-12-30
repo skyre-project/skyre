@@ -61,7 +61,7 @@ namespace {
 struct Struct_1415359a0_boneEntry {
     unsigned char _pad_0[0x34];
     unsigned char unk34[0x3C];          // 34  src: SHAPE (embedded object: address only)
-    Struct_1415359a0_boneNode* unk70;   // 70
+    Struct_1415359a0_boneNode* boneNode;   // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415359a0_boneEntry) == 0x78, "Struct_1415359a0_boneEntry layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1415359a0_subEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415359a0_subEntry {
     Struct_1415359a0_node* unk00;       // 00
-    int unk08;                          // 08
+    int boneIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -101,7 +101,7 @@ struct Struct_1415359a0_entry {
     Struct_1415359a0_obj* unk00;        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int subCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415359a0_entry) == 0x20, "Struct_1415359a0_entry layout");
@@ -111,9 +111,9 @@ namespace {
 // Struct_1415359a0_geom: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415359a0_geom {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* skinData;  // 138  src: GUESS (low)
     unsigned char _pad_140[0x1A];
-    unsigned short unk15A;  // 15A
+    unsigned short numVerts;  // 15A  src: GUESS (low)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_1415359a0_geom) == 0x160, "Struct_1415359a0_geom layout");
@@ -123,9 +123,9 @@ namespace {
 // Struct_1415359a0_skinData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415359a0_skinData {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long vdesc;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* vbuf;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415359a0_skinData) == 0x28, "Struct_1415359a0_skinData layout");
 }
@@ -139,9 +139,9 @@ struct Struct_1415359a0_obj {
     unsigned char _pad_38[0x44];
     float unk7C;  // 7C
     unsigned char _pad_80[0x2C];
-    float unkAC;  // AC
+    float scale;  // AC  src: GUESS (low)
     unsigned char _pad_B0[0x44];
-    unsigned int unkF4;  // F4
+    unsigned int flags;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415359a0_obj) == 0xF8, "Struct_1415359a0_obj layout");
 }
@@ -171,9 +171,9 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
         Struct_1415359a0_entry* entry = &((Struct_1415359a0_entry*)(*(void**)&self->objects))[(uint64_t)idx];
         Struct_1415359a0_obj* obj = entry->unk00;
         if (obj->unk30 != nullptr) {
-            uint32_t flags = obj->unkF4;
+            uint32_t flags = obj->flags;
             if (((uint8_t)(flags >> 20) & 1) == 0 && (flags & 1) == 0) {
-                uint32_t subCount = entry->unk18;
+                uint32_t subCount = entry->subCount;
                 if (subCount > 0) {
                     uint32_t subIdx = (uint32_t)rand() % subCount;
                     Struct_1415359a0_subEntry* subEntry = (Struct_1415359a0_subEntry*)&((Struct_1415359a0_a0_el*)entry->unk08)[(uint64_t)subIdx];
@@ -200,12 +200,12 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                     Struct_1415359a0_node_2* node = (Struct_1415359a0_node_2*)subEntry->unk00;
                     const float* mat = NiMatrix3_IDENTITY;
                     if (node != nullptr) {
-                        int64_t boneIdx = subEntry->unk08;
+                        int64_t boneIdx = subEntry->boneIndex;
                         if (boneIdx < 0) {
                             mat = &((Struct_1415359a0_node_3*)node)->unk7C;
                         } else {
                             Struct_1415359a0_boneEntry* boneEntry = (Struct_1415359a0_boneEntry*)&((Struct_1415359a0_unk130_el*)node->unk130)[boneIdx];
-                            Struct_1415359a0_boneNode* boneNode = boneEntry->unk70;
+                            Struct_1415359a0_boneNode* boneNode = boneEntry->boneNode;
                             const float* altMat = (const float*)&boneEntry->unk34;
                             mat = &boneNode->unk7C;
                             if (boneNode == nullptr) {
@@ -227,15 +227,15 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                 } else {
                     Struct_1415359a0_geom* geom = (Struct_1415359a0_geom*)((char* (*)(void*))(*(const NiObject_vtbl**)obj)->AsTriShape)(obj);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (geom != nullptr) {
-                        uint16_t numVerts = geom->unk15A;
+                        uint16_t numVerts = geom->numVerts;
                         if (numVerts != 0) {
                             uint32_t r = rand();
-                            Struct_1415359a0_skinData* skinData = (Struct_1415359a0_skinData*)geom->unk138;
+                            Struct_1415359a0_skinData* skinData = (Struct_1415359a0_skinData*)geom->skinData;
                             uint32_t vIdx = r % numVerts;
                             if (skinData != nullptr) {
-                                char* vbuf = (char*)skinData->unk20;
+                                char* vbuf = (char*)skinData->vbuf;
                                 if (vbuf != nullptr) {
-                                    uint64_t vdesc = skinData->unk10;
+                                    uint64_t vdesc = skinData->vdesc;
                                     uint32_t stride = (vdesc * 4) & 0x3C;
                                     float* vptr = (float*)(vbuf + vIdx * stride);
                                     float vx = vptr[0];
@@ -257,7 +257,7 @@ extern "C" unsigned int sub_1415359a0(BSParticleShaderGeometryEmitter* self, boo
                                     }
 
                                     if (applyTransform) {
-                                        float scale = obj->unkAC;
+                                        float scale = obj->scale;
                                         const float* m = &obj->unk7C;
                                         float px = outPos->x;
                                         float py = outPos->y;

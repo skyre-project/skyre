@@ -37,7 +37,7 @@ struct Struct_1408358a0_hashEntry {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408358a0_hashEntry) == 0x18, "Struct_1408358a0_hashEntry layout");
 }
@@ -94,7 +94,7 @@ struct Struct_1408356e0_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408356e0_node) == 0x18, "Struct_1408356e0_node layout");
 }
@@ -124,13 +124,13 @@ unsigned int CombatMagicCasterSummon::CheckStartCast_1408358a0(CombatController*
     char* hashBucket = (char*)hashCache->unk28;  // src: GUESS (low)
     if (hashBucket) {
         Struct_1408358a0_hashEntry* hashEntry = &((Struct_1408358a0_hashEntry*)hashBucket)[(size_t)(hashKey & (hashCache->unk0C - 1))];  // src: GUESS (low)
-        if (hashEntry->unk10 != nullptr) {
+        if (hashEntry->next != nullptr) {
             do {
                 if (hashEntry->unk00 == (void*)MagicSummonRestrictionTimerKey) {
                     cacheValue = (float*)((char*)hashCache->unk30 + hashEntry->unk08);
                     goto found;
                 }
-                hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->unk10;
+                hashEntry = (Struct_1408358a0_hashEntry*)hashEntry->next;
             } while ((char*)hashEntry != (char*)hashCache->unk18);
         }
     }
@@ -237,12 +237,12 @@ __int64 CombatMagicCasterSummon::CheckShouldEquip(CombatController* apCombatCont
         bucketBase = (char*)table->unk28;
         if (bucketBase) {
             node = &((Struct_1408356e0_node*)bucketBase)[(unsigned long long)(hash & (table->unk0C - 1))];
-            for (atEnd = node->unk10 == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk18) {
+            for (atEnd = node->next == nullptr; !atEnd; atEnd = (char*)node == (char*)table->unk18) {
                 if ((char*)node->unk00 == MagicSummonRestrictionTimerKey) {
                     cachedPair = (float*)((char*)table->unk30 + node->unk08);
                     goto LABEL9;
                 }
-                node = (Struct_1408356e0_node*)node->unk10;
+                node = (Struct_1408356e0_node*)node->next;
             }
         }
         zeroPair = 0;

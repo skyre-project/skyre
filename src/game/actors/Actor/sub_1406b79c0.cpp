@@ -25,7 +25,7 @@ struct Struct_1406b79c0_query {
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x8];           // 28
-    void* unk30;                        // 30
+    void* outArr;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
     unsigned unk40;  // 40
@@ -67,7 +67,7 @@ extern "C" long long sub_1406b79c0(clib::BSTArray<void>* handleArray /* src: GUE
                         unsigned idx = BSTArrayBase_AddUninitialized(&query->unk40, &alloc, query->unk38, 8);  // src: GUESS (medium)
                         alloc.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                         if (idx != 0xFFFFFFFF) {
-                            char** outArr = (char**)query->unk30;  // src: GUESS (medium)
+                            char** outArr = (char**)query->outArr;  // src: GUESS (medium)
                             outArr[idx] = (char*)ref;
                             // take a reference on the appended ref (refcount at +0x28)
                             _InterlockedIncrement((volatile long*)&ref->unk28);

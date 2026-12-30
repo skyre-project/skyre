@@ -21,7 +21,7 @@ namespace {
 // Struct_140f24da0_recordB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f24da0_recordB {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* selected;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x54];
     int unk9C;  // 9C
 };
@@ -55,7 +55,7 @@ struct Struct_140f24da0_selected {
     unsigned char _pad_34[0x2C];
     void* unk60;  // 60
     unsigned char _pad_68[0xC];
-    unsigned short unk74;  // 74
+    unsigned short count;  // 74  src: GUESS (low)
     unsigned char _pad_76[0x2];
 };
 static_assert(sizeof(Struct_140f24da0_selected) == 0x78, "Struct_140f24da0_selected layout");
@@ -78,7 +78,7 @@ struct Struct_140f24da0_other {
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* vfuncObj;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f24da0_other) == 0x48, "Struct_140f24da0_other layout");
 }
@@ -99,13 +99,13 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
     // Copy the setup block from whichever record has the smaller count at +0x34.
     if (recordA->bvhRoot->unk34 <= 1u) {
         selected = (Struct_140f24da0_selected*)recordA->bvhRoot;
-        other = (Struct_140f24da0_other*)recordB->unk40;
+        other = (Struct_140f24da0_other*)recordB->selected;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x00), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unk7C));
         _mm_storeu_si128((__m128i*)(setupBlock + 0x10), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unk8C));
         ((Struct_140f24da0_setupBlock*)setupBlock)->unk20 = recordB->unk9C;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x24), _mm_loadu_si128((const __m128i*)((Struct_140f24da0_recordB_2*)recordB)->unkA0));
     } else {
-        selected = (Struct_140f24da0_selected*)recordB->unk40;
+        selected = (Struct_140f24da0_selected*)recordB->selected;
         other = (Struct_140f24da0_other*)recordA->bvhRoot;
         _mm_storeu_si128((__m128i*)(setupBlock + 0x00), _mm_loadu_si128((const __m128i*)&recordA->unk7C));
         _mm_storeu_si128((__m128i*)(setupBlock + 0x10), _mm_loadu_si128((const __m128i*)&recordA->unk8C));
@@ -118,10 +118,10 @@ extern "C" char sub_140f24da0(float radius /* src: GUESS (low) */, NiCollisionRe
     if (!selected->unk60)
         NiCollisionData_CreateWorldVertices(selected);
     NiCollisionData_UpdateWorldVertices(selected);
-    char* vfuncObj = (char*)other->unk40;  // src: GUESS (low)
+    char* vfuncObj = (char*)other->vfuncObj;  // src: GUESS (low)
     // Virtual slot 0x28 on vfuncObj: prepares the setup block for the query.
     (*(void (**)(void*, void*, void*))(*(char**)vfuncObj + 0x28))(vfuncObj, other->unk38, setupBlock);
-    unsigned short count = selected->unk74;  // src: GUESS (low)
+    unsigned short count = selected->count;  // src: GUESS (low)
     unsigned short index = 0;  // src: GUESS (low)
     if (index >= count)
         return 0;

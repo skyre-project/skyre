@@ -54,17 +54,17 @@ static_assert(sizeof(Struct_140e09aa0_rec_unk00) == 0x10, "Struct_140e09aa0_rec_
 namespace {
 // Struct_140e09aa0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e09aa0_rec {
-    Struct_140e09aa0_rec_unk00* unk00;  // 00
+    Struct_140e09aa0_rec_unk00* gData;  // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int fontType;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    unsigned int unk28;                 // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
-    float unk34;                        // 34
-    unsigned short unk38;               // 38
+    void* fontPtr;                        // 20  src: GUESS (low)
+    unsigned int color;                 // 28  src: GUESS (low)
+    float xOffset;                        // 2C  src: GUESS (low)
+    float yOffset;                        // 30  src: GUESS (low)
+    float textHeight;                        // 34  src: GUESS (low)
+    unsigned short fontId;               // 38  src: GUESS (low)
     unsigned char _pad_3A[0x6];
 };
 static_assert(sizeof(Struct_140e09aa0_rec) == 0x40, "Struct_140e09aa0_rec layout");
@@ -272,14 +272,14 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
             hasStyle = false;
             Struct_140e09aa0_rec* rec = (Struct_140e09aa0_rec*)((char* (*)(void*, void*, size_t, int*))GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E)(GMemory_pGlobalHeap, arr, 0x40, &allocStat);
             if (rec) {
-                rec->unk00 = 0;
+                rec->gData = 0;
                 rec->unk08 = 0;
                 rec->unk10 = 0;
-                rec->unk18 = 0;
-                rec->unk20 = 0;
-                *(uint64_t*)&rec->unk2C = 0;
-                rec->unk34 = 1.0f;
-                rec->unk38 = 0;
+                rec->fontType = 0;
+                rec->fontPtr = 0;
+                *(uint64_t*)&rec->xOffset = 0;
+                rec->textHeight = 1.0f;
+                rec->fontId = 0;
 
                 uint64_t curSize = arr->capacity;
                 uint64_t curCap = arr->size;
@@ -291,22 +291,22 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                     GArrayDataBase_Reserve_0a280(arr, (__int64)arr, newSize + (newSize >> 2));
                 }
                 arr->capacity = (__int64)newSize;
-                rec->unk2C = xOffset;
-                rec->unk30 = yOffset;
+                rec->xOffset = xOffset;
+                rec->yOffset = yOffset;
                 ((char**)arr->data)[newSize - 1] = (char*)rec;
 
                 if (!fontType && fontPtr)
                     GFxResource_AddRef_077d0(fontPtr);
-                if (!rec->unk18) {
-                    Opaque_140e09aa0_fontPtr* oldPtr = (Opaque_140e09aa0_fontPtr*)rec->unk20;
+                if (!rec->fontType) {
+                    Opaque_140e09aa0_fontPtr* oldPtr = (Opaque_140e09aa0_fontPtr*)rec->fontPtr;
                     if (oldPtr)
                         GFxResource_Release_07fb0((void**)oldPtr);
                 }
-                rec->unk18 = fontType;
-                rec->unk20 = fontPtr;
-                rec->unk34 = textHeight;
-                rec->unk28 = color;
-                rec->unk38 = fontId;
+                rec->fontType = fontType;
+                rec->fontPtr = fontPtr;
+                rec->textHeight = textHeight;
+                rec->color = color;
+                rec->fontId = fontId;
 
                 uint64_t oldGlyphSize = rec->unk08;
                 if (count < oldGlyphSize) {
@@ -317,7 +317,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 }
                 rec->unk08 = count;
                 if (count > oldGlyphSize) {
-                    uint32_t* pInit = (uint32_t*)((Struct_140e09aa0_unk00_el*)rec->unk00)[oldGlyphSize].unk00;
+                    uint32_t* pInit = (uint32_t*)((Struct_140e09aa0_unk00_el*)rec->gData)[oldGlyphSize].unk00;
                     u64 diff = count - oldGlyphSize;
                     if (diff) {
                         do {
@@ -333,9 +333,9 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                     int gBits = glyphBits;
                     int aBits = advanceBits;
                     for (int64_t i = 0; i < (int64_t)count; ++i) {
-                        char* gData = (char*)rec->unk00;
+                        char* gData = (char*)rec->gData;
                         *(uint32_t*)(gData + i * 8) = GFxStream_ReadUInt(reader, gBits);
-                        gData = (char*)rec->unk00;
+                        gData = (char*)rec->gData;
                         *(float*)(gData + i * 8 + 4) = (float)(int)ReadSBits((char*)reader, aBits);
                     }
                     fontPtr = savedFontPtr;
@@ -346,7 +346,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                 uint64_t idx = 0;
                 float sum = 0.0f;
                 if (nGlyphs >= 4) {
-                    float* pAdv = &rec->unk00->unk0C;
+                    float* pAdv = &rec->gData->unk0C;
                     u64 blocks = ((nGlyphs - 4) >> 2) + 1;
                     idx = blocks * 4;
                     do {
@@ -356,7 +356,7 @@ extern "C" void sub_140e09aa0(char* textRec /* src: GUESS (medium) */, Struct_14
                     } while (blocks);
                 }
                 if (idx < nGlyphs) {
-                    float* pAdv = (float*)((Struct_140e09aa0_unk00_el*)rec->unk00)[idx].unk04;
+                    float* pAdv = (float*)((Struct_140e09aa0_unk00_el*)rec->gData)[idx].unk04;
                     u64 remGlyphs = nGlyphs - idx;
                     do {
                         sum = sum + *pAdv;

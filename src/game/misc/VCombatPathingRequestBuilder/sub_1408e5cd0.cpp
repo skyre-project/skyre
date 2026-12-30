@@ -41,7 +41,7 @@ struct Opaque_1408e5cd0_cachedValue;
 namespace {
 // Struct_1408e5cd0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e5cd0_key {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e5cd0_key) == 0x8, "Struct_1408e5cd0_key layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
     // Branch on the thread-state check: cached lookup path vs. uncached temporary path.
     if (threadState->IsTaskletThread(threadId)) {
         // Take a reference to the key so it stays alive across the cache lookup.
-        ref = (Struct_1408e5cd0_ref*)key->unk00;
+        ref = (Struct_1408e5cd0_ref*)key->ref;
         if (ref)
             _InterlockedIncrement((volatile long*)&ref->unk08);
         Struct_1411f2e50* cacheMgr = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
@@ -73,8 +73,8 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
             ((PolymorphicObject*)refToRelease)->DeletingDtor(1);
         if (!entry) {
             // Cache miss: build the entry via the key's vtable and insert it into the cache.
-            entry = (Struct_1408e5cd0_entry*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->unk00)->CreateBuilder)(key->unk00, outValue);
-            heldRef[0] = key->unk00;
+            entry = (Struct_1408e5cd0_entry*)((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);
+            heldRef[0] = key->ref;
             if (heldRef[0])
                 _InterlockedIncrement((volatile long*)&((Struct_1408e5cd0_heldRef*)heldRef[0])->unk08[0]);
             Struct_1411f2e50* cacheMgr2 = (Struct_1411f2e50*)BSPathManager_GetSingleton();  // src: GUESS (low) cache manager singleton
@@ -86,13 +86,13 @@ extern "C" unsigned char sub_1408e5cd0(void* unusedCtx /* src: GUESS (high) */, 
         unsigned char found = ((unsigned char (*)(void*))(*(const IPathBuilder_vtbl**)entry)->BuildPath)(entry);  // src: GUESS (medium) bool result from entry
         if (found) {
             Opaque_1408e5cd0_cachedValue* cachedValue = (Opaque_1408e5cd0_cachedValue*)entry->unk10;  // src: GUESS (medium) value stored in entry
-            if (outValue->unk00 != cachedValue)
-                BSPathingSolution_CopyTo(cachedValue, outValue->unk00);
+            if (outValue->ref != cachedValue)
+                BSPathingSolution_CopyTo(cachedValue, outValue->ref);
         }
         return found;  // src: GUESS (low)
     } else {
         // Uncached path: build a temporary entry, read its result, then release it.
-        void* tempEntry = ((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->unk00)->CreateBuilder)(key->unk00, outValue);  // src: GUESS (medium) temporary entry
+        void* tempEntry = ((void* (*)(void*, void*))(*(const CombatPathingRequest_vtbl**)key->ref)->CreateBuilder)(key->ref, outValue);  // src: GUESS (medium) temporary entry
         unsigned char tempResult = ((unsigned char (*)(void*))(*(const IPathBuilder_vtbl**)tempEntry)->BuildPath)(tempEntry);  // src: GUESS (medium) bool result
         ((PolymorphicObject*)tempEntry)->DeletingDtor(1);
         return tempResult;  // src: GUESS (low)

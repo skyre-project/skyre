@@ -22,7 +22,7 @@ namespace {
 struct Struct_1410dba50_rbx {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long sectorHeader;                    // 18  src: GUESS (low)
     unsigned char _pad_20[0x28];
     long long unk48;  // 48
     unsigned char _pad_50[0x20];
@@ -63,7 +63,7 @@ struct Struct_1410dba50_b {
     long long unk30;                    // 30
     short unk38;                        // 38
     short unk3A;                        // 3A
-    short unk3C;                        // 3C
+    short maxPerMidphase;                        // 3C  src: GUESS (low)
     unsigned char _pad_3E[0x2];
     long long unk40;  // 40
     unsigned char _pad_48[0x8];
@@ -153,7 +153,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
             b->unk38 = 0;
             b->unk40 = unk40;
             b->unk3A = unk3A;
-            b->unk3C = maxPerMidphase;
+            b->maxPerMidphase = maxPerMidphase;
             ((char*)b)[0x3E] = 0;
             b->unk30 = 0;
             ((char*)b)[1] = 1;
@@ -179,7 +179,7 @@ extern "C" int* sub_1410dba50(hkpMultiThreadedSimulation* self, __int64 entries,
         Struct_1410dba50_rbx* rbx = (Struct_1410dba50_rbx*)&b->unk18;
         do {
             bool zf = ((char*)rbx)[-0x18] == 0x13;
-            rbx->unk18 = (__int64)sectorHeader;
+            rbx->sectorHeader = (__int64)sectorHeader;
             *(__int64*)rbx = *(__int64*)info;
             *(short*)((char*)rbx - 8) = ((Struct_1410dba50_info*)(*(__int64*)info))->unk2C;
             rbx->unk10 = *(__int64*)(long long*)&((hkpWorld*)((void*)self->world))->multithreadedSimulationJobData;

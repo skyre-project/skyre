@@ -52,7 +52,7 @@ struct Struct_1402f77f0_container {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_1404047c0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404047c0_baseForm {
     unsigned char _pad_0[0x4C];
-    int unk4C;  // 4C
+    int formType;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404047c0_baseForm) == 0x50, "Struct_1404047c0_baseForm layout");
 }
@@ -124,7 +124,7 @@ namespace {
 // Struct_1404048e0_cfgData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404048e0_cfgData {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404048e0_cfgData) == 0x30, "Struct_1404048e0_cfgData layout");
 }
@@ -240,7 +240,7 @@ void TESHavokUtilities::AddVelocity(NiObject* self, const float* inVec /* src: G
     // Child traversal goes through the node's vtable slot 3.
     Struct_1402f77f0_container* childHolder = (Struct_1402f77f0_container*)(long long)self->AsNode();  // src: GUESS (medium)
     if (childHolder != 0) {
-        unsigned short childCount = childHolder->unk122;  // src: GUESS (medium)
+        unsigned short childCount = childHolder->childCount;  // src: GUESS (medium)
         for (unsigned int i = 0; i < childCount; ++i)  // src: GUESS (low)
             TESHavokUtilities::AddVelocity(((NiObject*)((long long**)childHolder->unk118)[(long long)i]), inVec, applyOffset);
     }
@@ -319,7 +319,7 @@ float TESHavokUtilities::ScaleGameplayImpulseForce(float impulse /* src: GUESS (
     Struct_1404047c0_baseForm* baseForm = (Struct_1404047c0_baseForm*)target->referencedObject;  // src: GUESS (medium)
     int formType = 0;  // src: GUESS (medium)
     if (baseForm && (char*)baseForm != (char*)0xFFFFFFFFFFFFFFE0ull)
-        formType = baseForm->unk4C;
+        formType = baseForm->formType;
     float typeScale;  // src: GUESS (medium)
     switch (formType & 0x7f) {
     case 8:
@@ -379,7 +379,7 @@ void TESHavokUtilities::AddExplosionImpulse(BSFadeNode* self /* src: GUESS (medi
                 cfgData = 0;
             unsigned flags = 0;  // src: GUESS (low) packed flags word
             if (cfg && cfgData)
-                flags = cfgData->unk2C;
+                flags = cfgData->flags;
             unsigned category = (flags >> 8) & 0x1F;  // src: GUESS (medium) bits 8-12 of flags
             float factor = pfExplosionMult[category];  // src: GUESS (medium) per-category scale table
             if (ctx && ctx->unk8C == 1 && category == 1)

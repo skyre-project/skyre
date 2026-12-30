@@ -45,9 +45,9 @@ namespace {
 // Struct_1408e2760_m: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e2760_m {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
-    char* unk28;  // 28
+    char* tris;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
     char* unk40;  // 40
     unsigned char _pad_48[0x8];
@@ -76,8 +76,8 @@ static_assert(sizeof(Struct_1408e2760_searchCtx) == 0x28, "Struct_1408e2760_sear
 namespace {
 // Struct_1408e2760_navState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e2760_navState {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* startPos;                        // 00  src: GUESS (low)
+    void* targetPos;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e2760_navState) == 0x10, "Struct_1408e2760_navState layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_1408e2760_nextMesh: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408e2760_nextMesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     Struct_1408e2760_unk28_el* unk28;  // 28
 };
@@ -130,13 +130,13 @@ extern "C" bool BSNavmeshMath_LineSegmentToLine2DIntersection_fb290(float* a1, f
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS (medium) */, void* unusedArg /* src: GUESS (high) */, Struct_1408e2760_searchCtx* searchCtx /* src: GUESS (low) */, NavPos* outResult /* src: GUESS (medium) */) {
     (void)unusedArg;
-    NavPos* startPos = (NavPos*)navState->unk00;  // src: GUESS (high)
+    NavPos* startPos = (NavPos*)navState->startPos;  // src: GUESS (high)
     char* startMesh = startPos->mesh;  // src: GUESS (high)
     bool ok = (startMesh != 0);
     if (!startMesh)
         return ok;
 
-    V3_1411df7f0* targetPos = (V3_1411df7f0*)navState->unk08;  // src: GUESS (medium)
+    V3_1411df7f0* targetPos = (V3_1411df7f0*)navState->targetPos;  // src: GUESS (medium)
     unsigned int iterCount = 0;  // src: GUESS (medium)
 
     V3_1411df7f0 curPos;
@@ -181,8 +181,8 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
         if (*(char*)&scratch) {
             Struct_1408e2760_m* m = (Struct_1408e2760_m*)curTri.mesh;
             unsigned short t = curTri.tri;
-            float* verts = (float*)m->unk10;
-            unsigned short* triPtr = (unsigned short*)&((Struct_1408e2760_unk28_el_b*)m->unk28)[t];
+            float* verts = (float*)m->verts;
+            unsigned short* triPtr = (unsigned short*)&((Struct_1408e2760_unk28_el_b*)m->tris)[t];
             unsigned short firstVertex = triPtr[0];
             unsigned short secondVertex = triPtr[1];
             unsigned short thirdVertex = triPtr[2];
@@ -216,7 +216,7 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
         if (edge <= 2U) {
             Struct_1408e2760_m* m = (Struct_1408e2760_m*)curTri.mesh;
             unsigned short t = curTri.tri;
-            char* tris = m->unk28;
+            char* tris = m->tris;
             unsigned int flags = ((Struct_1408e2760_tris_el*)tris)[t].unk0C;
             if ((flags >> edge) & 1U) {
                 unsigned int idx = ((unsigned short*)((Struct_1408e2760_tris_h*)tris)->unk06)[((int)edge + 8LL * t)];
@@ -274,7 +274,7 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
             curPos.y = py;
             curPos.z = pz;
 
-            float* verts = (float*)nextMesh->unk10;
+            float* verts = (float*)nextMesh->verts;
             unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
             unsigned short firstVertex = triPtr[0];
             unsigned short secondVertex = triPtr[1];
@@ -308,7 +308,7 @@ extern "C" bool sub_1408e2760(Struct_1408e2760_navState* navState /* src: GUESS 
         }
 
         if (endNudge) {
-            float* verts = (float*)nextMesh->unk10;
+            float* verts = (float*)nextMesh->verts;
             unsigned short* triPtr = (unsigned short*)(nextMesh->unk28)[nextTriIdx].unk00;
             unsigned short firstVertex = triPtr[0];
             unsigned short secondVertex = triPtr[1];

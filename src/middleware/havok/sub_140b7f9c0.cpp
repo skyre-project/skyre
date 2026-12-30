@@ -49,7 +49,7 @@ struct Struct_140b7f9c0_e {
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x5];
-    char* unk08;                        // 08
+    char* entity;                        // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char unk11;                // 11
     unsigned char unk12;                // 12
@@ -225,7 +225,7 @@ extern "C" void sub_140b7f9c0(hkpWorldOperationQueue* queue /* src: GUESS (low) 
         Struct_140b7f9c0_e* e = (Struct_140b7f9c0_e*)ops.data;
         for (int left = ops.size; left > 0; --left, ++e) {
             char* world = (char*)(Struct_140b7f9c0_a1_unk10*)queue->world;
-            hkpRigidBody* entity = (hkpRigidBody*)e->unk08;
+            hkpRigidBody* entity = (hkpRigidBody*)e->entity;
             Struct_140b7f9c0_p1* payload = (Struct_140b7f9c0_p1*)*(char**)&e->unk10;
             unsigned char op = *(unsigned char*)e;
             // rel: 0 = release entity afterwards; 2 = already released; -1 = nothing to release

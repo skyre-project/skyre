@@ -26,7 +26,7 @@ namespace {
 struct Struct_1410ecd50_owner {
     unsigned char _pad_0[0x70];
     char* unk70;                        // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1410ecd50_owner) == 0x80, "Struct_1410ecd50_owner layout");
@@ -39,7 +39,7 @@ namespace {
 struct Struct_1410ed450_arrObj {
     unsigned char _pad_0[0x70];
     unsigned char unk70[0x8];           // 70  src: SHAPE (embedded object: address only)
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ed450_arrObj) == 0x7C, "Struct_1410ed450_arrObj layout");
 }
@@ -58,7 +58,7 @@ namespace {
 struct Struct_1410ecc50_chain {
     unsigned char _pad_0[0x28];
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int linkCount;                          // 30  src: GUESS (low)
     int unk34;                          // 34
 };
 static_assert(sizeof(Struct_1410ecc50_chain) == 0x38, "Struct_1410ecc50_chain layout");
@@ -79,7 +79,7 @@ struct Struct_1410ed450_item {
     unsigned char _pad_0[0x18];
     char* unk18;  // 18
     unsigned char _pad_20[0x2C];
-    unsigned short unk4C;  // 4C
+    unsigned short lowBits;  // 4C  src: GUESS (low)
     unsigned char _pad_4E[0x2];
 };
 static_assert(sizeof(Struct_1410ed450_item) == 0x50, "Struct_1410ed450_item layout");
@@ -289,7 +289,7 @@ void bhkConstraintChain::LinkObject(NiStream* stream /* src: GUESS (high) */) {
             newCap = capacity;
         hkArrayUtil_reserve((void***)hkContainerHeapAllocator_s_alloc, &chain->unk28, newCap, 8);
     }
-    chain->unk30 = linkCount;
+    chain->linkCount = linkCount;
     if (linkCount != 0) {
         do {
             NiExtraData* link = (NiExtraData*)NiStream_GetObjectFromLinkID((char*)stream);  // src: GUESS (medium) link object read from stream
@@ -307,7 +307,7 @@ __int64 bhkConstraintChain::Update(NiStream* stream /* src: GUESS (low) */) {
     SKD_FN(1410ecd50);
     Struct_1410ecd50_owner* owner = (Struct_1410ecd50_owner*)this->referencedObject;  // src: GUESS (low)
     int i = 0;  // src: GUESS (medium)
-    if (owner->unk78 > 0) {
+    if (owner->count > 0) {
         ptrdiff_t offset = 0;  // src: GUESS (medium)
         do {
             Struct_1410ecd50_child* child = (Struct_1410ecd50_child*)*(char**)(owner->unk70 + offset);  // src: GUESS (medium)
@@ -316,7 +316,7 @@ __int64 bhkConstraintChain::Update(NiStream* stream /* src: GUESS (low) */) {
             (*(void (**)(void*, __int64))(*(char**)child + 0xD0))(child, (__int64)stream);
             ++i;
             offset += 8;
-        } while (i < owner->unk78);
+        } while (i < owner->count);
     }
     return bhkConstraint_RegisterStreamables(this, (__int64)stream);
 }
@@ -330,8 +330,8 @@ char bhkConstraintChain::IsEqual(bhkConstraintChain* other /* src: GUESS (medium
         // this's and other's referenced objects hold the +0x70 arrays compared below
         Struct_1410ecd50_owner* selfRef = (Struct_1410ecd50_owner*)this->referencedObject;  // src: GUESS (low)
         Struct_1410ecd50_owner* otherRef = (Struct_1410ecd50_owner*)other->referencedObject;  // src: GUESS (low)
-        int count = selfRef->unk78;  // src: GUESS (medium)
-        equal &= (count == otherRef->unk78);
+        int count = selfRef->count;  // src: GUESS (medium)
+        equal &= (count == otherRef->count);
         if (count > 0) {
             s64 index = 0;  // src: GUESS (medium)
             do {
@@ -470,7 +470,7 @@ unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low)
     WorldLockGuard lockGuard(world);
 
     Struct_1410ed450_arrObj* arrObj = (Struct_1410ed450_arrObj*)this->referencedObject;  // src: GUESS (medium)
-    int count = arrObj->unk78;
+    int count = arrObj->count;
     if (count > 0) {
         uintptr_t offset = 0;
         for (int i = 0; i < count; ++i, offset += 8) {
@@ -483,8 +483,8 @@ unsigned int bhkConstraintChain::ProcessEntities(char* world /* src: GUESS (low)
                         if (!inner || !inner->unk10) {
                             Struct_1410ed450_info* info = (Struct_1410ed450_info*)((char* (*)(char*))(*(const bhkConstraintChain_vtbl**)this)->GethkEntityA)((char*)this);
                             unsigned int highBits = info->unk4C & 0xFFFF0000u;
-                            unsigned int lowBits = item->unk4C;
-                            *(unsigned int*)&item->unk4C = highBits | lowBits;
+                            unsigned int lowBits = item->lowBits;
+                            *(unsigned int*)&item->lowBits = highBits | lowBits;
                         }
                         if (((Struct_1410ed450_world*)world)->unkC6E0 <= 0) {
                             (*(void(__fastcall**)(char*, char*))((uintptr_t)target->unk00 + 0x148))((char*)target, world);

@@ -19,7 +19,7 @@ namespace {
 struct Struct_141399f50_a1 {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* callback;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141399f50_a1) == 0x30, "Struct_141399f50_a1 layout");
 }
@@ -53,10 +53,10 @@ struct RelGuard {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void** sub_141399f50(Struct_141399f50_a1* self /* src: GUESS (medium) */, void** proxyOut /* src: GUESS (medium) */, long long targetName /* src: GUESS (low) */, unsigned short kind /* src: GUESS (medium) */, void* target /* src: GUESS (medium) */, V128* source /* src: GUESS (low) */, void* queueOwner /* src: GUESS (medium) */, void* callback /* src: GUESS (medium) */) {
     crt_Lock_shared_ptr_spin_lock();
-    volatile Struct_141399f50_cb* cb = (Struct_141399f50_cb*)self->unk28;
+    volatile Struct_141399f50_cb* cb = (Struct_141399f50_cb*)self->callback;
     if (cb) {
         _InterlockedIncrement((volatile long*)&cb->unk08);
-        cb = (Struct_141399f50_cb*)self->unk28;
+        cb = (Struct_141399f50_cb*)self->callback;
     }
     void* obj = self->unk20;
     RelGuard g = {&cb->unk00};

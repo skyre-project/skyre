@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1401283a0_head) == 0x10, "Struct_1401283a0_head layo
 namespace {
 // Struct_1401283a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401283a0_node {
-    char* unk00;                        // 00
+    char* next;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
 };
@@ -38,7 +38,7 @@ extern "C" void sub_1401283a0(long long* self) {
   if (((char*)node)[0x19] == 0) {
     do {
       try { crt_Tree_Erase(self, node->unk10); } catch (...) { throw; }
-      char* next = node->unk00;
+      char* next = node->next;
       try { operator_delete_sized(node, 0x30); } catch (...) { throw; }
       node = (Struct_1401283a0_node*)next;
     } while (((char*)node)[0x19] == 0);

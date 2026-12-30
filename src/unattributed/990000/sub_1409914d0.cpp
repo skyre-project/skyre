@@ -10,7 +10,7 @@ namespace {
 // Struct_1409914d0_srcRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409914d0_srcRecord {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* info;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409914d0_srcRecord) == 0x30, "Struct_1409914d0_srcRecord layout");
 }
@@ -24,7 +24,7 @@ extern "C" long long sub_1409914d0(long long ctx /* src: GUESS (low) */, Struct_
     BGSSaveLoadManager* globalState = pSaveLoadManager;  // src: GUESS (medium)
     globalState->UpdateCurrentCharacter((char*)&globalState->currentCharacterID);
     UISaveLoadManager_pInstance->lastBatchUpdateTime = 0;
-    Struct_1405759c0* srcInfo = (Struct_1405759c0*)srcRecord->unk28;  // src: GUESS (medium)
+    Struct_1405759c0* srcInfo = (Struct_1405759c0*)srcRecord->info;  // src: GUESS (medium)
     UISaveLoadManager* saveMgr = UISaveLoadManager_pInstance;  // src: GUESS (medium)
     double batchSizeF = srcInfo->unk28;  // src: GUESS (low)
     GFxValue_assign(&saveMgr->entryList, srcInfo);

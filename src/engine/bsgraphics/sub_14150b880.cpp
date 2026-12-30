@@ -16,15 +16,15 @@ struct Struct_14150b880_array {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x2];
-    unsigned short unk12;               // 12
-    unsigned short unk14;               // 14
+    unsigned short size;               // 12  src: GUESS (low)
+    unsigned short elementCount;               // 14  src: GUESS (low)
     unsigned char _pad_16[0x2];
 };
 static_assert(sizeof(Struct_14150b880_array) == 0x18, "Struct_14150b880_array layout");
 }
 extern "C" void sub_14150b880(Struct_14150b880_array* array /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, Struct_14150b880_elem* elem /* src: GUESS (medium) */) {
-    unsigned short& size = array->unk12;  // src: GUESS (medium)
-    unsigned short& elementCount = array->unk14;  // src: GUESS (medium)
+    unsigned short& size = array->size;  // src: GUESS (medium)
+    unsigned short& elementCount = array->elementCount;  // src: GUESS (medium)
     void** data;  // src: GUESS (medium)
     if (index >= size) {
         // Grow the logical size to cover the new index.

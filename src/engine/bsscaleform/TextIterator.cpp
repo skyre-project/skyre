@@ -19,7 +19,7 @@ namespace {
 // Struct_140e3ac60_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3ac60_arr {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e3ac60_arr) == 0x10, "Struct_140e3ac60_arr layout");
 }
@@ -78,7 +78,7 @@ int64_t* TextIterator::Construct_140e3ac60(int64_t styledText /* src: GUESS (med
     u64 lowIndex = 0;
     reinterpret_cast<uint16_t*>(iterator)[60] = 0;
 
-    int64_t remaining = paraArray->unk08;
+    int64_t remaining = paraArray->count;
     if (remaining > 0) {
         uint64_t base = paraArray->unk00;
         do {
@@ -143,7 +143,7 @@ store_pair:
             int64_t idx = slot.out[1];
             if (idx >= 0) {
                 Struct_140e3ac60_arr* arr = (Struct_140e3ac60_arr*)slot.out[0];
-                uint64_t cnt = arr->unk08;
+                uint64_t cnt = arr->count;
                 if (static_cast<uint64_t>(idx) < cnt) {
                     uint64_t data = arr->unk00;
                     u64 off = static_cast<uint64_t>(idx) * 24;

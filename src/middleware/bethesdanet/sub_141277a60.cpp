@@ -27,7 +27,7 @@ struct Struct_141277a60_a2 {
     unsigned char unk290[0x120];        // 290  src: SHAPE (embedded object: address only)
     unsigned char unk3B0[0x68];         // 3B0  src: SHAPE (embedded object: address only)
     unsigned char unk418[0x208];        // 418  src: SHAPE (embedded object: address only)
-    int unk620;                         // 620
+    int userLanguage;                         // 620  src: GUESS (low)
     unsigned char unk624;               // 624
     unsigned char _pad_625[0x3];
 };
@@ -209,9 +209,9 @@ extern "C" void sub_141277a60(Struct_141277a60_a1* self /* src: GUESS (medium) *
 
     int userLanguage = BSPlatform_GetUserLanguage();
     if (object->unk624 != 0) {
-        *(int*)bnet_Optional_Get_Checked4(&object->unk620) = userLanguage;
+        *(int*)bnet_Optional_Get_Checked4(&object->userLanguage) = userLanguage;
     } else {
-        object->unk620 = userLanguage;
+        object->userLanguage = userLanguage;
         object->unk624 = 1;
     }
 }

@@ -37,7 +37,7 @@ struct Struct_1405f7d50_block {
     long long unk18;                    // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int respCode;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0xC];
     long long unk38;                    // 38
     int unk40;                          // 40
@@ -76,7 +76,7 @@ extern "C" long long sub_1405f7d50(void* owner /* src: GUESS (low) */, Struct_14
         block->unk18 = 0;
         block->unk20 = 0;
         BSString_Set_0d710(&block->unk18, text, 0);
-        block->unk28 = respCode;
+        block->respCode = respCode;
         block->unk38 = 0;
         block->unk40 = 0;
     } else {

@@ -7,7 +7,7 @@ namespace {
 // Struct_140ef3090_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef3090_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* handler;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef3090_self) == 0x2A0, "Struct_140ef3090_self layout");
 }
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140ef3090_handler) == 0x18, "Struct_140ef3090_handle
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" int sub_140ef3090(Struct_140ef3090_self* self /* src: GUESS (low) */, Opaque_140ef3090_input* input /* src: GUESS (low) */, int count /* src: GUESS (medium) */) {
     typedef int (*Fn)(void*, void*, unsigned, int*, int);
-    Struct_140ef3090_handler* handler = (Struct_140ef3090_handler*)self->unk298;  // src: GUESS (low)
+    Struct_140ef3090_handler* handler = (Struct_140ef3090_handler*)self->handler;  // src: GUESS (low)
     int componentSize = 4;  // src: GUESS (low)  // element size in bytes: each of the count*3 elements is 4 bytes
     int result = (((Fn)handler->unk10))(handler, input, (count * 3) << 2, &componentSize, 1);  // src: GUESS (low)
     handler->unk08 += result;

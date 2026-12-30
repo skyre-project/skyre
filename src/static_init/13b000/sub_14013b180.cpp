@@ -9,7 +9,7 @@ struct Struct_14013b180_a {
     void* unk20;                        // 20
     unsigned char _pad_28[0x10];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* countSlot;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;                        // 50
     void* unk58;                        // 58
@@ -27,7 +27,7 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void _invalid_parameter_no
 extern "C" unsigned int* sub_14013b180(void* p) {
     Struct_14013b180_a* a = (Struct_14013b180_a*)p;
     if (a->unk70 & 1) {
-        long long* countSlot = (long long*)a->unk40;
+        long long* countSlot = (long long*)a->countSlot;
         long long headCount = *countSlot;
         long long endPos;
         if (headCount)
@@ -46,7 +46,7 @@ extern "C" unsigned int* sub_14013b180(void* p) {
     *(long long*)a->unk38 = 0;
     *(int*)a->unk50 = 0;
     *(long long*)a->unk20 = 0;
-    *(long long*)a->unk40 = 0;
+    *(long long*)a->countSlot = 0;
     unsigned int* r = (unsigned int*)a->unk58;
     *r = 0;
     a->unk70 &= 0xfffffffeu;

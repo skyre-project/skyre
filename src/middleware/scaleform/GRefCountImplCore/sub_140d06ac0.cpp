@@ -13,7 +13,7 @@ struct Struct_140d06ac0_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* ownerLib;                        // 10  src: GUESS (low)
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
     void* unk40;                        // 40
     void* unk48;                        // 48
@@ -50,7 +50,7 @@ extern "C" void* sub_140d06ac0(GFxResourceWeakLib* self, GFxResourceLib* ownerLi
     GLock_ctor(&weakLibBase->unk18, 0);
     weakLibBase->unk40 = 0;
     weakLibBase->unk48 = 0;
-    weakLibBase->unk10 = ownerLib;
+    weakLibBase->ownerLib = ownerLib;
     int v = 4;
     if (ownerLib && (char)ownerLib->DebugFlag != 0)
         v = 0x1004;

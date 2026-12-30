@@ -34,7 +34,7 @@ namespace {
 // Struct_140b32cf0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b32cf0_v4 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b32cf0_v4) == 0xC, "Struct_140b32cf0_v4 layout");
 }
@@ -51,14 +51,14 @@ extern "C" void* sub_140b32cf0(hkMemoryResourceHandle* self, Opaque_140b32cf0_a2
     Struct_140b32cf0_v4* references = (Struct_140b32cf0_v4*)&self->references;
     if (self->references.size == (int)((unsigned int)self->references.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, references, 0x10);
-    Struct_140b32cf0_v7* entry = (Struct_140b32cf0_v7*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)references->unk08];
+    Struct_140b32cf0_v7* entry = (Struct_140b32cf0_v7*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)references->index];
     if (entry) {
         hkStringPtr_ctor_a76c0((char*)entry);
         hkStringPtr_ctor_a76c0((char*)&entry->unk08);
     }
-    int idx = references->unk08;
+    int idx = references->index;
     Struct_140b32cf0_v8* reference = (Struct_140b32cf0_v8*)&((Struct_140b32cf0_references_el*)(*(char**)references))[(long long)idx];
-    references->unk08 = idx + 1;
+    references->index = idx + 1;
     hkStringPtr_ctor_a77f0(reference, memberName);
     return hkStringPtr_ctor_a77f0(&reference->unk08, externalId);
 }

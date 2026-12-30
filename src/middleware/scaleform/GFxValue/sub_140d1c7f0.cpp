@@ -36,7 +36,7 @@ struct Struct_140d1c7f0_self {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    char unk18;                         // 18
+    char flags;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140d1c7f0_self) == 0x20, "Struct_140d1c7f0_self layout");
@@ -47,7 +47,7 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
-    unsigned rawFlags = (unsigned char)self->unk18;
+    unsigned rawFlags = (unsigned char)self->flags;
     if ((rawFlags & 2) == 0) {
         Struct_140d1c7f0_p* p = (Struct_140d1c7f0_p*)self->unk08;
         if (p) {
@@ -55,7 +55,7 @@ extern "C" char sub_140d1c7f0(Struct_140d1c7f0_self* self) {
             if ((rc & 0x3ffffff) != 0) {
                 p->unk10 = rc - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)p);
-                rawFlags = (unsigned char)self->unk18;
+                rawFlags = (unsigned char)self->flags;
             }
         }
     }

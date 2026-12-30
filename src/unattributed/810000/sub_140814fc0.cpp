@@ -18,7 +18,7 @@ namespace {
 // Struct_140814fc0_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140814fc0_entryObj {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140814fc0_entryObj) == 0x30, "Struct_140814fc0_entryObj layout");
 }
@@ -38,7 +38,7 @@ struct QueryItem {
 
 extern "C" bool sub_140814fc0(unsigned short* entry /* src: GUESS (low) */, CombatCoverSearch* ctx /* src: GUESS (low) */) {
     Struct_140814fc0_entryObj* entryObj = (Struct_140814fc0_entryObj*)*(char**)entry;  // src: GUESS (medium)
-    char* table = (char*)entryObj->unk28;  // src: GUESS (medium)
+    char* table = (char*)entryObj->table;  // src: GUESS (medium)
     unsigned int entryFlags = ((Struct_140814fc0_table_el*)table)[(uintptr_t)entry[4]].unk0C;  // src: GUESS (medium)
     if ((entryFlags & 0xFBE0000u) == 0)
         return false;

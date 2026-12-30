@@ -54,8 +54,8 @@ struct Struct_14076a7a0_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
-    unsigned int unk14;                 // 14
+    int handleVal;                          // 10  src: GUESS (low)
+    unsigned int entryCount;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14076a7a0_node) == 0x18, "Struct_14076a7a0_node layout");
 }
@@ -200,8 +200,8 @@ extern "C" bool sub_14076a7a0(int* handle /* src: GUESS (medium) */) {
                     int handleVal = *handle;  // src: GUESS (medium) handle value stored in the callback
                     node->unk08 = 0;
                     node->unk00 = ActivateChoiceMenuCallbackFunctor_vftable;
-                    node->unk10 = handleVal;
-                    node->unk14 = entryCount;
+                    node->handleVal = handleVal;
+                    node->entryCount = entryCount;
                 } else {
                     node = 0;
                 }

@@ -38,7 +38,7 @@ struct Struct_140be4550_a2 {
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;  // 28
+    unsigned long long buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4550_a2) == 0x30, "Struct_140be4550_a2 layout");
 }
@@ -47,9 +47,9 @@ namespace {
 // Struct_140be4550_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140be4550_a3 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long table;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x4];
-    int unk2C;  // 2C
+    int mapMask;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4550_a3) == 0x30, "Struct_140be4550_a3 layout");
 }
@@ -60,7 +60,7 @@ struct Struct_140be4550_entry {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be4550_entry) == 0x18, "Struct_140be4550_entry layout");
 }
@@ -158,13 +158,13 @@ extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Str
                 unsigned hash = 0;
                 BSCRC32_CRC_8Bytes(&hash, (unsigned long long)fs.data);
 
-                uintptr_t buckets = (uintptr_t)nameMap->unk28;
+                uintptr_t buckets = (uintptr_t)nameMap->buckets;
                 if (buckets) {
                     uint32_t mask = nameMap->unk0C - 1;
                     Struct_140be4550_entry* entry = &((Struct_140be4550_entry*)buckets)[(hash & mask)];
-                    if ((uintptr_t)entry->unk10 != 0) {
+                    if ((uintptr_t)entry->next != 0) {
                         while ((char*)entry->unk00 != fs.data) {
-                            entry = (Struct_140be4550_entry*)(uintptr_t)entry->unk10;
+                            entry = (Struct_140be4550_entry*)(uintptr_t)entry->next;
                             if ((uintptr_t)entry == (uintptr_t)nameMap->unk18)
                                 goto next_elem;
                         }
@@ -173,12 +173,12 @@ extern "C" void sub_140be4550(hkbClipGenerator* node /* src: GUESS (low) */, Str
                         if (id != -1) {
                             if (remapTable && id >= 0) {
                                 int64_t key = (int64_t)(id + 1);
-                                int32_t mapMask = remapTable->unk2C;
+                                int32_t mapMask = remapTable->mapMask;
                                 if (mapMask <= 0) {
                                     id = -1;
                                 } else {
                                     uint32_t idx = (uint32_t)((uint64_t)key >> 4) * 0x9E3779B1U & (uint32_t)mapMask;
-                                    uintptr_t table = (uintptr_t)remapTable->unk20;
+                                    uintptr_t table = (uintptr_t)remapTable->table;
                                     int64_t curKey = *(int64_t*)&((Struct_140be4550_table_el*)table)[idx].unk00;
                                     if (curKey == -1) {
                                         id = -1;

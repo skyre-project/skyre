@@ -15,7 +15,7 @@ namespace {
 // Struct_1409b03c0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b03c0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* rule;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1409b03c0_cur) == 0x18, "Struct_1409b03c0_cur layout");
@@ -27,7 +27,7 @@ struct Struct_1409b03c0_ownerBytes {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entriesBegin;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b03c0_ownerBytes) == 0x28, "Struct_1409b03c0_ownerBytes layout");
 }
@@ -37,8 +37,8 @@ namespace {
 struct Struct_1409b03c0_stateBytes {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* stream;                        // 08  src: GUESS (low)
+    void* context;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b03c0_stateBytes) == 0x18, "Struct_1409b03c0_stateBytes layout");
 }
@@ -52,7 +52,7 @@ struct Struct_1409b03c0_rule {
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x14];
-    void* unk48;  // 48
+    void* subList;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b03c0_rule) == 0x50, "Struct_1409b03c0_rule layout");
 }
@@ -63,7 +63,7 @@ extern "C" bool SkyrimScript_Internal_CallbackList_Load(SkyrimScript__Internal__
 extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /* src: GUESS (medium) */, Struct_1409b03c0_stateBytes* state /* src: GUESS (medium) */) {  // ScriptRuleSet::Serialize
     Struct_1409b03c0_ownerBytes* ownerBytes = owner;  // src: GUESS (medium)
     Struct_1409b03c0_stateBytes* stateBytes = state;  // src: GUESS (medium)
-    char* entriesBegin = (char*)ownerBytes->unk20;  // src: GUESS (medium)
+    char* entriesBegin = (char*)ownerBytes->entriesBegin;  // src: GUESS (medium)
     Struct_1409b03c0_cur* cur = 0;  // src: GUESS (medium)
     char* entriesEnd = 0;  // src: GUESS (medium)
     char* curEnd;  // src: GUESS (medium)
@@ -89,10 +89,10 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
         if ((unsigned int)status != 1) return status;
         if (!stateBytes->unk00) goto fail;
         {
-            Struct_1409b03c0_rule* rule = (Struct_1409b03c0_rule*)cur->unk08;  // src: GUESS (medium)
+            Struct_1409b03c0_rule* rule = (Struct_1409b03c0_rule*)cur->rule;  // src: GUESS (medium)
             if (!rule) goto fail;
-            BSMemStorage* stream = (BSMemStorage*)stateBytes->unk08;  // src: GUESS (medium)
-            SkyrimScript__SaveFileHandleReaderWriter* ctx = (SkyrimScript__SaveFileHandleReaderWriter*)stateBytes->unk10;  // src: GUESS (low)
+            BSMemStorage* stream = (BSMemStorage*)stateBytes->stream;  // src: GUESS (medium)
+            SkyrimScript__SaveFileHandleReaderWriter* ctx = (SkyrimScript__SaveFileHandleReaderWriter*)stateBytes->context;  // src: GUESS (low)
             if (!GameScript_WriteFormIDToSave(stream, rule->unk18)) goto fail;
             unsigned int value = rule->unk2C - rule->unk30;  // src: GUESS (medium)
             // stream flag at +0xC selects big-endian output
@@ -106,7 +106,7 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
             } else if (((int (*)(void*, unsigned long long, unsigned int*))(*(BSMemStorage_vtbl**)stream)->Write)(stream, 4, &value)) {
                 goto fail;
             }
-            char* subList = (char*)rule->unk48;  // src: GUESS (medium)
+            char* subList = (char*)rule->subList;  // src: GUESS (medium)
             Struct_1409b03c0_cur* subCur = 0;  // src: GUESS (medium)
             char* subEnd = 0;  // src: GUESS (medium)
             char allOk = 1;  // src: GUESS (medium)
@@ -132,7 +132,7 @@ extern "C" unsigned long long sub_1409b03c0(Struct_1409b03c0_ownerBytes* owner /
                 if (prevOk != 1) break;
                 {
                     SkyrimScript__Internal__CallbackList* sub;  // src: GUESS (medium)
-                    allOk = allOk && (sub = (SkyrimScript__Internal__CallbackList*)subCur->unk08) != 0 && SkyrimScript_Internal_CallbackList_Load(sub, ctx, stream);
+                    allOk = allOk && (sub = (SkyrimScript__Internal__CallbackList*)subCur->rule) != 0 && SkyrimScript_Internal_CallbackList_Load(sub, ctx, stream);
                 }
                 prevOk = allOk;
                 do

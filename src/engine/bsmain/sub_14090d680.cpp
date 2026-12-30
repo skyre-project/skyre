@@ -19,7 +19,7 @@ namespace {
 // Struct_14090d680_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14090d680_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* cmd;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x11];
     unsigned char unk29;  // 29
     unsigned char _pad_2A[0x2];
@@ -169,7 +169,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                     do {
                         Struct_14090d680_entry* entry = (Struct_14090d680_entry*)(ConsoleMacroArray + 0x30ULL * idx);  // src: GUESS (medium) macro table entry, stride 0x30
                         uint8_t flag = entry->unk29;  // src: GUESS (low) flag byte
-                        const char* cmd = entry->unk10;
+                        const char* cmd = entry->cmd;
                         if (!cmd) cmd = str_Empty_19;
                         const char* name = *(const char**)entry;
                         if (!name) name = str_Empty_19;
@@ -281,7 +281,7 @@ extern "C" bool sub_14090d680(const char* Source /* src: FO4_PDB */, char* Str, 
                     do {
                         Struct_14090d680_entry* entry = (Struct_14090d680_entry*)(ConsoleHotkeyArray + 0x30ULL * idx);  // src: GUESS (medium) hotkey table entry, stride 0x30
                         uint8_t flag = entry->unk2C;  // src: GUESS (low) flag byte
-                        const char* cmd = entry->unk10;
+                        const char* cmd = entry->cmd;
                         if (!cmd) cmd = str_Empty_19;
                         const char* name = *(const char**)entry;
                         if (!name) name = str_Empty_19;

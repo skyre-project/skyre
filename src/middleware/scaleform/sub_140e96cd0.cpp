@@ -39,7 +39,7 @@ namespace {
 struct Struct_140e96cd0_rec {
     unsigned char _pad_0[0x4];
     float unk04;                        // 04
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e96cd0_rec) == 0xC, "Struct_140e96cd0_rec layout");
 }
@@ -130,7 +130,7 @@ extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medi
             Struct_140e96cd0_vt* vt = (Struct_140e96cd0_vt*)*(void***)obj;
             ((EmitFn)vt->unk08)(obj, ptr, scale * *(float*)rec, scale * rec->unk04, 0);
 
-            unsigned int flags = rec->unk08;
+            unsigned int flags = rec->flags;
             unsigned int idx = flags & 0xffffff;
             char hasStyle;
             if ((int)idx >= styleCount || *(char*)&((Struct_140e96cd0_unkF8_el*)shapeData->unkF8)[idx].unk00 == 0)
@@ -179,7 +179,7 @@ extern "C" char sub_140e96cd0(Struct_140e96cd0_a1* shapeData /* src: GUESS (medi
         do {
             char* page = ((char**)shapeData->unkD0)[j >> 8];
             Struct_140e96cd0_rec* rec = &((Struct_140e96cd0_rec*)page)[(unsigned char)j];
-            unsigned short thirdIdx = *(unsigned short*)&rec->unk08;
+            unsigned short thirdIdx = *(unsigned short*)&rec->flags;
             unsigned short secondIdx = *(unsigned short*)&rec->unk04;
             unsigned short firstIdx = *(unsigned short*)rec;
             pushU16(out, firstIdx);

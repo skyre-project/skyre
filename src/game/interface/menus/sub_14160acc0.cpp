@@ -41,7 +41,7 @@ namespace {
 // Struct_14160acc0_tagList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14160acc0_tagList {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long tagListEnd;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_14160acc0_tagList) == 0x18, "Struct_14160acc0_tagList layout");
@@ -105,11 +105,11 @@ extern "C" void sub_14160acc0(Struct_14160acc0_self* self /* src: GUESS (high) *
 
     // array at +0x58 of self: begin, end, capacity
     Struct_14160acc0_tagList* tagList = (Struct_14160acc0_tagList*)&self->unk58;  // src: GUESS (medium)
-    unsigned long long* tagListEnd = (unsigned long long*)tagList->unk08;  // src: GUESS (medium)
+    unsigned long long* tagListEnd = (unsigned long long*)tagList->tagListEnd;  // src: GUESS (medium)
     if ((unsigned long long*)tagList->unk10 == tagListEnd) {
         std_vector_EmplaceReallocate_391c0(tagList, tagListEnd, &tagBits);
     } else {
         *tagListEnd = (unsigned long long)tag;
-        tagList->unk08 += 8;
+        tagList->tagListEnd += 8;
     }
 }

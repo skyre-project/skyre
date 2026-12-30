@@ -43,11 +43,11 @@ namespace {
 // Struct_1408d0b00_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d0b00_info {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int pairA;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    long long unkD0;  // D0
+    long long pairB;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d0b00_info) == 0xD8, "Struct_1408d0b00_info layout");
 }
@@ -90,10 +90,10 @@ long long* CombatBehaviorContextShout::Construct_1408d0b00(Struct_1408b3f80* src
         long long pairB;  // src: GUESS (low)
         unsigned pairA;  // src: GUESS (low)
         if (info->unkC8) {
-            pairB = info->unkD0;
+            pairB = info->pairB;
             pairA = 0;
         } else {
-            pairA = info->unk28;
+            pairA = info->pairA;
             pairB = 0;
         }
         TlsPairArg arg;  // src: GUESS (medium)

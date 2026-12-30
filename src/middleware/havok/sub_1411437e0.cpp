@@ -54,9 +54,9 @@ struct Struct_1411437e0_page {
     unsigned char _pad_E08[0x10];
     unsigned int unkE18;  // E18
     unsigned char _pad_E1C[0x1E4];
-    unsigned long long unk1000;         // 1000
+    unsigned long long freeList;         // 1000  src: GUESS (low)
     unsigned long long unk1008;         // 1008
-    char* unk1010;                      // 1010
+    char* nextPage;                      // 1010  src: GUESS (low)
     unsigned int unk1018;               // 1018
     unsigned char _pad_101C[0x4];
 };
@@ -72,7 +72,7 @@ struct Struct_1411437e0_node_2 {
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned char _pad_58[0x8];
-    char* unk60;  // 60
+    char* page;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411437e0_node_2) == 0x68, "Struct_1411437e0_node_2 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_1411437e0_nextPage: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411437e0_nextPage {
     unsigned char _pad_0[0x1008];
-    char* unk1008;  // 1008
+    char* page;  // 1008  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411437e0_nextPage) == 0x1010, "Struct_1411437e0_nextPage layout");
 }
@@ -138,7 +138,7 @@ namespace {
 // Struct_1411437e0_tri: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411437e0_tri {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    void* tri;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x10];
     float unk28;  // 28
@@ -153,7 +153,7 @@ struct Struct_1411437e0_tri {
     unsigned long long unk60;           // 60
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* page;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411437e0_tri) == 0x78, "Struct_1411437e0_tri layout");
 }
@@ -199,7 +199,7 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         }
         Struct_1411437e0_node_2* node = (Struct_1411437e0_node_2*)*(char**)&page->unkE00;
         page->unkE00 = *(uint64_t*)node;
-        node->unk60 = (char*)page;
+        node->page = (char*)page;
         ++page->unkE18;
 
         _mm_storeu_ps(&((Struct_1411437e0_node_3*)node)->unk10, _mm_load_ps((const float*)&vertNode->unk10));
@@ -221,7 +221,7 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
 
     for (Struct_1411437e0* j = (Struct_1411437e0*)source->unk30; j != nullptr; j = (Struct_1411437e0*)j->unk00) {
         Struct_1411437e0_page* page = (Struct_1411437e0_page*)dest->unk28;
-        if (!page || !page->unk1000) {
+        if (!page || !page->freeList) {
             void* freeList = nullptr;
             page = (Struct_1411437e0_page*)((char*(__fastcall*)(Alloc140aa66b0*, int))hkContainerHeapAllocator_s_alloc.vtbl[1])(&hkContainerHeapAllocator_s_alloc, 0x1020);
             int64_t count = 0x1F;
@@ -233,19 +233,19 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
                 --count;
             } while (count >= 0);
             page->unk1018 = 0;
-            *(void**)&page->unk1000 = freeList;
+            *(void**)&page->freeList = freeList;
             page->unk1008 = 0;
-            page->unk1010 = (char*)dest->unk28;
+            page->nextPage = (char*)dest->unk28;
             dest->unk28 = page;
-            Struct_1411437e0_nextPage* nextPage = (Struct_1411437e0_nextPage*)page->unk1010;
+            Struct_1411437e0_nextPage* nextPage = (Struct_1411437e0_nextPage*)page->nextPage;
             if (nextPage) {
-                nextPage->unk1008 = (char*)page;
+                nextPage->page = (char*)page;
             }
         }
-        Struct_1411437e0_tri* tri = (Struct_1411437e0_tri*)*(char**)&page->unk1000;
+        Struct_1411437e0_tri* tri = (Struct_1411437e0_tri*)*(char**)&page->freeList;
         uint64_t* vtxPtr = &tri->unk10;
-        page->unk1000 = tri->unk00;
-        tri->unk70 = page;
+        page->freeList = tri->unk00;
+        tri->page = page;
         ++page->unk1018;
 
         _mm_storeu_ps((float*)vtxPtr, _mm_loadu_ps((const float*)&j->unk10));
@@ -258,11 +258,11 @@ extern "C" void sub_1411437e0(Struct_141140bb0* dest /* src: GUESS (medium) */, 
         tri->unk58 = j->unk58;
         tri->unk60 = j->unk60;
         tri->unk68 = j->unk68;
-        tri->unk08 = 0;
+        tri->tri = 0;
         tri->unk00 = (uint64_t)dest->unk30;
         Struct_1411437e0_tri* prevTri = (Struct_1411437e0_tri*)dest->unk30;
         if (prevTri) {
-            prevTri->unk08 = tri;
+            prevTri->tri = tri;
         }
         ++dest->unk38;
         int64_t rem = 3;

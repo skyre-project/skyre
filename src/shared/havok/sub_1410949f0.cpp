@@ -13,9 +13,9 @@ struct Struct_1410949f0_srcBytes {
     float unk10;  // 10
     unsigned char _pad_14[0xC];
     void* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int dwordValue;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    char unk30;  // 30
+    char byteValue;  // 30  src: GUESS (low)
     unsigned char _pad_31[0x7];
 };
 static_assert(sizeof(Struct_1410949f0_srcBytes) == 0x38, "Struct_1410949f0_srcBytes layout");
@@ -26,7 +26,7 @@ extern "C" long long sub_1410949f0(NiStream* self /* src: GUESS (medium) */, Str
     NiStream* selfBytes = self;  // src: GUESS (medium)
     Struct_1410949f0_srcBytes* srcBytes = src;  // src: GUESS (medium)
     NiBinaryStream* stream = selfBytes->oStr;  // src: GUESS (medium)
-    unsigned dwordValue = srcBytes->unk28;  // src: GUESS (medium)
+    unsigned dwordValue = srcBytes->dwordValue;  // src: GUESS (medium)
     int written = 4;  // src: GUESS (medium)
     int bytesWritten = (((int (*)(void*, unsigned int*, unsigned int, int*, int))stream->_writeFn))(stream, &dwordValue, 4, &written, 1);  // src: GUESS (medium)
     written = 0x10;
@@ -37,7 +37,7 @@ extern "C" long long sub_1410949f0(NiStream* self /* src: GUESS (medium) */, Str
     written = 1;
     *(int*)&stream2->_absoluteCurrentPos += bytesWritten2;
     NiBinaryStream* stream3 = selfBytes->oStr;  // src: GUESS (medium)
-    char byteValue = srcBytes->unk30;  // src: GUESS (medium)
+    char byteValue = srcBytes->byteValue;  // src: GUESS (medium)
     *(int*)&stream3->_absoluteCurrentPos += (((int (*)(void*, char*, unsigned int, int*, int))stream3->_writeFn))(stream3, &byteValue, 1, &written, 1);
     if (dwordValue) {
         NiBinaryStream* stream4 = selfBytes->oStr;  // src: GUESS (medium)

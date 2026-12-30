@@ -50,7 +50,7 @@ namespace {
 struct Struct_140824260_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* keyObj;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -180,7 +180,7 @@ void CombatInventory::PeriodicUpdate() {
                 Struct_140824260_slot* slot = (Struct_140824260_slot*)&((Struct_CombatInventory_equippedItemArray_el*)self->equippedItemArray.data)[j];  // src: GUESS (medium)
                 if (BGSEquipType_GetEquipSlotForForm(slot->unk00->unk10)) {
                     Struct_140824260_item* item = (Struct_140824260_item*)slot->unk00;  // src: GUESS (medium)
-                    Opaque_140824260_expected* keyObj = (Opaque_140824260_expected*)item->unk10;  // src: GUESS (low)
+                    Opaque_140824260_expected* keyObj = (Opaque_140824260_expected*)item->keyObj;  // src: GUESS (low)
                     void* expected = nullptr;  // src: GUESS (low)
                     if (keyObj != pUnarmed) {
                         expected = keyObj;

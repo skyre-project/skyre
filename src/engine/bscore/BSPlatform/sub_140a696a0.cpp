@@ -27,7 +27,7 @@ struct Struct_140a696a0_inElem {
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* rightChars;                        // 28  src: GUESS (low)
     char unk30;                         // 30
     unsigned char _pad_31[0x7];
 };
@@ -63,9 +63,9 @@ struct Struct_140a696a0_cur {
     unsigned char _pad_0[0x48];
     unsigned int unk48;                 // 48
     unsigned int unk4C;                 // 4C
-    void* unk50;                        // 50
+    void* name;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* altName;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x30];
     void* unk98;  // 98
 };
@@ -139,8 +139,8 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                 Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[idx].unk00;
                 const uint8_t* sA = (const uint8_t*)cur->unk98;
                 bool eq;
-                if (sA && *sA && *(const uint8_t*)inElem->unk28) {
-                    const uint8_t* sB = (const uint8_t*)inElem->unk28;
+                if (sA && *sA && *(const uint8_t*)inElem->rightChars) {
+                    const uint8_t* sB = (const uint8_t*)inElem->rightChars;
                     ptrdiff_t diff = sB - sA;
                     int cmp;
                     int cB;
@@ -158,15 +158,15 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
                     rec.f4 = cur->unk4C;
                     rec.s1.data = nullptr;
                     rec.s1.len = 0;
-                    const char* curName = (const char*)cur->unk50;
+                    const char* curName = (const char*)cur->name;
                     BSString_Set_0d710(&rec.s1, curName ? curName : &str_Empty_19, 0);
                     rec.s2.data = nullptr;
                     rec.s2.len = 0;
-                    const char* curAltName = (const char*)cur->unk60;
+                    const char* curAltName = (const char*)cur->altName;
                     BSString_Set_0d710(&rec.s2, curAltName ? curAltName : &str_Empty_19, 0);
 
                     const uint8_t* leftChars = (const uint8_t*)(rec.s2.data ? rec.s2.data : &str_Empty_19);
-                    const uint8_t* rightChars = (const uint8_t*)inElem->unk28;
+                    const uint8_t* rightChars = (const uint8_t*)inElem->rightChars;
                     ptrdiff_t diff = rightChars - leftChars;
                     int cmp;
                     int rightChar;
@@ -195,7 +195,7 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
     if (inRecs->size) {
         do {
             Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[secondIndex].unk00;
-            Struct_140a762e0* found = sub_140a76dd0((char*)inElem->unk28, listPtr);
+            Struct_140a762e0* found = sub_140a76dd0((char*)inElem->rightChars, listPtr);
             if (found) {
                 char flag = inElem->unk30;
                 if ((char)found->unkA9 != flag) {
@@ -228,8 +228,8 @@ extern "C" uint8_t sub_140a696a0(Struct_140a67fa0* self /* src: GUESS (medium) *
         do {
             Struct_140a696a0_inElem* inElem = (Struct_140a696a0_inElem*)((Struct_140a696a0_data_el*)inRecs->data)[rebuildIndex].unk00;
             char** item = nullptr;
-            if ((uint32_t)BSFixedString_length((char* const*)&inElem->unk28))
-                item = (char**)sub_140a76dd0((char*)inElem->unk28, &arrOld);
+            if ((uint32_t)BSFixedString_length((char* const*)&inElem->rightChars))
+                item = (char**)sub_140a76dd0((char*)inElem->rightChars, &arrOld);
 
             if (!item) {
                 FileEntryRec temp1;

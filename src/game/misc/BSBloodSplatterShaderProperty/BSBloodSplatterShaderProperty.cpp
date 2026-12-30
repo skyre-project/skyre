@@ -57,7 +57,7 @@ struct Struct_14152d9e0_node {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14152d9e0_node) == 0x128, "Struct_14152d9e0_node layout");
@@ -67,7 +67,7 @@ namespace {
 struct Struct_14152d9e0_payload {
     long long unk00;  // 00
     unsigned char _pad_8[0xA0];
-    long long unkA8;  // A8
+    long long apfAlphaSource;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152d9e0_payload) == 0xB0, "Struct_14152d9e0_payload layout");
 }
@@ -252,14 +252,14 @@ void BSBloodSplatterShaderProperty::SetFadeSourceRecurse(void* apObject__p, long
             Struct_14152d9e0_payload* payload = (Struct_14152d9e0_payload*)apObject->unk128;  // src: GUESS (medium)
             // slot 0x10 is the RTTI getter; match the payload's type against DAT_143435bf8
             if (payload != 0 && ((NiObject*)payload)->GetRTTI() == (void*)BSBloodSplatterShaderProperty_ms_RTTI) {  // class: RECORDED (receiver seen in the original game)
-                payload->unkA8 = apfAlphaSource;  // +0xa8 (alphaSource slot of the shader property)
+                payload->apfAlphaSource = apfAlphaSource;  // +0xa8 (alphaSource slot of the shader property)
                 return;
             }
         } else {
             // container: walk the child array at +0x118, count at +0x122
             Struct_14152d9e0_node* node = (Struct_14152d9e0_node*)((NiObject*)apObject)->AsNode();  // src: GUESS (medium); class: RECORDED (receiver seen in the original game)
             if (node != 0) {
-                unsigned short childCount = node->unk122;  // src: GUESS (medium)
+                unsigned short childCount = node->childCount;  // src: GUESS (medium)
                 for (unsigned short i = 0; i < childCount; ++i) {  // src: GUESS (high) (loop index over childCount)
                     Opaque_14152d9e0_child* child = (Opaque_14152d9e0_child*)((long long**)node->unk118)[(unsigned long long)i];  // src: GUESS (medium)
                     if (child != 0) BSBloodSplatterShaderProperty_SetFadeSourceRecurse((Struct_14152d9e0_obj*)child, apfAlphaSource);

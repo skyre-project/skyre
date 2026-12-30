@@ -9,7 +9,7 @@ namespace {
 // Struct_140d8fac0_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8fac0_current {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* loader;  // 180  src: GUESS (low)
     unsigned char _pad_188[0x2458];
     unsigned int unk25E0;  // 25E0
     unsigned char _pad_25E4[0x4];
@@ -53,7 +53,7 @@ extern "C" char DAT_141a273a8[];
 
 extern "C" long long sub_140d8fac0(GFxEditTextCharacter* self /* src: GUESS (medium) */) {
     Struct_140d8fac0_current* current = (Struct_140d8fac0_current*)self->unk118;  // src: GUESS (low)
-    Struct_140d8fac0_loader* loader = (Struct_140d8fac0_loader*)current->unk180;  // src: GUESS (low)
+    Struct_140d8fac0_loader* loader = (Struct_140d8fac0_loader*)current->loader;  // src: GUESS (low)
     if (loader) {
         Struct_140d8fac0_refObj* refObj = (Struct_140d8fac0_refObj*)loader->unk28;  // src: GUESS (low)
         if (refObj) {

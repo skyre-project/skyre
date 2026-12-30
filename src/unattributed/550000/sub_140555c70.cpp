@@ -17,7 +17,7 @@ namespace {
 // Struct_140555c70_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140555c70_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entryArray;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -38,7 +38,7 @@ struct FrameGuard {
 
 extern "C" void* sub_140555c70(Struct_140555c70_self* self /* src: GUESS (medium) */) {
     FrameGuard guard(((char*)self));  // src: GUESS (low)
-    void** entryArray = (void**)self->unk08;  // src: GUESS (medium)
+    void** entryArray = (void**)self->entryArray;  // src: GUESS (medium)
     unsigned* entryCount = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (entryArray) {
         if (*entryCount) {

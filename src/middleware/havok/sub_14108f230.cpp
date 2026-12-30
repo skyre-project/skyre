@@ -42,7 +42,7 @@ namespace {
 // Struct_14108f230_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14108f230_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108f230_a3) == 0x6C, "Struct_14108f230_a3 layout");
 }
@@ -129,7 +129,7 @@ extern "C" void sub_14108f230(hkLimitedHingeConstraintCinfo* cinfoIn /* src: GUE
     dataOut->unkE8 = src->unkE8;
     dataOut->unkEC = src->unkEC;
 
-    float scale = cloneOpts->unk68;
+    float scale = cloneOpts->scale;
     if (scale != kFloat_1_copy10) {
         __m128 v = _mm_set_ss(scale);
         v = _mm_shuffle_ps(v, v, 0);

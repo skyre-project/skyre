@@ -9,10 +9,10 @@ namespace {
 // Struct_1415e3ad0_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e3ad0_elem {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* refSlot;                        // 08  src: GUESS (low)
+    unsigned int flagsA;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int flagsB;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415e3ad0_elem) == 0x20, "Struct_1415e3ad0_elem layout");
@@ -28,9 +28,9 @@ extern "C" unsigned long long sub_1415e3ad0(Opaque_1415e3ad0_owner* owner /* src
     if (count >= 4) {
         char* resolvedKey = InternCString(owner, *begin);  // src: GUESS (low)
         Struct_1415e3ad0_elem* elem = (Struct_1415e3ad0_elem*)*entries;  // src: GUESS (low)
-        s64* refSlot = (s64*)elem->unk08;  // src: GUESS (low)
-        unsigned int flagsA = elem->unk10;  // src: GUESS (low)
-        unsigned int flagsB = elem->unk18;  // src: GUESS (low)
+        s64* refSlot = (s64*)elem->refSlot;  // src: GUESS (low)
+        unsigned int flagsA = elem->flagsA;  // src: GUESS (low)
+        unsigned int flagsB = elem->flagsB;  // src: GUESS (low)
         long long refObj = *refSlot;  // src: GUESS (low)
         long long ownerArg = (long long)elem;  // src: GUESS (low)
         if (refObj) {

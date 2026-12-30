@@ -12,7 +12,7 @@ struct Struct_141294d80_a1 {
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x28];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    char* suf;                        // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
     unsigned long long unk68;           // 68
@@ -37,7 +37,7 @@ struct Struct_141294d80_a2 {
     char* unk670;  // 670
     unsigned char _pad_678[0x8];
     unsigned char unk680[0xA4B8];       // 680  src: SHAPE (embedded object: address only)
-    unsigned long long unkAB38;         // AB38
+    unsigned long long spanStart;         // AB38  src: GUESS (low)
     unsigned long long unkAB40;         // AB40
 };
 static_assert(sizeof(Struct_141294d80_a2) == 0xAB48, "Struct_141294d80_a2 layout");
@@ -115,7 +115,7 @@ struct Block8d8 {
 extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) */, Struct_141294d80_a2* source /* src: GUESS (medium) */) {
     Block8d8 blk;
 
-    uint64_t spanStart = source->unkAB38;
+    uint64_t spanStart = source->spanStart;
     int64_t diff = source->unkAB40 - spanStart;
     int64_t count = diff / 0x38;
 
@@ -141,7 +141,7 @@ extern "C" void sub_141294d80(Struct_141294d80_a1* self /* src: GUESS (medium) *
 
         self->unk68 = blk.f8d0;
 
-        const char* suf = self->unk48;
+        const char* suf = self->suf;
         if (!suf) {
             suf = &str_Empty_19;
         }

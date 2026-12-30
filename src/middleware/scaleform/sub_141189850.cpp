@@ -21,8 +21,8 @@ struct Struct_141189850_a1 {
     unsigned char _pad_11[0x2F];
     long long unk40;                    // 40
     long long unk48;                    // 48
-    int unk50;                          // 50
-    unsigned int unk54;                 // 54
+    int bufferBytes;                          // 50  src: GUESS (low)
+    unsigned int indexCount;                 // 54  src: GUESS (low)
     long long unk58;                    // 58
     short unk60;                        // 60
     unsigned char _pad_62[0x2];
@@ -45,8 +45,8 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
     char r = 0;
     unsigned bufferBytes = 0xC0000;
 
-    self->unk54 = 0x30000;
-    self->unk50 = 0xC0000;
+    self->indexCount = 0x30000;
+    self->bufferBytes = 0xC0000;
     if (!self->unk40) {
         desc[4] = 0;
         desc[5] = 0;
@@ -58,17 +58,17 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
             desc[0] = bufferBytes;
             if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->unk40) >= 0)
                 break;
-            unsigned unk50 = self->unk50;
+            unsigned unk50 = self->bufferBytes;
             if (unk50 <= 0x18000) {
-                self->unk50 = 0;
+                self->bufferBytes = 0;
                 goto done;
             }
             bufferBytes = unk50 >> 1;
-            self->unk50 = bufferBytes;
+            self->bufferBytes = bufferBytes;
         }
     }
     if (!self->unk48) {
-        unsigned unk54 = self->unk54;
+        unsigned unk54 = self->indexCount;
         desc[4] = 0;
         desc[5] = 0;
         desc[1] = 2;
@@ -79,7 +79,7 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
             desc[0] = unk54;
             if ((*(int (**)(long long, int*, unsigned long long, long long*))(*(char**)unk00 + 0x18))(unk00, desc, 0, &self->unk48) >= 0)
                 break;
-            unsigned indexCount = self->unk54;
+            unsigned indexCount = self->indexCount;
             if (indexCount <= 0xC000) {
                 long long unk40 = self->unk40;
                 if (unk40)
@@ -89,7 +89,7 @@ extern "C" char sub_141189850(Struct_141189850_a1* self /* src: GUESS (medium) *
                 goto done;
             }
             unk54 = indexCount >> 1;
-            self->unk54 = unk54;
+            self->indexCount = unk54;
         }
     }
     self->unk58 = 0;

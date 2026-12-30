@@ -7,7 +7,7 @@ namespace {
 struct Struct_1405690f0_self {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    float extent;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405690f0_self) == 0x14, "Struct_1405690f0_self layout");
 }
@@ -16,6 +16,6 @@ extern "C" float GetSquaredConeDistance(float* a, float* b);  // 140566020
 
 extern "C" bool sub_1405690f0(Struct_1405690f0_self* self /* src: GUESS (medium) */, float* point /* src: GUESS (medium) */) {
     float dist = GetSquaredConeDistance(point, (float*)&self->unk04);  // src: GUESS (low)
-    float extent = self->unk10;  // src: GUESS (low)
+    float extent = self->extent;  // src: GUESS (low)
     return extent * extent > dist;
 }

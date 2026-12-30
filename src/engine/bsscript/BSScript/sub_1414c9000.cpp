@@ -85,8 +85,8 @@ namespace {
 // Struct_1414c9000_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c9000_newNode {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* freeNodes;                        // 30  src: GUESS (medium)
+    void* pairValue;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x28];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -129,14 +129,14 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
             if (!self->root) {
                 Struct_1414c9000_newNode* slot = (Struct_1414c9000_newNode*)self->freeNodes;  // src: GUESS (medium)
                 if (slot) {
-                    self->freeNodes = slot->unk30;
+                    self->freeNodes = slot->freeNodes;
                 } else {
                     slot = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->unk18, (char*)0x80);
                     self->nodeCapacity += 6;
                 }
                 slot->unk68 = 0;
                 self->root = slot;
-                slot->unk30 = 0;
+                slot->freeNodes = 0;
             }
             Opaque_1414c9000_pending* pending = (Opaque_1414c9000_pending*)InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
             BSFixedString_ctor_b1040(&functor, (void* const*)pending);
@@ -158,15 +158,15 @@ extern "C" void sub_1414c9000(ScriptObjectTreeNode* self /* src: GUESS (medium) 
             if (found) {
                 Struct_1414c9000_newNode* newNode = (Struct_1414c9000_newNode*)self->freeNodes;  // src: GUESS (medium)
                 if (newNode) {
-                    self->freeNodes = newNode->unk30;
+                    self->freeNodes = newNode->freeNodes;
                 } else {
                     newNode = (Struct_1414c9000_newNode*)AllocateFromScrapHeap((char*)((Struct_1414c9000_self*)self)->unk18, (char*)0x80);
                     self->nodeCapacity += 6;
                 }
                 newNode->unk68 = 1;
-                newNode->unk30 = tail;
+                newNode->freeNodes = tail;
                 BSFixedString_ctor_b1040((void**)newNode, (void* const*)&functor);
-                newNode->unk38 = pairValue;
+                newNode->pairValue = pairValue;
                 self->root = newNode;
             }
             self->entryCount += addend;

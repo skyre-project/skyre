@@ -45,7 +45,7 @@ struct Struct_141072d10_v4 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int numTransforms;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned long long unk38;  // 38
 };
@@ -186,7 +186,7 @@ extern "C" void sub_141072d10(bhkRagdollController* ragdollController) {
     }
 
     Struct_141072d10_v4* skeleton = (Struct_141072d10_v4*)(*(char**)&ragdollController->ragdollInstance->unk40);
-    int numTransforms = skeleton->unk30;
+    int numTransforms = skeleton->numTransforms;
 
     LifoBuf buf1(numTransforms);
     {

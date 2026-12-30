@@ -25,8 +25,8 @@ static_assert(sizeof(Struct_140cbfde0_p) == 0x10, "Struct_140cbfde0_p layout");
 namespace {
 // Struct_140cbfde0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cbfde0_slot {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long slotKey;                    // 00  src: GUESS (low)
+    long long slotValue;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cbfde0_slot) == 0x10, "Struct_140cbfde0_slot layout");
 }
@@ -44,7 +44,7 @@ extern "C" long long sub_140cbfde0(Struct_140cbfde0_a1* resource /* src: GUESS (
     Struct_140cbfde0_slot* slot = &((Struct_140cbfde0_slot*)(*(char**)p))[(long long)p->unk08];
     unsigned result = p->unk08 + 1;
     p->unk08 = result;
-    slot->unk00 = slotKey;
-    slot->unk08 = slotValue;
+    slot->slotKey = slotKey;
+    slot->slotValue = slotValue;
     return result;
 }

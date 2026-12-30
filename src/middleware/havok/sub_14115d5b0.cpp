@@ -64,12 +64,12 @@ struct Struct_14115d5b0_entry {
     unsigned char _pad_0[0x18];
     Struct_14115d5b0_castSub unk18;  // 18
     unsigned char _pad_20[0x60];
-    void* unk80;  // 80  collector or null
+    void* collector;  // 80  collector or null  src: GUESS (low)
     unsigned char _pad_88[0x8];
     alignas(16) float unk90[4];  // 90  hit fraction, broadcast
 };
 static_assert(offsetof(Struct_14115d5b0_entry, unk18) == 0x18, "entry sub");
-static_assert(offsetof(Struct_14115d5b0_entry, unk80) == 0x80, "entry collector");
+static_assert(offsetof(Struct_14115d5b0_entry, collector) == 0x80, "entry collector");
 static_assert(offsetof(Struct_14115d5b0_entry, unk90) == 0x90, "entry fraction");
 static_assert(sizeof(Struct_14115d5b0_entry) == 0xA0, "Struct_14115d5b0_entry layout");
 
@@ -222,10 +222,10 @@ extern "C" void sub_14115d5b0(Struct_14115d5b0_tree* tree /* src: GUESS (high) *
                     collector->unk24 = 0;
                     collector->unk28 = 0;
                 }
-                entry->unk80 = collector;
+                entry->collector = collector;
                 g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = hkpFixedBufferRayHitCollector_addRayHitImplementation;
             } else {
-                entry->unk80 = nullptr;
+                entry->collector = nullptr;
             }
         }
 

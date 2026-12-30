@@ -18,7 +18,7 @@ namespace {
 // Struct_1411a65c0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411a65c0_blk {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* seg;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
     unsigned long long unk20;  // 20
@@ -45,6 +45,6 @@ extern "C" long long sub_1411a65c0(unsigned long long* alloc, Struct_141194860* 
         *(unsigned*)((char*)blk + bytes - 4) = n;
         blk->unk18 = n;
     }
-    blk->unk10 = (char*)seg;
+    blk->seg = (char*)seg;
     return GHeapFreeBin_Push((char*)(alloc + 2), (char*)blk);
 }

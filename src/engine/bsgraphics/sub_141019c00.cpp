@@ -46,7 +46,7 @@ namespace {
 // Struct_141019c00_data: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141019c00_data {
     unsigned char _pad_0[0x20];
-    char* unk20;                        // 20
+    char* verts;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
 };
@@ -77,7 +77,7 @@ struct Struct_141019c00_geom {
     unsigned long long unk148;          // 148
     unsigned char unk150;               // 150
     unsigned char _pad_151[0x7];
-    unsigned short unk158;  // 158
+    unsigned short triCount;  // 158  src: GUESS (low)
     unsigned char _pad_15A[0x6];
 };
 static_assert(sizeof(Struct_141019c00_geom) == 0x160, "Struct_141019c00_geom layout");
@@ -100,7 +100,7 @@ struct Struct_141019c00_pick {
     unsigned char _pad_30[0x2];
     unsigned short unk32;  // 32
     unsigned char _pad_34[0x4];
-    unsigned int unk38;  // 38
+    unsigned int size;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0xD];
     unsigned char unk49;  // 49
     unsigned char _pad_4A[0x6];
@@ -111,8 +111,8 @@ static_assert(sizeof(Struct_141019c00_pick) == 0x50, "Struct_141019c00_pick layo
 namespace {
 // Struct_141019c00_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141019c00_pair {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long verts;           // 00  src: GUESS (low)
+    unsigned long long tris;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141019c00_pair) == 0x10, "Struct_141019c00_pair layout");
 }
@@ -238,10 +238,10 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         pair = (Struct_141019c00_pair*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);
-        verts = data->unk20;
-        pair->unk00 = (uint64_t)verts;
+        verts = data->verts;
+        pair->verts = (uint64_t)verts;
         tris = (uint16_t*)data->unk28;
-        pair->unk08 = (uint64_t)tris;
+        pair->tris = (uint64_t)tris;
         norms = normOff ? (char*)&((Struct_NiGeometryData_normal_el_2*)verts)[(uint64_t)normOff] : nullptr;
         stride = (uint32_t)(geom->unk148 << 2) >> 2;
     } else {
@@ -260,7 +260,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
         goto cleanup;
 
     {
-        const uint32_t triCount = geom->unk158;
+        const uint32_t triCount = geom->triCount;
         NiPoint3 triFirst = {0.0f, 0.0f, 0.0f};
         NiPoint3 triSecond = {0.0f, 0.0f, 0.0f};
         NiPoint3 triThird = {0.0f, 0.0f, 0.0f};
@@ -294,7 +294,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
 
             hit = true;
             PickRecord* rec;
-            const uint32_t size = pick->unk38;
+            const uint32_t size = pick->size;
             if (size < pick->unk32) {
                 rec = ((PickRecord**)pick->unk28)[size];
                 NiRefObject* old = (NiRefObject*)rec->geom;
@@ -312,7 +312,7 @@ extern "C" bool sub_141019c00(const float* origin, const float* dir, Struct_1410
                 Opaque_141019c00_slot* slot = (Opaque_141019c00_slot*)fresh;
                 NiTArray_SetSize_230c0((char*)&pick->unk20, pick->unk32, (void**)&slot);
             }
-            ++pick->unk38;
+            ++pick->size;
 
             if (pick->unk0C == 1) {
                 const float s = geom->unkAC;

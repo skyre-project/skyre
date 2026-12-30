@@ -22,7 +22,7 @@ namespace {
 // Struct_1416049c0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416049c0_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* cbA;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416049c0_a3) == 0x40, "Struct_1416049c0_a3 layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_1416049c0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1416049c0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* listEnd;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1416049c0_list) == 0x18, "Struct_1416049c0_list layout");
@@ -123,7 +123,7 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     dialogSlot = (UI_DialogYesNo*)resultA;
     statusA = 0;
     {
-        char* srcA = (char*)sourceA->unk38;  // src: GUESS (low)
+        char* srcA = (char*)sourceA->cbA;  // src: GUESS (low)
         if (srcA)
             statusA = (*(long long (**)(void*, void*))(*(char**)srcA + 0))(srcA, resultA);
     }
@@ -137,13 +137,13 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
     dialogSlot = dialog;
     {
         Struct_1416049c0_list* list = (Struct_1416049c0_list*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-        char* listEnd = (char*)list->unk08;  // src: GUESS (medium)
+        char* listEnd = (char*)list->listEnd;  // src: GUESS (medium)
         if ((char*)list->unk10 == listEnd) {
             std_vector_EmplaceReallocate_2f9c0(list, listEnd, &dialogSlot);
             ret = 0;
         } else {
             *(char**)listEnd = (char*)dialog;
-            *(long long*)&list->unk08 += 8;
+            *(long long*)&list->listEnd += 8;
         }
     }
     {
@@ -155,11 +155,11 @@ long long Options::CreateYesNoDialog(long long labelText /* src: GUESS (medium) 
         }
     }
     {
-        char* cbA = (char*)sourceA->unk38;  // src: GUESS (low)
+        char* cbA = (char*)sourceA->cbA;  // src: GUESS (low)
         if (cbA) {
             bool nz = (cbA != (char*)sourceA);
             ret = (*(long long (**)(void*, bool))(*(char**)cbA + 0x20))(cbA, nz);
-            sourceA->unk38 = 0;
+            sourceA->cbA = 0;
         }
     }
     (void)this;

@@ -121,7 +121,7 @@ struct Struct_14091fab0_ingr {
     unsigned char _pad_60[0x8];
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0xCC];
-    unsigned short unk138;  // 138
+    unsigned short knownFlags;  // 138  src: GUESS (low)
     unsigned char _pad_13A[0x6];
 };
 static_assert(sizeof(Struct_14091fab0_ingr) == 0x140, "Struct_14091fab0_ingr layout");
@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_14091fab0_DAT_1420ad548) == 0x10, "Struct_14091fab0_
 namespace {
 // Struct_14091fab0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fab0_table {
-    char* unk00;  // 00
+    char* nodes;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -160,7 +160,7 @@ namespace {
 // Struct_14091fab0_effItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fab0_effItem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* mgef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091fab0_effItem) == 0x18, "Struct_14091fab0_effItem layout");
 }
@@ -168,7 +168,7 @@ static_assert(sizeof(Struct_14091fab0_effItem) == 0x18, "Struct_14091fab0_effIte
 namespace {
 // Struct_14091fab0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14091fab0_entry {
-    Struct_14091fab0_ingr* unk00;  // 00
+    Struct_14091fab0_ingr* ingr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091fab0_entry) == 0x8, "Struct_14091fab0_entry layout");
 }
@@ -459,13 +459,13 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
 
         Struct_14091fab0_entry* entry = (Struct_14091fab0_entry*)*(void***)&((Struct_14091fab0_data_el*)this->ingredientEntries.data)[*selBegin].unk00;
         char outHandle[4];
-        g_pPlayer->RemoveItem((unsigned int*)outHandle, (TESForm*)(entry->unk00), 1, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
+        g_pPlayer->RemoveItem((unsigned int*)outHandle, (TESForm*)(entry->ingr), 1, 0, (long long)nullptr, (long long)nullptr, (long long)nullptr, (long long)nullptr);
 
-        Struct_14091fab0_ingr* ingr = entry->unk00;
+        Struct_14091fab0_ingr* ingr = entry->ingr;
         uint32_t learnedIdx = Setting_iIngredientUseEffectThreshold_Init_4efd0((void**)ingr, ((Struct_14091fab0_DAT_142076690*)Setting_iIngredientAlchemyUses)->unk08);
         if (learnedIdx != 0xFFFFFFFF) {
             Struct_14091fab0_effItem* effItem = (Struct_14091fab0_effItem*)((char**)ingr->unk58)[learnedIdx];
-            TESForm* mgef = (TESForm*)effItem->unk10;
+            TESForm* mgef = (TESForm*)effItem->mgef;
             const char* fmt = ((Struct_14091fab0_DAT_1420ad548*)Setting_sDiscoveredIngredientEffectEating)->unk08;
             const char* ingrName = TESForm_GetFullName(ingr);
             const char* mgefName = mgef->GetFullName();
@@ -497,7 +497,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         uint32_t curBuckets = numBuckets;
         if (numBuckets) {
             do {
-                char* nodes = table->unk00;
+                char* nodes = table->nodes;
                 curBuckets = numBuckets;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[i].unk08 != 0xFFFFFFFF) {
                     uint32_t nodeIdx = i;
@@ -508,13 +508,13 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                             Struct_14091fab0_ingr* ingr;
                             if (ingrListIdx < this->ingredientEntries.size) {
                                 Struct_14091fab0_entry* ptr = (Struct_14091fab0_entry*)*(void***)&((Struct_14091fab0_data_el*)this->ingredientEntries.data)[ingrListIdx].unk00;
-                                ingr = ptr->unk00;
+                                ingr = ptr->ingr;
                             } else {
                                 ingr = nullptr;
                             }
                             uint32_t effIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->unk04;
                             if (ingr) {
-                                uint16_t knownFlags = ingr->unk138;
+                                uint16_t knownFlags = ingr->knownFlags;
                                 if (!((knownFlags >> (effIdx & 31)) & 1)) {
                                     IngredientItem_SetIngredientEffectLearned(ingr, effIdx);
                                     if (!anyDiscovered) {
@@ -533,7 +533,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                         effPtr = (Struct_14091fab0_effItem*)((char**)ingr->unk58)[effIdx];
                                     }
                                     const char* colorFmt = this->newRecipeFormatString.data;
-                                    const char* effName = TESForm_GetFullName(effPtr->unk10);
+                                    const char* effName = TESForm_GetFullName(effPtr->mgef);
                                     crt_sprintf_s_18990(bufEff, 0x400, colorFmt, 0xFFFFFF, effName);
 
                                     colorFmt = this->newRecipeFormatString.data;
@@ -545,7 +545,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                     anyDiscovered = true;
                                 }
                             }
-                            nodes = table->unk00;
+                            nodes = table->nodes;
                             nodeIdx = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->unk08;
                             curBuckets = table->unk10;
                         } while (nodeIdx < curBuckets);
@@ -570,7 +570,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
         uint32_t bucketIdx = 0;
         if (table->unk10) {
             do {
-                char* nodes = table->unk00;
+                char* nodes = table->nodes;
                 if (*(uint32_t*)&((Struct_14091fab0_nodes_el*)nodes)[bucketIdx].unk08 != 0xFFFFFFFF) {
                     uint32_t curNode = bucketIdx;
                     while (curNode != 0xFFFFFFFF) {
@@ -593,7 +593,7 @@ void CraftingSubMenus__AlchemyMenu::CraftItem() {
                                 dataPtr[newSlot] = ingrIdx;
                             }
                         }
-                        nodes = table->unk00;
+                        nodes = table->nodes;
                         curNode = ((Struct_14091fab0_nodes*)(&((unsigned int*)nodes)[off]))->unk08;
                     }
                 }

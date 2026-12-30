@@ -11,7 +11,7 @@ namespace {
 struct Struct_1409bb380_elements {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long nullValue;                    // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1409bb380_elements) == 0x20, "Struct_1409bb380_elements layout");
@@ -42,9 +42,9 @@ extern "C" void sub_1409bb380(Struct_1409bb380_self* self) noexcept {
             do {
                 count = count - 1;
                 // destroy only elements whose payload is still live
-                if (elements->unk10 != 0) {
+                if (elements->nullValue != 0) {
                     EmptyFunction_bb610(elements, &elements->unk08);
-                    elements->unk10 = nullValue;
+                    elements->nullValue = nullValue;
                 }
                 elements = (Struct_1409bb380_elements*)(&elements->unk18);
             } while (count != 0);

@@ -56,7 +56,7 @@ namespace {
 // Struct_140bd02f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd02f0_v8 {
     unsigned char _pad_0[0x70];
-    Struct_140bd02f0_v9* unk70;  // 70
+    Struct_140bd02f0_v9* overrideNode;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd02f0_v8) == 0x78, "Struct_140bd02f0_v8 layout");
 }
@@ -78,7 +78,7 @@ extern "C" void sub_140bd02f0(BShkbAnimationGraph* self /* src: GUESS (medium) *
             transform = (float*)&entry->unk48;
         } else {
             Struct_140bd02f0_v8* nodeState = (Struct_140bd02f0_v8*)&((Struct_140bd02f0_a1_el*)entry->unk130)[(long long)idx];
-            Struct_140bd02f0_v9* overrideNode = nodeState->unk70;
+            Struct_140bd02f0_v9* overrideNode = nodeState->overrideNode;
             transform = &overrideNode->unk48;
             if (!overrideNode)
                 transform = (float*)nodeState;

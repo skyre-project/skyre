@@ -4,7 +4,7 @@
 namespace {
 // Struct_1403afa10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403afa10_self {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -18,16 +18,16 @@ extern "C" void BSTArrayHeapAllocator_Deallocate(void* arrayHolder);  // 140ce0e
 extern "C" long long sub_1403afa10(Struct_1403afa10_self* self /* src: GUESS (high) */, char flag /* src: GUESS (medium) */) {
     long long result = self->unk10;  // src: GUESS (low)
     if ((unsigned int)result) {
-        void** entries = (void**)self->unk00;  // src: GUESS (medium)
+        void** entries = (void**)self->entries;  // src: GUESS (medium)
         void** entriesEnd = entries + result;  // src: GUESS (medium)
-        if ((void**)self->unk00 != entriesEnd) {
+        if ((void**)self->entries != entriesEnd) {
             do {
                 result = ((long long (*)(void*, unsigned int))operator_delete_sized)(*entries++, 0x10);
             } while (entries != entriesEnd);
         }
     }
     // Release the array buffer only if one was allocated; flag selects the free path.
-    if (self->unk00) {
+    if (self->entries) {
         if (flag)
             result = ((long long (*)(void*))BSTArrayHeapAllocator_Deallocate)(self);
         self->unk10 = 0;

@@ -9,7 +9,7 @@
 namespace {
 // Struct_1412b8530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b8530_a1 {
-    char* unk00;                        // 00
+    char* client;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x74];
@@ -41,7 +41,7 @@ struct Z16 {
 }
 
 extern "C" void sub_1412b8530(Struct_1412b8530_a1* self /* src: GUESS (medium) */) {
-    char* client = self->unk00;
+    char* client = self->client;
     if (client && client[0xa]) {
         char fr[0xba0];
         long long four;

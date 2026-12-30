@@ -10,7 +10,7 @@ namespace {
 // Struct_140254e90_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140254e90_head {
     void* unk00;                        // 00
-    Struct_140254e90_head* unk08;       // 08
+    Struct_140254e90_head* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140254e90_head) == 0x10, "Struct_140254e90_head layout");
 }
@@ -32,8 +32,8 @@ extern "C" void sub_140254e90(Struct_140254e90_self* self /* src: GUESS (medium)
     Opaque_140254e90_lastSlot* lastSlot = 0;  // src: GUESS (medium)
     if (node) {
         do {
-            lastSlot = (Opaque_140254e90_lastSlot*)(&node->unk08);
-            node = node->unk08;
+            lastSlot = (Opaque_140254e90_lastSlot*)(&node->next);
+            node = node->next;
             *(void**)lastSlot = 0;
             Struct_140254e90_head* head = (Struct_140254e90_head*)self->unk08;  // src: GUESS (medium)
             if (head) {

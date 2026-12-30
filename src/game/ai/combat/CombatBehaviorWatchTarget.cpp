@@ -20,7 +20,7 @@ namespace {
 // Struct_1408bb120_subsystem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb120_subsystem {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* param;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb120_subsystem) == 0x28, "Struct_1408bb120_subsystem layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1408bb120_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb120_threadBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408bb120_tlsData* unk6A0;  // 6A0
+    Struct_1408bb120_tlsData* tlsData;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb120_threadBlock) == 0x6A8, "Struct_1408bb120_threadBlock layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1408bb120_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb120_tlsData {
     unsigned char _pad_0[0x158];
-    Struct_1408bb120_subsystem* unk158;  // 158
+    Struct_1408bb120_subsystem* subsystem;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb120_tlsData) == 0x160, "Struct_1408bb120_tlsData layout");
 }
@@ -65,9 +65,9 @@ char* CombatBehaviorWatchTarget::Construct_1408bb120(float offsetX /* src: GUESS
     CombatTrackTargetAimController* obj = (CombatTrackTargetAimController*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x50, 0, 0);  // src: GUESS (medium)
     if (obj) {
         Struct_1408bb120_threadBlock* threadBlock = (Struct_1408bb120_threadBlock*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_1408bb120_tlsData* tlsData = threadBlock->unk6A0;  // src: GUESS (low)
-        Struct_1408bb120_subsystem* subsystem = tlsData->unk158;  // src: GUESS (low)
-        Opaque_1408bb120_param* param = (Opaque_1408bb120_param*)subsystem->unk20;  // src: GUESS (low)
+        Struct_1408bb120_tlsData* tlsData = threadBlock->tlsData;  // src: GUESS (low)
+        Struct_1408bb120_subsystem* subsystem = tlsData->subsystem;  // src: GUESS (low)
+        Opaque_1408bb120_param* param = (Opaque_1408bb120_param*)subsystem->param;  // src: GUESS (low)
         obj = obj->Construct((CombatController*)param, 2, aimScale, forceAim);
     }
     NiRefObject* oldObj = (NiRefObject*)outRef->aimController;  // src: GUESS (medium)

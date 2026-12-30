@@ -30,7 +30,7 @@ namespace {
 struct Struct_140e0a630_obj {
     Struct_140e0a630_unk00* unk00;  // 00
     unsigned char _pad_8[0x1D8];
-    void* unk1E0;  // 1E0
+    void* proc;  // 1E0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e0a630_obj) == 0x1E8, "Struct_140e0a630_obj layout");
 }
@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140e0a630_obj) == 0x1E8, "Struct_140e0a630_obj layou
 namespace {
 // Struct_140e0a630_spans: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a630_spans {
-    void* unk00;                        // 00
+    void* entries;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x10];
     unsigned int unk20;  // 20
@@ -78,11 +78,11 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
     if (spans->unk08 > 0) {
         uint64_t byteOff = 0;  // src: GUESS (medium)
         do {
-            char* entries = (char*)spans->unk00;  // src: GUESS (medium)
+            char* entries = (char*)spans->entries;  // src: GUESS (medium)
             uint64_t spanEnd = *(uint64_t*)(entries + byteOff + 8) + spanStart;  // src: GUESS (medium)
             if ((begin <= spanStart && spanStart < end) || (begin >= spanStart && begin < spanEnd)) {
                 Struct_140e0a630_obj* obj = (Struct_140e0a630_obj*)*(char**)(entries + byteOff);  // src: GUESS (medium)
-                char* proc = (char*)obj->unk1E0;  // src: GUESS (medium)
+                char* proc = (char*)obj->proc;  // src: GUESS (medium)
                 if (!proc) {
                     void* owner = (*(void* (**)(void*))(obj->unk00)->unkA8)(obj);  // src: GUESS (low)
                     void* factory = (*(void* (**)(void*))(*(char**)owner + 0x1E8))(owner);  // src: GUESS (low)
@@ -94,8 +94,8 @@ extern "C" void sub_140e0a630(Struct_140e0a630_spans* spans /* src: GUESS (mediu
                     } else {
                         proc = nullptr;
                     }
-                    obj->unk1E0 = proc;
-                    entries = (char*)spans->unk00;
+                    obj->proc = proc;
+                    entries = (char*)spans->entries;
                 }
                 SpanCmd cmd;  // src: GUESS (medium)
                 cmd.f2c = spans->unk20;

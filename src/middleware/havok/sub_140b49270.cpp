@@ -50,7 +50,7 @@ namespace {
 // Struct_140b49270_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b49270_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -91,12 +91,12 @@ extern "C" void* sub_140b49270(Struct_140b49270_a1* self /* src: GUESS (medium) 
     }
     Struct_140b49270_result* result = (Struct_140b49270_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b49270_result* monitorStream = result;
-    Struct_140b49270_v17* timerCommand = (Struct_140b49270_v17*)result->unk08;
+    Struct_140b49270_v17* timerCommand = (Struct_140b49270_v17*)result->timerCommand;
     if ((unsigned long long)timerCommand < result->unk18) {
         *(const char**)&timerCommand->unk00 = str_Et;
         result = (Struct_140b49270_result*)__rdtsc();
         timerCommand->unk08 = (unsigned int)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return result;
 }

@@ -23,7 +23,7 @@ struct Struct_140ed6f70_block {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int length;                 // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
     void* unk20;                        // 20
 };
@@ -39,7 +39,7 @@ extern "C" unsigned sub_140ed6f70(Struct_140ed6f70_owner* owner /* src: GUESS (m
                                   unsigned align /* src: GUESS (high) requested alignment */) {
     unsigned retval = 0;  // src: GUESS (medium) return value, mapped from read status
     unsigned alignment = align;  // src: GUESS (high) requested alignment, a power of two
-    block->unk18 = len;
+    block->length = len;
     block->unk1C = 0;
     s64 mask = alignment - 1LL;  // src: GUESS (high) alignment mask
     long long off = pos & mask;  // src: GUESS (high) offset of request inside aligned block

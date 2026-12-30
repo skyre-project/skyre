@@ -16,7 +16,7 @@ namespace {
 struct Struct_14107a4e0_self {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -50,7 +50,7 @@ extern "C" void sub_14107a4e0(Struct_14107a4e0_self* self /* src: GUESS (medium)
                     // node was the tail: reset the list bookkeeping
                     self->unk28 = 0;
                     self->unk30 = 0;
-                    self->unk10 = listHead;
+                    self->listHead = listHead;
                     self->unk18 = 0;
                 } else {
                     self->unk30 = next;
@@ -69,7 +69,7 @@ extern "C" void sub_14107a4e0(Struct_14107a4e0_self* self /* src: GUESS (medium)
             if (next == (u64)self->unk18) {
                 self->unk28 = 0;
                 self->unk30 = 0;
-                self->unk10 = listHead;
+                self->listHead = listHead;
                 self->unk18 = 0;
             } else {
                 self->unk30 = nextNode;
@@ -79,7 +79,7 @@ extern "C" void sub_14107a4e0(Struct_14107a4e0_self* self /* src: GUESS (medium)
             next = nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = 0;
     self->unk28 = 0;
     self->unk30 = 0;

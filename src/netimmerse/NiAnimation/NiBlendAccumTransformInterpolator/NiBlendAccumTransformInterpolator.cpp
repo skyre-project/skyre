@@ -97,7 +97,7 @@ struct Struct_140f6b080_entry {
     unsigned char _pad_8[0x4];
     float unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    float unk18;  // 18
+    float entryTime;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140f6b080_entry) == 0x20, "Struct_140f6b080_entry layout");
@@ -157,7 +157,7 @@ struct Struct_140f6b230_srcRec {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char unk0C[0x10];          // 0C
-    unsigned int unk1C;                 // 1C
+    unsigned int accumulatedTransformValueScale;                 // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b230_srcRec) == 0x20, "Struct_140f6b230_srcRec layout");
 }
@@ -170,7 +170,7 @@ struct Struct_140f6b3e0_sampled {
     unsigned int unk08;                 // 08
     float unk0C;                        // 0C
     unsigned char _pad_10[0xC];
-    unsigned int unk1C;  // 1C
+    unsigned int accumulatedTransformValueScale;  // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f6b3e0_sampled) == 0x20, "Struct_140f6b3e0_sampled layout");
 }
@@ -240,7 +240,7 @@ struct TagScope_140f6af70 {
 namespace {
 // Struct_140f6b530_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6b530_entry {
-    float unk00;                        // 00
+    float time;                        // 00  src: GUESS (low)
     unsigned char unk04[0x20];          // 04  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x10];          // 24  src: SHAPE (embedded object: address only)
     unsigned char unk34[0xC];           // 34  src: SHAPE (embedded object: address only)
@@ -448,7 +448,7 @@ char NiBlendAccumTransformInterpolator::Update(float time /* src: GUESS (medium)
             Struct_140f6b080_entry* entry = &((Struct_140f6b080_entry*)this->interpArray)[i];  // src: GUESS (medium)
             if (entry->unk00 && entry->unk0C != 0.0f) {
                 if ((this->flags & 1) != 0)
-                    entryTime = entry->unk18;
+                    entryTime = entry->entryTime;
                 unsigned negmax_bits = 0xFF7FFFFFu;  // src: GUESS (medium) -- bit pattern of -FLT_MAX
                 float negmax = *(float*)&negmax_bits;  // src: GUESS (medium)
                 if (entryTime != negmax)
@@ -524,7 +524,7 @@ unsigned int NiBlendAccumTransformInterpolator::AddInterpInfo_140f6b230(void* ta
                     *(uint32_t*)&this->accumulatedTransformValueTranslate.y = srcRec->unk04;
                     *(uint32_t*)&this->accumulatedTransformValueTranslate.z = srcRec->unk08;
                     _mm_storeu_ps(&this->accumulatedTransformValueRotateW, _mm_loadu_ps((float const*)&srcRec->unk0C));
-                    *(unsigned int*)&this->accumulatedTransformValueScale = srcRec->unk1C;
+                    *(unsigned int*)&this->accumulatedTransformValueScale = srcRec->accumulatedTransformValueScale;
                 }
             }
             Opaque_140f6b230_newSlot* newSlot = (Opaque_140f6b230_newSlot*)((Struct_140f6b230_accumArray_el*)this->accumArray)[oldSlot].unk00;  // src: GUESS (medium) previous slot record, reset
@@ -549,7 +549,7 @@ char* NiBlendAccumTransformInterpolator::RemoveInterpInfo(unsigned char slot /* 
                 *(uint32_t*)&this->accumulatedTransformValueTranslate.y = sampled->unk04;
                 *(uint32_t*)&this->accumulatedTransformValueTranslate.z = sampled->unk08;
                 _mm_storeu_ps(&this->accumulatedTransformValueRotateW, _mm_loadu_ps(&sampled->unk0C));
-                *(unsigned int*)&this->accumulatedTransformValueScale = sampled->unk1C;
+                *(unsigned int*)&this->accumulatedTransformValueScale = sampled->accumulatedTransformValueScale;
             }
         }
     }
@@ -632,8 +632,8 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
         slot = (unsigned char)((char*)this)[0x1b];
         entry = (Struct_140f6b530_entry*)((char*)this->accumArray + 0x68 * slot);
         interp = *(char**)((char*)this->interpArray + 0x20 * slot);
-        if (entry->unk00 != time) {
-            if (time < entry->unk00) {
+        if (entry->time != time) {
+            if (time < entry->time) {
                 if (fl((char*)&entry->unk40) == negMax && fl((char*)&entry->unk34) == negMax && fl((char*)&entry->unk24) == negMax) {
                     (*(void (**)(void*, void*, void*))(*(char**)interp + 0x190))(interp, &endKeyBits, &beginKeyBits);
                     initRec(&recBegin);
@@ -652,7 +652,7 @@ char NiBlendAccumTransformInterpolator::StoreSingleValue(float time /* src: GUES
             }
             (*(void (**)(void*, float, void*, void*))(*(char**)interp + 0x128))(interp, time, interpTarget, &entry->unk04);
         }
-        entry->unk00 = time;
+        entry->time = time;
         if (((char*)this)[0x70])
             goto LABEL_19;
         if (fl((char*)&this->accumulatedTransformValueScale) != negMax) {

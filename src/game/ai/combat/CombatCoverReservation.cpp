@@ -33,7 +33,7 @@ namespace {
 // Struct_140811d10_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140811d10_target {
     unsigned char _pad_0[0x68];
-    int unk68;  // 68
+    int handleId;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x2C];
     float unk98;  // 98
     unsigned char _pad_9C[0x4];
@@ -60,7 +60,7 @@ namespace {
 // Struct_140811ed0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140811ed0_owner {
     unsigned char _pad_0[0x98];
-    float unk98;  // 98
+    float center;  // 98  src: GUESS (low)
     unsigned char _pad_9C[0x4];
 };
 static_assert(sizeof(Struct_140811ed0_owner) == 0xA0, "Struct_140811ed0_owner layout");
@@ -98,8 +98,8 @@ namespace {
 // Struct_140812070_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812070_entry {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float entryMin;                        // 08  src: GUESS (low)
+    float entryMax;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140812070_entry) == 0x10, "Struct_140812070_entry layout");
 }
@@ -107,9 +107,9 @@ namespace {
 // Struct_140812070_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812070_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* entries;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140812070_self) == 0x70, "Struct_140812070_self layout");
@@ -177,7 +177,7 @@ char CombatCoverReservation::ReserveCover(void* target__p) {
     Struct_140811d10_target* target /* src: GUESS (low) */ = (Struct_140811d10_target*)target__p;
     RelGuard g = {0};  // src: GUESS (low) releases the handle on scope exit
     unsigned slot = 0;  // src: GUESS (high)
-    int handleId = target->unk68;  // src: GUESS (medium)
+    int handleId = target->handleId;  // src: GUESS (medium)
     Actor* handleObj = 0;  // src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handleObj);  // src: GUESS (low)
     Actor* obj = handleObj;  // src: GUESS (medium)
@@ -234,12 +234,12 @@ void CombatCoverReservation::ReserveCoverSegment(void* owner__p, unsigned int in
     SpanEntry* entries = arr->data;  // src: GUESS (medium) entries of the table
     float oldMin = entries[index].minVal;  // src: GUESS (medium) previous lower bound
     float oldMax = entries[index].maxVal;  // src: GUESS (medium) previous upper bound
-    float center = owner->unk98;  // src: GUESS (medium) owner's span center
+    float center = owner->center;  // src: GUESS (medium) owner's span center
     entries[index].ptr = owner;
     entries[index].minVal = center - half;
     entries[index].maxVal = center + half;
 
-    float newMax = owner->unk98 + half;  // src: GUESS (medium) new upper bound
+    float newMax = owner->center + half;  // src: GUESS (medium) new upper bound
     if (fabsf(newMax - oldMax) > 0.1f) {
         SpanEntry tail;  // src: GUESS (medium) entry for the space after the span
         tail.ptr = nullptr;
@@ -252,7 +252,7 @@ void CombatCoverReservation::ReserveCoverSegment(void* owner__p, unsigned int in
         }
     }
 
-    float newMin = owner->unk98 - half;  // src: GUESS (medium) new lower bound
+    float newMin = owner->center - half;  // src: GUESS (medium) new lower bound
     if (fabsf(newMin - oldMin) > 0.1f) {
         SpanEntry head;  // src: GUESS (medium) entry for the space before the span
         head.ptr = nullptr;
@@ -270,18 +270,18 @@ void CombatCoverReservation::ReserveCoverSegment(void* owner__p, unsigned int in
 void* CombatCoverReservation::FindClosestFreeSegment(float minLength /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     SKD_FN(140812070);
     Struct_140812070_self* self /* src: GUESS (low) */ = (Struct_140812070_self*)this;
-    unsigned int count = self->unk68;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     Opaque_140812070_bestSlot* bestSlot = 0;  // src: GUESS (medium)
     unsigned int bits = 0x7F7FFFFF;  // FLT_MAX bit pattern as the initial best distance  // src: GUESS (medium)
     float bestDist = *(float*)&bits;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (high)
     if (count) {
-        char* entries = (char*)self->unk58;  // src: GUESS (medium)
+        char* entries = (char*)self->entries;  // src: GUESS (medium)
         do {
             Struct_140812070_entry* entry = (Struct_140812070_entry*)(entries + 0x10 * (unsigned long long)index);  // src: GUESS (medium)
             if (!entry->unk00) {
-                float entryMax = entry->unk0C;  // src: GUESS (medium)
-                float entryMin = entry->unk08;  // src: GUESS (medium)
+                float entryMax = entry->entryMax;  // src: GUESS (medium)
+                float entryMin = entry->entryMin;  // src: GUESS (medium)
                 if ((entryMax - entryMin) >= minLength) {
                     float dist = 0.0f;  // src: GUESS (medium)
                     if (value <= entryMax) {

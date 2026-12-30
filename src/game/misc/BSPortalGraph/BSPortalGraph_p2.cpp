@@ -23,7 +23,7 @@ namespace {
 struct Struct_140fda4e0_list {
     void* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140fda4e0_list) == 0x18, "Struct_140fda4e0_list layout");
@@ -117,7 +117,7 @@ void BSPortalGraph::DetachAlwaysRenderChild(BSFadeNode* item /* src: GUESS (medi
   Struct_140fda4e0_list* list = (Struct_140fda4e0_list*)&this->attachAlwaysRenderQueue;  // src: GUESS (medium) -- second array, searched for item
   unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) -- index of item in list
   u64 scanPos = 0;  // src: GUESS (medium) -- linear scan cursor
-  unsigned count = list->unk10;  // src: GUESS (medium) -- element count
+  unsigned count = list->count;  // src: GUESS (medium) -- element count
   if (count != 0) {
     unsigned hit;  // src: GUESS (low)
     unsigned next;  // src: GUESS (low)

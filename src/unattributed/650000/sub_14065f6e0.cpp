@@ -18,7 +18,7 @@ namespace {
 // Struct_14065f6e0_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065f6e0_blk {
     unsigned char _pad_0[0x770];
-    unsigned int unk770;  // 770
+    unsigned int timeoutTicks;  // 770  src: GUESS (low)
     unsigned char _pad_774[0x4];
 };
 static_assert(sizeof(Struct_14065f6e0_blk) == 0x778, "Struct_14065f6e0_blk layout");
@@ -76,7 +76,7 @@ extern "C" int sub_14065f6e0(const char* lpText /* src: GUESS (high) message bod
     if ((buttonType & 0xFD) != 0) {
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TEB ThreadLocalStoragePointer
         Struct_14065f6e0_blk* blk = (Struct_14065f6e0_blk*)*(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) per-thread block from TLS slot
-        unsigned int timeoutTicks = blk->unk770;  // src: GUESS (low) per-thread field at +0x770
+        unsigned int timeoutTicks = blk->timeoutTicks;  // src: GUESS (low) per-thread field at +0x770
         MessageBoxMenu_Create_625f0((long long)lpText, (long long)(&sub_14065f6d0), 0, timeoutTicks, 0xA,
                                     (long long)extraA, (long long)extraB, (long long)extraC, 0LL);
         g_MessageBoxA_5f6e0_flag = 1;

@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_1405137e0_vtbl) == 0x58, "Struct_1405137e0_vtbl layo
 namespace {
 // Struct_1405137e0_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405137e0_a4 {
-    void* unk00;  // 00
+    void* cacheSlot;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405137e0_a4) == 0x8, "Struct_1405137e0_a4 layout");
 }
@@ -34,8 +34,8 @@ namespace {
 struct Struct_1405137e0_v32 {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    short unk48;                        // 48
-    short unk4A;                        // 4A
+    short gridX;                        // 48  src: GUESS (low)
+    short gridY;                        // 4A  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1405137e0_v32) == 0x50, "Struct_1405137e0_v32 layout");
@@ -300,8 +300,8 @@ extern "C" __int64 __fastcall sub_1405137e0(
                 cacheSlot->unk28 = obj;
                 obj->f20 = 1;
                 Struct_1405137e0_v32* chunkInfo = obj->f0;
-                int gridY = chunkInfo->unk4A;
-                int gridX = chunkInfo->unk48;
+                int gridY = chunkInfo->gridY;
+                int gridX = chunkInfo->gridX;
                 ((BGSTerrainManager*)chunkInfo->unk00)->SetNeedsImmediateUpdate(&gridX, &gridY);
             }
         }
@@ -317,9 +317,9 @@ extern "C" __int64 __fastcall sub_1405137e0(
     }
 
 LABEL_51:
-    char* prevEntry = (char*)entryOut->unk00;
+    char* prevEntry = (char*)entryOut->cacheSlot;
     if ((char*)cacheSlot != prevEntry) {
-        entryOut->unk00 = cacheSlot;
+        entryOut->cacheSlot = cacheSlot;
         BSResource_ReleaseEntryRef_14e00(prevEntry);
     }
 

@@ -21,9 +21,9 @@ namespace {
 // Struct_1414ad650_inner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414ad650_inner {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* innerRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1414ad650_inner) == 0x28, "Struct_1414ad650_inner layout");
@@ -35,7 +35,7 @@ struct Struct_1414ad650_table_owner {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    unsigned long long unk20;  // 20
+    unsigned long long tableBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ad650_table_owner) == 0x28, "Struct_1414ad650_table_owner layout");
 }
@@ -112,7 +112,7 @@ __forceinline bool WriteU32(char* ctx /* src: GUESS (medium) */, unsigned int va
 extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owner* table_owner /* src: GUESS (medium) */, Struct_1414ad650* writer /* src: GUESS (medium) */) {
     uint64_t* entry = nullptr;  // src: GUESS (medium)
     uint64_t entryEnd = 0;  // src: GUESS (medium)
-    uint64_t tableBase = table_owner->unk20;  // src: GUESS (medium)
+    uint64_t tableBase = table_owner->tableBase;  // src: GUESS (medium)
     if (tableBase) {
         entryEnd = tableBase + 0x18ULL * table_owner->unk04;
         bool found = false;
@@ -148,7 +148,7 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
         RefGuard rg;
         volatile long* refHeld = nullptr;  // src: GUESS (medium)
         Struct_1414ad650_inner* inner0 = (Struct_1414ad650_inner*)entry[1];  // src: GUESS (medium)
-        volatile Struct_1414ad650_innerRef* innerRef = (Struct_1414ad650_innerRef*)inner0->unk10;  // src: GUESS (medium)
+        volatile Struct_1414ad650_innerRef* innerRef = (Struct_1414ad650_innerRef*)inner0->innerRef;  // src: GUESS (medium)
 
         bool valueOk = false;  // src: GUESS (low)
         if (innerRef) {
@@ -173,7 +173,7 @@ extern "C" unsigned __int64 __fastcall sub_1414ad650(Struct_1414ad650_table_owne
         writer->unk10 = valueOk;
 
         Struct_1414ad650_inner* inner = (Struct_1414ad650_inner*)entry[1];
-        unsigned int flags = inner->unk20;  // src: GUESS (medium)
+        unsigned int flags = inner->flags;  // src: GUESS (medium)
         bool flagsOk = false;  // src: GUESS (low)
         if ((flags & 3) == 3) {
             bool w = false;  // src: GUESS (low)

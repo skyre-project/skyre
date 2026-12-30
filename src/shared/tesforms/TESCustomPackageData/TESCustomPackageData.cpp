@@ -128,7 +128,7 @@ namespace {
 // Struct_14049f9a0_flagsB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14049f9a0_flagsB {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long flagValue;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14049f9a0_flagsB) == 0x10, "Struct_14049f9a0_flagsB layout");
 }
@@ -667,12 +667,12 @@ void TESCustomPackageData::CreateEscortFollowerPackage(char* sourceRef /* src: G
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsA, 0xFF);
 
     Struct_14049f9a0_flagsB* flagsB = (Struct_14049f9a0_flagsB*)sub_1404508f0(&(*(unsigned long long*)&kPackageDataBoolTypeName));  // src: GUESS (low)
-    uint64_t flagValue = flagsB->unk08;  // src: GUESS (low)
+    uint64_t flagValue = flagsB->flagValue;  // src: GUESS (low)
     if (flagSet)
         flagValue |= 2ULL;
     else
         flagValue &= ~2ULL;
-    flagsB->unk08 = flagValue;
+    flagsB->flagValue = flagValue;
     ((unsigned char (*)(char* a1, void* a2, unsigned char a3))BGSPackageDataList_Add)((char*)procList, flagsB, 0xFF);
 
     Struct_14049f9a0_flagsC* flagsC = (Struct_14049f9a0_flagsC*)sub_1404508f0(&(*(unsigned long long*)&kPackageDataBoolTypeName));  // src: GUESS (low)

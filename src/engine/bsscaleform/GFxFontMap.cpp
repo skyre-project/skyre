@@ -18,9 +18,9 @@ namespace {
 // Struct_140e745b0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e745b0_record {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
+    unsigned int size;                 // 10  src: GUESS (medium)
     unsigned int unk14;                 // 14
 };
 static_assert(sizeof(Struct_140e745b0_record) == 0x18, "Struct_140e745b0_record layout");
@@ -44,10 +44,10 @@ bool GFxFontMap::GetFontMapping(clib::BSTArray<void>* out /* src: GUESS (medium)
             ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, (void*)strBlock);
         if (record) {
             GString_assign_fd1f0(out, record);
-            out->capacity = record->unk08;
+            out->capacity = record->capacity;
             out->pad14 = record->unk14;
             out->pad0C = record->unk0C;
-            out->size = record->unk10;
+            out->size = record->size;
             return true;
         }
     }

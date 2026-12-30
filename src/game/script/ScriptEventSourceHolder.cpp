@@ -215,7 +215,7 @@ struct Struct_1403f5960_refB {
 namespace {
 // Struct_1403f5960_refBIn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f5960_refBIn {
-    void* unk00;  // 00
+    void* refB;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f5960_refBIn) == 0x8, "Struct_1403f5960_refBIn layout");
 }
@@ -414,7 +414,7 @@ void ScriptEventSourceHolder::QueueChangeNotification(int x /* src: GUESS (low) 
     Rec rec;  // src: GUESS (medium)
     rec.refA = *refAIn;
     if (rec.refA != 0) _InterlockedIncrement(&rec.refA->rc);
-    rec.refB = (char*)refBIn->unk00;
+    rec.refB = (char*)refBIn->refB;
     if (rec.refB != 0) _InterlockedIncrement((volatile long*)&((Struct_1403f5960_refB*)rec.refB)->unk28[0]);
     rec.x = x;
     rec.y = y;

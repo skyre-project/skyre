@@ -6,7 +6,7 @@ namespace {
 // Struct_1402e5590_form: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e5590_form {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
     void* unk40;  // 40
 };
@@ -17,7 +17,7 @@ extern "C" int TESForm_GetEditorIDLength(void* p);  // 1402f9fe0
 extern "C" bool sub_1402e5590(Struct_1402e5590_form* form /* src: GUESS (medium) */) {
     if (!form)
         return false;
-    unsigned flags = form->unk10;  // src: GUESS (medium) flags at +0x10
+    unsigned flags = form->flags;  // src: GUESS (medium) flags at +0x10
     if (((flags >> 5) & 1) || (flags & 0x4020))
         return false;
     TESObject* formData = (TESObject*)form->unk40;  // src: GUESS (low) pointer at +0x40 with vtable

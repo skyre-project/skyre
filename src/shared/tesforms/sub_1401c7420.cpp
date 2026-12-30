@@ -19,7 +19,7 @@ namespace {
 // Struct_1401c7420_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c7420_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401c7420_node) == 0x10, "Struct_1401c7420_node layout");
 }
@@ -69,7 +69,7 @@ extern "C" unsigned long long* sub_1401c7420(const char* path /* src: GUESS (med
                 if (entry) goto LABEL_12;
                 break;
             }
-            node = (Struct_1401c7420_node*)node->unk08;
+            node = (Struct_1401c7420_node*)node->next;
         } while (node);
     }
     // Lazily initialise the allocator once before creating a new entry.

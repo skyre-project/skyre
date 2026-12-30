@@ -12,7 +12,7 @@ namespace {
 // Struct_140f8a7b0_src: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f8a7b0_src {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;                 // 10
+    unsigned int type;                 // 10  src: GUESS (medium)
     unsigned int unk14;                 // 14
 };
 static_assert(sizeof(Struct_140f8a7b0_src) == 0x18, "Struct_140f8a7b0_src layout");
@@ -75,7 +75,7 @@ long long BSAnimNote::CopyMembers(BSAnimNote* pDest /* name src: FO4_PDB */, NiC
     SKD_FN(140f8a7b0);
     Struct_140f8a7b0_src* src /* src: GUESS (low) */ = (Struct_140f8a7b0_src*)this;
     NiCloningProcess_AddCloneMapping(src, pDest, arCloneData);
-    pDest->type = src->unk10;
+    pDest->type = src->type;
     unsigned int value = src->unk14;  // src: GUESS (medium)
     *(unsigned int*)&pDest->time = value;
     return value;  // src: GUESS (low)

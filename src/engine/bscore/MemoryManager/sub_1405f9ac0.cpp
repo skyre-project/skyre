@@ -54,7 +54,7 @@ struct Struct_1405f9ac0_requestData {
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultStr;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9ac0_requestData) == 0x28, "Struct_1405f9ac0_requestData layout");
 }
@@ -84,8 +84,8 @@ extern "C" void sub_1405f9ac0(Struct_1405f9ac0_self* self /* src: GUESS (high) *
     Struct_1405f9ac0_outBase* outBase = (Struct_1405f9ac0_outBase*)pairOut.a;  // src: GUESS (medium)
     outBase->unk20 = requestData->unk18;
     outBase->unk24 = requestData->unk1C;
-    if (requestData->unk20)
-        defaultStr = (char*)requestData->unk20;
+    if (requestData->defaultStr)
+        defaultStr = (char*)requestData->defaultStr;
     BSString_Set_0d710(&outBase->unk28, defaultStr, 0);
     Pair pairCopy;  // src: GUESS (medium)
     pairCopy.a = 0;

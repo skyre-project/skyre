@@ -229,7 +229,7 @@ namespace {
 // Struct_14154ddd0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154ddd0_entry {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* light;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x12];
     unsigned char unk62;  // 62
     unsigned char _pad_63[0x5];
@@ -241,7 +241,7 @@ namespace {
 // Struct_14154ddd0_psBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14154ddd0_psBuf {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pData;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14154ddd0_psBuf) == 0x10, "Struct_14154ddd0_psBuf layout");
 }
@@ -350,25 +350,25 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     if (vsBuf->unk00) {
         Mapped mp;  // rbp-0x70
         ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)vsBuf->unk00, 0, 4, 0, &mp);
-        vsBuf->unk08 = mp.pData;
+        vsBuf->pData = mp.pData;
     }
     Struct_14154ddd0_psBuf* psBuf = (Struct_14154ddd0_psBuf*)&psHolder->perGeometryBuffer;  // rbx / rsp+0x40
     if (psBuf->unk00) {
         Mapped mp;  // rbp-0x60
         ((MapFn)(*(void***)ctx())[0x70 / 8])(ctx(), (char*)psBuf->unk00, 0, 4, 0, &mp);
-        psBuf->unk08 = mp.pData;
+        psBuf->pData = mp.pData;
     }
 
     Mat cameraMatrix, mm10, mb0, mf0;
     NiTransform_ToCameraRelativeMatrix(cameraMatrix.m, xf);
     {
-        float* dst = (float*)vsBuf->unk08 + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk50;
+        float* dst = (float*)vsBuf->pData + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk50;
         NiTransform_ToCameraRelativeMatrix(mm10.m, xf);
         const void* proj = *(char*)g_ToggleWaterJittering_Execute_flag ? (const void*)g_BSGraphics_UpdatePerFrameConstants_vector_4 : (const void*)g_BSWaterShader_SetupGeometry_vector;
         D3DXMatrixMultiplyTranspose(dst, mm10.m, proj);
     }
     {
-        float* dst = (float*)vsBuf->unk08 + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk51;
+        float* dst = (float*)vsBuf->pData + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk51;
         NiTransform_ToCameraRelativeMatrix(mb0.m, xf);
         D3DXMatrixTranspose_a9c78(dst, mb0.m);
     }
@@ -379,7 +379,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->x;
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->y = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->y;
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->z = ((clib::NiPoint3*)g_BSGraphics_State_UpdateCameraState_float)->z;
-        float* dst = (float*)vsBuf->unk08 + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk52;
+        float* dst = (float*)vsBuf->pData + (unsigned long long)((BSShaderProgramData*)(*(char**)BSGraphics_pDefaultContext))->unk52;
         NiTransform_ToCameraRelativeMatrix(mf0.m, xf);
         D3DXMatrixTranspose_a9c78(dst, mf0.m);
         ((clib::NiPoint3*)g_BSGraphics_UpdateCameraState_float)->x = savedX;
@@ -402,7 +402,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
 
     {
         unsigned idx = vsHolder->unk54;
-        float* d = (float*)vsBuf->unk08;
+        float* d = (float*)vsBuf->pData;
         unsigned gf = geom->waterFlags;
         if (gf & 0x100) {
             *(unsigned*)(d + (unsigned long long)idx) = 0x3f800000;
@@ -436,7 +436,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     }
 
     if (nLights) {
-        char* d = (char*)psBuf->unk08;
+        char* d = (char*)psBuf->pData;
         char* ps = (char*)psHolder;
         char* posOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->unk51];
         char* colOut = (char*)&((Struct_BSPixelShaderState_unk38_el*)d)[(unsigned long long)((Struct_14154ddd0_ps*)ps)->unk52];
@@ -446,7 +446,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
         do {
             unsigned j = i + 1;
             Struct_14154ddd0_entry* entry = (Struct_14154ddd0_entry*)BSRenderPass_QLights((char*)pass)[j];
-            Struct_14154ddd0_light* light = (Struct_14154ddd0_light*)(entry->unk48);
+            Struct_14154ddd0_light* light = (Struct_14154ddd0_light*)(entry->light);
             unsigned long long o = (unsigned long long)i * 16;
             if (entry->unk62 && light) {
                 float x = light->unkA0;
@@ -478,7 +478,7 @@ void BSWaterShader::SetupGeometry(char* passArg) {
     unsigned vp = flags & 0x200;  // rbp+0x1f8
     if (vp) {
         u64 idx = vsHolder->unk5B;
-        float* d = (float*)vsBuf->unk08;
+        float* d = (float*)vsBuf->pData;
         if (flags & 0x40) {
             d[idx] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk00;
             d[idx + 1] = ((Struct_14154ddd0_DAT_1434364b0*)g_TESWaterSystem_UpdateWaterDisplacementGeometry_float_6)->unk04;

@@ -23,7 +23,7 @@ namespace {
 struct Struct_14098f910_arr2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14098f910_arr2) == 0x18, "Struct_14098f910_arr2 layout");
@@ -149,7 +149,7 @@ extern "C" void sub_14098f910(UISaveLoadManager* self /* src: GUESS (medium) */,
         if (arr->unk10 != 0) {
             Struct_14098f910_arr2* arr2 = (Struct_14098f910_arr2*)BGSSaveLoadManager_GetSaveFileList(pSaveLoadManager);
             void** data = (void**)arr2->unk00;
-            unsigned int count = arr2->unk10;
+            unsigned int count = arr2->count;
             void** elem = (void**)data[count - 1];
             if (elem) {
                 SaveEntryTemp temp;

@@ -7,7 +7,7 @@ namespace {
 // Struct_141093bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141093bf0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short wordValue;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_141093bf0_self) == 0x10, "Struct_141093bf0_self layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_141093bf0_self) == 0x10, "Struct_141093bf0_self layo
 extern "C" unsigned long DAT_14325a844;
 extern "C" long long sub_141093bf0(Struct_141093bf0_self* self /* src: GUESS (medium) */, unsigned int index /* src: GUESS (low) */) {
     try {
-        unsigned int wordValue = self->unk08;  // src: GUESS (medium) word at +8
+        unsigned int wordValue = self->wordValue;  // src: GUESS (medium) word at +8
         char* ctx = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) per-thread context at TLS +0x58
         if ((unsigned short)wordValue != 0xFFFF)
             index = wordValue;

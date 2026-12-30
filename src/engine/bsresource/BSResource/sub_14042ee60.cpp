@@ -15,7 +15,7 @@ namespace {
 struct Struct_14042ee60_spinLock {
     long unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* slotTail;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042ee60_spinLock) == 0x18, "Struct_14042ee60_spinLock layout");
 }
@@ -29,9 +29,9 @@ extern "C" void sub_14042ee60(char* base /* src: GUESS (medium) */, char* entry 
             Sleep(0);
         }
         _mm_mfence();
-        Struct_14042ee60_slotTail* slotTail = (Struct_14042ee60_slotTail*)spinLock->unk10;  // src: GUESS (medium)
+        Struct_14042ee60_slotTail* slotTail = (Struct_14042ee60_slotTail*)spinLock->slotTail;  // src: GUESS (medium)
         slotTail->unk00 = entry;
-        spinLock->unk10 = entry + 0x18;
+        spinLock->slotTail = entry + 0x18;
         spinLock->unk00 = 0;
         _mm_mfence();
     }

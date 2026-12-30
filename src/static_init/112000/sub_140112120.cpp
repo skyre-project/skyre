@@ -9,7 +9,7 @@ struct Struct_140112120_a1 {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140112120_a1) == 0x20, "Struct_140112120_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void operator_delete_sized();  // 1415a743c
 extern "C" __declspec(dllimport) void _invalid_parameter_noinfo_noreturn(void);
 
 extern "C" void sub_140112120(Struct_140112120_a1* textBuffer /* src: GUESS (medium) */) {
-    uint64_t cap = textBuffer->unk18;
+    uint64_t cap = textBuffer->capacity;
     if (cap >= 0x10) {
         char* p = textBuffer->unk00;
         if (cap + 1 >= 0x1000) {
@@ -30,6 +30,6 @@ extern "C" void sub_140112120(Struct_140112120_a1* textBuffer /* src: GUESS (med
         ((void (*)(void*))operator_delete_sized)(p);
     }
     textBuffer->unk10 = 0;
-    textBuffer->unk18 = 0xf;
+    textBuffer->capacity = 0xf;
     *(char*)textBuffer = 0;
 }

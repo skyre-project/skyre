@@ -22,7 +22,7 @@ struct Struct_140931fe0_self {
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x18];          // 28
-    unsigned int unk40;                 // 40
+    unsigned int retval;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140931fe0_self) == 0x48, "Struct_140931fe0_self layout");
@@ -33,18 +33,18 @@ extern "C" HUDData* UIMessageQueue_CreateAndAddHUDMessage(const void* p);  // 14
 extern "C" long long BSTArray_AppendPointer_2e490(void* p, void* q);  // 14062e490: BSTArray::AppendPointer
 
 extern "C" long long sub_140931fe0(Struct_140931fe0_self* self /* src: GUESS (medium) */, char doPreStep /* src: GUESS (medium) */) {
-    long long retval = self->unk40;  // src: GUESS (medium)
+    long long retval = self->retval;  // src: GUESS (medium)
     if ((unsigned int)retval < self->unk20) {
         if (doPreStep) {
             // Pre-step: fetch a handle and post it before the slot is cleared.
             void* handle = InputEvent_QUserEvent_7eed0();  // src: GUESS (medium)
             UIMessageQueue_CreateAndAddHUDMessage(handle);
-            retval = self->unk40;
+            retval = self->retval;
         }
         Struct_140931fe0_entry* entry = (Struct_140931fe0_entry*)(self->unk10 + 0x20LL * (unsigned int)retval);  // src: GUESS (medium)
         if (!entry->unk18)
             retval = BSTArray_AppendPointer_2e490(&self->unk28, entry);  // src: GUESS (low)
-        self->unk40 = 0xFFFFFFFFu;
+        self->retval = 0xFFFFFFFFu;
     }
     return retval;  // src: GUESS (low)
 }

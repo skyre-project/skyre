@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140b27cd0_unk50) == 0x40, "Struct_140b27cd0_unk50 la
 namespace {
 // Struct_140b27cd0_slots: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b27cd0_slots {
-    void* unk00;  // 00
+    void* retVal;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b27cd0_slots) == 0x8, "Struct_140b27cd0_slots layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_140b27cd0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b27cd0_block {
     unsigned char _pad_0[0x50];
-    Struct_140b27cd0_unk50* unk50;      // 50
-    int unk58;                          // 58
+    Struct_140b27cd0_unk50* records;      // 50  src: GUESS (low)
+    int count;                          // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_140b27cd0_block) == 0x60, "Struct_140b27cd0_block layout");
@@ -60,34 +60,34 @@ __int64 hkbHandIkControlsModifierUtils::modifyInternal(void* block__p, void* slo
     SKD_FN(140b27cd0);
     Struct_140b27cd0_block* block /* src: GUESS (low) */ = (Struct_140b27cd0_block*)block__p;
     Struct_140b27cd0_slots* slots /* src: GUESS (low) */ = (Struct_140b27cd0_slots*)slots__p;
-    long long count = block->unk58;  // src: GUESS (medium)
+    long long count = block->count;  // src: GUESS (medium)
     __int64 retVal = 0;  // src: GUESS (medium)
     if (count > 0) {
         long long offset = 0;  // src: GUESS (medium)
         do {
             // each record is 0x70 bytes; the loop advances by one record per pass
-            char* records = (char*)block->unk50;  // src: GUESS (medium)
+            char* records = (char*)block->records;  // src: GUESS (medium)
             unsigned int index = *(unsigned int*)(offset + records + 0x60);  // src: GUESS (medium)
             retVal = index;
             int slotA = (int)index + 0xD;  // src: GUESS (medium)
             int slotB = (int)index + 0x11;  // src: GUESS (medium)
             if (*(offset + records + 0x64)) {
-                Struct_140b27cd0_dstA* dstB = (Struct_140b27cd0_dstA*)((char*)slots->unk00 + *(short*)((char*)slots->unk00 + 16LL * slotB + 0x14));  // src: GUESS (medium)
-                Struct_140b27cd0_dstA* dstA = (Struct_140b27cd0_dstA*)((char*)slots->unk00 + *(short*)((char*)slots->unk00 + 16LL * slotA + 0x14));  // src: GUESS (medium)
+                Struct_140b27cd0_dstA* dstB = (Struct_140b27cd0_dstA*)((char*)slots->retVal + *(short*)((char*)slots->retVal + 16LL * slotB + 0x14));  // src: GUESS (medium)
+                Struct_140b27cd0_dstA* dstA = (Struct_140b27cd0_dstA*)((char*)slots->retVal + *(short*)((char*)slots->retVal + 16LL * slotA + 0x14));  // src: GUESS (medium)
                 copy_rec((char*)dstB, offset + records);
-                char* records2 = (char*)block->unk50;  // src: GUESS (medium)
+                char* records2 = (char*)block->records;  // src: GUESS (medium)
                 copy_rec((char*)dstA, offset + records2);
                 // zero the pair when the header float is 0, otherwise set 1.0f in the w slot
-                if (*(float*)(offset + (char*)(block->unk50)->unk38) == 0.0f) {
+                if (*(float*)(offset + (char*)(block->records)->unk38) == 0.0f) {
                     _mm_storeu_ps((float*)dstB, _mm_setzero_ps());
                     _mm_storeu_ps((float*)dstA, _mm_setzero_ps());
                 } else {
                     dstB->unk0C = 0x3F800000;
                     dstA->unk0C = 0x3F800000;
                 }
-                *(unsigned int*)((char*)slots->unk00 + 16LL * slotA + 0x18) = 0x3F800000;
-                retVal = (__int64)slots->unk00;
-                *(unsigned int*)((char*)slots->unk00 + 16LL * slotB + 0x18) = 0x3F800000;
+                *(unsigned int*)((char*)slots->retVal + 16LL * slotA + 0x18) = 0x3F800000;
+                retVal = (__int64)slots->retVal;
+                *(unsigned int*)((char*)slots->retVal + 16LL * slotB + 0x18) = 0x3F800000;
             }
             offset += 0x70;
             --count;

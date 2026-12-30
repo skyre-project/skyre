@@ -19,7 +19,7 @@ namespace {
 // Struct_141555140_srv: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555140_srv {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141555140_srv) == 0x18, "Struct_141555140_srv layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_141555140_texObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555140_texObj {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* srv;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141555140_texObj) == 0x50, "Struct_141555140_texObj layout");
 }
@@ -36,11 +36,11 @@ static_assert(sizeof(Struct_141555140_texObj) == 0x50, "Struct_141555140_texObj 
 namespace {
 // Struct_141555140_bindingRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141555140_bindingRec {
-    void* unk00;                        // 00
-    int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* texObj;                        // 00  src: GUESS (low)
+    int rtIndex;                          // 08  src: GUESS (low)
+    int dsIndex;                          // 0C  src: GUESS (low)
+    int filter;                          // 10  src: GUESS (low)
+    int addressMode;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141555140_bindingRec) == 0x18, "Struct_141555140_bindingRec layout");
 }
@@ -56,8 +56,8 @@ extern "C" char DAT_143333fe0[];
 
 extern "C" void sub_141555140(Struct_141555140_bindingRec* bindingRec /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */) {
     unsigned int dirtyBit = 1u << (slot & 31);  // src: GUESS (high)
-    int addressMode = bindingRec->unk14;  // src: GUESS (medium)
-    int filter = bindingRec->unk10;  // src: GUESS (medium)
+    int addressMode = bindingRec->addressMode;  // src: GUESS (medium)
+    int filter = bindingRec->filter;  // src: GUESS (medium)
     if (g_BSGraphics_Renderer_Init_07b70_int_5[slot] != addressMode) {
         g_BSGraphics_Renderer_Init_07b70_int_5[slot] = addressMode;
         g_BSGraphics_Renderer_Init_07b70_int |= dirtyBit;
@@ -67,11 +67,11 @@ extern "C" void sub_141555140(Struct_141555140_bindingRec* bindingRec /* src: GU
         g_BSGraphics_Renderer_Init_07b70_int |= dirtyBit;
     }
     Struct_141555140_srv* srv;  // src: GUESS (medium)
-    long long rtIndex = bindingRec->unk08;  // src: GUESS (medium)
+    long long rtIndex = bindingRec->rtIndex;  // src: GUESS (medium)
     if (rtIndex >= 0) {
         srv = (Struct_141555140_srv*)((Struct_141555140_g_BSBloodSplatterShader_SetupTechnique_data_el*)g_BSBloodSplatterShader_SetupTechnique_data)[rtIndex].unk00;
     } else {
-        long long dsIndex = bindingRec->unk0C;  // src: GUESS (medium)
+        long long dsIndex = bindingRec->dsIndex;  // src: GUESS (medium)
         if (dsIndex >= 0) {
             srv = (Struct_141555140_srv*)(dsIndex == -1 ? nullptr : ((Struct_141555140_DAT_143333fe0_el*)g_BSImagespaceShader_SetStateAndRender_data)[dsIndex].unk00);
             if (g_BSGraphics_Renderer_Init_07b70_ptr[slot] == srv)
@@ -82,11 +82,11 @@ extern "C" void sub_141555140(Struct_141555140_bindingRec* bindingRec /* src: GU
             g_BSGraphics_Renderer_Init_07b70_index |= dirtyBit;
             return;
         }
-        Struct_141555140_texObj* texObj = (Struct_141555140_texObj*)bindingRec->unk00;  // src: GUESS (medium)
+        Struct_141555140_texObj* texObj = (Struct_141555140_texObj*)bindingRec->texObj;  // src: GUESS (medium)
         if (texObj) {
-            srv = (Struct_141555140_srv*)texObj->unk48;
+            srv = (Struct_141555140_srv*)texObj->srv;
             if (srv)
-                srv = (Struct_141555140_srv*)srv->unk10;
+                srv = (Struct_141555140_srv*)srv->next;
         } else {
             if (!g_BSGraphics_Renderer_Init_07b70_ptr[slot])
                 return;

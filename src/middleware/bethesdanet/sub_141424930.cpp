@@ -29,7 +29,7 @@ namespace {
 // Struct_141424930_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141424930_obj {
     unsigned char _pad_0[0x90];
-    unsigned long long unk90;  // 90
+    unsigned long long resultCode;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141424930_obj) == 0x98, "Struct_141424930_obj layout");
 }
@@ -127,7 +127,7 @@ extern "C" void** sub_141424930(Struct_141424930_a1* self /* src: GUESS (medium)
             }
         }
         Struct_141424930_obj* obj = (Struct_141424930_obj*)self->unk23028;
-        obj->unk90 = resultCode;
+        obj->resultCode = resultCode;
         Struct_141424930_v12* unk23028 = (Struct_141424930_v12*)self->unk23028;
         bnet_OwnedPointer_assign_246a0((long long*)&unk23028->unk80, &uniquePair.ptr);
         unk23028->unk4C8 = 1;

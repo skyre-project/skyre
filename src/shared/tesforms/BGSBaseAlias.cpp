@@ -42,7 +42,7 @@ namespace {
 struct Struct_1402fb870_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fb870_entry) == 0x18, "Struct_1402fb870_entry layout");
 }
@@ -83,7 +83,7 @@ long long BGSBaseAlias::sub_1402fb870() {
     BSCRC32_CRC_8Bytes(&keyHash, key);
     if (g_BGSRefAlias_ptr_6) {
         Struct_1402fb870_entry* entry = (Struct_1402fb870_entry*)(g_BGSRefAlias_ptr_6 + (unsigned long long)((g_BGSRefAlias_int_6 - 1u) & keyHash) * 0x18);  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             char* endOfChain = PTR_DAT_14209a4b0;  // src: GUESS (low) end-of-chain marker
             bool found = false;
             do {
@@ -91,7 +91,7 @@ long long BGSBaseAlias::sub_1402fb870() {
                     result = entry->unk08;
                     found = true;
                 } else {
-                    entry = (Struct_1402fb870_entry*)entry->unk10;
+                    entry = (Struct_1402fb870_entry*)entry->next;
                 }
             } while (!found && (char*)entry != endOfChain);
         }

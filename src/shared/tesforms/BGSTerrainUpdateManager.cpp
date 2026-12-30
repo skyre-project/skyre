@@ -44,10 +44,10 @@ namespace {
 // Struct_14051b6d0_task: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14051b6d0_task {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* terrainNode;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* ref;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14051b6d0_task) == 0x20, "Struct_14051b6d0_task layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_14051b6d0_pending: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051b6d0_pending {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pendingTarget;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -327,7 +327,7 @@ namespace {
 // Struct_14051c0d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051c0d0_entry {
     Struct_14051c0d0_unk00* unk00;      // 00
-    void* unk08;                        // 08
+    void* partnerLink;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -419,10 +419,10 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             typedef unsigned (*Fn)(char*);
             Fn getState = ((Fn)((const BGSQueuedObjectInitialLoad_vtbl*)pending->unk00)->QUpdateType);  // src: GUESS (medium) vslot 5; class: GUESS (confidence: medium) (read, not recorded)
             if (!getState((char*)pending) || getState((char*)pending) == 3) {
-                char* pendingTarget = (char*)pending->unk08;  // src: GUESS (medium)
+                char* pendingTarget = (char*)pending->pendingTarget;  // src: GUESS (medium)
                 if (pendingTarget == (char*)terrainNode->parent) return 1;
                 if (pendingTarget == (char*)terrainNode) return 1;
-            } else if ((char*)pending->unk08 == (char*)terrainNode) {
+            } else if ((char*)pending->pendingTarget == (char*)terrainNode) {
                 return 1;
             }
         }
@@ -455,10 +455,10 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
             if (task) {
                 ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                 *(void**)task = vtbl_1418e3050;
-                Struct_1405108c0* slot = (Struct_1405108c0*)&task->unk18;  // src: GUESS (medium) [retyped slot -> Struct_1405108c0: GUESS (confidence: low), read off the code]
+                Struct_1405108c0* slot = (Struct_1405108c0*)&task->ref;  // src: GUESS (medium) [retyped slot -> Struct_1405108c0: GUESS (confidence: low), read off the code]
                 EHVectorConstructorIterator(slot, 8, 4, sub_14051c180, BSResource_ReleaseEntryRef_12840);
                 task->unk10 = 1;
-                task->unk08 = (char*)node;
+                task->terrainNode = (char*)node;
                 uint64_t off = 0;
                 for (int q = 0; q < 4; q++) {
                     BGSTerrainNode* base = node->children;
@@ -481,17 +481,17 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
                 if (task) {
                     ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
                     *(void**)task = vtbl_1418e30c0;
-                    task->unk18 = nullptr;
+                    task->ref = nullptr;
                     task->unk10 = 1;
-                    task->unk08 = (char*)terrainNode;
+                    task->terrainNode = (char*)terrainNode;
                 }
                 typedef char (*Fn18)(char*);
                 if (((char (*)(char*))(*(const BGSQueuedTerrainUpdate_vtbl**)((char*)task))->CheckValid)((char*)task)) {
-                    char* oldRef = (char*)task->unk18;  // src: GUESS (medium)
+                    char* oldRef = (char*)task->ref;  // src: GUESS (medium)
                     char* newRef = (char*)held;  // src: GUESS (medium)
                     if (newRef != oldRef) {
                         held = nullptr;
-                        task->unk18 = newRef;
+                        task->ref = newRef;
                         BSResource_ReleaseEntryRef_14e00(oldRef);
                     }
                     push((char*)queue, (char*)task);
@@ -529,10 +529,10 @@ char BGSTerrainUpdateManager::RequestTerrainExistence(BGSTerrainNode* terrainNod
         if (task) {
             ((BGSQueuedTerrainUpgrade*)task)->isCancelled = 0;
             *(void**)task = vtbl_1418e3088;
-            task->unk18 = nullptr;
+            task->ref = nullptr;
             task->unk10 = 1;
-            task->unk08 = (char*)terrainNode;
-            BGSBtrDB_Request(&task->unk18, (Struct_140510210*)terrainNode, (terrainNode->nodeState >> 0x15) & 0x3FC, terrainNode->baseCellX, terrainNode->baseCellY);
+            task->terrainNode = (char*)terrainNode;
+            BGSBtrDB_Request(&task->ref, (Struct_140510210*)terrainNode, (terrainNode->nodeState >> 0x15) & 0x3FC, terrainNode->baseCellX, terrainNode->baseCellY);
         }
         push((char*)queue, (char*)task);
     }
@@ -575,13 +575,13 @@ char BGSTerrainUpdateManager::CheckForRedundantUpdates(void* apNode__p, unsigned
         Struct_14051c0d0_entry* entry = (Struct_14051c0d0_entry*)*(char**)((char*)entryList->data + entryIndex * 8);  // src: GUESS (medium)
         if (entry->unk10 == *eContentType) {
             if (!(*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) || (*(unsigned int (**)(void*))(entry->unk00)->unk28)(entry) == 3) {
-                char* partnerLink = (char*)entry->unk08;  // src: GUESS (medium)
+                char* partnerLink = (char*)entry->partnerLink;  // src: GUESS (medium)
                 if (partnerLink == apNode->unk38)
                     return 1;
                 if (partnerLink == (char*)apNode)
                     return 1;
             } else {
-                if ((char*)entry->unk08 == (char*)apNode)
+                if ((char*)entry->partnerLink == (char*)apNode)
                     return 1;
             }
         }

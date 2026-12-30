@@ -308,7 +308,7 @@ struct Struct_140561970_self {
     unsigned char _pad_0[0xA0];
     void* unkA0;  // A0
     unsigned char _pad_A8[0x8];
-    unsigned int unkB0;  // B0
+    unsigned int elemCount;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0xC];
     long long unkC0;  // C0
 };
@@ -344,7 +344,7 @@ namespace {
 // Struct_140562db0_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140562db0_candidate {
     unsigned char _pad_0[0x28];
-    int unk28;                          // 28
+    int bestValue;                          // 28  src: GUESS (low)
     char unk2C;                         // 2C
     char unk2D;                         // 2D
     unsigned char _pad_2E[0x2];
@@ -357,9 +357,9 @@ struct Struct_140562db0_self {
     unsigned char _pad_0[0x80];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* selected;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140562db0_self) == 0xA0, "Struct_140562db0_self layout");
 }
@@ -385,9 +385,9 @@ namespace {
 // Struct_140563050_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140563050_self {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* entries;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
     void* unk98;  // 98
 };
@@ -667,7 +667,7 @@ void CombatController::SetCombatTarget(Actor* newRef /* src: GUESS (medium) */) 
 long long CombatController::RemoveTargetSelector_61970(long long target /* src: GUESS (medium) */) {
     SKD_FN(140561970);
     Struct_140561970_self* self /* src: GUESS (high) */ = (Struct_140561970_self*)this;
-    unsigned elemCount = self->unkB0;  // src: GUESS (medium) element count
+    unsigned elemCount = self->elemCount;  // src: GUESS (medium) element count
     unsigned scanPos = 0;  // src: GUESS (medium) scan position
     unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (medium) index of target, or -1
     if (elemCount) {
@@ -681,8 +681,8 @@ long long CombatController::RemoveTargetSelector_61970(long long target /* src: 
         if (matchIndex != 0xFFFFFFFFu) {
             unsigned rest = elemCount - matchIndex - 1;  // src: GUESS (medium) elements after the match
             unsigned shiftCount = rest < 1u ? rest : 1u;  // src: GUESS (medium) elements to shift
-            BSTArrayBase_MoveItems(&self->unkB0, (char*)self->unkA0, matchIndex, elemCount - shiftCount, shiftCount, 8);
-            --self->unkB0;
+            BSTArrayBase_MoveItems(&self->elemCount, (char*)self->unkA0, matchIndex, elemCount - shiftCount, shiftCount, 8);
+            --self->elemCount;
         }
     }
     if (target == self->unkC0)  // clear cached pointer if it was the removed entry
@@ -697,7 +697,7 @@ void CombatController::ForceUpdateCombatArea() {
     Struct_140562db0_self* selfPtr /* src: GUESS (low) */ = (Struct_140562db0_self*)this;
     Struct_140562db0_self* self = selfPtr;
     unsigned entryIndex = 0;  // src: GUESS (high)
-    unsigned count = self->unk90;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     while (entryIndex < count) {
         // Reset the score of this entry before re-evaluating it.
         Struct_140562db0_resetEntry* resetEntry = (Struct_140562db0_resetEntry*)*ARRAY_ELEMENT(char*, self->unk80, entryIndex);  // src: GUESS (medium)
@@ -707,7 +707,7 @@ void CombatController::ForceUpdateCombatArea() {
         if (delta > entry->unk24 && *((char*)((Struct_140562db0_entry_2*)entry)->unk2C) != 0) {
             ((CombatArea*)entry)->Update();
         }
-        count = self->unk90;
+        count = self->count;
         ++entryIndex;
     }
     unsigned finalCount = count;  // src: GUESS (medium)
@@ -718,14 +718,14 @@ void CombatController::ForceUpdateCombatArea() {
         unsigned remaining = finalCount;  // src: GUESS (low)
         do {
             Struct_140562db0_candidate* candidate = (Struct_140562db0_candidate*)*(char**)cursor;  // src: GUESS (low)
-            if (candidate->unk2C && candidate->unk2D && candidate->unk28 > bestValue) {
-                bestValue = candidate->unk28;
+            if (candidate->unk2C && candidate->unk2D && candidate->bestValue > bestValue) {
+                bestValue = candidate->bestValue;
                 selected = candidate;
             }
             cursor += 8;
         } while (--remaining);
     }
-    self->unk98 = selected;
+    self->selected = selected;
 }
 
 // sub_140563050  name: CombatController::RemoveCombatArea  // src: LE_MAP (matched by hand, confidence: medium: body, callers; CombatController::RemoveCombatArea: BGSProcedureHoldPositionExecState::CleanUp jumps to it; looks an area up by its number in the array that AddCombatArea fills and removes it)
@@ -735,10 +735,10 @@ void CombatController::RemoveCombatArea(void* key__p) {
     Struct_140563050_self* self = (Struct_140563050_self*)this;
     Opaque_140563050_key* key /* src: GUESS (medium) */ = (Opaque_140563050_key*)key__p;
     SlotGuard guard = {(char*)self};  // src: GUESS (low)
-    unsigned int count = self->unk90;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (medium)
     if (count) {
-        char** entries = (char**)self->unk80;  // src: GUESS (medium)
+        char** entries = (char**)self->entries;  // src: GUESS (medium)
         Struct_140563050_entry* entry;  // src: GUESS (medium)
         do {
             entry = (Struct_140563050_entry*)&entries[index];
@@ -759,16 +759,16 @@ void CombatController::RemoveCombatArea(void* key__p) {
                     if (_InterlockedExchangeAdd((long*)&refPtr->_refCount, -1) == 1)
                         refPtr->DeleteThis();
                 }
-                self->unk90 = 0;
+                self->count = 0;
             }
         } else {
             // Release the found entry, then shift the tail down over it.
             NiRefObject* released = (NiRefObject*)entry->unk00;  // src: GUESS (medium)
             if (released && _InterlockedExchangeAdd((long*)&released->_refCount, -1) == 1)
                 released->DeleteThis();
-            BSTArrayBase_MoveItems(&self->unk90, (char*)self->unk80, index, index + 1,
-                                   (int)self->unk90 - index - 1, 8);
-            --*(int*)&self->unk90;
+            BSTArrayBase_MoveItems(&self->count, (char*)self->entries, index, index + 1,
+                                   (int)self->count - index - 1, 8);
+            --*(int*)&self->count;
         }
     }
 }

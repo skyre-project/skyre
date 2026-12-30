@@ -16,9 +16,9 @@ namespace {
 // Struct_1412f33a0_src: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1412f33a0_src {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long text;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;  // 18
+    unsigned long long chars;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x38];
 };
 static_assert(sizeof(Struct_1412f33a0_src) == 0x58, "Struct_1412f33a0_src layout");
@@ -53,12 +53,12 @@ extern "C" void* sub_1412f33a0(void* sourceBegin /* src: GUESS (medium) */, void
             *(unsigned long long*)(dst - 0x8) = *(unsigned long long*)((char*)src - 0x8);
             *(unsigned int*)dst = *(unsigned int*)src;
             const char* text = str_Empty_19;
-            if (src->unk08)
-                text = (const char*)src->unk08;
+            if (src->text)
+                text = (const char*)src->text;
             BSString_Set_0d710((BSStr*)(dst + 0x8), text, 0);
             const char* chars = str_Empty_19;
-            if (src->unk18)
-                chars = (const char*)src->unk18;
+            if (src->chars)
+                chars = (const char*)src->chars;
             BSString_Set_0d710((BSStr*)(dst + 0x18), chars, 0);
             --src;
         } while ((char*)((Struct_1412f33a0_src_2*)src)->unk28 != (char*)sourceBegin);

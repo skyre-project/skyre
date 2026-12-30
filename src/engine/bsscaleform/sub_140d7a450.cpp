@@ -50,7 +50,7 @@ namespace {
 // Struct_140d7a450_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d7a450_table {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long mask;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a450_table) == 0x10, "Struct_140d7a450_table layout");
 }
@@ -60,7 +60,7 @@ namespace {
 struct Struct_140d7a450_probeSlot {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    unsigned int hashVal;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -78,7 +78,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
     Struct_140d7a450_table* table = (Struct_140d7a450_table*)map->unk00;  // src: GUESS (medium)
     __int64 newSize;  // src: GUESS (medium)
     if (map->unk00) {
-        __int64 mask = table->unk08;  // src: GUESS (medium)
+        __int64 mask = table->mask;  // src: GUESS (medium)
         // Grow when load factor exceeds 5/4 of the bucket count.
         if (5LL * table->unk00 <= (unsigned __int64)(4 * mask + 4)) {
         } else {
@@ -97,7 +97,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
     if (slotKey == -2) {
         // Empty slot: fill it directly.
         slot->unk10 = -1;
-        slot->unk18 = *(unsigned int*)value->unk00;
+        slot->hashVal = *(unsigned int*)value->unk00;
         result = (Struct_140d7a450_result*)value->unk08;
         unsigned int kind = result->unk00;  // src: GUESS (medium)
         slot->unk20 = kind;
@@ -114,18 +114,18 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
             probe = curMask & (probe + 1);
         while (*(__int64*)&((Struct_140d7a450_buckets_el*)buckets)[probe].unk10 != -2);
         Struct_140d7a450_probeSlot* probeSlot = (Struct_140d7a450_probeSlot*)&((Struct_140d7a450_buckets_el*)buckets)[probe];  // src: GUESS (medium)
-        unsigned long long hashVal = slot->unk18;  // src: GUESS (medium)
+        unsigned long long hashVal = slot->hashVal;  // src: GUESS (medium)
         unsigned long long homeIdx = curMask & (hashVal ^ (hashVal >> 8));  // src: GUESS (medium)
         if (homeIdx == bucketIdx) {
             probeSlot->unk10 = slotKey;
-            probeSlot->unk18 = slot->unk18;
+            probeSlot->hashVal = slot->hashVal;
             unsigned int kind = slot->unk20;  // src: GUESS (medium)
             probeSlot->unk20 = kind;
             __int64 ptr = slot->unk28;  // src: GUESS (medium)
             probeSlot->unk28 = ptr;
             if (!kind && ptr)
                 GFxResource_AddRef_077d0(ptr);
-            result = (Struct_140d7a450_result*)GHashNode_assign_7ca20(&slot->unk18, value);
+            result = (Struct_140d7a450_result*)GHashNode_assign_7ca20(&slot->hashVal, value);
             slot->unk10 = probe;
         } else {
             s64* prevLink = (s64*)&((Struct_140d7a450_buckets_el*)buckets)[homeIdx].unk10;  // src: GUESS (medium)
@@ -135,7 +135,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
                 nextIdx = *prevLink;
             }
             probeSlot->unk10 = slotKey;
-            probeSlot->unk18 = slot->unk18;
+            probeSlot->hashVal = slot->hashVal;
             unsigned int kind = slot->unk20;  // src: GUESS (medium)
             probeSlot->unk20 = kind;
             __int64 ptr = slot->unk28;  // src: GUESS (medium)
@@ -143,7 +143,7 @@ extern "C" __int64 sub_140d7a450(Struct_140d7a450_map* map /* src: GUESS (medium
             if (!kind && ptr)
                 GFxResource_AddRef_077d0(ptr);
             *prevLink = probe;
-            slot->unk18 = *(unsigned int*)value->unk00;
+            slot->hashVal = *(unsigned int*)value->unk00;
             GFxObjectMapEntry* newValue = value->unk08;  // src: GUESS (medium)
             if (!newValue->key) {
                 __int64 ptr2 = (long long)newValue->value;  // src: GUESS (medium)

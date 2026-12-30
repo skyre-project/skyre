@@ -25,7 +25,7 @@
 namespace {
 // Struct_140f64090_base2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f64090_base2 {
-    float unk00;  // 00
+    float minOut;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x10];
     int unk14;  // 14
     unsigned char _pad_18[0x18];
@@ -50,7 +50,7 @@ namespace {
 // Struct_140f63ca0_keyArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f63ca0_keyArray {
     unsigned char _pad_0[0x4];
-    float unk04;                        // 04
+    float scaleKey;                        // 04  src: GUESS (low)
     float unk08;                        // 08
     float unk0C;                        // 0C
 };
@@ -92,7 +92,7 @@ struct Struct_140f637d0_srcBytes {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char unk0C[0x10];          // 0C
-    int unk1C;                          // 1C
+    int transformValueScale;                          // 1C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f637d0_srcBytes) == 0x20, "Struct_140f637d0_srcBytes layout");
 }
@@ -324,7 +324,7 @@ NiTransformInterpolator* NiTransformInterpolator::Construct_140f637d0(void* src 
     *(int32_t*)&this->transformValueTranslate.z = srcBytes->unk08;
     // copies 16 bytes (0x24..0x33) as one block, matching the original vector copy
     _mm_storeu_si128((__m128i*)&this->transformValueRotateW, _mm_loadu_si128((const __m128i*)&srcBytes->unk0C));
-    *(int*)&this->transformValueScale = srcBytes->unk1C;
+    *(int*)&this->transformValueScale = srcBytes->transformValueScale;
     this->data = nullptr;  // clears the NiTransformData pointer
     *(int*)&this->lastTransIdx = 0;
     this->lastScaleIdx = 0;
@@ -486,7 +486,7 @@ void NiTransformInterpolator::Collapse() {
                 translate[2] = this->transformValueTranslate.z;
             }
         } else {
-            float x = keyArray->unk04;  // src: GUESS (low) first key value x
+            float x = keyArray->scaleKey;  // src: GUESS (low) first key value x
             float y = keyArray->unk08;  // src: GUESS (low) first key value y
             float z = keyArray->unk0C;  // src: GUESS (low) first key value z
             bool collapse;  // src: GUESS (medium) keys can be dropped
@@ -534,7 +534,7 @@ void NiTransformInterpolator::Collapse() {
                 memcpy(rotate, &this->transformValueRotateW, 0x10);
         } else {
             float quat[4];  // src: GUESS (medium) first rotation key
-            memcpy(quat, &keyArray->unk04, 0x10);
+            memcpy(quat, &keyArray->scaleKey, 0x10);
             bool collapse;  // src: GUESS (medium) keys can be dropped
             if (keyCount == 1 && keyType != 4) {
                 collapse = true;
@@ -578,7 +578,7 @@ void NiTransformInterpolator::Collapse() {
             if (Differs(this->transformValueScale, invalid))
                 scale = this->transformValueScale;
         } else {
-            float scaleKey = keyArray->unk04;  // src: GUESS (low) first scale key value
+            float scaleKey = keyArray->scaleKey;  // src: GUESS (low) first scale key value
             bool collapse;  // src: GUESS (medium) keys can be dropped
             if (keyCount == 1) {
                 collapse = true;
@@ -696,8 +696,8 @@ char NiTransformInterpolator::GetActiveTimeRange(float* minOut /* src: GUESS (me
                 --remaining;
             } while (remaining);
         } else {
-            if (base2->unk00 < *minOut) {
-                *minOut = base2->unk00;
+            if (base2->minOut < *minOut) {
+                *minOut = base2->minOut;
                 curMax = *maxOut;
             }
             float last2 = *(float*)((char*)base2 + (unsigned)(count2 - 1) * stride2);  // src: GUESS (medium)

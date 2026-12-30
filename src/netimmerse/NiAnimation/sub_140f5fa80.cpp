@@ -33,11 +33,11 @@ namespace {
 struct Struct_140f5fa80_outRec {
     float unk00;                        // 00
     float unk04;                        // 04
-    float unk08;                        // 08
+    float baseZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
+    float scaled;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5fa80_outRec) == 0x20, "Struct_140f5fa80_outRec layout");
 }
@@ -52,10 +52,10 @@ extern "C" NiQuaternion* NiQuaternion_multiply_f96e0(void* a, void* out, void* b
 extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medium) */, Struct_140f5fa80_outRec* outRec /* src: GUESS (medium) */, float* bounds /* src: GUESS (medium) */) {
     outRec->unk00 = g_NiBlendAccumTransformInterpolator_CalculateValue_float;
     outRec->unk04 = g_NiBlendAccumTransformInterpolator_CalculateValue_float_2;
-    outRec->unk08 = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
+    outRec->baseZ = g_NiBlendAccumTransformInterpolator_CalculateValue_float_3;
     __m128 packedConst = _mm_loadu_ps((const float*)g_NiQuaternion);  // src: GUESS (low)
     // 0xFF7FFFFF is the bit pattern of -FLT_MAX, used as the "invalid" marker
-    *(unsigned int*)&outRec->unk1C = 0xFF7FFFFF;
+    *(unsigned int*)&outRec->scaled = 0xFF7FFFFF;
     float sentinel = kFloat_NegMax;  // src: GUESS (medium)
     *(__m128*)((Struct_140f5fa80_outRec_2*)outRec)->unk0C = packedConst;
     float scale = inRec->scale;  // src: GUESS (low)
@@ -64,7 +64,7 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
         scaled = sentinel;
     else
         scaled = bounds[7] * scale;
-    outRec->unk1C = scaled;
+    outRec->scaled = scaled;
     if (inRec->unk10 == sentinel || bounds[4] == sentinel) {
         outRec->unk10 = 0xFF7FFFFF;
     } else {
@@ -82,7 +82,7 @@ extern "C" char* sub_140f5fa80(Struct_140f5fa80_inRec* inRec /* src: GUESS (medi
     } else {
         float baseZ = inRec->unk08 + bounds[2];  // src: GUESS (low)
         outRec->unk04 = inRec->unk04 + bounds[1];
-        outRec->unk08 = baseZ;
+        outRec->baseZ = baseZ;
         outRec->unk00 = baseX + bounds[0];
     }
     return (char*)outRec;  // src: GUESS (low)

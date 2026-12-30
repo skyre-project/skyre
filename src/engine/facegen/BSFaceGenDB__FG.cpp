@@ -95,7 +95,7 @@ struct Struct_140428a80_cache {
     unsigned char _pad_0[0x14];
     int unk14;  // 14
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int expected;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140428a80_cache) == 0x20, "Struct_140428a80_cache layout");
 }
@@ -250,9 +250,9 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
     Struct_140ec9c20* key = (Struct_140ec9c20*)BSResource_ID_ctor(keyBuf, (const void*)normalizedPath);  // src: GUESS (medium) lookup key
     unsigned spinCount = 0;  // src: GUESS (medium) number of yields so far
     long long result = 0;  // src: GUESS (medium) entry found, or 0
-    int expected = cache->unk1C;  // src: GUESS (medium) current lock value
+    int expected = cache->expected;  // src: GUESS (medium) current lock value
     while (1) {
-        int prev = _InterlockedCompareExchange((volatile long*)&cache->unk1C,  // src: GUESS (medium) previous lock value
+        int prev = _InterlockedCompareExchange((volatile long*)&cache->expected,  // src: GUESS (medium) previous lock value
                                                (expected & 0x7FFFFFFF) + 1, expected & 0x7FFFFFFF);
         bool swapped = (expected & 0x7FFFFFFF) == prev;  // src: GUESS (medium) CAS succeeded
         expected = prev;
@@ -277,7 +277,7 @@ bool BSFaceGenDB__FG::GetCached(char* Source /* src: GUESS (high) */, s64* outEn
         }
     }
     _mm_mfence();
-    _InterlockedDecrement((volatile long*)&cache->unk1C);
+    _InterlockedDecrement((volatile long*)&cache->expected);
     if (result != *outEntry) {
         *outEntry = result;
         BSResource_EntryDB_BSFaceGenDB_FG_DBTraits_Release((void*)(*outEntry));

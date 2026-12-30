@@ -11,7 +11,7 @@ namespace {
 // Struct_14147f580_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14147f580_v12 {
     unsigned char _pad_0[0x78];
-    unsigned long long unk78;  // 78
+    unsigned long long count;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147f580_v12) == 0x80, "Struct_14147f580_v12 layout");
 }
@@ -22,7 +22,7 @@ struct Struct_14147f580_p90 {
     unsigned char _pad_0[0x20];
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    void* unk28;                        // 28
+    void* slotA;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14147f580_p90) == 0x30, "Struct_14147f580_p90 layout");
 }
@@ -48,17 +48,17 @@ struct Struct_14147f580_mem {
     unsigned short unk18;  // 18
     unsigned char _pad_1A[0x6];
     unsigned long long unk20;           // 20
-    void* unk28;                        // 28
+    void* lockedState;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x8];           // 38
     void* unk40;                        // 40
-    unsigned long long unk48;           // 48
+    unsigned long long count;           // 48  src: GUESS (low)
     unsigned char _pad_50[0x18];
-    unsigned long long unk68;           // 68
-    unsigned long long unk70;           // 70
-    unsigned long long unk78;           // 78
+    unsigned long long limitA;           // 68  src: GUESS (low)
+    unsigned long long limitB;           // 70  src: GUESS (low)
+    unsigned long long limitC;           // 78  src: GUESS (low)
     unsigned long long unk80;           // 80
-    unsigned long long unk88;           // 88
+    unsigned long long limitD;           // 88  src: GUESS (low)
     unsigned char unk90[0x30];          // 90
     unsigned char unkC0[0x44];          // C0
     unsigned int unk104;                // 104
@@ -252,7 +252,7 @@ extern "C" void* sub_14147f580(
     mem->unk18 = 0;
     mem->unk20 = *sizePtr;
 
-    new ((char*)&mem->unk28) Sub28(&fn_ctx);
+    new ((char*)&mem->lockedState) Sub28(&fn_ctx);
     void* lock_ptr = new ((char*)&mem->unk38) Sub38();
 
     mem->unk00 = vtbl_141b20a48;
@@ -260,16 +260,16 @@ extern "C" void* sub_14147f580(
 
     mem->unk00 = vtbl_141b20a88;
     mem->unk40 = vtbl_141b20ac8;
-    mem->unk68 = limitA;
-    mem->unk70 = limitB;
-    mem->unk78 = limitC;
+    mem->limitA = limitA;
+    mem->limitB = limitB;
+    mem->limitC = limitC;
     mem->unk80 = 0;
-    mem->unk88 = limitD;
+    mem->limitD = limitD;
 
     Struct_14147f580_p90* slotA = (Struct_14147f580_p90*)&mem->unk90;
     slotA->unk20 = 0;
     slotA->unk24 = 2;
-    slotA->unk28 = slotA;
+    slotA->slotA = slotA;
 
     Struct_14147f580_pC0* pC0 = (Struct_14147f580_pC0*)&mem->unkC0;
     pC0->unk30 = 0;
@@ -288,12 +288,12 @@ extern "C" void* sub_14147f580(
     mem->unk1148 = 0;
     mem->unk2150 = 0;
 
-    uint64_t savedCount = mem->unk48;
+    uint64_t savedCount = mem->count;
     {
         SharedLockGuard lck(lock_ptr);
-        Struct_14147f580_v12* lockedState = (Struct_14147f580_v12*)mem->unk28;
+        Struct_14147f580_v12* lockedState = (Struct_14147f580_v12*)mem->lockedState;
         if (lockedState) {
-            lockedState->unk78 = savedCount;
+            lockedState->count = savedCount;
         }
     }
 

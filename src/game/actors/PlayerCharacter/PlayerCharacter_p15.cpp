@@ -146,7 +146,7 @@ namespace {
 // Struct_140754690_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140754690_self {
     unsigned char _pad_0[0x9A0];
-    int unk9A0;  // 9A0
+    int soundId;  // 9A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140754690_self) == 0x9A4, "Struct_140754690_self layout");
 }
@@ -190,7 +190,7 @@ namespace {
 // Struct_140757ef0_refr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140757ef0_refr {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int flags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140757ef0_refr) == 0xCC, "Struct_140757ef0_refr layout");
 }
@@ -352,7 +352,7 @@ namespace {
 // Struct_140778a10_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140778a10_result {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float dist;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140778a10_result) == 0x70, "Struct_140778a10_result layout");
@@ -365,7 +365,7 @@ struct Struct_140778a10_self {
     float unk58;                        // 58
     float unk5C;                        // 5C
     unsigned char _pad_60[0x698];
-    void* unk6F8;  // 6F8
+    void* dof;  // 6F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140778a10_self) == 0x700, "Struct_140778a10_self layout");
 }
@@ -430,7 +430,7 @@ void PlayerCharacter::ResetMagicCastSound_140754690(int soundId /* src: GUESS (l
     int* handle = &((Struct_140754690_self_2*)self)->unk698;  // src: GUESS (medium)
     if (BSSoundHandle_IsValid(handle) && BSSoundHandle_IsPlaying(handle))
         BSSoundHandle_Stop(handle);
-    if (BSSoundHandle_IsValid(handle) && soundId == self->unk9A0) {
+    if (BSSoundHandle_IsValid(handle) && soundId == self->soundId) {
         // same sound as last time: re-attach handle to the follow target
         // vtable slot 0x380 returns the follow target for this actor
         NiNode* followTarget = (NiNode*)((TESObjectREFR*)self)->Get3D2();  // src: GUESS (medium)
@@ -442,7 +442,7 @@ void PlayerCharacter::ResetMagicCastSound_140754690(int soundId /* src: GUESS (l
             *((unsigned char*)((Struct_140754690_handle*)handle)->unk04) = g_PlayerCharacter_flag_3;
             handle[2] = g_PlayerCharacter_int;
         }
-        self->unk9A0 = soundId;
+        self->soundId = soundId;
         // scratch record passed to Actor::PlayASound, which fills it with the new sound
         Tmp tmp;  // src: GUESS (medium)
         tmp.flag = 1;
@@ -562,7 +562,7 @@ char PlayerCharacter::ComputeProjectedDirection(void* outVec__p, TESObjectREFR* 
         if (((char*)target)[0x1a] == 0x3e)
             refr = (Struct_140757ef0_refr*)target;
         if (refr) {
-            unsigned flags = refr->unkC8;  // src: GUESS (low)
+            unsigned flags = refr->flags;  // src: GUESS (low)
             // 0x3c000 masks the kind bits; the four values below are the accepted kinds.
             if ((flags & 0x3c000) == 0x8000 || (flags & 0x3c000) == 0x10000 ||
                 (flags & 0x3c000) == 0x18000 || (flags & 0x3c000) == 0x20000) {
@@ -855,14 +855,14 @@ void* PlayerCharacter::UpdateDOFFocus() {
     SKD_FN(140778a10);
     Struct_140778a10_self* self /* src: GUESS (medium) */ = (Struct_140778a10_self*)this;
     float dist = 0.0f;  // src: GUESS (medium)
-    if (self->unk6F8 == nullptr) {
+    if (self->dof == nullptr) {
         ImageSpaceModifierInstanceDOF* dof = BSTempEffectManager_CreateTempEffect(0.0f, fVATSDOFRange, 0, 0.0f, 0.0f);  // src: GUESS (medium)
-        self->unk6F8 = dof;
+        self->dof = dof;
         if (dof)
             dof->flags |= 1u;
     }
     float targetSpeed = 0.0f;  // src: GUESS (medium)
-    ImageSpaceModifierInstanceDOF* record = (ImageSpaceModifierInstanceDOF*)self->unk6F8;  // src: GUESS (medium)
+    ImageSpaceModifierInstanceDOF* record = (ImageSpaceModifierInstanceDOF*)self->dof;  // src: GUESS (medium)
     float speed = record->strength;  // src: GUESS (medium)
     Struct_14067d590* globalRef = (Struct_14067d590*)VATS_pInstance;  // src: GUESS (low)
     if ((unsigned)(globalRef->unk20 - 2) <= 1) {
@@ -889,8 +889,8 @@ void* PlayerCharacter::UpdateDOFFocus() {
             speed = fVATSDOFStrengthCap;
     }
     record->strength = speed;
-    Struct_140778a10_result* result = (Struct_140778a10_result*)self->unk6F8;  // src: GUESS (medium)
-    result->unk68 = dist;
+    Struct_140778a10_result* result = (Struct_140778a10_result*)self->dof;  // src: GUESS (medium)
+    result->dist = dist;
     return result;
 }
 

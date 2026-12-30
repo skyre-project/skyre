@@ -12,7 +12,7 @@ struct Struct_140f217e0_owner {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f217e0_owner) == 0x128, "Struct_140f217e0_owner layout");
@@ -46,7 +46,7 @@ struct CallArg {
 // Retail takes FOUR arguments: the float is the 2nd (xmm1 -> xmm6 -> xmm0 at the call). Declared as a 5th parameter it
 // was read from the caller's stack frame.
 extern "C" int sub_140f217e0(Struct_140f217e0_owner* owner /* src: GUESS (medium) */, float scale /* src: GUESS (low) */, Struct_140f217e0_src* src /* src: GUESS (medium) */, Struct_140f213a0* ctx /* src: GUESS (low) */) {
-    unsigned int count = owner->unk122;  // src: GUESS (high)
+    unsigned int count = owner->count;  // src: GUESS (high)
     unsigned int index = 0;  // src: GUESS (high)
     if (!count)
         return 0;

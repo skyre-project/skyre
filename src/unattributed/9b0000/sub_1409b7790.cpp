@@ -24,7 +24,7 @@ struct Struct_1409b7790_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b7790_entry* unk10;      // 10
+    Struct_1409b7790_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7790_entry) == 0x18, "Struct_1409b7790_entry layout");
 }
@@ -42,10 +42,10 @@ extern "C" unsigned int sub_1409b7790(clib::BSTScatterTable* self /* src: GUESS 
     // Power-of-two bucket mask taken from the table size at +0xC.
     unsigned long long bucketIndex = (unsigned long long)hashValue & (unsigned long long)(self->capacity - 1);  // src: GUESS (medium)
     Struct_1409b7790_entry* entry = &((Struct_1409b7790_entry*)buckets)[bucketIndex];  // src: GUESS (medium)
-    if (entry->unk10 == nullptr)
+    if (entry->next == nullptr)
         return 0;
     while (entry->unk00 != *key) {
-        entry = entry->unk10;  // chain link
+        entry = entry->next;  // chain link
         if ((char*)entry == (char*)self->sentinel)
             return 0;
     }

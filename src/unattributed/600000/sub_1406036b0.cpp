@@ -44,7 +44,7 @@ struct Struct_1406036b0_rec {
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1406036b0_rec) == 0x38, "Struct_1406036b0_rec layout");
@@ -94,10 +94,10 @@ extern "C" unsigned sub_1406036b0(clib::BSTArray<void>* arr /* src: GUESS (mediu
 
     {
         AllocF allocSub(((char*)innerArr));  // src: GUESS (low)
-        BSTArrayBase_InitialReserve(&innerArr->unk10, &allocSub, rec->unk30, 4);  // src: GUESS (low)
+        BSTArrayBase_InitialReserve(&innerArr->unk10, &allocSub, rec->count, 4);  // src: GUESS (low)
     }
 
-    unsigned cnt = rec->unk30;  // src: GUESS (medium)
+    unsigned cnt = rec->count;  // src: GUESS (medium)
     if (cnt) {
         unsigned* srcBegin = (unsigned int*)rec->unk20;  // src: GUESS (low)
         unsigned* srcEnd = srcBegin + cnt;  // src: GUESS (low)

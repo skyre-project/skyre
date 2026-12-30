@@ -29,8 +29,8 @@ struct Struct_14112db10_a2 {
     unsigned char _pad_9[0x33];
     unsigned char unk3C;  // 3C
     unsigned char _pad_3D[0x43];
-    void* unk80;                        // 80
-    void* unk88;                        // 88
+    void* childLeft;                        // 80  src: GUESS (low)
+    void* childRight;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14112db10_a2) == 0x90, "Struct_14112db10_a2 layout");
 }
@@ -99,7 +99,7 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
     hkpMoppDefaultAssembler_initTopDown((__int64)assembler, (__int64)node, (__int64)parent, (__int64)state, (__int64)&temp);
 
     int resRight = -1;
-    char* childRight = (char*)node->unk88;
+    char* childRight = (char*)node->childRight;
     StateBlock childState;
     if (childRight) {
         hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childRight, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
@@ -108,7 +108,7 @@ extern "C" int sub_14112db10(hkpMoppDefaultAssembler* assembler /* src: GUESS (l
             hkpMoppDefaultAssembler_releaseNode(assembler, childRight);
     }
 
-    char* childLeft = (char*)node->unk80;
+    char* childLeft = (char*)node->childLeft;
     if (childLeft) {
         hkpMoppAssemblerNodeInfo_ctor((__int64)&childState, (__int64)state, (int*)childLeft, (__int64)((Struct_14112db10_a1*)assembler)->unk50);
         int resLeft = sub_14112db10(assembler, (Struct_14112db10_a2*)childLeft, state, &childState);

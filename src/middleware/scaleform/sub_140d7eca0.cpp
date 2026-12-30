@@ -41,9 +41,9 @@ struct Struct_140d7eca0_v9 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* pheap;                        // 10  src: GUESS (low)
+    void* refCountCollector;                        // 18  src: GUESS (low)
+    void* stringManager;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     void* unk38;                        // 38
@@ -87,8 +87,8 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
         unk38->unk00 = GRefCountImplCore_vftable;
         unk38->unk00 = DAT_141a2e140;
         unk38->unk08 = 1;
-        unk38->unk18 = 0;
-        unk38->unk20 = 0;
+        unk38->refCountCollector = 0;
+        unk38->stringManager = 0;
         unk38->unk28 = 0;
         unk38->unk30 = DAT_141a2e128;
         unk38->unk40 = 0;
@@ -99,7 +99,7 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     } else {
         result = 0;
     }
-    result->unk10 = pheap;
+    result->pheap = pheap;
 
     char* collectorMemory = (char*)(*(void* (**)(void*, unsigned, unsigned))((char*)*pheap + 0x50))(pheap, 0x90, 0);
     if (collectorMemory)
@@ -107,20 +107,20 @@ extern "C" char* sub_140d7eca0(GFxMovieDefImpl* self, const char* heapName, Stru
     else
         refCountCollector = 0;
 
-    char* unk18 = (char*)result->unk18;
+    char* unk18 = (char*)result->refCountCollector;
     if (unk18)
         RefCountImpl_Release(unk18);
-    result->unk18 = refCountCollector;
+    result->refCountCollector = refCountCollector;
     GRefCountCollector_323_SetParams(refCountCollector, memParams->unk48, memParams->unk44);
 
     char* managerMemory = (char*)(*(void* (**)(void*, unsigned, void*))((char*)*pheap + 0x50))(pheap, 0x58, 0);
     if (managerMemory)
         stringManager = (char*)GASStringManager_ctor(managerMemory, pheap);
 
-    char* unk20 = (char*)result->unk20;
+    char* unk20 = (char*)result->stringManager;
     if (unk20)
         RefCountImpl_Release(unk20);
-    result->unk20 = stringManager;
+    result->stringManager = stringManager;
     *(unsigned long long*)&result->unk40 = memParams->unk28;
     result->unk58 = memParams->unk40;
     (*(void (**)(void*, void*))((char*)*pheap + 0x28))(pheap, &result->unk30);

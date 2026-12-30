@@ -31,7 +31,7 @@ struct Opaque_140407110_entries;
 namespace {
 // Struct_140407110_listNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407110_listNode {
-    void* unk00;                        // 00
+    void* listNode;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -41,9 +41,9 @@ static_assert(sizeof(Struct_140407110_listNode) == 0x18, "Struct_140407110_listN
 namespace {
 // Struct_140407110_keyFlagSet: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140407110_keyFlagSet {
-    Struct_140407110_newEntries_el* unk00;  // 00
-    int unk08;                              // 08
-    int unk0C;                              // 0C
+    Struct_140407110_newEntries_el* entries;  // 00  src: GUESS (medium)
+    int count;                              // 08  src: GUESS (low)
+    int capacity;                              // 0C  src: GUESS (medium)
     Struct_140407110_unk10* unk10;          // 10
     void* unk18;                            // 18
     Struct_140407110_listNode* unk20;       // 20
@@ -88,10 +88,10 @@ extern "C" char sub_140407110(Struct_140407110_keyFlagSet* keyFlagSet /* src: GU
     if (!ref) return 0;
     formKey = ref->formID;
     i = 0;
-    count = keyFlagSet->unk08;
+    count = keyFlagSet->count;
     if (count > 0) {
-        entries = (char*)keyFlagSet->unk00;
-        cursor = (int*)keyFlagSet->unk00;
+        entries = (char*)keyFlagSet->entries;
+        cursor = (int*)keyFlagSet->entries;
         while (formKey != *cursor) {
             ++i;
             cursor += 2;
@@ -104,7 +104,7 @@ extern "C" char sub_140407110(Struct_140407110_keyFlagSet* keyFlagSet /* src: GU
         return 0;
     }
 LABEL_6:
-    capacity = keyFlagSet->unk0C;
+    capacity = keyFlagSet->capacity;
     if (count == capacity) {
         newCapacity = 2 * capacity;
         allocSize = _umul128(8, (unsigned long long)(long long)newCapacity, &mulHi);
@@ -112,19 +112,19 @@ LABEL_6:
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newEntries = (Struct_140407110_newEntries_el*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);
-        crt_memcpy_s_0c240(newEntries, (unsigned int)(8 * keyFlagSet->unk0C), keyFlagSet->unk00,
-                           (unsigned int)(8 * keyFlagSet->unk0C));
-        keyFlagSet->unk0C = newCapacity;
-        oldEntries = (Opaque_140407110_entries*)keyFlagSet->unk00;
+        crt_memcpy_s_0c240(newEntries, (unsigned int)(8 * keyFlagSet->capacity), keyFlagSet->entries,
+                           (unsigned int)(8 * keyFlagSet->capacity));
+        keyFlagSet->capacity = newCapacity;
+        oldEntries = (Opaque_140407110_entries*)keyFlagSet->entries;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate((void*)oldEntries, 0);
-        keyFlagSet->unk00 = newEntries;
+        keyFlagSet->entries = newEntries;
     } else {
-        newEntries = keyFlagSet->unk00;
+        newEntries = keyFlagSet->entries;
     }
-    newEntries[keyFlagSet->unk08].unk00 = formKey;
-    ((Struct_140407110_entry*)keyFlagSet->unk00)[(int)(keyFlagSet->unk08)++].unk04 = 1;
+    newEntries[keyFlagSet->count].unk00 = formKey;
+    ((Struct_140407110_entry*)keyFlagSet->entries)[(int)(keyFlagSet->count)++].unk04 = 1;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     node = (int*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 8, 0, 0);
@@ -132,11 +132,11 @@ LABEL_6:
     *node = formKey;
     listNode = (Struct_140407110_listNode*)((void*(__fastcall*)(void*))((const NiObject_vtbl*)keyFlagSet->unk10)->DeleteThis)(&keyFlagSet->unk10);  // class: GUESS (confidence: medium) (read, not recorded)
     listNode->unk10 = node;
-    listNode->unk00 = 0;
+    listNode->listNode = 0;
     listNode->unk08 = keyFlagSet->unk20;
     tail = keyFlagSet->unk20;
     if (tail)
-        tail->unk00 = listNode;
+        tail->listNode = listNode;
     else
         keyFlagSet->unk18 = listNode;
     keyFlagSet->unk20 = listNode;

@@ -41,7 +41,7 @@ static_assert(sizeof(Struct_140e41ca0_arr) == 0xC, "Struct_140e41ca0_arr layout"
 namespace {
 // Struct_140e41ca0_run: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41ca0_run {
-    unsigned long long unk00;           // 00
+    unsigned long long runStart;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -138,7 +138,7 @@ extern "C" unsigned int sub_140e41ca0(Struct_140e41ca0_table* table /* src: GUES
                 text0 = cur.text[0];
             } else {
                 Struct_140e41ca0_run* run = &((Struct_140e41ca0_run*)(*(char**)cur.runs))[cur.runIdx];
-                runStart = run->unk00;
+                runStart = run->runStart;
                 text0 = cur.text[0];
                 if (cur.pos >= runStart) {
                     Struct_140e42450* r = (Struct_140e42450*)GFxTextParagraph_StyledTextRun_Set(&cur, text0 + 2 * runStart, runStart, run->unk08, (void*)run->unk10);

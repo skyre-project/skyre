@@ -38,7 +38,7 @@ namespace {
 struct Struct_1409cde70_writer {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* stream;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cde70_writer) == 0x10, "Struct_1409cde70_writer layout");
 }
@@ -89,7 +89,7 @@ extern "C" int sub_1409cde70(Struct_1409cde70_table* table /* src: GUESS (medium
             if (!writer->unk00)
                 goto LABEL_22;
             {
-                SaveStorageWrapper* stream = (SaveStorageWrapper*)writer->unk08;  // src: GUESS (medium) output stream
+                SaveStorageWrapper* stream = (SaveStorageWrapper*)writer->stream;  // src: GUESS (medium) output stream
                 unsigned int value = *(unsigned int*)cur;  // src: GUESS (medium) record key
                 if (stream->swapBytes)
                     value = _byteswap_ulong(value);
@@ -106,7 +106,7 @@ extern "C" int sub_1409cde70(Struct_1409cde70_table* table /* src: GUESS (medium
             writer->unk00 = 1;
             {
                 Struct_1409cde70_sub* sub = (Struct_1409cde70_sub*)cur->unk08;  // src: GUESS (low) nested payload
-                if (sub && ScatterTable_WriteEntries(writer->unk08, &sub->unk08)) {
+                if (sub && ScatterTable_WriteEntries(writer->stream, &sub->unk08)) {
                     ok = 1;
                     goto LABEL_23;
                 }

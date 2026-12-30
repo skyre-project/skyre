@@ -10,7 +10,7 @@ namespace {
 // Struct_140221230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140221230_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* slots;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
     unsigned short unk22;               // 22
     unsigned short unk24;               // 24
@@ -31,7 +31,7 @@ extern "C" bool sub_140221230(Struct_140221230_self* self /* src: GUESS (medium)
         if (self->unk22 != 0) {
             unsigned short index = self->unk22 - 1;  // src: GUESS (high)
             self->unk22 = index;
-            void** slots = (void**)self->unk18;  // src: GUESS (medium)
+            void** slots = (void**)self->slots;  // src: GUESS (medium)
             elem = (Opaque_140221230_elem*)slots[index];
             slots[index] = nullptr;
             if (elem != nullptr) {

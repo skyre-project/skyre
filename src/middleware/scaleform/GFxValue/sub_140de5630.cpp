@@ -19,7 +19,7 @@ namespace {
 // Struct_140de5630_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de5630_val {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bval;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de5630_val) == 0xC, "Struct_140de5630_val layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140de5630_sc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de5630_sc {
     unsigned char _pad_0[0x520];
-    void* unk520;  // 520
+    void* heap;  // 520  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de5630_sc) == 0x528, "Struct_140de5630_sc layout");
 }
@@ -82,7 +82,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         indices[19] = 19;
 
         Struct_140de5630_sc* sc = (Struct_140de5630_sc*)(*(int64_t*)&env->StringContext_pContext);
-        void* heap = sc->unk520;
+        void* heap = sc->heap;
         char* mem = (*(char* (**)(void*, size_t, size_t))(*(char**)heap + 0x50))(heap, 0x98, 0);
         GVClass_141a2c670* arr = (GVClass_141a2c670*)(mem ? (char*)GASArrayObject_ctor_6aaf0(mem, env) : nullptr);
 
@@ -112,7 +112,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         if (*(unsigned char*)val >= 5u)
             GASValue_DropRefs((unsigned char*)val);
         *(unsigned char*)val = 3;
-        *(double*)&val->unk08 = bx;
+        *(double*)&val->bval = bx;
         return true;
     }
 
@@ -126,7 +126,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         if (*(unsigned char*)val >= 5u)
             GASValue_DropRefs((unsigned char*)val);
         *(unsigned char*)val = 4;
-        val->unk08 = c & 0xFFFFFF;
+        val->bval = c & 0xFFFFFF;
         return true;
     }
 
@@ -135,7 +135,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         bval = (self->unk50 >> 9) & 1;
         GASValue_DropRefs((unsigned char*)val);
         *(unsigned char*)val = 2;
-        *(unsigned char*)&val->unk08 = bval;
+        *(unsigned char*)&val->bval = bval;
         return true;
     }
 
@@ -143,7 +143,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         bval = (self->unk48 >> 5) & 1;
         GASValue_DropRefs((unsigned char*)val);
         *(unsigned char*)val = 2;
-        *(unsigned char*)&val->unk08 = bval;
+        *(unsigned char*)&val->bval = bval;
         return true;
     }
 
@@ -152,7 +152,7 @@ extern "C" bool sub_140de5630(GVClass_141a3af48* self, GASEnvironment* env, cons
         if (*(unsigned char*)val >= 5u)
             GASValue_DropRefs((unsigned char*)val);
         *(unsigned char*)val = 4;
-        val->unk08 = q;
+        val->bval = q;
         return true;
     }
 

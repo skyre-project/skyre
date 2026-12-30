@@ -64,9 +64,9 @@ struct Struct_1406804d0_packDataPtr {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0xC];
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float posX;                        // 18  src: GUESS (low)
+    float posY;                        // 1C  src: GUESS (low)
+    float posZ;                        // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     unsigned char unk30;  // 30
     unsigned char _pad_31[0x3];
@@ -408,9 +408,9 @@ void Actor::InitiateImmediateWarningGuardPackage(unsigned* formId /* src: GUESS 
             GuardActorPackageData_SetWarnedActor((char*)packDataPtr, &srcId2);
             unsigned handleArg = handleVal;  // src: GUESS (low)
             this->currentProcess->SetTarget(this, &handleArg);
-            packDataPtr->unk18 = posX;
-            packDataPtr->unk1C = posY;
-            packDataPtr->unk20 = posZ;
+            packDataPtr->posX = posX;
+            packDataPtr->posY = posY;
+            packDataPtr->posZ = posZ;
             GuardActorPackageData_SetSuspiciousOf((char*)packDataPtr, extra);
             packDataPtr->unk30 = 1;
         } else {

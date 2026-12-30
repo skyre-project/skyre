@@ -40,7 +40,7 @@ struct Struct_140db1e90_a1 {
     void* unk08;                        // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x18];
-    void* unk30;                        // 30
+    void* env;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -84,7 +84,7 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
     Struct_140db1e90_strSearch* strThis = (Struct_140db1e90_strSearch*)*(long long*)(obj ? (char*)&obj->unk48 : (char*)0x68);
     strThis->unk10 += 1;
 
-    long long env = (long long)call->unk30;
+    long long env = (long long)call->env;
     char* firstSlot = GASFnCall_Arg(call, 0);
     int lastIndex = -1;
     Struct_140db1e90_strSearch* strSearch;
@@ -99,7 +99,7 @@ extern "C" void sub_140db1e90(Struct_140db1e90_a1* call /* src: GUESS (medium) *
         Opaque_140db1e90_pSearch* pSearch = (Opaque_140db1e90_pSearch*)strSearch->unk00;
         if (call->unk38 > 1) {
             Val* secondSlot = (Val*)GASFnCall_Arg(call, 1);
-            maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->unk30);
+            maxIdx = GASValue_ToNumber(secondSlot, (GASEnvironment*)call->env);
         }
 
         int firstSearch = Scaleform_UTF8Util_DecodeNextChar_Advance0(&pSearch);

@@ -82,8 +82,8 @@ static_assert(sizeof(Struct_1403424e0_entry_unk00) == 0x1C, "Struct_1403424e0_en
 namespace {
 // Struct_1403424e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403424e0_entry {
-    Struct_1403424e0_entry_unk00* unk00;  // 00
-    void* unk08;                          // 08
+    Struct_1403424e0_entry_unk00* entryRecord;  // 00  src: GUESS (low)
+    void* next;                          // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403424e0_entry) == 0x10, "Struct_1403424e0_entry layout");
 }
@@ -106,7 +106,7 @@ namespace {
 // Struct_140341ed0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140341ed0_cursor {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140341ed0_cursor) == 0x10, "Struct_140341ed0_cursor layout");
 }
@@ -184,7 +184,7 @@ struct Struct_1403426b0_tlsEntry {
     void* unk608;                       // 608
     unsigned int unk610;                // 610
     unsigned char _pad_614[0x4];
-    void* unk618;  // 618
+    void* cached;  // 618  src: GUESS (low)
     unsigned char _pad_620[0x8];
     void* unk628;  // 628
 };
@@ -368,22 +368,22 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     unsigned countPos = buf->StartVariableSizedValue();  // src: GUESS (medium) stream position of the count
     Struct_1403424e0_entry* entry = (Struct_1403424e0_entry*)this->localList;  // src: GUESS (medium) walks owner's entry list
     while (entry) {
-        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->unk00;  // src: GUESS (medium)
+        Struct_1403424e0_entryRecord* entryRecord = (Struct_1403424e0_entryRecord*)entry->entryRecord;  // src: GUESS (medium)
         if (entryRecord) {
             unsigned* entryValue = (unsigned int*)&entryRecord->unk08;  // src: GUESS (medium)
             if (entryRecord->unk08 != 0.0) {
                 if (this->masterScript) {
                     Struct_1403424e0_entry* listNode = (Struct_1403424e0_entry*)&this->masterScript->refObjects;  // src: GUESS (low)
                     if ((unsigned long long)this->masterScript != 0xFFFFFFFFFFFFFFA0ULL) {
-                        while (listNode->unk00) {
-                            if (listNode->unk00->unk18 == entryRecord->unk00) {
+                        while (listNode->entryRecord) {
+                            if (listNode->entryRecord->unk18 == entryRecord->unk00) {
                                 unsigned value = *entryValue;  // src: GUESS (low)
                                 unsigned taggedId = entryRecord->unk00 | 0x80000000u;  // src: GUESS (low) flagged id
                                 put5((char*)buf, &taggedId, 4, 4);
                                 BGSSaveGameBuffer_SaveFormID_39a80(buf, value, 0);
                                 goto LABEL_10;
                             }
-                            listNode = (Struct_1403424e0_entry*)listNode->unk08;
+                            listNode = (Struct_1403424e0_entry*)listNode->next;
                             if (!listNode) break;
                         }
                     }
@@ -394,7 +394,7 @@ void ScriptLocals::SaveGame(BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
                 ++entryCount;
             }
         }
-        entry = (Struct_1403424e0_entry*)entry->unk08;
+        entry = (Struct_1403424e0_entry*)entry->next;
     }
     buf->WriteVariableSizedInt(entryCount, countPos);
     bool hasExtra = this->scriptEffectData != nullptr;  // src: GUESS (medium)
@@ -453,8 +453,8 @@ void ScriptLocals::ClearActionList() {
         if (head) {
             // Unlink each remaining chained entry, releasing its payload before freeing the head.
             for (Struct_140341ed0_cursor* cursor = (Struct_140341ed0_cursor*)head->unk08; cursor; head->unk08 = cursor) {  // src: GUESS (medium)
-                Struct_1403420d0* nextSlot = (Struct_1403420d0*)&cursor->unk08;  // src: GUESS (medium)
-                cursor = (Struct_140341ed0_cursor*)cursor->unk08;
+                Struct_1403420d0* nextSlot = (Struct_1403420d0*)&cursor->next;  // src: GUESS (medium)
+                cursor = (Struct_140341ed0_cursor*)cursor->next;
                 nextSlot->unk00 = 0;
                 Struct_1403420d0* chainHead = (Struct_1403420d0*)head->unk08;  // src: GUESS (medium)
                 if (chainHead)
@@ -570,12 +570,12 @@ void ScriptLocals::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */)
                     entry->unk08 = value;
                     Struct_1403426b0_tlsEntry* tlsEntry = (Struct_1403426b0_tlsEntry*)tls_array[tls_idx];  // src: GUESS (low)
                     if ((long long*)tlsEntry->unk628 == (__int64*)this) {
-                        Struct_1403426b0_cached* cached = (Struct_1403426b0_cached*)tlsEntry->unk618;  // src: GUESS (low)
+                        Struct_1403426b0_cached* cached = (Struct_1403426b0_cached*)tlsEntry->cached;  // src: GUESS (low)
                         if (cached && cached->unk18 == search_id) {
                             tlsEntry->unk608 = nullptr;
                             tlsEntry->unk628 = nullptr;
                             tlsEntry->unk610 = 0xFFFFFFFF;
-                            tlsEntry->unk618 = nullptr;
+                            tlsEntry->cached = nullptr;
                         }
                     }
                     break;

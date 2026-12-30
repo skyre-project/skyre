@@ -15,7 +15,7 @@ struct Struct_140578010_stream {
     unsigned int unk34;                 // 34
     char unk38;                         // 38
     unsigned char unk39[0x7F];          // 39
-    void* unkB8;                        // B8
+    void* bufPtr;                        // B8  src: GUESS (low)
     void* unkC0;                        // C0
 };
 static_assert(sizeof(Struct_140578010_stream) == 0xC8, "Struct_140578010_stream layout");
@@ -29,13 +29,13 @@ extern "C" int sub_140578010(Struct_140578010_stream* stream /* src: GUESS (medi
     s64 index = 0;  // src: GUESS (high) (signature byte index, 0..7)
     unsigned char byte;  // src: GUESS (medium) (current stream byte)
     for (;;) {
-        char* cursor = (char*)stream->unkB8;  // src: GUESS (medium) (read position)
+        char* cursor = (char*)stream->bufPtr;  // src: GUESS (medium) (read position)
         if ((unsigned long long)cursor >= (unsigned long long)stream->unkC0) {
             // Buffer exhausted: refill via callback if the stream still has data.
             if (stream->unk30) {
                 int bytesRead = ((int (*)(void*, char*, unsigned))(stream->unk10))(  // src: GUESS (low)
                     stream->unk28, &stream->unk38, stream->unk34);  // src: GUESS (medium) (refill count)
-                stream->unkB8 = &stream->unk38;
+                stream->bufPtr = &stream->unk38;
                 if (bytesRead) {
                     stream->unkC0 = (char*)&stream->unk38 + (long long)bytesRead;
                 } else {
@@ -43,15 +43,15 @@ extern "C" int sub_140578010(Struct_140578010_stream* stream /* src: GUESS (medi
                     stream->unkC0 = &stream->unk39;
                     stream->unk38 = 0;
                 }
-                char* bufPtr = (char*)stream->unkB8;  // src: GUESS (medium) (buffer read pointer)
+                char* bufPtr = (char*)stream->bufPtr;  // src: GUESS (medium) (buffer read pointer)
                 byte = *bufPtr;
-                stream->unkB8 = bufPtr + 1;
+                stream->bufPtr = bufPtr + 1;
             } else {
                 byte = 0;  // stream exhausted, feed zero bytes
             }
         } else {
             byte = *cursor;
-            stream->unkB8 = cursor + 1;
+            stream->bufPtr = cursor + 1;
         }
         if (byte != (unsigned char)g_CheckPNGSignature_data[index])
             break;

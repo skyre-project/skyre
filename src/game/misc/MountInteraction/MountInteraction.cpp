@@ -113,7 +113,7 @@ struct Struct_14073cd00_target {
     unsigned char _pad_28[0x10];
     char* unk38;  // 38
     unsigned char _pad_40[0xB8];
-    char* unkF8;  // F8
+    char* graph;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14073cd00_target) == 0x100, "Struct_14073cd00_target layout");
 }
@@ -213,7 +213,7 @@ namespace {
 struct Struct_14073cd00_listSlot {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14073cd00_listSlot) == 0x18, "Struct_14073cd00_listSlot layout");
@@ -482,7 +482,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
                 BSAnimationGraphManager_RemoveDependentManager(refB, &refA, &this->copyOnMountChannelA);
                 cursor = (char*)listSlot->unk00;
                 if (listSlot->unk00) {
-                    count = listSlot->unk10;
+                    count = listSlot->count;
                     if (count) {
                         remaining = count;
                         do {
@@ -494,7 +494,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
                         } while (remaining);
                         target = (Struct_14073cd00_target*)targetPtr;
                     }
-                    listSlot->unk10 = 0;
+                    listSlot->count = 0;
                 }
             }
         }
@@ -505,7 +505,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         }
         Actor_SetLooking((long long)target, Actor_GetAngleX((char*)mountNode), 0, 0);
         if (keepAnims || !postStepRan) {
-            graph = (AIProcess*)target->unkF8;
+            graph = (AIProcess*)target->graph;
             if (graph) {
                 zeroArg = *(int*)BSUntypedPointerHandle_16_10_hNull;
                 SitSleepIdleHandlerHelper_SetActorSitSleepState((char*)graph, (char*)target, 0, &zeroArg, 0xFFFFFFFF);
@@ -520,7 +520,7 @@ unsigned int MountInteraction::EndInteractionImpl(char* callback /* src: GUESS (
         IAnimationGraphManagerHolder_SetGraphVariableInt(&target->unk38, varNameInt, 0);
         BSFixedString_Release((clib::BSFixedString*)varNameInt);
         {
-            AIProcess* graph2v = (AIProcess*)(target->unkF8);  // src: GUESS (low)
+            AIProcess* graph2v = (AIProcess*)(target->graph);  // src: GUESS (low)
             if (graph2v)
                 sub_140701cf0(graph2v, (Actor*)target);  // src: GUESS (low)
         }

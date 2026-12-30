@@ -23,7 +23,7 @@ struct Struct_1409b0ea0_list {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b0ea0_list) == 0x28, "Struct_1409b0ea0_list layout");
 }
@@ -35,7 +35,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */) {
     // list+0x20: entry buffer, list+4: 64-bit count/capacity pair, list+0xc: flags
-    Struct_1409b0ea0_entries* entries = (Struct_1409b0ea0_entries*)list->unk20;  // src: GUESS (medium)
+    Struct_1409b0ea0_entries* entries = (Struct_1409b0ea0_entries*)list->entries;  // src: GUESS (medium)
     if (!entries) {
         *(unsigned long long*)&list->unk04 = 0;
         list->unk0C = 0;
@@ -57,13 +57,13 @@ extern "C" void sub_1409b0ea0(Struct_1409b0ea0_list* list /* src: GUESS (low) */
             }
             ++entries;
         } while (remaining);
-        entries = (Struct_1409b0ea0_entries*)list->unk20;
+        entries = (Struct_1409b0ea0_entries*)list->entries;
     }
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     // free the buffer through the memory manager (MemoryManager::Deallocate)
     MemoryManager_Instance_cbuffer.Deallocate(entries, false);
     *(unsigned long long*)&list->unk04 = 0;
-    list->unk20 = 0;
+    list->entries = 0;
     list->unk0C = 0;
 }

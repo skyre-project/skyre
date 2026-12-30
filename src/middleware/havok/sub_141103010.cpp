@@ -8,7 +8,7 @@ namespace {
 // Struct_141103010_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141103010_a1 {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int type;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -30,7 +30,7 @@ extern "C" void** DAT_1420bce08[];
 extern "C" int hkArrayUtil_reserveMore(void*** alloc, ArrData* d, int elemSize);  // 140aa3780
 
 extern "C" void sub_141103010(Struct_141103010_a1* leafNode /* src: GUESS (low) */, ArrData* outList /* src: GUESS (low) */) {
-    int type = leafNode->unk18;
+    int type = leafNode->type;
     uint64_t val;
     if (type == 9) {
         int idx = 0;

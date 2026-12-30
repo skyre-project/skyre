@@ -16,7 +16,7 @@ namespace {
 // Struct_141216930_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216930_base {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* dataPtr;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141216930_base) == 0x18, "Struct_141216930_base layout");
@@ -28,14 +28,14 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_141216930(int* self /* src: GUESS (medium) */) {
     int flags = self[0];  // src: GUESS (medium) (sign bit selects inline vs heap storage)
     Struct_141216930_base* base = (Struct_141216930_base*)self;  // src: GUESS (low)
-    char* dataPtr = (char*)&base->unk08;  // src: GUESS (medium) (inline storage at +0x8)
+    char* dataPtr = (char*)&base->dataPtr;  // src: GUESS (medium) (inline storage at +0x8)
     if (flags >= 0)
-        dataPtr = (char*)base->unk08;
+        dataPtr = (char*)base->dataPtr;
     int* countPtr = (int*)&base->unk10;  // src: GUESS (medium) (element count at +0x10)
     if (dataPtr) {
-        char* elem = (char*)&base->unk08;  // src: GUESS (medium) (walks the element array)
+        char* elem = (char*)&base->dataPtr;  // src: GUESS (medium) (walks the element array)
         if (flags >= 0)
-            elem = (char*)base->unk08;
+            elem = (char*)base->dataPtr;
         if (*countPtr) {
             unsigned long long remaining = (unsigned int)*countPtr;  // src: GUESS (medium) (loop counter)
             do {

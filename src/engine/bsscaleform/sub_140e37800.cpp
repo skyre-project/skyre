@@ -9,7 +9,7 @@ namespace {
 struct Struct_140e37800_array {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e37800_array) == 0x18, "Struct_140e37800_array layout");
 }
@@ -21,21 +21,21 @@ extern "C" void sub_140e37800(Struct_140e37800_array* array /* src: GUESS (mediu
         if (oldData) {
             // Existing buffer: realloc to the new capacity.
             array->unk00 = ((long long (*)(void*, long long, unsigned long long))GMemory_pGlobalHeap->vtbl->Realloc)(GMemory_pGlobalHeap, oldData, 0x18 * capacity);
-            array->unk10 = capacity;
+            array->capacity = capacity;
             return;
         }
         int allocFlags = 2;  // src: GUESS (medium)
         // No buffer yet: allocate a fresh one.
         array->unk00 = ((long long (*)(void*, unsigned long long, int*))GMemory_pGlobalHeap->vtbl->Alloc_A)(GMemory_pGlobalHeap, 0x18 * capacity, &allocFlags);
-        array->unk10 = capacity;
+        array->capacity = capacity;
         return;
     }
     if (oldData) {
         // Zero size: free the existing buffer.
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(oldData));
         array->unk00 = 0;
-        array->unk10 = 0;
+        array->capacity = 0;
         return;
     }
-    array->unk10 = 0;
+    array->capacity = 0;
 }

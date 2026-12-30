@@ -18,7 +18,7 @@ struct Struct_1415fe7b0_child {
     Struct_1415fe7b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x70];
     int unk78;                          // 78
-    int unk7C;                          // 7C
+    int level;                          // 7C  src: GUESS (low)
     unsigned char _pad_80[0x18];
     unsigned char unk98;  // 98
     unsigned char _pad_99[0x1];
@@ -37,17 +37,17 @@ extern "C" void sub_1415fe7b0(UI_homePage* self /* src: GUESS (high) */) {
     if (vtbl == vtbl_141b5b570) {
         // UI_ScrollingList fast path: bump counters inline instead of virtual call
         if (child->unk98) {
-            int level = child->unk7C + 1;  // src: GUESS (medium)
+            int level = child->level + 1;  // src: GUESS (medium)
             if (level > 4) {
                 ++child->unk78;
                 level = 4;
             }
-            child->unk7C = level;
+            child->level = level;
         } else {
             ++child->unk78;
         }
         child->unk9A = 1;
-        uint32_t total = child->unk7C + child->unk78;  // src: GUESS (low)
+        uint32_t total = child->level + child->unk78;  // src: GUESS (low)
         (*(void (**)(char*, uint32_t))(child->unk00)->unkB8)((char*)child, total);
     } else {
         vfunc((char*)child);

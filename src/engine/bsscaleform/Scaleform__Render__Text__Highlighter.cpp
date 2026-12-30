@@ -63,7 +63,7 @@ namespace {
 struct Struct_140e77c00_other {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x38];          // 28  src: SHAPE (embedded object: address only)
-    long long unk60;                    // 60
+    long long correctionPos;                    // 60  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e77c00_other) == 0x68, "Struct_140e77c00_other layout");
 }
@@ -72,7 +72,7 @@ namespace {
 struct Struct_140e77c00_rec {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long delta;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -206,7 +206,7 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
     self->correctionLen = 0;
     self->correctionPos = 0;
     if (other != 0) {
-        self->correctionPos = other->unk60;  // source limit taken from other+0x60
+        self->correctionPos = other->correctionPos;  // source limit taken from other+0x60
         long long relocated = GetWideStringLength_40870(&other->unk28);  // src: GUESS (medium)
         self->correctionLen = relocated;
     }
@@ -225,7 +225,7 @@ void Scaleform__Render__Text__Highlighter::UpdateGlyphIndices(void* other__p) {
                 unsigned long long limit = self->correctionPos;  // src: GUESS (medium)
                 unsigned long long delta;  // src: GUESS (low)
                 if (inRange(limit, lo, hi)) {
-                    delta = rec->unk10;
+                    delta = rec->delta;
                     if ((long long)delta < 0) {
                         rec->unk20 = newBase + hi;
                         goto next;

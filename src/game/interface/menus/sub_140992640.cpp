@@ -17,7 +17,7 @@ struct Struct_140992640_copyFrom {
 namespace {
 // Struct_140992640_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140992640_dst {
-    long long unk00;                    // 00
+    long long otherPtr;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
 };
@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_140992640_dst) == 0x18, "Struct_140992640_dst layout
 }
 
 extern "C" long long* sub_140992640(Struct_140992640_dst* dst /* src: GUESS (medium) */, s64* moveFrom /* src: GUESS (low) */, s64* copyFrom /* src: GUESS (medium) */, s64 extra /* src: GUESS (low) */) {
-    dst->unk00 = 0;
+    dst->otherPtr = 0;
     dst->unk08 = *copyFrom;
     long long ptr = *copyFrom;  // src: GUESS (medium)
     // take a reference on the new object before releasing the old one
@@ -36,8 +36,8 @@ extern "C" long long* sub_140992640(Struct_140992640_dst* dst /* src: GUESS (med
     if ((long long*)dst != moveFrom) {
         long long otherPtr = *moveFrom;  // src: GUESS (medium)
         *moveFrom = 0;
-        char** oldPtr = (char**)dst->unk00;  // src: GUESS (medium)
-        dst->unk00 = otherPtr;
+        char** oldPtr = (char**)dst->otherPtr;  // src: GUESS (medium)
+        dst->otherPtr = otherPtr;
         if (oldPtr)
             ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
     }

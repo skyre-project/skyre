@@ -8,7 +8,7 @@ namespace {
 // Struct_141179d20_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179d20_list {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141179d20_list) == 0x10, "Struct_141179d20_list layout");
 }
@@ -32,7 +32,7 @@ extern "C" char sub_141179d20(DebugText* self /* src: GUESS (medium) */) {
     if (list) {
         // DAT_14331c4c8 appears to be the sentinel that ends the list walk
         while ((char*)list != NiNode_ms_RTTI) {
-            list = (Struct_141179d20_list*)list->unk08;
+            list = (Struct_141179d20_list*)list->next;
             if (!list)
                 break;
         }

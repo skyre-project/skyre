@@ -16,7 +16,7 @@ struct Struct_140c68b90_self {
     int unk44;                          // 44
     void* unk48;                        // 48
     int unk50;                          // 50
-    int unk54;                          // 54
+    int textCapFlags;                          // 54  src: GUESS (low)
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
     void* unk60;                        // 60
@@ -60,12 +60,12 @@ extern "C" __int64 sub_140c68b90(Struct_140c68b90_self* holder /* src: GUESS (me
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk60, ((unsigned int)v6 & 0x3fffffffu) << 3);
     self->unk60 = 0;
     self->unk6C = 0x80000000;
-    int textCapFlags = self->unk54;
+    int textCapFlags = self->textCapFlags;
     self->unk50 = 0;
     if (textCapFlags >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk48, ((unsigned int)textCapFlags & 0x3fffffffu) << 3);
     self->unk48 = 0;
-    self->unk54 = 0x80000000;
+    self->textCapFlags = 0x80000000;
     int v8 = self->unk44;
     self->unk40 = 0;
     if (v8 >= 0)

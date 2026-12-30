@@ -26,7 +26,7 @@ namespace {
 struct Struct_1414c33e0_saveArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414c33e0_saveArray) == 0x18, "Struct_1414c33e0_saveArray layout");
@@ -36,9 +36,9 @@ namespace {
 // Struct_1414c33e0_stream: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c33e0_stream {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* writer;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    bool unk18;                         // 18
+    bool nullOk;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1414c33e0_stream) == 0x20, "Struct_1414c33e0_stream layout");
@@ -53,24 +53,24 @@ extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  //
 extern "C" bool ReturnTrue_9c120(void*, void*);  // 14149c120
 
 extern "C" bool sub_1414c33e0(Struct_1414c33e0_saveArray* saveArray /* src: GUESS (medium) */, Struct_1414c33e0_stream* akArray /* name src: FO4_PDB */) {
-    unsigned int count = saveArray->unk10;  // src: GUESS (medium)
+    unsigned int count = saveArray->count;  // src: GUESS (medium)
     if (count == 0) return true;
     char** elem = (char**)saveArray->unk00;  // src: GUESS (medium)
     char** elemEnd = elem + count;  // src: GUESS (medium)
     if (elem == elemEnd) return true;
     Struct_1414c33e0_tlsSlot* tlsSlot = (Struct_1414c33e0_tlsSlot*)(__readgsqword(0x58) + 8 * _tls_index);  // src: GUESS (medium)
-    bool* okFlag = &akArray->unk18;  // src: GUESS (medium)
+    bool* okFlag = &akArray->nullOk;  // src: GUESS (medium)
     bool prevOk = *okFlag;  // src: GUESS (medium)
     bool* okFlagPtr;  // src: GUESS (medium)
     for (;;) {
         okFlagPtr = okFlag;
         if (*elem) {
-            BSScript__IVMSaveLoadInterface* writer = (BSScript__IVMSaveLoadInterface*)akArray->unk08;  // src: GUESS (medium) [retyped writer -> BSScript__IVMSaveLoadInterface: GUESS (confidence: medium), read off the code]
+            BSScript__IVMSaveLoadInterface* writer = (BSScript__IVMSaveLoadInterface*)akArray->writer;  // src: GUESS (medium) [retyped writer -> BSScript__IVMSaveLoadInterface: GUESS (confidence: medium), read off the code]
             // retail +0x7c: mov rdx,[r14]; mov rcx,[rsi+8]; call [rax+0x58] -- the array is the argument (was dropped: the saved array id was whatever rdx held)
             unsigned long long arrayId = writer->Unk_0B(*elem);  // src: GUESS (medium)
             bool wroteId = *okFlag && !BSStorage_Write_unsigned_int64(akArray->unk00, arrayId);  // src: GUESS (medium)
             *okFlag = wroteId;
-            bool wroteElem = wroteId && BSScript_Array_SaveArray(*elem, akArray->unk00, akArray->unk08, akArray->unk10);  // src: GUESS (medium)
+            bool wroteElem = wroteId && BSScript_Array_SaveArray(*elem, akArray->unk00, akArray->writer, akArray->unk10);  // src: GUESS (medium)
             *okFlag = wroteElem;
             if (!wroteElem) {
                 int* logLevel = &tlsSlot->unk00->unk768;  // src: GUESS (medium)
@@ -98,9 +98,9 @@ extern "C" bool sub_1414c33e0(Struct_1414c33e0_saveArray* saveArray /* src: GUES
                     ok = true;
                 }
             }
-            akArray->unk18 = ok;
-            bool nullOk = ok && ReturnTrue_9c120(akArray->unk00, akArray->unk08);  // retail +0x1a8: rcx = [rsi], rdx = [rsi+8]  // src: GUESS (medium)
-            akArray->unk18 = nullOk;
+            akArray->nullOk = ok;
+            bool nullOk = ok && ReturnTrue_9c120(akArray->unk00, akArray->writer);  // retail +0x1a8: rcx = [rsi], rdx = [rsi+8]  // src: GUESS (medium)
+            akArray->nullOk = nullOk;
             if (nullOk) {
                 (*(void (**)(void*, const char*, long long))(*(char**)akArray->unk10 + 0x18))(akArray->unk10, "Null array written to save game", 1);
             } else {

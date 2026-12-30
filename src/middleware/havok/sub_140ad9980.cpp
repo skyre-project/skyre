@@ -33,7 +33,7 @@ namespace {
 // Struct_140ad9980_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -44,7 +44,7 @@ namespace {
 // Struct_140ad9980_cur2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur2 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -55,7 +55,7 @@ namespace {
 // Struct_140ad9980_cur2End: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_cur2End {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -66,7 +66,7 @@ namespace {
 // Struct_140ad9980_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad9980_curEnd {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -113,7 +113,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         if ((char*)cur < mon->capacityEnd) {
             cur->unk00 = str_TtstepSt;
             unsigned __int64 tsc = __rdtsc();
-            cur->unk08 = tsc;
+            cur->tsc = tsc;
             mon->cur = (char*)&cur->unk10;
         }
 
@@ -154,7 +154,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
         if ((char*)curEnd < monEnd->capacityEnd) {
             curEnd->unk00 = str_Et;
             unsigned __int64 tsc = __rdtsc();
-            curEnd->unk08 = tsc;
+            curEnd->tsc = tsc;
             monEnd->cur = (char*)&curEnd->unk10;
         }
     }
@@ -164,7 +164,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
     if ((char*)cur2 < mon2->capacityEnd) {
         cur2->unk00 = str_TtpostGenCb;
         unsigned __int64 tsc = __rdtsc();
-        cur2->unk08 = tsc;
+        cur2->tsc = tsc;
         mon2->cur = (char*)&cur2->unk10;
     }
 
@@ -193,7 +193,7 @@ extern "C" void sub_140ad9980(Struct_140ad9980* world /* src: GUESS (medium) */,
     if ((char*)cur2End < mon2End->capacityEnd) {
         cur2End->unk00 = str_Et;
         unsigned __int64 tsc = __rdtsc();
-        cur2End->unk08 = tsc;
+        cur2End->tsc = tsc;
         mon2End->cur = (char*)&cur2End->unk10;
     }
 }

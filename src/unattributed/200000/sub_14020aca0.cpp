@@ -7,7 +7,7 @@ namespace {
 // Struct_14020aca0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020aca0_next {
     unsigned char _pad_0[0x200];
-    void* unk200;  // 200
+    void* next;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020aca0_next) == 0x208, "Struct_14020aca0_next layout");
 }
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14020aca0_next) == 0x208, "Struct_14020aca0_next lay
 namespace {
 // Struct_14020aca0_end: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020aca0_end {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020aca0_end) == 0x8, "Struct_14020aca0_end layout");
 }
@@ -29,7 +29,7 @@ namespace {
 // Struct_14020aca0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020aca0_cur {
     unsigned char _pad_0[0x200];
-    Struct_14020aca0_cur* unk200;  // 200
+    Struct_14020aca0_cur* nextInList;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020aca0_cur) == 0x208, "Struct_14020aca0_cur layout");
 }
@@ -59,7 +59,7 @@ extern "C" void* sub_14020aca0(Struct_14020aca0* self /* src: GUESS (high) */) {
             if ((uintptr_t)self->unk30 < (uintptr_t)end) {
                 next = (Struct_14020aca0_next*)*listHead;
             } else {
-                next = (Struct_14020aca0_next*)end->unk00;
+                next = (Struct_14020aca0_next*)end->next;
                 Struct_14020aca0_nextAfter* node = (Struct_14020aca0_nextAfter*)*listHead;  // src: GUESS (medium) (node being released)
                 if (node == self->unk18) {
                     self->unk28 = 0;
@@ -78,7 +78,7 @@ extern "C" void* sub_14020aca0(Struct_14020aca0* self /* src: GUESS (high) */) {
     }
     if (next) {
         do {
-            nextAfter = (Struct_14020aca0_nextAfter*)next->unk200;
+            nextAfter = (Struct_14020aca0_nextAfter*)next->next;
             if (next == self->unk18) {
                 self->unk28 = 0;
                 *(uintptr_t*)&self->unk30 = 0;
@@ -100,7 +100,7 @@ extern "C" void* sub_14020aca0(Struct_14020aca0* self /* src: GUESS (high) */) {
         Struct_14020aca0_cur* nextInList;  // src: GUESS (low) (link read before release)
         do {
             Struct_14020aca0_cur* cur = (Struct_14020aca0_cur*)self->unk20;  // src: GUESS (medium) (head of second list at +0x20)
-            nextInList = cur->unk200;
+            nextInList = cur->nextInList;
             DeallocateFromScrapHeap(self, cur);
             self->unk20 = nextInList;
         } while (nextInList);

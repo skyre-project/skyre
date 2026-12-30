@@ -46,9 +46,9 @@ struct Struct_14060d340_srcRec {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    void* strPtrA;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* strPtrB;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned long long unk30;           // 30
     unsigned char unk38[0x1];           // 38 only its address is used: extent unknown
@@ -113,12 +113,12 @@ extern "C" __int64 sub_14060d340(Struct_14060d340_entryMap* entryMap /* src: GUE
                 strAData = 0;
                 strALen = 0;
                 char* strPtrA = str_Empty_19;  // src: GUESS (medium)
-                if (srcRec->unk10) strPtrA = (char*)srcRec->unk10;
+                if (srcRec->strPtrA) strPtrA = (char*)srcRec->strPtrA;
                 BSString_Set_0d710((BSStr*)&strAData, strPtrA, 0);
                 strBData = 0;
                 strBLen = 0;
                 char* strPtrB = str_Empty_19;  // src: GUESS (medium)
-                if (srcRec->unk20) strPtrB = (char*)srcRec->unk20;
+                if (srcRec->strPtrB) strPtrB = (char*)srcRec->strPtrB;
                 BSString_Set_0d710((BSStr*)&strBData, strPtrB, 0);
                 sub_14060c550(entryMap->unk00, matchEntry->unk00, &callArgRec, extra, srcRec->unk30, false);
                 unsigned victimIdx = 0;  // src: GUESS (medium)

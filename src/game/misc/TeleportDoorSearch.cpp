@@ -156,19 +156,19 @@ static_assert(sizeof(Struct_1404e4cf0_door) == 0x60, "Struct_1404e4cf0_door layo
 namespace {
 // Struct_1404e4cf0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404e4cf0_node {
-    float unk00;                        // 00
+    float totalCost;                        // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* door;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
-    void* unk48;                        // 48
+    void* prev;                        // 48  src: GUESS (low)
     Struct_1404e4cf0_next* unk50;       // 50
 };
 static_assert(sizeof(Struct_1404e4cf0_node) == 0x58, "Struct_1404e4cf0_node layout");
@@ -664,18 +664,18 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                                 if (entry[0] == key) {
                                     node = (Struct_1404e4cf0_node*)entry[1];
                                     nodeLocal = (u64)node;
-                                    if (node->unk00 > totalCost) {
-                                        u64* prev = (u64*)node->unk48;
+                                    if (node->totalCost > totalCost) {
+                                        u64* prev = (u64*)node->prev;
                                         if (prev) {
                                             *prev = (u64)node->unk50;
                                         }
                                         Struct_1404e4cf0_next* next = node->unk50;
                                         if (next) {
-                                            next->unk48 = (u64)node->unk48;
+                                            next->unk48 = (u64)node->prev;
                                         }
-                                        node->unk48 = 0;
+                                        node->prev = 0;
                                         node->unk50 = 0;
-                                        node->unk00 = totalCost;
+                                        node->totalCost = totalCost;
                                         status = 1;
                                     } else {
                                         status = 2;
@@ -692,11 +692,11 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                     node->unk28 = 0;
                     node->unk30 = 0;
                     node->unk40 = 0;
-                    node->unk48 = 0;
+                    node->prev = 0;
                     node->unk50 = 0;
                     nodeLocal = (u64)node;
                     node->unk38 = key;
-                    node->unk00 = totalCost;
+                    node->totalCost = totalCost;
                     char dummyOut;
                     call_4e5650((char*)((Struct_1404e4cf0_this*)this)->unk48, &keyLocal, &nodeLocal, &dummyOut);
                     status = 0;
@@ -717,7 +717,7 @@ char TeleportDoorSearch::GetNodeConnections(Struct_1404e4cf0* ctx /* src: GUESS 
                         continue;
                     }
 
-                    node->unk20 = door;
+                    node->door = door;
                     unsigned int* pos = (unsigned int*)DoorTeleportData_GetTeleportPosition(call_301090(door));
                     *(unsigned int*)&node->unk28 = pos[0];
                     ((Struct_1404e4cf0_node_2*)node)->unk2C = pos[1];

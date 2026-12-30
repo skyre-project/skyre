@@ -37,20 +37,20 @@ struct Struct_14160a0f0_self {
     char unk59;                         // 59
     unsigned char _pad_5A[0x12];
     float unk6C;                        // 6C
-    float unk70;                        // 70
-    float unk74;                        // 74
-    float unk78;                        // 78
+    float scaleLeft;                        // 70  src: GUESS (low)
+    float scaleTop;                        // 74  src: GUESS (low)
+    float scaleRight;                        // 78  src: GUESS (low)
     float unk7C;                        // 7C
-    float unk80;                        // 80
-    float unk84;                        // 84
-    float unk88;                        // 88
+    float cornerTop;                        // 80  src: GUESS (low)
+    float cornerLeft;                        // 84  src: GUESS (low)
+    float cornerRight;                        // 88  src: GUESS (low)
     unsigned char _pad_8C[0x10];
     float unk9C;                        // 9C
     float unkA0;                        // A0
     float unkA4;                        // A4
     float unkA8;                        // A8
     unsigned char _pad_AC[0x4];
-    void* unkB0;  // B0
+    void* verts;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160a0f0_self) == 0xB8, "Struct_14160a0f0_self layout");
 }
@@ -97,7 +97,7 @@ struct QuadData {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) */, Opaque_14160a0f0_ctx* ctx /* src: GUESS (medium) */) {
-    if (self->unkB0 && self->unk08) {
+    if (self->verts && self->unk08) {
         PushMenuViewport(ctx);
         BeginMenuDisplay();
 
@@ -128,24 +128,24 @@ extern "C" void sub_14160a0f0(Struct_14160a0f0_self* self /* src: GUESS (high) *
             bottom += node->unk10;
         }
 
-        float* verts = (float*)self->unkB0;  // src: GUESS (low)
+        float* verts = (float*)self->verts;  // src: GUESS (low)
         if (self->unk59) {
-            float scaleRight = self->unk78;  // src: GUESS (low)
+            float scaleRight = self->scaleRight;  // src: GUESS (low)
             float f6c = self->unk6C;  // src: GUESS (low)
-            float scaleLeft = self->unk70;  // src: GUESS (low)
+            float scaleLeft = self->scaleLeft;  // src: GUESS (low)
             if (self->unk58) {
-                float scaleTop = self->unk74;  // src: GUESS (low)
+                float scaleTop = self->scaleTop;  // src: GUESS (low)
                 verts[4] = left;
                 verts[5] = top;
                 verts[6] = right;
                 verts[7] = bottom;
                 DrawFrameImage(verts, scaleLeft, f6c, scaleRight, scaleTop);
             } else {
-                float cornerLeft = self->unk84;  // src: GUESS (low)
-                float cornerRight = self->unk88;  // src: GUESS (low)
+                float cornerLeft = self->cornerLeft;  // src: GUESS (low)
+                float cornerRight = self->cornerRight;  // src: GUESS (low)
                 float f7c = self->unk7C;  // src: GUESS (low)
-                float cornerTop = self->unk80;  // src: GUESS (low)
-                float scaleTop = self->unk74;  // src: GUESS (low)
+                float cornerTop = self->cornerTop;  // src: GUESS (low)
+                float scaleTop = self->scaleTop;  // src: GUESS (low)
                 verts[4] = left;
                 verts[5] = top;
                 verts[6] = right;

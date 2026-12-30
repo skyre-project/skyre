@@ -16,7 +16,7 @@ namespace {
 struct Struct_140bd58f0_node {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd58f0_node) == 0x18, "Struct_140bd58f0_node layout");
 }
@@ -49,10 +49,10 @@ void AnimationStreamLoadGame::sub_140bd58f0(clib::BSTScatterTable* map /* src: G
             BSCRC32_CRC_8Bytes(hash, key.v);  // src: GUESS (low)
             if (map->entries != nullptr) {
                 Struct_140bd58f0_node* node = (Struct_140bd58f0_node*)((char*)map->entries + (unsigned long long)((map->capacity - 1u) & hash[0]) * 0x18);  // src: GUESS (medium)
-                if (node->unk10 != 0) {
+                if (node->next != 0) {
                     do {
                         if (node->unk00 == key.v) break;
-                        node = (Struct_140bd58f0_node*)node->unk10;
+                        node = (Struct_140bd58f0_node*)node->next;
                     } while ((long long*)node != (long long*)map->sentinel);
                 }
             }

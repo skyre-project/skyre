@@ -39,7 +39,7 @@ namespace {
 // Struct_140532c50_storyRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140532c50_storyRecord {
     unsigned char _pad_0[0x8];
-    Struct_140532c50_def* unk08;  // 08
+    Struct_140532c50_def* def;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140532c50_storyRecord) == 0x10, "Struct_140532c50_storyRecord layout");
 }
@@ -92,9 +92,9 @@ struct Opaque_140532a80_mgr;
 namespace {
 // Struct_140532a80_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140532a80_arr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140532a80_arr) == 0x18, "Struct_140532a80_arr layout");
@@ -102,7 +102,7 @@ static_assert(sizeof(Struct_140532a80_arr) == 0x18, "Struct_140532a80_arr layout
 namespace {
 // Struct_140532a80_def: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140532a80_def {
-    unsigned int unk00;  // 00
+    unsigned int defId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -210,7 +210,7 @@ void BGSStoryEvent::LoadGame(BGSLoadGameBuffer* loadBuf /* src: GUESS (medium) *
         }
 
         // Parameter is cleared when its index or type does not match the story record's signature
-        Struct_140532c50_def* def = storyRecord->unk08;  // src: GUESS (low)
+        Struct_140532c50_def* def = storyRecord->def;  // src: GUESS (low)
         if (i >= def->unk10 || paramType != def->unk00[i].unk00) {
             *(uint64_t*)(eventOut + 8ULL * i + 8) = 0;
         }
@@ -246,16 +246,16 @@ void BGSStoryEvent::SaveGame(BGSSaveGameBuffer* saveBuffer /* src: GUESS (medium
 
     SaveBytes(saveBuffer, eventRecord, 4, 4, 0);
 
-    unsigned defId = def->unk00;
+    unsigned defId = def->defId;
     SaveBytes(saveBuffer, &defId, 4, 4, 0);
 
     Struct_140532a80_arr* arr = (Struct_140532a80_arr*)def->unk08;
-    unsigned count = arr->unk10;
+    unsigned count = arr->count;
     SaveBytes(saveBuffer, &count, 4, 4, 0);
 
     for (unsigned i = 0; i < count; ++i) {
         Struct_140532a80_arr* curArr = (Struct_140532a80_arr*)def->unk08;
-        unsigned* entries = (unsigned int*)curArr->unk00;
+        unsigned* entries = (unsigned int*)curArr->entries;
         unsigned kind = entries[i * 6];
         SaveBytes(saveBuffer, &kind, 4, 4, 0);
 

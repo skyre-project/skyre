@@ -30,10 +30,10 @@ struct Struct_140c64920_v7 {
     void* unk00;                        // 00
     long long unk08;                    // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* innerArray;                        // 18  src: GUESS (low)
     int unk20;                          // 20
-    int unk24;                          // 24
-    unsigned int unk28;                 // 28
+    int elemSize;                          // 24  src: GUESS (low)
+    unsigned int memberType;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -72,9 +72,9 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         result->unk10 = unk10;
         result->unk20 = unk3C;
         result->unk00 = hkDataArrayNative_vftable;
-        result->unk18 = unk18;
-        result->unk24 = elemSize;
-        result->unk28 = memberType;
+        result->innerArray = unk18;
+        result->elemSize = elemSize;
+        result->memberType = memberType;
         result->unk30 = unk30;
         result->unk3C = 0;
         int dataObjectType = GetDataObjectType(0x16, memberType, unk30, 0);
@@ -92,10 +92,10 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c64920(hkDataArrayNative* s
         char* unk10 = (char*)self->unk10;
         result->unk08 = 0xFFFF;
         result->unk10 = unk10;
-        *(long long*)&result->unk18 = innerArray;
+        *(long long*)&result->innerArray = innerArray;
         result->unk20 = unk20;
         result->unk00 = hkDataArrayNative_vftable;
-        *(long long*)&result->unk24 = 0;
+        *(long long*)&result->elemSize = 0;
         result->unk30 = 0;
         result->unk3C = 0;
         int dataObjectType = GetDataObjectType(0x16, 0, 0, 0);

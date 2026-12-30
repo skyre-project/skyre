@@ -82,7 +82,7 @@ namespace {
 // Struct_140c30a50_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_a3 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* keyBlock;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     unsigned long long unk18;  // 18
@@ -106,7 +106,7 @@ namespace {
 // Struct_140c30a50_v20: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_v20 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -128,7 +128,7 @@ namespace {
 // Struct_140c30a50_v30: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_v30 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long firstCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -139,7 +139,7 @@ namespace {
 // Struct_140c30a50_v33: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c30a50_v33 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long secondCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -209,15 +209,15 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     *numKeysOut = index;
 
     Struct_140c30a50_v20* monitorTls = (Struct_140c30a50_v20*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)monitorTls->unk08;
+    Struct_140c30a50_v21* timerCommand = (Struct_140c30a50_v21*)monitorTls->timerCommand;
     if ((uint64_t)timerCommand < monitorTls->unk18) {
         timerCommand->unk00 = "TtWriteShapeKeys";
         uint64_t t = __rdtsc();
         timerCommand->unk08 = t;
-        monitorTls->unk08 = (uint64_t)&timerCommand->unk10;
+        monitorTls->timerCommand = (uint64_t)&timerCommand->unk10;
     }
 
-    uint64_t* keyBlock = (uint64_t*)shapeKeyConsumer->unk08;
+    uint64_t* keyBlock = (uint64_t*)shapeKeyConsumer->keyBlock;
     uint32_t* i = (uint32_t*)current;
     while (index > 0) {
         int curIndex = 0x7E - shapeKeyConsumer->unk10;
@@ -230,8 +230,8 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
             *newBlock = 0;
             curIndex = 0x7E;
             shapeKeyConsumer->unk10 = 0;
-            shapeKeyConsumer->unk18 = (uint64_t)shapeKeyConsumer->unk08;
-            shapeKeyConsumer->unk08 = newBlock;
+            shapeKeyConsumer->unk18 = (uint64_t)shapeKeyConsumer->keyBlock;
+            shapeKeyConsumer->keyBlock = newBlock;
         }
         if (index < curIndex) {
             curIndex = index;
@@ -246,21 +246,21 @@ extern "C" int* sub_140c30a50(Struct_140c30a50_a1* self /* src: GUESS (medium) *
     }
 
     Struct_140c30a50_v30* firstStream = (Struct_140c30a50_v30*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v31* firstCommand = (Struct_140c30a50_v31*)firstStream->unk08;
+    Struct_140c30a50_v31* firstCommand = (Struct_140c30a50_v31*)firstStream->firstCommand;
     if ((uint64_t)firstCommand < firstStream->unk18) {
         firstCommand->unk00 = str_Et;
         uint64_t t = __rdtsc();
         firstCommand->unk08 = t;
-        firstStream->unk08 = (uint64_t)&firstCommand->unk10;
+        firstStream->firstCommand = (uint64_t)&firstCommand->unk10;
     }
 
     Struct_140c30a50_v33* secondStream = (Struct_140c30a50_v33*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c30a50_v34* secondCommand = (Struct_140c30a50_v34*)secondStream->unk08;
+    Struct_140c30a50_v34* secondCommand = (Struct_140c30a50_v34*)secondStream->secondCommand;
     if ((uint64_t)secondCommand < secondStream->unk18) {
         secondCommand->unk00 = str_Et;
         uint64_t t = __rdtsc();
         secondCommand->unk08 = t;
-        secondStream->unk08 = (uint64_t)&secondCommand->unk10;
+        secondStream->secondCommand = (uint64_t)&secondCommand->unk10;
     }
 
     int maskedBits = (keyBytes + 0x7F) & ~0x7F;

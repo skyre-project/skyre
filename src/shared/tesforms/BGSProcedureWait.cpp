@@ -69,7 +69,7 @@ namespace {
 // Struct_140494620_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494620_tlsBase {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int currentVersion;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140494620_tlsBase) == 0x2A10, "Struct_140494620_tlsBase layout");
@@ -158,7 +158,7 @@ unsigned int BGSProcedureWait::InitSDM() {
         BSFixedString_MoveAssign(BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName, &nameHandle);  // assign takes the source handle by pointer
         BSFixedString_Release(&nameHandle);
         Struct_140494620_tlsBase* tlsBase = (Struct_140494620_tlsBase*)((char**)__readgsqword(0x58))[g_tls_index];  // per-thread slot table (src: GUESS (low))
-        unsigned int currentVersion = tlsBase->unk2A08;  // src: GUESS (low)
+        unsigned int currentVersion = tlsBase->currentVersion;  // src: GUESS (low)
         if (BGSProcedureWait_InitSDM_guard > (int)currentVersion) {
             crt_Init_thread_header(&BGSProcedureWait_InitSDM_guard);  // enter thread-safe static guard
             if (BGSProcedureWait_InitSDM_guard == -1) {

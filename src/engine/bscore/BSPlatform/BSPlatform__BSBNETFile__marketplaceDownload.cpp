@@ -18,7 +18,7 @@ struct Struct_141295360_req {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
     unsigned char unk48[0x40];          // 48
-    void* unk88;                        // 88
+    void* dlContext;                        // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141295360_req) == 0x90, "Struct_141295360_req layout");
 }
@@ -26,12 +26,12 @@ static_assert(sizeof(Struct_141295360_req) == 0x90, "Struct_141295360_req layout
 namespace {
 // Struct_141295360_dlCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141295360_dlCtx {
-    void* unk00;  // 00
+    void* stInit;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     void* unk18;                        // 18
     void* unk20;                        // 20
     unsigned char _pad_28[0x10];
-    void* unk38;  // 38
+    void* userField;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141295360_dlCtx) == 0x40, "Struct_141295360_dlCtx layout");
 }
@@ -394,7 +394,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         Opaque_141295360_userField* userField = (Opaque_141295360_userField*)*(void**)&this->unk68;
         uint64_t chunkSz = sub_1412b71a0();
 
-        dlCtx->unk00 = nullptr;
+        dlCtx->stInit = nullptr;
         BSStr_141295360* destPath = (BSStr_141295360*)((void**)dlCtx + 1);
         destPath->data = nullptr;
         destPath->len = 0;
@@ -407,13 +407,13 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         dlUrl->len = 0;
         BSString_Set_0d710((BSStr*)dlUrl, urlCstr, 0);
 
-        dlCtx->unk38 = userField;
+        dlCtx->userField = userField;
 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Storage* st = (Storage*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);
         Storage* stInit = st ? BSSystemFileStorage_ctor(st, (void*)pathCstr, 2, 2) : nullptr;
-        dlCtx->unk00 = stInit;
+        dlCtx->stInit = stInit;
 
         if (stInit && BSSystemFileStorage_IsGood((char*)stInit)) {
             uint64_t allocSz = (uint64_t)dlCtx->unk20;
@@ -425,7 +425,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
         dlCtx = nullptr;
     }
 
-    if (dlCtx->unk00 && BSSystemFileStorage_IsGood((char*)dlCtx->unk00) && dlCtx->unk18) {
+    if (dlCtx->stInit && BSSystemFileStorage_IsGood((char*)dlCtx->stInit) && dlCtx->unk18) {
         TempVec tv = {0, 0, 0};
         (*(void (**)(char*, TempVec*))(*(char**)self + 0x30))(self, &tv);
 
@@ -465,7 +465,7 @@ uint64_t BSPlatform__BSBNETFile__marketplaceDownload::DownloadFile(const char* b
                     }
                 }
                 req->unk00 = vtbl_141ad3d70;
-                req->unk88 = dlCtx;
+                req->dlContext = dlCtx;
             } else {
                 req = nullptr;
             }

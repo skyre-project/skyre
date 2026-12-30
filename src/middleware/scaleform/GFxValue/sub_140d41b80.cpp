@@ -83,7 +83,7 @@ namespace {
 // Struct_140d41b80_v17: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d41b80_v17 {
     long long unk00;                    // 00
-    Struct_140d41b80_v17_unk08* unk08;  // 08
+    Struct_140d41b80_v17_unk08* entryNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d41b80_v17) == 0x10, "Struct_140d41b80_v17 layout");
 }
@@ -139,9 +139,9 @@ extern "C" char sub_140d41b80(GFxMovieRoot* self, long long* alias /* src: GUESS
     slotIndex = unk14 & unk08;
     unk00 = slotIndex;
     entry = (Struct_140d41b80_v17*)&((Struct_140d41b80_aliasTable_el*)aliasTable)[slotIndex].unk10[0];
-    if (entry->unk00 == -2 || (entry->unk08->unk14 & unk08) != slotIndex) goto L20;
+    if (entry->unk00 == -2 || (entry->entryNode->unk14 & unk08) != slotIndex) goto L20;
     for (;;) {
-        entryNode = (Struct_140d41b80_v18*)entry->unk08;
+        entryNode = (Struct_140d41b80_v18*)entry->entryNode;
         if ((entryNode->unk14 & unk08) == slotIndex && (long long)entryNode == (long long)obj) break;
         unk00 = entry->unk00;
         if (unk00 == -1) goto L20;

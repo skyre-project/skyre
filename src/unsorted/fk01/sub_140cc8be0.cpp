@@ -44,9 +44,9 @@ namespace {
 // Struct_140cc8be0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8be0_a1 {
     float unk00;                        // 00
-    float unk04;                        // 04
+    float dot;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cc8be0_a1) == 0x10, "Struct_140cc8be0_a1 layout");
 }
@@ -57,7 +57,7 @@ struct Struct_140cc8be0_adj {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x5C];
-    unsigned int unk74;  // 74
+    unsigned int state;  // 74  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cc8be0_adj) == 0x78, "Struct_140cc8be0_adj layout");
 }
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_140cc8be0(
     while (1) {
         Struct_140cc8be0_edge* edge = (Struct_140cc8be0_edge*)*edge_ptr;
         Struct_140cc8be0_adj* adj = (Struct_140cc8be0_adj*)*(uintptr_t*)&edge->unk18;
-        uint32_t state = adj->unk74;
+        uint32_t state = adj->state;
 
         if (!state) {
             const __m128* pt = (const __m128*)adj->unk10;
@@ -94,8 +94,8 @@ extern "C" unsigned int sub_140cc8be0(
 
             float min_val = searchCtx->unk00;
             if (dot > min_val) {
-                if (dot < searchCtx->unk04)
-                    searchCtx->unk04 = dot;
+                if (dot < searchCtx->dot)
+                    searchCtx->dot = dot;
             } else {
                 float eps_dot = dot + 1.0e-7f;
                 if (eps_dot > min_val)
@@ -103,10 +103,10 @@ extern "C" unsigned int sub_140cc8be0(
                 state = 2;
             }
 
-            if (!(searchCtx->unk04 > searchCtx->unk00))
+            if (!(searchCtx->dot > searchCtx->unk00))
                 state = 4;
 
-            adj->unk74 = state;
+            adj->state = state;
 
             if (state == 1) {
                 result = sub_140cc8be0(searchCtx, (Struct_140cc8be0_a2*)adj, queryPoint, hitCount, lastEdge);
@@ -136,11 +136,11 @@ extern "C" unsigned int sub_140cc8be0(
 
 finish:
     simplexNode->unk70 = 0x7F7FFFEE;
-    int64_t count = searchCtx->unk0C;
+    int64_t count = searchCtx->count;
     if ((int32_t)count >= 100)
         return 2;
 
     ((uintptr_t*)((Struct_140cc8be0_a1_h*)searchCtx)->unkDE0)[count] = (uintptr_t)simplexNode;
-    ++(*(uint32_t*)&searchCtx->unk0C);
+    ++(*(uint32_t*)&searchCtx->count);
     return result;
 }

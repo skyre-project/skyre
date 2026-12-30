@@ -31,7 +31,7 @@ namespace {
 // Struct_140513df0_front: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140513df0_front {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long listHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140513df0_front) == 0x20, "Struct_140513df0_front layout");
 }
@@ -57,9 +57,9 @@ extern "C" char sub_140513df0(char* self) {
         Struct_140513df0_front* front = (Struct_140513df0_front*)(*listHead);  // src: GUESS (medium) (current head node)
         if (front) {
             item = (Struct_140514060*)front;
-            *listHead = front->unk18;
+            *listHead = front->listHead;
             popped = 1;
-            front->unk18 = 0;
+            front->listHead = 0;
             if (!*listHead)
                 *(long long**)&((Struct_140513df0_self_el*)((Struct_140513df0_self_h*)self)->unk128)[stripe].unk10[0] = listHead;
         } else {

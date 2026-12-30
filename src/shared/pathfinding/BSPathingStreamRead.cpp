@@ -68,8 +68,8 @@ namespace {
 struct Struct_1411b8ac0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* foundObj;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411b8ac0_entry) == 0x18, "Struct_1411b8ac0_entry layout");
 }
@@ -78,8 +78,8 @@ namespace {
 // Struct_1411eb1f0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411eb1f0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* ptrs;                        // 08  src: GUESS (low)
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -231,13 +231,13 @@ char BSPathingStreamRead::Read_b8ac0(void** slot /* src: GUESS (medium) */) {
         if (BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2) {
             unsigned long long bucket = (unsigned)(BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_qword - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked hash index)
             entry = &((Struct_1411b8ac0_entry*)BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr_2)[bucket];
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != key) {
-                    entry = (Struct_1411b8ac0_entry*)entry->unk10;
+                    entry = (Struct_1411b8ac0_entry*)entry->next;
                     if ((char*)entry == BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr)
                         goto LABEL_10;
                 }
-                foundObj = (IBSTCreator*)entry->unk08;
+                foundObj = (IBSTCreator*)entry->foundObj;
                 if (foundObj)
                     found = (Struct_1411b8ac0_found*)((char* (*)(char*, char*))(*(const IBSTCreator_vtbl**)foundObj)->CreateImpl)((char*)foundObj, BSTPathingFactoryManager_BSPathingCell_BSTSmartPointerIntrusiveRefCount_64_Read_static_ptr);
             }
@@ -288,7 +288,7 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
     savedCount = newCount;
     i = 0;
     if (newCount == 0) {
-        void** ptrs = (void**)arr->unk08;  // src: GUESS (medium) element pointer array
+        void** ptrs = (void**)arr->ptrs;  // src: GUESS (medium) element pointer array
         if (ptrs) {
             unsigned refs = arr->unk18;  // src: GUESS (medium) number of elements to release
             if (refs) {
@@ -304,7 +304,7 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
     }
     oldCount = arr->unk18;
     if (newCount != oldCount) {
-        capacity = arr->unk10;
+        capacity = arr->capacity;
         if (newCount > capacity) {
             if (capacity)
                 grown = BSScrapArrayAllocator_Reallocate(scrapArr, newCount, oldCount, 0, 0, 8);
@@ -328,13 +328,13 @@ char BSPathingStreamRead::sub_1411eb1f0(Struct_1411c6f70* scrapArr__p) {
     goto LABEL_22;
 LABEL_20:
     if (!countEqual)
-        memset(ARRAY_ELEMENT(void*, arr->unk08, keepCount), 0, 8 * delta);
+        memset(ARRAY_ELEMENT(void*, arr->ptrs, keepCount), 0, 8 * delta);
 LABEL_22:
     arr->unk18 = savedCount;
 LABEL_23:
     if (newCount) {
         do {
-            ::sub_1411eb040(this, ARRAY_ELEMENT(void*, arr->unk08, i));
+            ::sub_1411eb040(this, ARRAY_ELEMENT(void*, arr->ptrs, i));
             ++i;
         } while (i < newCount);
     }

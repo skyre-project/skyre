@@ -33,7 +33,7 @@ namespace {
 struct Struct_140476fd0_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140476fd0_arr) == 0x18, "Struct_140476fd0_arr layout");
@@ -174,7 +174,7 @@ void BGSProcedureLockUnlockExecState::Process(void*** pkgData /* src: GUESS (low
                         {
                             LockGuard guard((unsigned*)sub_140704c30((char*)procList));
                             Struct_140476fd0_arr* arr = (Struct_140476fd0_arr*)AIProcess_QKnowledgeArray((char*)procList);
-                            uint32_t count = arr->unk10;
+                            uint32_t count = arr->count;
                             if (count != 0) {
                                 char* cur = (char*)arr->unk00;
                                 char* end = (char*)&((Struct_140476fd0_cur_el*)cur)[(uint64_t)count];

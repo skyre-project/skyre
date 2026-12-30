@@ -196,7 +196,7 @@ struct Struct_141065d20_record {
     unsigned char _pad_1C[0x4];
     float unk20;  // 20
     unsigned char _pad_24[0x18];
-    int unk3C;  // 3C
+    int stamp;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141065d20_record) == 0x40, "Struct_141065d20_record layout");
 }
@@ -271,14 +271,14 @@ struct Struct_141064d20_self {
     unsigned char _pad_CC[0x4];
     unsigned char unkD0[0x40];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unk110[0x70];         // 110  src: SHAPE (embedded object: address only)
-    float unk180;                       // 180
-    float unk184;                       // 184
+    float normVelX;                       // 180  src: GUESS (low)
+    float stepData;                       // 184  src: GUESS (low)
     float unk188;                       // 188
     unsigned char _pad_18C[0x14];
     int unk1A0;  // 1A0
     unsigned char _pad_1A4[0x3C];
     unsigned char unk1E0[0x18];         // 1E0  src: SHAPE (embedded object: address only)
-    char* unk1F8;                       // 1F8
+    char* table;                       // 1F8  src: GUESS (low)
     unsigned char _pad_200[0x1C];
     int unk21C;                         // 21C
     int unk220;                         // 220
@@ -355,7 +355,7 @@ struct Struct_141067e90_v16 {
     unsigned char _pad_0[0x18];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radiusVal;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_141067e90_v16) == 0x28, "Struct_141067e90_v16 layout");
@@ -417,8 +417,8 @@ struct Struct_141067e90_queryBytes {
     unsigned char unk10[0x10];          // 10
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    void* queryCollidable;                        // 30  src: GUESS (low)
+    unsigned int keyIndex;                 // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_141067e90_queryBytes) == 0x40, "Struct_141067e90_queryBytes layout");
@@ -749,7 +749,7 @@ namespace {
 // Struct_1410663f0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410663f0_owner {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char ownerType;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1410663f0_owner) == 0x168, "Struct_1410663f0_owner layout");
@@ -759,7 +759,7 @@ namespace {
 struct Struct_1410663f0_rayCaster {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x10];
-    int unk18;  // 18
+    int shapeType;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1410663f0_rayCaster) == 0x20, "Struct_1410663f0_rayCaster layout");
@@ -770,7 +770,7 @@ struct Struct_1410663f0_v5 {
     unsigned char _pad_0[0x18];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float probeRadius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410663f0_v5) == 0x28, "Struct_1410663f0_v5 layout");
@@ -778,7 +778,7 @@ static_assert(sizeof(Struct_1410663f0_v5) == 0x28, "Struct_1410663f0_v5 layout")
 namespace {
 // Struct_1410663f0_shapeEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410663f0_shapeEntry {
-    unsigned long long unk00;  // 00
+    unsigned long long rayCaster;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -1001,7 +1001,7 @@ int bhkCharacterController::Move(char* sd) {
         f.T[2] = _mm_setr_ps(f.M[2], f.M[5], f.M[8], 0.0f);
         ((void (*)(char*, __m128*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->SetTransformImpl)((char*)self, f.T);  // class: GUESS (confidence: medium) (read, not recorded)
         {
-            char* tbl = self->unk1F8;  // src: GUESS (medium) (state table)
+            char* tbl = self->table;  // src: GUESS (medium) (state table)
             char* h = hkpCharacterStateManager_getState(tbl, hkpCharacterContext_getState(st));  // src: GUESS (medium) (state handler)
             ((void (*)(char*, char*))((const bhkCharacterState_vtbl*)(vt(h)))->Update_8)(h, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
         }
@@ -1017,11 +1017,11 @@ int bhkCharacterController::Move(char* sd) {
             stepData = gf(g_HighProcessData_ctor_float);
             a2 = gf(g_HighProcessData_ctor_float_2);
         }
-        self->unk180 = normVelX;
-        self->unk184 = stepData;
+        self->normVelX = normVelX;
+        self->stepData = stepData;
         self->unk188 = a2;
         this->outVelocity.unk00 = normVelX * k;
-        this->outVelocity.unk04 = self->unk184 * k;
+        this->outVelocity.unk04 = self->stepData * k;
         this->outVelocity.unk08 = self->unk188 * k;
         this->outVelocity.unk0C = 0;
         ((void (*)(char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->PostIntegrateImpl)((char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1193,8 +1193,8 @@ int bhkCharacterController::Move(char* sd) {
                 --steps;
                 ((void (*)(char*, char*))((const bhkCharacterController_vtbl*)(vt((char*)self)))->GetLinearVelocityImpl)((char*)self, vel);  // class: GUESS (confidence: medium) (read, not recorded)
                 if (settled && hkpCharacterContext_getState(st) != 2) self->unk98 = 0;
-                self->unk180 = F(vel, 0) * c;
-                self->unk184 = ((Struct_141064d20_vel*)vel)->unk04 * c;
+                self->normVelX = F(vel, 0) * c;
+                self->stepData = ((Struct_141064d20_vel*)vel)->unk04 * c;
                 self->unk188 = ((Struct_141064d20_vel*)vel)->unk08 * c;
                 bool skip = false;  // src: GUESS (medium) (skip the state-flag update)
                 if (((Struct_141064d20_sd_v*)sd)->unk20 == 0 && hkpCharacterContext_getState(st) == 0 && !ne(gf(NiPoint3_ZERO), ((Struct_141064d20_sd*)sd)->unk10) &&
@@ -1251,7 +1251,7 @@ int bhkCharacterController::Move(char* sd) {
             L_b69:
                 hkTimer(kTtUpdate);
                 {
-                    char* tbl = self->unk1F8;  // src: GUESS (medium) (state table)
+                    char* tbl = self->table;  // src: GUESS (medium) (state table)
                     char* h = hkpCharacterStateManager_getState(tbl, hkpCharacterContext_getState(st));  // src: GUESS (medium) (state handler)
                     ((void (*)(char*, char*))((const bhkCharacterState_vtbl*)(vt(h)))->Update_8)(h, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
                 }
@@ -1351,7 +1351,7 @@ void bhkCharacterController::ChangeSize(float stepScale /* src: GUESS (medium) *
             int stamp = *(int*)&record->unk20;  // src: GUESS (low) (copied tag field)
             ((float*)&posA)[2] = ((float*)&posA)[2] - delta;
             _mm_storeu_ps(&((Struct_141065d20_record_2*)record)->unk30, posA);
-            record->unk3C = stamp;
+            record->stamp = stamp;
             Struct_141065d20_record2* record2 = (Struct_141065d20_record2*)*(char**)&node->referencedObject;  // src: GUESS (medium) (same object re-read)
             bool done = false;  // src: GUESS (medium) (write-back succeeded flag)
             if (record2) {
@@ -1648,7 +1648,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     char* ownerBytes = (char*)queryBytes->unk20;
     Opaque_141067e90_v5* ownerAddr = (Opaque_141067e90_v5*)(ownerBytes + (intptr_t)((hkpCollidable*)ownerBytes)->ownerOffset);
 
-    hkpCollidable* queryCollidable = (hkpCollidable*)queryBytes->unk30;
+    hkpCollidable* queryCollidable = (hkpCollidable*)queryBytes->queryCollidable;
     __m128* collidableData = nullptr;
     if ((unsigned char)queryCollidable->broadPhaseHandle.type == 1) {
         collidableData = (__m128*)((char*)queryCollidable + (intptr_t)(int8_t)(unsigned char)queryCollidable->ownerOffset);
@@ -1660,7 +1660,7 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
 
     if (collidableData) {
         Struct_141067e90* shapeWrap = (Struct_141067e90*)bhkUtilFunctions_GetTriCollectionFromShape(queryCollidable->shape);
-        unsigned int keyIndex = queryBytes->unk38;
+        unsigned int keyIndex = queryBytes->keyIndex;
         if (shapeWrap) {
             shapeWrap = shapeWrap->unk10;
         }
@@ -1685,14 +1685,14 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
         return contactFlag;
     }
 
-    hkpShape* shapeObj = (hkpShape*)*(void**)queryBytes->unk30;
+    hkpShape* shapeObj = (hkpShape*)*(void**)queryBytes->queryCollidable;
     void* shapeCopy = shapeObj;
     float radiusVal = this->radius;
     Struct_141067e90_v16* contactHolder = (Struct_141067e90_v16*)*(char**)queryBytes->unk20;
     void* v71_ptr = contactHolder;
     uint32_t type89 = contactHolder->unk18;
     if (type89 == 5) {
-        radiusVal = contactHolder->unk20;
+        radiusVal = contactHolder->radiusVal;
     }
 
     __m128 queryPos = *(__m128*)queryBytes;
@@ -1772,11 +1772,11 @@ bool bhkCharacterController::IsStep(void* query /* src: GUESS (medium) */) {
     RayHitOutput rayOut;
     char rayBuffer[584];
 
-    if (queryBytes->unk38 != 0xFFFFFFFF) {
+    if (queryBytes->keyIndex != 0xFFFFFFFF) {
         Struct_141067e90* subShape = (Struct_141067e90*)bhkUtilFunctions_GetTriCollectionFromShape(shapeObj);
         if (subShape) {
             hkpShapeContainer* subObj = (hkpShapeContainer*)&subShape->unk20;
-            __m128* childShape = (__m128*)((void* (*)(void*, unsigned int, char*))(*(const hkpShapeContainer_vtbl**)subObj)->getChildShape)(subObj, queryBytes->unk38, rayBuffer);
+            __m128* childShape = (__m128*)((void* (*)(void*, unsigned int, char*))(*(const hkpShapeContainer_vtbl**)subObj)->getChildShape)(subObj, queryBytes->keyIndex, rayBuffer);
             __m128 transformRowA = collidableData[0x17];
             __m128 transformRowB = collidableData[0x18];
             __m128 transformRowC = collidableData[0x19];
@@ -2124,7 +2124,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
         Struct_1410663f0_v5* shapeRef = (Struct_1410663f0_v5*)firstShape->referencedObject;
         if (shapeRef && shapeRef->unk18 == 5) {
             if (shapeRef) {
-                probeRadius = shapeRef->unk20;
+                probeRadius = shapeRef->probeRadius;
             } else {
                 probeRadius = g_bhkConvexVerticesShape_Create_af070_float;
             }
@@ -2156,7 +2156,7 @@ bool bhkCharacterController::CheckInsideOfObject() {
             if (shapeEntry->unk28 == 1) {
                 Struct_1410663f0_owner* owner = (Struct_1410663f0_owner*)((int64_t)shapeEntry + (int8_t)shapeEntry->unk20);  // src: GUESS (medium)
                 if (owner) {
-                    uint8_t ownerType = owner->unk160;  // src: GUESS (medium)
+                    uint8_t ownerType = owner->ownerType;  // src: GUESS (medium)
                     if (ownerType == 4 || ownerType == 5)
                         goto LABEL_12;
                 }
@@ -2179,8 +2179,8 @@ bool bhkCharacterController::CheckInsideOfObject() {
             continue;
         default:
         LABEL_12: {
-            Struct_1410663f0_rayCaster* rayCaster = (Struct_1410663f0_rayCaster*)shapeEntry->unk00;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
-            int32_t shapeType = rayCaster->unk18;  // src: GUESS (medium)
+            Struct_1410663f0_rayCaster* rayCaster = (Struct_1410663f0_rayCaster*)shapeEntry->rayCaster;  // src: GUESS (medium) (object whose vtbl slot 0x40 casts rays)
+            int32_t shapeType = rayCaster->shapeType;  // src: GUESS (medium)
             if (((shapeType - 6) & 0xFFFFFFF9) == 0 && shapeType != 0xC) {
                 RayInput rayIn;
                 RayOutput rayOut;

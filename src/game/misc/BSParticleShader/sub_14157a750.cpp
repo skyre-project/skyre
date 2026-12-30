@@ -38,7 +38,7 @@ namespace {
 // Struct_14157a750_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157a750_other {
     unsigned char _pad_0[0x8];
-    Struct_14157a750_otherSub* unk08;  // 08
+    Struct_14157a750_otherSub* otherSub;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157a750_other) == 0x10, "Struct_14157a750_other layout");
 }
@@ -47,7 +47,7 @@ namespace {
 // Struct_14157a750_otherSub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157a750_otherSub {
     unsigned char _pad_0[0x190];
-    Struct_14157a750_otherData* unk190;  // 190
+    Struct_14157a750_otherData* otherData;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157a750_otherSub) == 0x198, "Struct_14157a750_otherSub layout");
 }
@@ -71,15 +71,15 @@ extern "C" __int64 sub_14157a750(Opaque_14157a750_ctx* ctx /* src: GUESS (low) *
     if ((unsigned int)(mode - 4) > 1)
         return D3DXMatrixMultiplyTranspose(dstRow, buf, g_BSGraphics_UpdatePerFrameConstants_vector_4);
     result = D3DXMatrixTranspose_a9c78(dstRow, g_BSWaterShader_SetupGeometry_vector);
-    otherSub = other->unk08;
+    otherSub = other->otherSub;
     if (mode == 5) {
-        otherData = (Struct_14157a750_otherData_2*)otherSub->unk190;
+        otherData = (Struct_14157a750_otherData_2*)otherSub->otherData;
         if (!otherData)
             return result;
         if (otherData->unk18 != 4)
             return result;
     } else {
-        otherData = (Struct_14157a750_otherData_2*)otherSub->unk190;
+        otherData = (Struct_14157a750_otherData_2*)otherSub->otherData;
         if (!otherData)
             return result;
         if (otherData->unk18 != 3)

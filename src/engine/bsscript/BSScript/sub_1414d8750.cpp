@@ -13,8 +13,8 @@ namespace {
 struct Struct_1414d8750_ent {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
-    char unk18;                         // 18
+    void* sig;                        // 10  src: GUESS (low)
+    char emaj;                         // 18  src: GUESS (low)
     char unk19;                         // 19
     unsigned char _pad_1A[0x6];
 };
@@ -121,7 +121,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
             }
             {
                 Struct_1414d8750_ent* ent = &((Struct_1414d8750_ent*)BSScript_ByteCode_kInstructionDefsC)[(unsigned long long)op];
-                unsigned char emaj = ent->unk18;
+                unsigned char emaj = ent->emaj;
                 if (major < emaj || (major == emaj && minor < (unsigned char)ent->unk19)) {
                     crt_sprintf_s_18990(dest, 0x400, "Opcode too new for file version: 0x%Xh", op);
                     BSScript_ErrorLogger_PostError_99f20(logger, name, dest, 2);
@@ -130,7 +130,7 @@ extern "C" bool sub_1414d8750(BSScript__UnlinkedTypes__InstructionStream* stream
                 if (ok) {
                     unsigned arg = 0;
                     int variadic = 0;
-                    const char* sig = (const char*)ent->unk10;
+                    const char* sig = (const char*)ent->sig;
                     u64 nsig = -1;
                     do
                         ++nsig;

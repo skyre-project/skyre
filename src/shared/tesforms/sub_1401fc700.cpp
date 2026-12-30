@@ -46,7 +46,7 @@ struct Struct_1401fc700_container {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* outerTable;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc700_container) == 0x28, "Struct_1401fc700_container layout");
 }
@@ -56,10 +56,10 @@ namespace {
 struct Struct_1401fc700_innerNode {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x4];           // 08
-    int unk0C;                          // 0C
+    int innerCount;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* innerTable;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc700_innerNode) == 0x30, "Struct_1401fc700_innerNode layout");
 }
@@ -82,7 +82,7 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                  Opaque_1401fc700_unused* unused /* src: GUESS (low) */,
                                  bool clearOuter /* src: GUESS (medium) */) {
     s64 returnValue = clearOuter;  // src: GUESS (medium)
-    Struct_1401fc700_outerTable* outerTable = (Struct_1401fc700_outerTable*)container->unk20;  // src: GUESS (medium)
+    Struct_1401fc700_outerTable* outerTable = (Struct_1401fc700_outerTable*)container->outerTable;  // src: GUESS (medium)
     if (outerTable) {
         int outerCount = container->unk04;  // src: GUESS (medium)
         if (outerCount) {
@@ -93,9 +93,9 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                     Struct_1401fc700_innerNode* innerNode = (Struct_1401fc700_innerNode*)*(char**)(outerEntry - 8);  // src: GUESS (medium)
                     if (innerNode) {
                         char* innerHeader = (char*)&innerNode->unk08;  // src: GUESS (medium)
-                        Struct_1401fc700_innerTable* innerTable = (Struct_1401fc700_innerTable*)innerNode->unk28;  // src: GUESS (medium)
+                        Struct_1401fc700_innerTable* innerTable = (Struct_1401fc700_innerTable*)innerNode->innerTable;  // src: GUESS (medium)
                         if (innerTable) {
-                            int innerCount = innerNode->unk0C;  // src: GUESS (medium)
+                            int innerCount = innerNode->innerCount;  // src: GUESS (medium)
                             if (innerCount) {
                                 char* innerEntry = (char*)&innerTable->unk10;  // src: GUESS (medium)
                                 do {
@@ -111,16 +111,16 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
                                     }
                                     innerEntry += 0x18;
                                 } while (innerCount);
-                                innerTable = (Struct_1401fc700_innerTable*)innerNode->unk28;
+                                innerTable = (Struct_1401fc700_innerTable*)innerNode->innerTable;
                                 innerHeader = (char*)&innerNode->unk08;
                             }
                             // Release the inner table through the allocator.
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                             MemoryManager_Instance_cbuffer.Deallocate(innerTable, false);
-                            innerNode->unk28 = 0;
+                            innerNode->innerTable = 0;
                         }
-                        innerNode->unk0C = 0;
+                        innerNode->innerCount = 0;
                         innerNode->unk10 = 0;
                         sub_1401fd670(innerHeader);
                         FreeRec((char*)innerNode);
@@ -133,12 +133,12 @@ extern "C" __int64 sub_1401fc700(Struct_1401fc700_container* container /* src: G
             returnValue = clearOuter;
         }
         if (clearOuter) {
-            Opaque_1401fc700_outerTable* outerTableCopy = (Opaque_1401fc700_outerTable*)container->unk20;  // src: GUESS (medium)
+            Opaque_1401fc700_outerTable* outerTableCopy = (Opaque_1401fc700_outerTable*)container->outerTable;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(outerTableCopy, false);
             container->unk04 = 0;
-            container->unk20 = 0;
+            container->outerTable = 0;
             outerCount = 0;
         }
         container->unk08 = outerCount;

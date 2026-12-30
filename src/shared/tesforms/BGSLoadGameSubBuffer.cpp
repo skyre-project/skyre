@@ -136,7 +136,7 @@ struct Struct_140638800_src {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x4];
-    unsigned int unk14;  // 14
+    unsigned int length;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -374,7 +374,7 @@ void BGSLoadGameSubBuffer::CopyBuffer(void* src__p) {
     Struct_1406385f0* out /* src: GUESS (medium) */ = (Struct_1406385f0*)this;
     const Struct_140638800_src* src /* src: GUESS (medium) */ = (const Struct_140638800_src*)src__p;
     TagScope_140638800 tag(0x5B);  // src: GUESS (low) RAII alloc-tag restore
-    unsigned len = src->unk14;  // src: GUESS (medium) payload length at +0x14
+    unsigned len = src->length;  // src: GUESS (medium) payload length at +0x14
     if (len) {
         unsigned hdrLen = GetVariableSizedValueSize(len);  // src: GUESS (medium) header size for len
         BGSSaveLoadBuffer_AllocateBuffer(out, hdrLen + len + 1);

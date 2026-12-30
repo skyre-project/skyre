@@ -28,7 +28,7 @@ struct Struct_1401f9df0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f9df0_entry) == 0x18, "Struct_1401f9df0_entry layout");
 }
@@ -71,12 +71,12 @@ extern "C" long long sub_1401f9df0(clib::BSTScatterTable* table /* src: GUESS (m
     {
         unsigned long long bucketIndex = (unsigned)hashOrNode & (table->capacity - 1);
         entry = (Struct_1401f9df0_entry*)(buckets + 0x18 * bucketIndex);
-        if (entry->unk10 == 0)
+        if (entry->next == 0)
             goto LABEL5;
     }
     // Walk the collision chain looking for an existing entry with this key.
     while (entry->unk00 != key) {
-        entry = (Struct_1401f9df0_entry*)entry->unk10;
+        entry = (Struct_1401f9df0_entry*)entry->next;
         if ((long long)entry == (long long)table->sentinel)
             goto LABEL5;
     }

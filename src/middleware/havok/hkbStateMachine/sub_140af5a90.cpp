@@ -160,7 +160,7 @@ struct Struct_140af5a90_slot {
     short unk06;                        // 06
     short unk08;                        // 08
     unsigned short unk0A;               // 0A
-    int unk0C;                          // 0C
+    int state;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af5a90_slot) == 0x10, "Struct_140af5a90_slot layout");
 }
@@ -375,7 +375,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
             *(unsigned*)&slot->unk06 = src->unk00;
             slot->unk0A = src->unk04;
             Struct_140af5a90_e* e = (Struct_140af5a90_e*)entryOf((char*)self, (char*)graph, (short*)src);
-            slot->unk0C = e->unk34;
+            slot->state = e->unk34;
             tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             if (tls->stack.slabSize < (int)u ||
                 (long long)(int)((u + 15) & 0xfffffff0) + (long long)ids != (long long)tls->stack.cur ||
@@ -449,7 +449,7 @@ extern "C" void sub_140af5a90(hkbStateMachine* self, Opaque_140af5a90_p2* behavi
                 slot->unk06 = w0;
                 slot->unk08 = w1;
                 slot->unk0A = w2;
-                slot->unk0C = state;
+                slot->state = state;
             }
             outRecords->size = outRecords->size + 1;
         }

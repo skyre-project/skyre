@@ -12,7 +12,7 @@ namespace {
 // Struct_141061860_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141061860_entry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* ownerObj;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141061860_entry) == 0x20, "Struct_141061860_entry layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_141061860_typeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061860_typeNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141061860_typeNode) == 0x10, "Struct_141061860_typeNode layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_141061860_ee: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061860_ee {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* ownerObj;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141061860_ee) == 0x20, "Struct_141061860_ee layout");
 }
@@ -66,7 +66,7 @@ struct Struct_141061860_group {
     void* unk10;  // 10
     unsigned char _pad_18[0xE8];
     void* unk100;                       // 100
-    unsigned short unk108;              // 108
+    unsigned short count;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x6];
     void* unk110;                       // 110
     int unk118;                         // 118
@@ -102,7 +102,7 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
             found = true;
             break;
         }
-        typeNode = (Struct_141061860_typeNode*)typeNode->unk08;
+        typeNode = (Struct_141061860_typeNode*)typeNode->next;
     }
     if (!found) return 0;
 
@@ -115,13 +115,13 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
 
     bool ok = true;  // src: GUESS (high)
     int index = 0;  // src: GUESS (medium)
-    int count = group->unk108;  // src: GUESS (medium)
+    int count = group->count;  // src: GUESS (medium)
     long long offset = 0;  // src: GUESS (medium)
     while (index < count) {
         if (!ok) goto done;
         {
             Struct_141061860_entry* entry = (Struct_141061860_entry*)*(char**)((char*)group->unk100 + offset);  // src: GUESS (medium)
-            char* ownerObj = entry->unk18;  // src: GUESS (low)
+            char* ownerObj = entry->ownerObj;  // src: GUESS (low)
             if (vt58(ownerObj) == 0xb)
                 ok = true;
             else
@@ -129,7 +129,7 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
         }
         ++index;
         offset += 0x40;
-        count = group->unk108;
+        count = group->count;
     }
     if (!ok) goto done;
 
@@ -143,7 +143,7 @@ extern "C" long long sub_141061860(s64* list /* src: GUESS (low) */, BSFadeNode*
             void* entry = *(void**)((char*)group->unk110 + arrOff);  // src: GUESS (low)
             if (*(unsigned char*)hkpConstraintInstance_isEnabled(entry, &scratch) != 0) {
                 Struct_141061860_ee* ee = (Struct_141061860_ee*)*(char**)((char*)group->unk110 + arrOff);  // src: GUESS (low)
-                char* ownerObj = (char*)ee->unk18;  // src: GUESS (low)
+                char* ownerObj = (char*)ee->ownerObj;  // src: GUESS (low)
                 hit = (vt58(ownerObj) != 0xb);
             }
             ++iter;

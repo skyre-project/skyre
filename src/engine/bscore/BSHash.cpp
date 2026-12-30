@@ -20,9 +20,9 @@ namespace {
 struct Struct_140ec4350_hash {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char count;                // 02  src: GUESS (low)
     unsigned char unk03;                // 03
-    unsigned int unk04;                 // 04
+    unsigned int hash;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec4350_hash) == 0x8, "Struct_140ec4350_hash layout");
 }
@@ -96,10 +96,10 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
     unsigned int hash;
     int c;
     result->unk03 = (unsigned char)tolower(name[0]);  // first letter
-    result->unk04 = 0;                                // hash
+    result->hash = 0;                                // hash
     hash = 0;
     if (!result->unk03) {
-        result->unk02 = 0;  // length
+        result->count = 0;  // length
         result->unk01 = 0;
         result->unk00 = 0;  // last letter
         return;
@@ -115,16 +115,16 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
             ++p;
             ++end;
         }
-        result->unk02 = (unsigned char)count;
-        result->unk04 = hash;
+        result->count = (unsigned char)count;
+        result->hash = hash;
         result->unk01 = (unsigned char)tolower(p[0]);
         result->unk00 = (unsigned char)tolower(p[1]);
     } else {
         if (p[0]) {
             result->unk00 = (unsigned char)tolower(p[0]);
-            result->unk02 = 2;
+            result->count = 2;
         } else {
-            result->unk02 = 1;
+            result->count = 1;
             result->unk00 = result->unk03;
         }
         result->unk01 = 0;
@@ -142,7 +142,7 @@ void BSHash::Create(unsigned char* name /* src: GUESS (high) */, void* ext__p, v
             ++p;
         }
         *write = 0;
-        result->unk04 += hash;
+        result->hash += hash;
         // the first four letters of an extension are compared as one number; 6 known extensions
         const unsigned int code = *(const unsigned int*)lower;
         for (unsigned int i = 0; i < 6; ++i) {

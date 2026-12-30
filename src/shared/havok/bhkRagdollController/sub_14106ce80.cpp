@@ -33,7 +33,7 @@ struct Struct_14106ce80_container {
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_14106ce80_container) == 0x30, "Struct_14106ce80_container layout");
@@ -84,7 +84,7 @@ extern "C" char sub_14106ce80(Struct_14106ce80_self* self /* src: GUESS (medium)
         if (flag371) {
             Struct_14106ce80_container* container = (Struct_14106ce80_container*)self->unk50;  // src: GUESS (low)
             if (container) {
-                int count = container->unk28;  // src: GUESS (medium)
+                int count = container->count;  // src: GUESS (medium)
                 int index = 0;  // src: GUESS (medium)
                 Opaque_14106ce80_firstItem* firstItem = 0;  // src: GUESS (low)
                 if (count && *(char**)(container->unk20)) {
@@ -105,7 +105,7 @@ extern "C" char sub_14106ce80(Struct_14106ce80_self* self /* src: GUESS (medium)
                                             result = target->Remove((hkpConstraintInstance*)item);
                                         ++index;
                                         itemSlot += 8;
-                                    } while (index < container->unk28);
+                                    } while (index < container->count);
                                 }
                             }
                         }

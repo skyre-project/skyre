@@ -17,7 +17,7 @@ namespace {
 // Struct_141210500_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141210500_dst {
     float unk00;                        // 00
-    float unk04;                        // 04
+    float sinZ;                        // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
@@ -54,7 +54,7 @@ extern "C" void sub_141210500(float* src /* src: GUESS (medium) */, Struct_14121
         float sinZ = _mm_cvtss_f32(s);  // src: GUESS (low)
         float cosZ = _mm_cvtss_f32(_mm_shuffle_ps(s, s, 1));  // src: GUESS (low)
         if (x == 0.0f) {
-            dst->unk04 = sinZ;
+            dst->sinZ = sinZ;
             dst->unk0C = NegLane0(s);
             dst->unk00 = cosZ;
             dst->unk10 = cosZ;

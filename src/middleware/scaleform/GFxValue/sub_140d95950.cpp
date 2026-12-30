@@ -41,7 +41,7 @@ namespace {
 // Struct_140d95950_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95950_r {
     Struct_140d95950_r_unk00* unk00;    // 00
-    long long unk08;                    // 08
+    long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d95950_r) == 0x10, "Struct_140d95950_r layout");
 }
@@ -97,14 +97,14 @@ extern "C" char sub_140d95950(GFxEditTextCharacter* textField /* src: GUESS (low
         char* arr = (char*)textField->unk1A0;
         if (arr) {
             Struct_140d95950_r* r = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(arr, &startPos, rsi);
-            long long idx = r->unk08;
+            long long idx = r->index;
             if (idx < 0 || (unsigned long long)idx >= r->unk00->unk08) {
                 int e = G_towupper(rsi);
                 int f = G_towlower(rsi);
                 if ((int)rsi != e) f = e;
                 rsi = f;
                 Struct_140d95950_r* r2 = (Struct_140d95950_r*)GRangeDataArray_GetIteratorAt(textField->unk1A0, &endPos, f);
-                long long idx2 = r2->unk08;
+                long long idx2 = r2->index;
                 if (idx2 < 0 || (unsigned long long)idx2 >= r2->unk00->unk08)
                     return 0;
             }

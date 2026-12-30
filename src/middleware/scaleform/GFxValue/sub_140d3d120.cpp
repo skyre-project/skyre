@@ -98,7 +98,7 @@ namespace {
 // Struct_140d3d120_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d120_v15 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeIndex;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140d3d120_v15) == 0x20, "Struct_140d3d120_v15 layout");
@@ -117,9 +117,9 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
     ++*(uint64_t*)*self;
     Struct_140d3d120_v8* tableData = (Struct_140d3d120_v8*)*self;
     Struct_140d3d120_v15* occupiedEntry = (Struct_140d3d120_v15*)&((Struct_140d3d120_tableData_el*)tableData)[slotIndex];
-    uint64_t unk10 = occupiedEntry->unk10;
+    uint64_t unk10 = occupiedEntry->freeIndex;
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {
-        occupiedEntry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         Struct_140d3d120_v11* unk18 = (Struct_140d3d120_v11*)key[0];
         occupiedEntry->unk18 = (uint64_t)unk18;
         ++unk18->unk10;
@@ -135,7 +135,7 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
     Struct_140d3d120_v15* entry = (Struct_140d3d120_v15*)&((Struct_140d3d120_tableData_el*)tableData)[freeIndex];
     uint64_t naturalIndex = ((Struct_140d3d120_unk18*)occupiedEntry->unk18)->unk14 & unk08;
     if (naturalIndex == slotIndex) {
-        entry->unk10 = unk10;
+        entry->freeIndex = unk10;
         Struct_140d3d120_v17* unk18 = (Struct_140d3d120_v17*)occupiedEntry->unk18;
         entry->unk18 = (uint64_t)unk18;
         ++unk18->unk10;
@@ -147,13 +147,13 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
         occupiedEntry->unk18 = (uint64_t)keyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
-        occupiedEntry->unk10 = freeIndex;
+        occupiedEntry->freeIndex = freeIndex;
         return res;
     } else {
         unsigned long long* chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[naturalIndex].unk10;
         for (uint64_t i = *chainLink; i != slotIndex; i = *chainLink)
             chainLink = (unsigned long long*)&((Struct_140d3d120_tableData_el*)tableData)[i].unk10;
-        entry->unk10 = unk10;
+        entry->freeIndex = unk10;
         Struct_140d3d120_v23* unk18 = (Struct_140d3d120_v23*)occupiedEntry->unk18;
         entry->unk18 = (uint64_t)unk18;
         ++unk18->unk10;
@@ -166,7 +166,7 @@ extern "C" void* sub_140d3d120(unsigned long long* self, void* pmemAddr /* src: 
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
         occupiedEntry->unk18 = (uint64_t)reloadedKeyNode;
         void* res = GFxMovieRoot_InvokeAliasInfo_assign((long long*)((uint64_t)occupiedEntry + 0x20), key + 1);
-        occupiedEntry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         return res;
     }
 }

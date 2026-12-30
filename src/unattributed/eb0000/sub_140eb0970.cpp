@@ -35,13 +35,13 @@ static_assert(sizeof(Struct_140eb0970_activeNode) == 0xA, "Struct_140eb0970_acti
 namespace {
 // Struct_140eb0970_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb0970_table {
-    long long unk00;                    // 00
+    long long slotStride;                    // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
-    long long unk10;                    // 10
+    long long firstNode;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char _pad_20[0x8];
-    long long unk28;                    // 28
+    long long activeNode;                    // 28  src: GUESS (low)
     long long unk30;                    // 30
     long long unk38;                    // 38
 };
@@ -54,9 +54,9 @@ extern "C" void sub_140eb0970(Struct_140eb0970_table* table /* src: GUESS (mediu
     EnterCriticalSection((LPCRITICAL_SECTION)((long long*)table + 0x10));
     Struct_140eb0970_node* node = (Struct_140eb0970_node*)table->unk30;  // src: GUESS (medium)
     char* altNode = 0;  // src: GUESS (medium)
-    unsigned long long slotStride = table->unk00;  // src: GUESS (medium)
-    char* firstNode = (char*)table->unk10;  // src: GUESS (medium)
-    unsigned long long blockSpan = (unsigned long long)table->unk00 * table->unk08;  // src: GUESS (medium)
+    unsigned long long slotStride = table->slotStride;  // src: GUESS (medium)
+    char* firstNode = (char*)table->firstNode;  // src: GUESS (medium)
+    unsigned long long blockSpan = (unsigned long long)table->slotStride * table->unk08;  // src: GUESS (medium)
     char* pastLastNode = firstNode + 16 * table->unk18;  // src: GUESS (medium)
     if ((char*)((Struct_140eb0970_node_2*)node)->unk10 != pastLastNode)
         altNode = (char*)((Struct_140eb0970_node_2*)node)->unk10;
@@ -102,7 +102,7 @@ L9:
     if (activeNode->unk09 == table->unk08) {
         char* spareNode = (char*)table->unk38;  // src: GUESS (medium)
         if (spareNode) {
-            char* lastNode = (char*)(table->unk10 - 0x10 + 0x10 * table->unk18);  // src: GUESS (medium)
+            char* lastNode = (char*)(table->firstNode - 0x10 + 0x10 * table->unk18);  // src: GUESS (medium)
             if (lastNode == (char*)activeNode) {
                 table->unk30 = (long long)spareNode;
             } else if (lastNode != spareNode) {
@@ -113,7 +113,7 @@ L9:
             sub_140eacd60((char*)*(long long*)lastNode);
             activeNode = (Struct_140eb0970_activeNode*)table->unk30;
             --table->unk18;
-            table->unk28 = (long long)activeNode;
+            table->activeNode = (long long)activeNode;
         }
         table->unk38 = (long long)activeNode;
     }

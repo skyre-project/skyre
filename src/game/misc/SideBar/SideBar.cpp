@@ -66,7 +66,7 @@ struct Struct_1415fb300_text;
 namespace {
 // Struct_1415fae50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fae50_e {
-    Struct_1415fb300_text* unk00;       // 00
+    Struct_1415fb300_text* text;       // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -289,7 +289,7 @@ namespace {
 struct Struct_1415fc030_key {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int index;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415fc030_key) == 0x10, "Struct_1415fc030_key layout");
 }
@@ -387,7 +387,7 @@ static_assert(sizeof(Struct_1415fb8b0_menuEntry) == 0x8, "Struct_1415fb8b0_menuE
 namespace {
 // Struct_1415fb8b0_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415fb8b0_nameObj {
-    void* unk00;  // 00
+    void* strData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -487,7 +487,7 @@ char SideBar::HitTest(float* pt /* src: GUESS (medium) */, Struct_1415fae50* out
                         for (;;) {
                             Struct_1415fae50_e* e = (Struct_1415fae50_e*)((char**)this->unk68)[i];  // src: GUESS (medium) current child entry
                             if (e->unk08) {
-                                void* c = e->unk00;  // src: GUESS (medium) child object
+                                void* c = e->text;  // src: GUESS (medium) child object
                                 if ((*(char (**)(void*, float*, void*))(*(char**)c + 0x20))(c, pt, out)) {
                                     out->unk0C = i;
                                     return 1;
@@ -601,7 +601,7 @@ void SideBar::Render() {
     for (size_t i = 0; i < entry_count; ++i) {  // src: GUESS (low)
         Struct_1415fae50_e* entry = (Struct_1415fae50_e*)((char**)this->unk68)[i];  // src: GUESS (medium)
         if (entry->unk08) {
-            Struct_1415fb300_text* text = entry->unk00;  // src: GUESS (medium)
+            Struct_1415fb300_text* text = entry->text;  // src: GUESS (medium)
             void (*text_fn)(void*) = *(void (**)(void*))(text->unk00)->unk10;  // src: GUESS (medium)
             if ((char*)text->unk00 == vtbl_141b599b8) {
                 if (text->unk68 > 0) {
@@ -852,7 +852,7 @@ void SideBar::MoveToPrevEnabledItem() {
 void SideBar::HandleFocusChange(void* key__p) {
     SKD_FN(1415fc030);
     Struct_1415fc030_key* key /* src: GUESS (low) */ = (Struct_1415fc030_key*)key__p;
-    int64_t index = key->unk0C;  // src: GUESS (medium)
+    int64_t index = key->index;  // src: GUESS (medium)
     char** begin = (char**)this->unk68;  // src: GUESS (medium)
     char** end = (char**)this->unk70;  // src: GUESS (medium)
     if ((uint64_t)(end - begin) > (uint64_t)index) {
@@ -1004,7 +1004,7 @@ void SideBar::OpenSelectedCategory() {
     Struct_1415fb8b0_nameObj* nameObj = (Struct_1415fb8b0_nameObj*)&menuEntry->unk00->unk58;  // src: GUESS (medium) string member at entry vtbl-relative 0x58
     char* strData = (char*)nameObj;  // src: GUESS (medium) inline or heap buffer of the string
     if (nameObj->unk18 >= 0x10)  // long strings keep a heap pointer
-        strData = (char*)nameObj->unk00;
+        strData = (char*)nameObj->strData;
     item = (Opaque_1415fb8b0_item*)strData;
     std_vector_void_Emplace_reallocate_2f7e0(&vec, nullptr, &item);  // vector emplace-reallocate (first element)
     *(unsigned char*)&item = 0;

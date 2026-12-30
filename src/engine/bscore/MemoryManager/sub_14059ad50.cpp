@@ -15,7 +15,7 @@ struct Struct_14059ad50_str {
     unsigned long long unk10;           // 10
     char* unk18;                        // 18
     unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    unsigned short capacity;               // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -51,7 +51,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
         str->unk28 = zero;
         extra = 0;
         oldData = str->unk18;
-        capacity = str->unk22;
+        capacity = str->capacity;
         data = oldData;
         newData = oldData;
         nonZeroCap = 1;
@@ -61,7 +61,7 @@ extern "C" char* sub_14059ad50(Struct_14059ad50_str* str /* src: GUESS (medium) 
             newData = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, 0);
             str->unk18 = newData;
             capacity = newData != 0;
-            str->unk22 = capacity;
+            str->capacity = capacity;
             if (capacity < nonZeroCap)
                 nonZeroCap = capacity;
             data = newData;

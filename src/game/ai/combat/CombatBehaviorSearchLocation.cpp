@@ -54,7 +54,7 @@ namespace {
 // Struct_1408c7be0_tlsBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408c7be0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* combatThread;  // 6A0  src: GUESS (low)
 };
 }
 // Opaque_1408c7be0_combatThread: an object the code only passes on; src: SHAPE (class not known)
@@ -72,11 +72,11 @@ namespace {
 // Struct_1408c7be0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c7be0_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* handleObj;  // D0  src: GUESS (low)
 };
 }
 extern "C" bool BSPointerHandleManagerInterface_GetSmartPointer_676c0(unsigned* handle, char** out);  // 1402676c0
@@ -270,7 +270,7 @@ void CombatBehaviorSearchLocation::Update() {
     int state = ((Struct_1408c7be0_unk00*)self->path)->unk14;  // src: GUESS (medium)
     if (state == 5) {
         Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-        Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->unk6A0;  // src: GUESS (medium)
+        Opaque_1408c7be0_combatThread* combatThread = (Opaque_1408c7be0_combatThread*)tlsBlock->combatThread;  // src: GUESS (medium)
         CombatBehaviorThread_SetStatus((char*)combatThread, (char*)1);
         CombatBehaviorThread_Ascend((char*)combatThread);
         return;
@@ -281,14 +281,14 @@ void CombatBehaviorSearchLocation::Update() {
         }
         {
             Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->unk6A0)->unk158))->unk20;  // src: GUESS (low)
+            Struct_1408c7be0_ctx* ctx = (Struct_1408c7be0_ctx*)((Struct_1408c7be0_x158*)(((Struct_1408c7be0_unk6A0*)tlsBlock->combatThread)->unk158))->unk20;  // src: GUESS (low)
             TESObjectREFR* handleObj;  // src: GUESS (low) [retyped handleObj -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             unsigned int handleId;  // src: GUESS (low)
             if (ctx->unkC8 != 0) {
-                handleObj = (TESObjectREFR*)ctx->unkD0;
+                handleObj = (TESObjectREFR*)ctx->handleObj;
                 handleId = 0;
             } else {
-                handleId = ctx->unk28;
+                handleId = ctx->handleId;
                 handleObj = nullptr;
             }
             HandlePair pair;  // src: GUESS (low)
@@ -316,10 +316,10 @@ void CombatBehaviorSearchLocation::Update() {
         }
     }
     Struct_1408c7be0_tlsBlock* tlsBlock = (Struct_1408c7be0_tlsBlock*)((uintptr_t*)__readgsqword(0x58))[g_tls_index];  // src: GUESS (low)
-    Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->unk6A0;  // src: GUESS (low)
+    Struct_1408c7be0_threadState* threadState = (Struct_1408c7be0_threadState*)*(uintptr_t*)&tlsBlock->combatThread;  // src: GUESS (low)
     Opaque_1408c7be0_inner* inner = (Opaque_1408c7be0_inner*)*((Struct_1408c7be0_unk158*)threadState->unk158)->unk20;  // src: GUESS (low)
     CombatGroup_InvestigatedSearchLocation((char*)inner, &self->searchLocation);
-    CombatBehaviorThread_Ascend(tlsBlock->unk6A0);  // src: GUESS (low)
+    CombatBehaviorThread_Ascend(tlsBlock->combatThread);  // src: GUESS (low)
 }
 
 // sub_1408c7eb0  name: CombatBehaviorSearchLocation::CheckSearchLocationSeen  // src: FO4_PDB (order: between 1408c7380 and 1408c8990; bytes alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 149, here 144)

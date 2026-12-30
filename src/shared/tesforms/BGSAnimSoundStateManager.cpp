@@ -53,8 +53,8 @@ namespace {
 // Struct_1401f4700_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401f4700_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* subMap;                        // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f4700_e) == 0x18, "Struct_1401f4700_e layout");
 }
@@ -74,9 +74,9 @@ struct Struct_1401f4700_subMap {
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    char* unk28;  // 28
+    char* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f4700_subMap) == 0x30, "Struct_1401f4700_subMap layout");
 }
@@ -94,7 +94,7 @@ struct Opaque_1401f4700_ctx;
 namespace {
 // Struct_1401f4700_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401f4700_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long cmd;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -120,7 +120,7 @@ struct Struct_1401f4700_table {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* subEntries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f4700_table) == 0x28, "Struct_1401f4700_table layout");
 }
@@ -300,7 +300,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
     void* followObject = obj->Get3D2();
     void* sceneRoot = followObject;
     if (followObject) {
-        unsigned long long cmd = event->unk00;
+        unsigned long long cmd = event->cmd;
         if (cmd == g_strSoundPlay || cmd == g_strSoundPlayAt) {
             unsigned long long* keyPtr;
             if (cmd == g_strSoundPlay) {
@@ -351,14 +351,14 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                 char* subMap = nullptr;
                 if (entries) {
                     Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (this->soundMapsByFormID.capacity - 1))];
-                    if (e->unk10 != 0) {
+                    if (e->next != 0) {
                         for (;;) {
                             if (*(unsigned int*)e == formId) {
-                                subMap = e->unk08;
+                                subMap = e->subMap;
                                 formSoundMap = (unsigned long long)subMap;
                                 goto found_or_created;
                             }
-                            e = (Struct_1401f4700_e*)*(char**)&e->unk10;
+                            e = (Struct_1401f4700_e*)*(char**)&e->next;
                             if ((char*)e == ((char*)this->soundMapsByFormID.sentinel))
                                 break;
                         }
@@ -409,7 +409,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
         }
     }
 
-    unsigned long long cmd = event->unk00;
+    unsigned long long cmd = event->cmd;
     if (cmd == g_strSoundStop) {
         bool found = false;
         {
@@ -419,17 +419,17 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             char* entries = ((char*)this->soundMapsByFormID.entries);
             if (entries) {
                 Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (this->soundMapsByFormID.capacity - 1))];
-                if (e->unk10 != 0) {
+                if (e->next != 0) {
                     do {
                         if (*(unsigned int*)e == formId) {
-                            char* subMap = e->unk08;
+                            char* subMap = e->subMap;
                             formSoundMap = (unsigned long long)subMap;
                             if (HashMap_Find(subMap, &event->unk18, &handle)) {
                                 found = true;
                             }
                             break;
                         }
-                        e = (Struct_1401f4700_e*)*(char**)&e->unk10;
+                        e = (Struct_1401f4700_e*)*(char**)&e->next;
                     } while ((char*)e != ((char*)this->soundMapsByFormID.sentinel));
                 }
             }
@@ -447,17 +447,17 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             char* entries = ((char*)this->soundMapsByFormID.entries);
             if (entries) {
                 Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (this->soundMapsByFormID.capacity - 1))];
-                if (e->unk10 != 0) {
+                if (e->next != 0) {
                     do {
                         if (*(unsigned int*)e == formId) {
-                            subMap = (Struct_1401f4700_subMap*)e->unk08;
+                            subMap = (Struct_1401f4700_subMap*)e->subMap;
                             formSoundMap = (unsigned long long)subMap;
                             if (HashMap_Find((char*)subMap, &event->unk18, &handle)) {
                                 found = true;
                             }
                             break;
                         }
-                        e = (Struct_1401f4700_e*)*(char**)&e->unk10;
+                        e = (Struct_1401f4700_e*)*(char**)&e->next;
                     } while ((char*)e != ((char*)this->soundMapsByFormID.sentinel));
                 }
             }
@@ -466,34 +466,34 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
             BSSoundHandle_NonForwardingRelease((int*)handle);
             unsigned int hash;
             BSCRC32_CRC_8Bytes(&hash, event->unk18);
-            char* entries = subMap->unk28;
+            char* entries = subMap->entries;
             if (entries) {
                 Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (subMap->unk0C - 1))];
-                if (e->unk10 != 0) {
+                if (e->next != 0) {
                     unsigned long long* prev = nullptr;
                     while (((unsigned long long*)e)[0] != event->unk18) {
                         prev = (unsigned long long*)e;
-                        e = (Struct_1401f4700_e*)e->unk10;
-                        if ((unsigned long long*)e == (unsigned long long*)subMap->unk18)
+                        e = (Struct_1401f4700_e*)e->next;
+                        if ((unsigned long long*)e == (unsigned long long*)subMap->sentinel)
                             goto done_remove_single;
                     }
-                    unsigned long long* next = (unsigned long long*)e->unk10;
-                    unsigned long long* sentinel = (unsigned long long*)subMap->unk18;
+                    unsigned long long* next = (unsigned long long*)e->next;
+                    unsigned long long* sentinel = (unsigned long long*)subMap->sentinel;
                     if (next == sentinel) {
                         if (prev)
                             ((Struct_1401f4700_me*)prev)->unk10 = (unsigned long long)sentinel;
-                        e->unk10 = 0;
+                        e->next = 0;
                         BSFixedString_Release((clib::BSFixedString*)e);
                     } else {
-                        e->unk10 = 0;
+                        e->next = 0;
                         BSFixedString_Release((clib::BSFixedString*)e);
                         if (next) {
                             _mm_storeu_ps((float*)e, _mm_loadu_ps((const float*)next));
-                            e->unk10 = ((Struct_1401f4700_next*)next)->unk10;
+                            e->next = ((Struct_1401f4700_next*)next)->unk10;
                         } else {
                             ((unsigned long long*)e)[0] = 0;
-                            e->unk08 = 0;
-                            e->unk10 = 0;
+                            e->subMap = 0;
+                            e->next = 0;
                             *_errno() = 0x16;
                             _invalid_parameter_noinfo();
                         }
@@ -514,13 +514,13 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
         char* entries = ((char*)this->soundMapsByFormID.entries);
         if (entries) {
             Struct_1401f4700_e* e = &((Struct_1401f4700_e*)entries)[(hash & (this->soundMapsByFormID.capacity - 1))];
-            if (e->unk10 != 0) {
+            if (e->next != 0) {
                 do {
                     if (*(unsigned int*)e == formId) {
-                        char* subMap = e->unk08;
+                        char* subMap = e->subMap;
                         formSoundMap = (unsigned long long)subMap;
                         Struct_1401f4700_table* table = (Struct_1401f4700_table*)(subMap + 8);
-                        Struct_1401f4700_subEntries* subEntries = (Struct_1401f4700_subEntries*)table->unk20;
+                        Struct_1401f4700_subEntries* subEntries = (Struct_1401f4700_subEntries*)table->subEntries;
                         unsigned int cap;
                         if (subEntries) {
                             cap = table->unk04;
@@ -590,7 +590,7 @@ BSEventNotifyControl BGSAnimSoundStateManager::ProcessEvent_1401f4700(void* a2__
                         }
                         break;
                     }
-                    e = (Struct_1401f4700_e*)*(char**)&e->unk10;
+                    e = (Struct_1401f4700_e*)*(char**)&e->next;
                 } while ((char*)e != ((char*)this->soundMapsByFormID.sentinel));
             }
         }

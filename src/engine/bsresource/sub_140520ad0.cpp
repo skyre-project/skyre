@@ -6,12 +6,12 @@ namespace {
 // Struct_140520ad0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140520ad0_table {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long probesLeft;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140520ad0_table) == 0x10, "Struct_140520ad0_table layout");
 }
 extern "C" long long* sub_140520ad0(Struct_140520ad0_table* table /* src: GUESS (medium) */, unsigned* keyWords /* src: GUESS (medium) */, long long* hintNode /* src: GUESS (medium) */) {
-    unsigned probesLeft = table->unk08;  // src: GUESS (medium)
+    unsigned probesLeft = table->probesLeft;  // src: GUESS (medium)
     long long* slot = 0;  // src: GUESS (medium)
     unsigned mask = probesLeft - 1;  // src: GUESS (medium)
     unsigned idx = keyWords[0] & mask;  // src: GUESS (medium)

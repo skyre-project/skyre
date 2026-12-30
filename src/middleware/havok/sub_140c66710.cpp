@@ -27,7 +27,7 @@ namespace {
 // Struct_140c66710_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c66710_v13 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int copyIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c66710_v13) == 0x10, "Struct_140c66710_v13 layout");
@@ -145,7 +145,7 @@ extern "C" __m128i* sub_140c66710(Struct_140c66710* self /* src: GUESS (medium) 
             unsigned int copyIndex = 0xFFFFFFFF;
             Struct_140c66710_v13* lastAllocation = &arrPair.b.data[arrPair.b.size - 1];
             if (lastAllocation->unk00 == copiedPtr) {
-                copyIndex = lastAllocation->unk08;
+                copyIndex = lastAllocation->copyIndex;
             }
 
             Copier_markAsDone(self, &sourceKey, &copiedObject, copyIndex);

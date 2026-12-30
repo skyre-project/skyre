@@ -41,7 +41,7 @@ namespace {
 // Struct_140c3c950_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c3c950_v8 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140c3c950_v8) == 0x10, "Struct_140c3c950_v8 layout");
@@ -75,7 +75,7 @@ extern "C" char* sub_140c3c950(Struct_140c3c8c0* object /* src: GUESS (low) */, 
 
     if (unk18 != nullptr) {
         int count = object->unk14;
-        unk18->unk08 = count;
+        unk18->count = count;
         unk18->unk0C = count | 0x80000000;
         unk18->unk00 = &outBuf->unk30;
     }

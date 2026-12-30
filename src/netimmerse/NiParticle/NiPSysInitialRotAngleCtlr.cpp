@@ -38,7 +38,7 @@ namespace {
 // Struct_140fb1e20_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb1e20_item {
     unsigned char _pad_0[0x8];
-    Struct_140fb1e20_item* unk08;  // 08
+    Struct_140fb1e20_item* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb1e20_item) == 0x10, "Struct_140fb1e20_item layout");
 }
@@ -46,7 +46,7 @@ static_assert(sizeof(Struct_140fb1e20_item) == 0x10, "Struct_140fb1e20_item layo
 namespace {
 // Struct_140fb1e20_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fb1e20_entry {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fb1e20_entry* unk10;  // 10
 };
@@ -138,7 +138,7 @@ bool NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /*
     // walk the list until an entry matches this->unk50
     while (1) {
         entry = node->unk10;
-        node = (Struct_140fb1e20_entry*)node->unk00;
+        node = (Struct_140fb1e20_entry*)node->next;
         if (entry) {
             if (entry->unk10 == *(void**)&this->modifierName)
                 break;
@@ -147,12 +147,12 @@ bool NiPSysInitialRotAngleCtlr::InterpTargetIsCorrectType(NiObjectNET* ctx__p /*
             return 0;
     }
     // vfunc slot 2 of entry's vtable yields the candidate item
-    item = (Struct_140fb1e20_item*)(*(void* (**)(void*))((Struct_140fb1e20_unk00*)entry->unk00)->unk10)(entry);
+    item = (Struct_140fb1e20_item*)(*(void* (**)(void*))((Struct_140fb1e20_unk00*)entry->next)->unk10)(entry);
     if (!item)
         return 0;
     // chain scan (next pointer at +8) for the global marker
     while (item != (void*)NiPSysRotationModifier_ms_RTTI) {
-        item = item->unk08;
+        item = item->next;
         if (!item)
             return 0;
     }

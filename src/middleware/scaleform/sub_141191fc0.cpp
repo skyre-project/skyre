@@ -26,12 +26,12 @@ namespace {
 // Struct_141191fc0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141191fc0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     char* unk28;                        // 28
     char* unk30;                        // 30
     char* unk38;                        // 38
-    unsigned long long unk40;           // 40
+    unsigned long long bin;           // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141191fc0_node) == 0x48, "Struct_141191fc0_node layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_141191fc0_rep: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141191fc0_rep {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x18];
     char* unk28;                        // 28
     char* unk30;                        // 30
@@ -53,9 +53,9 @@ extern "C" void sub_141191fc0(unsigned long long* bins, Struct_141191fc0_node* n
     Struct_141191fc0_rep* rep = (Struct_141191fc0_rep*)*(char**)node;
     Struct_141191fc0_parent* parent = (Struct_141191fc0_parent*)node->unk28;
     if ((char*)rep != (char*)node) {  // unlink from the ring
-        char* prev = node->unk08;
+        char* prev = node->prev;
         *(char**)prev = (char*)rep;
-        rep->unk08 = prev;
+        rep->prev = prev;
     } else {
         void** slot = (void**)&node->unk38;
         rep = (Struct_141191fc0_rep*)*slot;
@@ -81,11 +81,11 @@ extern "C" void sub_141191fc0(unsigned long long* bins, Struct_141191fc0_node* n
     }
     if (!parent)
         return;
-    unsigned long long bin = node->unk40;
+    unsigned long long bin = node->bin;
     if ((char*)node == (char*)bins[bin + 1]) {
         bins[bin + 1] = (unsigned long long)rep;
         if (!rep) {
-            bins[0] &= ~(1ull << node->unk40);
+            bins[0] &= ~(1ull << node->bin);
             return;
         }
     } else {

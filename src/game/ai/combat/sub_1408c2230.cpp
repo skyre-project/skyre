@@ -7,7 +7,7 @@ namespace {
 // Struct_1408c2230_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c2230_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int tlsGeneration;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1408c2230_tlsBlock) == 0x2A10, "Struct_1408c2230_tlsBlock layout");
@@ -25,7 +25,7 @@ extern "C" int sub_1408c2230() {
         ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) (TLS array from TEB)
         Struct_1408c2230_tlsBlock* tlsBlock = (Struct_1408c2230_tlsBlock*)tlsSlots[tlsIndex];  // src: GUESS (medium) (per-module TLS block)
         const unsigned tlsGenOffset = 0x2a08;  // src: GUESS (low) (offset of the cached generation in the block)
-        int tlsGeneration = tlsBlock->unk2A08;  // src: GUESS (medium) (compared against the cache generation)
+        int tlsGeneration = tlsBlock->tlsGeneration;  // src: GUESS (medium) (compared against the cache generation)
         // Fast path: cache still valid for this thread generation.
         if (GetCombatPathingGoalPolicyExitWaterId_guard <= tlsGeneration)
             return GetCombatPathingGoalPolicyExitWaterId_static_int;

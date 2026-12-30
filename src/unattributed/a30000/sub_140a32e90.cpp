@@ -23,10 +23,10 @@ struct Struct_140a32e90_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     int unk0C;                          // 0C
-    void* unk10;                        // 10
+    void* context;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
-    int unk20;                          // 20
+    int cfg;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
 };
@@ -73,10 +73,10 @@ extern "C" unsigned int sub_140a32e90(BSScript__Internal__VirtualMachine* self /
         functor->unk08 = 0;
         functor->unk0C = tag;
         functor->unk00 = SkyrimScript_CastFunctor_vftable;
-        functor->unk10 = context;
+        functor->context = context;
         functor->unk18 = *valB;
         functor->unk1C = *valA;
-        functor->unk20 = cfg;
+        functor->cfg = cfg;
         functor->unk28 = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);

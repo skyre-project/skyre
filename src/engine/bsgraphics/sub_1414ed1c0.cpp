@@ -19,7 +19,7 @@ struct Struct_1414ed1c0_arr {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414ed1c0_arr) == 0x28, "Struct_1414ed1c0_arr layout");
 }
@@ -30,7 +30,7 @@ extern "C" void EmptyFunction_ed360(void*, void*);  // 1414ed360
 
 extern "C" void sub_1414ed1c0(Struct_1414ed1c0_arr* arr /* src: GUESS (medium) */) {
     try {
-        void** entries = (void**)arr->unk20;  // src: GUESS (medium) element block at +0x20
+        void** entries = (void**)arr->entries;  // src: GUESS (medium) element block at +0x20
         if (entries) {
             int remaining = arr->unk04;  // src: GUESS (medium) element count at +4
             if (remaining) {
@@ -43,13 +43,13 @@ extern "C" void sub_1414ed1c0(Struct_1414ed1c0_arr* arr /* src: GUESS (medium) *
                     }
                     entries += 3;
                 } while (remaining);
-                entries = (void**)arr->unk20;
+                entries = (void**)arr->entries;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
             *(long long*)&arr->unk04 = 0;
-            arr->unk20 = 0;
+            arr->entries = 0;
             arr->unk0C = 0;
         } else {
             *(long long*)&arr->unk04 = 0;

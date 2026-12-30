@@ -19,7 +19,7 @@ namespace {
 // Struct_141151b70_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141151b70_v12 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_141151b70_v12) == 0x10, "Struct_141151b70_v12 layout");
@@ -76,12 +76,12 @@ extern "C" float sub_141151b70(hkgpMesh__CollideShapeTriangle* self /* src: GUES
     self->unk28 = 1;
     Struct_141151b70_v12* object = (Struct_141151b70_v12*)self->unk20;
     if (object) {
-        if (object->unk08 == (object->unk0C & 0x3FFFFFFF))
+        if (object->index == (object->unk0C & 0x3FFFFFFF))
             hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)object, 8);
-        int idx = object->unk08;
+        int idx = object->index;
         void** arr = (void**)object->unk00;
         arr[idx] = unk20;
-        (object->unk08)++;
+        (object->index)++;
         return 1.0f;
     }
     return 0.0f;

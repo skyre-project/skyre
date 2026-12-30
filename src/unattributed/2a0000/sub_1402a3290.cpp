@@ -19,7 +19,7 @@ namespace {
 struct Struct_1402a3290_cur {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a3290_cur) == 0x18, "Struct_1402a3290_cur layout");
 }
@@ -57,7 +57,7 @@ namespace {
 // Struct_1402a3290_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a3290_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a3290_prev) == 0x18, "Struct_1402a3290_prev layout");
 }
@@ -98,7 +98,7 @@ extern "C" char** sub_1402a3290(clib::BSTScatterTableBody* table /* src: GUESS (
     Struct_1402a3290_cur* cur = (Struct_1402a3290_cur*)iter->unk00;  // src: GUESS (medium)
     char* end = (char*)iter->unk08;  // src: GUESS (medium)
     if (cur) {
-        Struct_1402a3290_next* next = (Struct_1402a3290_next*)cur->unk10;  // src: GUESS (medium)
+        Struct_1402a3290_next* next = (Struct_1402a3290_next*)cur->next;  // src: GUESS (medium)
         if (next) {
             if ((char*)next == (char*)table->sentinel) {
                 // Current node is the chain tail: unlink it from its bucket chain first.
@@ -109,7 +109,7 @@ extern "C" char** sub_1402a3290(clib::BSTScatterTableBody* table /* src: GUESS (
                     Struct_1402a3290_prev* prev = (Struct_1402a3290_prev*)bucket;  // src: GUESS (medium)
                     for (Struct_1402a3290_node* node = (Struct_1402a3290_node*)bucket->unk10; (char*)node != (char*)cur; node = (Struct_1402a3290_node*)node->unk10)  // src: GUESS (medium)
                         prev = (Struct_1402a3290_prev*)node;
-                    prev->unk10 = (char*)table->sentinel;
+                    prev->sentinel = (char*)table->sentinel;
                 }
                 next = (Struct_1402a3290_next*)cur;
                 ++cur;
@@ -124,7 +124,7 @@ extern "C" char** sub_1402a3290(clib::BSTScatterTableBody* table /* src: GUESS (
                     cur->unk08 = (char*)newValue;
                     release_ref(oldValue);
                 }
-                cur->unk10 = next->unk10;
+                cur->next = next->unk10;
                 if ((char*)next < (char*)cur)
                     ++cur;
             }

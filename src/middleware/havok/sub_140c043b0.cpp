@@ -24,7 +24,7 @@ namespace {
 // Struct_140c043b0_v17: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c043b0_v17 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -59,7 +59,7 @@ namespace {
 // Struct_140c043b0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c043b0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -109,12 +109,12 @@ extern "C" unsigned long long* sub_140c043b0(hkpSimpleWorldRayCaster* self, hkpB
     int endPointStride = 0x10;
     ((void (*)(void*, void*, void*, long long))(*(hkpBroadPhase_vtbl**)broadphase)->castRay)(broadphase, &rayInput, self, 0);
     Struct_140c043b0_result* result = (Struct_140c043b0_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c043b0_v17* timerCommand = (Struct_140c043b0_v17*)result->unk08;
+    Struct_140c043b0_v17* timerCommand = (Struct_140c043b0_v17*)result->timerCommand;
     if ((unsigned long long)timerCommand < result->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long tsc = __rdtsc();
-        timerCommand->unk08 = tsc;
-        result->unk08 = (unsigned long long)&timerCommand->unk10;
+        timerCommand->tsc = tsc;
+        result->timerCommand = (unsigned long long)&timerCommand->unk10;
         return (unsigned long long*)tsc;
     }
     return (unsigned long long*)result;

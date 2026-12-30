@@ -14,7 +14,7 @@ struct Struct_140e5a4a0_self {
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* items;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_140e5a4a0_self) == 0x40, "Struct_140e5a4a0_self layout");
@@ -27,7 +27,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void** sub_140e5a4a0(Struct_140e5a4a0_self* self /* src: GUESS (high) */, char flags /* src: GUESS (medium) */) {
     size_t count = (size_t)self->unk38;  // src: GUESS (medium) element count
-    void** items = (void**)self->unk30;  // src: GUESS (medium) owned pointer array
+    void** items = (void**)self->items;  // src: GUESS (medium) owned pointer array
     void** cur = items + (count - 1);  // src: GUESS (medium) walks array backwards
     if (count) {
         do {
@@ -36,7 +36,7 @@ extern "C" void** sub_140e5a4a0(Struct_140e5a4a0_self* self /* src: GUESS (high)
             cur--;
             count--;
         } while (count);
-        items = (void**)self->unk30;
+        items = (void**)self->items;
     }
     {
         void* obj = GMemory_pGlobalHeap;  // src: GUESS (medium) allocator/heap singleton

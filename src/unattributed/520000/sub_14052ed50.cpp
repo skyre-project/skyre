@@ -8,7 +8,7 @@ struct Struct_14052ed50_cur;
 namespace {
 // Struct_14052ed50_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14052ed50_cur {
-    Struct_14052ed50_cur* unk00;  // 00
+    Struct_14052ed50_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -35,7 +35,7 @@ extern "C" void sub_14052ed50(Struct_14052ed50_header* list /* src: GUESS (mediu
         do {
             // Unlink the node before freeing it.
             Struct_14052ed50_cur* cur = node;  // src: GUESS (high)
-            node = node->unk00;
+            node = node->next;
             cur->unk10 = 0;
             operator_delete_sized(cur, 0x18);
         } while (node);

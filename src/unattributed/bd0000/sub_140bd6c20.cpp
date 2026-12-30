@@ -13,9 +13,9 @@ namespace {
 // Struct_140bd6c20_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd6c20_node {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int dataIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    Struct_140bd6c20_node* unk10;  // 10
+    Struct_140bd6c20_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6c20_node) == 0x18, "Struct_140bd6c20_node layout");
 }
@@ -28,7 +28,7 @@ struct Struct_140bd6c20_nodeMap {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd6c20_nodeMap) == 0xA0, "Struct_140bd6c20_nodeMap layout");
 }
@@ -54,21 +54,21 @@ extern "C" bool sub_140bd6c20(Struct_140bd6c20_self* self /* src: GUESS (high) (
         Struct_140bd6c20_nodeMap* nodeMap = (Struct_140bd6c20_nodeMap*)self->projectDBData;  // src: GUESS (medium) (hash map of key -> index)
         unsigned hash;  // src: GUESS (high) (output of CRC of key)
         BSCRC32_CRC_8Bytes(&hash, *key);
-        char* buckets = (char*)nodeMap->unk98;  // src: GUESS (medium) (bucket array)
+        char* buckets = (char*)nodeMap->buckets;  // src: GUESS (medium) (bucket array)
         if (buckets != nullptr) {
             unsigned long long bucketIdx = (unsigned long long)(nodeMap->unk7C - 1u) & hash;  // src: GUESS (medium) (mask index)
             Struct_140bd6c20_node* node = (Struct_140bd6c20_node*)(buckets + bucketIdx * 0x18);  // src: GUESS (high) (first node in bucket)
             if (*(long long*)(buckets + bucketIdx * 0x18 + 0x10) != 0) {
                 do {
                     if (node->unk00 == *key) {
-                        int dataIdx = node->unk08;  // src: GUESS (medium) (index into graph data)
+                        int dataIdx = node->dataIndex;  // src: GUESS (medium) (index into graph data)
                         if (dataIdx >= 0 && dataIdx < graph->count) {
                             ((unsigned*)graph->data)[(long long)dataIdx] = val;
                             return true;
                         }
                         break;
                     }
-                    node = node->unk10;
+                    node = node->next;
                 } while ((char*)node != (char*)nodeMap->unk88);
             }
         }

@@ -32,7 +32,7 @@ namespace {
 // Struct_140338d20_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140338d20_info {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* form;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140338d20_info) == 0x20, "Struct_140338d20_info layout");
 }
@@ -51,7 +51,7 @@ extern "C" char sub_140338d20(TESObjectREFR* self /* src: GUESS (medium) */, BGS
             killer = self;
         if (killer && (((Struct_140338d20_killer_2*)killer)->unkF8) && killer->IsDead(0) && target) {
             Struct_140338d20_info* info = (Struct_140338d20_info*)((char* (*)(char*))ExtraDataList_GetDismembermentExtra)((char*)&killer->extraList);  // src: GUESS (low)
-            TESForm* form = (TESForm*)info->unk18;  // src: GUESS (low)
+            TESForm* form = (TESForm*)info->form;  // src: GUESS (low)
             // Match is a non-negative index into the formlist; report success as 1.0.
             if (form && (int)target->GetItemIndex(form) >= 0)
                 *(unsigned long long*)outResult = 0x3ff0000000000000ULL;

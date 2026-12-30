@@ -16,7 +16,7 @@ namespace {
 // Struct_140512950_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512950_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* refHolder;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512950_entry) == 0x28, "Struct_140512950_entry layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_140512950_refHolder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140512950_refHolder) == 0x18, "Struct_140512950_refHolder layout");
@@ -47,14 +47,14 @@ extern "C" void sub_140512950(clib::BSTScatterTable* self /* src: GUESS (medium)
                 if (entries[1]) {
                     Struct_140512950_entry* entry = (Struct_140512950_entry*)entries[0];  // src: GUESS (medium) entry object
                     if (entry) {
-                        Struct_140512950_refHolder* refHolder = (Struct_140512950_refHolder*)entry->unk20;  // src: GUESS (low) refcounted holder
+                        Struct_140512950_refHolder* refHolder = (Struct_140512950_refHolder*)entry->refHolder;  // src: GUESS (low) refcounted holder
                         if (refHolder) {
-                            long refCount = refHolder->unk10;  // src: GUESS (medium) packed refcount
+                            long refCount = refHolder->refCount;  // src: GUESS (medium) packed refcount
                             long expected, desired;  // src: GUESS (medium) CAS loop values
                             do {
                                 expected = refCount;
                                 desired = refCount - 0x1000;  // drop one reference (high 20 bits)
-                                refCount = _InterlockedCompareExchange((volatile long*)&refHolder->unk10, desired, expected);
+                                refCount = _InterlockedCompareExchange((volatile long*)&refHolder->refCount, desired, expected);
                             } while (refCount != expected);
                             // Last reference dropped: call the object's release slot.
                             if ((desired & 0xFFFFF000) == 0)

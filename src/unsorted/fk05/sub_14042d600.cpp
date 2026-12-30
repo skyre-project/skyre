@@ -47,7 +47,7 @@ namespace {
 // Struct_14042d600_r14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d600_r14 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resourceName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042d600_r14) == 0x10, "Struct_14042d600_r14 layout");
 }
@@ -136,7 +136,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
     Struct_14042d600_r14* pooledNode = (Struct_14042d600_r14*)entry->unk10;
     unsigned int esi = 0;
     entry->unk10 = nullptr;
-    char* resourceName = (char*)pooledNode->unk08;
+    char* resourceName = (char*)pooledNode->resourceName;
     unsigned int r13d = 1;
 
     {
@@ -188,7 +188,7 @@ extern "C" void sub_14042d600(char* context /* src: GUESS (low) */, Struct_14042
 
     Struct_14042d600_pool_base* pool_base = (Struct_14042d600_pool_base*)((Struct_14042d600_rbp_val_2*)rbp_val)->unk168;
     if ((uintptr_t)pooledNode >= (uintptr_t)pool_base && (uintptr_t)pooledNode < (uintptr_t)&pool_base->unk2000) {
-        BSFixedString_Release((char**)&pooledNode->unk08);
+        BSFixedString_Release((char**)&pooledNode->resourceName);
         unsigned int idx = _InterlockedExchangeAdd((volatile long*)&pool_base->unk3000, 1);
         Struct_14042d600_slot_ptr* slot_ptr = (Struct_14042d600_slot_ptr*)(&((unsigned long long*)pool_base)[(uintptr_t)idx]);
         while (_InterlockedCompareExchange64(&slot_ptr->unk2000, (long long)pooledNode, 0) != 0) {

@@ -26,11 +26,11 @@ namespace {
 // Struct_14020ebf0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14020ebf0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* elems;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020ebf0_self) == 0x28, "Struct_14020ebf0_self layout");
 }
@@ -42,9 +42,9 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_14020ebf0_elems* elems = (Struct_14020ebf0_elems*)self->unk20;  // src: GUESS (medium) (array base at +0x20)
+        Struct_14020ebf0_elems* elems = (Struct_14020ebf0_elems*)self->elems;  // src: GUESS (medium) (array base at +0x20)
         if (elems) {
-            int count = self->unk04;  // src: GUESS (medium) (element count at +4)
+            int count = self->count;  // src: GUESS (medium) (element count at +4)
             if (count) {
                 do {
                     --count;
@@ -56,16 +56,16 @@ extern "C" void sub_14020ebf0(Struct_14020ebf0_self* self /* src: GUESS (medium)
                     }
                     ++elems;
                 } while (count);
-                elems = (Struct_14020ebf0_elems*)self->unk20;
+                elems = (Struct_14020ebf0_elems*)self->elems;
             }
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(elems, false);
-            *(long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(long long*)&self->count = 0;
+            self->elems = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

@@ -73,7 +73,7 @@ namespace {
 // Struct_140dfa640_tb_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dfa640_tb_2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfa640_tb_2) == 0x10, "Struct_140dfa640_tb_2 layout");
 }
@@ -82,7 +82,7 @@ namespace {
 // Struct_140dfa640_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfa640_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140dfa640_tbl) == 0x18, "Struct_140dfa640_tbl layout");
@@ -208,7 +208,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                     void** holder;
                     Struct_140dfa640_tbl* tbl = (Struct_140dfa640_tbl*)*mapSlot;
                     if (tbl) {
-                        unsigned long long mask = tbl->unk08;
+                        unsigned long long mask = tbl->mask;
                         unsigned long long k = 0;
                         unsigned long long* p = (unsigned long long*)&tbl->unk10;
                         do {
@@ -229,7 +229,7 @@ extern "C" void sub_140dfa640(Opaque_140dfa640_log* log /* src: GUESS (high) */,
                         void** bholder;
                         Struct_140dfa640_tb_2* tb = (Struct_140dfa640_tb_2*)*mapSlot;
                         if (tb) {
-                            unsigned long long mask = tb->unk08;
+                            unsigned long long mask = tb->mask;
                             unsigned long long k = 0;
                             unsigned long long* p = &((Struct_140dfa640_tb_3*)tb)->unk10;
                             do {

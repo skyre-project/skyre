@@ -6,7 +6,7 @@ namespace {
 // Struct_1415e4130_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415e4130_out {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCountBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e4130_out) == 0x10, "Struct_1415e4130_out layout");
 }
@@ -50,7 +50,7 @@ extern "C" void** sub_1415e4130(Struct_1415e4130_out* out /* src: GUESS (high) *
             refCountBlock->unk50 = 0;
         }
     }
-    out->unk08 = refCountBlock;
+    out->refCountBlock = refCountBlock;
     out->unk00 = &refCountBlock->unk10;
     return (void**)out;  // src: GUESS (low)
 }

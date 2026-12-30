@@ -22,7 +22,7 @@ struct Struct_1409b7860_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b7860_node* unk10;       // 10
+    Struct_1409b7860_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7860_node) == 0x18, "Struct_1409b7860_node layout");
 }
@@ -39,9 +39,9 @@ extern "C" unsigned char sub_1409b7860(clib::BSTScatterTable* self /* src: GUESS
     if (buckets) {
         unsigned long long idx = (unsigned long long)hash & (unsigned long long)(self->capacity - 1);  // src: GUESS (medium)
         Struct_1409b7860_node* node = &((Struct_1409b7860_node*)buckets)[idx];  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             while (node->unk00 != *key) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == (char*)self->sentinel)
                     return 0;
             }

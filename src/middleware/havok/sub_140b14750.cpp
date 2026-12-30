@@ -7,7 +7,7 @@ namespace {
 // Struct_140b14750_that: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b14750_that {
     unsigned char _pad_0[0x48];
-    char unk48;  // 48
+    char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     unsigned char unk50[0x8];  // 50  src: SHAPE (embedded object: address only)
 };
@@ -22,7 +22,7 @@ extern "C" char DAT_1419e1158[];
 extern "C" void* sub_140b14750(hkbMoveCharacterModifier* self /* src: GUESS (high) */, Struct_140b14750_that* that /* name src: FO4_PDB */) {
     hkbNode_ctor((void**)self, (char*)that);
     (*(void**)self) = hkbModifier_vftable;
-    *(char*)&self->enable = that->unk48;
+    *(char*)&self->enable = that->enable;
     (*(void**)self) = hkbMoveCharacterModifier_vftable;
     (*(__m128*)(unsigned char*)&self->offsetPerSecondMS) = *(__m128*)&that->unk50;
     *(int*)&self->timeSinceLastModify = 0;

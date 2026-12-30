@@ -15,7 +15,7 @@ namespace {
 // Struct_1413e0d00_mid: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413e0d00_mid {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mlen;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -27,9 +27,9 @@ namespace {
 struct Struct_1413e0d00_self {
     unsigned char _pad_0[0x228];
     char* unk228;                       // 228
-    char* unk230;                       // 230
+    char* endp;                       // 230  src: GUESS (low)
     unsigned char _pad_238[0x8];
-    unsigned long long unk240;          // 240
+    unsigned long long count;          // 240  src: GUESS (low)
     unsigned char unk248[0x8];          // 248  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1413e0d00_self) == 0x250, "Struct_1413e0d00_self layout");
@@ -38,9 +38,9 @@ extern "C" int bnet_MemCompare(const void*, const void*, unsigned long long);  /
 extern "C" unsigned long long bnet_StringLength(const void* s);  // 14128eb90
 
 extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* str /* src: GUESS (medium) */) {
-    unsigned long long cnt = self->unk240;
+    unsigned long long cnt = self->count;
     char* begin = self->unk228;
-    char* endp = self->unk230;
+    char* endp = self->endp;
     unsigned long long off = cnt << 5;
     Struct_1413e0d00_first* first;
     char* end;
@@ -59,7 +59,7 @@ extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* str /* s
             long long half = n >> 1;
             Struct_1413e0d00_mid* mid = (Struct_1413e0d00_mid*)((char*)first + (half << 5));
             unsigned long long klen = bnet_StringLength(str);
-            unsigned long long mlen = mid->unk08;
+            unsigned long long mlen = mid->mlen;
             unsigned long long m = (klen < mlen) ? klen : mlen;
             int r = bnet_MemCompare(mid->unk00, str, m);
             if (r == 0 && mlen != klen)
@@ -73,8 +73,8 @@ extern "C" char* sub_1413e0d00(Struct_1413e0d00_self* self, const void* str /* s
         } while (n > 0);
     }
     begin = self->unk228;
-    endp = self->unk230;
-    cnt = self->unk240;
+    endp = self->endp;
+    cnt = self->count;
     off = cnt << 5;
     if (begin == endp)
         end = (char*)&self->unk248 + off;

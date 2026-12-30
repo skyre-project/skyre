@@ -6,7 +6,7 @@ namespace {
 // Struct_1401565e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401565e0_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bitset;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401565e0_self) == 0x18, "Struct_1401565e0_self layout");
 }
@@ -32,20 +32,20 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1401565e0(Struct_1401565e0_self* self /* src: GUESS (medium) */, unsigned int bitIndex /* src: GUESS (high) */, char setBit /* src: GUESS (medium) */) {
     unsigned int byteIndex = bitIndex >> 3;  // src: GUESS (high)
-    if (byteIndex < 0x17 && (setBit || self->unk10)) {
-        if (!self->unk10) {
+    if (byteIndex < 0x17 && (setBit || self->bitset)) {
+        if (!self->bitset) {
             // one-time init of the memory manager singleton
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             Struct_1401565e0_bitset* bitset = (Struct_1401565e0_bitset*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x17, 0, 0);  // src: GUESS (medium)
-            self->unk10 = bitset;
+            self->bitset = bitset;
             bitset->unk00 = 0;
             bitset->unk08 = 0;
             bitset->unk10 = 0;
             bitset->unk14 = 0;
             bitset->unk16 = 0;
         }
-        char* bytePtr = (char*)self->unk10 + byteIndex;  // src: GUESS (medium)
+        char* bytePtr = (char*)self->bitset + byteIndex;  // src: GUESS (medium)
         unsigned char mask = 1u << (bitIndex & 7);  // src: GUESS (high)
         unsigned char byteValue = *bytePtr;  // src: GUESS (medium)
         if (setBit)

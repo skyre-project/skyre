@@ -15,7 +15,7 @@ namespace {
 // Struct_140e7cd50_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e7cd50_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7cd50_base) == 0x10, "Struct_140e7cd50_base layout");
 }
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e7cd50_freeSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7cd50_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned short unk20;               // 20
     unsigned char _pad_22[0x6];
@@ -36,7 +36,7 @@ namespace {
 // Struct_140e7cd50_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7cd50_hdr {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e7cd50_hdr) == 0x10, "Struct_140e7cd50_hdr layout");
 }
@@ -60,14 +60,14 @@ extern "C" void sub_140e7cd50(void** tableSlot /* src: GUESS (medium) */, long l
     if (!table) {
         GHashSet_UInt16_SetRawCapacity(tableSlot, heapOwner, 8);
     } else {
-        uint64_t mask = table->unk08;
+        uint64_t mask = table->mask;
         if (table->unk00 * 5 > mask * 4 + 4) {
             GHashSet_UInt16_SetRawCapacity(tableSlot, heapOwner, mask * 2 + 2);
         }
     }
 
     Struct_140e7cd50_hdr* hdr = (Struct_140e7cd50_hdr*)*tableSlot;
-    uint64_t idx = hash & hdr->unk08;
+    uint64_t idx = hash & hdr->mask;
     ++hdr->unk00;
     Struct_140e7cd50_base* base = (Struct_140e7cd50_base*)*tableSlot;
     Struct_140e7cd50_slot* slot = (Struct_140e7cd50_slot*)((Struct_140e7cd50_base_el*)base)[idx].unk00;
@@ -77,7 +77,7 @@ extern "C" void sub_140e7cd50(void** tableSlot /* src: GUESS (medium) */, long l
         slot->unk10 = -1;
         val = *key;
     } else {
-        uint64_t mask = base->unk08;
+        uint64_t mask = base->mask;
         uint64_t freeIdx = idx;
         do {
             freeIdx = (freeIdx + 1) & mask;
@@ -86,7 +86,7 @@ extern "C" void sub_140e7cd50(void** tableSlot /* src: GUESS (medium) */, long l
         Struct_140e7cd50_freeSlot* freeSlot = (Struct_140e7cd50_freeSlot*)((Struct_140e7cd50_base_el*)base)[freeIdx].unk00;
         uint64_t otherHash = slot->unk18;
         if (otherHash == idx) {
-            freeSlot->unk10 = next;
+            freeSlot->next = next;
             freeSlot->unk18 = slot->unk18;
             freeSlot->unk20 = slot->unk20;
             val = *key;
@@ -96,7 +96,7 @@ extern "C" void sub_140e7cd50(void** tableSlot /* src: GUESS (medium) */, long l
             for (uint64_t cur = *prevNext; cur != idx; cur = *prevNext) {
                 prevNext = &((unsigned long long*)base)[cur * 3 + 2];
             }
-            freeSlot->unk10 = next;
+            freeSlot->next = next;
             freeSlot->unk18 = slot->unk18;
             freeSlot->unk20 = slot->unk20;
             *prevNext = freeIdx;

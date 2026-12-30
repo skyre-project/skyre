@@ -25,7 +25,7 @@ namespace {
 // Struct_140ba83a0_oldBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ba83a0_oldBody {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba83a0_oldBody) == 0x18, "Struct_140ba83a0_oldBody layout");
 }
@@ -180,7 +180,7 @@ extern "C" void sub_140ba83a0(hkpMountedBallGun* gun /* src: GUESS (medium) */, 
             (*(void(__fastcall**)(uintptr_t, char*))(*(uintptr_t*)obj + 0x20))(obj, (char*)oldBody);
         }
 
-        char* world = oldBody->unk10;
+        char* world = oldBody->world;
         if (world) {
             unsigned char dummy[8];
             hkpWorld_RemoveEntity(world, dummy, (char*)oldBody);

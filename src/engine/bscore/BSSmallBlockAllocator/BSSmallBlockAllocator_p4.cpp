@@ -132,8 +132,8 @@ namespace {
 struct Struct_140cea7e0_page {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
-    unsigned short unk18;               // 18
+    void* blk;                        // 10  src: GUESS (low)
+    unsigned short capacity;               // 18  src: GUESS (low)
     unsigned short unk1A;               // 1A
     unsigned char _pad_1C[0x4];
 };
@@ -152,7 +152,7 @@ struct Struct_140ceaa40_page {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned short unk18;               // 18
+    unsigned short pageFreeCount;               // 18  src: GUESS (low)
     unsigned short unk1A;               // 1A
     unsigned char _pad_1C[0x4];
 };
@@ -318,8 +318,8 @@ unsigned long long* BSSmallBlockAllocator::AllocateFromPool(unsigned long long* 
         BSSmallBlockAllocatorUtil_Pool_AddPage(pool, page, base);
     }
     if (!page) return 0;
-    u64* blk = (u64*)page->unk10;  // src: GUESS (medium) popped free block
-    *(u64*)&page->unk10 = *blk;
+    u64* blk = (u64*)page->blk;  // src: GUESS (medium) popped free block
+    *(u64*)&page->blk = *blk;
     --page->unk1A;
     int usedCount = (int)pc[4] - 1;  // src: GUESS (medium) used-block count after alloc
     int freeCount = (int)pc[5] + 1;  // src: GUESS (medium) free-block count after alloc
@@ -339,14 +339,14 @@ unsigned long long* BSSmallBlockAllocator::AllocateFromPool(unsigned long long* 
         if ((u64*)page == (u64*)((Struct_140cea7e0_a0*)pool)->unk08) ((Struct_140cea7e0_a0*)pool)->unk08 = 0;
         int freeInPage1 = page->unk1A;  // src: GUESS (medium) free blocks in page
         pc[4] = usedCount - freeInPage1;
-        int capacity = page->unk18;  // src: GUESS (medium) page block capacity
+        int capacity = page->capacity;  // src: GUESS (medium) page block capacity
         pc[6] -= 0x2000;
         pc[5] = freeInPage1 + freeCount - capacity;
         int freeInPage2 = page->unk1A;  // src: GUESS (medium) free blocks in page
         page->unk08 = 0;
         page->unk00 = 0;
         pc[4] += freeInPage2;
-        int capacity2 = page->unk18;  // src: GUESS (medium) page block capacity
+        int capacity2 = page->capacity;  // src: GUESS (medium) page block capacity
         pc[6] += 0x2000;
         pc[5] += capacity2 - freeInPage2;
         if (pool[0]) {
@@ -409,7 +409,7 @@ void BSSmallBlockAllocator::DeallocateToUserPool(char* pool /* src: GUESS (mediu
             if ((char*)page == ((Struct_140ceaa40_pool*)pool)->unk10) ((Struct_140ceaa40_pool*)pool)->unk10 = nullptr;
             int pageUsedCount = page->unk1A;  // src: GUESS (low) blocks in use on page
             *(int*)&((Struct_140ceaa40_pool*)pool)->unk18 -= pageUsedCount;
-            int pageFreeCount = page->unk18;  // src: GUESS (low) free blocks on page
+            int pageFreeCount = page->pageFreeCount;  // src: GUESS (low) free blocks on page
             ((Struct_140ceaa40_pool*)pool)->unk20 -= 0x2000;
             *(int*)&((Struct_140ceaa40_pool*)pool)->unk1C += pageUsedCount - pageFreeCount;
             page->unk08 = 0;

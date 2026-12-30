@@ -86,7 +86,7 @@ namespace {
 // Struct_1402e57b0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e57b0_listNode {
     unsigned char _pad_0[0x8];
-    Struct_1402e57b0_listNode* unk08;  // 08
+    Struct_1402e57b0_listNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e57b0_listNode) == 0x10, "Struct_1402e57b0_listNode layout");
 }
@@ -105,7 +105,7 @@ struct Struct_1402e57b0_container {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1402e57b0_container) == 0x128, "Struct_1402e57b0_container layout");
@@ -128,7 +128,7 @@ namespace {
 // Struct_1402e5e10_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5e10_iter {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e5e10_iter) == 0x10, "Struct_1402e5e10_iter layout");
 }
@@ -160,7 +160,7 @@ namespace {
 // Struct_1402e5f10_typeNode: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402e5f10_typeNode {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e5f10_typeNode) == 0x10, "Struct_1402e5f10_typeNode layout");
 }
@@ -398,7 +398,7 @@ struct Struct_1402f0380_tail {
     unsigned int unk18;                 // 18
     unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
     unsigned char unk2C[0x10];          // 2C  src: SHAPE (embedded object: address only)
-    unsigned int unk3C;                 // 3C
+    unsigned int tailDword;                 // 3C  src: GUESS (low)
     unsigned char _pad_40[0x4];
     unsigned char unk44;  // 44
     unsigned char _pad_45[0x3];
@@ -498,7 +498,7 @@ namespace {
 // Struct_1402ffe90_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402ffe90_owner {
     unsigned char _pad_0[0x1A];
-    char unk1A;  // 1A
+    char ownerType;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0xC9];
     unsigned int unkE4;  // E4
 };
@@ -508,7 +508,7 @@ namespace {
 // Struct_1402ffe90_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ffe90_target {
     unsigned char _pad_0[0x24];
-    float unk24;  // 24
+    float stateValue;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ffe90_target) == 0x28, "Struct_1402ffe90_target layout");
 }
@@ -546,7 +546,7 @@ namespace {
 // Struct_140300330_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140300330_self {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* form;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -559,7 +559,7 @@ namespace {
 // Struct_140301030_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140301030_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* callback;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140301030_entry) == 0x18, "Struct_140301030_entry layout");
 }
@@ -766,7 +766,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
                 found = true;
                 break;
             }
-            listNode = listNode->unk08;
+            listNode = listNode->next;
         }
         if (found && obj->unk10) {
             u64 tmp = 0;  // src: GUESS (low)
@@ -779,7 +779,7 @@ bool TESObjectREFR::IsHavokStillActive(void* node__p) {
     // Child container returned by vtbl[3]; its +0x118 array holds the children.
     Struct_1402e57b0_container* container = (Struct_1402e57b0_container*)((char* (*)(void*))((void**)node->unk00)[3])(node);  // src: GUESS (medium)
     if (container) {
-        unsigned short cnt = container->unk122;  // src: GUESS (medium)
+        unsigned short cnt = container->count;  // src: GUESS (medium)
         for (unsigned int i = 0; i < cnt; i++) {  // src: GUESS (medium)
             Opaque_1402e57b0_child* child = (Opaque_1402e57b0_child*)((char**)container->unk118)[(size_t)i];  // src: GUESS (medium)
             if (TESObjectREFR_IsHavokStillActive((Struct_1402e57b0_node*)child))
@@ -809,7 +809,7 @@ unsigned char TESObjectREFR::AddMasterParticleAddonNodes(NiNode* self /* src: GU
             }
             break;
         }
-        iter = (Struct_1402e5e10_iter*)iter->unk08;
+        iter = (Struct_1402e5e10_iter*)iter->next;
     }
     if ((*(unsigned char*)&self->flags & 1) == 0 && self->children.freeIdx != 0) {
         u64 idx = 0;  // src: GUESS (medium)
@@ -848,7 +848,7 @@ unsigned char TESObjectREFR::RemoveMasterParticleAddonNodes(NiNode* apNode /* na
             }
             break;
         }
-        typeNode = (Struct_1402e5f10_typeNode*)typeNode->unk08;
+        typeNode = (Struct_1402e5f10_typeNode*)typeNode->next;
     }
     for (unsigned int index = 0; index < apNode->children.freeIdx; ++index) {
             Struct_1402e5f10_entry* entry = (Struct_1402e5f10_entry*)((char**)apNode->children.data)[index];  // src: GUESS (medium) -- child slot
@@ -1097,7 +1097,7 @@ unsigned long long TESObjectREFR::UpdateMultiBoundPrimitive() {
         (*(Vec4*)&tail->unk1C) = tailMat0;
         (*(Vec4*)&tail->unk2C) = tailMat1;
         unsigned int tailDword = tailMat2;  // src: GUESS (medium)
-        tail->unk3C = tailDword;
+        tail->tailDword = tailDword;
         tail->unk44 = 1;
         retVal = tailDword;
     }
@@ -1283,7 +1283,7 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
     if ((unsigned char)flags & 1)
         stateValue = value;
     Struct_1402ffe90_owner* owner = (Struct_1402ffe90_owner*)self->unk40;  // src: GUESS (medium)
-    char ownerType = owner->unk1A;  // src: GUESS (medium)
+    char ownerType = owner->ownerType;  // src: GUESS (medium)
     if (ownerType == 0x1f) {
         float ownerValue = ((TESObjectLIGH*)owner)->data_E0.radius;  // src: GUESS (medium)
         float diff = value - ownerValue;  // src: GUESS (medium)
@@ -1308,7 +1308,7 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
     ExtraDataList_SetRadius(&self->unk70, stateValue);
     Struct_1402ffe90_target* target = (Struct_1402ffe90_target*)self->unk68;  // src: GUESS (medium)
     if (target)
-        target->unk24 = stateValue;
+        target->stateValue = stateValue;
     return (__int64)target;  // src: GUESS (low)
 }
 
@@ -1318,7 +1318,7 @@ __int64 TESObjectREFR::SetRadius(float value /* src: GUESS (medium) */) {
 float TESObjectREFR::GetTimeLeft() {
     SKD_FN(140300330);
     Struct_140300330_self* self /* src: GUESS (low) */ = (Struct_140300330_self*)this;
-    Struct_140300330_form* form = (Struct_140300330_form*)self->unk40;  // src: GUESS (low) object at +0x40, type byte at +0x1a
+    Struct_140300330_form* form = (Struct_140300330_form*)self->form;  // src: GUESS (low) object at +0x40, type byte at +0x1a
     if (form->unk1A != 0x1f)
         form = 0;
     if (!form)
@@ -1338,7 +1338,7 @@ long long TESObjectREFR::RemoveTeleport() {
     Struct_140301030_entry* entry = (Struct_140301030_entry*)((char* (*)(char*))BaseExtraList_GetExtraByType_0x57)((char*)&self->extraList);  // src: GUESS (medium)
     if (entry) {
         // optional callback stored at entry+0x10
-        Opaque_140301030_callback* callback = (Opaque_140301030_callback*)entry->unk10;  // src: GUESS (medium)
+        Opaque_140301030_callback* callback = (Opaque_140301030_callback*)entry->callback;  // src: GUESS (medium)
         if (callback)
             ((void (*)(char*, char*))EmptyFunction_b9630)((char*)callback, (char*)self);
         sub_14016fd20((char*)&self->extraList);

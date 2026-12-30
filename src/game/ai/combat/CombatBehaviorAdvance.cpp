@@ -35,7 +35,7 @@ namespace {
 struct Struct_140882fb0_tlsCtx {
     unsigned char _pad_0[0x128];
     unsigned char unk128[0x30];         // 128  src: SHAPE (embedded object: address only)
-    Struct_140882fb0_p158* unk158;      // 158
+    Struct_140882fb0_p158* threadState;      // 158  src: GUESS (low)
 };
 }
 // CombatBehaviorContextCloseMovement in sub_140882fb0: the class is the one whose methods it is passed to; src: GUESS (confidence: medium)
@@ -55,7 +55,7 @@ namespace {
 // Struct_140882fb0_p158: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882fb0_p158 {
     unsigned char _pad_0[0x20];
-    Struct_140882fb0_p20* unk20;  // 20
+    Struct_140882fb0_p20* hashState;  // 20  src: GUESS (low)
 };
 }
 namespace {
@@ -65,7 +65,7 @@ namespace {
 // Struct_140882fb0_p20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882fb0_p20 {
     unsigned char _pad_0[0x18];
-    Struct_140882fb0_tbl* unk18;  // 18
+    Struct_140882fb0_tbl* table;  // 18  src: GUESS (low)
 };
 }
 namespace {
@@ -83,9 +83,9 @@ struct Struct_140882fb0_tbl {
     unsigned char unk08[0x4];           // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 }
@@ -222,20 +222,20 @@ void CombatBehaviorAdvance::Update() {
         if (pathData->unk68 != 2) {
             float val = pathData->unk60;  // src: GUESS (medium) float parameter
             Struct_140882fb0_tlsCtx* tlsCtx = (Struct_140882fb0_tlsCtx*)core5_tls6a0;  // src: GUESS (medium) TLS context
-            Struct_140882fb0_p158* threadState = tlsCtx->unk158;  // src: GUESS (low) intermediate TLS pointer
-            Struct_140882fb0_p20* hashState = threadState->unk20;  // src: GUESS (low) intermediate pointer
-            Struct_140882fb0_tbl* tbl = hashState->unk18;  // src: GUESS (medium) hash table
+            Struct_140882fb0_p158* threadState = tlsCtx->threadState;  // src: GUESS (low) intermediate TLS pointer
+            Struct_140882fb0_p20* hashState = threadState->hashState;  // src: GUESS (low) intermediate pointer
+            Struct_140882fb0_tbl* tbl = hashState->table;  // src: GUESS (medium) hash table
 
             unsigned int hash = 0;  // src: GUESS (medium) hash of DAT_1420b9ff0 key
             BSCRC32_CRC_8Bytes(&hash, (unsigned long long)TargetUnreachableDistanceKey);
 
             unsigned int offset = 0;  // src: GUESS (medium) scatter offset for key
-            HashEntry* entries = (HashEntry*)tbl->unk28;  // src: GUESS (medium) bucket array
+            HashEntry* entries = (HashEntry*)tbl->entries;  // src: GUESS (medium) bucket array
             if (entries) {
                 unsigned int mask = tbl->unk0C - 1;  // src: GUESS (medium) bucket mask
                 HashEntry* cur = &entries[hash & mask];  // src: GUESS (medium) bucket walk cursor
                 if (cur->next != nullptr) {
-                    HashEntry* sentinel = (HashEntry*)tbl->unk18;  // src: GUESS (medium) chain end marker
+                    HashEntry* sentinel = (HashEntry*)tbl->sentinel;  // src: GUESS (medium) chain end marker
                     do {
                         if (cur->key == (void*)TargetUnreachableDistanceKey) {
                             offset = cur->val;

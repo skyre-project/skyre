@@ -37,7 +37,7 @@ struct Struct_1412be4d0_v0;
 namespace {
 // Struct_1412be4d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be4d0_a1 {
-    Struct_1412be4d0_v0* unk00;         // 00
+    Struct_1412be4d0_v0* service;         // 00  src: GUESS (low)
     char* unk08;                        // 08
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
@@ -129,7 +129,7 @@ struct TempArray {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" uint64_t sub_1412be4d0(Struct_1412be4d0_a1* owner /* src: GUESS (low) */, char* query /* src: GUESS (low) */, unsigned int a3, StdFuncArg* callback /* src: GUESS (low) */) {
     uint64_t result = 0xFFFFFFFFFFFFFFFFULL;
-    Struct_1412be4d0_v0* service = owner->unk00;
+    Struct_1412be4d0_v0* service = owner->service;
     if (service && service->unk0A) {
         StdFuncArg fnCopy;
         fnCopy.impl = nullptr;

@@ -163,9 +163,9 @@ struct Struct_140669920_actor {
     unsigned char _pad_70[0x78];
     unsigned int unkE8;  // E8
     unsigned char _pad_EC[0xC];
-    char* unkF8;  // F8
+    char* proc;  // F8  src: GUESS (low)
     unsigned char _pad_100[0x8];
-    unsigned int unk108;  // 108
+    unsigned int otherHandle;  // 108  src: GUESS (low)
     unsigned char _pad_10C[0x54];
     char* unk160;  // 160
 };
@@ -175,8 +175,8 @@ namespace {
 // Struct_140669920_e: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140669920_e {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* handler;                        // 08  src: GUESS (low)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140669920_e) == 0x18, "Struct_140669920_e layout");
 }
@@ -211,7 +211,7 @@ struct Struct_140669920_slot {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* message;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
 };
@@ -236,7 +236,7 @@ struct Struct_140669920_mat {
     unsigned char _pad_0[0x30];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x44];
-    char* unk78;  // 78
+    char* tex;  // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140669920_mat) == 0x80, "Struct_140669920_mat layout");
 }
@@ -273,7 +273,7 @@ struct Struct_140669920_m {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* message;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
 };
@@ -757,14 +757,14 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             float deathForce = a1->age;
             if (deathForce != *(float*)kFloat_1_copy10) {
                 Vec3 v = {((*(float*)&a1->effectID)), (*(float*)&a1->controller), ((*(float*)&a1->target))};
-                char* proc = actor->unkF8;
+                char* proc = actor->proc;
                 if (proc) {
                     AIProcess_SetDeathForce(proc, deathForce);
-                    AIProcess_SetDeathForceDirection(actor->unkF8, &v.x);
+                    AIProcess_SetDeathForceDirection(actor->proc, &v.x);
                 }
             }
             sub_140677c70((char*)actor, 0);
-            unsigned otherHandle = actor->unk108;
+            unsigned otherHandle = actor->otherHandle;
             Opaque_140669920_ref2* ref2 = 0;
             BSPointerHandleManagerInterface_GetSmartPointer_676c0(&otherHandle, (char**)&ref2);
             ((void (*)(char*, char*, float, unsigned char, unsigned char))(*(const Actor_vtbl**)((char*)actor))->KillImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
@@ -833,17 +833,17 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             char* entries = *(char**)AIProcess_ProcessLand_High_static_ptr_2;
             if (entries) {
                 Struct_140669920_e* e = &((Struct_140669920_e*)entries)[(unsigned long long)(h & (*(unsigned*)AIProcess_ProcessLand_High_static_qword - 1))];
-                if (e->unk10) {
+                if (e->next) {
                     unsigned long long k = *key;
                     char* sentinel = *(char**)AIProcess_ProcessLand_High_static_ptr;
                     for (;;) {
                         if (*(unsigned long long*)e == k) {
-                            Opaque_140669920_handler* handler = (Opaque_140669920_handler*)e->unk08;
+                            Opaque_140669920_handler* handler = (Opaque_140669920_handler*)e->handler;
                             if (handler)
                                 ((void (*)(char*, char*))(*(const FollowTarget_vtbl**)((char*)handler))->Slot_02)((char*)handler, src);  // class: GUESS (confidence: low) (placeholder: class not known)
                             break;
                         }
-                        e = (Struct_140669920_e*)e->unk10;
+                        e = (Struct_140669920_e*)e->next;
                         if ((char*)e == sentinel)
                             break;
                     }
@@ -865,7 +865,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         float z = a1->age, y = (*(float*)&a1->cell), x = a1->lifetime;
         if (!actor)
             break;
-        AIProcess* proc = (AIProcess*)(actor->unkF8);
+        AIProcess* proc = (AIProcess*)(actor->proc);
         if (proc) {
             Vec3 v = {x, y, z};
             proc->KnockExplosion((long long*)actor, &v.x, ((*(float*)&a1->effectID)));
@@ -877,7 +877,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         if (!actor)
             break;
-        AIProcess* proc = (AIProcess*)(actor->unkF8);
+        AIProcess* proc = (AIProcess*)(actor->proc);
         if (proc)
             proc->KnockParalyze((Actor*)actor);
         HRelease((char*)actor);
@@ -887,7 +887,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         if (!actor)
             break;
-        AIProcess* proc = (AIProcess*)(actor->unkF8);
+        AIProcess* proc = (AIProcess*)(actor->proc);
         if (proc)
             AIProcess_ClearKnockState(proc, (char*)actor);
         HRelease((char*)actor);
@@ -897,7 +897,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         if (!actor)
             break;
-        PackageProcedureContext* proc = (PackageProcedureContext*)(actor->unkF8);
+        PackageProcedureContext* proc = (PackageProcedureContext*)(actor->proc);
         if (proc)
             AIProcess_GetUpFromKnock(proc, (char*)actor);
         HRelease((char*)actor);
@@ -970,13 +970,13 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
         char* item = (*(char**)&a1->lifetime);
         TESObjectREFR_AttachWeapon((char*)actor, item, (*(unsigned char*)&a1->cell) != 0);
-        if ((*(unsigned char*)&a1->age) && actor->unkF8) {
-            char* cur = AIProcess_GetCurrentWeapon(actor->unkF8, 0);
+        if ((*(unsigned char*)&a1->age) && actor->proc) {
+            char* cur = AIProcess_GetCurrentWeapon(actor->proc, 0);
             void* mem = MemoryManager_Allocate_0b9f0(0x20);
             BaseExtraList* xlist = (BaseExtraList*)(mem ? ExtraDataList_ctor(mem) : 0);
             ExtraDataList_SetWorn(xlist, true, (*(unsigned char*)&a1->cell) != 0);
             if (cur)
-                AIProcess_SetCurrentWeapon(actor->unkF8, 0, false, 0);
+                AIProcess_SetCurrentWeapon(actor->proc, 0, false, 0);
             Opaque_140669920_mem2* mem2 = (Opaque_140669920_mem2*)MemoryManager_Allocate_0b9f0(0x18);
             InventoryEntryData* entry = (InventoryEntryData*)(mem2 ? InventoryEntryData_ctor(mem2, item, 1) : 0);
             Struct_140228200* list = (Struct_140228200*)entry->extraLists;
@@ -995,7 +995,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 }
                 list->unk00 = xlist;
             }
-            char* proc = actor->unkF8;
+            char* proc = actor->proc;
             Opaque_140669920_hand* hand = (Opaque_140669920_hand*)((void* (*)(char*))VF((char*)actor, SlotOf(Actor, Get3D2)))((char*)actor);  // class: GUESS (confidence: medium) (read, not recorded)
             if (!AIProcess_SetCurrentWeapon(proc, entry, false, hand)) {
                 InventoryEntryData_dtor((char*)entry);
@@ -1012,11 +1012,11 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
         if ((*(unsigned char*)&a1->cell))
             slot = TESObjectREFR_GetRaceShieldBipedObject((char*)actor);
         ((void (*)(char*, unsigned))(*(const Actor_vtbl**)((char*)actor))->RemoveWeapon)((char*)actor, slot);  // class: GUESS (confidence: medium) (read, not recorded)
-        char* proc = actor->unkF8;
+        char* proc = actor->proc;
         if (proc) {
             char** e = (char**)AIProcess_GetCurrentWeapon(proc, *(unsigned char*)&a1->cell);
             if (e && (char*)obj == *e)
-                AIProcess_SetCurrentWeapon(actor->unkF8, 0, (*(unsigned char*)&a1->cell) != 0, 0);
+                AIProcess_SetCurrentWeapon(actor->proc, 0, (*(unsigned char*)&a1->cell) != 0, 0);
         }
         HRelease((char*)actor);
         break;
@@ -1100,7 +1100,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             char flag = 0;
             if (!(actor->unkE8 & 0x40000000)) {
                 flag = 1;
-                char* proc = actor->unkF8;
+                char* proc = actor->proc;
                 if (proc)
                     AIProcess_SetIsAggressor(proc, flag);
             }
@@ -1108,19 +1108,19 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 Actor_SetPlayerResistingArrest((char*)actor, 1, Actor_GetCrimeTrackingFaction((char*)actor));
             Opaque_140669920_x160* combatController = (Opaque_140669920_x160*)actor->unk160;
             if (!combatController || !CombatController_IsTarget((char*)combatController, target)) {
-                char* proc = actor->unkF8;
+                char* proc = actor->proc;
                 if (proc) {
                     AIProcess_EnterCombat(proc, (char*)actor, target, 0);
-                    AIProcess_SetIsAggressor(actor->unkF8, flag);
+                    AIProcess_SetIsAggressor(actor->proc, flag);
                     Actor* combatTarget = (Actor*)actor->unk160;
                     if (combatTarget)
                         CombatController_SetInactive(combatTarget, 0);
                 }
             }
-            if (actor->unk160 && AIProcess_GetCurrentPackageSpell(actor->unkF8)) {
+            if (actor->unk160 && AIProcess_GetCurrentPackageSpell(actor->proc)) {
                 MagicCaster* caster = (MagicCaster*)(((char* (*)(char*, int))VF((char*)actor, SlotOf(Actor, GetMagicCaster)))((char*)actor, 4));  // class: GUESS (confidence: medium) (read, not recorded)
                 if (caster)
-                    caster->CastSpell((MagicItem*)AIProcess_GetCurrentPackageSpell(actor->unkF8), (Actor*)actor, 0);
+                    caster->CastSpell((MagicItem*)AIProcess_GetCurrentPackageSpell(actor->proc), (Actor*)actor, 0);
             }
         }
         if (target)
@@ -1503,7 +1503,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             Struct_140669920_slot* slot = (Struct_140669920_slot*)((Struct_140669920_queue_el*)queue)[((unsigned long long)n + 0x1c)].unk00;
             BSFixedString_assign_b11e0((char*)slot, (char*)&strs->topMenu);
             slot->unk08 = 7;
-            slot->unk10 = (char*)msg;
+            slot->message = (char*)msg;
             slot->unk18 = 1;
             char* item = (char*)((Struct_140669920_queue_el*)queue)[((unsigned long long)queue->poolUsed + 0x1c)].unk00;
             char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
@@ -1515,7 +1515,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             if (m) {
                 BSFixedString_ctor_b1040(m, InputEvent_QUserEvent_7eed0());
                 m->unk08 = 0xe;
-                m->unk10 = 0;
+                m->message = 0;
                 m->unk18 = 1;
             } else {
                 m = 0;
@@ -1523,7 +1523,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
             char* item = (char*)m;
             BSFixedString_assign_b11e0((char*)m, (char*)&strs->topMenu);
             m->unk08 = 7;
-            m->unk10 = msg;
+            m->message = msg;
             m->unk18 = 0;
             char* messageQueue = (char*)&(*(unsigned char(*)[880])(&queue->messages));
             if (!((bool (*)(char*, char**))VF(messageQueue, SlotOf(BSTMessageQueue, Push)))(messageQueue, &item)) {  // class: GUESS (confidence: medium) (read, not recorded)
@@ -1692,7 +1692,7 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
     }
     case 0x55: {
         Struct_140669920_actor* actor = (Struct_140669920_actor*)(*(char**)&a1->_refCount);
-        char* proc = actor->unkF8;
+        char* proc = actor->proc;
         if (proc)
             AIProcess_Update3DModel_Impl(proc, (char*)actor);
         HRelease((char*)actor);
@@ -1772,11 +1772,11 @@ unsigned TaskQueueInterface::TaskUnpackFunc(ShaderReferenceEffect* a1) {
                 prop->SetMaterial((BSShaderMaterial*)mat, true);
                 mat = (Struct_140669920_mat*)*(char**)&prop->material;
             }
-            char* old = mat->unk78;
+            char* old = mat->tex;
             if (old != (char*)tex) {
                 if (tex)
                     _InterlockedIncrement((volatile long*)&tex->unk08);
-                mat->unk78 = (char*)tex;
+                mat->tex = (char*)tex;
                 if (old)
                     NiRelease(old);
             }

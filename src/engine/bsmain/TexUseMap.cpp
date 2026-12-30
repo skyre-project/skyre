@@ -11,9 +11,9 @@ namespace {
 // Struct_1402170e0_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402170e0_map {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int capacity;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402170e0_map) == 0x18, "Struct_1402170e0_map layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1402170e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402170e0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1402170e0_rtti* unk08;  // 08
+    Struct_1402170e0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402170e0_rtti) == 0x10, "Struct_1402170e0_rtti layout");
 }
@@ -127,11 +127,11 @@ bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* name /* src: GUESS (hig
                 if (!entry) {
                     // advance to next non-empty bucket
                     uint32_t nextIdx = (*(uint32_t (**)(char*, char*))(*(uintptr_t*)map + 8))((char*)map, key) + 1;  // src: GUESS (medium)
-                    uint32_t cap = map->unk08;  // src: GUESS (medium)
+                    uint32_t cap = map->capacity;  // src: GUESS (medium)
                     if (nextIdx >= cap) {
                         entry = nullptr;
                     } else {
-                        MapEntry** buckets = (MapEntry**)map->unk10;  // src: GUESS (medium)
+                        MapEntry** buckets = (MapEntry**)map->buckets;  // src: GUESS (medium)
                         while (true) {
                             entry = buckets[nextIdx];
                             if (entry)
@@ -148,7 +148,7 @@ bool TexUseMap::BGSTextureUseMap_WriteToFile(const char* name /* src: GUESS (hig
                     bool isMatch = false;  // src: GUESS (medium)
                     if (rtti) {
                         while ((char*)rtti != NiSourceTexture_ms_RTTI) {
-                            rtti = rtti->unk08;
+                            rtti = rtti->next;
                             if (!rtti)
                                 goto done_rtti;
                         }

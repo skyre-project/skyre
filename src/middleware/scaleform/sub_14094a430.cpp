@@ -26,7 +26,7 @@ namespace {
 // Struct_14094a430_item: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14094a430_item {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* mgef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14094a430_item) == 0x18, "Struct_14094a430_item layout");
 }
@@ -56,8 +56,8 @@ static_assert(sizeof(Struct_14094a430_glob) == 0x38, "Struct_14094a430_glob layo
 namespace {
 // Struct_14094a430_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14094a430_a1 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* buffer;                        // 00  src: GUESS (low)
+    unsigned short length;               // 08  src: GUESS (low)
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -98,7 +98,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     EHGuard eh;
 
     unsigned int copyLen = 0;
-    char* unk00 = (char*)object->unk00;
+    char* unk00 = (char*)object->buffer;
     unsigned short unk0A = object->unk0A;
     char* oldBuffer = unk00;
     char* newBuffer = unk00;
@@ -108,7 +108,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
         if (MemoryManager_Instance_uiinitFence != 2)
             ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newBuffer = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, allocLength, 0, false);
-        object->unk00 = newBuffer;
+        object->buffer = newBuffer;
         unk0A = (newBuffer != nullptr) ? 1 : 0;
         object->unk0A = unk0A;
         if (unk0A < allocLength)
@@ -121,7 +121,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     const char* emptyText = str_Empty_19;
     if (oldBuffer) {
         if (unk0A < 1) {
-            object->unk08 = 0;
+            object->length = 0;
         } else {
             if (oldBuffer > emptyText) {
                 if (oldBuffer <= emptyText + copyLen) {
@@ -132,12 +132,12 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             if (oldBuffer != emptyText)
                 crt_memcpy_s_0c240(oldBuffer, unk0A, emptyText, copyLen);
         copy_done:
-            ((char*)object->unk00)[copyLen] = 0;
+            ((char*)object->buffer)[copyLen] = 0;
             unsigned short len = 0xFFFF;
             if (copyLen <= 0xFFFF)
                 len = copyLen;
-            object->unk08 = len;
-            newBuffer = (char*)object->unk00;
+            object->length = len;
+            newBuffer = (char*)object->buffer;
         }
         if (unk00 != newBuffer && unk00) {
             if (MemoryManager_Instance_uiinitFence != 2)
@@ -149,7 +149,7 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
     if (object->unk10) {
         if (!_stricmp(tag, "MAG")) {
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
-            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
             float val = EffectItem_GetMagnitude(item);
             BGSEntryPoint_HandleEntryPoint(0x1D, g_pPlayer, object->unk28, (void*)0, &val);
             intptr_t av = mgef->unkC4;
@@ -167,13 +167,13 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
             float val = EffectItem_GetDuration(object->unk10);
             BGSEntryPoint_HandleEntryPoint(0x1E, g_pPlayer, object->unk28, (void*)0, &val);
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
-            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
             if (((mgef->unk68 >> 9) & 1) == 0) {
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, (intptr_t)val, (const char*)object->unk20);
             }
         } else if (!_stricmp(tag, "AREA")) {
             Struct_14094a430_item* item = (Struct_14094a430_item*)object->unk10;
-            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->unk10;
+            Struct_14094a430_mgef* mgef = (Struct_14094a430_mgef*)item->mgef;
             if (((mgef->unk68 >> 11) & 1) == 0) {
                 unsigned int area = EffectItem_GetArea(item);
                 FormatString_27190(object, "%s%d%s", (const char*)object->unk18, area, (const char*)object->unk20);
@@ -188,6 +188,6 @@ extern "C" const char* sub_14094a430(Struct_14094a430_a1* object /* src: GUESS (
         }
     }
 
-    const char* res = (const char*)object->unk00;
+    const char* res = (const char*)object->buffer;
     return res ? res : emptyText;
 }

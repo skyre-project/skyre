@@ -50,8 +50,8 @@ struct Struct_140ba2c20_res {
     unsigned char _pad_0[0x40];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
-    unsigned int unk60;                 // 60
-    unsigned int unk64;                 // 64
+    unsigned int strength;                 // 60  src: GUESS (medium)
+    unsigned int damping;                 // 64  src: GUESS (medium)
     unsigned char _pad_68[0x8];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -84,8 +84,8 @@ extern "C" hkpAction* /* src: LE_MAP */ sub_140ba2c20(Struct_140ba2c20_a1* srcCf
     Struct_140ba2c20_res* res = (Struct_140ba2c20_res*)hkpDashpotAction_ctor(rotRec, pairIn->unk00->unk00, pairIn->unk00->unk08, srcCfg->unk20);
     (*(__m128*)&res->unk40) = *(__m128*)srcCfg->point;
     (*(__m128*)&res->unk50) = *(__m128*)srcCfg->unk50;
-    res->unk60 = srcCfg->strength;
-    res->unk64 = srcCfg->damping;
+    res->strength = srcCfg->strength;
+    res->damping = srcCfg->damping;
     *(__m128*)&res->unk70 = *(__m128*)srcCfg->impulse;
     return (hkpAction*)res;
 }

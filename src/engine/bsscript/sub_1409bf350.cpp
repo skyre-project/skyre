@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1409bf350_head) == 0x8, "Struct_1409bf350_head layou
 namespace {
 // Struct_1409bf350_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409bf350_slot {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -42,7 +42,7 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
     volatile long* result;  // src: GUESS (medium)
     if (count) {
         unsigned int newCount = count + 1;  // src: GUESS (high)
-        char* buf = (char*)data->unk00;  // src: GUESS (medium)
+        char* buf = (char*)data->buffer;  // src: GUESS (medium)
         *array = newCount;
         if (newCount > array[1]) {
             array[1] = newCount;
@@ -53,12 +53,12 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
             if (count == 1) {
                 crt_memcpy_s_0c240(buf, newBytes, data, 0x18);
             } else {
-                crt_memcpy_s_0c240(buf, newBytes, data->unk00, (size_t)count * 0x18);
-                MemoryManager_Free_21210(data->unk00);
+                crt_memcpy_s_0c240(buf, newBytes, data->buffer, (size_t)count * 0x18);
+                MemoryManager_Free_21210(data->buffer);
             }
         }
         Struct_1409bf350_slot* slot = &((Struct_1409bf350_slot*)buf)[(size_t)count];  // src: GUESS (medium)
-        slot->unk00 = head->unk00;
+        slot->buffer = head->unk00;
         if (head->unk00)
             BSScript_Object_IncRef((BSScript__Object*)head->unk00);
         slot->unk08 = (void*)*tail;
@@ -68,9 +68,9 @@ extern "C" volatile long* sub_1409bf350(unsigned int* array /* src: GUESS (mediu
         result = tail[1];
         if (result)
             _InterlockedIncrement(result);
-        data->unk00 = buf;
+        data->buffer = buf;
     } else {
-        data->unk00 = head->unk00;
+        data->buffer = head->unk00;
         if (head->unk00)
             BSScript_Object_IncRef((BSScript__Object*)head->unk00);
         data->unk08 = (void*)*tail;

@@ -24,7 +24,7 @@ namespace {
 // Struct_1410d7820_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d7820_v11 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -67,7 +67,7 @@ extern "C" unsigned long long* sub_1410d7820(hkpContinuousSimulation* self, void
     if ((unsigned long long)unk08 < (unsigned long long)(void*)Value->collidable[0]) {
         unk08->unk00 = "TtNarrowPhaseTOI";
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         *(void**)&Value->contactMgr = &unk08->unk10;
     }
     long long index = 0;

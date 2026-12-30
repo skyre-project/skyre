@@ -7,7 +7,7 @@ namespace {
 // Struct_140c2d7a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2d7a0_a1 {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* basis;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2d7a0_a1) == 0x70, "Struct_140c2d7a0_a1 layout");
 }
@@ -72,7 +72,7 @@ struct ConeData {
 }  // namespace
 
 extern "C" void sub_140c2d7a0(Struct_140c2d7a0_a1* frames /* src: GUESS (low) */, const ConeData* coneParams /* src: GUESS (low) */, const Vec4* point /* src: GUESS (low) */, Vec4* result /* src: GUESS (low) */) {
-    const Vec4* basis = (const Vec4*)frames->unk68;
+    const Vec4* basis = (const Vec4*)frames->basis;
     float tanA = coneParams->tanA;
     Vec4 origin = coneParams->origin;
     Vec4 diff = point->sub(origin);

@@ -12,7 +12,7 @@ namespace {
 // Struct_140e0d0c0_hdr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0d0c0_hdr {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;  // 18
+    unsigned short version;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0d0c0_hdr) == 0x1A, "Struct_140e0d0c0_hdr layout");
 }
@@ -62,7 +62,7 @@ extern "C" void sub_140e0d0c0(GFxLoadProcess* process /* src: GUESS (medium) */,
     if (!stream)
         stream = (Struct_140d271d0*)fallbackStream;
 
-    unsigned short version = hdr->unk18;
+    unsigned short version = hdr->version;
 
     unsigned pos = stream->unk4C;
     int avail = stream->unk50 - (int)pos;

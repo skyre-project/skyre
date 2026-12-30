@@ -16,7 +16,7 @@ struct Opaque_1415c5690_other_obj;
 namespace {
 // Struct_1415c5690_strObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c5690_strObj {
-    Struct_1415c5690_strObj* unk00;  // 00
+    Struct_1415c5690_strObj* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
 };
@@ -40,7 +40,7 @@ namespace {
 struct Struct_1415c5690_self {
     unsigned char _pad_0[0x60];
     void* unk60;                        // 60
-    void* unk68;                        // 68
+    void* strObj;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c5690_self) == 0x70, "Struct_1415c5690_self layout");
 }
@@ -194,7 +194,7 @@ extern "C" void sub_1415c5690(Struct_1415c5690_self* self /* src: GUESS (medium)
     StrVecGuard strs;  // src: GUESS (medium) (vector of BSString tokens)
     ScrapGuard scrap;  // src: GUESS (medium) (temporary token array)
 
-    MarketplaceContent_CopyStringsToScrapArray(self->unk68, &scrap.arr);
+    MarketplaceContent_CopyStringsToScrapArray(self->strObj, &scrap.arr);
 
     if (scrap.arr.size) {
         BSStr* cur = scrap.arr.data;
@@ -247,9 +247,9 @@ extern "C" void sub_1415c5690(Struct_1415c5690_self* self /* src: GUESS (medium)
         }
     }
 
-    Struct_1415c5690_strObj* strObj = (Struct_1415c5690_strObj*)self->unk68;  // src: GUESS (medium) (string object, first/size at 0x68)
+    Struct_1415c5690_strObj* strObj = (Struct_1415c5690_strObj*)self->strObj;  // src: GUESS (medium) (string object, first/size at 0x68)
     if (reinterpret_cast<uintptr_t>(strObj->unk18) >= 0x10) {
-        strObj = strObj->unk00;
+        strObj = strObj->next;
     }
     *reinterpret_cast<uint8_t*>(&strsRef) = 0;
     UIPageManager_OpenSearchResults(self->unk60, static_cast<unsigned>(reinterpret_cast<uintptr_t>(ptrsLast)), strObj, strsRef);  // src: GUESS (low)

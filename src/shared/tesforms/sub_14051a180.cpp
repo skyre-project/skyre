@@ -34,7 +34,7 @@ namespace {
 // Struct_14051a180_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051a180_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051a180_obj) == 0x10, "Struct_14051a180_obj layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (mediu
     Struct_14051a180_dst* dst = dstSlot;  // src: GUESS (medium) (destination smart pointer slot)
     Struct_14051a180_obj* obj = srcSlot->unk00;  // src: GUESS (medium) (object being assigned, refcount at +0xc)
     if (obj)
-        _InterlockedIncrement((volatile long*)&obj->unk0C);
+        _InterlockedIncrement((volatile long*)&obj->count);
     Struct_14051a180_obj* oldObj = dst->unk00;  // src: GUESS (medium) (previous pointer held by the destination)
     if (obj != oldObj) {
         dst->unk00 = obj;
@@ -57,18 +57,18 @@ extern "C" void sub_14051a180(Struct_14051a180_dst* dstSlot /* src: GUESS (mediu
     if (!obj)
         return;
     Struct_14051a180_manager* manager = (Struct_14051a180_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium) (queue manager global)
-    long count = obj->unk0C;  // src: GUESS (medium) (current refcount word)
+    long count = obj->count;  // src: GUESS (medium) (current refcount word)
     long seenCount;  // src: GUESS (low) (value observed before the compare-exchange)
     do {
         for (;;) {
             seenCount = count;
             if (count == 0x30000001)
                 break;
-            count = _InterlockedCompareExchange((volatile long*)&obj->unk0C, count - 1, count);
+            count = _InterlockedCompareExchange((volatile long*)&obj->count, count - 1, count);
             if (count == seenCount)
                 return;
         }
-        count = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
+        count = _InterlockedCompareExchange((volatile long*)&obj->count, 0x40000000, 0x30000001);
     } while (count != 0x30000001);
     BSResource_EntryQueue_Push(&manager->unk1F8, obj, manager->unk228 + 1);
 }

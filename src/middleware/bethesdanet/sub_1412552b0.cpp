@@ -15,7 +15,7 @@ namespace {
 // Struct_1412552b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412552b0_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412552b0_a3) == 0x40, "Struct_1412552b0_a3 layout");
 }
@@ -35,17 +35,17 @@ extern "C" long long sub_1412552b0(Struct_1412552b0_a1* self /* src: GUESS (medi
     v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
     if (((char*)self)[9] && self->unkE0) {
         copy = 0;
-        char** unk38 = (char**)callbackHolder->unk38;
+        char** unk38 = (char**)callbackHolder->function;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, resultBuffer);
         Rec* contentCopy = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
         result = BSPlatform_Mods_UpdateContentPreference_c48c0(self->unkE0, contentCopy, resultBuffer);
     }
     BSPlatform_ContentId_dtor(object);
-    char* function = (char*)callbackHolder->unk38;
+    char* function = (char*)callbackHolder->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackHolder);
-        callbackHolder->unk38 = 0;
+        callbackHolder->function = 0;
     }
     return result;
 }

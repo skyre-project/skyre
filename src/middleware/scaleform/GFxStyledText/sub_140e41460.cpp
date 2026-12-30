@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e41460_segments) == 0xC, "Struct_140e41460_segmen
 namespace {
 // Struct_140e41460_segment: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41460_segment {
-    void* unk00;                        // 00
+    void* segStr;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140e41460_segment) == 0x10, "Struct_140e41460_segment layout");
@@ -35,7 +35,7 @@ extern "C" __int64 sub_140e41460(GFxStyledText* self /* src: GUESS (high) */, St
     while (segments && segIndex >= 0 && segIndex < segments->unk08) {
         Struct_140e41460_segment* segment = (Struct_140e41460_segment*)((char***)(*(char**)segments))[segIndex];  // src: GUESS (medium)
         unsigned __int64 segLen = (unsigned __int64)segment->unk08;  // src: GUESS (medium)
-        unsigned short* segStr = (unsigned short*)segment->unk00;  // src: GUESS (medium)
+        unsigned short* segStr = (unsigned short*)segment->segStr;  // src: GUESS (medium)
         if (segLen) {
             unsigned __int64 lastIdx = segLen - 1;  // src: GUESS (low)
             unsigned short* lastChar;  // src: GUESS (low)

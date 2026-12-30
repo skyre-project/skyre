@@ -11,7 +11,7 @@ namespace {
 struct Struct_140a6ff20_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entryName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6ff20_entry) == 0x10, "Struct_140a6ff20_entry layout");
 }
@@ -75,7 +75,7 @@ extern "C" Struct_140a6d280* sub_140a6ff20(Struct_140a6caa0* self /* src: GUESS 
             BSString_Set_0d710(&secondName, src2, 0);
             unsigned long long offset = (unsigned long long)index << 7;  // src: GUESS (medium) entries are 0x80 bytes
             Struct_140a6ff20_entry* entry = (Struct_140a6ff20_entry*)(offset + (unsigned long long)((*(void**)&self->unk118)));  // src: GUESS (medium) entry pointer
-            const char* entryName = (const char*)entry->unk08;  // src: GUESS (medium) entry name string
+            const char* entryName = (const char*)entry->entryName;  // src: GUESS (medium) entry name string
             if (!entryName) entryName = str_Empty_19;
             const char* name = recName.p;  // src: GUESS (medium) record name text
             if (!name) name = str_Empty_19;

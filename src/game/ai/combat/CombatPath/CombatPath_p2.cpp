@@ -19,7 +19,7 @@ namespace {
 // Struct_1408d91d0_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d91d0_owner {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* speedSource;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d91d0_owner) == 0x100, "Struct_1408d91d0_owner layout");
 }
@@ -53,7 +53,7 @@ void CombatPath::Stop() {
         BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&this->actor, &sp.p);
         if (sp.p) {
             Struct_1408d91d0_owner* owner = (Struct_1408d91d0_owner*)(char*)this->GetRequest();  // src: GUESS (medium)
-            Struct_1408d91d0_pathObj* speedSource = (Struct_1408d91d0_pathObj*)owner->unkF8;  // src: GUESS (low)
+            Struct_1408d91d0_pathObj* speedSource = (Struct_1408d91d0_pathObj*)owner->speedSource;  // src: GUESS (low)
             float speed = ((IMovementParameters*)speedSource)->GetDeceleration();  // src: GUESS (medium)
             Actor_StopMoving(sp.p, speed);
             void*** pathHolder = Actor_QMovementControllerNPC(sp.p);  // src: GUESS (low)

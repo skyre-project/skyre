@@ -19,7 +19,7 @@ namespace {
 // Struct_1403fc7a0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fc7a0_entry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* cause;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fc7a0_entry) == 0x18, "Struct_1403fc7a0_entry layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1403fbcc0_d1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fbcc0_d1 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flagsA;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fbcc0_d1) == 0x30, "Struct_1403fbcc0_d1 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_1403fbcc0_d2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fbcc0_d2 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flagsB;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fbcc0_d2) == 0x30, "Struct_1403fbcc0_d2 layout");
 }
@@ -111,8 +111,8 @@ void FOCollisionListener::contactPointCallback(void** contactEvent /* src: GUESS
 
     if (separatingSpeed >= fMinSoundVel_Audio) {
         if (collisionInfoA != nullptr && collisionInfoB != nullptr) {
-            unsigned int flagsA = collisionInfoA->unk2C;
-            unsigned int flagsB = collisionInfoB->unk2C;
+            unsigned int flagsA = collisionInfoA->flagsA;
+            unsigned int flagsB = collisionInfoB->flagsB;
             if (((flagsA ^ flagsB) & 0xFFFF0000) == 0) {
                 if (IsMagicOrProj(flagsA))
                     return;
@@ -218,7 +218,7 @@ FOCollisionListener* FOCollisionListener::DeletingDtor(unsigned int deleteFlags 
             u64 remaining = count;  // src: GUESS (low)
             do {
                 // Each entry is 0x18 bytes; +0x10 holds an ActorCause that is released first.
-                ActorCause* cause = (ActorCause*)entry->unk10;  // src: GUESS (medium)
+                ActorCause* cause = (ActorCause*)entry->cause;  // src: GUESS (medium)
                 if (cause)
                     cause->DecRefCount();
                 // +0x00 is a refcounted object: decrement, and call its release slot on last ref.

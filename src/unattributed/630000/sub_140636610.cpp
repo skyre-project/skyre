@@ -27,7 +27,7 @@ namespace {
 // Struct_140636610_freeSlot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140636610_freeSlot_2 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long next;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140636610_freeSlot_2) == 0x28, "Struct_140636610_freeSlot_2 layout");
 }
@@ -140,7 +140,7 @@ top:
             *(unsigned long long*)freeSlot = *keyPtr;
             _mm_storeu_si128((__m128i*)((Struct_140636610_freeSlot_3*)freeSlot)->unk08, _mm_loadu_si128((const __m128i*)value));
             _mm_store_sd(&((Struct_140636610_freeSlot_3*)freeSlot)->unk18, _mm_load_sd(&value->unk10));
-            freeSlot->unk20 = savedNext;
+            freeSlot->next = savedNext;
             *(char**)&bucket->unk20 = (char*)freeSlot;
         } else {
             Struct_140636610_prev* prev;  // src: GUESS (medium) chain predecessor of the displaced entry
@@ -148,7 +148,7 @@ top:
                 home = (Struct_140636610_home*)prev;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((const __m128i*)bucket));
             _mm_storeu_si128((__m128i*)((Struct_140636610_freeSlot_3*)freeSlot)->unk10, _mm_loadu_si128((const __m128i*)&bucket->unk10));
-            _mm_store_sd((double*)&freeSlot->unk20, _mm_load_sd((const double*)&bucket->unk20));
+            _mm_store_sd((double*)&freeSlot->next, _mm_load_sd((const double*)&bucket->unk20));
             home->unk20 = (char*)freeSlot;
             char* oldHead = (char*)table->sentinel;  // src: GUESS (medium) previous chain head
             bucket->unk00 = *keyPtr;

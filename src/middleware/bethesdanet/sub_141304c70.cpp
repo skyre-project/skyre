@@ -21,7 +21,7 @@ namespace {
 // Struct_141304c70_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141304c70_v4 {
     char* unk00;                        // 00
-    long long unk08;                    // 08
+    long long callable;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
     long long unk78;                    // 78
@@ -74,7 +74,7 @@ extern "C" long long* sub_141304c70(Struct_141304c70_a1* self /* src: GUESS (med
             f = 8;
             callable = 0;
         }
-        newTask->unk08 = callable;
+        newTask->callable = callable;
         newTask->unk10 = movedPair->b;
         movedPair->a = 0;
         movedPair->b = 0;

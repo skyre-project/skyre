@@ -23,7 +23,7 @@ namespace {
 // Struct_14062b200_freeSlot_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14062b200_freeSlot_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* nextNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062b200_freeSlot_2) == 0x18, "Struct_14062b200_freeSlot_2 layout");
 }
@@ -65,7 +65,7 @@ struct Struct_14062b200_freeSlot {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_14062b200_freeSlot* unk10;   // 10
+    Struct_14062b200_freeSlot* next;   // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14062b200_freeSlot) == 0x18, "Struct_14062b200_freeSlot layout");
 }
@@ -129,7 +129,7 @@ retry:
                 BSFixedString_assign_b11e0((char**)&node->unk08, (char**)valueSrc);
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         freeCount = table->free;
         freeSlot = 0;
@@ -153,13 +153,13 @@ retry:
             nextNode = (char*)bucket->unk10;
             *(unsigned*)freeSlot = *keyPtr;
             BSFixedString_ctor_b1040(&((Struct_14062b200_freeSlot_3*)freeSlot)->unk08, valueSrc);
-            freeSlot->unk10 = nextNode;
+            freeSlot->nextNode = nextNode;
             *(char**)&bucket->unk10 = (char*)freeSlot;
         } else {
             for (walker = (Struct_14062b200_walker*)homeBucket->unk10; (char*)walker != (char*)bucket; walker = (Struct_14062b200_walker*)walker->unk10)
                 homeBucket = (Struct_14062b200_homeBucket*)walker;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            *(double*)&freeSlot->unk10 = *(double*)&bucket->unk10;
+            *(double*)&freeSlot->nextNode = *(double*)&bucket->unk10;
             homeBucket->unk10 = (char*)freeSlot;
             savedHead = (char*)table->sentinel;
             bucket->unk00 = *keyPtr;

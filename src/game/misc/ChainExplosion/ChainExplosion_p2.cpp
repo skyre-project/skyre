@@ -22,7 +22,7 @@ struct Struct_14064bc70_self {
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int handleId;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x18];
     unsigned int unk4C;                 // 4C
     float unk50;                        // 50
@@ -69,7 +69,7 @@ BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEven
     self->unk0C = ((unsigned*)src)[3];
     self->unk10 = ((unsigned*)src)[4];
     BSTEventSource_BeamProjectileImpactEvent_UnregisterSink(listenerSet, removeTarget);
-    unsigned handleId /* src: GUESS (medium) */ = self->unk30;
+    unsigned handleId /* src: GUESS (medium) */ = self->handleId;
     long long refOut /* src: GUESS (medium) */ = 0;
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &refOut);
     char* refObj /* src: GUESS (medium) */ = (char*)refOut;
@@ -78,14 +78,14 @@ BSEventNotifyControl ChainExplosion::ProcessEvent(const BeamProjectileImpactEven
         self->unk50 = self->unk50 - *(float*)fMagicChainExplosionEffectivenessDelta;
         unsigned newHandle /* src: GUESS (medium) */;
         BSPointerHandleManager_GetHandle(&newHandle, 0);
-        self->unk30 = newHandle;
+        self->handleId = newHandle;
         void* allocFunctor /* src: GUESS (medium) */[2];
         allocFunctor[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFunctor[1] = &self->unk18;
         unsigned slot /* src: GUESS (medium) */ = BSTArrayBase_AddUninitialized(&self->unk28, allocFunctor,
                                                                                 self->unk20, 4);
         if (slot != 0xFFFFFFFFu)
-            self->unk18[slot] = self->unk30;
+            self->unk18[slot] = self->handleId;
     }
     return BSEventNotifyControl::kContinue;
 }

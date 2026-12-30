@@ -74,7 +74,7 @@ namespace {
 struct Struct_1407f6f80_worldObj {
     Struct_1407f6f80_unk00* unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int count;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f6f80_worldObj) == 0x18, "Struct_1407f6f80_worldObj layout");
 }
@@ -196,7 +196,7 @@ void Projectile__ImpactData::FinishLoadGame() {
                         hkReferencedObject_AddReference((char*)child);
                 }
             } else {
-                unsigned prevCount = worldObj->unk14;  // src: GUESS (medium) count logged on mismatch
+                unsigned prevCount = worldObj->count;  // src: GUESS (medium) count logged on mismatch
                 int curIdArg = curId;  // src: GUESS (medium) current id passed to log
                 int storedIdArg = (short)storedId;  // src: GUESS (medium) stored id passed to log
                 const char* name = (*(char* (**)(void*))(worldObj->unk00)->unk190)(worldObj);  // src: GUESS (low) name from vslot 0x190

@@ -86,7 +86,7 @@ struct Struct_140894dc0_request {
     unsigned int unk12C;                // 12C
     unsigned int unk130;                // 130
     unsigned char _pad_134[0x4];
-    void* unk138;                       // 138
+    void* targetLocationSearch;                       // 138  src: GUESS (medium)
     void* unk140;                       // 140
     void* unk148;                       // 148
     unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
@@ -322,12 +322,12 @@ long long CombatPathT_Generic_Flank_Flank_Ref::CreateCombatPathingRequest_140894
         request->unk128 = this->unk50;
         request->unk12C = this->unk54;
         request->unk130 = this->unk58;
-        request->unk138 = (void*)this->targetLocationSearch;
+        request->targetLocationSearch = (void*)this->targetLocationSearch;
         // Each copied refcounted pointer gets its own reference for the new request.
         ref60 = (Struct_140894dc0_ref60*)*(char**)&this->targetLocationSearch;
         if (ref60)
             _InterlockedIncrement((volatile long*)&ref60->unk08);
-        request->unk138 = ref60;
+        request->targetLocationSearch = ref60;
         request->unk140 = (void*)this->unk68;
         request->unk148 = (void*)this->unk70;
         ref70 = (Struct_140894dc0_ref70*)*(char**)&this->unk70;

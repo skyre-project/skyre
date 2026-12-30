@@ -35,7 +35,7 @@ namespace {
 struct Struct_1411f36e0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f36e0_node) == 0x18, "Struct_1411f36e0_node layout");
 }
@@ -87,7 +87,7 @@ extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUES
     if (table) {
         unsigned long long bucket = keyHash & (unsigned)(self->unk10A4 - 1);  // src: GUESS (medium) bucket index, power-of-two mask
         Struct_1411f36e0_node* node = &((Struct_1411f36e0_node*)table)[bucket];  // src: GUESS (medium) current chain node
-        for (bool atEnd = node->unk10 == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->unk10B0)) {  // src: GUESS (medium) end-of-chain flag
+        for (bool atEnd = node->next == 0; !atEnd; atEnd = ((unsigned long long*)node == (unsigned long long*)self->unk10B0)) {  // src: GUESS (medium) end-of-chain flag
             if (node->unk00 == key) {
                 Struct_1411f36e0_found* found = (Struct_1411f36e0_found*)node->unk08;  // src: GUESS (medium) entry object for matching key
                 if (found) {
@@ -98,7 +98,7 @@ extern "C" unsigned int sub_1411f36e0(Struct_1411f2e50* ownerHandle /* src: GUES
                 result = PathingTaskData_GetRayCastPathToNavmesh(entry, (void*)rayOrigin, rayDirection, rayResult, rayFlag);
                 break;
             }
-            node = (Struct_1411f36e0_node*)node->unk10;
+            node = (Struct_1411f36e0_node*)node->next;
         }
     }
     return result;

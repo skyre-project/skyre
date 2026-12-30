@@ -8,7 +8,7 @@ namespace {
 // Struct_140d5cc20_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5cc20_found {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int stamp;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -29,7 +29,7 @@ namespace {
 // Struct_140d5cc20_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d5cc20_rec {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int stamp;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -128,7 +128,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
                 rec->unk50 = self;
             if (((long long)found & 2) != 0)
                 rec->unk58 = self;
-            rec->unk10 = stamp;
+            rec->stamp = stamp;
         } else {
             rec->unk58 = self;
             rec->unk50 = self;
@@ -139,7 +139,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
             rec->unk28 = self;
             rec->unk20 = self;
             rec->unk18 = self;
-            rec->unk10 = stamp;
+            rec->stamp = stamp;
         }
     } else {
     LABEL_49:
@@ -155,7 +155,7 @@ extern "C" long long sub_140d5cc20(GVClass_141a2abc0* self /* src: GUESS (high) 
         found->unk28 = self;
         found->unk20 = self;
         found->unk18 = self;
-        found->unk10 = stamp;
+        found->stamp = stamp;
     }
     return (long long)found;  // src: GUESS (low)
 }

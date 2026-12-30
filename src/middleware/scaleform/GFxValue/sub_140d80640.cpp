@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_140d80640_p) == 0x180, "Struct_140d80640_p layout");
 namespace {
 // Struct_140d80640_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d80640_e {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long pTagPtrList;           // 00  src: GUESS (medium)
+    unsigned int tagCount;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d80640_e) == 0x10, "Struct_140d80640_e layout");
@@ -40,8 +40,8 @@ extern "C" char sub_140d80640(GVClass_141a2ddb8* self, GFxTimelineDef__Frame* ou
     EnterCriticalSection(((Struct_140d80640_p*)p)->unk178);
     if ((unsigned long long)(unsigned int)idx < p->unk1C0) {
         Struct_140d80640_e* e = &((Struct_140d80640_e*)p->unk1B8)[(long long)idx];
-        *(unsigned long long*)&out->pTagPtrList = e->unk00;
-        out->TagCount = e->unk08;
+        *(unsigned long long*)&out->pTagPtrList = e->pTagPtrList;
+        out->TagCount = e->tagCount;
         LeaveCriticalSection(((Struct_140d80640_p*)p)->unk178);
         return 1;
     }

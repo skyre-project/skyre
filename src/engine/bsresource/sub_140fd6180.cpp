@@ -42,7 +42,7 @@ struct Struct_140fd6180_obj {
     char* unk110;                       // 110
     unsigned int unk118;                // 118
     unsigned char _pad_11C[0x10];
-    int unk12C;  // 12C
+    int expected;  // 12C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd6180_obj) == 0x130, "Struct_140fd6180_obj layout");
 }
@@ -101,11 +101,11 @@ extern "C" void sub_140fd6180() {
     tlsBase->unk9E5 = 0;
 
     Struct_140fd6180_obj* obj = (Struct_140fd6180_obj*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium)
-    long expected = obj->unk12C;  // src: GUESS (medium)
+    long expected = obj->expected;  // src: GUESS (medium)
     long masked;  // src: GUESS (medium)
     do {
         masked = expected & 0x7FFFFFFF;
-        expected = _InterlockedCompareExchange((volatile long*)&obj->unk12C, masked + 1, masked);
+        expected = _InterlockedCompareExchange((volatile long*)&obj->expected, masked + 1, masked);
     } while (masked != expected);
 
     for (unsigned int index = 0; index < obj->unk118; index = index + 1) {  // src: GUESS (medium)
@@ -117,7 +117,7 @@ extern "C" void sub_140fd6180() {
             ReleasePooledNodeRef(entryRef);
         }
     }
-    _InterlockedDecrement((volatile long*)&obj->unk12C);
+    _InterlockedDecrement((volatile long*)&obj->expected);
     _mm_mfence();
 
     char* cached = (char*)g_BSTSingletonSDMBase_QInstancePtr_pinstanceS;  // src: GUESS (medium)

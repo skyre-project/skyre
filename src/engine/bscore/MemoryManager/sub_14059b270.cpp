@@ -12,9 +12,9 @@ namespace {
 // Struct_14059b270_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059b270_str {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
-    unsigned short unk20;               // 20
-    unsigned short unk22;               // 22
+    char* buffer;                        // 18  src: GUESS (medium)
+    unsigned short length;               // 20  src: GUESS (low)
+    unsigned short bufCapacity;               // 22  src: GUESS (medium)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -56,8 +56,8 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
     str->unk28 = 0;
 
     unsigned int nulIndex = 0;  // src: GUESS (medium)
-    char* oldBuf = str->unk18;  // src: GUESS (medium)
-    uint16_t bufCap = str->unk22;  // src: GUESS (medium)
+    char* oldBuf = str->buffer;  // src: GUESS (medium)
+    uint16_t bufCap = str->bufCapacity;  // src: GUESS (medium)
     char* curBuf = oldBuf;  // src: GUESS (medium)
     char* newBuf = oldBuf;  // src: GUESS (medium)
     unsigned int copyLen = 1;  // src: GUESS (medium)
@@ -67,9 +67,9 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, copyLen, 0, false);
-        str->unk18 = newBuf;
+        str->buffer = newBuf;
         bufCap = (newBuf != nullptr) ? 1 : 0;
-        str->unk22 = bufCap;
+        str->bufCapacity = bufCap;
         if (bufCap < copyLen)
             copyLen = bufCap;
         curBuf = newBuf;
@@ -79,7 +79,7 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
 
     if (curBuf) {
         if (bufCap < 1) {
-            str->unk20 = 0;
+            str->length = 0;
         } else {
             const char* defaultStr = &str_Empty_19;  // src: GUESS (medium)
             // Copy overlapping source with memmove semantics, otherwise memcpy
@@ -88,12 +88,12 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
             } else if (curBuf != defaultStr) {
                 crt_memcpy_s_0c240(curBuf, bufCap, defaultStr, nulIndex);
             }
-            (str->unk18)[nulIndex] = 0;
+            (str->buffer)[nulIndex] = 0;
             uint16_t clampedLen = 0xFFFF;  // src: GUESS (medium)
             if (nulIndex <= 0xFFFF)
                 clampedLen = nulIndex;
-            str->unk20 = clampedLen;
-            newBuf = str->unk18;
+            str->length = clampedLen;
+            newBuf = str->buffer;
         }
         // Free the previous buffer if it was replaced
         if (oldBuf != newBuf && oldBuf) {
@@ -105,6 +105,6 @@ extern "C" void sub_14059b270(Struct_14059b270_str* str /* src: GUESS (low) */, 
 
     MarketplaceContent* notifyObj = FindMarketplaceContent(tempArg);  // src: GUESS (medium)
     if (notifyObj) {
-        ((void (*)(void*, char*))(*(MarketplaceContent_vtbl**)notifyObj)->vf3)(notifyObj, (char*)&str->unk18);
+        ((void (*)(void*, char*))(*(MarketplaceContent_vtbl**)notifyObj)->vf3)(notifyObj, (char*)&str->buffer);
     }
 }

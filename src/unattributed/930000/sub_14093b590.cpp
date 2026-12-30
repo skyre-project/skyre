@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_14093b590_subObj) == 0x18, "Struct_14093b590_subObj 
 namespace {
 // Struct_14093b590_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14093b590_self {
-    char* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    char* buffer;                        // 00  src: GUESS (medium)
+    unsigned short length;               // 08  src: GUESS (low)
+    unsigned short capacity;               // 0A  src: GUESS (medium)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
@@ -50,8 +50,8 @@ extern "C" int DAT_14369ac98;
 
 extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) */) {
     try {
-        self->unk00 = 0;
-        *(unsigned*)&self->unk08 = 0;
+        self->buffer = 0;
+        *(unsigned*)&self->length = 0;
         self->unk10 = 0;
         self->unk18 = 0;
         self->unk20 = 0;
@@ -63,27 +63,27 @@ extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) 
         self->unk50 = 0;
         self->unk58 = 0;
         unsigned copyLen = 0;  // src: GUESS (low) (0 or -1 on alloc failure, used as copy length)
-        char* oldBuf = self->unk00;  // src: GUESS (high) (freed at end if replaced)
-        unsigned capacity = self->unk0A;  // src: GUESS (medium)
-        char* curBuf = self->unk00;  // src: GUESS (medium)
+        char* oldBuf = self->buffer;  // src: GUESS (high) (freed at end if replaced)
+        unsigned capacity = self->capacity;  // src: GUESS (medium)
+        char* curBuf = self->buffer;  // src: GUESS (medium)
         unsigned allocSize = 0x101;  // src: GUESS (medium)
         // Capacity below 0x101: allocate a fresh 0x101-byte buffer for the string.
         if ((unsigned short)capacity < 0x101) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* newBuf = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x101, 0, 0);  // src: GUESS (high) (fixed 0x101-byte alloc)
-            *(void**)&self->unk00 = newBuf;
+            *(void**)&self->buffer = newBuf;
             capacity = newBuf != 0 ? 0x101 : 0;
-            self->unk0A = capacity;
+            self->capacity = capacity;
             if (capacity < 0x101)
                 allocSize = newBuf != 0 ? 0x101 : 0;
-            curBuf = self->unk00;
+            curBuf = self->buffer;
             if (!allocSize)
                 copyLen = 0xFFFFFFFF;
         }
         if (curBuf) {
             if (!(unsigned short)capacity) {
-                self->unk08 = 0;
+                self->length = 0;
                 goto L20;
             }
             bool sameAddr = curBuf == str_Empty_19;  // src: GUESS (low)
@@ -98,15 +98,15 @@ extern "C" char* sub_14093b590(Struct_14093b590_self* self /* src: GUESS (high) 
                 crt_memcpy_s_0c240(curBuf, (unsigned short)capacity, str_Empty_19, copyLen);
         L16:
             (*(char*)self == 0 ? (void)0 : (void)0);
-            ((char*)self->unk00)[copyLen] = 0;
+            ((char*)self->buffer)[copyLen] = 0;
             {
                 unsigned short len = 0xFFFF;  // src: GUESS (medium) (length clamped to 16 bits)
                 if (copyLen <= 0xFFFF)
                     len = copyLen;
-                self->unk08 = len;
+                self->length = len;
             }
         L20:
-            if (oldBuf != self->unk00 && oldBuf) {
+            if (oldBuf != self->buffer && oldBuf) {
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);

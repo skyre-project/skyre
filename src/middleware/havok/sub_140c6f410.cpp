@@ -8,7 +8,7 @@ namespace {
 // Struct_140c6f410_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c6f410_a1 {
     unsigned char _pad_0[0xB0];
-    int unkB0;  // B0
+    int state;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x34];
     unsigned char unkE8[0x8];  // E8  src: SHAPE (embedded object: address only)
 };
@@ -70,7 +70,7 @@ extern "C" __int64 sub_140c6f410(Struct_140c6f410_a1* self /* src: GUESS (medium
         return 1;
     }
 
-    int state = self->unkB0;
+    int state = self->state;
     if (state == 2) {
         hkXmlStreamParser_advance_c0c70(self);
         *outStr = str_Empty_21;

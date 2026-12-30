@@ -36,8 +36,8 @@ namespace {
 // Struct_140dea9b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dea9b0_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    void* stack;                        // 20  src: GUESS (low)
+    unsigned long long size;           // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     void* unk38;                        // 38
     unsigned long long unk40;           // 40
@@ -59,7 +59,7 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
     EnterCriticalSection(&self->unk70);
 
     // Ptr<node> top = stack.back()
-    char** stackEnd = (char**)self->unk20 + self->unk28;
+    char** stackEnd = (char**)self->stack + self->size;
     Struct_140dea9b0_node* node = (Struct_140dea9b0_node*)stackEnd[-1];
     if (node) {
         RefCountImpl_AddRef(node);
@@ -68,11 +68,11 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
     node->unk20 = node->unk18 + elapsed;
 
     // stack.pop_back()
-    unsigned long long oldSize = self->unk28;
+    unsigned long long oldSize = self->size;
     unsigned long long newSize = oldSize - 1;
-    GArrayData_GPtr_FuncTreeItem_Resize(&self->unk20, &self->unk20, newSize);
+    GArrayData_GPtr_FuncTreeItem_Resize(&self->stack, &self->stack, newSize);
     if (newSize > oldSize)
-        __stosq((unsigned long long*)self->unk20 + oldSize, 0, 0x1fffffffffffffffull);
+        __stosq((unsigned long long*)self->stack + oldSize, 0, 0x1fffffffffffffffull);
 
     struct {
         unsigned long long parentId;  // rsp+0x28
@@ -81,13 +81,13 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
     ids.id = ((unsigned long long)idHi << 32) + idLo;
 
     char** listEnd;
-    if (self->unk28 == 0) {
+    if (self->size == 0) {
         ids.parentId = 0;
         GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&self->unk38, &self->unk38, self->unk40 + 1);
         listEnd = (char**)self->unk38 + self->unk40;
     } else {
-        unsigned long long n = self->unk28;
-        char** stack = (char**)self->unk20;
+        unsigned long long n = self->size;
+        char** stack = (char**)self->stack;
         ids.parentId = ((Struct_140dea9b0_n*)(stack[n - 1]))->unk10;
         Struct_140dea9b0_parent* parent = (Struct_140dea9b0_parent*)stack[n - 1];
         GArrayDataBase_GPtr_FuncTreeItem_ResizeNoConstruct(&parent->unk30, &parent->unk30, parent->unk38 + 1);
@@ -96,7 +96,7 @@ extern "C" void sub_140dea9b0(Struct_140dea9b0_self* self, unsigned idHi, unsign
     RefCountImpl_AddRef(node);
     listEnd[-1] = (char*)node;
 
-    if (self->unk28 == 1 && ids.parentId == 0x100000016ull)
+    if (self->size == 1 && ids.parentId == 0x100000016ull)
         sub_140dea9b0(self, 1, 0x16, elapsed);
 
     RefCountImpl_Release(node);

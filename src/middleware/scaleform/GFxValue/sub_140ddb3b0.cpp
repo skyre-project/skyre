@@ -56,7 +56,7 @@ namespace {
 // Struct_140ddb3b0_env: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddb3b0_env {
     unsigned char _pad_0[0xF0];
-    char* unkF0;  // F0
+    char* movieRoot;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddb3b0_env) == 0xF8, "Struct_140ddb3b0_env layout");
 }
@@ -65,7 +65,7 @@ namespace {
 // Struct_140ddb3b0_movieRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ddb3b0_movieRoot {
     unsigned char _pad_0[0x4F8];
-    char* unk4F8;  // 4F8
+    char* pool;  // 4F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ddb3b0_movieRoot) == 0x500, "Struct_140ddb3b0_movieRoot layout");
 }
@@ -143,8 +143,8 @@ extern "C" unsigned int sub_140ddb3b0(GFxButtonCharacter* buttonCharacter /* src
             newVal.data[0] = 0;
             const char* name = GFxASCharacter_MemberTable[idx * 2];
             size_t len = strlen(name);
-            Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->unkF0;
-            char* pool = movieRoot->unk4F8;
+            Struct_140ddb3b0_movieRoot* movieRoot = (Struct_140ddb3b0_movieRoot*)env->movieRoot;
+            char* pool = movieRoot->pool;
             Struct_140ddb3b0_strNode* strNode = (Struct_140ddb3b0_strNode*)GASStringManager_CreateConstStringNode(pool, name, len, 0);
             ++strNode->unk10;
             unsigned char changed = GASObject_InvokeWatchpoint(stateObject, (char*)env, (long long*)&strNode, val.data, newVal.data);

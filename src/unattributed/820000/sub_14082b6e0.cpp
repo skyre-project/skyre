@@ -6,7 +6,7 @@ namespace {
 struct Struct_14082b6e0_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* dataPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x7F8];
     int unk808;  // 808
     unsigned char _pad_80C[0x4];
@@ -18,9 +18,9 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_14082b6e0(Struct_14082b6e0_self* self /* src: GUESS (medium) */) {
     try {
-        char* dataPtr = (char*)&self->unk08;  // src: GUESS (medium) inline buffer or heap pointer
+        char* dataPtr = (char*)&self->dataPtr;  // src: GUESS (medium) inline buffer or heap pointer
         if (self->unk00 >= 0)
-            dataPtr = (char*)self->unk08;
+            dataPtr = (char*)self->dataPtr;
         if (dataPtr) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
             self->unk808 = 0;

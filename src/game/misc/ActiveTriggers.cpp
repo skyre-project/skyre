@@ -17,7 +17,7 @@ namespace {
 struct Struct_1404065b0_self {
     unsigned char _pad_0[0x28];
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int entryCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1404065b0_self) == 0x38, "Struct_1404065b0_self layout");
@@ -68,7 +68,7 @@ bool ActiveTriggers::ContactEvent(void* self__p, unsigned* handle /* src: GUESS 
         innerGuard.p = nullptr;
     }
 
-    long long entryCount = self->unk30;  // src: GUESS (medium)
+    long long entryCount = self->entryCount;  // src: GUESS (medium)
     if (entryCount > 0) {
         int* entry = (int*)self->unk28;  // src: GUESS (medium)
         do {

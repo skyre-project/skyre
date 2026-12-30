@@ -22,7 +22,7 @@ namespace {
 // Struct_1415eeeb0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415eeeb0_entry {
     unsigned char _pad_0[0xA0];
-    void* unkA0;                        // A0
+    void* list;                        // A0  src: GUESS (low)
     unsigned long long unkA8;           // A8
 };
 static_assert(sizeof(Struct_1415eeeb0_entry) == 0xB0, "Struct_1415eeeb0_entry layout");
@@ -45,7 +45,7 @@ namespace {
 struct Struct_1415eeeb0_rec {
     Struct_1415eeeb0_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    long long unk58;  // 58
+    long long replacement;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415eeeb0_rec) == 0x60, "Struct_1415eeeb0_rec layout");
 }
@@ -63,11 +63,11 @@ extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacem
     for (i = 0; i < owner->unkF0; ++i) {
         u64 idx = 0;  // src: GUESS (medium) index into entry's list
         Struct_1415eeeb0_entry* entry = (Struct_1415eeeb0_entry*)*(char**)((char*)owner->unkE0 + 8 * i);  // src: GUESS (low)
-        Opaque_1415eeeb0_list* list = (Opaque_1415eeeb0_list*)entry->unkA0;  // src: GUESS (low)
+        Opaque_1415eeeb0_list* list = (Opaque_1415eeeb0_list*)entry->list;  // src: GUESS (low)
         if ((entry->unkA8 - (unsigned long long)list) >> 3) {
             do {
                 Struct_1415eeeb0_rec* rec = (Struct_1415eeeb0_rec*)((long long**)list)[idx];  // src: GUESS (medium)
-                if (rec->unk58) {
+                if (rec->replacement) {
                     char* name = (char*)replacement->unk80;  // src: GUESS (medium)
                     const char* nameStr = str_Empty_19;  // src: GUESS (low)
                     struct {
@@ -81,13 +81,13 @@ extern "C" void sub_1415eeeb0(Struct_1415eeeb0* self, Struct_1415f8750* replacem
                     if (name)
                         nameStr = name;
                     BSString_Set_0d710(&keyObj, nameStr, 0);
-                    if (MarketplaceItem_HasID((void*)rec->unk58, &keyData)) {
+                    if (MarketplaceItem_HasID((void*)rec->replacement, &keyData)) {
                         long long recVtbl = (long long)rec->unk00;  // src: GUESS (low) vtable pointer of rec, loaded before the store
-                        rec->unk58 = (long long)replacement;
+                        rec->replacement = (long long)replacement;
                         (*(void (**)(void*))(rec->unk00)->unk70)(rec);
                     }
                 }
-                list = (Opaque_1415eeeb0_list*)entry->unkA0;
+                list = (Opaque_1415eeeb0_list*)entry->list;
                 ++idx;
             } while (idx < ((entry->unkA8 - (unsigned long long)list) >> 3));
         }

@@ -17,7 +17,7 @@ namespace {
 struct Struct_140210d70_root {
     long long unk00;  // 00
     unsigned char _pad_8[0x1E8];
-    long long unk1F0;                   // 1F0
+    long long auxValue;                   // 1F0  src: GUESS (low)
     long long unk1F8;                   // 1F8
     unsigned char _pad_200[0x1FC];
     unsigned int unk3FC;  // 3FC
@@ -53,7 +53,7 @@ extern "C" long long sub_140210d70(DirTreeNode* tree /* src: GUESS (medium) */,
         Struct_140210d70_root* root = (Struct_140210d70_root*)tree->data;  // src: GUESS (medium) -- new root node
         s64 auxValue = aux;  // src: GUESS (medium) -- second child pointer copied out of the allocator slot
         root->unk00 = *key;
-        root->unk1F0 = auxValue;
+        root->auxValue = auxValue;
         root->unk1F8 = child;
         root->unk3FC = 1;  // one separator, leaf bit clear
         ++tree->count;  // tree level count

@@ -16,11 +16,11 @@ static_assert(sizeof(Struct_14089c800_ownedPtr) == 0x10, "Struct_14089c800_owned
 namespace {
 // Struct_14089c800_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089c800_self {
-    long long unk00;  // 00
+    long long ownedPtr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    long long unk28;  // 28
+    long long refB;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    long long unk38;  // 38
+    long long refA;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089c800_self) == 0x40, "Struct_14089c800_self layout");
 }
@@ -29,17 +29,17 @@ extern "C" void CombatPathingSearchPolicyFlank_dtor(void* p);  // 14089c980
 
 extern "C" void sub_14089c800(Struct_14089c800_self* self /* src: GUESS (low) */) {
     CombatPathingSearchPolicyFlank_dtor((long long*)self + 8);
-    NiRefObject* refA = (NiRefObject*)self->unk38;  // src: GUESS (medium) member at +0x38, refcounted
+    NiRefObject* refA = (NiRefObject*)self->refA;  // src: GUESS (medium) member at +0x38, refcounted
     if (refA) {
         if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
             refA->DeleteThis();
     }
-    NiRefObject* refB = (NiRefObject*)self->unk28;  // src: GUESS (medium) member at +0x28, refcounted
+    NiRefObject* refB = (NiRefObject*)self->refB;  // src: GUESS (medium) member at +0x28, refcounted
     if (refB) {
         if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
             refB->DeleteThis();
     }
-    Struct_14089c800_ownedPtr* ownedPtr = (Struct_14089c800_ownedPtr*)self->unk00;  // src: GUESS (medium) member at +0x0, deleting-dtor released
+    Struct_14089c800_ownedPtr* ownedPtr = (Struct_14089c800_ownedPtr*)self->ownedPtr;  // src: GUESS (medium) member at +0x0, deleting-dtor released
     if (ownedPtr) {
         if (_InterlockedExchangeAdd((volatile long*)&ownedPtr->unk08, -1) == 1)
             ((PolymorphicObject*)ownedPtr)->DeletingDtor(1);

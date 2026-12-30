@@ -10,17 +10,17 @@ namespace {
 struct Struct_140e9ad60_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    unsigned long long capacity;           // 10  src: GUESS (low)
+    void* grown;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9ad60_a1) == 0x20, "Struct_140e9ad60_a1 layout");
 }
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" long long sub_140e9ad60(Struct_140e9ad60_a1* container /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (low) */) {
-    unsigned long long cap = container->unk10;
+    unsigned long long cap = container->capacity;
     if (page >= cap) {
         GMemoryHeap* mm = GMemory_pGlobalHeap;
-        void* arr = container->unk18;
+        void* arr = container->grown;
         void* grown;
         if (arr) {
             grown = mm->vtbl->Realloc(mm, arr, cap * 8 + 0x200);
@@ -28,12 +28,12 @@ extern "C" long long sub_140e9ad60(Struct_140e9ad60_a1* container /* src: GUESS 
             int info = 0x88;
             grown = mm->vtbl->AllocAutoHeap_E(mm, container, 0x200, &info);
         }
-        container->unk18 = grown;
-        container->unk10 += 0x40;
+        container->grown = grown;
+        container->capacity += 0x40;
     }
     int info2 = 0x88;
     void* result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0xC00, &info2);
-    ((void**)container->unk18)[page] = result;
+    ((void**)container->grown)[page] = result;
     ++container->unk08;
     return (long long)result;
 }

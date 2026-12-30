@@ -11,7 +11,7 @@ namespace {
 // Struct_14107b650_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b650_rec {
     short unk00;                        // 00
-    short unk02;                        // 02
+    short idxB;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0xC];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -57,7 +57,7 @@ namespace {
 // Struct_14107b650_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b650_iter {
     unsigned char _pad_0[0x8];
-    Struct_14107b650_iter* unk08;  // 08
+    Struct_14107b650_iter* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107b650_iter) == 0x10, "Struct_14107b650_iter layout");
 }
@@ -119,7 +119,7 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
             char* base = (char*)self->unk20;  // src: GUESS (medium)
             Struct_14107b650_rec* rec = (Struct_14107b650_rec*)(base + recOffset);  // src: GUESS (medium)
             Opaque_14107b650_boneA* boneA = (Opaque_14107b650_boneA*)(self->unk10->unk28 + 0x10 * (long long)rec->unk00);  // src: GUESS (medium)
-            int idxB = rec->unk02;  // src: GUESS (medium)
+            int idxB = rec->idxB;  // src: GUESS (medium)
             Struct_14107b650_boneB* boneB = (Struct_14107b650_boneB*)(self->unk18->unk28 + 0x10 * (long long)idxB);  // src: GUESS (medium)
             long long mapped = ((int*)other->unk30)[(long long)idxB];  // src: GUESS (low)
             void* matched = 0;  // src: GUESS (medium)
@@ -136,7 +136,7 @@ extern "C" unsigned char sub_14107b650(Struct_14107b650_self* self /* src: GUESS
                 Struct_14107b650_iter* iter = (Struct_14107b650_iter*)(*(void* (**)(void*))(*(char**)candidate + 0x10))(candidate);  // src: GUESS (low)
                 if (iter) {
                     while (iter != (void*)bhkRigidBodyT_ms_RTTI) {
-                        iter = iter->unk08;
+                        iter = iter->next;
                         if (!iter) goto LABEL9;
                     }
                     matched = candidate;

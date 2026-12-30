@@ -59,7 +59,7 @@ struct Struct_1409ab8b0_a1 {
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    double unk18;                       // 18
+    double categoryName;                       // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_1409ab8b0_a1) == 0x28, "Struct_1409ab8b0_a1 layout");
@@ -109,26 +109,26 @@ extern "C" long long sub_1409ab8b0(Struct_1409ab8b0_a1* visitor /* src: GUESS (m
 
         Rel((char*)visitor);
         visitor->unk10 = 4;
-        *(long long*)&visitor->unk18 = categoryName;
+        *(long long*)&visitor->categoryName = categoryName;
         GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_text, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         int unk14 = soundCategory->unk14;
         Rel((char*)visitor);
         visitor->unk10 = 3;
-        visitor->unk18 = unk14;
+        visitor->categoryName = unk14;
         GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_ID_2, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         float unk50 = soundCategory->unk50;
         Rel((char*)visitor);
         visitor->unk10 = 3;
-        visitor->unk18 = unk50;
+        visitor->categoryName = unk50;
         GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_value, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         float f = (float)(soundCategory->unk4E) * kFloat_1p525902em5;
         double unk18 = f;
         Rel((char*)visitor);
         visitor->unk10 = 3;
-        visitor->unk18 = unk18;
+        visitor->categoryName = unk18;
         GFxValue_ObjectInterface_SetMember((void**)o.v9, (char*)o.v11, str_defaultVal, &visitor->unk08, (o.v10 & 0x8f) == 8);
 
         Struct_1409ab8b0_P* P = (Struct_1409ab8b0_P*)visitor->unk20;

@@ -241,7 +241,7 @@ struct Struct_140ccbb70_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccbb70_entry) == 0x18, "Struct_140ccbb70_entry layout");
 }
@@ -426,7 +426,7 @@ struct Iter {
 namespace {
 // Struct_140cccfc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cccfc0_node {
-    Struct_140cccfc0_unk00* unk00;      // 00
+    Struct_140cccfc0_unk00* next;      // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
 };
@@ -470,7 +470,7 @@ struct Struct_140ccd550_entry;
 namespace {
 // Struct_140ccd550_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccd550_cur {
-    Struct_140ccd550_cur* unk00;  // 00
+    Struct_140ccd550_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140ccd550_entry* unk10;  // 10
 };
@@ -572,7 +572,7 @@ namespace {
 // Struct_140ccfbf0_match: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ccfbf0_match {
     unsigned char _pad_0[0x50];
-    int unk50;  // 50
+    int flagBits;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_140ccfbf0_match) == 0x58, "Struct_140ccfbf0_match layout");
@@ -582,8 +582,8 @@ namespace {
 struct Struct_140ccfbf0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_140ccfbf0_match* unk08;      // 08
-    Struct_140ccfbf0_bucket* unk10;     // 10
+    Struct_140ccfbf0_match* match;      // 08  src: GUESS (low)
+    Struct_140ccfbf0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccfbf0_bucket) == 0x18, "Struct_140ccfbf0_bucket layout");
 }
@@ -725,8 +725,8 @@ namespace {
 struct Struct_140ccf8c0_entry1 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* sound;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf8c0_entry1) == 0x18, "Struct_140ccf8c0_entry1 layout");
 }
@@ -735,7 +735,7 @@ namespace {
 struct Struct_140ccf8c0_entry2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf8c0_entry2) == 0x18, "Struct_140ccf8c0_entry2 layout");
 }
@@ -791,9 +791,9 @@ static_assert(sizeof(Struct_140cd0ad0_self) == 0xF8, "Struct_140cd0ad0_self layo
 namespace {
 // Struct_140cd0ad0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cd0ad0_node {
-    Struct_140cd0ad0_unk00* unk00;      // 00
+    Struct_140cd0ad0_unk00* nextNode;      // 00  src: GUESS (low)
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nodeData;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd0ad0_node) == 0x18, "Struct_140cd0ad0_node layout");
 }
@@ -815,7 +815,7 @@ namespace {
 // Struct_140cca730_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cca730_head {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* listHolder;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cca730_head) == 0x28, "Struct_140cca730_head layout");
 }
@@ -976,7 +976,7 @@ unsigned char BSAudioManager::IsSoundActive(unsigned int key /* src: GUESS (high
     if (bucketBase) {
         // Walk the collision chain of the bucket selected by the hash.
         Struct_140ccbb70_entry* entry = bucketBase + (hash & (unsigned)(this->stateMap.capacity - 1));  // src: GUESS (medium)
-        bool done = entry->unk10 == nullptr;  // src: GUESS (medium)
+        bool done = entry->next == nullptr;  // src: GUESS (medium)
         for (; !done; done = (char*)entry == (char*)this->stateMap.sentinel) {
             if (entry->unk00 == key) {
                 char* value = (char*)entry->unk08;  // src: GUESS (low)
@@ -986,7 +986,7 @@ unsigned char BSAudioManager::IsSoundActive(unsigned int key /* src: GUESS (high
                 }
                 break;
             }
-            entry = (Struct_140ccbb70_entry*)entry->unk10;
+            entry = (Struct_140ccbb70_entry*)entry->next;
         }
     }
     found = 0;
@@ -1007,7 +1007,7 @@ unsigned int BSAudioManager::FindStateValue(unsigned int key /* src: GUESS (high
         Struct_140ccbb70_entry* entries = (Struct_140ccbb70_entry*)this->stateMap.entries;  // src: GUESS (medium)
         if (entries) {
             Struct_140ccbb70_entry* entry = entries + (hash & (unsigned)(this->stateMap.capacity - 1));  // src: GUESS (medium)
-            if (entry->unk10 != 0) {
+            if (entry->next != 0) {
                 for (;;) {
                     if (entry->unk00 == key) {
                         Struct_140ccbc20_valueObj* valueObj = (Struct_140ccbc20_valueObj*)entry->unk08;  // src: GUESS (low)
@@ -1018,7 +1018,7 @@ unsigned int BSAudioManager::FindStateValue(unsigned int key /* src: GUESS (high
                         result = valueObj->unk0C;
                         goto done;
                     }
-                    entry = (Struct_140ccbb70_entry*)entry->unk10;
+                    entry = (Struct_140ccbb70_entry*)entry->next;
                     if ((char*)entry == (char*)this->stateMap.sentinel) break;
                 }
             }
@@ -1085,7 +1085,7 @@ unsigned long long BSAudioManager::GetDuration(uint32_t key /* src: GUESS (mediu
     if (entries) {
         uint32_t index = (this->stateMap.capacity - 1) & hash;  // src: GUESS (medium)
         Struct_140ccbb70_entry* node = entries + index;  // src: GUESS (medium)
-        bool empty = node->unk10 == 0;  // src: GUESS (medium)
+        bool empty = node->next == 0;  // src: GUESS (medium)
         while (!empty) {
             if (node->unk00 == key) {
                 Struct_140ccbfd0_value* value = (Struct_140ccbfd0_value*)node->unk08;  // src: GUESS (medium)
@@ -1094,7 +1094,7 @@ unsigned long long BSAudioManager::GetDuration(uint32_t key /* src: GUESS (mediu
                 result = value->unk10;
                 goto done;
             }
-            node = (Struct_140ccbb70_entry*)node->unk10;
+            node = (Struct_140ccbb70_entry*)node->next;
             empty = (char*)node == (char*)this->stateMap.sentinel;
         }
     }
@@ -1255,10 +1255,10 @@ bool BSAudioManager::IsValid(unsigned key /* src: GUESS (medium) */) {
         uint32_t bucketMask = this->stateMap.capacity - 1;  // src: GUESS (high)
         // Hash bucket is selected by masking the hash; each node is 0x18 bytes.
         Struct_140ccbb70_entry* node = entryTable + (keyHash & bucketMask);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             // Walk the chain until the key matches or the sentinel is reached.
             while (node->unk00 != key) {
-                node = (Struct_140ccbb70_entry*)node->unk10;
+                node = (Struct_140ccbb70_entry*)node->next;
                 if ((char*)node == (char*)this->stateMap.sentinel) {
                     found = false;
                     goto done;
@@ -1333,7 +1333,7 @@ unsigned BSAudioManager::GetPlaybackPosition(unsigned key /* src: GUESS (high) *
     if (entries) {
         size_t bucket = (unsigned)((int)this->stateMap.capacity - 1) & hash;  // src: GUESS (medium)
         Struct_140ccbb70_entry* node = entries + bucket;  // src: GUESS (medium)
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             do {
                 if (node->unk00 == key) {
                     Struct_140ccc950_value* value = (Struct_140ccc950_value*)node->unk08;  // src: GUESS (low)
@@ -1342,7 +1342,7 @@ unsigned BSAudioManager::GetPlaybackPosition(unsigned key /* src: GUESS (high) *
                     result = value->unk18;
                     break;
                 }
-                node = (Struct_140ccbb70_entry*)node->unk10;
+                node = (Struct_140ccbb70_entry*)node->next;
             } while ((char*)node != (char*)this->stateMap.sentinel);
         }
     }
@@ -1412,7 +1412,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
             char* tbl = (char*)this->activeSounds.entries;
             if (tbl) {
                 Struct_140ccbb70_entry* e = &((Struct_140ccbb70_entry*)tbl)[(unsigned long long)(h & (this->activeSounds.capacity - 1))];
-                bool empty = e->unk10 == nullptr;
+                bool empty = e->next == nullptr;
                 while (!empty) {
                     if (e->unk00 == key) {
                         Struct_140cccb80_obj* obj = (Struct_140cccb80_obj*)e->unk08;
@@ -1427,7 +1427,7 @@ unsigned long long BSAudioManager::UpdateMovingSounds() {
                         if (flag) goto erase;
                         goto advance;
                     }
-                    e = (Struct_140ccbb70_entry*)e->unk10;
+                    e = (Struct_140ccbb70_entry*)e->next;
                     empty = (char*)e == (char*)this->activeSounds.sentinel;
                 }
             }
@@ -1513,11 +1513,11 @@ void BSAudioManager::SetCacheEnabled(bool enable /* src: GUESS (high) */) {
     if ((void**)node != listHead) {
         do {
             BSGameSound* payload = (BSGameSound*)node->unk10;  // src: GUESS (low)
-            next = (void**)node->unk00;
-            *(void**)node->unk08 = node->unk00;
-            node->unk00->unk08 = node->unk08;
+            next = (void**)node->next;
+            *(void**)node->unk08 = node->next;
+            node->next->unk08 = node->unk08;
             node->unk08 = 0;
-            node->unk00 = 0;
+            node->next = 0;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(node, 0);
@@ -1595,7 +1595,7 @@ char BSAudioManager::IsInCache(unsigned long long key /* src: GUESS (high) */) {
             if (key == ((((unsigned long long)entry->unk48) << 32) | entry->unk40))
                 found = 1;
             else
-                cur = cur->unk00;
+                cur = cur->next;
         }
         _mm_lfence();
         if ((*(volatile unsigned*)&CacheSpinLock) == GetCurrentThreadId()) {
@@ -1911,23 +1911,23 @@ long long BSAudioManager::StopSoundsForReference(Struct_140ccdc90* ctx /* src: G
             activeBase = (long long)this->activeSounds.entries;
             if (activeBase) {
                 bucket = &((Struct_140ccfbf0_bucket*)activeBase)[(hashOut & (this->activeSounds.capacity - 1))];
-                if (bucket->unk10 != 0)  // retail 0x147: only the head bucket is tested for empty
+                if (bucket->next != 0)  // retail 0x147: only the head bucket is tested for empty
                     for (;;) {
                         if (bucket->unk00 == formId) {
-                            match = bucket->unk08;
+                            match = bucket->match;
                             break;
                         }
-                        bucket = bucket->unk10;
+                        bucket = bucket->next;
                         if ((long long)bucket == (long long)this->activeSounds.sentinel)
                             break;
                     }
             }
             if (match) {
-                if (!(unsigned)filterFlags || (((unsigned)filterFlags & (unsigned int)match->unk50)) != 0)
+                if (!(unsigned)filterFlags || (((unsigned)filterFlags & (unsigned int)match->flagBits)) != 0)
                     sub_140cd5aa0((void***)match);
-                flagBits = match->unk50;
+                flagBits = match->flagBits;
                 if ((flagBits & 0x3000) != 0)
-                    match->unk50 = flagBits | 0x10;
+                    match->flagBits = flagBits | 0x10;
             }
         }
         do
@@ -2178,9 +2178,9 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
         unsigned int mask1 = self_->activeSounds.capacity - 1;
         Struct_140ccf8c0_entry1* entry1 = &((Struct_140ccf8c0_entry1*)table1)[(hash1 & mask1)];
         char* sentinel1 = (char*)self_->activeSounds.sentinel;
-        for (bool done = (entry1->unk10 == nullptr); !done; done = ((char*)entry1 == sentinel1)) {
+        for (bool done = (entry1->next == nullptr); !done; done = ((char*)entry1 == sentinel1)) {
             if (entry1->unk00 == soundId) {
-                BSGameSound* sound = (BSGameSound*)entry1->unk08;  // src: GUESS (medium)
+                BSGameSound* sound = (BSGameSound*)entry1->sound;  // src: GUESS (medium)
                 Float3 pos;
                 pos.x = ref->unkA0;
                 pos.y = ref->unkA4;
@@ -2210,17 +2210,17 @@ void BSAudioManager::HandleRegisterMovingSound(Struct_140ccdc90* msg /* src: GUE
                     unsigned int mask2 = self_->objectOutputOverrides.capacity - 1;
                     Struct_140ccf8c0_entry2* entry2 = &((Struct_140ccf8c0_entry2*)table2)[(hash2 & mask2)];
                     char* sentinel2 = (char*)self_->objectOutputOverrides.sentinel;
-                    for (bool done2 = (entry2->unk10 == nullptr); !done2; done2 = ((char*)entry2 == sentinel2)) {
+                    for (bool done2 = (entry2->next == nullptr); !done2; done2 = ((char*)entry2 == sentinel2)) {
                         if ((RefObj_140ccf8c0*)entry2->unk00 == ref) {
                             sound->SetOutputModel((BSISoundOutputModel*)entry2->unk08);
                             goto label_after_loops;
                         }
-                        entry2 = (Struct_140ccf8c0_entry2*)entry2->unk10;
+                        entry2 = (Struct_140ccf8c0_entry2*)entry2->next;
                     }
                 }
                 break;
             }
-            entry1 = (Struct_140ccf8c0_entry1*)entry1->unk10;
+            entry1 = (Struct_140ccf8c0_entry1*)entry1->next;
         }
     }
 
@@ -2262,12 +2262,12 @@ unsigned long BSAudioManager::ClearCache() {
     char* nextNode = nullptr;  // src: GUESS (medium)
     if ((char*)node != listHead) {
         do {
-            BSGameSound* nodeData = (BSGameSound*)node->unk10;  // src: GUESS (low)
-            nextNode = (char*)node->unk00;
-            *(char**)(node->unk08) = (char*)node->unk00;
-            node->unk00->unk08 = (char*)node->unk08;
+            BSGameSound* nodeData = (BSGameSound*)node->nodeData;  // src: GUESS (low)
+            nextNode = (char*)node->nextNode;
+            *(char**)(node->unk08) = (char*)node->nextNode;
+            node->nextNode->unk08 = (char*)node->unk08;
             node->unk08 = nullptr;
-            node->unk00 = nullptr;
+            node->nextNode = nullptr;
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(node, false);
@@ -2328,7 +2328,7 @@ void BSAudioManager::Shutdown_140cca730() {
                 Struct_140cca730_head* head = (Struct_140cca730_head*)node;  // src: GUESS (medium)
                 do {
                     // unlink the head node, then free it
-                    *listHolder = head->unk20;
+                    *listHolder = head->listHolder;
                     rel(node, 0x28);
                     head = (Struct_140cca730_head*)*listHolder;
                     node = (char*)head;

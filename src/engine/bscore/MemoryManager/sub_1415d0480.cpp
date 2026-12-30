@@ -10,7 +10,7 @@ namespace {
 // Struct_1415d0480_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d0480_target {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* targetName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d0480_target) == 0x88, "Struct_1415d0480_target layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_1415d0480_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d0480_obj {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* objName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d0480_obj) == 0x88, "Struct_1415d0480_obj layout");
 }
@@ -50,7 +50,7 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
     BSStr& nameBuf = nameStore.a;  // src: GUESS (medium) BSString held by value
     nameBuf.data = 0;
     nameBuf.len = 0;
-    const char* targetName = target->unk80;  // src: GUESS (medium) name at +0x80
+    const char* targetName = target->targetName;  // src: GUESS (medium) name at +0x80
     const char* targetStr = str_Empty_19;  // src: GUESS (medium) fallback empty string
     if (targetName)
         targetStr = targetName;
@@ -69,8 +69,8 @@ extern "C" char sub_1415d0480(Struct_1415d0480* self_ /* src: GUESS (medium) */,
         BSString_Set_0d710(&curName, srcStr, 0);
         Struct_1415d0480_obj* obj = (Struct_1415d0480_obj*)((char**)*(char**)&self_->unk20)[idx];  // src: GUESS (medium) candidate object
         const char* objName = str_Empty_19;  // src: GUESS (medium) candidate's name
-        if (obj->unk80)
-            objName = (const char*)obj->unk80;
+        if (obj->objName)
+            objName = (const char*)obj->objName;
         const char* bufStr = str_Empty_19;  // src: GUESS (medium) current candidate chars
         char* bufData = curName.data;  // src: GUESS (medium) owned buffer to release
         if (curName.data)

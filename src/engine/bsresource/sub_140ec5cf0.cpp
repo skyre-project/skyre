@@ -16,7 +16,7 @@ struct Struct_140ec5cf0_IsListed_archives {
     unsigned char _pad_0[0x60];
     void** unk60;  // 60
     unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
+    unsigned int count;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec5cf0_IsListed_archives) == 0x78, "Struct_140ec5cf0_IsListed_archives layout");
 }
@@ -174,7 +174,7 @@ __forceinline bool IsListed(const char* name) {
     const Text text(name);
     Struct_140ec5cf0_IsListed_archives* const archives = (Struct_140ec5cf0_IsListed_archives*)BSResource_ArchiveManager_GetSingleton();
     const void* const* const names = (const void* const* const)archives->unk60;  // src: GUESS (low)
-    const unsigned count = archives->unk70;
+    const unsigned count = archives->count;
     for (unsigned i = 0; i < count; ++i)
         if (names[i] == text.text) return true;
     return false;

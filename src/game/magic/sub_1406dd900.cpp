@@ -5,7 +5,7 @@ namespace {
 // Struct_1406dd900_cur: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1406dd900_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elemPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
 };
 static_assert(sizeof(Struct_1406dd900_cur) == 0x18, "Struct_1406dd900_cur layout");
@@ -19,7 +19,7 @@ namespace {
 struct Struct_1406dd900_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406dd900_container) == 0x18, "Struct_1406dd900_container layout");
@@ -34,18 +34,18 @@ extern "C" long long sub_1406dd900(Struct_1406dd900_container* arr /* src: GUESS
     Struct_1406dd900_container* container = arr;  // src: GUESS (medium) — points at the header holding the count at +0x10
     Struct_1406dd900_cur* cur;  // src: GUESS (high) — iterator over 0x18-byte elements
     unsigned count;  // src: GUESS (high) — element count at container+0x10
-    if (container->unk10)
+    if (container->count)
         cur = (Struct_1406dd900_cur*)arr->unk00;
     else
         cur = 0;
     char* data;  // src: GUESS (medium) — array base pointer
     for (;;) {
-        count = container->unk10;
+        count = container->count;
         data = (char*)arr->unk00;
         char* endElem = count ? data + 0x18 * count : 0;  // src: GUESS (high) — one past the last element
         if ((char*)cur == endElem)
             break;
-        Opaque_1406dd900_elemPtr* elemPtr = (Opaque_1406dd900_elemPtr*)cur->unk08;  // src: GUESS (medium) — owned pointer at element+8
+        Opaque_1406dd900_elemPtr* elemPtr = (Opaque_1406dd900_elemPtr*)cur->elemPtr;  // src: GUESS (medium) — owned pointer at element+8
         if (elemPtr) {
             ExtraDataList_dtor_57470(elemPtr);
             operator_delete_sized(elemPtr, 0x20);
@@ -54,13 +54,13 @@ extern "C" long long sub_1406dd900(Struct_1406dd900_container* arr /* src: GUESS
     }
     if (data) {
         BSTArrayHeapAllocator_Deallocate(arr);
-        container->unk10 = 0;
+        container->count = 0;
     }
     data = (char*)arr->unk00;
     if (data) {
         BSTArrayHeapAllocator_Deallocate(arr);
-        container->unk10 = 0;
+        container->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&container->unk10);
+    BSTArrayBase_dtor_e0ca0(&container->count);
     return ((long long (*)(void*))BSTArrayHeapAllocator_dtor)(arr);
 }

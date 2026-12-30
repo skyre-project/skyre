@@ -334,8 +334,8 @@ namespace {
 // Struct_1411f5f80_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f5f80_entry {
     unsigned long long unk00;           // 00
-    char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* entryObj;                        // 08  src: GUESS (low)
+    char* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f5f80_entry) == 0x18, "Struct_1411f5f80_entry layout");
 }
@@ -437,9 +437,9 @@ struct Struct_1411f5d60_self {
     unsigned char _pad_0[0x10A4];
     unsigned int unk10A4;  // 10A4
     unsigned char _pad_10A8[0x8];
-    void* unk10B0;  // 10B0
+    void* sentinel;  // 10B0  src: GUESS (low)
     unsigned char _pad_10B8[0x8];
-    void* unk10C0;  // 10C0
+    void* table;  // 10C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411f5d60_self) == 0x10C8, "Struct_1411f5d60_self layout");
 }
@@ -701,7 +701,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
             if (((char*)entry)[0x10] != 0) {
                 for (;;) {
                     if (entry->unk00 == key) {
-                        entryObj = (PathingTaskData*)entry->unk08;
+                        entryObj = (PathingTaskData*)entry->entryObj;
                         if (entryObj) {
                             _InterlockedIncrement((volatile long*)&entryObj->_refCount);
                             lockWord = (char*)&self->requestDataMapLock;
@@ -709,7 +709,7 @@ unsigned int PathManagerImpl::GetRayCastPathToNavmesh(u64* keyPtr /* src: GUESS 
                         result = PathingTaskData_GetRayCastPathToNavmesh(entryObj, (void*)ctxA, ctxB, ctxC, flag);
                         break;
                     }
-                    entry = (Struct_1411f5f80_entry*)entry->unk10;
+                    entry = (Struct_1411f5f80_entry*)entry->next;
                     if ((char*)entry == (char*)self->requestToTaskletDataMap.sentinel) break;
                 }
             }
@@ -1064,11 +1064,11 @@ bool PathManagerImpl::LookupAndMarkFlag89(u64* keyPtr /* src: GUESS (medium) */)
         uint64_t key = *keyPtr;  // src: GUESS (high)
         unsigned hash;  // src: GUESS (medium)
         ((unsigned long long (*)(unsigned* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);  // CRC32 of the key
-        Node_1411f5d60* table = (Node_1411f5d60*)self->unk10C0;  // src: GUESS (medium)
+        Node_1411f5d60* table = (Node_1411f5d60*)self->table;  // src: GUESS (medium)
         if (table) {
             unsigned mask = self->unk10A4 - 1;  // src: GUESS (medium)
             Node_1411f5d60* node = &table[hash & mask];  // src: GUESS (high)
-            Node_1411f5d60* sentinel = (Node_1411f5d60*)self->unk10B0;  // src: GUESS (medium)
+            Node_1411f5d60* sentinel = (Node_1411f5d60*)self->sentinel;  // src: GUESS (medium)
             for (bool empty = (node->next == nullptr); !empty; empty = (node == sentinel)) {  // src: GUESS (medium)
                 if (node->key == key) {
                     RefObj_1411f5d60* val = node->val;  // src: GUESS (high)

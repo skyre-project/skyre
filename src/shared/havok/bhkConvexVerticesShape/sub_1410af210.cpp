@@ -10,7 +10,7 @@ namespace {
 // Struct_1410af210_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410af210_info {
     long long unk00;                    // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410af210_info) == 0x10, "Struct_1410af210_info layout");
@@ -22,7 +22,7 @@ struct Struct_1410af210_shape {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x10];          // 08
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int count;                          // 20  src: GUESS (low)
     int unk24;                          // 24
 };
 static_assert(sizeof(Struct_1410af210_shape) == 0x28, "Struct_1410af210_shape layout");
@@ -39,22 +39,22 @@ extern "C" void* sub_1410af210(bhkRefObject* self, Struct_1410af210_shape* shape
     if (refObj) {
         hkpConvexVerticesShape_getOriginalVertices(refObj, &shape->unk08);
         Struct_1410af210_info* info = (Struct_1410af210_info*)hkpConvexVerticesShape_GetPlaneEquationsAddress(refObj);  // src: GUESS (low) data block: pointer at +0, count at +8
-        int count = info->unk08;  // src: GUESS (medium) number of 16-byte entries
+        int count = info->count;  // src: GUESS (medium) number of 16-byte entries
         if ((shape->unk24 & 0x3fffffff) < count) {
             if (shape->unk24 >= 0) {
                 ((void (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, shape->unk18,
                     0x10 * shape->unk24);
-                count = info->unk08;
+                count = info->count;
             }
             unsigned int allocSize = 0x10 * count;  // src: GUESS (medium) byte size of the new buffer
             shape->unk18 = ((void* (*)(void*, unsigned int*))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufAlloc)(
                 hkContainerHeapAllocator_s_alloc, &allocSize);
             shape->unk24 = (int)allocSize / 0x10;
-            count = info->unk08;
+            count = info->count;
         }
         out = (__m128i*)shape->unk18;
-        shape->unk20 = count;
+        shape->count = count;
         s64 count64 = count;  // src: GUESS (low) widened loop bound
         if (count > 0) {
             s64 i = 0;  // src: GUESS (medium) loop index

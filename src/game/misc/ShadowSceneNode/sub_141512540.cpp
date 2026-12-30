@@ -65,7 +65,7 @@ namespace {
 // Struct_141512540_set: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141512540_set {
     unsigned char _pad_0[0x10];
-    char* unk10;                        // 10
+    char* shadows;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
@@ -408,7 +408,7 @@ extern "C" void sub_141512540(char* scene, BSLight* geom, Struct_140222820* outL
 
         set = (Struct_141512540_set*)list->portalGraphEntry;
         if (set->unk130) {
-            BSPortalGraph* shadows = (BSPortalGraph*)set->unk10;
+            BSPortalGraph* shadows = (BSPortalGraph*)set->shadows;
             if (shadows && shadows->unboundNodes.size) {
                 long long off = 0;
                 for (unsigned long long n = shadows->unboundNodes.size; n; --n, off += 8)

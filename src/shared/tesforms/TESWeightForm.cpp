@@ -33,7 +33,7 @@ namespace {
 // Struct_1401f37b0_subRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f37b0_subRecord {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float weight;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 }
@@ -96,7 +96,7 @@ float TESWeightForm::GetFormWeight(TESForm* self) {
         default: return weight;
         }
         Struct_1401f37b0_subRecord* subRecord = (Struct_1401f37b0_subRecord*)((char*)self + subOffset);  // src: GUESS (low)
-        if (subRecord) weight = subRecord->unk08;
+        if (subRecord) weight = subRecord->weight;
     }
     return weight;  // src: GUESS (low)
 }

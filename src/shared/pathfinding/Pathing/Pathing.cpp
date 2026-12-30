@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1404da7d0_location) == 0x18, "Struct_1404da7d0_locat
 namespace {
 // Struct_1404da980_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404da980_entry {
-    void* unk00;  // 00
+    void* refHandle;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404da980_entry) == 0x8, "Struct_1404da980_entry layout");
 }
@@ -100,7 +100,7 @@ namespace {
 struct Struct_1404dbad0_ref {
     unsigned char _pad_0[0x10];
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int cellKeyHigh;                 // 14  src: GUESS (low)
     unsigned char _pad_18[0x28];
     char unk40;  // 40
     unsigned char _pad_41[0xE7];
@@ -580,7 +580,7 @@ float Pathing::GetWaterHeight(void* location /* src: GUESS (medium) */) {
     SKD_FN(1404da980);
     float waterHeight = kFloat_NegMax;  // src: GUESS (high) out-param, returned at end
     Struct_1404da980_entry* entry = (Struct_1404da980_entry*)BSPathingLocation_GetCell((char*)location);  // src: GUESS (low)
-    volatile long* refHandle = (volatile long*)entry->unk00;  // src: GUESS (low)
+    volatile long* refHandle = (volatile long*)entry->refHandle;  // src: GUESS (low)
     volatile long* heldRef = refHandle;  // src: GUESS (low) keeps the acquired ref for release
     if (refHandle) {
         _InterlockedIncrement(refHandle + 2);
@@ -646,7 +646,7 @@ BSEventNotifyControl Pathing::ProcessEvent(void* evt__p) {
             if ((ref->unk40 & 1) != 0 || (cell = ref->unk128) == nullptr) {
                 cellKeyLow = 0;
                 *reinterpret_cast<unsigned int*>(&cellInfo) = 0;
-                cellKeyHigh = ref->unk14;
+                cellKeyHigh = ref->cellKeyHigh;
             } else {
                 *reinterpret_cast<unsigned int*>(&cellInfo) = cell->unk14;
                 int coordX;

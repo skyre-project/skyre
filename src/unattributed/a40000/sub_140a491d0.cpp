@@ -37,10 +37,10 @@ namespace {
 struct Struct_140a491d0_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int requestId;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    int unk14;                          // 14
-    void* unk18;                        // 18
+    int motionType;                          // 14  src: GUESS (low)
+    void* task;                        // 18  src: GUESS (low)
     bool unk20;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -95,11 +95,11 @@ extern "C" bool sub_140a491d0(BSScript__Internal__VirtualMachine* task /* src: G
             // TESObjectREFR::GetHandle: fills the ref handle used by the functor
             srcId = ref->GetHandle(&srcBuf);
             functor->unk08 = 0;
-            functor->unk0C = requestId;
+            functor->requestId = requestId;
             functor->unk00 = SkyrimScript_SetMotionTypeFunctor_vftable;
             functor->unk10 = *srcId;
-            functor->unk14 = motionType;
-            functor->unk18 = task;
+            functor->motionType = motionType;
+            functor->task = task;
             if (task)
                 _InterlockedIncrement((volatile long*)&task->_refCount);
             functor->unk20 = flag;

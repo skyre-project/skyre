@@ -162,7 +162,7 @@ namespace {
 struct Struct_14109a270_rec {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    char* mgr;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109a270_rec) == 0x28, "Struct_14109a270_rec layout");
 }
@@ -205,7 +205,7 @@ namespace {
 // Struct_14109b270_filterObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109b270_filterObj {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int collisionFilterInfo;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109b270_filterObj) == 0x50, "Struct_14109b270_filterObj layout");
 }
@@ -214,7 +214,7 @@ namespace {
 // Struct_14109b270_rbHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109b270_rbHandle {
     unsigned char _pad_0[0x10];
-    ahkpWorld* unk10;  // 10
+    ahkpWorld* rbInner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109b270_rbHandle) == 0x18, "Struct_14109b270_rbHandle layout");
 }
@@ -223,7 +223,7 @@ namespace {
 // Struct_14109bec0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109bec0_entry {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109bec0_entry) == 0x30, "Struct_14109bec0_entry layout");
 }
@@ -242,7 +242,7 @@ namespace {
 // Struct_14109b320_helperResult: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14109b320_helperResult {
     unsigned char _pad_0[0x10];
-    ahkpWorld* unk10;  // 10
+    ahkpWorld* chainBase;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x34];
     int unk4C;  // 4C
 };
@@ -254,7 +254,7 @@ namespace {
 struct Struct_14109b570_charBody {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* charBodyInner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109b570_charBody) == 0x18, "Struct_14109b570_charBody layout");
 }
@@ -1000,7 +1000,7 @@ char bhkCharRigidBodyController::ConsiderCollisionEntryForSlope(hkpWorld* world 
                         if (rec) {
                             *(__m128*)rec = _mm_load_ps(cp);
                             (*(__m128*)&rec->unk10) = _mm_load_ps(rec2);
-                            rec->unk20 = (char*)mgr;
+                            rec->mgr = (char*)mgr;
                         }
                         resArr->size = resArr->size + 1;
                         if (candidates->size == (int)(candidates->cap & 0x3fffffffu))
@@ -1139,7 +1139,7 @@ namespace {
 // Struct_14109b1c0_entity: a record only this function uses (the object sub_140b98910 returns); fields as it accesses them (unk<offset>), size is the known prefix; src: SHAPE (class not known)
 struct Struct_14109b1c0_entity {
     unsigned char _pad_0[0x10];
-    ahkpWorld* unk10;  // 10  owner (viewed as ahkpWorld)
+    ahkpWorld* ownerObj;  // 10  owner (viewed as ahkpWorld)  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109b1c0_entity) == 0x18, "Struct_14109b1c0_entity layout");
 }
@@ -1158,7 +1158,7 @@ unsigned int bhkCharRigidBodyController::SetLinearVelocityImpl_14109b1c0(void* v
         retval = (Struct_14109b1c0_entity*)hkpCharacterRigidBody_getRigidBody((char*)ahkpBody);
     else
         retval = 0;
-    ownerObj = retval->unk10;
+    ownerObj = retval->ownerObj;
     if (ownerObj) {
         ownerSink = (Opaque_14109b1c0_ownerSink*)ownerObj->userData;
         if (ownerSink)
@@ -1182,7 +1182,7 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
     // +0x350 holds the character rigid body; resolve it to its controller object
     char* charBody = (char*)this->charRigidBodyCharRigidObject;  // src: GUESS (low)
     Struct_14109b270_rbHandle* rbHandle = (Struct_14109b270_rbHandle*)(charBody ? hkpCharacterRigidBody_getRigidBody(charBody) : 0ULL);  // src: GUESS (low)
-    ahkpWorld* rbInner = rbHandle->unk10;  // src: GUESS (low)
+    ahkpWorld* rbInner = rbHandle->rbInner;  // src: GUESS (low)
     if (rbInner) {
         // bracket the copy with the inner object's enter/leave calls
         Opaque_14109b270_innerLock* innerLock = (Opaque_14109b270_innerLock*)rbInner->userData;  // src: GUESS (low)
@@ -1193,7 +1193,7 @@ unsigned int* bhkCharRigidBodyController::GetCollisionFilterInfo(unsigned int* c
     ahkpCharacterRigidBody* filterSrc = this->charRigidBodyCharRigidObject;  // src: GUESS (low)
     if (filterSrc)
         filterObj = (Struct_14109b270_filterObj*)hkpCharacterRigidBody_getRigidBody((char*)filterSrc);
-    *collisionFilterInfo = filterObj->unk4C;
+    *collisionFilterInfo = filterObj->collisionFilterInfo;
     if (rbInner) {
         Opaque_14109b270_innerLock* innerUnlock = (Opaque_14109b270_innerLock*)rbInner->userData;  // src: GUESS (low)
         if (innerUnlock)
@@ -1215,7 +1215,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
             helperResult = (Struct_14109b320_helperResult*)hkpCharacterRigidBody_getRigidBody((char*)ahkBody);
         else
             helperResult = 0;
-        chainBase = helperResult->unk10;
+        chainBase = helperResult->chainBase;
         if (chainBase) {
             Opaque_14109b320_pendingObj* pendingObj = (Opaque_14109b320_pendingObj*)chainBase->userData;  // src: GUESS (low)
             if (pendingObj)
@@ -1244,7 +1244,7 @@ int bhkCharRigidBodyController::SetCollisionFilterImpl(int value /* src: GUESS (
 void bhkCharRigidBodyController::CheckSupportImpl() {
     SKD_FN(14109b570);
     Struct_14109b570_charBody* charBody = (Struct_14109b570_charBody*)&this->charRigidBody;  // src: GUESS (medium)
-    hkpCharacterRigidBody* charBodyInner = (hkpCharacterRigidBody*)charBody->unk10;  // src: GUESS (low)
+    hkpCharacterRigidBody* charBodyInner = (hkpCharacterRigidBody*)charBody->charBodyInner;  // src: GUESS (low)
     ahkpWorld* charBodyShape = (ahkpWorld*)((bhkSerializable*)charBody)->GetWorld1();  // src: GUESS (low)
     ahkpWorld* supportChild = 0;  // src: GUESS (medium)
     bhkSerializable* supportObj;  // src: GUESS (low)
@@ -1404,7 +1404,7 @@ void bhkCharRigidBodyController::CheckStickyCollisions() {
         float scale = kFloat_0p0142875;  // src: GUESS (medium) (constant multiplier for each output component)
         do {
             Struct_14109bec0_entry* entry = (Struct_14109bec0_entry*)((void**)h.a[1])[idx];  // src: GUESS (medium) (scrap entry object)
-            unsigned int flags = entry->unk2C;  // src: GUESS (medium) (entry flag word, low 7 bits = type, high 16 = owner)
+            unsigned int flags = entry->flags;  // src: GUESS (medium) (entry flag word, low 7 bits = type, high 16 = owner)
             if ((flags & 0x7F) == 0x1E) {
                 unsigned int filter = self->stickyCollisionGroup;  // src: GUESS (medium) (optional owner filter, 0 = any)
                 if (!filter || (flags >> 16) == filter) {

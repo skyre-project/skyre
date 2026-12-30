@@ -13,7 +13,7 @@ namespace {
 // Struct_141555260_binding: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555260_binding {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int dsIndex;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141555260_binding) == 0x10, "Struct_141555260_binding layout");
 }
@@ -25,7 +25,7 @@ extern "C" char DAT_143333fe0[];
 
 extern "C" void sub_141555260(Struct_141555260_binding* binding /* src: GUESS (medium) */, unsigned int slot /* src: GUESS (medium) */) {
     unsigned int slotBit = 1u << (slot & 31);  // src: GUESS (high) bit mask for the dirty flag
-    s64 dsIndex = binding->unk0C;  // src: GUESS (medium) depth-stencil record index, sign kept [retyped dsIndex -> s64: GUESS (confidence: low), read off the code]
+    s64 dsIndex = binding->dsIndex;  // src: GUESS (medium) depth-stencil record index, sign kept [retyped dsIndex -> s64: GUESS (confidence: low), read off the code]
     Opaque_141555260_boundSrv* boundSrv = (Opaque_141555260_boundSrv*)g_BSGraphics_Renderer_Init_07b70_ptr[slot];  // src: GUESS (medium) SRV currently in the slot
     if (dsIndex >= 0) {
         if (boundSrv != ((Struct_141555140_DAT_143333fe0_el*)g_BSImagespaceShader_SetStateAndRender_data)[dsIndex].unk00)

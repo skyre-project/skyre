@@ -37,7 +37,7 @@ namespace {
 struct Struct_140640400_container {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140640400_container) == 0x18, "Struct_140640400_container layout");
@@ -82,7 +82,7 @@ void MagicItemCreationHelpers::SaveCreatedItem(BGSSaveGameBuffer* self, void* da
 void MagicItemCreationHelpers::DestroyCreatedItem(void* container__p, unsigned int index /* src: GUESS (medium) */) {
     SKD_FN(140640400);
     Struct_140640400_container* container /* src: GUESS (medium) */ = (Struct_140640400_container*)container__p;
-    if (index < container->unk10 &&
+    if (index < container->count &&
         --*(int*)((char*)container->unk00 + ((size_t)index << 4) + 8) == 0) {
         g_pTESDataHandler->ReleaseForm((TESForm*)*(char**)((char*)container->unk00 + ((size_t)index << 4)));
         void* ptr = *(void**)((char*)container->unk00 + ((size_t)index << 4));  // src: GUESS (medium)
@@ -91,10 +91,10 @@ void MagicItemCreationHelpers::DestroyCreatedItem(void* container__p, unsigned i
             ((PolymorphicObject*)ptr)->DeletingDtor(1);
         }
         *(void**)((char*)container->unk00 + ((size_t)index << 4)) = 0;
-        unsigned int count = container->unk10;  // src: GUESS (medium)
+        unsigned int count = container->count;  // src: GUESS (medium)
         unsigned int tail = count - index - 1;  // src: GUESS (medium)
         if (tail < (unsigned int)moveCount) moveCount = tail;
-        BSTArrayBase_MoveItems(&container->unk10, container->unk00, index, count - moveCount, moveCount, 0x10);
-        --*(int*)&container->unk10;
+        BSTArrayBase_MoveItems(&container->count, container->unk00, index, count - moveCount, moveCount, 0x10);
+        --*(int*)&container->count;
     }
 }

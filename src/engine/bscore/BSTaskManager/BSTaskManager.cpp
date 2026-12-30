@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140fc2c50_req) == 0x18, "Struct_140fc2c50_req layout
 namespace {
 // Struct_140fc2aa0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc2aa0_slotPtr {
-    void* unk00;  // 00
+    void* task;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc2aa0_slotPtr) == 0x8, "Struct_140fc2aa0_slotPtr layout");
 }
@@ -282,8 +282,8 @@ long long BSTaskManager::Destruct() {
         do {
             BSThread_Close(ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx)->unk00);
             Struct_140fc2aa0_slotPtr* slotPtr = (Struct_140fc2aa0_slotPtr*)ARRAY_ELEMENT(Struct_BSTaskManager_unk98_el, this->unk98, idx);  // src: GUESS (medium) (address of current slot)
-            if (slotPtr->unk00) {
-                void* task = slotPtr->unk00;  // src: GUESS (medium) (task object with virtual dtor)
+            if (slotPtr->task) {
+                void* task = slotPtr->task;  // src: GUESS (medium) (task object with virtual dtor)
                 ((PolymorphicObject*)task)->DeletingDtor(1);
             }
             idx = idx + 1;

@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_14071ccf0_selfCallback) == 0x30, "Struct_14071ccf0_s
 namespace {
 // Struct_14071ccf0_actorRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071ccf0_actorRef {
-    void* unk00;  // 00
+    void* actor;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071ccf0_actorRef) == 0x8, "Struct_14071ccf0_actorRef layout");
 }
@@ -107,7 +107,7 @@ struct Arr {
 extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GUESS (medium) */, unsigned* handle /* src: GUESS (medium) */) {
     RefGuard ref;
     BSPointerHandleManagerInterface_GetSmartPointer_8ff80(handle, &ref.p);
-    Actor* actor = (Actor*)(actorRef->unk00);  // src: GUESS (medium)
+    Actor* actor = (Actor*)(actorRef->actor);  // src: GUESS (medium)
     unsigned result = 1;  // src: GUESS (high)
     Actor* target = (Actor*)ref.p;  // src: GUESS (medium)
     if (!target || !actor)
@@ -234,7 +234,7 @@ extern "C" unsigned sub_14071ccf0(Struct_14071ccf0_actorRef* actorRef /* src: GU
         selfAIDataVal->refHandle = sceneVal;
 
     unsigned tmp41;
-    unsigned* actorKey2 = ((Actor*)((TESObjectREFR*)actorRef->unk00))->GetActorHandle(&tmp41);  // src: GUESS (medium)
+    unsigned* actorKey2 = ((Actor*)((TESObjectREFR*)actorRef->actor))->GetActorHandle(&tmp41);  // src: GUESS (medium)
     HighProcessData* targetAIData2 = targetAI->high;  // src: GUESS (low)
     if (targetAIData2)
         targetAIData2->refHandle = *actorKey2;

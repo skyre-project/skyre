@@ -12,7 +12,7 @@ struct Struct_1412766f0_a1 {
     unsigned char _pad_0[0x180];
     void* unk180;  // 180
     unsigned char _pad_188[0x8];
-    unsigned int unk190;  // 190
+    unsigned int count;  // 190  src: GUESS (low)
     unsigned char _pad_194[0x4];
 };
 static_assert(sizeof(Struct_1412766f0_a1) == 0x198, "Struct_1412766f0_a1 layout");
@@ -86,11 +86,11 @@ struct HeapFunctor {  // retail BSTArrayAllocatorFunctor pair: {vtable, array} (
 
 extern "C" void sub_1412766f0(Struct_1412766f0_a1* source /* src: GUESS (medium) */, Struct_1412766f0_a2* dest /* src: GUESS (medium) */) {
     BSStr* it = nullptr;
-    if (source->unk190)
+    if (source->count)
         it = (BSStr*)source->unk180;
 
     for (;;) {
-        uint32_t count = source->unk190;
+        uint32_t count = source->count;
         BSStr* end = count ? ((BSStr*)source->unk180 + count) : nullptr;
         if (it == end)
             break;

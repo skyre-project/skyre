@@ -39,7 +39,7 @@ namespace {
 // Struct_140d95550_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d95550_v4 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* stackPosition;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned char _pad_28[0x10];
@@ -68,11 +68,11 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
     if (environment->unkF0->unk558 == 1) {
         int unk1B0 = self->unk1B0;
         if (unk1B0 != -1) {
-            *(unsigned long long*)&environment->unk10 += 0x20;
-            unk10 = (Struct_140d95550_v6*)environment->unk10;
+            *(unsigned long long*)&environment->stackPosition += 0x20;
+            unk10 = (Struct_140d95550_v6*)environment->stackPosition;
             if ((unsigned long long)unk10 >= environment->unk20) {
-                GASPagedStack_GASValue_32_PushPage((long long*)&environment->unk10);
-                unk10 = (Struct_140d95550_v6*)environment->unk10;
+                GASPagedStack_GASValue_32_PushPage((long long*)&environment->stackPosition);
+                unk10 = (Struct_140d95550_v6*)environment->stackPosition;
             }
             unk10->unk00 = 4;
             count = 2;
@@ -80,16 +80,16 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
         }
     }
     GFxTaggedValueSlot* value = GASValue_ctor_0bc90(buffer, (char*)self);
-    *(unsigned long long*)&environment->unk10 += 0x20;
+    *(unsigned long long*)&environment->stackPosition += 0x20;
     char* valueSlot = (char*)value;
-    unsigned long long stackPosition = (unsigned long long)environment->unk10;
+    unsigned long long stackPosition = (unsigned long long)environment->stackPosition;
     if (stackPosition >= environment->unk20) {
-        GASPagedStack_GASValue_32_PushPage((long long*)&environment->unk10);
-        stackPosition = (unsigned long long)environment->unk10;
+        GASPagedStack_GASValue_32_PushPage((long long*)&environment->stackPosition);
+        stackPosition = (unsigned long long)environment->stackPosition;
     }
     GASValue_ctor_0b700((char*)stackPosition, valueSlot);
     GASValue_dtor(buffer);
-    int firstArgBottomIndex = (int)((long long)((unsigned long long)environment->unk10 - environment->unk18) >> 5) - 0x20 + (environment->unk38 << 5);
+    int firstArgBottomIndex = (int)((long long)((unsigned long long)environment->stackPosition - environment->unk18) >> 5) - 0x20 + (environment->unk38 << 5);
     Struct_140d95550_v15* constStringNode = (Struct_140d95550_v15*)GASStringManager_CreateConstStringNode(environment->unkF0->unk4F8, "onChanged", 9, 0);
     ++constStringNode->unk10;
     GASAsBroadcaster_BroadcastMessage((char*)environment, (char*)&self->unk98, (unsigned long long**)&constStringNode, count, firstArgBottomIndex);
@@ -97,11 +97,11 @@ extern "C" char* sub_140d95550(GFxEditTextCharacter* self) {
         GASStringNode_ReleaseNode((Obj*)constStringNode);
     char* result;
     do {
-        GASValue_dtor((char*)environment->unk10);
-        *(unsigned long long*)&environment->unk10 -= 0x20;
-        result = (char*)environment->unk10;
+        GASValue_dtor((char*)environment->stackPosition);
+        *(unsigned long long*)&environment->stackPosition -= 0x20;
+        result = (char*)environment->stackPosition;
         if ((unsigned long long)result < environment->unk18)
-            GASPagedStack_GASValue_32_PopPage((long long*)&environment->unk10);
+            GASPagedStack_GASValue_32_PopPage((long long*)&environment->stackPosition);
         --count;
     } while (count);
     return result;

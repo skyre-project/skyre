@@ -28,8 +28,8 @@ namespace {
 // Struct_140ef8d70_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef8d70_out {
     int unk00;                          // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float scaledX;                        // 04  src: GUESS (low)
+    float scaledY;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_140ef8d70_out) == 0x10, "Struct_140ef8d70_out layout");
@@ -198,8 +198,8 @@ void* NiQuaternion::Log(void* out__p, float* quat /* src: GUESS (medium) */) {
     out->unk00 = 0;
     float scaledY = scale * quat[2];  // src: GUESS (medium)
     out->unk0C = scale * quat[3];
-    out->unk04 = scaledX;
-    out->unk08 = scaledY;
+    out->scaledX = scaledX;
+    out->scaledY = scaledY;
     return out;  // src: GUESS (low)
 }
 

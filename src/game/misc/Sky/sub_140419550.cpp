@@ -9,7 +9,7 @@ namespace {
 // Struct_140419550_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140419550_child {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140419550_child) == 0x10, "Struct_140419550_child layout");
 }
@@ -41,8 +41,8 @@ extern "C" void sub_140419550(Opaque_140419550_self* self /* src: GUESS (medium)
     Struct_140419550_child* node = (Struct_140419550_child*)head->unk08;  // src: GUESS (high)
     if (node) {
         do {
-            linkSlot = &node->unk08;
-            node = (Struct_140419550_child*)node->unk08;
+            linkSlot = &node->next;
+            node = (Struct_140419550_child*)node->next;
             *(unsigned long long*)linkSlot = 0;
             Struct_140419550_child* child = (Struct_140419550_child*)head->unk08;  // src: GUESS (medium)
             if (child) {

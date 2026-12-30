@@ -44,7 +44,7 @@ namespace {
 // Struct_14157aed0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157aed0_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157aed0_node) == 0x10, "Struct_14157aed0_node layout");
 }
@@ -267,7 +267,7 @@ char BSLightingShaderPropertyFloatController::InterpTargetIsCorrectType(void* sr
     Struct_14157aed0_node* node = (Struct_14157aed0_node*)((NiObjectNET*)src)->GetRTTI();  // src: GUESS (medium)
     if (!node) return 0;
     while ((char*)node != BSLightingShaderProperty_ms_RTTI) {
-        node = (Struct_14157aed0_node*)node->unk08;  // link chain, +8 is the next pointer
+        node = (Struct_14157aed0_node*)node->next;  // link chain, +8 is the next pointer
         if (!node) return 0;
     }
     return 1;

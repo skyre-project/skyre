@@ -129,8 +129,8 @@ namespace {
 // Struct_1403bfe40_activeEffect: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1403bfe40_activeEffect {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
+    unsigned int colour;                 // 08  src: GUESS (low)
+    float strength;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403bfe40_activeEffect) == 0x10, "Struct_1403bfe40_activeEffect layout");
 }
@@ -376,7 +376,7 @@ namespace {
 // Struct_1403be3c0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403be3c0_v10 {
     unsigned char _pad_0[0xC0];
-    Struct_1403be3c0_v12* unkC0;  // C0
+    Struct_1403be3c0_v12* headPartGroup;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403be3c0_v10) == 0xC8, "Struct_1403be3c0_v10 layout");
 }
@@ -385,7 +385,7 @@ namespace {
 // Struct_1403be3c0_v22: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403be3c0_v22 {
     unsigned char _pad_0[0x90];
-    Struct_1403be3c0_v12* unk90;  // 90
+    Struct_1403be3c0_v12* templateParts;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403be3c0_v22) == 0x98, "Struct_1403be3c0_v22 layout");
 }
@@ -395,7 +395,7 @@ namespace {
 struct Struct_1403c1570_layer {
     unsigned int unk00;                 // 00
     unsigned short unk04;               // 04
-    unsigned short unk06;               // 06
+    unsigned short swatchIndex;               // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c1570_layer) == 0x8, "Struct_1403c1570_layer layout");
 }
@@ -425,7 +425,7 @@ struct Struct_1403c5bd0_match {
     unsigned int unk6C;                 // 6C
     void* unk70;                        // 70
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int childCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1403c5bd0_match) == 0x88, "Struct_1403c5bd0_match layout");
@@ -443,9 +443,9 @@ static_assert(sizeof(Struct_1403c6330_entry) == 0x10, "Struct_1403c6330_entry la
 namespace {
 // Struct_1403be3c0_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403be3c0_v12 {
-    void* unk00;  // 00
+    void* headPartArray;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int headPartTotal;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403be3c0_v12) == 0x18, "Struct_1403be3c0_v12 layout");
@@ -474,7 +474,7 @@ namespace {
 // Struct_1403c4440_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c4440_e {
     Struct_1403c4440_e_unk00* unk00;    // 00
-    void* unk08;                        // 08
+    void* extraSlot;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c4440_e) == 0x10, "Struct_1403c4440_e layout");
 }
@@ -484,7 +484,7 @@ namespace {
 struct Struct_1403c8d00_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    Struct_1403c8d00_node* unk10;       // 10
+    Struct_1403c8d00_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c8d00_node) == 0x18, "Struct_1403c8d00_node layout");
 }
@@ -504,7 +504,7 @@ namespace {
 // Struct_1403cbca0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403cbca0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403cbca0_node) == 0x10, "Struct_1403cbca0_node layout");
 }
@@ -514,7 +514,7 @@ namespace {
 struct Struct_1403c8c00_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1403c8c00_entry* unk10;      // 10
+    Struct_1403c8c00_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c8c00_entry) == 0x18, "Struct_1403c8c00_entry layout");
 }
@@ -1351,11 +1351,11 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
         int idx = ::TESActorBase_GetSex(this);
         Struct_1403be3c0_v10* sexTemplate = (Struct_1403be3c0_v10*)*(char**)(resolvedRace + 8LL * idx + 0x4A8);
         if (sexTemplate) {
-            Struct_1403be3c0_v12* headPartGroup = sexTemplate->unkC0;
+            Struct_1403be3c0_v12* headPartGroup = sexTemplate->headPartGroup;
             if (headPartGroup) {
-                uint32_t headPartTotal = headPartGroup->unk10;
+                uint32_t headPartTotal = headPartGroup->headPartTotal;
                 if (headPartTotal) {
-                    char** headPartArray = (char**)headPartGroup->unk00;
+                    char** headPartArray = (char**)headPartGroup->headPartArray;
                     for (char** i = headPartArray + headPartTotal; headPartArray != i; ++headPartArray) {
                         if (VisitNodeTreeRecursive_cb8b0((long long*)&pair_ctx, *headPartArray) != 1)
                             break;
@@ -1393,12 +1393,12 @@ char TESNPC::SwitchRace(char* newRace /* src: GUESS (medium) */) {
             Struct_1403be3c0_v21* matchingItem = nullptr;
             Struct_1403be3c0_v22* raceTemplate = (Struct_1403be3c0_v22*)*(char**)(resolvedRace + 8LL * sexIndex + 0x4A8);
             if (raceTemplate) {
-                Struct_1403be3c0_v12* templateParts = raceTemplate->unk90;
+                Struct_1403be3c0_v12* templateParts = raceTemplate->templateParts;
                 if (templateParts) {
                     uint32_t partIndex = 0;
-                    uint32_t total = templateParts->unk10;
+                    uint32_t total = templateParts->headPartTotal;
                     while (partIndex < total) {
-                        Struct_1403be3c0_item* item = (Struct_1403be3c0_item*)((char**)templateParts->unk00)[partIndex];
+                        Struct_1403be3c0_item* item = (Struct_1403be3c0_item*)((char**)templateParts->headPartArray)[partIndex];
                         if (item->unk02 == 6) {
                             if (count != 0) {
                                 ++count;
@@ -1450,13 +1450,13 @@ long long TESNPC::GetUniqueActor() {
         if (g_TESNPC_ptr_4) {
             // buckets are 0x18-byte nodes: {key, value, next}; the chain ends at the sentinel
             Struct_1403c8d00_node* entry = &((Struct_1403c8d00_node*)g_TESNPC_ptr_4)[(unsigned long long)((g_TESNPC_int_2 - 1u) & hash)];  // src: GUESS (medium) current chain node
-            if (entry->unk10 != 0) {
+            if (entry->next != 0) {
                 do {
                     if (entry->unk00 == (long long)this) {
                         result = (Character*)entry->unk08;
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                 } while ((long long*)entry != (long long*)g_TESNPC_ptr_3);
             }
         }
@@ -1509,8 +1509,8 @@ void TESNPC::CalculateBodyTintColor(float* rgbOut /* src: GUESS (high) */, char*
             }
         }
         {
-            u32 colour = activeEffect->unk08;  // src: GUESS (high) (RGBA at +8)
-            float strength = activeEffect->unk0C;  // src: GUESS (high) (+0xc strength)
+            u32 colour = activeEffect->colour;  // src: GUESS (high) (RGBA at +8)
+            float strength = activeEffect->strength;  // src: GUESS (high) (+0xc strength)
             float halfHeadroom = (1.0f - (strength > 0.0f ? strength : 0.0f)) * 0.5f;  // src: GUESS (medium)
             float red = (float)(u8)colour * strength * invByte + halfHeadroom;  // src: GUESS (medium)
             float green = (float)(u8)((u16)colour >> 8) * strength * invByte + halfHeadroom;  // src: GUESS (medium)
@@ -2042,7 +2042,7 @@ void TESNPC::InitItemImpl() {
             Struct_1403c1570_layer* layer = (Struct_1403c1570_layer*)((char**)list->data)[i];  // src: GUESS (medium) (tint layer)
             Struct_1403c8700* swatchSet = (Struct_1403c8700*)this->race->GetTintingTemplateEntryByID(layer->unk04);  // src: GUESS (medium)
             if (swatchSet) {
-                unsigned short swatchIndex = layer->unk06;  // src: GUESS (medium)
+                unsigned short swatchIndex = layer->swatchIndex;  // src: GUESS (medium)
                 unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (low)
                 unsigned swatchCount = swatchSet->unk60;  // src: GUESS (medium)
                 unsigned j = 0;  // src: GUESS (low)
@@ -2072,7 +2072,7 @@ void TESNPC::InitItemImpl() {
                             const char* npcName = this->GetFormEditorID();
                             DebugPrint_Stripped_1fe70("NPC '%s' (%08X) uses swatch %d, but that swatch does not exist in race '%s' (%08X).",
                                                       npcName, npcId, swatchIndex, raceName, raceId);
-                            layer->unk06 = 0xFFFF;
+                            layer->swatchIndex = 0xFFFF;
                         }
                     }
                 }
@@ -2262,7 +2262,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                         continue;
                     char* item = (char*)e->unk00;
                     if (!ref->WearingObject((TESBoundObject*)item)) {
-                        char** ex = (char**)e->unk08;
+                        char** ex = (char**)e->extraSlot;
                         BaseExtraList* extra = (BaseExtraList*)(ex ? *ex : 0);
                         Actor* asActor = 0;
                         if (ref && (u8)ref->formType == 0x3e)
@@ -2354,7 +2354,7 @@ void TESNPC::InitDefaultWorn(Actor* ref /* src: GUESS (high) */, Opaque_1403c444
                                     freeRec(w);
                             }
                         }
-                        char** extraSlot = (char**)rec->unk08;
+                        char** extraSlot = (char**)rec->extraSlot;
                         BaseExtraList* rx = (BaseExtraList*)(extraSlot ? *extraSlot : 0);
                         char* act = 0;
                         if ((u8)ref->formType == 0x3e)
@@ -2593,7 +2593,7 @@ void TESNPC::ChangeHeadPart(char* headPart /* src: GUESS (medium) */) {
                 char* existingPart = ((char**)(*listSlot))[i];
                 if ((char*)match == existingPart) goto next;
                 unsigned matchIndex = 0xFFFFFFFFu;
-                unsigned childCount = match->unk80;
+                unsigned childCount = match->childCount;
                 unsigned childIndex = 0;
                 if (childCount) {
                     while (matchIndex == 0xFFFFFFFFu) {
@@ -2976,9 +2976,9 @@ bool TESNPC::HasOverlays() {
         if (g_TESNPC_ptr_2 != 0) {
             unsigned long long idx = hash & (g_TESNPC_int - 1u);  // src: GUESS (medium) (bucket index)
             Struct_1403c8c00_entry* entry = &((Struct_1403c8c00_entry*)g_TESNPC_ptr_2)[idx];  // src: GUESS (medium) (hash bucket node)
-            if (entry->unk10 != 0) {
+            if (entry->next != 0) {
                 while (entry->unk00 != key) {
-                    entry = entry->unk10;
+                    entry = entry->next;
                     if ((void*)entry == g_TESNPC_ptr)
                         goto done;
                 }
@@ -3013,7 +3013,7 @@ long long TESNPC::GetBaseOverlays() {
                         if (record->unk10 == 0) return 0;  // count at +0x10 must be non-zero
                         return record->unk00;  // src: GUESS (low)
                     }
-                    node = node->unk10;  // next chain entry
+                    node = node->next;  // next chain entry
                 } while ((long long*)node != (long long*)(*(char**)&g_TESNPC_ptr));
             }
         }
@@ -3037,7 +3037,7 @@ unsigned TESNPC::GetNumBaseOverlays() {
                         if (node->unk08 == 0) return 0;
                         return ((Struct_1403c8d90_unk08*)node->unk08)->unk10;
                     }
-                    node = node->unk10;
+                    node = node->next;
                 } while ((char*)node != PTR_DAT_14209c8d0);
             }
         }
@@ -3078,7 +3078,7 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
             prevNode = &(*(long long*)&g_TESNPC_data_3);
             while (node->unk00 != (long long)this) {
                 prevNode = (long long*)node;
-                node = (Struct_1403cbca0_node*)node->unk08;
+                node = (Struct_1403cbca0_node*)node->next;
                 if (!node)
                     goto LABEL_14;
             }
@@ -3093,8 +3093,8 @@ TESNPC* TESNPC::DeletingDtor(unsigned int deleteFlags /* src: GUESS (medium) */)
                 BSSimpleList_Clear_cd740(lastNode, 0, 0);
                 freed = lastNode;
             } else {
-                ((Struct_1403cbca0_prevNode*)prevNode)->unk08 = node->unk08;
-                node->unk08 = 0;
+                ((Struct_1403cbca0_prevNode*)prevNode)->unk08 = node->next;
+                node->next = 0;
                 BSSimpleList_Clear_cd740(node, 0, 0);
                 freed = (NPCItemListNode*)node;
             }

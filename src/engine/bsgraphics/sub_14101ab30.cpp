@@ -49,10 +49,10 @@ namespace {
 // Struct_14101ab30_skin: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14101ab30_skin {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int numParts;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
+    void* parts;                        // 18  src: GUESS (low)
+    unsigned int count;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14101ab30_skin) == 0x28, "Struct_14101ab30_skin layout");
@@ -102,8 +102,8 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     }
     long long clr = (long long)src->color;  // src: GUESS (medium)
     Struct_14101ab30_skin* skin = (Struct_14101ab30_skin*)self_->spSkinInstance->skinPartition;  // src: GUESS (medium)
-    char* parts = (char*)skin->unk18;  // src: GUESS (medium)
-    unsigned int numParts = skin->unk10;  // src: GUESS (medium)
+    char* parts = (char*)skin->parts;  // src: GUESS (medium)
+    unsigned int numParts = skin->numParts;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_OneTimeInit(MemoryManager_Instance_cbuffer, &MemoryManager_Instance_uiinitFence);
     ScrapHeap* heap = (ScrapHeap*)MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
@@ -158,7 +158,7 @@ extern "C" long long sub_14101ab30(NiGeometry* self_ /* src: GUESS (high) */, s6
     heap->Deallocate((unsigned long long)buf);
     heap->Deallocate((unsigned long long)bones);
     heap->Deallocate((unsigned long long)weights);
-    skin->unk20 = count;
+    skin->count = count;
     if (numParts) {
         Struct_14101ab30_e* e = (Struct_14101ab30_e*)parts;  // src: GUESS (medium)
         for (unsigned long long k = numParts; k; --k, ++e) {  // src: GUESS (medium)

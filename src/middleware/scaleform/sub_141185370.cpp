@@ -8,7 +8,7 @@ namespace {
 struct Struct_141185370_desc {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long gran;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141185370_desc) == 0x18, "Struct_141185370_desc layout");
 }
@@ -20,7 +20,7 @@ extern "C" unsigned long long sub_141185370(GSysAllocMemoryMap* self, Struct_141
     desc->unk08 = 0;
     if (self->Granularity > 0x1000)
         gran = self->Granularity;
-    desc->unk10 = gran;
+    desc->gran = gran;
     ((char*)desc)[0x28] = 1;
     return flags;
 }

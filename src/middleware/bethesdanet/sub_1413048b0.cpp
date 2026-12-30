@@ -9,7 +9,7 @@ struct Struct_1413048b0_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* ctl;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413048b0_a1) == 0x20, "Struct_1413048b0_a1 layout");
 }
@@ -73,10 +73,10 @@ extern "C" void** sub_1413048b0(Struct_1413048b0_a1* srw /* src: GUESS (low) */,
         }
         out[0] = 0;
         out[1] = 0;
-        Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)srw->unk18;
+        Struct_1413048b0_ctl* ctl = (Struct_1413048b0_ctl*)srw->ctl;
         if (ctl)
             _InterlockedIncrement((volatile long*)&ctl->unk08);
-        ctl = (Struct_1413048b0_ctl*)srw->unk18;
+        ctl = (Struct_1413048b0_ctl*)srw->ctl;
         out[0] = srw->unk10;
         out[1] = ctl;
         if (lk)

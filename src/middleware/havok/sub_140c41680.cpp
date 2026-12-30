@@ -10,7 +10,7 @@ namespace {
 // Struct_140c41680_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41680_v5 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -21,7 +21,7 @@ namespace {
 // Struct_140c41680_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c41680_v9 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,7 +43,7 @@ namespace {
 // Struct_140c41680_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c41680_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -63,17 +63,17 @@ extern "C" unsigned int sub_140c41680(hkJobQueue* jobQueue /* src: FO4_PDB */ /*
     if ((unsigned long long)unk08 < v->unk18) {
         unk08->unk00 = "TtfinishJobAndGetNextJob";
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         v->unk08 = (unsigned long long)&unk08->unk10;
     }
     unsigned int result = hkJobQueue_finishJobAndGetNextJob(jobQueue, nextJobOut, nextJobOut, 0);
     Struct_140c41680_v8* monitorStream = (Struct_140c41680_v8*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c41680_v9* monitorEntry = (Struct_140c41680_v9*)monitorStream->unk08;
+    Struct_140c41680_v9* monitorEntry = (Struct_140c41680_v9*)monitorStream->monitorEntry;
     if ((unsigned long long)monitorEntry < monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long endTimeStamp = __rdtsc();
-        monitorEntry->unk08 = endTimeStamp;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorEntry->endTimeStamp = endTimeStamp;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

@@ -18,7 +18,7 @@ namespace {
 // Struct_1409911b0_srcRef_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409911b0_srcRef_2 {
     unsigned char _pad_0[0x70];
-    double unk70;  // 70
+    double scale;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409911b0_srcRef_2) == 0x78, "Struct_1409911b0_srcRef_2 layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1409911b0_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409911b0_request {
     unsigned char _pad_0[0x28];
-    Struct_1409911b0_srcRef* unk28;  // 28
+    Struct_1409911b0_srcRef* ref;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409911b0_request) == 0x30, "Struct_1409911b0_request layout");
 }
@@ -59,14 +59,14 @@ typedef long long (*fn_aca0_t)(void***);
 
 extern "C" long long sub_1409911b0(long long unused1 /* src: GUESS (low) */, Struct_1409911b0_request* request /* src: GUESS (low) */) {
     UISaveLoadManager_pInstance->lastBatchUpdateTime = 0;
-    Struct_1409911b0_srcObj* srcObj = (Struct_1409911b0_srcObj*)request->unk28;  // src: GUESS (low) request sub-object
+    Struct_1409911b0_srcObj* srcObj = (Struct_1409911b0_srcObj*)request->ref;  // src: GUESS (low) request sub-object
     int coords[2];  // src: GUESS (medium) two ints converted from doubles at +0x10 and +0x28
     coords[0] = (int)(long long)srcObj->unk10;
     coords[1] = (int)(long long)srcObj->unk28;
     pSaveLoadManager->UpdateCurrentCharacter((char*)coords);
-    Struct_1409911b0_srcRef_2* srcRef = (Struct_1409911b0_srcRef_2*)request->unk28;  // src: GUESS (low) reloaded before use
+    Struct_1409911b0_srcRef_2* srcRef = (Struct_1409911b0_srcRef_2*)request->ref;  // src: GUESS (low) reloaded before use
     UISaveLoadManager* context = UISaveLoadManager_pInstance;  // src: GUESS (medium) global context block
-    double scale = srcRef->unk70;  // src: GUESS (low) stored as a char at context+0x60
+    double scale = srcRef->scale;  // src: GUESS (low) stored as a char at context+0x60
     GFxValue_assign(&context->entryList, &((Struct_1409911b0_srcRef_3*)srcRef)->unk48);
     context->batchSize = (char)(int)scale;
     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (low)

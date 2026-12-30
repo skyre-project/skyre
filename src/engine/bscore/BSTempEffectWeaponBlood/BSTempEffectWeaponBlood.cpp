@@ -21,7 +21,7 @@ namespace {
 struct Struct_1404b5d00_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5d00_entry) == 0x18, "Struct_1404b5d00_entry layout");
 }
@@ -120,7 +120,7 @@ void BSTempEffectWeaponBlood::ClearEffectForWeapon() {
     BSCRC32_CRC_8Bytes(&hash, (long long)this);
     if (g_BSTempEffectWeaponBlood_ptr != 0) {
         Struct_1404b5d00_entry* entry = &((Struct_1404b5d00_entry*)g_BSTempEffectWeaponBlood_ptr)[(unsigned long long)((g_BSTempEffectWeaponBlood_index - 1u) & hash)];  // src: GUESS (medium)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             // walk the bucket chain; PTR_DAT_1420b2f78 is the end sentinel
             do {
                 if (entry->unk00 == (long long)this) {
@@ -134,7 +134,7 @@ void BSTempEffectWeaponBlood::ClearEffectForWeapon() {
                     ProcessLists_RemoveTempEffect(ProcessLists_pInstance, value);
                     break;
                 }
-                entry = (Struct_1404b5d00_entry*)entry->unk10;
+                entry = (Struct_1404b5d00_entry*)entry->next;
             } while ((char*)entry != PTR_DAT_1420b2f78);
         }
     }

@@ -9,7 +9,7 @@ namespace {
 struct Struct_1414cd640_arr {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -50,7 +50,7 @@ extern "C" bool sub_1414cd640(Struct_1414cd640_arr* arr /* src: GUESS (high) */,
             self->unk18 = newSize;
             return ok;
         }
-        unsigned capacity = arr->unk10;  // src: GUESS (medium)
+        unsigned capacity = arr->capacity;  // src: GUESS (medium)
         if (newSize <= capacity) {
             if (newSize < oldSize) {
                 BSTArray_BSFixedString_ReleaseRange(arr, newSize, oldSize - newSize);

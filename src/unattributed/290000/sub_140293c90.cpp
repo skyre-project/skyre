@@ -25,7 +25,7 @@ namespace {
 // Struct_140293c90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140293c90_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -40,7 +40,7 @@ extern "C" int DAT_14369ac98;
 extern "C" void sub_140293c90(Struct_140293c90_self* self /* src: GUESS (medium) */) {
     Struct_140293c90_entry* entry = (Struct_140293c90_entry*)self->unk20;  // src: GUESS (medium) first array entry
     if (entry) {
-        int count = self->unk04;  // src: GUESS (medium) entry count
+        int count = self->count;  // src: GUESS (medium) entry count
         if (count) {
             // walk each 0x18-byte entry, releasing its non-null slot at +0x10
             do {
@@ -57,11 +57,11 @@ extern "C" void sub_140293c90(Struct_140293c90_self* self /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entry, false);
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->count = 0;
         self->unk20 = 0;
         self->unk0C = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->count = 0;
         self->unk0C = 0;
     }
 }

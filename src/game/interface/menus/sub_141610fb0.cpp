@@ -17,7 +17,7 @@ struct Struct_141610fb0_rect {
 // Struct_141610fb0_field: the text field; src: SHAPE (unk<offset>, no class identity)
 struct Struct_141610fb0_field {
     msvc::String unk00;                 // 00  its text
-    Struct_141610fb0_rect unk20;        // 20  where it is
+    Struct_141610fb0_rect rect;        // 20  where it is  src: GUESS (low)
     int unk30;                          // 30  the cursor: how many characters are in front of it
     unsigned int _pad_34;
 };
@@ -94,7 +94,7 @@ extern "C" int sub_141610fb0(const Struct_141610fb0_field* field /* src: GUESS (
     msvc::String copy;  // src: GUESS (high)
     CopyConstruct(&copy, before);
 
-    const Struct_141610fb0_rect rect = field->unk20;  // src: GUESS (high)
+    const Struct_141610fb0_rect rect = field->rect;  // src: GUESS (high)
     alignas(UI_Text) unsigned char room[sizeof(UI_Text)];  // src: GUESS (high)
     UI_Text* label = (UI_Text*)room;  // src: GUESS (high)
     UI_Text_ctor_f4e80(label, nullptr, &copy, nullptr, &rect);

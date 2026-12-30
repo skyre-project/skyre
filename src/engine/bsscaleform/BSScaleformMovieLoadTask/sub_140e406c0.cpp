@@ -8,7 +8,7 @@ namespace {
 // Struct_140e406c0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e406c0_out {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long index;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e406c0_out) == 0x10, "Struct_140e406c0_out layout");
 }
@@ -21,12 +21,12 @@ extern "C" long long* sub_140e406c0(IntervalRangeArray* self /* src: GUESS (medi
     if (rangeIndex >= 0) {
         unsigned long long count = self->count;  // src: GUESS (medium)
         if (index < count)
-            out->unk08 = index;
+            out->index = index;
         else
-            out->unk08 = count - 1;
+            out->index = count - 1;
         return (long long*)out;  // src: GUESS (low)
     } else {
-        out->unk08 = 0;
+        out->index = 0;
         return (long long*)out;  // src: GUESS (low)
     }
 }

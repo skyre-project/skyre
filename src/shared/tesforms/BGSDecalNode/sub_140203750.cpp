@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140203750_obj) == 0x180, "Struct_140203750_obj layou
 namespace {
 // Struct_140203750_ownerFilter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140203750_ownerFilter {
-    void* unk00;  // 00
+    void* filterValue;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140203750_ownerFilter) == 0x8, "Struct_140203750_ownerFilter layout");
 }
@@ -65,7 +65,7 @@ extern "C" void** sub_140203750(Arr* arr /* src: GUESS (high) */, Struct_1402037
         void* typeId = (((VF*)obj->unk00))[2](obj);  // src: GUESS (low) runtime type id
         obj = (Struct_140203750_obj*)*cur;
         if (typeId == BSTempEffectSimpleDecal_ms_RTTI) {
-            if ((!ownerFilter->unk00 || ownerFilter->unk00 == obj->unk178) && !obj->unk54)
+            if ((!ownerFilter->filterValue || ownerFilter->filterValue == obj->unk178) && !obj->unk54)
                 hit = true;
         } else {
             if (!obj) {
@@ -75,7 +75,7 @@ extern "C" void** sub_140203750(Arr* arr /* src: GUESS (high) */, Struct_1402037
             void* typeId2 = (((VF*)obj->unk00))[2](obj);  // src: GUESS (low) second type id
             obj = (Struct_140203750_obj*)*cur;
             if (typeId2 == BSTempEffectGeometryDecal_ms_RTTI) {
-                Opaque_140203750_filterValue* filterValue = (Opaque_140203750_filterValue*)ownerFilter->unk00;  // src: GUESS (low) filter value
+                Opaque_140203750_filterValue* filterValue = (Opaque_140203750_filterValue*)ownerFilter->filterValue;  // src: GUESS (low) filter value
                 if (filterValue) {
                     if (obj->unk24)
                         hit = (filterValue == obj->unk38);

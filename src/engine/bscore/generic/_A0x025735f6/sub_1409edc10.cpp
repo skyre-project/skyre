@@ -6,8 +6,8 @@
 namespace {
 // Struct_1409edc10_pForms: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409edc10_pForms {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* firstForm;                        // 00  src: GUESS (low)
+    void* secondForm;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409edc10_pForms) == 0x10, "Struct_1409edc10_pForms layout");
 }
@@ -59,7 +59,7 @@ extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* sel
     BSTArray_T_SetSize(out, 2u);
 
     Struct_1409edc10_pForms* pForms = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
-    char* secondForm = (char*)pForms->unk08;  // src: GUESS (medium)
+    char* secondForm = (char*)pForms->secondForm;  // src: GUESS (medium)
     char* secondObject = (secondForm && (unsigned char)secondForm[0x1A] == 0x3E) ? secondForm : nullptr;  // src: GUESS (medium)
     if (secondObject) {
         Variant v(secondObject, (char*)self->virtualMachine);  // src: GUESS (medium)
@@ -71,7 +71,7 @@ extern "C" bool sub_1409edc10(_A0x025735f6__ActiveMagicEffectEventArguments* sel
     }
 
     Struct_1409edc10_pForms* pForms2 = (Struct_1409edc10_pForms*)self->effectEvent;  // src: GUESS (medium)
-    char* firstForm = (char*)pForms2->unk00;  // src: GUESS (medium)
+    char* firstForm = (char*)pForms2->firstForm;  // src: GUESS (medium)
     char* firstObject = (firstForm && (unsigned char)firstForm[0x1A] == 0x3E) ? firstForm : nullptr;  // src: GUESS (medium)
     if (firstObject) {
         Variant v(firstObject, (char*)self->virtualMachine);  // src: GUESS (medium)

@@ -66,7 +66,7 @@ struct Struct_14099dac0_player {
     float unk58;                        // 58
     float unk5C;                        // 5C
     unsigned char _pad_60[0x5D8];
-    char* unk638;  // 638
+    char* pCell;  // 638  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099dac0_player) == 0x640, "Struct_14099dac0_player layout");
 }
@@ -432,7 +432,7 @@ extern "C" void sub_14099dac0(MapMenu* menu /* src: GUESS (medium) */) {
                     useDefaultRot = true;
                 } else {
                     Struct_14099dac0_player* player = (Struct_14099dac0_player*)g_pPlayer;
-                    char* pCell = player->unk638;
+                    char* pCell = player->pCell;
                     if (pCell && TESWorldSpace_GetParentWorldSimple(pCell) != 0) {
                         useDefaultRot = true;
                     }

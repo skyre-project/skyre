@@ -43,7 +43,7 @@ namespace {
 // Struct_140636d10_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140636d10_prev {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* freeNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140636d10_prev) == 0x20, "Struct_140636d10_prev layout");
 }
@@ -137,7 +137,7 @@ extern "C" void sub_140636d10(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 *(unsigned long long*)&bucket->unk18 = 0;
                             }
                         } else {
-                            Struct_140636d10_cur_2* cur = (Struct_140636d10_cur_2*)prev->unk18;  // src: GUESS (medium) chain cursor
+                            Struct_140636d10_cur_2* cur = (Struct_140636d10_cur_2*)prev->freeNode;  // src: GUESS (medium) chain cursor
                             while ((char*)cur != (char*)bucket) {
                                 prev = (Struct_140636d10_prev*)cur;
                                 cur = (Struct_140636d10_cur_2*)cur->unk18;
@@ -148,7 +148,7 @@ extern "C" void sub_140636d10(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prev->unk18 = (char*)freeNode;
+                            prev->freeNode = (char*)freeNode;
                             cpNode((char*)bucket, (char*)oldEntry);
                             *(unsigned long long*)&bucket->unk18 = (unsigned long long)table->sentinel;
                         }

@@ -17,7 +17,7 @@ namespace {
 // Struct_140d595a0_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d595a0_v5 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long entryCount;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d595a0_v5) == 0x10, "Struct_140d595a0_v5 layout");
 }
@@ -56,7 +56,7 @@ extern "C" long long sub_140d595a0(void* objHandle /* src: GUESS (medium) */, St
     result = GASFunctionRefBase_ForEachChild_GC_15850(&objRec->unk98, collector);
     arrayHolder = (Struct_140d595a0_v5*)objRec->unkB0;
     if (arrayHolder) {
-        entryCount = arrayHolder->unk08;
+        entryCount = arrayHolder->entryCount;
         for (i = 0; i < entryCount; ++i) {
             result = ((long long*)(*(char**)(objRec->unkB0)))[i];
             if (result) {

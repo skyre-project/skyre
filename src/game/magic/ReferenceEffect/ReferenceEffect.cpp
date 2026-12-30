@@ -58,7 +58,7 @@ namespace {
 // Struct_1405db710_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405db710_resolved {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* cell;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405db710_resolved) == 0x68, "Struct_1405db710_resolved layout");
 }
@@ -314,7 +314,7 @@ char ReferenceEffect::UpdateParentCell(NiAVObject* a_object /* src: GUESS (high)
     char result = BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handle, (char**)&resolved);
     relGuard.p = (char*)resolved;
     if (resolved) {
-        TESObjectCELL* cachedCell = (TESObjectCELL*)resolved->unk60;  // src: GUESS (medium) (cell cached from resolved object) [retyped cachedCell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
+        TESObjectCELL* cachedCell = (TESObjectCELL*)resolved->cell;  // src: GUESS (medium) (cell cached from resolved object) [retyped cachedCell -> TESObjectCELL: GUESS (confidence: medium), read off the code]
         this->cell = cachedCell;
         if (a_object && cachedCell) {
             NiNode* cellRoot = TESObjectCELL_Get3D(cachedCell);  // src: GUESS (low) (node returned for cached cell)

@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_14090ce50_dstData) == 0x30, "Struct_14090ce50_dstDat
 namespace {
 // Struct_14090ce50_srcData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ce50_srcData {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* secondText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     int unk20;                          // 20
     int unk24;                          // 24
@@ -36,13 +36,13 @@ extern "C" bool BSString_Set_0d710(void* self, const char* src, unsigned int res
 extern "C" char DAT_141b58020[];
 
 extern "C" char* sub_14090ce50(Struct_14090ce50_dstData* dstData /* src: GUESS (medium) */, Struct_14090ce50_srcData* srcData /* src: GUESS (medium) */) {
-    char* srcText = (char*)srcData->unk00;  // src: GUESS (medium)
+    char* srcText = (char*)srcData->text;  // src: GUESS (medium)
     char* secondText = str_Empty_19;  // src: GUESS (low)
-    char* firstText = (srcData->unk00 != nullptr) ? srcText : str_Empty_19;  // src: GUESS (medium)
+    char* firstText = (srcData->text != nullptr) ? srcText : str_Empty_19;  // src: GUESS (medium)
     BSString_Set_0d710(dstData, firstText, 0);  // src: GUESS (low)
     // Second string falls back to the global empty string when unset.
-    if (srcData->unk10)
-        secondText = (char*)srcData->unk10;
+    if (srcData->secondText)
+        secondText = (char*)srcData->secondText;
     BSString_Set_0d710(&dstData->unk10, secondText, 0);  // src: GUESS (low)
     dstData->unk20 = srcData->unk20;
     dstData->unk24 = srcData->unk24;

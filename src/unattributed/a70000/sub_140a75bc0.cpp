@@ -33,7 +33,7 @@ static_assert(sizeof(Struct_140a75bc0_dst) == 0xB0, "Struct_140a75bc0_dst layout
 namespace {
 // Struct_140a75bc0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a75bc0_src {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -53,7 +53,7 @@ struct Struct_140a75bc0_src {
     unsigned char _pad_88[0x8];
     unsigned int unk90;  // 90
     unsigned char _pad_94[0x4];
-    void* unk98;  // 98
+    void* defaultStr;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
     unsigned char unkA8;                // A8
     unsigned char unkA9;                // A9
@@ -72,9 +72,9 @@ extern "C" char BSTArray_BSFixedString_assign(void* src, void* dst);  // 140581c
 // Empty-string fallback is used whenever a source string pointer is null.
 // sub_14010d710 is BSString::Set (comment use only).
 extern "C" void* sub_140a75bc0(Struct_140a75bc0_dst* dst /* src: GUESS (high) */, Struct_140a75bc0_src* src /* src: GUESS (high) */) {
-    char* srcName = (char*)src->unk00;  // src: GUESS (medium)
+    char* srcName = (char*)src->name;  // src: GUESS (medium)
     char* defaultStr = str_Empty_19;  // src: GUESS (medium)
-    char* name = src->unk00 == nullptr ? str_Empty_19 : srcName;  // src: GUESS (medium)
+    char* name = src->name == nullptr ? str_Empty_19 : srcName;  // src: GUESS (medium)
     BSString_Set_0d710(dst, name, 0);
     char* str10 = str_Empty_19;  // src: GUESS (low)
     if (src->unk10) str10 = (char*)src->unk10;
@@ -97,7 +97,7 @@ extern "C" void* sub_140a75bc0(Struct_140a75bc0_dst* dst /* src: GUESS (high) */
     if (src->unk80) str80 = (char*)src->unk80;
     BSString_Set_0d710(&dst->unk80, str80, 0);
     dst->unk90 = src->unk90;
-    if (src->unk98) defaultStr = (char*)src->unk98;
+    if (src->defaultStr) defaultStr = (char*)src->defaultStr;
     BSString_Set_0d710(&dst->unk98, defaultStr, 0);
     dst->unkA8 = src->unkA8;
     dst->unkA9 = src->unkA9;

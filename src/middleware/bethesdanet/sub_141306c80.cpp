@@ -6,7 +6,7 @@ namespace {
 struct Struct_141306c80_a1 {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x140];         // 08  src: SHAPE (embedded object: address only)
-    int unk148;                         // 148
+    int state;                         // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141306c80_a1) == 0x14C, "Struct_141306c80_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void sub_141306c80(Struct_141306c80_a1* self /* src: GUESS (medium) *
     try {
         if (unk08)
             ((void (*)(void*))&bnet_SharedMutex_lock)(unk08);
-        self->unk148 = state;
+        self->state = state;
         if (unk08)
             ((void (*)(void*))&bnet_SharedMutex_unlock)(unk08);
     } catch (...) {

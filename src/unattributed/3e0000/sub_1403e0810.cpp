@@ -24,7 +24,7 @@ namespace {
 // Struct_1403e0810_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e0810_it {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e0810_it) == 0x10, "Struct_1403e0810_it layout");
 }
@@ -33,7 +33,7 @@ namespace {
 // Struct_1403e0810_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e0810_prev {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sentinel;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e0810_prev) == 0x10, "Struct_1403e0810_prev layout");
 }
@@ -57,12 +57,12 @@ extern "C" unsigned int** sub_1403e0810(clib::BSTScatterTable* table /* src: GUE
             unsigned long long idx = (unsigned long long)(table->capacity - 1) & (unsigned long long)hash;  // src: GUESS (low)
             prev = (Struct_1403e0810_prev*)((char*)table->entries + (idx << 4));
             if ((unsigned int*)prev != (unsigned int*)node) {
-                it = (Struct_1403e0810_it*)prev->unk08;
+                it = (Struct_1403e0810_it*)prev->sentinel;
                 while ((unsigned int*)it != (unsigned int*)node) {
                     prev = (Struct_1403e0810_prev*)it;
-                    it = (Struct_1403e0810_it*)it->unk08;
+                    it = (Struct_1403e0810_it*)it->next;
                 }
-                *(void**)&prev->unk08 = table->sentinel;
+                *(void**)&prev->sentinel = table->sentinel;
             }
             next = (Struct_1403e0810_next*)node;
             ++node;

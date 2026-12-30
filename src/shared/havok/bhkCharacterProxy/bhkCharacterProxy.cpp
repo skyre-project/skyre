@@ -65,7 +65,7 @@ namespace {
 // Struct_1410de990_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de990_owner {
     unsigned char _pad_0[0x58];
-    char* unk58;  // 58
+    char* ownerBase;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410de990_owner) == 0x60, "Struct_1410de990_owner layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_1410de5d0_ctrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de5d0_ctrl {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* coreChild;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410de5d0_ctrl) == 0x438, "Struct_1410de5d0_ctrl layout");
 }
@@ -99,7 +99,7 @@ namespace {
 // Struct_1410de990_ownerBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410de990_ownerBase {
     unsigned char _pad_0[0x10];
-    Struct_1410de5d0_ctrl* unk10;  // 10
+    Struct_1410de5d0_ctrl* core;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410de990_ownerBase) == 0x18, "Struct_1410de990_ownerBase layout");
 }
@@ -290,14 +290,14 @@ void** bhkCharacterProxy::Destruct() {
     Struct_1410de5d0_ctrl* ctrl = (Struct_1410de5d0_ctrl*)(*(void* (**)(void**))bhkCharacterProxy_vftable_slot39)((void**)this);  // src: GUESS (low)
     if (ctrl) {
         // owned sub-object at +0x430; released before the base teardown
-        char* owned = (char*)ctrl->unk430;  // src: GUESS (medium)
+        char* owned = (char*)ctrl->coreChild;  // src: GUESS (medium)
         if (owned)
             bhkWorld_LockForWrite(owned);
     }
     this->bhkSerializable::Kill();
     --bhkCharacterProxy_iCount;
     if (ctrl) {
-        char* owned = (char*)ctrl->unk430;  // src: GUESS (medium)
+        char* owned = (char*)ctrl->coreChild;  // src: GUESS (medium)
         if (owned)
             bhkWorld_UnlockForWrite(owned);
     }
@@ -418,11 +418,11 @@ long long bhkCharacterProxy::Init(char* refData /* src: GUESS (low) */) {
     TagScope_1410de990 tag((char*)tlsBlock, 0x36);
     Struct_1410de990_owner* owner = (Struct_1410de990_owner*)(refData ? refData - 0x90 : (char*)0);  // src: GUESS (low)
     Struct_1410de5d0_ctrl* core = 0;  // src: GUESS (low)
-    Struct_1410de990_ownerBase* ownerBase = (Struct_1410de990_ownerBase*)owner->unk58;  // src: GUESS (low)
+    Struct_1410de990_ownerBase* ownerBase = (Struct_1410de990_ownerBase*)owner->ownerBase;  // src: GUESS (low)
     if (ownerBase)
-        core = ownerBase->unk10;
+        core = ownerBase->core;
     if (core) {
-        Opaque_1410de990_coreChild* coreChild = (Opaque_1410de990_coreChild*)core->unk430;  // src: GUESS (low)
+        Opaque_1410de990_coreChild* coreChild = (Opaque_1410de990_coreChild*)core->coreChild;  // src: GUESS (low)
         if (coreChild)
             bhkWorld_LockForWrite((char*)coreChild);
     }
@@ -444,7 +444,7 @@ long long bhkCharacterProxy::Init(char* refData /* src: GUESS (low) */) {
     hkReferencedObject_RemoveReference((RefObj*)charProxy);  // hkReferencedObject::RemoveReference
     this->PostInit(refData);
     if (core) {
-        Opaque_1410de990_coreChild* coreChild2 = (Opaque_1410de990_coreChild*)core->unk430;  // src: GUESS (low)
+        Opaque_1410de990_coreChild* coreChild2 = (Opaque_1410de990_coreChild*)core->coreChild;  // src: GUESS (low)
         if (coreChild2)
             bhkWorld_UnlockForWrite((char*)coreChild2);
     }

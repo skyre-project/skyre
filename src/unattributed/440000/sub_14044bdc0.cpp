@@ -6,7 +6,7 @@ namespace {
 // Struct_14044bdc0_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14044bdc0_base {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* keyArray;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
 };
@@ -20,7 +20,7 @@ extern "C" void sub_14044bdc0(Struct_14044bdc0_base* self /* src: GUESS (medium)
     if ((unsigned short)scanIndex < entryCount) {
         do {
             newCount = entryCount;
-            if (((char*)base->unk08)[scanIndex] == key) {
+            if (((char*)base->keyArray)[scanIndex] == key) {
                 unsigned int srcIndex = scanIndex + 1;  // src: GUESS (medium) index of entry being shifted down
                 void** removedEntry = ((void***)base->unk00)[scanIndex];  // src: GUESS (medium) entry to release
                 unsigned short curCount = entryCount;  // src: GUESS (low) working copy of count
@@ -28,7 +28,7 @@ extern "C" void sub_14044bdc0(Struct_14044bdc0_base* self /* src: GUESS (medium)
                     do {
                         unsigned int dstIndex = srcIndex - 1;  // src: GUESS (medium) destination slot
                         (((void**)base->unk00))[dstIndex] = (((void**)base->unk00))[srcIndex];
-                        char* keyArray = (char*)base->unk08;  // src: GUESS (medium) parallel key byte array
+                        char* keyArray = (char*)base->keyArray;  // src: GUESS (medium) parallel key byte array
                         char movedKey = keyArray[srcIndex];  // src: GUESS (medium) key byte being moved
                         srcIndex = srcIndex + 1;
                         keyArray[dstIndex] = movedKey;

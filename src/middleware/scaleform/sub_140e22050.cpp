@@ -58,7 +58,7 @@ struct Struct_140e22050_style {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0xE];
-    unsigned short unk18;  // 18
+    unsigned short flags;  // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
     unsigned int unk1C;  // 1C
 };
@@ -68,7 +68,7 @@ static_assert(sizeof(Struct_140e22050_style) == 0x20, "Struct_140e22050_style la
 namespace {
 // Struct_140e22050_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e22050_arr {
-    unsigned long long unk00;           // 00
+    unsigned long long size;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
@@ -82,9 +82,9 @@ struct Struct_140e22050_helper {
     unsigned char _pad_0[0x10];
     float unk10;                        // 10
     float unk14;                        // 14
-    unsigned int unk18;                 // 18
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int joinMode;                 // 18  src: GUESS (low)
+    unsigned int startCapacity;                 // 1C  src: GUESS (low)
+    unsigned int endCapacity;                 // 20  src: GUESS (low)
     unsigned int unk24;                 // 24
     unsigned char _pad_28[0x28];
     float unk50;  // 50
@@ -281,16 +281,16 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                                     GCompoundShape_AddCurve((long long*)&helper->unk50, out.cx, out.cy, outAx, outAy);
                                 } else {
                                     Struct_140e22050_arr* arr = (Struct_140e22050_arr*)&helper->unk58;
-                                    uint64_t sz = arr->unk00;
+                                    uint64_t sz = arr->size;
                                     uint64_t page = sz >> 8;
                                     if (page >= arr->unk08) {
                                         GArrayPagedBase_allocatePage_2bf20(arr, page);
-                                        sz = arr->unk00;
+                                        sz = arr->size;
                                     }
                                     float* slot = (float*)&((Struct_140e22050_unk18_el*)(((uintptr_t*)arr->unk18)[page]))[(uint8_t)sz];
                                     slot[0] = outAx;
                                     slot[1] = outAy;
-                                    arr->unk00++;
+                                    arr->size++;
                                     (*(uint32_t*)&((Struct_140e22050_unk98*)helper->unk98)->unk08)++;
                                 }
                                 outAx = out.ax;
@@ -357,13 +357,13 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                         halfW = -halfW;
                     helper->unk14 = halfW;
 
-                    uint16_t flags = style->unk18;
+                    uint16_t flags = style->flags;
                     uint32_t joinMode;
                     if ((flags & 0x30) == 0x10)
                         joinMode = 4;
                     else
                         joinMode = ((flags & 0x30) == 0x20) ? 0 : 3;
-                    helper->unk18 = joinMode;
+                    helper->joinMode = joinMode;
 
                     uint32_t startCap;
                     if ((flags & 0xC0) == 0x40)
@@ -372,7 +372,7 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                         startCap = 1;
                     else
                         startCap = 2;
-                    helper->unk1C = startCap;
+                    helper->startCapacity = startCap;
 
                     uint32_t endCap;
                     uint16_t endFlags = (flags >> 2) & 0xC0;
@@ -382,9 +382,9 @@ extern "C" bool sub_140e22050(char* shape /* src: GUESS (medium) */, Struct_140e
                         endCap = 1;
                     else
                         endCap = 2;
-                    helper->unk20 = endCap;
+                    helper->endCapacity = endCap;
 
-                    if ((*(uint8_t*)&style->unk18 & 0x30) == 0x20)
+                    if ((*(uint8_t*)&style->flags & 0x30) == 0x20)
                         helper->unk24 = style->unk1C;
 
                     GCompoundShape_ctor((char*)&helper->unkC0);

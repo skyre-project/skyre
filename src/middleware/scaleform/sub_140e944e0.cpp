@@ -15,7 +15,7 @@ namespace {
 // Struct_140e944e0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e944e0_a1 {
     unsigned char _pad_0[0x1F8];
-    void* unk1F8;  // 1F8
+    void* verts;  // 1F8  src: GUESS (low)
     unsigned char _pad_200[0xF8];
     unsigned int unk2F8;  // 2F8
     unsigned char _pad_2FC[0x14];
@@ -84,7 +84,7 @@ extern "C" void sub_140e944e0(Struct_140e944e0_a1* tessellator /* src: GUESS (me
             unsigned A = ChainAt(left, i);
             unsigned B = ChainAt(right, j);
             unsigned C = ChainAt(left, nextI);
-            float** verts = (float**)tessellator->unk1F8;
+            float** verts = (float**)tessellator->verts;
             unsigned D = ChainAt(right, nextJ);
             const float* pa = VertexAt(verts, A);
             float ax = pa[0], ay = pa[1];

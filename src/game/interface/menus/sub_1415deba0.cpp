@@ -56,7 +56,7 @@ struct Opaque_1415deba0_modal_ptr;
 namespace {
 // Struct_1415deba0_name_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415deba0_name_str {
-    Struct_1415deba0_name_str* unk00;  // 00
+    Struct_1415deba0_name_str* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -177,7 +177,7 @@ extern "C" void sub_1415deba0(u64* menu /* src: GUESS (medium) */) {
     u64 item = *(u64*)(arr + idx * 8);
     const Struct_1415deba0_name_str* name_str = (Struct_1415deba0_name_str*)(((Struct_1415deba0_item*)item)->unk58 + 0x58);
     if ((u64)name_str->unk18 >= 0x10)
-        name_str = name_str->unk00;
+        name_str = name_str->next;
     u64 len2 = npos;
     do {
         ++len2;

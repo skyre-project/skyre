@@ -39,7 +39,7 @@ struct Struct_140e3ccc0_helper {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* factory;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
@@ -82,7 +82,7 @@ extern "C" void sub_140e3ccc0(GFxStyledText* self /* src: GUESS (high) */) {
                     helper->unk20 = 100;
                     helper->unk24 = 100;
                     helper->unk28 = 1;
-                    helper->unk30 = factory;
+                    helper->factory = factory;
                     helper->unk38 = 1;
                     GFxValue_ctor_fcc30(&helper->unk40, (GMemoryHeap*)factory);
                     GFxValue_ctor_fcc30(&helper->unk50, (GMemoryHeap*)factory);

@@ -14,7 +14,7 @@ namespace {
 // Struct_1409c39a0_chainEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c39a0_chainEnd {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
+    void* entryValue;                        // 08  src: GUESS (low)
     Struct_1409c39a0_chainEnd* unk10;   // 10
 };
 static_assert(sizeof(Struct_1409c39a0_chainEnd) == 0x18, "Struct_1409c39a0_chainEnd layout");
@@ -57,7 +57,7 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
                 node = node->unk10;
                 if ((char*)node == (char*)table->unk58) goto done;
             }
-            Struct_140ff9de0* entryValue = (Struct_140ff9de0*)node->unk08;  // src: GUESS (medium)
+            Struct_140ff9de0* entryValue = (Struct_140ff9de0*)node->entryValue;  // src: GUESS (medium)
             if (entryValue) {
                 SkyrimScript_Log_Close(entryValue);
                 operator_delete_sized(entryValue, 0x58);  // retail frees (p, size); this was sub_1415a743c() with no arguments
@@ -84,11 +84,11 @@ extern "C" void sub_1409c39a0(Struct_1409c33f0* table /* src: GUESS (medium) */,
                         BSFixedString_Release(node);  // retail 0x1409c3aae/0x1409c3abc: rcx = rbx = the node (key string at +0)
                         if (nextNode) {
                             node->unk00 = nextNode->unk00;
-                            node->unk08 = nextNode->unk08;
+                            node->entryValue = nextNode->entryValue;
                             node->unk10 = nextNode->unk10;
                         } else {
                             node->unk00 = 0;
-                            node->unk08 = 0;
+                            node->entryValue = 0;
                             node->unk10 = 0;
                             *(int*)sub_100000000000001a1() = 0x16;
                             sub_100000000000001a3();

@@ -28,7 +28,7 @@ struct Struct_140474400_mgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    unsigned long long unk1A0;  // 1A0
+    unsigned long long bucketBase;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140474400_mgr) == 0x1A8, "Struct_140474400_mgr layout");
 }
@@ -38,7 +38,7 @@ namespace {
 struct Struct_140474400_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140474400_node) == 0x18, "Struct_140474400_node layout");
 }
@@ -140,13 +140,13 @@ void BGSProcedureHoldPositionExecState::LoadGame(BGSLoadGameBuffer* buffer /* sr
         buffer->LoadStringA_140637c30(&guard.key);
         Struct_140474400_mgr* mgr = (Struct_140474400_mgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) hash table owner
         BSCRC32_CRC_8Bytes(&hash, guard.key);
-        unsigned long long bucketBase = mgr->unk1A0;  // src: GUESS (medium) bucket array
+        unsigned long long bucketBase = mgr->bucketBase;  // src: GUESS (medium) bucket array
         if (bucketBase) {
             // bucket count is a power of two, so the hash is masked with (count - 1)
             Struct_140474400_node* node = (Struct_140474400_node*)(bucketBase + 0x18ULL * (unsigned long long)(hash & (mgr->unk0C - 1)));  // src: GUESS (medium) bucket head
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != guard.key) {
-                    node = (Struct_140474400_node*)node->unk10;
+                    node = (Struct_140474400_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)mgr->unk18)
                         goto LABEL_9;
                 }

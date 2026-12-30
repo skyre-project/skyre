@@ -108,7 +108,7 @@ namespace {
 // Struct_1406ec020_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ec020_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406ec020_head) == 0x10, "Struct_1406ec020_head layout");
 }
@@ -525,7 +525,7 @@ postSwitch:
                 // singly-linked list at +0x60: {item, next-node}; free every item and unlink its node
                 Struct_1406ec020_head* head = (Struct_1406ec020_head*)&this->objects;
                 for (;;) {
-                    if (head->unk08 == 0 && head->unk00 == 0) break;
+                    if (head->next == 0 && head->unk00 == 0) break;
                     long long item = head->unk00;
                     if (item == 0) continue;
                     operator_delete_sized((void*)item, 0x28);
@@ -546,15 +546,15 @@ postSwitch:
                                     operator_delete_sized(nxt, 0x10);
                                 }
                             } else {
-                                prev->unk08 = node->unk08;
-                                node->unk08 = 0;
+                                prev->next = node->next;
+                                node->next = 0;
                                 ClearIntrusiveListNodes(node, 0, 0);
                                 operator_delete_sized(node, 0x10);
                             }
                             break;
                         }
                         prev = node;
-                        node = (Struct_1406ec020_head*)node->unk08;
+                        node = (Struct_1406ec020_head*)node->next;
                     }
                 }
             }

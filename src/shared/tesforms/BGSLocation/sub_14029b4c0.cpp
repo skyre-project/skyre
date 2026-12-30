@@ -7,7 +7,7 @@ namespace {
 struct Struct_14029b4c0_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029b4c0_node) == 0x10, "Struct_14029b4c0_node layout");
 }
@@ -23,9 +23,9 @@ extern "C" unsigned int sub_14029b4c0(unsigned int* keyPtr /* src: GUESS (medium
     BSCRC32_CRC_4Bytes(&hash, *keyPtr);
     if (g_BGSLocation_SetPluginLocData_ptr_2) {
         node = (Struct_14029b4c0_node*)((char*)g_BGSLocation_SetPluginLocData_ptr_2 + ((unsigned long long)(hash & (g_BGSLocation_SetPluginLocData_int - 1)) << 4));
-        if (node->unk08) {
+        if (node->next) {
             while (node->unk00 != *keyPtr) {
-                node = (Struct_14029b4c0_node*)node->unk08;
+                node = (Struct_14029b4c0_node*)node->next;
                 if ((void*)node == g_BGSLocation_SetPluginLocData_ptr)
                     return 0;
             }

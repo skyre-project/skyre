@@ -7,9 +7,9 @@ namespace {
 // Struct_14019ebc0_self: the fields this code uses; src: SHAPE (10 accesses, class not known)
 struct Struct_14019ebc0_self {
     unsigned char _pad_0[0x108];
-    char* unk108;                       // 108
+    char* buffer;                       // 108  src: GUESS (low)
     unsigned short unk110;              // 110
-    unsigned short unk112;              // 112
+    unsigned short capacity;              // 112  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019ebc0_self) == 0x118, "Struct_14019ebc0_self layout");
 }
@@ -24,18 +24,18 @@ extern "C" bool sub_14019ebc0(Struct_14019ebc0_self* self, const char* src /* sr
         do { ++n; } while (src[n] != 0);
         len = (u32)n;
     }
-    u16 cap = self->unk112;  // src: GUESS (medium) (capacity field)
+    u16 cap = self->capacity;  // src: GUESS (medium) (capacity field)
     u32 sz = (want ? want : len) + 1;  // src: GUESS (medium) (buffer size incl. terminator)
     char* buf;  // src: GUESS (medium) (active data pointer)
     if (cap < sz) {
         // Does not fit: fall back to the inline storage.
         cap = 0x104;
-        self->unk108 = (char*)self;
-        self->unk112 = 0x104;
+        self->buffer = (char*)self;
+        self->capacity = 0x104;
         buf = (char*)self;
         if (sz > 0x104) sz = 0x104;
     } else {
-        buf = self->unk108;
+        buf = self->buffer;
     }
     u32 n = sz - 1;  // src: GUESS (medium) (max copy length)
     if (len < sz) n = len;
@@ -47,7 +47,7 @@ extern "C" bool sub_14019ebc0(Struct_14019ebc0_self* self, const char* src /* sr
                     crt_memmove_s_0c1d0(buf, cap, src, n);
                 else if (buf != src)
                     crt_memcpy_s_0c240(buf, cap, src, n);
-                (self->unk108)[n] = 0;
+                (self->buffer)[n] = 0;
                 self->unk110 = n < 0x10000 ? (u16)n : (u16)0xffff;
                 return n != 0;
             }
@@ -59,7 +59,7 @@ extern "C" bool sub_14019ebc0(Struct_14019ebc0_self* self, const char* src /* sr
             self->unk110 = 0;
             return n != 0;
         }
-        self->unk108 = nullptr;
+        self->buffer = nullptr;
         *(u32*)&self->unk110 = 0;
     }
     return n != 0;

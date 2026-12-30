@@ -18,7 +18,7 @@ struct Struct_14109dfb0_owner {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14109dfb0_owner) == 0x128, "Struct_14109dfb0_owner layout");
@@ -35,7 +35,7 @@ extern "C" unsigned int sub_14109dfb0(void* node /* src: GUESS (medium) */, Stru
     if (status != 2) {
         Struct_14109dfb0_owner* owner = (Struct_14109dfb0_owner*)(*(void* (**)(void*))(*(char**)node + 0x18))(node);  // src: GUESS (low)
         if (owner) {
-            unsigned int childCount = owner->unk122;  // src: GUESS (medium)
+            unsigned int childCount = owner->childCount;  // src: GUESS (medium)
             if (childCount) {
                 unsigned int child_status;  // src: GUESS (medium)
                 size_t childOffset = 0;  // src: GUESS (high) byte offset into the child pointer array (8 bytes per entry)

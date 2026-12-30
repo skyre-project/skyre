@@ -53,9 +53,9 @@ namespace {
 // Struct_14110b520_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14110b520_rec {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* accumulators;                        // 10  src: GUESS (low)
+    void* schemas;                        // 18  src: GUESS (low)
+    void* rhsArr;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x4];
     unsigned int unk2C;  // 2C
 };
@@ -101,9 +101,9 @@ extern "C" long long sub_14110b520(void** solverCtx /* src: GUESS (medium) */, O
     }
     bool z = jobIn->unk30 == 0;
     Struct_14110b520_rec* rec = (Struct_14110b520_rec*)jobIn->unk40;
-    void* accumulators = rec->unk10;
-    void* schemas = rec->unk18;
-    char* rhsArr = (char*)rec->unk20;
+    void* accumulators = rec->accumulators;
+    void* schemas = rec->schemas;
+    char* rhsArr = (char*)rec->rhsArr;
     Struct_14110b520_obj* obj = (Struct_14110b520_obj*)*solverCtx;
     jobIn->unk34 = obj->unk3D8;
     if (z) {

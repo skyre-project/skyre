@@ -10,9 +10,9 @@ namespace {
 struct Struct_141568f00_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int countA;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int countB;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141568f00_list) == 0x20, "Struct_141568f00_list layout");
@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_141568f00_list) == 0x20, "Struct_141568f00_list layo
 extern "C" float BSLight_ComputeLuminance(BSLight* a1, void* a2, bool a3);  // 141577060
 
 extern "C" bool sub_141568f00(Struct_141568f00_list* list /* src: GUESS (low) */, Opaque_141568f00_context* context /* src: GUESS (low) */, bool raised /* src: GUESS (medium) */) {
-    unsigned int countA = list->unk10;  // src: GUESS (medium)
-    unsigned int countB = list->unk18;  // src: GUESS (medium)
+    unsigned int countA = list->countA;  // src: GUESS (medium)
+    unsigned int countB = list->countB;  // src: GUESS (medium)
     float runningMax = -1000.0f;  // src: GUESS (medium)
     raised = true;
     if (countA < countB)

@@ -23,7 +23,7 @@ namespace {
 // Struct_140594300_objRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140594300_objRef {
     Struct_140594300_objRef_unk00* unk00;  // 00
-    void* unk08;                           // 08
+    void* refCountBlock;                           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594300_objRef) == 0x10, "Struct_140594300_objRef layout");
 }
@@ -55,7 +55,7 @@ extern "C" unsigned char sub_140594300(Opaque_140594300_unusedCtx* unusedCtx /* 
     if (!objRef->unk00->unk18)
         BSPlatform_NotifyUserContentEvent(0x2A, &objRef->unk00->unk38, objRef->unk00->unk24, 1);
     // objRef[1] holds a refcounted block: slot 2 is the strong count, slot 3 the weak count
-    volatile long* refCountBlock = (volatile long*)objRef->unk08;  // src: GUESS (medium)
+    volatile long* refCountBlock = (volatile long*)objRef->refCountBlock;  // src: GUESS (medium)
     if (refCountBlock) {
         if (_InterlockedExchangeAdd(refCountBlock + 2, -1) == 1) {
             (*(void (**)(volatile long*))(*(char**)refCountBlock))(refCountBlock);

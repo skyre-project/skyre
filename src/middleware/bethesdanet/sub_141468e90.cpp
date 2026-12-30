@@ -13,7 +13,7 @@ namespace {
 // Struct_141468e90_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141468e90_p {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short swappedLength;  // 02  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141468e90_p) == 0x4, "Struct_141468e90_p layout");
 }
@@ -50,23 +50,23 @@ extern "C" void sub_141468e90(long long* payloadRef /* src: GUESS (medium) */, u
             if (cls - 1 == 1) {
                 ((char*)p)[1] = 0xFF;
                 unsigned long long swappedLength = ByteSwap64_6e780(n);
-                if ((&p->unk02) == nullptr) {
+                if ((&p->swappedLength) == nullptr) {
                     *_errno() = 0x16;
                     _invalid_parameter_noinfo();
                     off = 10;
                 } else {
                     off = 10;
-                    *(unsigned long long*)&p->unk02 = swappedLength;
+                    *(unsigned long long*)&p->swappedLength = swappedLength;
                 }
             }
         } else {
             ((char*)p)[1] = 0xFE;
             unsigned short unk02 = ((unsigned short (*)(unsigned short))sub_14146e810)(n);
-            if ((&p->unk02) == nullptr) {
+            if ((&p->swappedLength) == nullptr) {
                 *_errno() = 0x16;
                 _invalid_parameter_noinfo();
             } else {
-                p->unk02 = unk02;
+                p->swappedLength = unk02;
             }
             off = 4;
         }

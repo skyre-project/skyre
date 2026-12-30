@@ -12,7 +12,7 @@
 namespace {
 // Struct_140510440_outObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140510440_outObj {
-    void* unk00;  // 00
+    void* created;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140510440_outObj) == 0x8, "Struct_140510440_outObj layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_140510440(Struct_1404271e0* sourceRef /* src: GUESS (low) */
         savedTag = newObj;
         if (newObj)
             created = (BSResourceLoadRequest*)newObj->Construct((Opaque_140510d90_ownerPtr*)settings->node, (NiStream*)streamBuf, settings->cellX, settings->cellY);  // src: GUESS (low)
-        outObj->unk00 = created;
+        outObj->created = created;
         created->flags = 1;
         Struct_140513320* form = (Struct_140513320*)created->unk00;  // src: GUESS (low)
         *(int*)&savedTag = (short)form->unk4A;

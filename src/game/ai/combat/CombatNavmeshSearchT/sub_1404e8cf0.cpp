@@ -27,7 +27,7 @@ namespace {
 // Struct_1404e8cf0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e8cf0_slot {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long prev;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1404e8cf0_slot) == 0x18, "Struct_1404e8cf0_slot layout");
@@ -58,7 +58,7 @@ extern "C" bool sub_1404e8cf0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 base = (long long)table->sentinel;
                 slot->unk00 = *keyPtr;
                 prev = (long long*)(*valuePtr);
-                slot->unk08 = (long long)prev;
+                slot->prev = (long long)prev;
                 slot->unk10 = base;
                 table->free = table->free + -1;
                 return true;
@@ -98,7 +98,7 @@ extern "C" bool sub_1404e8cf0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         for (chain = (long long*)((Struct_1404e8cf0_unk00*)prev)->unk10; chain != (long long*)slot; chain = (long long*)((Struct_1404e8cf0_unk00*)chain)->unk10) {
                             prev = chain;
                         }
-                        base = slot->unk08;
+                        base = slot->prev;
                         *freeEntry = slot->unk00;
                         ((Struct_1404e8cf0_unk00*)freeEntry)->unk08 = base;
                         ((Struct_1404e8cf0_unk00*)freeEntry)->unk10 = slot->unk10;
@@ -106,7 +106,7 @@ extern "C" bool sub_1404e8cf0(clib::BSTScatterTableBody* table /* src: GUESS (me
                         base = (long long)table->sentinel;
                         slot->unk00 = *keyPtr;
                         prev = (long long*)(*valuePtr);
-                        slot->unk08 = (long long)prev;
+                        slot->prev = (long long)prev;
                         slot->unk10 = base;
                     }
                     return true;

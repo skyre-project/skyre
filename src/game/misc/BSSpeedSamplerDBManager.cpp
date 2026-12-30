@@ -69,7 +69,7 @@ namespace {
 // Struct_140bdd870_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd870_rec {
     unsigned char _pad_0[0x8];
-    Struct_140bdd870_rec* unk08;  // 08
+    Struct_140bdd870_rec* pts;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -277,23 +277,23 @@ float BSSpeedSamplerDBManager::QuerySpeedImpl(void** objRef /* src: GUESS (mediu
     if (!BSTHashMap_Lookup_ddec0(&this->speedSampleMap, &q->unk1F0, &h.p) || !bUseSpeedSampler_Animation) return queryValue;
 
     Struct_140bdd870_rec* tab = (Struct_140bdd870_rec*)h.p;  // src: GUESS (medium)
-    unsigned idx = FindInt((char*)tab->unk08, tab->unk18, recKey);  // src: GUESS (medium)
+    unsigned idx = FindInt((char*)tab->pts, tab->unk18, recKey);  // src: GUESS (medium)
     if (idx == 0xFFFFFFFFu || idx >= tab->unk18) return queryValue;
 
-    Struct_140bdd870_rec* rec = &tab->unk08[(unsigned long long)idx];  // src: GUESS (medium)
+    Struct_140bdd870_rec* rec = &tab->pts[(unsigned long long)idx];  // src: GUESS (medium)
     unsigned entryCount = rec->unk18;  // src: GUESS (medium)
-    unsigned entryIndex = FindFloat<0x20, 0>((char*)rec->unk08, entryCount, entKey);  // src: GUESS (medium)
+    unsigned entryIndex = FindFloat<0x20, 0>((char*)rec->pts, entryCount, entKey);  // src: GUESS (medium)
     if (entryIndex == 0xFFFFFFFFu || entryIndex == entryCount) entryIndex = 0;
     if (entryIndex >= entryCount) return queryValue;
 
-    Struct_140bdd870_rec* ent = &rec->unk08[(unsigned long long)entryIndex];  // src: GUESS (medium)
+    Struct_140bdd870_rec* ent = &rec->pts[(unsigned long long)entryIndex];  // src: GUESS (medium)
     unsigned pointCount = ent->unk18;  // src: GUESS (medium)
-    char* pts = (char*)ent->unk08;  // src: GUESS (medium)
+    char* pts = (char*)ent->pts;  // src: GUESS (medium)
     unsigned pointIndex = FindFloat<8, 4>(pts, pointCount, queryValue);  // src: GUESS (medium)
     if (pointIndex == 0xFFFFFFFFu) return queryValue;
     if (pointIndex >= ent->unk18) return queryValue;
 
-    pts = (char*)ent->unk08;
+    pts = (char*)ent->pts;
     float k = ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)pointIndex].unk04;  // src: GUESS (medium)
     float kprev = pointIndex ? ((Struct_140bdd870_pts_el*)pts)[(unsigned long long)(pointIndex - 1)].unk04 : 0.0f;  // src: GUESS (medium)
     float t = 1.0f;  // src: GUESS (medium)

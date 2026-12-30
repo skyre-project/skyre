@@ -28,7 +28,7 @@ namespace {
 struct Struct_140de7590_a {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* functionEntries;                        // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     long long unk20;                    // 20
     long long unk28;                    // 28
@@ -37,7 +37,7 @@ struct Struct_140de7590_a {
     long long unk40;                    // 40
     unsigned char _pad_48[0x10];
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
+    void* heapEntries;                        // 60  src: GUESS (low)
     unsigned char unk68[0x8];           // 68  src: SHAPE (embedded object: address only)
     unsigned char unk70[0x30];          // 70  src: SHAPE (embedded object: address only)
     void* unkA0;                        // A0
@@ -69,19 +69,19 @@ extern "C" void sub_140de7590(void** self) {
     DeleteCriticalSection((LPCRITICAL_SECTION)&a->unk70);
     GHashSetBase_dtor_e7450(&a->unk68);
     {
-        long long* unk60 = (long long*)a->unk60;
+        long long* unk60 = (long long*)a->heapEntries;
         if (unk60) {
             long long offset = 0;
             long long remaining = unk60[1] + 1;
             do {
-                long long* heapEntries = (long long*)a->unk60;
+                long long* heapEntries = (long long*)a->heapEntries;
                 if (((Struct_140de7590_heapEntries*)((char*)heapEntries + offset))->unk10 != -2)
                     *(long long*)((char*)heapEntries + offset + 0x10) = -2;
                 offset += 0x28;
                 --remaining;
             } while (remaining);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->unk60);
-            a->unk60 = 0;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->heapEntries);
+            a->heapEntries = 0;
         }
     }
     GFxAmpViewStats_dtor_e7330(&a->unk58);
@@ -117,19 +117,19 @@ extern "C" void sub_140de7590(void** self) {
     }
     GHashSetBase_Clear_e73c0(&a->unk18);
     {
-        long long* unk10 = (long long*)a->unk10;
+        long long* unk10 = (long long*)a->functionEntries;
         if (unk10) {
             long long entryOffset = 0;
             long long remaining = unk10[1] + 1;
             do {
-                long long* functionEntries = (long long*)a->unk10;
+                long long* functionEntries = (long long*)a->functionEntries;
                 if (((Struct_140de7590_functionEntries*)((char*)functionEntries + entryOffset))->unk10 != -2)
                     *(long long*)((char*)functionEntries + entryOffset + 0x10) = -2;
                 entryOffset += 0x30;
                 --remaining;
             } while (remaining);
-            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->unk10);
-            a->unk10 = 0;
+            GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, a->functionEntries);
+            a->functionEntries = 0;
         }
     }
     return GRefCountImplCore_dtor_f3100(self);

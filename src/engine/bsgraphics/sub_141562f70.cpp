@@ -31,7 +31,7 @@ namespace {
 struct Struct_141562f70_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    int nodeTag;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141562f70_node) == 0x18, "Struct_141562f70_node layout");
@@ -64,7 +64,7 @@ extern "C" unsigned int sub_141562f70(Struct_141562f70_list* list /* src: GUESS 
     if (node) {
         node->unk00 = 0;
         node->unk08 = payload;
-        node->unk10 = nodeTag;
+        node->nodeTag = nodeTag;
     } else {
         node = 0;
     }

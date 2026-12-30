@@ -60,7 +60,7 @@ struct Struct_140d6f530_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6f530_entry) == 0x18, "Struct_140d6f530_entry layout");
 }
@@ -132,7 +132,7 @@ void BSInputDevice::ProcessAnalogButton(unsigned int key /* src: GUESS (high) */
     char* table = (char*)this->deviceButtons.entries;  // src: GUESS (medium) (scatter table of held-time entries)
     if (table) {
         Struct_140d6f530_entry* entry = &((Struct_140d6f530_entry*)table)[(unsigned long long)(hash & (unsigned)((int)this->deviceButtons.capacity - 1))];  // src: GUESS (medium) (bucket entry, 0x18 bytes)
-        if (entry->unk10) {
+        if (entry->next) {
             for (;;) {
                 if (entry->unk00 == key) {
                     Struct_140d6f530_record* record = (Struct_140d6f530_record*)entry->unk08;  // src: GUESS (medium) (per-button record holding the held time)
@@ -148,7 +148,7 @@ void BSInputDevice::ProcessAnalogButton(unsigned int key /* src: GUESS (high) */
                     }
                     break;
                 }
-                entry = (Struct_140d6f530_entry*)entry->unk10;
+                entry = (Struct_140d6f530_entry*)entry->next;
                 if ((char*)entry == (char*)this->deviceButtons.sentinel) break;
             }
         }

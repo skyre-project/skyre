@@ -12,8 +12,8 @@ struct Struct_140234d10_node;
 namespace {
 // Struct_140234d10_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140234d10_node {
-    void* unk00;                        // 00
-    Struct_140234d10_node* unk08;       // 08
+    void* nodeItem;                        // 00  src: GUESS (low)
+    Struct_140234d10_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140234d10_node) == 0x10, "Struct_140234d10_node layout");
 }
@@ -21,9 +21,9 @@ static_assert(sizeof(Struct_140234d10_node) == 0x10, "Struct_140234d10_node layo
 namespace {
 // Struct_140234d10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140234d10_entry {
-    int unk00;  // 00
+    int baseValue;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* form;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140234d10_entry) == 0x10, "Struct_140234d10_entry layout");
 }
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140234d10_entry) == 0x10, "Struct_140234d10_entry la
 namespace {
 // Struct_140234d10_nodeItem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140234d10_nodeItem {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -57,19 +57,19 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
     *outValue = 0;
     for (unsigned idx = 0; idx < entryCount; idx = idx + 1) {  // src: GUESS (medium) (loop index over container entries)
         Struct_140234d10_entry* entry = (Struct_140234d10_entry*)*(char**)(entries + 8 * (unsigned long long)idx);  // src: GUESS (low)
-        form = (TESBoundObject*)entry->unk08;
+        form = (TESBoundObject*)entry->form;
         if (form && form->formType == formType) {
             Struct_140234d10_node* node = (Struct_140234d10_node*)table->unk00;  // src: GUESS (medium)
             TESBoundObject* match = 0;  // src: GUESS (medium)
             while (node) {
-                TESBoundObject* item = (TESBoundObject*)node->unk00;  // src: GUESS (low)
+                TESBoundObject* item = (TESBoundObject*)node->nodeItem;  // src: GUESS (low)
                 if (item && *(char**)item == (char*)form) {
                     match = item;
                     break;
                 }
-                node = node->unk08;
+                node = node->next;
             }
-            int baseValue = entry->unk00;  // src: GUESS (low)
+            int baseValue = entry->baseValue;  // src: GUESS (low)
             *outValue = baseValue;
             if (match)
                 *outValue = baseValue + (int)match->formFlags;
@@ -83,10 +83,10 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
         do {
             if (form)
                 break;
-            Struct_140234d10_nodeItem* nodeItem = (Struct_140234d10_nodeItem*)node2->unk00;  // src: GUESS (low)
+            Struct_140234d10_nodeItem* nodeItem = (Struct_140234d10_nodeItem*)node2->nodeItem;  // src: GUESS (low)
             if (!nodeItem)
                 break;
-            form = (TESBoundObject*)nodeItem->unk00;
+            form = (TESBoundObject*)nodeItem->form;
             if (form && form->formType == formType) {
                 TESObjectREFR* owner = (TESObjectREFR*)table->unk08;  // src: GUESS (medium)
                 InventoryChanges* ownerContainer = (InventoryChanges*)(owner ? owner->GetContainer() : 0);  // src: GUESS (medium)
@@ -98,7 +98,7 @@ extern "C" long long sub_140234d10(Struct_140234d10_table* table /* src: GUESS (
             } else {
                 form = 0;
             }
-            node2 = node2->unk08;
+            node2 = node2->next;
         } while (node2);
     }
     return (long long)form;

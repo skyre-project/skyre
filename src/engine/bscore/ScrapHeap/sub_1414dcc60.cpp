@@ -54,7 +54,7 @@ namespace {
 // Struct_1414dcc60_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dcc60_prev {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dcc60_prev) == 0x10, "Struct_1414dcc60_prev layout");
 }
@@ -147,7 +147,7 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
                             }
                         } else {
                             Struct_1414dcc60_prev* prev = (Struct_1414dcc60_prev*)home;  // src: GUESS (low)
-                            for (Struct_1414dcc60_cur* cur = (Struct_1414dcc60_cur*)prev->unk08; (char*)cur != (char*)bucket; cur = (Struct_1414dcc60_cur*)cur->unk08)
+                            for (Struct_1414dcc60_cur* cur = (Struct_1414dcc60_cur*)prev->freeNode; (char*)cur != (char*)bucket; cur = (Struct_1414dcc60_cur*)cur->unk08)
                                 prev = (Struct_1414dcc60_prev*)cur;
                             if (freeNode) {
                                 *(Ent*)freeNode = *(Ent*)bucket;
@@ -155,7 +155,7 @@ extern "C" void sub_1414dcc60(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            *(unsigned long long*)&prev->unk08 = (unsigned long long)freeNode;
+                            *(unsigned long long*)&prev->freeNode = (unsigned long long)freeNode;
                             *(Ent*)bucket = *(Ent*)entry;
                             bucket->unk08 = (unsigned long long)table->sentinel;
                         }

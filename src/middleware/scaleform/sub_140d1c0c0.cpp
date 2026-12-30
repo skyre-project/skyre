@@ -50,7 +50,7 @@ namespace {
 // Struct_140d1c0c0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1c0c0_v7 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long entryKey;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1c0c0_v7) == 0x10, "Struct_140d1c0c0_v7 layout");
 }
@@ -64,10 +64,10 @@ extern "C" unsigned long long sub_140d1c0c0(long long* table /* src: GUESS (low)
     unsigned long long result = homeSlot;
     Struct_140d1c0c0_v7* entry = (Struct_140d1c0c0_v7*)&((Struct_140d1c0c0_unk10_el*)(&hashTable->unk10))[homeSlot];
     if (entry->unk00 == 0xFFFFFFFFFFFFFFFEULL ||
-        ((unsigned long long)((Struct_140d1c0c0_unk08*)entry->unk08)->unk14 & unk08) != homeSlot)
+        ((unsigned long long)((Struct_140d1c0c0_unk08*)entry->entryKey)->unk14 & unk08) != homeSlot)
         return 0xFFFFFFFFFFFFFFFFULL;
     while (1) {
-        Struct_140d1c0c0_v8* entryKey = (Struct_140d1c0c0_v8*)entry->unk08;
+        Struct_140d1c0c0_v8* entryKey = (Struct_140d1c0c0_v8*)entry->entryKey;
         if (((unsigned long long)entryKey->unk14 & unk08) == homeSlot && (unsigned long long)entryKey == (unsigned long long)keyNode)
             break;
         result = entry->unk00;

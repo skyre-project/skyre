@@ -115,9 +115,9 @@ static_assert(sizeof(Struct_140f5c9f0_found) == 0x30, "Struct_140f5c9f0_found la
 namespace {
 // Struct_140f5c550_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5c550_entry {
-    void* unk00;  // 00
+    void* slotObj;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    char unk10;  // 10
+    char state;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_140f5c550_entry) == 0x18, "Struct_140f5c550_entry layout");
@@ -136,9 +136,9 @@ namespace {
 // Struct_140f5c410_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f5c410_slot {
     void* unk00;                        // 00
-    float unk08;                        // 08
+    float weight;                        // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
-    char unk10;                         // 10
+    char priority;                         // 10  src: GUESS (low)
     unsigned char _pad_11[0x3];
     float unk14;                        // 14
     unsigned int unk18;                 // 18
@@ -444,9 +444,9 @@ char NiBlendInterpolator::AddInterpInfo(void* object__p /* src: GUESS (medium) *
             oldObject->DeleteThis();
     }
     slot->unk14 = value;
-    slot->unk08 = weight;
+    slot->weight = weight;
     slot->unk0C = 0;
-    slot->unk10 = priority;
+    slot->priority = priority;
     slot->unk18 = 0xff7fffff;
     if (priority > (char)this->nextHighPriority) {
         char otherPriority = this->highPriority;  // src: GUESS (low)
@@ -483,10 +483,10 @@ char* NiBlendInterpolator::RemoveInterpInfo(unsigned char slotIndex /* src: GUES
     SKD_FN(140f5c550);
     // Each slot is 0x20 bytes: refcounted object at +0, state byte at +0x10.
     Struct_140f5c550_entry* entry = (Struct_140f5c550_entry*)((Struct_140f5be50_interpArray_el*)this->interpArray)[slotIndex].unk00;  // src: GUESS (medium)
-    NiRefObject* slotObj = (NiRefObject*)entry->unk00;  // src: GUESS (medium)
-    char oldState = entry->unk10;  // src: GUESS (medium)
-    if (entry->unk00) {
-        entry->unk00 = 0;
+    NiRefObject* slotObj = (NiRefObject*)entry->slotObj;  // src: GUESS (medium)
+    char oldState = entry->state;  // src: GUESS (medium)
+    if (entry->slotObj) {
+        entry->slotObj = 0;
         // Drop the slot's reference; destroy the object when it was the last one.
         if (_InterlockedExchangeAdd((volatile long*)&slotObj->_refCount, 0xFFFFFFFF) == 1)
             slotObj->DeleteThis();

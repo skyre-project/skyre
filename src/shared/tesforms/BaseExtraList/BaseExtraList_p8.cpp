@@ -79,7 +79,7 @@ namespace {
 // Struct_1401571c0_tlsCache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401571c0_tlsCache {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int cacheEpoch;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
     unsigned char unk20[0x1];           // 20 only its address is used: extent unknown
@@ -216,7 +216,7 @@ namespace {
 // Struct_1401658a0_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401658a0_holder {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
 };
 static_assert(sizeof(Struct_1401658a0_holder) == 0x18, "Struct_1401658a0_holder layout");
@@ -242,7 +242,7 @@ namespace {
 // Struct_140167860_extra: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140167860_extra {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int capacity;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
     unsigned int unk28;  // 28
 };
@@ -258,10 +258,10 @@ namespace {
 // Struct_140167b80_extraData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140167b80_extraData {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int storageFlag;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x10];          // 18
-    unsigned int unk28;                 // 28
+    unsigned int entryCount;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167b80_extraData) == 0x30, "Struct_140167b80_extraData layout");
@@ -306,11 +306,11 @@ BSExtraData* BaseExtraList::GetComponentByTypeId(int id) {
         Struct_1401571c0_tlsCache* tlsCache = (Struct_1401571c0_tlsCache*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
         if (((char*)this) == (char*)tlsCache->unk18) {
             int cacheEpoch = GlobalStateCounter;  // src: GUESS (medium)
-            if (tlsCache->unk10 != cacheEpoch) {
+            if (tlsCache->cacheEpoch != cacheEpoch) {
                 // global epoch changed: drop the cached entries
                 tlsCache->unk18 = 0;
                 crt_memset(&tlsCache->unk20, 0, 0x5b0);
-                tlsCache->unk10 = cacheEpoch;
+                tlsCache->cacheEpoch = cacheEpoch;
             }
             if (typeId < 0xb6) cached = (BSExtraData*)((void***)((Struct_1401571c0_tlsCache_h*)tlsCache)->unk20)[(long long)id];
         }
@@ -419,11 +419,11 @@ long long BaseExtraList::SetChildNodeFlag04(bool setFlag /* src: GUESS (medium) 
     SKD_FN(1401658a0);
     Struct_1401658a0_holder* holder = (Struct_1401658a0_holder*)this->GetExtraByType(0x36);  // src: GUESS (medium) -- sub-object looked up by id 0x36
     if (holder) {
-        unsigned char flags = holder->unk10;  // src: GUESS (medium) -- flag byte at +0x10
+        unsigned char flags = holder->flags;  // src: GUESS (medium) -- flag byte at +0x10
         if (setFlag)
-            holder->unk10 = flags | 4;
+            holder->flags = flags | 4;
         else
-            holder->unk10 = flags & 0xFB;
+            holder->flags = flags & 0xFB;
     }
     return (long long)holder;
 }
@@ -440,7 +440,7 @@ bool BaseExtraList::TESForm_FindPairFirstBySecond(u64 target /* src: GUESS (medi
             if (index >= extra->unk28) {
                 break;
             }
-            int cap = extra->unk10;  // src: GUESS (low) sign bit selects inline vs heap storage
+            int cap = extra->capacity;  // src: GUESS (low) sign bit selects inline vs heap storage
             Pair* entries = (Pair*)((Struct_140167860_extra_2*)extra)->unk18;  // src: GUESS (medium)
             if (cap >= 0) {
                 entries = *(Pair**)entries;  // heap-allocated array pointer
@@ -467,9 +467,9 @@ void BaseExtraList::BroadcastToLinkedTargets(TESObjectREFR* src /* src: GUESS (l
     SKD_FN(140167b80);
     Struct_140167b80_extraData* extraData = (Struct_140167b80_extraData*)this->GetExtraByType(0x50);  // src: GUESS (medium)
     if (extraData) {
-        unsigned int entryCount = extraData->unk28;  // src: GUESS (high)
+        unsigned int entryCount = extraData->entryCount;  // src: GUESS (high)
         if (entryCount) {
-            int storageFlag = extraData->unk10;  // src: GUESS (low)
+            int storageFlag = extraData->storageFlag;  // src: GUESS (low)
             Entry* base = (Entry*)&extraData->unk18;  // src: GUESS (medium)
             Entry* cur = base;  // src: GUESS (medium)
             if (storageFlag >= 0) {

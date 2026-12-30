@@ -24,7 +24,7 @@ namespace {
 // Struct_140e57540_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e57540_tbl {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e57540_tbl) == 0x10, "Struct_140e57540_tbl layout");
 }
@@ -54,10 +54,10 @@ namespace {
 // Struct_140e57540_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e57540_ent {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long freeSlot;           // 10  src: GUESS (low)
+    unsigned long long homeSlot;           // 18  src: GUESS (low)
     long long unk20;                    // 20
-    long long unk28;                    // 28
+    long long ref;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e57540_ent) == 0x30, "Struct_140e57540_ent layout");
 }
@@ -96,9 +96,9 @@ L6: {
     ++*(unsigned long long*)self->unk00;
     Struct_140e57540_tbl* tbl = (Struct_140e57540_tbl*)self->unk00;
     Struct_140e57540_ent* ent = (Struct_140e57540_ent*)&((Struct_140e5b0c0_unk00_el*)tbl)[homeSlot];
-    unsigned long long unk10 = ent->unk10;
+    unsigned long long unk10 = ent->freeSlot;
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {
-        ent->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        ent->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         ent->unk20 = *(long long*)object->unk00;
         long long* unk08 = (long long*)object->unk08;
         result = *unk08;
@@ -106,27 +106,27 @@ L6: {
             RefCountImpl_AddRef((void*)result);
             result = *unk08;
         }
-        ent->unk28 = result;
+        ent->ref = result;
     } else {
-        unsigned long long mask = tbl->unk08;
+        unsigned long long mask = tbl->mask;
         unsigned long long freeSlot = homeSlot;
         do {
             freeSlot = mask & (freeSlot + 1);
         } while (*(unsigned long long*)((char*)tbl + (freeSlot << 5) + 0x10) != 0xFFFFFFFFFFFFFFFEULL);
-        unsigned long long unk18 = ent->unk18;
+        unsigned long long unk18 = ent->homeSlot;
         Struct_140e57540_dst* dst = (Struct_140e57540_dst*)((char*)tbl + (freeSlot << 5));
         if (unk18 == homeSlot) {
-            GHashsetCachedNodeEntry_GHashNode_GHashNode_NodeHashF_ctor(&dst->unk10, &ent->unk10);
+            GHashsetCachedNodeEntry_GHashNode_GHashNode_NodeHashF_ctor(&dst->unk10, &ent->freeSlot);
             ent->unk20 = *(long long*)object->unk00;
             long long* unk08 = (long long*)object->unk08;
             if (*unk08)
                 RefCountImpl_AddRef((void*)*unk08);
-            long long unk28 = ent->unk28;
+            long long unk28 = ent->ref;
             if (unk28)
                 RefCountImpl_Release((void*)unk28);
             result = *unk08;
-            ent->unk28 = *unk08;
-            ent->unk10 = freeSlot;
+            ent->ref = *unk08;
+            ent->freeSlot = freeSlot;
         } else {
             unsigned long long* previousLink = (unsigned long long*)&((Struct_140e5b0c0_unk00_el*)tbl)[unk18].unk10;
             unsigned long long i = *previousLink;
@@ -135,12 +135,12 @@ L6: {
                 i = *previousLink;
             }
             dst->unk10 = unk10;
-            dst->unk18 = ent->unk18;
+            dst->unk18 = ent->homeSlot;
             dst->unk20 = ent->unk20;
-            long long unk28 = ent->unk28;
+            long long unk28 = ent->ref;
             if (unk28) {
                 RefCountImpl_AddRef((void*)unk28);
-                unk28 = ent->unk28;
+                unk28 = ent->ref;
             }
             dst->unk28 = unk28;
             *previousLink = freeSlot;
@@ -148,15 +148,15 @@ L6: {
             long long* unk08 = (long long*)object->unk08;
             if (*unk08)
                 RefCountImpl_AddRef((void*)*unk08);
-            long long oldRef = ent->unk28;
+            long long oldRef = ent->ref;
             if (oldRef)
                 RefCountImpl_Release((void*)oldRef);
             result = *unk08;
-            ent->unk28 = *unk08;
-            ent->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            ent->ref = *unk08;
+            ent->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    ent->unk18 = homeSlot;
+    ent->homeSlot = homeSlot;
 }
     return result;
 }

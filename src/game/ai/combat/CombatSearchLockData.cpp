@@ -12,7 +12,7 @@ namespace {
 // Struct_1408c9c90_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408c9c90_refObj {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* form;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c9c90_refObj) == 0x48, "Struct_1408c9c90_refObj layout");
 }
@@ -51,7 +51,7 @@ unsigned int CombatSearchLockData::CanTraverse(char** objRef /* src: GUESS (low)
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handle, (char**)&refObj);
     RefGuard guard = {(char*)refObj};  // src: GUESS (low)
     if (refObj) {
-        char* form = refObj->unk40;  // src: GUESS (low)
+        char* form = refObj->form;  // src: GUESS (low)
         if (*(form + 0x1A) == 0x1D && (*(form + 0xB0) & 0x20) == 0)
             lockResult = PathingLockData_CanTraverse_e26d0(this, objRef, param3);
     }

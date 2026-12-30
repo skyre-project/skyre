@@ -23,7 +23,7 @@ struct Struct_1415f2a10_frameWidget {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float progress;                        // 14  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -96,7 +96,7 @@ long long LoadOrder_SSB::UpdateLoadingAnimation(float deltaTime /* src: GUESS (m
     Struct_1415f2a10_frameWidget* frameWidget = (Struct_1415f2a10_frameWidget*)this->unk58;  // src: GUESS (low)
     // default-vtable widgets are patched directly; others get a virtual update call
     if ((char*)frameWidget->unk00 == UI_image3_vftable) {
-        frameWidget->unk14 = progress;
+        frameWidget->progress = progress;
         frameWidget->unk0C = 0;
         frameWidget->unk10 = 0x42a00000u;
         frameWidget->unk18 = 0x430c0000u;

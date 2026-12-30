@@ -5,7 +5,7 @@ namespace {
 // Struct_140156170_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140156170_self {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float clamped;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140156170_self) == 0x18, "Struct_140156170_self layout");
@@ -13,5 +13,5 @@ static_assert(sizeof(Struct_140156170_self) == 0x18, "Struct_140156170_self layo
 extern "C" void sub_140156170(Struct_140156170_self* self /* src: GUESS (medium) */, float value /* src: GUESS (medium) */) {
     float clamped = value < 2.0f ? value : 2.0f;  // src: GUESS (medium)
     clamped = clamped > 0.0f ? clamped : 0.0f;
-    self->unk10 = clamped;
+    self->clamped = clamped;
 }

@@ -87,7 +87,7 @@ namespace {
 // Struct_140b445a0_tlsMiss: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b445a0_tlsMiss {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long miss;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -225,11 +225,11 @@ extern "C" unsigned char* sub_140b445a0(const __m128* verts /* src: GUESS (mediu
             }
         }
         Struct_140b445a0_tlsMiss* tlsMiss = (Struct_140b445a0_tlsMiss*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b445a0_curMiss* curMiss = (Struct_140b445a0_curMiss*)tlsMiss->unk08;
+        Struct_140b445a0_curMiss* curMiss = (Struct_140b445a0_curMiss*)tlsMiss->miss;
         if ((uint64_t)curMiss < tlsMiss->unk18) {
             curMiss->unk00 = str_Et;
             curMiss->unk08 = __rdtsc();
-            tlsMiss->unk08 = (uint64_t)&curMiss->unk10;
+            tlsMiss->miss = (uint64_t)&curMiss->unk10;
         }
         *hitFlag = 0;
         return hitFlag;

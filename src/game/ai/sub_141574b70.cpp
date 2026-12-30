@@ -12,7 +12,7 @@ struct Struct_141574b70_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141574b70_src) == 0x20, "Struct_141574b70_src layout");
@@ -39,7 +39,7 @@ struct AllocFunctor {
 }  // namespace
 
 extern "C" bool sub_141574b70(Struct_141574b70_src* src /* src: GUESS (high) */, DstArray* dst /* src: GUESS (high) */) {
-    unsigned count = src->unk18;  // src: GUESS (medium) element count of source
+    unsigned count = src->count;  // src: GUESS (medium) element count of source
     if (dst->size >= count) {
         unsigned i = 0;  // src: GUESS (medium) destination write index
         if (count) {
@@ -50,7 +50,7 @@ extern "C" bool sub_141574b70(Struct_141574b70_src* src /* src: GUESS (high) */,
                     dst->data[i++] = *p;
                     ++p;
                 } while (p != end);
-                count = src->unk18;
+                count = src->count;
             }
         }
         BSTArray12_Resize(dst, count);
@@ -64,7 +64,7 @@ extern "C" bool sub_141574b70(Struct_141574b70_src* src /* src: GUESS (high) */,
     }
     unsigned size = dst->size;  // src: GUESS (medium) destination size before copy
     unsigned i = 0;  // src: GUESS (medium) destination write index
-    unsigned n = src->unk18;  // src: GUESS (medium) source element count
+    unsigned n = src->count;  // src: GUESS (medium) source element count
     if (n) {
         Elem* p = (Elem*)src->unk08;  // src: GUESS (medium) source element cursor
         Elem* end = p + n;  // src: GUESS (medium) one past last source element

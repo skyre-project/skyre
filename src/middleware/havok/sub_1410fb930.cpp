@@ -8,8 +8,8 @@ namespace {
 // Struct_1410fb930_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb930_self {
     unsigned char _pad_0[0x60];
-    void* unk60;                        // 60
-    int unk68;                          // 68
+    void* planes;                        // 60  src: GUESS (low)
+    int numPlanes;                          // 68  src: GUESS (low)
     unsigned char _pad_6C[0x154];
     int unk1C0;  // 1C0
     unsigned char _pad_1C4[0x4];
@@ -61,7 +61,7 @@ extern "C" bool sub_1410fb930(
     *t0 = 0.0f;
     *t1 = 1.0f;
 
-    int numPlanes = self->unk68;
+    int numPlanes = self->numPlanes;
     if (numPlanes <= 0) {
         return true;
     }
@@ -71,7 +71,7 @@ extern "C" bool sub_1410fb930(
     intptr_t offset = 0;
 
     for (;;) {
-        const __m128* planes = (const __m128*)self->unk60;
+        const __m128* planes = (const __m128*)self->planes;
         __m128 plane = *(const __m128*)((const char*)planes + offset);
         int flags = 0;
 
@@ -137,7 +137,7 @@ extern "C" bool sub_1410fb930(
 
         ++idx;
         offset += 0x10;
-        if (idx >= self->unk68) {
+        if (idx >= self->numPlanes) {
             break;
         }
     }

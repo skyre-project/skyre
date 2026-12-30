@@ -43,7 +43,7 @@ namespace {
 struct Struct_140fd53b0_q {
     unsigned char _pad_0[0x60];
     unsigned char unk60[0x10];          // 60  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    void* ntail;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd53b0_q) == 0x78, "Struct_140fd53b0_q layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_140fd53b0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd53b0_n {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd53b0_n) == 0x20, "Struct_140fd53b0_n layout");
 }
@@ -183,9 +183,9 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                 long long* head = &((Struct_140fd53b0_q_2*)q)->unk68;  // src: GUESS (medium)
                 if (*head) {
                     list = *head;
-                    tail = (long long*)q->unk70;
+                    tail = (long long*)q->ntail;
                     *head = 0;
-                    q->unk70 = head;
+                    q->ntail = head;
                     took = true;
                 }
                 *(volatile int*)q->unk60 = 0;
@@ -201,9 +201,9 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                     _mm_mfence();
                     if (*head) {
                         chunk = *head;
-                        ntail = (long long*)q->unk70;
+                        ntail = (long long*)q->ntail;
                         *head = 0;
-                        q->unk70 = head;
+                        q->ntail = head;
                         more = true;
                     }
                     *(volatile int*)q->unk60 = 0;
@@ -217,8 +217,8 @@ extern "C" unsigned sub_140fd53b0(BSResourceLoaderContext* pool /* src: GUESS (m
                 Struct_140fd53b0_n* n = (Struct_140fd53b0_n*)list;  // src: GUESS (medium) walks the drained chain
                 if (n) {
                     do {
-                        char* next = n->unk18;  // src: GUESS (medium)
-                        n->unk18 = 0;
+                        char* next = n->next;  // src: GUESS (medium)
+                        n->next = 0;
                         BSResource_EntryDB_BSTextureDB_DBTraits_HandleRequest(pool, n);
                         n = (Struct_140fd53b0_n*)next;
                     } while (n);
@@ -233,8 +233,8 @@ done: {
         while (_InterlockedCompareExchange((volatile long*)&q->unk60, 1, 0))
             Sleep(0);
         _mm_mfence();
-        *(char**)q->unk70 = item;
-        q->unk70 = (char*)&((Struct_140fd53b0_item*)item)->unk18[0];
+        *(char**)q->ntail = item;
+        q->ntail = (char*)&((Struct_140fd53b0_item*)item)->unk18[0];
         *(volatile int*)q->unk60 = 0;
         _mm_mfence();
     }

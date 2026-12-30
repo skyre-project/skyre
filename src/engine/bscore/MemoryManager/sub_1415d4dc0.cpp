@@ -22,7 +22,7 @@ namespace {
 // Struct_1415d4dc0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d4dc0_entry {
     unsigned char _pad_0[0x40];
-    int unk40;  // 40
+    int dataSize;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d4dc0_entry) == 0x44, "Struct_1415d4dc0_entry layout");
 }
@@ -35,7 +35,7 @@ struct Struct_1415d4dc0_stream {
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     long long unk18;                    // 18
-    int unk20;                          // 20
+    int dataSize;                          // 20  src: GUESS (low)
     int unk24;                          // 24
     bool unk28;                         // 28
     unsigned char _pad_29[0x7];
@@ -150,7 +150,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
         }
         long long texCopy = (long long)texPtr;  // src: GUESS (medium)
         entry = (Struct_1415d4dc0_entry*)sub_1415d5110(path, &texCopy, width, height);  // src: GUESS (low)
-        entry->unk40 = dataSize;
+        entry->dataSize = dataSize;
 
         texPtr = (RefObj*)texRef;
         if (texPtr) {
@@ -171,7 +171,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
             stream->unk00 = &vtbl_141a9aed0;
             GString_ctor_fc860((void**)&stream->unk10, path);
             stream->unk18 = data;
-            stream->unk20 = dataSize;
+            stream->dataSize = dataSize;
             stream->unk24 = 0;
             stream->unk28 = (path != nullptr && dataSize > 0);
         } else {
@@ -205,7 +205,7 @@ extern "C" long long sub_1415d4dc0(const char* path /* src: GUESS (medium) */,
                 *(unsigned long long*)cursor = val;
                 g_EraseElementShiftTail8_vector += 8;
             }
-            entry->unk40 = dataSize;
+            entry->dataSize = dataSize;
             GRefCountNTSImpl_Release(image);
         }
         if (stream) {

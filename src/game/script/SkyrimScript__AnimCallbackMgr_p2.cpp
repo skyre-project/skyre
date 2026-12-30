@@ -33,8 +33,8 @@ namespace {
 // Struct_1409af230_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409af230_block {
     int unk00;                          // 00
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int entryCount;                 // 04  src: GUESS (low)
+    unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -80,8 +80,8 @@ bool SkyrimScript__AnimCallbackMgr::AddLatent(clib::BSTArray<void>* entries /* s
     if (block) {
         unsigned entryCount = entries->size;  // src: GUESS (medium)
         block->unk00 = 0;
-        block->unk04 = entryCount;
-        block->unk08 = flags;
+        block->entryCount = entryCount;
+        block->flags = flags;
         block->unk10 = owner;
         if (owner) {
             // take a reference on owner, held by the block

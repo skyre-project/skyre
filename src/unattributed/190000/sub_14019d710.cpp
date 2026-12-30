@@ -15,7 +15,7 @@ namespace {
 struct Struct_14019d710_slotLock {
     long unk00;  // 00
     unsigned char _pad_4[0xC];
-    void* unk10;  // 10
+    void* listTail;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019d710_slotLock) == 0x18, "Struct_14019d710_slotLock layout");
 }
@@ -29,9 +29,9 @@ extern "C" void sub_14019d710(char* slotPool /* src: GUESS (low) */, char* item 
             Sleep(0);
         }
         _mm_mfence();
-        Struct_14019d710_listTail* listTail = (Struct_14019d710_listTail*)slotLock->unk10;  // src: GUESS (medium)
+        Struct_14019d710_listTail* listTail = (Struct_14019d710_listTail*)slotLock->listTail;  // src: GUESS (medium)
         listTail->unk00 = item;
-        slotLock->unk10 = item + 0x18;
+        slotLock->listTail = item + 0x18;
         slotLock->unk00 = 0;
         _mm_mfence();
     }

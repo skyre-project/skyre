@@ -21,9 +21,9 @@ namespace {
 struct Struct_140a45250_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int damage;                          // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
+    float multiplier;                        // 14  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140a45250_functor) == 0x20, "Struct_140a45250_functor layout");
@@ -61,10 +61,10 @@ extern "C" bool sub_140a45250(BSScript__Internal__VirtualMachine* self /* src: G
         unsigned value;  // src: GUESS (high)
         unsigned* valuePtr = source->GetHandle(&value);  // src: GUESS (high)
         functor->unk08 = 0;
-        functor->unk0C = damage;
+        functor->damage = damage;
         functor->unk00 = SkyrimScript_DamageObjectFunctor_vftable;
         functor->unk10 = *valuePtr;
-        functor->unk14 = multiplier;
+        functor->multiplier = multiplier;
         functor->unk18 = self;
         if (self)
             _InterlockedIncrement((volatile long*)&self->_refCount);

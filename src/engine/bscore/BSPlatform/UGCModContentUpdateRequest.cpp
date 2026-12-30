@@ -39,7 +39,7 @@ namespace {
 // Struct_14136d690_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136d690_a3 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int localeId;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136d690_a3) == 0xC, "Struct_14136d690_a3 layout");
 }
@@ -66,7 +66,7 @@ static_assert(sizeof(Struct_14136d690_a2) == 0x10, "Struct_14136d690_a2 layout")
 namespace {
 // Struct_14136d690_url: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14136d690_url {
-    void* unk00;  // 00
+    void* urlStr;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -131,7 +131,7 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     Struct_14136d690_a2* handler = (Struct_14136d690_a2*)a4__p;
     SharedPtrGuard guard(((void**)clientPtr));
 
-    unsigned int localeId = update->unk08;
+    unsigned int localeId = update->localeId;
     const char* modId = *(const char**)update;
 
     char urlBuf[0xFD0];
@@ -141,7 +141,7 @@ void* UGCModContentUpdateRequest::Construct_14136d690(void* a2__p, void* a3__p, 
     const char* locStr = bnet_GetLanguageTag_Thunk(localeId);
     bnet_Url_AppendPath(urlBuf, locStr);
 
-    char* urlStr = (char*)url->unk00;
+    char* urlStr = (char*)url->urlStr;
     if ((char*)url->unk10 == urlStr)
         urlStr = (char*)&url->unk20;
 

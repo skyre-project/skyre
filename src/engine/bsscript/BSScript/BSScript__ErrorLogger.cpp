@@ -34,7 +34,7 @@ namespace {
 struct Struct_14149a1f0_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_14149a1f0_n* unk10;  // 10
+    Struct_14149a1f0_n* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a1f0_n) == 0x18, "Struct_14149a1f0_n layout");
 }
@@ -44,7 +44,7 @@ namespace {
 struct Struct_14149a2d0_n {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_14149a2d0_n* unk10;  // 10
+    Struct_14149a2d0_n* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149a2d0_n) == 0x18, "Struct_14149a2d0_n layout");
 }
@@ -150,14 +150,14 @@ unsigned BSScript__ErrorLogger::GetThreadErrorCount() {
     char* buckets = (char*)this->threadErrors.entries;  // src: GUESS (medium) bucket array
     if (buckets) {
         Struct_14149a1f0_n* n = &((Struct_14149a1f0_n*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)];  // src: GUESS (medium) current node
-        bool end = n->unk10 == nullptr;  // src: GUESS (medium) chain end flag
+        bool end = n->next == nullptr;  // src: GUESS (medium) chain end flag
         while (!end) {
             if (n->unk00 == tid) {
                 P p = *(P*)((Struct_14149a1f0_n_2*)n)->unk04;  // src: GUESS (medium) counter pair at node+4
                 r = p.lo;
                 break;
             }
-            n = n->unk10;
+            n = n->next;
             end = (char*)n == (char*)this->threadErrors.sentinel;
         }
     }
@@ -182,13 +182,13 @@ unsigned BSScript__ErrorLogger::GetThreadWarningCount() {
     char* buckets = (char*)this->threadErrors.entries;  // src: GUESS (medium)
     if (buckets) {
         Struct_14149a2d0_n* n = &((Struct_14149a2d0_n*)buckets)[(unsigned long long)(this->threadErrors.capacity - 1 & hash)];  // src: GUESS (medium)
-        bool end = n->unk10 == nullptr;  // src: GUESS (medium)
+        bool end = n->next == nullptr;  // src: GUESS (medium)
         while (!end) {
             if (n->unk00 == tid) {
                 v.q = *(unsigned long long*)((Struct_14149a1f0_n_2*)n)->unk04;
                 break;
             }
-            n = n->unk10;
+            n = n->next;
             end = (char*)n == (char*)this->threadErrors.sentinel;
         }
     }

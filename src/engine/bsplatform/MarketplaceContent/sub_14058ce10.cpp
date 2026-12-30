@@ -10,7 +10,7 @@ namespace {
 // Struct_14058ce10_d: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14058ce10_d {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* name;  // 80  src: GUESS (low)
     unsigned char _pad_88[0xE8];
 };
 static_assert(sizeof(Struct_14058ce10_d) == 0x170, "Struct_14058ce10_d layout");
@@ -27,9 +27,9 @@ namespace {
 struct Struct_14058ce10_node {
     unsigned char _pad_0[0x8];
     Struct_14058ce10_it* unk08;         // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
-    Struct_14058ce10_reg* unk40;  // 40
+    Struct_14058ce10_reg* reg;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058ce10_node) == 0x48, "Struct_14058ce10_node layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_14058ce10_reg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14058ce10_reg {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* name;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058ce10_reg) == 0x28, "Struct_14058ce10_reg layout");
 }
@@ -52,8 +52,8 @@ static_assert(sizeof(Struct_14058ce10_reg) == 0x28, "Struct_14058ce10_reg layout
 namespace {
 // Struct_14058ce10_records: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058ce10_records {
-    Struct_14058ce10_d* unk00;          // 00
-    long long unk08;                    // 08
+    Struct_14058ce10_d* recIt;          // 00  src: GUESS (low)
+    long long recEnd;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_14058ce10_records) == 0x18, "Struct_14058ce10_records layout");
@@ -71,7 +71,7 @@ static_assert(sizeof(Struct_14058ce10_it_unk00) == 0x20, "Struct_14058ce10_it_un
 namespace {
 // Struct_14058ce10_it: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14058ce10_it {
-    Struct_14058ce10_it_unk00* unk00;   // 00
+    Struct_14058ce10_it_unk00* nextLeft;   // 00  src: GUESS (low)
     void* unk08;                        // 08
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
@@ -124,10 +124,10 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
     do {
         {
             Rec rec;
-            Struct_14058ce10_reg* reg = node->unk40;  // src: GUESS (medium)
+            Struct_14058ce10_reg* reg = node->reg;  // src: GUESS (medium)
             const char* name = str_Empty_19;  // src: GUESS (medium)
-            if (reg->unk20)
-                name = (const char*)reg->unk20;
+            if (reg->name)
+                name = (const char*)reg->name;
             struct {
                 BSStr a;
                 unsigned b;
@@ -141,14 +141,14 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
             MarketplaceContent_ctor_bde20(rec.d, (long long*)&nameStr, arg3, arg4);
             if (MarketplaceContent_RefreshFromLookup(rec.d) && rec.d[0xD5]) {
                 dupFound = 0;
-                recIt = records->unk00;
-                recEnd = (char*)records->unk08;
+                recIt = records->recIt;
+                recEnd = (char*)records->recEnd;
                 if ((char*)recIt != recEnd) {
-                    prevName = ((Struct_14058ce10_d*)rec.d)->unk80;
+                    prevName = ((Struct_14058ce10_d*)rec.d)->name;
                     do {
                         curName = str_Empty_19;
-                        if (recIt->unk80)
-                            curName = recIt->unk80;
+                        if (recIt->name)
+                            curName = recIt->name;
                         cmpName = str_Empty_19;
                         if (prevName)
                             cmpName = prevName;
@@ -157,12 +157,12 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
                                 dupFound = 1;
                         } else {
                             cmpRes = _stricmp(cmpName, curName);
-                            prevName = ((Struct_14058ce10_d*)rec.d)->unk80;
+                            prevName = ((Struct_14058ce10_d*)rec.d)->name;
                             if (!cmpRes)
                                 dupFound = 1;
                         }
                         ++recIt;
-                        recEnd = (char*)records->unk08;
+                        recEnd = (char*)records->recEnd;
                     } while ((char*)recIt != recEnd);
                 }
                 if (!dupFound) {
@@ -170,12 +170,12 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
                         vector_Emplace_reallocate_1de30(records, (MarketplaceContent*)recEnd, (MarketplaceContent*)rec.d);
                     } else {
                         MarketplaceContent_ctor((MarketplaceContent*)recEnd, rec.d);
-                        records->unk08 += 0x170;
+                        records->recEnd += 0x170;
                     }
                 }
             }
         }
-        it = (Struct_14058ce10_it*)node->unk10;
+        it = (Struct_14058ce10_it*)node->next;
         if (it->unk19) {
             for (it = node->unk08; !it->unk19; it = (Struct_14058ce10_it*)it->unk08) {
                 if ((char*)node != (char*)it->unk10)
@@ -184,13 +184,13 @@ extern "C" long long sub_14058ce10(Struct_14058ce10_records* records /* src: GUE
             }
             node = (Struct_14058ce10_node*)it;
         } else {
-            node = (Struct_14058ce10_node*)node->unk10;
-            nextLeft = (char*)it->unk00;
-            if (!*(char*)&it->unk00->unk19) {
+            node = (Struct_14058ce10_node*)node->next;
+            nextLeft = (char*)it->nextLeft;
+            if (!*(char*)&it->nextLeft->unk19) {
                 do {
                     node = (Struct_14058ce10_node*)nextLeft;
                     it = (Struct_14058ce10_it*)*(char**)nextLeft;
-                    nextLeft = (char*)it->unk00;
+                    nextLeft = (char*)it->nextLeft;
                 } while (!it->unk19);
             }
         }

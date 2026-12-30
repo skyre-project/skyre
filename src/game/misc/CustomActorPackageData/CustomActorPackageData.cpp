@@ -45,7 +45,7 @@ struct Struct_1407b89e0_mgr {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x1800];
-    unsigned long long unk1820;  // 1820
+    unsigned long long table;  // 1820  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b89e0_mgr) == 0x1828, "Struct_1407b89e0_mgr layout");
 }
@@ -175,7 +175,7 @@ void CustomActorPackageData::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: GUES
     unsigned slot;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&slot, g.v);
     unsigned long long result = 0;  // src: GUESS (medium)
-    unsigned long long tbl = mgr->unk1820;  // src: GUESS (medium)
+    unsigned long long tbl = mgr->table;  // src: GUESS (medium)
     Node* node;  // src: GUESS (medium)
     if (tbl) {
         unsigned idx = (mgr->unk0C - 1) & slot;  // src: GUESS (medium)

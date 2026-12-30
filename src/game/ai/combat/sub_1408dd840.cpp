@@ -36,9 +36,9 @@ static_assert(sizeof(Struct_1408dd840_oldRefA) == 0xC, "Struct_1408dd840_oldRefA
 namespace {
 // Struct_1408dd840_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408dd840_self {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* refA;                        // 00  src: GUESS (medium)
+    void* refB;                        // 08  src: GUESS (medium)
+    void* refC;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408dd840_self) == 0x18, "Struct_1408dd840_self layout");
 }
@@ -54,11 +54,11 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
 
     // First field: refcount at +0 of the pointee, released via sub_14071c030 when it hits zero.
     volatile long* srcRefA = (volatile long*)srcObj->unk00;  // src: GUESS (medium)
-    volatile Struct_1408dd840_oldRefA* oldRefA = (Struct_1408dd840_oldRefA*)self->unk00;  // src: GUESS (medium)
+    volatile Struct_1408dd840_oldRefA* oldRefA = (Struct_1408dd840_oldRefA*)self->refA;  // src: GUESS (medium)
     if (srcRefA != &oldRefA->unk00) {
         if (srcRefA)
             _InterlockedIncrement(srcRefA);
-        *(volatile long**)&self->unk00 = srcRefA;
+        *(volatile long**)&self->refA = srcRefA;
         if (oldRefA && _InterlockedExchangeAdd(&oldRefA->unk00, -1) == 1) {
             ReleaseRefCountedArrayElements((int*)&oldRefA->unk08);
             operator_delete_sized((void*)oldRefA, 0x30);
@@ -67,22 +67,22 @@ extern "C" void* sub_1408dd840(Struct_1408dd840_self* dst /* src: GUESS (medium)
 
     // Second field: refcount at +8 of the pointee, released via vtable slot 0.
     Struct_1408dd840_srcRefB* srcRefB = (Struct_1408dd840_srcRefB*)srcObj->unk08;  // src: GUESS (medium)
-    Struct_1408dd840_oldRefB* oldRefB = (Struct_1408dd840_oldRefB*)self->unk08;  // src: GUESS (medium)
+    Struct_1408dd840_oldRefB* oldRefB = (Struct_1408dd840_oldRefB*)self->refB;  // src: GUESS (medium)
     if ((char*)srcRefB != (char*)oldRefB) {
         if (srcRefB)
             _InterlockedIncrement((volatile long*)&srcRefB->unk08);
-        self->unk08 = srcRefB;
+        self->refB = srcRefB;
         if (oldRefB && _InterlockedExchangeAdd((volatile long*)&oldRefB->unk08, -1) == 1)
             ((PolymorphicObject*)oldRefB)->DeletingDtor(1);
     }
 
     // Third field: refcount at +0 of the pointee, released via sub_1411d7300.
     volatile long* srcRefC = (volatile long*)srcObj->unk10;  // src: GUESS (medium)
-    volatile long* oldRefC = (volatile long*)self->unk10;  // src: GUESS (medium)
+    volatile long* oldRefC = (volatile long*)self->refC;  // src: GUESS (medium)
     if (srcRefC != oldRefC) {
         if (srcRefC)
             _InterlockedIncrement(srcRefC);
-        *(volatile long**)&self->unk10 = srcRefC;
+        *(volatile long**)&self->refC = srcRefC;
         if (oldRefC && _InterlockedExchangeAdd(oldRefC, -1) == 1) {
             BSPathingSolution_dtor((MovementControllerAI*)oldRefC);
             operator_delete_sized((void*)oldRefC, 0xb0);

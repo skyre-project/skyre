@@ -11,7 +11,7 @@ namespace {
 // Struct_1402163f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402163f0_cur {
     unsigned char _pad_0[0x8];
-    Struct_1402163f0_cur* unk08;  // 08
+    Struct_1402163f0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402163f0_cur) == 0x10, "Struct_1402163f0_cur layout");
 }
@@ -28,7 +28,7 @@ extern "C" BSDismemberSkinInstance* sub_1402163f0(void* base /* src: GUESS (medi
             found = true;
             break;
         }
-        cur = cur->unk08;  // walk the +8 link
+        cur = cur->next;  // walk the +8 link
     }
     BSDismemberSkinInstance* result = nullptr;  // src: GUESS (low)
     if (found) result = o;

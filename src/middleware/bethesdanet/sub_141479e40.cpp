@@ -11,12 +11,12 @@ struct Struct_141479e40_self {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x28];
-    void* unk48;                        // 48
+    void* buffer;                        // 48  src: GUESS (low)
     void* unk50;                        // 50
     void* unk58;                        // 58
     unsigned char _pad_60[0x90];
     unsigned char unkF0[0x8];           // F0  src: SHAPE (embedded object: address only)
-    void* unkF8;                        // F8
+    void* callbackOwner;                        // F8  src: GUESS (low)
     void* unk100;                       // 100
     unsigned char unk108[0x8];          // 108  src: SHAPE (embedded object: address only)
 };
@@ -40,14 +40,14 @@ extern "C" char* sub_141479e40(Struct_141479e40_self* self, char flags) {
     if (function)
         function(self->unk100);
     self->unk100 = nullptr;
-    void* callbackOwner = self->unkF8;
+    void* callbackOwner = self->callbackOwner;
     if (callbackOwner)
         (*(void (**)(void*))(&self->unkF0))(callbackOwner);
-    void* buffer = self->unk48;
+    void* buffer = self->buffer;
     if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-        self->unk48 = nullptr;
+        self->buffer = nullptr;
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }

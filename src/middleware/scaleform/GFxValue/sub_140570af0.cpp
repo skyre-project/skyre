@@ -48,7 +48,7 @@ namespace {
 // Struct_140570af0_ptr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140570af0_ptr {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long dataSize;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140570af0_ptr) == 0x10, "Struct_140570af0_ptr layout");
 }
@@ -167,7 +167,7 @@ extern "C" void sub_140570af0(Struct_140570af0_a1* menu /* src: GUESS (medium) *
         sp.ptr = ptr;
         sp.rep = rep;
 
-        unsigned int dataSize = ptr->unk08;
+        unsigned int dataSize = ptr->dataSize;
         unsigned char ok = (**(unsigned char (***)(char*))ptr)((char*)ptr);
         if (ok && dataSize) {
             FuncBuf fn;

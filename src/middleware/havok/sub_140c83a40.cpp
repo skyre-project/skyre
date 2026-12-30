@@ -11,7 +11,7 @@ struct Struct_140c83a40_v7 {
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* listener;                        // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x2];
     unsigned char unk1C[0x4];  // 1C  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ extern "C" void* sub_140c83a40(void** owner /* src: GUESS (medium) */, __int64 a
     newAgent->unk0A = 1;
     newAgent->unk18 = 0xFFFF;
     newAgent->unk00 = hkpSphereTriangleAgent_vftable;
-    newAgent->unk10 = listener;
+    newAgent->listener = listener;
     hkpCollideTriangleUtil_setupClosestPointTriangleCache(*(char**)owner + 0x30, &newAgent->unk1C);
     newAgent->unk00 = hkpSymmetricAgentLinearCast_hkpSphereTriangleAgent_vftable;
     return newAgent;

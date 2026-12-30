@@ -14,7 +14,7 @@ namespace {
 // Struct_140bd72c0_m: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bd72c0_m {
     unsigned char _pad_0[0x30];
-    unsigned int unk30;  // 30
+    unsigned int reloadedSize;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd72c0_m) == 0x34, "Struct_140bd72c0_m layout");
 }
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_140bd72c0_Value) == 0x28, "Struct_140bd72c0_Value la
 namespace {
 // Struct_140bd72c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd72c0_a1 {
-    void* unk00;                        // 00
+    void* outputBuffer;                        // 00  src: GUESS (low)
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
 };
@@ -83,7 +83,7 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
                 reloadedSize = s->bones.size;
             } else {
                 Struct_140bd72c0_m* m = (Struct_140bd72c0_m*)*(char**)(unsigned long long)0x40;
-                reloadedSize = m->unk30;
+                reloadedSize = m->reloadedSize;
             }
         } else {
             size = 0;
@@ -113,7 +113,7 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
         int outputComputeSize = hkbGeneratorOutput_ComputeSize(0x15, current);
 
         if (outputBuf) {
-            self->unk00 = outputBuf;
+            self->outputBuffer = outputBuf;
             self->unk08 = 1;
         } else {
             self->unk08 = 0;
@@ -121,7 +121,7 @@ extern "C" char* sub_140bd72c0(Struct_140bd72c0_a1* self, hkbCharacter* characte
                 ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
             void* h = MemoryManager_GetThreadScrapHeap_dd7e0(MemoryManager_Instance_cbuffer, 0);
             outputBuf = (char*)ScrapHeap_Allocate((char*)h, 0x10LL * (outputComputeSize >> 4), 0x10);
-            self->unk00 = outputBuf;
+            self->outputBuffer = outputBuf;
         }
 
         hkbGeneratorOutput_BuildHeader(outputComputeSize, 0x15, current, (unsigned*)outputBuf);

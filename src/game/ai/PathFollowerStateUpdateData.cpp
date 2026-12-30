@@ -42,8 +42,8 @@ struct Struct_1412455b0_record {
     void* movementState;                // 28  // src: FO4_PDB (confidence: medium) (PathFollowerStateUpdateData::rMovementState)
     void* unk30;                        // 30
     void* unk38;                        // 38
-    float unk40;                        // 40
-    float unk44;                        // 44
+    float valueA;                        // 40  src: GUESS (low)
+    float valueB;                        // 44  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412455b0_record) == 0x48, "Struct_1412455b0_record layout");
 }
@@ -67,8 +67,8 @@ void* PathFollowerStateUpdateData::Construct_1412455b0(void* refObj__p, volatile
     record->movementState = owner;
     record->unk30 = extra30;
     record->unk38 = extra38;
-    record->unk40 = valueA;
-    record->unk44 = valueB;
+    record->valueA = valueA;
+    record->valueB = valueB;
     ((IMovementState*)owner)->DoGetLocation((clib::NiPoint3*)record);
     ActorState* target = (ActorState*)record->movementState;  // src: GUESS (medium) stored owner, re-read before vcall [retyped target -> ActorState: GUESS (confidence: medium), read off the code]
     target->DoGetEulerAngles((clib::NiPoint3*)((Struct_1412455b0_record_2*)record)->unk0C);

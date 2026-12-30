@@ -41,8 +41,8 @@ namespace {
 // Struct_14038db70_args: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14038db70_args {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* objB;                        // 08  src: GUESS (low)
+    void* outFloat;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038db70_args) == 0x18, "Struct_14038db70_args layout");
 }
@@ -156,8 +156,8 @@ extern "C" void sub_14038db70(RefObj* ownerRef /* src: GUESS (low) */, int phase
     }
 
     BSTArrayBase* arr = (BSTArrayBase*)args->unk00;  // src: GUESS (medium)
-    RefObj* objB = (RefObj*)args->unk08;  // src: GUESS (medium)
-    float* outFloat = (float*)args->unk10;  // src: GUESS (medium)
+    RefObj* objB = (RefObj*)args->objB;  // src: GUESS (medium)
+    float* outFloat = (float*)args->outFloat;  // src: GUESS (medium)
 
     if (!arr || !item) return;
 

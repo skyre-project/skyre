@@ -39,7 +39,7 @@ namespace {
 struct Struct_1414c37e0_records {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414c37e0_records) == 0x18, "Struct_1414c37e0_records layout");
@@ -50,7 +50,7 @@ extern "C" int BSStorage_PrepareStreamBuffer(void* s, unsigned long long n);  //
 extern "C" bool BSScript_Internal_IFuncCallQuery_WriteQuery(BSScript__Internal__IFuncCallQuery* a, void* b, void* c);  // 1414dd8f0
 
 extern "C" int sub_1414c37e0(Struct_1414c37e0_records* records /* src: GUESS (low) */, Struct_1414c37e0* stream /* src: GUESS (low) */) {
-    unsigned count = records->unk10;  // src: GUESS (medium) record count
+    unsigned count = records->count;  // src: GUESS (medium) record count
     if (!count) return 1;
     Struct_1414c37e0_data* data = (Struct_1414c37e0_data*)records->unk00;  // src: GUESS (medium) record array base
     char* end = (char*)((Struct_1414c37e0_data_el*)data)[count].unk00;  // src: GUESS (medium) one past last record

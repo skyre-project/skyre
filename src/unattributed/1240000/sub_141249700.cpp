@@ -24,7 +24,7 @@ namespace {
 struct Struct_141249700_ctx {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* basePtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x298];
     unsigned int unk2A8;  // 2A8
     unsigned char _pad_2AC[0x4];
@@ -236,9 +236,9 @@ extern "C" bool sub_141249700(const float* pos /* src: GUESS (medium) */, float 
                         0xA8u);
                 }
                 if (newIdx != 0xFFFFFFFFu) {
-                    char* basePtr = (char*)&ctx->unk08;
+                    char* basePtr = (char*)&ctx->basePtr;
                     if ((int)ctx->unk00 >= 0) {
-                        basePtr = (char*)ctx->unk08;
+                        basePtr = (char*)ctx->basePtr;
                     }
                     ObstacleItem* item = &((ObstacleItem*)basePtr)[(u64)newIdx];
                     new (item) ObstacleItem();

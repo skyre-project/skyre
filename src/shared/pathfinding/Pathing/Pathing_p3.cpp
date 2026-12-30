@@ -126,7 +126,7 @@ namespace {
 // Struct_1404db240_puVar9: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404db240_puVar9 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* recentRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404db240_puVar9) == 0x10, "Struct_1404db240_puVar9 layout");
 }
@@ -194,9 +194,9 @@ static_assert(sizeof(Struct_1404d7d70_slot) == 0x8, "Struct_1404d7d70_slot layou
 namespace {
 // Struct_1404db240_puVar15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404db240_puVar15 {
-    unsigned int unk00;  // 00
+    unsigned int entryTime;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    Struct_1404db240_lVar12* unk08;  // 08
+    Struct_1404db240_lVar12* recentRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404db240_puVar15) == 0x10, "Struct_1404db240_puVar15 layout");
 }
@@ -230,8 +230,8 @@ extern "C" TESObjectCELL* PathingCell_GetCell(void* p);  // 1404e0340
 namespace {
 // Struct_1404d7ec0_last: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d7ec0_last {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* mesh;                        // 00  src: GUESS (low)
+    unsigned short tri;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404d7ec0_last) == 0x10, "Struct_1404d7ec0_last layout");
@@ -240,7 +240,7 @@ namespace {
 // Struct_1404d7ec0_mesh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404d7ec0_mesh {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     Struct_1404d7ec0_unk28_el* unk28;  // 28
 };
@@ -919,11 +919,11 @@ unsigned char Pathing::FindClosePointViaNavMesh(PathingQueryObject** managerHand
                     }
                 } else {
                     Struct_1404d7ec0_last* last = (Struct_1404d7ec0_last*)(visited.data + ((unsigned long long)(visited.size - 1) << 5));  // src: GUESS (medium) (last visited entry)
-                    Struct_1404d7ec0_mesh* mesh = (Struct_1404d7ec0_mesh*)last->unk00;  // src: GUESS (medium) (navmesh of last triangle)
-                    unsigned long long tri = last->unk08;  // src: GUESS (medium) (triangle index)
+                    Struct_1404d7ec0_mesh* mesh = (Struct_1404d7ec0_mesh*)last->mesh;  // src: GUESS (medium) (navmesh of last triangle)
+                    unsigned long long tri = last->tri;  // src: GUESS (medium) (triangle index)
                     float tv[9];  // src: GUESS (medium) (three triangle vertices)
                     unsigned short* idx = (unsigned short*)(mesh->unk28)[tri].unk00;  // src: GUESS (medium) (triangle vertex indices)
-                    const float* verts = (const float*)mesh->unk10;  // src: GUESS (medium) (vertex array)
+                    const float* verts = (const float*)mesh->verts;  // src: GUESS (medium) (vertex array)
                     for (int v = 0; v < 3; ++v) {
                         const float* p = verts + 3ULL * idx[v];
                         tv[3 * v] = p[0];
@@ -1459,12 +1459,12 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
         do {
             if ((int)foundRecentIdx != -1) break;
             Struct_1404db240_puVar15* recentElem = (Struct_1404db240_puVar15*)&((Struct_1404db240_plVar1_el*)(*recentArray))[i];
-            Struct_1404db240_lVar12* recentRef = recentElem->unk08;
+            Struct_1404db240_lVar12* recentRef = recentElem->recentRef;
             if (recentRef->unk10 == arCellInfo[0] && recentRef->unk14 == arCellInfo[1]) {
                 foundRecentIdx = i;
                 uVar16 = 0xffffffff;
             } else {
-                unsigned entryTime = recentElem->unk00;
+                unsigned entryTime = recentElem->entryTime;
                 if (entryTime < oldestTime) {
                     uVar16 = i;
                     oldestTime = entryTime;
@@ -1497,7 +1497,7 @@ bool Pathing::GetPathingCell(int* arCellInfo /* name src: FO4_PDB */, long long*
                 IncR((void**)newRecentRef);
                 Struct_1404db240_puVar9* recentSlot = (Struct_1404db240_puVar9*)&((Struct_1404db240_plVar1_el*)(*recentArray))[(unsigned long long)oldestTime];
                 ((unsigned*)recentSlot)[0] = timeStamp;
-                recentSlot->unk08 = newRecentRef;
+                recentSlot->recentRef = newRecentRef;
                 if (newRecentRef != 0) {
                     IncR((void**)newRecentRef);
                     int old = newRecentRef->unk08;

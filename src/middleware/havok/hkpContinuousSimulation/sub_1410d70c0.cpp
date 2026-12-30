@@ -93,7 +93,7 @@ namespace {
 // Struct_1410d70c0_v15: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d70c0_v15 {
     unsigned char _pad_0[0x130];
-    Struct_1410d70c0_v16* unk130;  // 130
+    Struct_1410d70c0_v16* eventIsland;  // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
     unsigned char unk160;  // 160
     unsigned char _pad_161[0x7];
@@ -105,7 +105,7 @@ namespace {
 // Struct_1410d70c0_v23: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d70c0_v23 {
     unsigned char _pad_0[0x130];
-    long long unk130;  // 130
+    long long simulationIsland;  // 130  src: GUESS (low)
     unsigned char _pad_138[0x28];
     unsigned char unk160;  // 160
     unsigned char _pad_161[0x7];
@@ -174,7 +174,7 @@ namespace {
 // Struct_1410d70c0_tls1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d70c0_tls1 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long profileOpen;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -185,7 +185,7 @@ namespace {
 // Struct_1410d70c0_tls2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d70c0_tls2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long profilePending;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -196,7 +196,7 @@ namespace {
 // Struct_1410d70c0_tls3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d70c0_tls3 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long profileCollide;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -480,12 +480,12 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     hkpConstraintSolverSetup_internalInitializeConstraintSolverResources((__int64)&ts, (__int64)&sinfo, (__int64)&sp, cfg.v18, cfg.v20, (const void*)v28_ptr->unk00, (float*)v28_ptr->unk08, solverBuf);
 
     Struct_1410d70c0_tls1* tls1 = (Struct_1410d70c0_tls1*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p1* profileOpen = (Struct_1410d70c0_p1*)tls1->unk08;
+    Struct_1410d70c0_p1* profileOpen = (Struct_1410d70c0_p1*)tls1->profileOpen;
     if ((uint64_t)profileOpen < tls1->unk18) {
         profileOpen->unk00 = str_LtTOI;
         profileOpen->unk10 = str_StSolveToi;
         profileOpen->unk08 = __rdtsc();
-        tls1->unk08 = (uint64_t)&profileOpen->unk18;
+        tls1->profileOpen = (uint64_t)&profileOpen->unk18;
     }
 
     Struct_1410d70c0_v15* unk10 = (Struct_1410d70c0_v15*)event->unk10;
@@ -493,7 +493,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     if (unk10->unk160 == 5)
         eventIsland = (Struct_1410d70c0_v16*)*(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
     else
-        eventIsland = unk10->unk130;
+        eventIsland = unk10->eventIsland;
 
     uint32_t unk68 = eventIsland->unk68;
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -518,7 +518,7 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
     if (movingBody->unk160 == 5)
         simulationIsland = *(__int64*)&((Struct_1410d70c0_unk18_b*)event->unk18)->unk130;
     else
-        simulationIsland = movingBody->unk130;
+        simulationIsland = movingBody->simulationIsland;
 
     __int64 cbObj = (long long)event->unk20;
     (*(void(__fastcall**)(__int64, __int64, __int64))(*(__int64*)cbObj + 0x40))(cbObj, simulationIsland, (__int64)event + 0x28);
@@ -573,19 +573,19 @@ extern "C" uint64_t* sub_1410d70c0(Struct_1410d70c0_a1* self, hkpWorld* world, S
         v6_after, (__int64)event, (__int64)toiEvents, &cfg);
 
     Struct_1410d70c0_tls2* tls2 = (Struct_1410d70c0_tls2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p2* profilePending = (Struct_1410d70c0_p2*)tls2->unk08;
+    Struct_1410d70c0_p2* profilePending = (Struct_1410d70c0_p2*)tls2->profilePending;
     if ((uint64_t)profilePending < tls2->unk18) {
         profilePending->unk00 = str_StPendingOperations;
         profilePending->unk08 = __rdtsc();
-        tls2->unk08 = (uint64_t)&profilePending->unk10;
+        tls2->profilePending = (uint64_t)&profilePending->unk10;
     }
 
     Struct_1410d70c0_tls3* tls3 = (Struct_1410d70c0_tls3*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d70c0_p3* profileCollide = (Struct_1410d70c0_p3*)tls3->unk08;
+    Struct_1410d70c0_p3* profileCollide = (Struct_1410d70c0_p3*)tls3->profileCollide;
     if ((uint64_t)profileCollide < tls3->unk18) {
         profileCollide->unk00 = str_StCollide;
         profileCollide->unk08 = __rdtsc();
-        tls3->unk08 = (uint64_t)&profileCollide->unk10;
+        tls3->profileCollide = (uint64_t)&profileCollide->unk10;
     }
 
     uint32_t numEntities = arr.size;

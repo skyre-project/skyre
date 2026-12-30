@@ -33,7 +33,7 @@ namespace {
 struct Struct_14116e580_freeNode {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116e580_freeNode) == 0x18, "Struct_14116e580_freeNode layout");
 }
@@ -86,7 +86,7 @@ extern "C" int sub_14116e580(clib::BSTScatterTableBody* self /* src: GUESS (medi
             cursor = mask & (cursor - 1);
             self->good = cursor;
             candidate = (Struct_14116e580_freeNode*)&((Struct_Holder_cap_el*)nodes)[cursor];
-            if (candidate->unk10)
+            if (candidate->next)
                 candidate = freeNode;
             freeNode = candidate;
         } while (!candidate);
@@ -97,13 +97,13 @@ extern "C" int sub_14116e580(clib::BSTScatterTableBody* self /* src: GUESS (medi
             unsigned long long savedNext = bucket->unk10;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeNode, key);
             freeNode->unk08 = *value;
-            freeNode->unk10 = savedNext;
+            freeNode->next = savedNext;
             bucket->unk10 = (unsigned long long)freeNode;
         } else {
             for (unsigned long long* prev = (unsigned long long*)((Struct_14116e580_chainHead*)chainHead)->unk10; prev != (unsigned long long*)bucket; prev = (unsigned long long*)((Struct_14116e580_prev*)prev)->unk10)  // src: GUESS (medium)
                 chainHead = prev;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
-            freeNode->unk10 = bucket->unk10;
+            freeNode->next = bucket->unk10;
             ((Struct_14116e580_chainHead*)chainHead)->unk10 = (unsigned long long)freeNode;
             unsigned long long savedNext2 = (unsigned long long)self->sentinel;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(bucket, key);

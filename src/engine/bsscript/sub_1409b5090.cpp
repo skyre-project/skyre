@@ -43,7 +43,7 @@ struct Struct_1409b5090_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b5090_node) == 0x18, "Struct_1409b5090_node layout");
 }
@@ -88,7 +88,7 @@ extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) *
     if (table) {
         unsigned idx = key & (self->unkB4 - 1);  // src: GUESS (medium)
         Struct_1409b5090_node* node = &((Struct_1409b5090_node*)table)[(unsigned long long)idx];  // src: GUESS (medium)
-        for (bool isNull = node->unk10 == nullptr; !isNull; isNull = (char*)node == (char*)self->unkC0) {  // src: GUESS (low)
+        for (bool isNull = node->next == nullptr; !isNull; isNull = (char*)node == (char*)self->unkC0) {  // src: GUESS (low)
             if (node->unk00 == formId) {
                 volatile long* rc = (volatile long*)node->unk08;  // src: GUESS (medium)
                 if (rc) {
@@ -104,7 +104,7 @@ extern "C" __int64 sub_1409b5090(Struct_1409b4dd0* self /* src: GUESS (medium) *
                 }
                 break;
             }
-            node = (Struct_1409b5090_node*)node->unk10;
+            node = (Struct_1409b5090_node*)node->next;
         }
     }
     found = 0;

@@ -26,7 +26,7 @@ struct Struct_140ba7640_p {
     int unk08;                          // 08
     int unk0C;                          // 0C
     int unk10;                          // 10
-    int unk14;                          // 14
+    int count;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ba7640_p) == 0x18, "Struct_140ba7640_p layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140ba7640(Struct_140ba7640_p* self /* src: GUESS (medium) */
         Alloc* al = threadAlloc();
         char* nb = (char*)(*(void* (*)(Alloc*, unsigned))al->vt[1])(al, 8 * targetCap);
         if (self->unk00) {
-            int cnt = p->unk14;
+            int cnt = p->count;
             if (cnt) {
                 long long head = p->unk0C;
                 int tail = p->unk10;
@@ -66,7 +66,7 @@ extern "C" void sub_140ba7640(Struct_140ba7640_p* self /* src: GUESS (medium) */
                     hkString_memCpy(nb, src, 8 * cnt);
                 }
             }
-            p->unk10 = p->unk14;
+            p->unk10 = p->count;
             p->unk0C = 0;
         }
         int oldCap = p->unk08;

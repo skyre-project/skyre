@@ -9,12 +9,12 @@ namespace {
 // Struct_140ae19e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ae19e0_self {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short memSize;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x2E];
     unsigned char unk38[0x18];          // 38  src: SHAPE (embedded object: address only)
     void* unk50;                        // 50
     unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
+    unsigned int capacity;                 // 5C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ae19e0_self) == 0x60, "Struct_140ae19e0_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" unsigned long DAT_14325a844;
 // locals: src: GUESS (confidence: high) (named from their use)
 extern "C" Obj* sub_140ae19e0(Obj* node /* src: GUESS (high) */, unsigned int deleteFlags /* src: GUESS (high) */) {
     Struct_140ae19e0_self* self = (Struct_140ae19e0_self*)node;
-    unsigned int capacity = self->unk5C;
+    unsigned int capacity = self->capacity;
     self->unk58 = 0;
     if ((int)capacity >= 0) {
         void* p = self->unk50;
@@ -37,7 +37,7 @@ extern "C" Obj* sub_140ae19e0(Obj* node /* src: GUESS (high) */, unsigned int de
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(p, sz);
     }
     self->unk50 = 0;
-    self->unk5C = 0x80000000;
+    self->capacity = 0x80000000;
     hkStringPtr_dtor(&self->unk38);
     hkbNode_dtor_d1a70(node);
     if ((deleteFlags & 1) == 0)
@@ -46,7 +46,7 @@ extern "C" Obj* sub_140ae19e0(Obj* node /* src: GUESS (high) */, unsigned int de
         ((void (*)(Obj*, unsigned int))crt_global_delete)(node, 0x60);
         return node;
     }
-    unsigned short memSize = self->unk08;
+    unsigned short memSize = self->memSize;
     unsigned int allocSize;
     if (memSize == 0xFFFF)
         allocSize = 0x60;

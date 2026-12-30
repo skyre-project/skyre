@@ -45,7 +45,7 @@ namespace {
 // Struct_14157b9e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157b9e0_node {
     unsigned char _pad_0[0x8];
-    Struct_14157b9e0_node* unk08;  // 08
+    Struct_14157b9e0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157b9e0_node) == 0x10, "Struct_14157b9e0_node layout");
 }
@@ -53,7 +53,7 @@ static_assert(sizeof(Struct_14157b9e0_node) == 0x10, "Struct_14157b9e0_node layo
 namespace {
 // Struct_14157b890_slotPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14157b890_slotPtr {
-    double unk00;                       // 00
+    double packed;                       // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -225,7 +225,7 @@ LABEL_13:
             slotIndex = this->type;
             if (slotIndex == 1) {
                 slotPtr = ((Struct_14157b890_target*)this->target)->unkF0;
-                slotPtr->unk00 = packed;
+                slotPtr->packed = packed;
                 result = out.k;
                 slotPtr->unk08 = out.k;
             } else {
@@ -252,7 +252,7 @@ char BSLightingShaderPropertyColorController::InterpTargetIsCorrectType(void* so
     if (!node)
         return 0;
     while ((char*)node != BSLightingShaderProperty_ms_RTTI) {
-        node = node->unk08;
+        node = node->next;
         if (!node)
             return 0;
     }

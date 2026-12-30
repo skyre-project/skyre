@@ -8,7 +8,7 @@ namespace {
 // Struct_140a8e1c0_i: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a8e1c0_i {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
@@ -46,7 +46,7 @@ extern "C" unsigned long long* sub_140a8e1c0(Struct_140a8e1c0_a1* path /* src: G
             char* b = (char*)i;
             if (i->unk18 >= 0x10)
                 b = *(char**)i;
-            unsigned long long len = i->unk10;
+            unsigned long long len = i->length;
             void* r = Json_Value_find((char*)current, b, b + len);
             current = (Struct_140a87520*)r;
             if (!r || r == Json_Value_nullRef)

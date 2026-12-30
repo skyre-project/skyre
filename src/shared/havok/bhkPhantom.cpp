@@ -9,7 +9,7 @@ namespace {
 // Struct_141083260_vfnResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141083260_vfnResult {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* subRecord;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141083260_vfnResult) == 0x438, "Struct_141083260_vfnResult layout");
 }
@@ -57,7 +57,7 @@ unsigned char bhkPhantom::RemoveFromCurrentWorld_141083260() {
     if (vfnResult == 0) {
         subRecord = 0;
     } else {
-        subRecord = (bhkSerializable*)vfnResult->unk430;
+        subRecord = (bhkSerializable*)vfnResult->subRecord;
     }
     if (subRecord != 0) return bhkWorld_RemovePhantom(subRecord, this->referencedObject);
     return 0;

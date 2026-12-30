@@ -34,9 +34,9 @@ struct Struct_1408dd180_scatter {
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* sentinel;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* buckets;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408dd180_scatter) == 0x40, "Struct_1408dd180_scatter layout");
 }
@@ -66,7 +66,7 @@ extern "C" void sub_1408dd180(Struct_1408dd180_scatter* scatter /* src: GUESS (m
     unsigned int hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, key);
 
-    char* buckets = (char*)scatter->unk38;  // src: GUESS (medium)
+    char* buckets = (char*)scatter->buckets;  // src: GUESS (medium)
     if (buckets) {
         uint32_t bucketMask = scatter->unk1C - 1;  // src: GUESS (medium)
         Struct_1408dd180_nextNode* node = (Struct_1408dd180_nextNode*)(buckets + 0x28ULL * (hash & bucketMask));  // src: GUESS (medium)
@@ -76,12 +76,12 @@ extern "C" void sub_1408dd180(Struct_1408dd180_scatter* scatter /* src: GUESS (m
                 prevNode = node;
                 node = node->unk20;
                 // walked back to the chain sentinel: key not present
-                if ((char*)node == (char*)scatter->unk28) {
+                if ((char*)node == (char*)scatter->sentinel) {
                     return;
                 }
             }
             Struct_1408dd180_nextNode_2* nextNode = (Struct_1408dd180_nextNode_2*)node->unk20;  // src: GUESS (medium)
-            char* sentinel = (char*)scatter->unk28;  // src: GUESS (medium)
+            char* sentinel = (char*)scatter->sentinel;  // src: GUESS (medium)
             if ((char*)nextNode == sentinel) {
                 if (prevNode) {
                     *(char**)&prevNode->unk20 = sentinel;

@@ -169,7 +169,7 @@ namespace {
 // Struct_1404ed500_cur_mesh: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ed500_cur_mesh {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* tris;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
     Struct_1404ed500_unk40_el* unk40;  // 40
     unsigned char _pad_48[0x8];
@@ -187,7 +187,7 @@ namespace {
 struct Struct_1404ed500_entry {
     unsigned long long unk00;           // 00
     Struct_1404ed500_node* unk08;       // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ed500_entry) == 0x18, "Struct_1404ed500_entry layout");
 }
@@ -195,7 +195,7 @@ static_assert(sizeof(Struct_1404ed500_entry) == 0x18, "Struct_1404ed500_entry la
 namespace {
 // Struct_1404ed500_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ed500_node {
-    float unk00;                        // 00
+    float cost;                        // 00  src: GUESS (low)
     int unk04;                          // 04
     unsigned char _pad_8[0x10];
     long long unk18;                    // 18
@@ -204,7 +204,7 @@ struct Struct_1404ed500_node {
     long long unk28;                    // 28
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
-    unsigned int unk38;  // 38
+    unsigned int edge;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     unsigned long long unk40;           // 40
     long long unk48;                    // 48
@@ -337,7 +337,7 @@ namespace {
 // Struct_1404ecf40_next: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ecf40_next {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* bucket;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ecf40_next) == 0x58, "Struct_1404ecf40_next layout");
 }
@@ -345,7 +345,7 @@ namespace {
 // Struct_1404ecf40_head_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404ecf40_head_2 {
     unsigned char _pad_0[0x58];
-    long long unk58;  // 58
+    long long next;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ecf40_head_2) == 0x60, "Struct_1404ecf40_head_2 layout");
 }
@@ -381,7 +381,7 @@ namespace {
 struct Struct_1404ecf40_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ecf40_entry) == 0x18, "Struct_1404ecf40_entry layout");
 }
@@ -394,7 +394,7 @@ struct Struct_1404ecf40_goalObj {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x7C];
-    void* unk98;  // 98
+    void* navData;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ecf40_goalObj) == 0xA0, "Struct_1404ecf40_goalObj layout");
 }
@@ -404,8 +404,8 @@ struct Struct_1404ecf40_node {
     float unk00;                        // 00
     unsigned int unk04;                 // 04
     unsigned char _pad_8[0x48];
-    void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* prev;                        // 50  src: GUESS (low)
+    void* next;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ecf40_node) == 0x60, "Struct_1404ecf40_node layout");
 }
@@ -432,7 +432,7 @@ struct Struct_1404ecf40_self {
     unsigned char _pad_50[0x8];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    void* unk68;  // 68
+    void* table;  // 68  src: GUESS (low)
     unsigned char unk70[0x8];  // +70
     unsigned char unk78[0xA0];  // +78
     long long unk118;                   // 118
@@ -442,8 +442,8 @@ struct Struct_1404ecf40_self {
     unsigned char unk158;  // 158
     unsigned char _pad_159[0x7];
     void* currentRequest;               // 160  // src: FO4_PDB (confidence: high) (NavMeshSearchFlee::spCurrentRequest)
-    unsigned long long unk168;          // 168
-    unsigned short unk170;              // 170
+    unsigned long long navMesh;          // 168  src: GUESS (medium)
+    unsigned short triangle;              // 170  src: GUESS (medium)
     unsigned char _pad_172[0x6];
     unsigned int unk178;                // 178
     unsigned int unk17C;                // 17C
@@ -611,7 +611,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
             Struct_1404ed500_cur_mesh* cur_mesh = (Struct_1404ed500_cur_mesh*)((Struct_1404ed500_cursor*)cursor)->unk08;
             bool skip = false;
             if (edge <= 2) {
-                char* tris = (char*)cur_mesh->unk28;
+                char* tris = (char*)cur_mesh->tris;
                 unsigned short cur_tri = ((Struct_1404ed500_cursor*)cursor)->unk10;
                 if ((((Struct_1404ed500_tris_a*)tris)->unk0C[cur_tri].unk00 & mask) != 0) {
                     unsigned short p_idx = ((Struct_1404ed500_tris_a*)tris)->unk06[(edge_idx + 8ULL * cur_tri)];
@@ -716,11 +716,11 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                     if (table) {
                         unsigned int idx = hash & (this->nodeMapCapacity - 1);
                         Struct_1404ed500_entry* entry = &((Struct_1404ed500_entry*)table)[idx];
-                        if (entry->unk10 != nullptr) {
+                        if (entry->next != nullptr) {
                             while (true) {
                                 if (entry->unk00 == key) {
                                     node = entry->unk08;
-                                    if (node->unk00 > cost) {
+                                    if (node->cost > cost) {
                                         char** prev = (char**)node->unk50;
                                         if (prev)
                                             *prev = (char*)node->unk58;
@@ -729,14 +729,14 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                                             *(char**)&next->prevLink = (char*)node->unk50;
                                         node->unk50 = 0;
                                         node->unk58 = 0;
-                                        node->unk00 = cost;
+                                        node->cost = cost;
                                         status = 1;
                                     } else {
                                         status = 2;
                                     }
                                     goto have_node;
                                 }
-                                entry = (Struct_1404ed500_entry*)entry->unk10;
+                                entry = (Struct_1404ed500_entry*)entry->next;
                                 if ((char*)entry == (char*)this->nodeMapSentinel)
                                     break;
                             }
@@ -753,7 +753,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
                     {
                         NavSearchNodePage* node_local = (NavSearchNodePage*)node;
                         node->unk40 = key;
-                        node->unk00 = cost;
+                        node->cost = cost;
                         float insertScratch;
                         BSTScatterTable_InsertOrAssign_e8cf0((long long)((Struct_1404ed500_this_b*)this)->unk48, &key_local, (long long*)&node_local, &insertScratch);
                     }
@@ -768,7 +768,7 @@ char NavMeshSearchFlee::GetNodeConnections(char* cursor /* src: GUESS (low) */, 
 
                     node->unk28 = (long long)((Struct_1404ed500_cursor*)cursor)->unk08;
                     node->unk30 = ((Struct_1404ed500_cursor*)cursor)->unk10;
-                    node->unk38 = edge;
+                    node->edge = edge;
 
                     unsigned int alloc_idx;
                     {
@@ -893,8 +893,8 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
         }
     }
 
-    self->unk168 = query->navMesh;
-    self->unk170 = query->triangle;
+    self->navMesh = query->navMesh;
+    self->triangle = query->triangle;
     self->unk178 = *(unsigned int*)&query->unk10;
     self->unk17C = *(unsigned int*)&query->unk14;
     self->unk180 = *(unsigned int*)&query->unk18;
@@ -912,7 +912,7 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
 
     self->distanceUpperBound = ((Struct_1404ecf40_goalRef*)(*goalRef))->unk100;
     Struct_1404ecf40_goalObj* curGoal = (Struct_1404ecf40_goalObj*)self->currentRequest;  // src: GUESS (medium)
-    Opaque_1404ecf40_navData* navData = (Opaque_1404ecf40_navData*)curGoal->unk98;  // src: GUESS (low)
+    Opaque_1404ecf40_navData* navData = (Opaque_1404ecf40_navData*)curGoal->navData;  // src: GUESS (low)
     if (navData) {
         BSPathingAvoidNodeArray_ComputeCenter((long long*)navData, &pt.x, outPt);
     }
@@ -925,29 +925,29 @@ bool NavMeshSearchFlee::BuildNodePath(s64* goalRef /* src: GUESS (medium) */, vo
 
     Struct_1404ecf40_node* node;  // src: GUESS (medium)
     int status;  // src: GUESS (medium)
-    unsigned long long* table = (unsigned long long*)self->unk68;  // src: GUESS (low)
+    unsigned long long* table = (unsigned long long*)self->table;  // src: GUESS (low)
     if (table) {
         Struct_1404ecf40_entry* entry = &((Struct_1404ecf40_entry*)table)[(hashOut & (self->unk4C - 1))];  // src: GUESS (low)
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != key) {
-                entry = (Struct_1404ecf40_entry*)entry->unk10;
+                entry = (Struct_1404ecf40_entry*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)self->unk58) {
                     goto allocate_node;
                 }
             }
             node = (Struct_1404ecf40_node*)entry->unk08;
             if (node->unk00 > 0.0f) {
-                Struct_1404ecf40_prev* prev = (Struct_1404ecf40_prev*)node->unk50;  // src: GUESS (low)
+                Struct_1404ecf40_prev* prev = (Struct_1404ecf40_prev*)node->prev;  // src: GUESS (low)
                 if (prev) {
-                    prev->unk00 = node->unk58;
+                    prev->unk00 = node->next;
                 }
-                Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)node->unk58;  // src: GUESS (low)
+                Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)node->next;  // src: GUESS (low)
                 if (next) {
-                    next->unk50 = (char*)node->unk50;
+                    next->bucket = (char*)node->prev;
                 }
                 status = 1;
-                node->unk50 = 0;
-                node->unk58 = 0;
+                node->prev = 0;
+                node->next = 0;
                 *(unsigned int*)node = 0;
             } else {
                 status = 2;
@@ -1019,11 +1019,11 @@ node_ready:
     }
     {
         Struct_1404ecf40_head_2* head = (Struct_1404ecf40_head_2*)*bucket;  // src: GUESS (medium)
-        Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)head->unk58;  // src: GUESS (medium)
+        Struct_1404ecf40_next* next = (Struct_1404ecf40_next*)head->next;  // src: GUESS (medium)
         popped = (Struct_1404ecf40_popped*)head;
         long long newHead;  // src: GUESS (medium)
         if (next) {
-            *(long long**)&next->unk50 = bucket;
+            *(long long**)&next->bucket = bucket;
             newHead = ((Struct_1404ecf40_bucket*)(*bucket))->unk58;
         } else {
             newHead = 0;

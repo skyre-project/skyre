@@ -26,7 +26,7 @@ namespace {
 struct Struct_140a32fd0_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int castFlags;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -76,7 +76,7 @@ extern "C" bool sub_140a32fd0(char* owner /* src: GUESS (low) */,
         unsigned* valC = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcC, &tmpC);  // src: GUESS (low)
         unsigned* valB = TESObjectREFR_GetHandle_f60c0((TESObjectREFR*)srcA, &tmpB);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = castFlags;
+        functor->castFlags = castFlags;
         functor->unk00 = SkyrimScript_CastFunctor_vftable;
         functor->unk10 = target;
         functor->unk18 = *valB;

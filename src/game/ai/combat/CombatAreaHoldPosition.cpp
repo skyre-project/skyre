@@ -22,7 +22,7 @@ namespace {
 // Struct_14080f590_srcBlock: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14080f590_srcBlock {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long locationSpace;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14080f590_srcBlock) == 0x18, "Struct_14080f590_srcBlock layout");
 }
@@ -107,7 +107,7 @@ CombatAreaHoldPosition* CombatAreaHoldPosition::Construct_14080f590(char* owner 
     *(unsigned int*)&self->location.x = ((unsigned*)srcBlock)[0];
     *(unsigned int*)&self->location.y = ((unsigned*)srcBlock)[1];
     *(unsigned int*)&self->location.z = ((unsigned*)srcBlock)[2];
-    this->locationSpace = srcBlock->unk10;
+    this->locationSpace = srcBlock->locationSpace;
     this->combatAreaStandardRadius = radius;
     *(void**)self = CombatAreaReference_vftable;
     *(void**)&self->refHandle = 0;
@@ -140,7 +140,7 @@ __int64 CombatAreaHoldPosition::Update_14080f730() {
                         *(unsigned int*)&this->location.x = ((unsigned*)rec)[0];
                         *(unsigned int*)&this->location.y = ((unsigned*)rec)[1];
                         *(unsigned int*)&this->location.z = ((unsigned*)rec)[2];
-                        this->locationSpace = rec->unk10;
+                        this->locationSpace = rec->locationSpace;
                     }
                 } else {
                     this->isEnabled = 0;

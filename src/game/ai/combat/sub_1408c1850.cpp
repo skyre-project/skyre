@@ -5,9 +5,9 @@
 namespace {
 // Struct_1408c1850_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c1850_owner {
-    long long unk00;  // 00
+    long long firstRef;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    long long unk28;  // 28
+    long long secondRef;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408c1850_owner) == 0x30, "Struct_1408c1850_owner layout");
 }
@@ -15,13 +15,13 @@ static_assert(sizeof(Struct_1408c1850_owner) == 0x30, "Struct_1408c1850_owner la
 extern "C" long long sub_1408c1850(Struct_1408c1850_owner* owner /* src: GUESS (low) */) {
     try {
         long long releaseStatus = 0;  // src: GUESS (medium) (holds the last release status)
-        volatile long* secondRef = (volatile long*)owner->unk28;  // src: GUESS (medium) (refcounted object at owner+0x28)
+        volatile long* secondRef = (volatile long*)owner->secondRef;  // src: GUESS (medium) (refcounted object at owner+0x28)
         if (secondRef) {
             releaseStatus = (unsigned int)_InterlockedExchangeAdd(secondRef + 2, -1);
             if ((unsigned int)releaseStatus == 1)
                 releaseStatus = ((long long (*)(void*))(*(const NiRefObject_vtbl**)secondRef)->DeleteThis)((void*)secondRef);
         }
-        long long firstRef = owner->unk00;  // src: GUESS (medium) (refcounted object at owner+0x00)
+        long long firstRef = owner->firstRef;  // src: GUESS (medium) (refcounted object at owner+0x00)
         if (firstRef) {
             if (_InterlockedExchangeAdd((volatile long*)(firstRef + 8), -1) == 1)
                 return (*(long long (**)(void*, int))(*(char**)firstRef))((void*)firstRef, 1);

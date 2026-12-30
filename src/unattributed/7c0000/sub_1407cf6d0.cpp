@@ -37,7 +37,7 @@ namespace {
 // Struct_1407cf6d0_targetBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cf6d0_targetBody {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* targetBone;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407cf6d0_targetBody) == 0x18, "Struct_1407cf6d0_targetBody layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1407cf6d0_flyAction: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407cf6d0_flyAction {
     unsigned char _pad_0[0x15C];
-    int unk15C;  // 15C
+    int constraintKind;  // 15C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407cf6d0_flyAction) == 0x160, "Struct_1407cf6d0_flyAction layout");
 }
@@ -167,7 +167,7 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
                 if (!targetActor || (targetBone = (Struct_1407cf6d0_targetBone*)Actor_GetNodeFromBodyPart((char*)targetActor, 4)) == nullptr || (targetBody = (Struct_1407cf6d0_targetBody*)((NiAVObject*)targetBone)->GetBhkCollisionObject()) == nullptr) {
                     targetBody = (Struct_1407cf6d0_targetBody*)targetRoot;
                     if (targetRoot && (targetBody = (Struct_1407cf6d0_targetBody*)NiNode_FindCollisionObject(targetRoot)) != nullptr) {
-                        targetBone = (Struct_1407cf6d0_targetBone*)targetBody->unk10;
+                        targetBone = (Struct_1407cf6d0_targetBone*)targetBody->targetBone;
                     } else {
                         targetBone = nullptr;
                     }
@@ -197,13 +197,13 @@ extern "C" bool sub_1407cf6d0(Struct_1407cf6d0_self* self, void* const* boneName
 
                     if (TaskQueueInterface_ShouldUseTaskQueue()) {
                         float strength = attach ? 0.0001f : 10000.0f;
-                        TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, (char*)self, target, (char*)bone, (char*)targetBone, &pivot.x, &targetPivot.x, flyAction->unk15C, strength, attach);
+                        TaskQueueInterface_QueueHavokConstrainObjectsAndAdd(TaskQueueInterface_pInstance, 0, (char*)self, target, (char*)bone, (char*)targetBone, &pivot.x, &targetPivot.x, flyAction->constraintKind, strength, attach);
                     } else {
                         char* targetRootCopy = targetRoot;
                         if (bhkUtilFunctions_CreateOrRemoveConstraint(0, (long long*)rootCopy, (long long*)targetRoot, (uintptr_t)bone, (uintptr_t)targetBone, &pivot.x, &targetPivot.x, (char*)world, attach)) {
                             bhkUtilFunctions_ScaleDynamicMass((unsigned long long)targetRootCopy, attach ? 0.0001f : 10000.0f);
                             if (attach) {
-                                int constraintKind = flyAction->unk15C;
+                                int constraintKind = flyAction->constraintKind;
                                 unsigned* targetHandle = ((TESObjectREFR*)target)->GetHandle((unsigned*)&world);
                                 ExtraDataList_AddGroupConstraint(&self->extraList, 0, targetHandle, (long long)&bone->name, (long long)&targetBone->unk10, (unsigned*)&pivot, (unsigned*)&targetPivot, constraintKind, 0.0001f);
                             } else {

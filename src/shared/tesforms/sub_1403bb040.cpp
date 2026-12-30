@@ -17,7 +17,7 @@ namespace {
 struct Struct_1403bb040_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403bb040_node) == 0x18, "Struct_1403bb040_node layout");
 }
@@ -34,7 +34,7 @@ extern "C" unsigned char sub_1403bb040(clib::BSTScatterTable* map /* src: GUESS 
         if (((Struct_Holder_cap_el*)entries)[bucket].unk10 != 0) {
             // walk the chain until the key matches or the sentinel is reached
             while (node->unk00 != *key) {
-                node = (Struct_1403bb040_node*)node->unk10;
+                node = (Struct_1403bb040_node*)node->next;
                 if ((long long*)node == (long long*)map->sentinel) return 0;
             }
             found = 1;

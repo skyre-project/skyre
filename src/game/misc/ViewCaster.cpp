@@ -147,7 +147,7 @@ namespace {
 // Struct_140409fd0_filterSource: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140409fd0_filterSource {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfoVal;  // 2C  src: GUESS (low)
 };
 }
 namespace {
@@ -247,7 +247,7 @@ namespace {
 // Struct_140409fd0_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140409fd0_hit {
     unsigned char _pad_0[0x30];
-    Struct_140409fd0_cdb* unk30;  // 30
+    Struct_140409fd0_cdb* cdb;  // 30  src: GUESS (low)
 };
 }
 namespace {
@@ -266,7 +266,7 @@ struct Struct_140409fd0_recs {
 namespace {
 // Struct_140409fd0_cdb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140409fd0_cdb {
-    Struct_140409fd0_shape* unk00;  // 00
+    Struct_140409fd0_shape* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
     signed char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -481,7 +481,7 @@ struct Struct_14040b1e0_actor {
     unsigned char _pad_0[0xC8];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x2C];
-    long long unkF8;  // F8
+    long long handleMgr;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040b1e0_actor) == 0x100, "Struct_14040b1e0_actor layout");
 }
@@ -489,7 +489,7 @@ namespace {
 // Struct_14040b1e0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040b1e0_baseForm {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formTypeByte;  // 1A  src: GUESS (low)
     unsigned char _pad_1B[0xD1];
     unsigned int unkEC;  // EC
 };
@@ -507,7 +507,7 @@ namespace {
 // Struct_14040b1e0_refPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14040b1e0_refPtr {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long refExtra;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040b1e0_refPtr) == 0x48, "Struct_14040b1e0_refPtr layout");
 }
@@ -624,7 +624,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
             for (int i = 0; i < linearHits.size; ++i) {
                 Struct_140409fd0_hit* hit = (Struct_140409fd0_hit*)&((Struct_140409fd0_data_el*)linearHits.data)[(long long)i];
                 __m128 hitPos = _mm_loadu_ps((const float*)hit);
-                Struct_140409fd0_cdb* cdb = hit->unk30;
+                Struct_140409fd0_cdb* cdb = hit->cdb;
                 if (!cdb)
                     continue;
                 Struct_140409fd0_node* node = (Struct_140409fd0_node*)TESHavokUtilities_FindCollidableObject((char*)cdb);
@@ -670,7 +670,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                 unsigned char shapeTest = 0;
                 unsigned layer = cdb->unk2C & 0x7f;
                 if (layer == 1) {
-                    Struct_140409fd0_shape* shape = cdb->unk00;
+                    Struct_140409fd0_shape* shape = cdb->shape;
                     if (shape && shape->unk18 == 10)
                         shapeTest = 1;
                 } else if (layer - 4 <= 1) {
@@ -691,7 +691,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                             Struct_140409fd0_filterSource* filterSource = (Struct_140409fd0_filterSource*)(phantomCollidable ? phantomCollidable + 0x20 : 0);  // src: GUESS (low) (collidable at +0x20)
                             unsigned filterInfoVal = 0;  // src: GUESS (medium) (collision filter info)
                             if (phantomCollidable && filterSource)
-                                filterInfoVal = filterSource->unk2C;
+                                filterInfoVal = filterSource->filterInfoVal;
                             in.filterInfo = filterInfoVal;
                             __m128 xf[4];
                             xf[0] = _mm_loadu_ps((const float*)&body->unk170);
@@ -706,7 +706,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                             out.shapeKeyIndex = 0;
                             out.shapeKeys[0] = -1;
                             char result;
-                            char* shape = (char*)cdb->unk00;
+                            char* shape = (char*)cdb->shape;
                             ((void (*)(char*, char*, void*, void*))(*(const hkpShape_vtbl**)shape)->castRayImpl)(shape, &result, &in, &out);
                             float hf = out.hitFraction;
                             if (hf < 1.0f && hf < bestShapeFrac) {
@@ -802,7 +802,7 @@ void ViewCaster::UpdatePickRef(bhkWorld* world, float* origin, float* dir) {
                     Struct_140409fd0_filterSource* filterSource = (Struct_140409fd0_filterSource*)(phantomCollidable ? phantomCollidable + 0x20 : 0);  // src: GUESS (low) (collidable at +0x20)
                     unsigned filterInfoVal = 0;  // src: GUESS (medium) (collision filter info)
                     if (phantomCollidable && filterSource)
-                        filterInfoVal = filterSource->unk2C;
+                        filterInfoVal = filterSource->filterInfoVal;
                     pd.filterInfo = filterInfoVal;
                 }
                 pd.from = oV;
@@ -1000,7 +1000,7 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
     if (ref->formType == FormType::kActorCharacter)
         actor = (Struct_14040b1e0_actor*)ref;
     if (actor) {
-        AIProcess* handleMgr = (AIProcess*)actor->unkF8;  // src: GUESS (low)
+        AIProcess* handleMgr = (AIProcess*)actor->handleMgr;  // src: GUESS (low)
         if (handleMgr) {
             if ((actor->unkC8 & 0x3C000) != 0) {
                 long long handle;  // src: GUESS (low)
@@ -1009,7 +1009,7 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
                 Struct_14040b1e0_refPtr* refPtr = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(smartPtrHandle, &refPtr);
                 if (refPtr) {
-                    Struct_14040b1e0_refExtra* refExtra = (Struct_14040b1e0_refExtra*)refPtr->unk40;  // src: GUESS (low)
+                    Struct_14040b1e0_refExtra* refExtra = (Struct_14040b1e0_refExtra*)refPtr->refExtra;  // src: GUESS (low)
                     if (refExtra) {
                         if ((refExtra->unkE4 & 0x2000000) != 0) {
                             release_ref((Struct_14040b1e0_release_ref_obj*)(long long)refPtr);
@@ -1023,7 +1023,7 @@ bool ViewCaster::IsActivatable(TESObjectREFR* ref /* src: GUESS (high) */) {
         }
     }
     Struct_14040b1e0_baseForm* baseForm = (Struct_14040b1e0_baseForm*)*(long long*)&ref->data.objectReference;  // src: GUESS (medium)
-    unsigned char formTypeByte = baseForm->unk1A;  // src: GUESS (medium)
+    unsigned char formTypeByte = baseForm->formTypeByte;  // src: GUESS (medium)
     if (formTypeByte == 0x1F)
         return (((TESObjectLIGH*)baseForm)->data_E0.flags & 2) != 0;
     return (unsigned char)(formTypeByte - 0x22) > 1u;

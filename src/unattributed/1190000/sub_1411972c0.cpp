@@ -5,7 +5,7 @@
 namespace {
 // Struct_1411972c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411972c0_slot {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411972c0_slot) == 0x8, "Struct_1411972c0_slot layout");
 }
@@ -15,13 +15,13 @@ extern "C" void sub_1411a6e60(void* a);
 extern "C" void* crt_memset(void* p, int c, unsigned long long n);  // 1415a97f8
 
 extern "C" void* sub_1411972c0(Struct_1411972c0_slot* slot /* src: GUESS (high) */, size_t size /* src: GUESS (medium) */) {
-    void* buffer = slot->unk00;  // src: GUESS (medium)
+    void* buffer = slot->buffer;  // src: GUESS (medium)
     if (buffer) {
         if (size < 0x168) {
             // Free the old block, then re-acquire a fresh one before zeroing.
             sub_1411a6e60(buffer);  // src: GUESS (low)
             buffer = ((char* (*)(char*))(void*)&sub_1411a6db0)((char*)2);
-            slot->unk00 = buffer;
+            slot->buffer = buffer;
         }
         return crt_memset(buffer, 0, 0x168);  // src: GUESS (low)
     }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140bae690_c: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bae690_c {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
+    char* entA;                        // 28  src: GUESS (low)
     char* unk30;                        // 30
 };
 static_assert(sizeof(Struct_140bae690_c) == 0x38, "Struct_140bae690_c layout");
@@ -58,7 +58,7 @@ extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScal
     for (s64 i = idx; i >= 0; --idx, --i) {
         char** base = constraints->data;
         Struct_140bae690_c* c = (Struct_140bae690_c*)base[i];
-        char* entA = c->unk28;
+        char* entA = c->entA;
         char* other;
         if (entA == entity) {
             other = c->unk30;
@@ -85,7 +85,7 @@ extern "C" float sub_140bae690(ArrData* constraints, char* entity, float maxScal
     float maxChild = 0.0f;
     for (s64 j = localArr.size - 1; j >= 0; --j) {
         Struct_140bae690_c* c = (Struct_140bae690_c*)localArr.data[j];
-        char* other = c->unk28;
+        char* other = c->entA;
         if (other == entity) {
             other = c->unk30;
         }

@@ -121,7 +121,7 @@ namespace {
 // Struct_14046ef90_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14046ef90_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int outDword;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14046ef90_rec) == 0x10, "Struct_14046ef90_rec layout");
@@ -406,14 +406,14 @@ void BGSProcedureFollow::Process(char** ctx /* src: GUESS (low) */) {
 unsigned* BGSProcedureFollow::GetFollowTarget(unsigned* outDword /* src: GUESS (medium) */, Struct_14046ef90* ref /* src: GUESS (low) */) {
     SKD_FN(14046ef90);
     Struct_14046ef90_rec* rec = (Struct_14046ef90_rec*)ref->unk08;  // src: GUESS (low) record pointer stored at +8
-    unsigned value = rec->unk08;  // src: GUESS (medium) dword read from record +8
+    unsigned value = rec->outDword;  // src: GUESS (medium) dword read from record +8
     Struct_14046ef90_entry* entry = (Struct_14046ef90_entry*)((unsigned*)BSPointerHandleManager_5_HandleEntries + 4 * (value & 0xFFFFF));  // src: GUESS (medium) table entry chosen by low 20 bits
-    if ((((unsigned*)entry)[0] & 0x4000000) != 0 && ((((unsigned*)entry)[0] ^ value) & 0x3F00000) == 0 && (((Struct_14046ef90_unk08*)entry->unk08)->unk08 >> 11) == (rec->unk08 & 0xFFFFF)) {
+    if ((((unsigned*)entry)[0] & 0x4000000) != 0 && ((((unsigned*)entry)[0] ^ value) & 0x3F00000) == 0 && (((Struct_14046ef90_unk08*)entry->unk08)->unk08 >> 11) == (rec->outDword & 0xFFFFF)) {
         *outDword = value;
     } else {
         // Entry is stale: refresh through the vtable slot, then re-read the record.
         ((void (*)(void*, void*))(*(const BGSProcedureFollow_vtbl**)this)->InitExecState)(this, ref);
-        *outDword = rec->unk08;
+        *outDword = rec->outDword;
     }
     return outDword;  // src: GUESS (low)
 }

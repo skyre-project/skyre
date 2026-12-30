@@ -5,7 +5,7 @@ namespace {
 // Struct_140217020_hasher: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217020_hasher {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int innerBucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140217020_hasher) == 0x18, "Struct_140217020_hasher 
 namespace {
 // Struct_140217020_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217020_node {
-    char* unk00;                        // 00
+    char* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     char* unk10;                        // 10
 };
@@ -27,7 +27,7 @@ namespace {
 struct Struct_140217020_hashTable {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int bucketCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -44,7 +44,7 @@ struct Struct_140217020_payload {
 static_assert(sizeof(Struct_140217020_payload) == 0x10, "Struct_140217020_payload layout");
 }
 extern "C" unsigned int sub_140217020(Struct_140217020_hashTable* hashTable /* src: GUESS (medium) */) {
-    unsigned int bucketCount = hashTable->unk10;  // src: GUESS (medium)
+    unsigned int bucketCount = hashTable->bucketCount;  // src: GUESS (medium)
     unsigned int payloadSum = 0;  // src: GUESS (medium)
     unsigned int bucketIndex = 0;  // src: GUESS (medium)
     Struct_140217020_node* node;  // src: GUESS (medium)
@@ -66,12 +66,12 @@ extern "C" unsigned int sub_140217020(Struct_140217020_hashTable* hashTable /* s
         hasher = (Struct_140217020_hasher*)&hashTable->unk08;
         do {
             payload = (Struct_140217020_payload*)node->unk10;
-            if (node->unk00) {
-                node = (Struct_140217020_node*)node->unk00;
+            if (node->next) {
+                node = (Struct_140217020_node*)node->next;
             } else {
                 // chain ended: rehash via the virtual hasher to find the next non-empty bucket
                 hash = (*(unsigned int (**)(char*, void*))(*(char**)hasher + 8))((char*)hasher, node->unk08);
-                innerBucketCount = hasher->unk08;
+                innerBucketCount = hasher->innerBucketCount;
                 nextBucket = hash + 1;
                 if (nextBucket >= innerBucketCount) {
                 LABEL_11:

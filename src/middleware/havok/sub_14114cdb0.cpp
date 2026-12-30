@@ -33,7 +33,7 @@ namespace {
 // Struct_14114cdb0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14114cdb0_a1 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* nodeCur;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xD1];
     unsigned char unk109;  // 109
     unsigned char _pad_10A[0x6];
@@ -78,7 +78,7 @@ struct Elem {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_14114cdb0(Struct_14114cdb0_a1* mesh /* src: GUESS (medium) */, int matchTag /* src: GUESS (medium) */) {
     ArrData arr;
-    Struct_14114cdb0_v4* nodeCur = (Struct_14114cdb0_v4*)mesh->unk30;
+    Struct_14114cdb0_v4* nodeCur = (Struct_14114cdb0_v4*)mesh->nodeCur;
     arr.data = 0;
     arr.count = 0;
     arr.cap = 0x80000000u;

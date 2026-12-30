@@ -9,7 +9,7 @@ struct Struct_1411a72b0_a1 {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x1];
-    unsigned char unk09;  // 09
+    unsigned char bpp;  // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1411a72b0_a1) == 0x10, "Struct_1411a72b0_a1 layout");
@@ -20,7 +20,7 @@ extern "C" uint8_t DAT_141ab96b0[];
 extern "C" uint8_t DAT_141ab97b0[];
 
 extern "C" void sub_1411a72b0(const Struct_1411a72b0_a1* rowInfo /* src: GUESS (medium) */, uint8_t* row /* src: GUESS (medium) */) {
-    uint8_t bpp = (const uint8_t)rowInfo->unk09;
+    uint8_t bpp = (const uint8_t)rowInfo->bpp;
     if (bpp < 8) {
         uint8_t* end = row + (const uint32_t)rowInfo->unk04;
         const uint8_t* table;

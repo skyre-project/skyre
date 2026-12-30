@@ -52,7 +52,7 @@ extern "C" float DAT_14331c460;
 namespace {
 // Struct_1410010e0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410010e0_cur {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -190,7 +190,7 @@ void BSDecalPlacementVectorExtraData::Destruct() {
     Struct_1410010e0_cur* node = (Struct_1410010e0_cur*)this->unk68;  // src: GUESS (medium) head of a singly linked free list
     while (node) {
         Struct_1410010e0_cur* cur = node;  // src: GUESS (medium) node being freed
-        node = (Struct_1410010e0_cur*)node->unk00;
+        node = (Struct_1410010e0_cur*)node->next;
         cur->unk10 = 0;
         ((FreeFn)operator_delete_sized)(cur, 0x18);
     }

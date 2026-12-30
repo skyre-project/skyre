@@ -43,7 +43,7 @@ struct Struct_1414a0170_task;
 namespace {
 // Struct_1414a0170_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414a0170_a2 {
-    Struct_1414a0170_task* unk00;  // 00
+    Struct_1414a0170_task* task;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a0170_a2) == 0x8, "Struct_1414a0170_a2 layout");
 }
@@ -192,7 +192,7 @@ extern "C" void sub_1414a0170(Struct_14149e920* stack /* src: GUESS (low) */, St
     char msg[0x400];
     char paramBuf[0x400];
 
-    Struct_1414a0170_task* task = request->unk00;
+    Struct_1414a0170_task* task = request->task;
     if (task) {
         typedef bool (*GetInfoFn)(void*, unsigned*, TypeInfoPtr*, FixedStr*, ScriptVar*, ScrapVarArray*);
         GetInfoFn fn = *(GetInfoFn*)(task->unk00)->unk08;

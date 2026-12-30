@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_140511680_firstOwner) == 0x8, "Struct_140511680_firs
 namespace {
 // Struct_140511680_ownerRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511680_ownerRef {
-    Struct_140511680_firstOwner* unk00;  // 00
+    Struct_140511680_firstOwner* firstOwner;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511680_ownerRef) == 0x8, "Struct_140511680_ownerRef layout");
 }
@@ -30,7 +30,7 @@ struct Struct_140511680_claimed {
     unsigned char _pad_0[0xC];
     int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* ownerRef;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511680_claimed) == 0x30, "Struct_140511680_claimed layout");
 }
@@ -58,9 +58,9 @@ extern "C" unsigned int sub_140511680(Opaque_140511680_a1* owner /* src: GUESS (
             ((((unsigned int)entry->unk0C) & 0x70000000u) - 0x30000000u & 0xEFFFFFFFu) == 0) {
             Struct_140511680_claimed* claimed = ((Struct_140511680_claimed**)mgr->resourceEntries)[idx];  // src: GUESS (medium) (same entry, re-read)
             _InterlockedIncrement((volatile long*)&claimed->unk0C);
-            Struct_140511680_ownerRef* ownerRef = (Struct_140511680_ownerRef*)claimed->unk28;  // src: GUESS (low) (owner pointer block)
+            Struct_140511680_ownerRef* ownerRef = (Struct_140511680_ownerRef*)claimed->ownerRef;  // src: GUESS (low) (owner pointer block)
             if (ownerRef) {
-                Struct_140511680_firstOwner* firstOwner = ownerRef->unk00;  // src: GUESS (low)
+                Struct_140511680_firstOwner* firstOwner = ownerRef->firstOwner;  // src: GUESS (low)
                 if (firstOwner) {
                     if ((Opaque_140511680_a1*)firstOwner->unk00 == owner)
                         ++matchCount;

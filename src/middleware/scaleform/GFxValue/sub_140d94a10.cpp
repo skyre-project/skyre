@@ -16,8 +16,8 @@ namespace {
 // Struct_140d94a10_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d94a10_src {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    unsigned long long length;           // 08  src: GUESS (medium)
+    void* ref;                        // 10  src: GUESS (medium)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
 };
@@ -35,16 +35,16 @@ extern "C" unsigned long long sub_140d94a10(Struct_140d99140* self, unsigned lon
                 (char*)self->unk00 + (idx << 5),
                 (n - idx) * 0x20 - 0x20);
     }
-    unsigned long long copiedLength = src->unk08;
+    unsigned long long copiedLength = src->length;
     Struct_140d94a10_src* copyDest = (Struct_140d94a10_src*)((char*)self->unk00 + (idx << 5));
     copyDest->unk00 = src->unk00;
-    copyDest->unk08 = copiedLength;
-    Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->unk10;
+    copyDest->length = copiedLength;
+    Struct_140d94a10_v9* sourceRef = (Struct_140d94a10_v9*)src->ref;
     if (sourceRef) {
         ++sourceRef->unk08;
-        sourceRef = (Struct_140d94a10_v9*)src->unk10;
+        sourceRef = (Struct_140d94a10_v9*)src->ref;
     }
-    copyDest->unk10 = sourceRef;
+    copyDest->ref = sourceRef;
     copyDest->unk18 = src->unk18;
     unsigned long long result = src->unk1C;
     copyDest->unk1C = result;

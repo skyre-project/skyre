@@ -27,7 +27,7 @@ namespace {
 struct Struct_141150b90_v2 {
     unsigned char _pad_0[0x608];
     long long unk608;                   // 608
-    long long unk610;                   // 610
+    long long nextBlock;                   // 610  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141150b90_v2) == 0x618, "Struct_141150b90_v2 layout");
 }
@@ -37,12 +37,12 @@ extern "C" void sub_141150b90(long long* listHead /* src: GUESS (medium) */) {
     while (*listHead) {
         Struct_141150b90_v2* block = (Struct_141150b90_v2*)*listHead;
         Struct_141150b90_v3* unk608 = (Struct_141150b90_v3*)block->unk608;
-        long long unk610 = block->unk610;
+        long long unk610 = block->nextBlock;
         if (unk608)
             unk608->unk610 = unk610;
         else
             *listHead = unk610;
-        Struct_141150b90_v5* nextBlock = (Struct_141150b90_v5*)block->unk610;
+        Struct_141150b90_v5* nextBlock = (Struct_141150b90_v5*)block->nextBlock;
         if (nextBlock)
             nextBlock->unk608 = block->unk608;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree((void*)((long long)block), 0x620);

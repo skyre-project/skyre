@@ -112,7 +112,7 @@ struct Struct_14090ff70_v11 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int itemCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14090ff70_v11) == 0x18, "Struct_14090ff70_v11 layout");
@@ -124,7 +124,7 @@ struct Struct_14090ff70_v8 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* form;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14090ff70_v8) == 0x20, "Struct_14090ff70_v8 layout");
 }
@@ -132,7 +132,7 @@ static_assert(sizeof(Struct_14090ff70_v8) == 0x20, "Struct_14090ff70_v8 layout")
 namespace {
 // Struct_14090ff70_v41: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14090ff70_v41 {
-    void* unk00;                        // 00
+    void* mview;                        // 00  src: GUESS (low)
     unsigned char unk08[0x18];          // 08
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
@@ -930,7 +930,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 RefCountImpl_AddRef((char*)mview);
                 mview = (GRefCountImplCore*)this->uiMovie;
             }
-            newItemList->unk00 = mview;
+            newItemList->mview = mview;
             GFxVal* viewValue = (GFxVal*)&newItemList->unk08;
             viewValue->obj = 0;
             viewValue->type = 0;
@@ -1139,7 +1139,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         uint32_t unk10 = updateInfo->unk10;
         if (unk10 != hPlayer && unk10 != (ContainerMenu_hContainerRef))
             break;
-        uint64_t unk18 = (uint64_t)updateInfo->unk18;
+        uint64_t unk18 = (uint64_t)updateInfo->form;
         if (!unk18) {
             ContainerMenu_RefreshItemList_12a80(this);
             this->UpdatePlayerInfo();
@@ -1157,7 +1157,7 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
         Struct_14090ff70_v11* unk60 = (Struct_14090ff70_v11*)&this->updatedObjects;
         if (!BSTArray_BinarySearch_U64(unk60, &updatedForm)) {
             uint32_t innerIndex = 0xFFFFFFFF;
-            int itemCount = unk60->unk10;
+            int itemCount = unk60->itemCount;
             if (!itemCount) {
                 innerIndex = 0;
                 goto insert_item;
@@ -1190,13 +1190,13 @@ __int64 ContainerMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) 
                 void* allocFunctor[2];
                 allocFunctor[0] = vtbl_1417e16e8;
                 allocFunctor[1] = unk60;
-                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->unk10, allocFunctor, (char*)unk60->unk00, unk60->unk08, innerIndex, 8)) {
+                if (BSTArrayBase_InsertUninitialized((unsigned*)&unk60->itemCount, allocFunctor, (char*)unk60->unk00, unk60->unk08, innerIndex, 8)) {
                     ((uint64_t*)unk60->unk00)[innerIndex] = unk18;
                 }
             }
         }
         if (updateInfo->unk10 == hPlayer) {
-            TESForm* form = (TESForm*)updateInfo->unk18;
+            TESForm* form = (TESForm*)updateInfo->form;
             if (form->formType == FormType::kArmor) {
                 unsigned int shieldSlot = TESObjectREFR_GetRaceShieldBipedObject((char*)(*(PlayerCharacter**)&g_pPlayer));
                 BGSBipedObjectForm* bipedModel = form->GetBipedModel();

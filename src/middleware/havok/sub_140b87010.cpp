@@ -14,7 +14,7 @@ namespace {
 // Struct_140b87010_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87010_v10 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -50,8 +50,8 @@ struct Struct_140b87010_obj {
     unsigned char _pad_2[0xE];
     unsigned short unk10;  // 10
     unsigned char _pad_12[0x1E];
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float usedImpulseFraction;                        // 30  src: GUESS (low)
+    float maxAcceleration;                        // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b87010_obj) == 0x38, "Struct_140b87010_obj layout");
 }
@@ -60,8 +60,8 @@ namespace {
 // Struct_140b87010_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87010_v12 {
     unsigned char _pad_0[0x30];
-    float unk30;                        // 30
-    float unk34;                        // 34
+    float usedImpulseFraction;                        // 30  src: GUESS (low)
+    float maxAcceleration;                        // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b87010_v12) == 0x38, "Struct_140b87010_v12 layout");
 }
@@ -70,7 +70,7 @@ namespace {
 // Struct_140b87010_v15: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b87010_v15 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -94,13 +94,13 @@ extern "C" void* sub_140b87010(hkpDynamicsContactMgr* manager, hkpRigidBody* bod
         if ((unsigned long long)unk08 < Value->unk18) {
             unk08->unk00 = str_TtSetSoftContact;
             unsigned long long timeStamp = __rdtsc();
-            unk08->unk08 = timeStamp;
+            unk08->timeStamp = timeStamp;
             Value->unk08 = (unsigned long long)&unk08->unk10;
         }
         Struct_140b87010_v12* modifierAtom = (Struct_140b87010_v12*)hkpConstraintInstance_FindModifierAtom((long long)instance, 0x1a);
         if (modifierAtom) {
-            modifierAtom->unk30 = usedImpulseFraction;
-            modifierAtom->unk34 = maxAcceleration;
+            modifierAtom->usedImpulseFraction = usedImpulseFraction;
+            modifierAtom->maxAcceleration = maxAcceleration;
         } else {
             hkMemoryRouter* tb = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* mm = tb->heap;
@@ -108,20 +108,20 @@ extern "C" void* sub_140b87010(hkpDynamicsContactMgr* manager, hkpRigidBody* bod
             if (obj) {
                 obj->unk00 = 0x1a;
                 obj->unk10 = 0x40;
-                *(unsigned int*)&obj->unk30 = 0x3DCCCCCD;
-                *(unsigned int*)&obj->unk34 = 0x41A00000;
+                *(unsigned int*)&obj->usedImpulseFraction = 0x3DCCCCCD;
+                *(unsigned int*)&obj->maxAcceleration = 0x41A00000;
             }
-            obj->unk30 = usedImpulseFraction;
-            obj->unk34 = maxAcceleration;
+            obj->usedImpulseFraction = usedImpulseFraction;
+            obj->maxAcceleration = maxAcceleration;
             hkpWorldConstraintUtil_addModifier((long long)instance, (long long*)constraintOwner, (short*)obj);
         }
         Struct_140b87010_v15* result = (Struct_140b87010_v15*)TlsGetValue(hkMonitorStream_m_instance);
-        Struct_140b87010_v16* monitorEntry = (Struct_140b87010_v16*)result->unk08;
+        Struct_140b87010_v16* monitorEntry = (Struct_140b87010_v16*)result->monitorEntry;
         if ((unsigned long long)monitorEntry < result->unk18) {
             monitorEntry->unk00 = str_Et;
             unsigned long long t = __rdtsc();
             monitorEntry->unk08 = t;
-            result->unk08 = (unsigned long long)&monitorEntry->unk10;
+            result->monitorEntry = (unsigned long long)&monitorEntry->unk10;
         }
         return result;
     }

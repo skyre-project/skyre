@@ -23,7 +23,7 @@ struct Struct_14134e9b0_v12 {
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
     unsigned long long unk20;           // 20
-    char* unk28;                        // 28
+    char* contentIdText;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14134e9b0_v12) == 0x30, "Struct_14134e9b0_v12 layout");
 }
@@ -45,13 +45,13 @@ struct Struct_14134e9b0_a2 {
     unsigned char unk110[0x60];         // 110
     unsigned char unk170[0x120];        // 170
     unsigned char unk290[0x120];        // 290
-    void* unk3B0;                       // 3B0
+    void* hardwareBase;                       // 3B0  src: GUESS (low)
     void* unk3B8;                       // 3B8
     unsigned char _pad_3C0[0x8];
     unsigned long long unk3C8;          // 3C8
     unsigned long long unk3D0;          // 3D0
     unsigned char _pad_3D8[0x40];
-    void* unk418;                       // 418
+    void* versionBase;                       // 418  src: GUESS (low)
     void* unk420;                       // 420
     unsigned char _pad_428[0x8];
     unsigned long long unk430;          // 430
@@ -62,7 +62,7 @@ struct Struct_14134e9b0_a2 {
     unsigned int unk620;                // 620
     unsigned char unk624;               // 624
     unsigned char _pad_625[0x3];
-    void* unk628;                       // 628
+    void* categoryBase;                       // 628  src: GUESS (low)
     void* unk630;                       // 630
     unsigned char _pad_638[0x8];
     unsigned long long unk640;          // 640
@@ -129,11 +129,11 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium)
     JsonWriter_WriteTextMember(unk21FB8, "overview", (void*)get_str(&manifest->unk290));
 
     JsonWriter_BeginArray_Named(unk21FB8, "hardware_platforms");
-    unsigned long long* unk3B0 = (unsigned long long*)manifest->unk3B0;
+    unsigned long long* unk3B0 = (unsigned long long*)manifest->hardwareBase;
     if (unk3B0 == (unsigned long long*)manifest->unk3B8)
         unk3B0 = &manifest->unk3D0;
     while (true) {
-        unsigned long long* hardwareBase = (unsigned long long*)manifest->unk3B0;
+        unsigned long long* hardwareBase = (unsigned long long*)manifest->hardwareBase;
         unsigned long long unk3C8 = manifest->unk3C8;
         unsigned long long* stringsEnd = (hardwareBase == (unsigned long long*)manifest->unk3B8)
                                              ? (unsigned long long*)&manifest->unk3D0 + unk3C8
@@ -147,11 +147,11 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium)
     JsonWriter_EndArray((long long*)unk21FB8);
 
     JsonWriter_BeginArray_Named(unk21FB8, "content_versions");
-    Struct_14134e9b0_v12* unk418 = (Struct_14134e9b0_v12*)manifest->unk418;
+    Struct_14134e9b0_v12* unk418 = (Struct_14134e9b0_v12*)manifest->versionBase;
     if ((char*)unk418 == (char*)manifest->unk420)
         unk418 = (Struct_14134e9b0_v12*)&manifest->unk438;
     while (true) {
-        char* versionBase = (char*)manifest->unk418;
+        char* versionBase = (char*)manifest->versionBase;
         unsigned long long entriesSize = 0x30ULL * manifest->unk430;
         char* entriesEnd = (versionBase == (char*)manifest->unk420)
                                ? (char*)&manifest->unk438 + entriesSize
@@ -161,7 +161,7 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium)
         JsonWriter_BeginObject_AsMember(unk21FB8);
 
         {
-            const char* contentIdText = unk418->unk28;
+            const char* contentIdText = unk418->contentIdText;
             JsonWriter_BeginMember(unk21FB8);
             JsonWriter_WriteKey(unk21FB8, "content_id");
             TempStr tmp;
@@ -208,11 +208,11 @@ extern "C" void sub_14134e9b0(Struct_14134e9b0_a1* writer /* src: GUESS (medium)
     }
     if (manifest->unk7C8) {
         JsonWriter_BeginArray_Named(unk21FB8, "categories");
-        char* unk628 = (char*)manifest->unk628;
+        char* unk628 = (char*)manifest->categoryBase;
         if (unk628 == (char*)manifest->unk630)
             unk628 = (char*)&manifest->unk648;
         while (true) {
-            char* categoryBase = (char*)manifest->unk628;
+            char* categoryBase = (char*)manifest->categoryBase;
             unsigned long long categoryBytes = 0x60ULL * manifest->unk640;
             char* categoryEnd = (categoryBase == (char*)manifest->unk630)
                             ? (char*)&manifest->unk648 + categoryBytes

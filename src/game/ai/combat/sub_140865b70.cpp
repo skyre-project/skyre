@@ -28,7 +28,7 @@ namespace {
 // Struct_140865b70_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140865b70_item {
     unsigned char _pad_0[0x34];
-    float unk34;  // 34
+    float itemVal;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140865b70_item) == 0x38, "Struct_140865b70_item layout");
 }
@@ -59,9 +59,9 @@ extern "C" void sub_140865b70(clib::BSScrapArray<void>* scrapArray /* src: GUESS
                 int mid = lo + ((hi - lo) >> 1);  // src: GUESS (medium)
                 char** data = (char**)scrapArray->data;  // src: GUESS (medium)
                 Struct_140865b70_item* item = (Struct_140865b70_item*)itemPtr->unk00;  // src: GUESS (medium)
-                float itemVal = item->unk34;  // src: GUESS (medium)
+                float itemVal = item->itemVal;  // src: GUESS (medium)
                 Struct_140865b70_item* midItem = (Struct_140865b70_item*)data[mid];  // src: GUESS (medium)
-                int cmp = (itemVal > midItem->unk34) ? -1 : 1;  // src: GUESS (medium)
+                int cmp = (itemVal > midItem->itemVal) ? -1 : 1;  // src: GUESS (medium)
                 if (cmp > 0) {
                     lo = mid + 1;
                 } else if (cmp < 0) {

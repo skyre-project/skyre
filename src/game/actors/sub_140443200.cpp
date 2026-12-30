@@ -5,7 +5,7 @@ namespace {
 // Struct_140443200_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140443200_entry {
     unsigned char _pad_0[0x110];
-    unsigned int unk110;  // 110
+    unsigned int fieldValue;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140443200_entry) == 0x118, "Struct_140443200_entry layout");
@@ -19,7 +19,7 @@ extern "C" __int64 sub_140443200(int targetValue /* src: GUESS (low) */) {
         if (matchIndex != 0xFFFFFFFFu) break;
         unsigned int fieldValue = 0xFFFFFFFFu;  // src: GUESS (medium) (value read from entry +0x110)
         Struct_140443200_entry* entry = (Struct_140443200_entry*)((char**)g_ActorValueList_ctor_pTable)[i + 1];  // src: GUESS (medium) (table entry, skipping slot 0)
-        if (entry) fieldValue = entry->unk110;
+        if (entry) fieldValue = entry->fieldValue;
         matchIndex = curIndex;
         if ((int)fieldValue != targetValue) matchIndex = 0xFFFFFFFFu;
     }

@@ -15,7 +15,7 @@ namespace {
 // Struct_1415fe5b0_button3A: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe5b0_button3A {
     Struct_1415fe5b0_unk00* unk00;      // 00
-    bool unk08;                         // 08
+    bool active;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_1415fe5b0_button3A) == 0x10, "Struct_1415fe5b0_button3A layout");
@@ -35,11 +35,11 @@ namespace {
 // Struct_1415fe5b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415fe5b0_self {
     unsigned char _pad_0[0x6C];
-    float unk6C;                        // 6C
+    float prev;                        // 6C  src: GUESS (low)
     float unk70;                        // 70
     float unk74;                        // 74
     int unk78;                          // 78
-    float unk7C;                        // 7C
+    float blend;                        // 7C  src: GUESS (low)
     long long unk80;                    // 80
     float unk88;                        // 88
     unsigned char _pad_8C[0xC];
@@ -66,7 +66,7 @@ extern "C" void** sub_1415fe5b0(Struct_1415fe5b0_self* self /* src: GUESS (high)
     float upperLimit = (2.3f - shortfall) * self->unk88;  // src: GUESS (medium)
     if (!(clampedTarget > upperLimit)) clampedTarget = upperLimit;
     if (self->unk74 != clampedTarget) {
-        float prevValue = self->unk6C;  // src: GUESS (medium)
+        float prevValue = self->prev;  // src: GUESS (medium)
         float blend;  // src: GUESS (low)
         float storedPrev;  // src: GUESS (low)
         if (prevValue == clampedTarget) {
@@ -76,17 +76,17 @@ extern "C" void** sub_1415fe5b0(Struct_1415fe5b0_self* self /* src: GUESS (high)
             blend = 0.2f;
             storedPrev = prevValue;
         }
-        self->unk6C = storedPrev;
+        self->prev = storedPrev;
         self->unk80 = 0;
         self->unk70 = prevValue;
         self->unk74 = clampedTarget;
-        self->unk7C = blend;
+        self->blend = blend;
         self->unk78 = 1;
     }
     Struct_1415fe5b0_button3A* button3A = self->unkB0;  // src: GUESS (medium)
     bool active = clampedTarget > upperLimit;  // src: GUESS (medium)
     if ((char*)button3A->unk00 == UI_Button3_vftable) {
-        button3A->unk08 = active;
+        button3A->active = active;
     } else {
         (*(void (**)(void*, bool))(button3A->unk00)->unk28)(button3A, active);
     }

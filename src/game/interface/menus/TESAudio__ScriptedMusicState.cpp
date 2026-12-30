@@ -14,7 +14,7 @@ namespace {
 struct Struct_1405e9f70_arrayField {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* dataPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e9f70_arrayField) == 0x10, "Struct_1405e9f70_arrayField layout");
 }
@@ -60,9 +60,9 @@ __int64 TESAudio__ScriptedMusicState::Add(BGSMusicType* item /* src: GUESS (low)
             char* dataPtr;  // src: GUESS (medium) (array data pointer, inline or heap)
             // high bit clear means the data is heap-allocated; set means it sits inline
             if (arrayField->unk00 >= 0)
-                dataPtr = (char*)arrayField->unk08;
+                dataPtr = (char*)arrayField->dataPtr;
             else
-                dataPtr = (char*)&arrayField->unk08;
+                dataPtr = (char*)&arrayField->dataPtr;
             ((__int64*)dataPtr)[insertIndex] = (__int64)item;
         }
         void** formLink = (void**)&static_cast<BSIMusicType&>(*item);  // src: GUESS (low) (sub-object of item)

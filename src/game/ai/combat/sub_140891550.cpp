@@ -39,7 +39,7 @@ struct Struct_140891550_bucket;
 namespace {
 // Struct_140891550_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140891550_bucket {
-    unsigned int unk00;  // 00
+    unsigned int keyVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
@@ -97,7 +97,7 @@ reload:
     if (bucket->unk28) {
         Struct_140891550_bucket* node = bucket;  // src: GUESS (medium)
         do {
-            if (node->unk00 == keyVal) {
+            if (node->keyVal == keyVal) {
                 node->unk08 = value->unk00;
                 node->unk10 = value->unk08;
                 node->unk18 = value->unk10;
@@ -125,11 +125,11 @@ reload:
         } while (!candidate);
         map->free = freeCount - 1;
         int hashBuf[14];  // src: GUESS (low)
-        BSCRC32_CRC_4Bytes((unsigned*)hashBuf, bucket->unk00);
+        BSCRC32_CRC_4Bytes((unsigned*)hashBuf, bucket->keyVal);
         Struct_140891550_homeBucket* homeBucket = (Struct_140891550_homeBucket*)(buckets + 0x30ULL * ((unsigned)hashBuf[0] & (unsigned)(map->capacity - 1)));  // src: GUESS (medium)
         if ((char*)bucket == (char*)homeBucket) {
             char* nextNode = (char*)bucket->unk28;  // src: GUESS (medium)
-            freeSlot->unk00 = *key;
+            freeSlot->keyVal = *key;
             freeSlot->unk08 = value->unk00;
             freeSlot->unk10 = value->unk08;
             freeSlot->unk18 = value->unk10;
@@ -144,7 +144,7 @@ reload:
             copyNode((char*)freeSlot, (char*)bucket);
             homeBucket->unk28 = (char*)freeSlot;
             char* prevHead = (char*)map->sentinel;  // src: GUESS (medium)
-            bucket->unk00 = *key;
+            bucket->keyVal = *key;
             bucket->unk08 = value->unk00;
             bucket->unk10 = value->unk08;
             bucket->unk18 = value->unk10;
@@ -154,7 +154,7 @@ reload:
         }
     } else {
         char* prevHead = (char*)map->sentinel;  // src: GUESS (medium)
-        bucket->unk00 = keyVal;
+        bucket->keyVal = keyVal;
         bucket->unk08 = value->unk00;
         bucket->unk10 = value->unk08;
         bucket->unk18 = value->unk10;

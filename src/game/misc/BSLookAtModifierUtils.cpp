@@ -182,7 +182,7 @@ static_assert(sizeof(Struct_140bbeab0_dst) == 0x18, "Struct_140bbeab0_dst layout
 namespace {
 // Struct_140bbeab0_lastElem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bbeab0_lastElem {
-    unsigned short unk00;  // 00
+    unsigned short boneIndex;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
 };
 static_assert(sizeof(Struct_140bbeab0_lastElem) == 0x8, "Struct_140bbeab0_lastElem layout");
@@ -208,11 +208,11 @@ namespace {
 // Struct_140bbeab0_rb: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbeab0_rb {
     Struct_140bbeab0_dst* unk00;        // 00
-    int unk08;                          // 08
+    int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
+    int index;                          // 10  src: GUESS (low)
     int unk14;                          // 14
-    Struct_140bbeab0_mapPtr* unk18;     // 18
+    Struct_140bbeab0_mapPtr* mapPtr;     // 18  src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x7];
 };
@@ -290,7 +290,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
 
     int count1 = lookAtModifier->bonesSize;
     Struct_140bbeab0_lastElem* lastElem = (Struct_140bbeab0_lastElem*)&((Struct_BSLookAtModifier_bonesData_el*)lookAtModifier->bonesData)[((int64_t)(count1 - 1))];
-    if ((int16_t)lastElem->unk00 < numBones) {
+    if ((int16_t)lastElem->boneIndex < numBones) {
         Struct_140bbeab0_tls0* tls1 = (Struct_140bbeab0_tls0*)TlsGetValue(hkMonitorStream_m_instance);
         Struct_140bbeab0_cur1* cur1 = (Struct_140bbeab0_cur1*)tls1->unk08;
         if ((uint64_t)cur1 < tls1->unk18) {
@@ -317,7 +317,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
         V4 localDir;
 
         if (lookAtModifier->lookAtTarget) {
-            int16_t boneIdx = lastElem->unk00;
+            int16_t boneIdx = lastElem->boneIndex;
             float limitAngle = lookAtModifier->limitAngleDegrees * degToRad;
             Xf* boneXf;
             if (*((uint8_t*)&((unsigned int*)pose->unk28)[(int64_t)boneIdx]) & 2) {
@@ -393,7 +393,7 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                         if (!rb) {
                             rb = (Struct_140bbeab0_rb*)*(uint64_t**)&((Struct_140bbeab0_unk00*)context->unk00)->unk80;
                         }
-                        Struct_140bbeab0_mapPtr* mapPtr = rb->unk18;
+                        Struct_140bbeab0_mapPtr* mapPtr = rb->mapPtr;
                         int64_t evId = (int)lookAtModifier->targetOutOfLimitEventId;
                         struct {
                             __m128 lo;
@@ -410,20 +410,20 @@ void BSLookAtModifierUtils::modifyInternal(BSLookAtModifier* lookAtModifier /* s
                                 evId = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault((const HashTable*)((uint64_t)mapPtr + 0x20), (int)evId + 1, 0xFFFFFFFFFFFFFFFFULL);
                             }
                         }
-                        int cap = rb->unk08;
+                        int cap = rb->capacity;
                         evItem.lo.m128_i32[0] = evId;
                         if (rb->unk14 >= cap) {
                             int want = cap ? (cap * 2) : 8;
                             hkbEventQueue_Reserve((RingBuf*)rb, want);
                         }
-                        if (rb->unk10 == rb->unk08) {
-                            rb->unk10 = 0;
+                        if (rb->index == rb->capacity) {
+                            rb->index = 0;
                         }
-                        int64_t idx = rb->unk10;
+                        int64_t idx = rb->index;
                         Struct_140bbeab0_dst* dst = &rb->unk00[idx];
                         _mm_storeu_ps((float*)dst, evItem.lo);
                         dst->unk10 = evItem.hi;
-                        rb->unk10 += 1;
+                        rb->index += 1;
                         rb->unk14 += 1;
                         lookAtModifier->targetOutsideLimits = 1;
                         goto after_event;

@@ -31,7 +31,7 @@ struct Struct_141083d50_ShapeObj_src {
     unsigned char _pad_8[0x8];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x4];
-    int unk1C;  // 1C
+    int elemCount;  // 1C  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned char unk30[0x4];           // 30
     unsigned char unk34[0x4];           // 34
@@ -88,7 +88,7 @@ struct ShapeObj : BasePart {
         *(__m128*)&self->unk90[0] = _mm_unpacklo_ps(_mm_unpacklo_ps(x3, x0), _mm_unpacklo_ps(x2, x1));
 
         char* arrPart = reinterpret_cast<char*>(&arr);  // src: GUESS (medium)
-        int elemCount = src->unk1C;  // src: GUESS (medium)
+        int elemCount = src->elemCount;  // src: GUESS (medium)
         for (int i = 0; i < elemCount; ++i) {
             __int64* elem = reinterpret_cast<__int64*>(&((__int64(*)[2])src->unk10)[static_cast<uint32_t>(i)]);  // src: GUESS (medium)
             uint32_t slot = ((NiTLargeObjectArray*)arrPart)->_freeIdx;  // src: GUESS (medium)

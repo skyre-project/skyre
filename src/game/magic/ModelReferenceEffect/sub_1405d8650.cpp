@@ -21,7 +21,7 @@ struct Struct_1405d8650_container {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1405d8650_container) == 0x128, "Struct_1405d8650_container layout");
@@ -36,7 +36,7 @@ extern "C" int sub_1405d8650(Struct_1405d8650_node* node /* src: GUESS (medium) 
     Struct_1405d8650_container* container = (Struct_1405d8650_container*)(char*)((NiObject*)node)->AsNode();  // src: GUESS (medium) child container from vslot 3; class: RECORDED (receiver seen in the original game)
     if (!container)
         return 0;
-    unsigned childCount = container->unk122;  // src: GUESS (medium) u16 count at +0x122
+    unsigned childCount = container->childCount;  // src: GUESS (medium) u16 count at +0x122
     if (!childCount)
         return 0;
     unsigned i = 0;  // src: GUESS (high) loop index

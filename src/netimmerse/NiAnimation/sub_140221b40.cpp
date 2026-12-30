@@ -13,7 +13,7 @@ struct Struct_140221b40_container {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140221b40_container) == 0x128, "Struct_140221b40_container layout");
@@ -32,10 +32,10 @@ extern "C" __int64 sub_140221b40(BSMultiTargetTreadTransfController* owner /* sr
     Struct_140221b40_container* container = (Struct_140221b40_container*)retval;  // src: GUESS (low)
     if (container) {
         unsigned int index = 0;  // src: GUESS (medium)
-        if (container->unk122) {
+        if (container->retval) {
             do {
                 sub_140221b40(owner, (NiAVObject*)(((char**)container->unk118)[(unsigned __int64)index]));
-                retval = container->unk122;
+                retval = container->retval;
                 index++;
             } while (index < (unsigned int)retval);
         }

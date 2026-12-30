@@ -49,7 +49,7 @@ namespace {
 struct Struct_140c81ff0_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* rows;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c81ff0_a2) == 0x18, "Struct_140c81ff0_a2 layout");
 }
@@ -75,9 +75,9 @@ static_assert(sizeof(Struct_140c81ff0_sphData) == 0x24, "Struct_140c81ff0_sphDat
 namespace {
 // Struct_140c81ff0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c81ff0_a1 {
-    void* unk00;  // 00
+    void* sphData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* sphBase;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c81ff0_a1) == 0x18, "Struct_140c81ff0_a1 layout");
 }
@@ -117,10 +117,10 @@ inline float hsum3(__m128 v) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c81ff0(Struct_140c81ff0_a1* sphereA /* src: GUESS (low) */, Struct_140c81ff0_a2* capsuleB /* src: GUESS (low) */, Struct_140c81ff0_a3* settings /* src: GUESS (low) */, char** collector /* src: GUESS (low) */) {
     timerMark(str_TtSphereCapsule);
-    __m128* rows = (__m128*)capsuleB->unk10;
+    __m128* rows = (__m128*)capsuleB->rows;
     __m128* cap = (__m128*)capsuleB->unk00;
-    Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)sphereA->unk00;
-    Struct_140c81ff0_v16* sphBase = (Struct_140c81ff0_v16*)sphereA->unk10;
+    Struct_140c81ff0_sphData* sphData = (Struct_140c81ff0_sphData*)sphereA->sphData;
+    Struct_140c81ff0_v16* sphBase = (Struct_140c81ff0_v16*)sphereA->sphBase;
     __m128 pts[2];  // pts[0] = point A, pts[1] = point B
     {
         __m128 r0 = rows[0], r1 = rows[1], r2 = rows[2], r3 = rows[3];

@@ -46,7 +46,7 @@ namespace {
 // Struct_140604d10_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140604d10_s {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* releaseRef;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140604d10_s) == 0x40, "Struct_140604d10_s layout");
 }
@@ -62,18 +62,18 @@ extern "C" void* sub_140604d10(Struct_140604d10_self* self, Struct_140604d10_src
     Struct_140604d10_d* d = (Struct_140604d10_d*)&dst->unk30;
     d->unk38 = 0;
     Struct_140604d10_s* s = (Struct_140604d10_s*)&src->unk30;
-    void* heldFn = s->unk38;
+    void* heldFn = s->releaseRef;
     if (heldFn) {
         if (heldFn != (void*)s) {
             d->unk38 = heldFn;
             goto done;
         }
         d->unk38 = (*(void* (**)(void*, void*))(*(char**)heldFn + 8))(heldFn, d);
-        void* releaseRef = s->unk38;
+        void* releaseRef = s->releaseRef;
         if (releaseRef) {
             (*(void (**)(void*, bool))(*(char**)releaseRef + 0x20))(releaseRef, releaseRef != (void*)s);
         done:
-            s->unk38 = 0;
+            s->releaseRef = 0;
         }
     }
     return self;

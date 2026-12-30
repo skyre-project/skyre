@@ -23,7 +23,7 @@ namespace {
 // Struct_141579250_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_freeSlot {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141579250_freeSlot) == 0x10, "Struct_141579250_freeSlot layout");
 }
@@ -41,7 +41,7 @@ namespace {
 // Struct_141579250_prevHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_prevHome {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141579250_prevHome) == 0x10, "Struct_141579250_prevHome layout");
 }
@@ -72,7 +72,7 @@ namespace {
 // Struct_141579250_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141579250_node {
     void* unk00;                        // 00
-    Struct_141579250_node* unk08;       // 08
+    Struct_141579250_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141579250_node) == 0x10, "Struct_141579250_node layout");
 }
@@ -112,7 +112,7 @@ extern "C" char sub_141579250(clib::BSTScatterTableBody* table /* src: GUESS (me
                 node->unk00 = value->unk00;
                 return 1;
             }
-            node = node->unk08;
+            node = node->next;
         } while ((char*)node != (char*)table->sentinel);
         count = table->free;
         freeSlot = 0;
@@ -132,13 +132,13 @@ extern "C" char sub_141579250(clib::BSTScatterTableBody* table /* src: GUESS (me
         if ((char*)bucket == (char*)prevHome) {
             oldNext = bucket->unk08;
             freeSlot->unk00 = value->unk00;
-            freeSlot->unk08 = oldNext;
+            freeSlot->next = oldNext;
             *(char**)&bucket->unk08 = (char*)freeSlot;
         } else {
-            for (it = (Struct_141579250_it*)prevHome->unk08; (char*)it != (char*)bucket; it = (Struct_141579250_it*)it->unk08)
+            for (it = (Struct_141579250_it*)prevHome->freeSlot; (char*)it != (char*)bucket; it = (Struct_141579250_it*)it->unk08)
                 prevHome = (Struct_141579250_prevHome*)it;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
-            prevHome->unk08 = (char*)freeSlot;
+            prevHome->freeSlot = (char*)freeSlot;
             oldHead = (char*)table->sentinel;
             bucket->unk00 = value->unk00;
             *(char**)&bucket->unk08 = oldHead;

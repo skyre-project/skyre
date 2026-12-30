@@ -38,7 +38,7 @@ struct Struct_140473c90_manager {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* table;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140473c90_manager) == 0x1A8, "Struct_140473c90_manager layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_140473c90_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140473c90_node) == 0x18, "Struct_140473c90_node layout");
 }
@@ -150,12 +150,12 @@ void BGSProcedureGuardExecState::LoadGame(BGSLoadGameBuffer* reader /* src: GUES
         Struct_140473c90_manager* manager = (Struct_140473c90_manager*)BSTSingletonImplicit_QInstance();  // src: GUESS (low)
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
-        char* table = (char*)manager->unk1A0;  // src: GUESS (medium)
+        char* table = (char*)manager->table;  // src: GUESS (medium)
         if (table) {
             Struct_140473c90_node* node = (Struct_140473c90_node*)(table + 0x18 * (unsigned long long)(hash & (manager->unk0C - 1)));  // src: GUESS (medium)
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != keyGuard.key) {
-                    node = (Struct_140473c90_node*)node->unk10;
+                    node = (Struct_140473c90_node*)node->next;
                     if ((char*)node == (char*)manager->unk18)
                         goto L9;
                 }

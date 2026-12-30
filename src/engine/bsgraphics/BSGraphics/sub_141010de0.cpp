@@ -59,8 +59,8 @@ namespace {
 // Struct_141010de0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010de0_bucket {
     unsigned long long unk00;           // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long resolved;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010de0_bucket) == 0x18, "Struct_141010de0_bucket layout");
 }
@@ -258,13 +258,13 @@ extern "C" unsigned sub_141010de0(char keepOnly400 /* src: GUESS (medium) */) {
         Struct_141010de0_bucket* bucket;  // src: GUESS (medium)
         long long resolved;  // src: GUESS (medium)
         if (g_BSGraphics_Renderer_pScatterEntry_2 &&
-            (bucket = &((Struct_141010de0_bucket*)g_BSGraphics_Renderer_pScatterEntry_2)[(hashLow & (unsigned)(g_BSGraphics_Renderer_int_5 - 1))], bucket->unk10)) {
+            (bucket = &((Struct_141010de0_bucket*)g_BSGraphics_Renderer_pScatterEntry_2)[(hashLow & (unsigned)(g_BSGraphics_Renderer_int_5 - 1))], bucket->next)) {
             while (bucket->unk00 != keyMasked) {
-                bucket = (Struct_141010de0_bucket*)bucket->unk10;
+                bucket = (Struct_141010de0_bucket*)bucket->next;
                 if ((char*)bucket == g_BSGraphics_Renderer_pScatterEntry)
                     goto LABEL_53;
             }
-            resolved = bucket->unk08;
+            resolved = bucket->resolved;
         } else {
         LABEL_53:
             createdLayout = BSGraphics_CreateInputLayout(keyMasked);

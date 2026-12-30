@@ -59,7 +59,7 @@ static_assert(sizeof(Struct_140bf0fe0_a1_unk58) == 0x48, "Struct_140bf0fe0_a1_un
 namespace {
 // Struct_140bf0fe0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bf0fe0_a1 {
-    long long unk00;  // 00
+    long long controlPalette;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
     int unk18;                          // 18
@@ -137,7 +137,7 @@ extern "C" void* sub_140bf0fe0(Struct_140bf0fe0_a1* self, float t, Struct_140bf0
     self->unk38 = v11;
     int unk30 = unk58->unk40->unk30;
     if (unk58->unk18 == unk30) {
-        long long controlPalette = self->unk00;
+        long long controlPalette = self->controlPalette;
         b.v29 = (long long)poseLocalSpace;
         return hkaKeyFrameHierarchyUtility_applyKeyFrame(t, &b, &self->unk20, controlPalette, stressOut);
     }
@@ -174,7 +174,7 @@ extern "C" void* sub_140bf0fe0(Struct_140bf0fe0_a1* self, float t, Struct_140bf0
             unk40 = (Struct_140bf0fe0_v18*)self->unk58->unk40;
         } while (index < unk40->unk30);
     }
-    long long unk00 = self->unk00;
+    long long unk00 = self->controlPalette;
     b.v29 = (long long)current;
     void* r = hkaKeyFrameHierarchyUtility_applyKeyFrame(t, &b, &self->unk20, unk00, stressOut);
     int alignedSize = (0x30 * unk20 + 0x7F) & 0xFFFFFF80;

@@ -8,7 +8,7 @@
 namespace {
 // Struct_140ecfd00_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecfd00_array {
-    void* unk00;                        // 00
+    void* elems;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     int unk10;  // 10
@@ -43,7 +43,7 @@ extern "C" void sub_140ecfd00(Struct_140ecfd00_array* array /* src: GUESS (mediu
     while (index == 0xFFFFFFFFu) {
         int mid = lo + ((hi - lo) >> 1);  // src: GUESS (high)
         unsigned long long keyVal = (unsigned long long)keyPtr->data;  // src: GUESS (medium)
-        unsigned long long* elems = (unsigned long long*)array->unk00;  // src: GUESS (medium)
+        unsigned long long* elems = (unsigned long long*)array->elems;  // src: GUESS (medium)
         if (keyVal > elems[mid]) {
             lo = mid + 1;
         } else if (keyVal >= elems[mid]) {
@@ -65,8 +65,8 @@ insert: {
     AllocF f;  // src: GUESS (low)
     f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     f.owner = (char*)array;
-    if (BSTArrayBase_InsertUninitialized(&array->unk10, &f, array->unk00, array->unk08, index, 8)) {
-        void** data = (void**)array->unk00;  // src: GUESS (medium)
+    if (BSTArrayBase_InsertUninitialized(&array->unk10, &f, array->elems, array->unk08, index, 8)) {
+        void** data = (void**)array->elems;  // src: GUESS (medium)
         BSFixedString_ctor_b1040(&data[index], keyPtr);
     }
 }

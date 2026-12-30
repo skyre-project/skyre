@@ -66,10 +66,10 @@ namespace {
 struct Struct_140507d00_a3 {
     unsigned char _pad_0[0xC];
     long unk0C;                         // 0C
-    void* unk10;                        // 10
+    void* subNode;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* created;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140507d00_a3) == 0x30, "Struct_140507d00_a3 layout");
 }
@@ -269,9 +269,9 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
         if (prev == expected) {
             {
                 FixedStr pathStr;
-                BSResourceCacheSlot* subNode = (BSResourceCacheSlot*)cacheSlot->unk10;
+                BSResourceCacheSlot* subNode = (BSResourceCacheSlot*)cacheSlot->subNode;
                 if (subNode) {
-                    cacheSlot->unk10 = nullptr;
+                    cacheSlot->subNode = nullptr;
                     Struct_140507d00_poolBase* poolBase = (Struct_140507d00_poolBase*)context->unk168;
                     if ((uintptr_t)subNode >= (uintptr_t)poolBase && (uintptr_t)subNode < (uintptr_t)&poolBase->unk5000) {
                         BSFixedString_Release((char**)&subNode->name);
@@ -313,7 +313,7 @@ extern "C" unsigned int sub_140507d00(Struct_140507d00_a1_2* context /* src: GUE
 
                     if (BSStream_Load((char*)&bsStream, resourcePath, (void**)tmp46.buf)) {
                         AllocObj* created = new AllocObj(*streamSlots, (char*)&bsStream);
-                        cacheSlot->unk28 = created;
+                        cacheSlot->created = created;
                         *((char*)((Struct_140507d00_created*)created)->unk10) = 1;
 
                         BSShaderResourceManager* allocMgr = (BSShaderResourceManager*)IRendererResourceManager_pInstance;

@@ -21,7 +21,7 @@ namespace {
 struct Struct_14122d010_data {
     unsigned char _pad_0[0x40];
     unsigned char unk40[0xC];           // 40  src: SHAPE (embedded object: address only)
-    float unk4C;                        // 4C
+    float scale;                        // 4C  src: GUESS (low)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14122d010_data) == 0x58, "Struct_14122d010_data layout");
@@ -97,7 +97,7 @@ void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: 
     V3 offset;  // src: GUESS (medium) scaled offset vector
     *(long long*)&offset = 0;
     offset.z = 0.0f;
-    if (data->unk4C <= 0.0f) {
+    if (data->scale <= 0.0f) {
         // no scale set: use the default offset constants
         offset.x = NiPoint3_ZERO;
         offset.y = g_HighProcessData_ctor_float;
@@ -105,7 +105,7 @@ void MovementHandlerAgentLargeDeltaIdle::UpdateSmallDelta(void** srcRef /* src: 
     } else {
         // scale set: take the forward vector (GetForwardVector) and scale it
         MovementUtils_ComputeDirectionFromEulerAngles(&data->unk40, &offset);
-        float scale = data->unk4C;  // src: GUESS (medium) scale factor
+        float scale = data->scale;  // src: GUESS (medium) scale factor
         data = (Struct_14122d010_data*)*srcRef;  // refresh after call
         offset.x = offset.x * scale;
         offset.y = offset.y * scale;

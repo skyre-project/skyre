@@ -62,7 +62,7 @@ struct Opaque_140a3c700_resolved;
 namespace {
 // Struct_140a0b4c0_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a0b4c0_tlsData {
-    unsigned int unk00;  // 00
+    unsigned int tlsValue;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140a0b4c0_tlsData) == 0x8, "Struct_140a0b4c0_tlsData layout");
@@ -699,9 +699,9 @@ NativeFunction0* NativeFunction0::Construct_140a0b4c0(const char* name, const ch
     unsigned long long initWord = 0;  // src: GUESS (low) (value stored at +0x28)
     *(unsigned int*)&initWord = 5;
     *(unsigned long long*)&this->_retType = initWord;
-    unsigned int tlsValue = tlsData->unk00;  // src: GUESS (low)
+    unsigned int tlsValue = tlsData->tlsValue;  // src: GUESS (low)
     // Read-modify-write of the TLS word is preserved as-is.
-    tlsData->unk00 = tlsValue;
+    tlsData->tlsValue = tlsValue;
     return this;
 }
 

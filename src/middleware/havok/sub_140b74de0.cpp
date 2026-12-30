@@ -39,7 +39,7 @@ namespace {
 // Struct_140b74de0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b74de0_a2 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* entityA;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b74de0_a2) == 0x30, "Struct_140b74de0_a2 layout");
 }
@@ -84,7 +84,7 @@ struct alignas(16) V4 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void* sub_140b74de0(Struct_140b74de0_a1* rackAndPinion /* src: GUESS (medium) */, Struct_140b74de0_a2* action /* src: GUESS (medium) */, Struct_140b74de0_a3* entityB, bool isLimited /* src: GUESS (low) */) {
     V4 axis, pivot, dirWorld, pivotWorld;
-    Struct_140b74de0_v4* entityA = (Struct_140b74de0_v4*)action->unk28;
+    Struct_140b74de0_v4* entityA = (Struct_140b74de0_v4*)action->entityA;
     char* limitedHingeConstraintData;
     if (isLimited) {
         hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

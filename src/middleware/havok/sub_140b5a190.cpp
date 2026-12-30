@@ -57,7 +57,7 @@ namespace {
 // Struct_140b5a190_shapeB: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b5a190_shapeB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeB;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5a190_shapeB) == 0x1C, "Struct_140b5a190_shapeB layout");
 }
@@ -179,7 +179,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
                         if (*allow) {
                             Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                             if (shapeB) {
-                                int64_t typeB = shapeB->unk18;
+                                int64_t typeB = shapeB->typeB;
                                 char* disp = (char*)castInput->dispatcher;
                                 unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                                 (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(
@@ -235,7 +235,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
                         if (*allow) {
                             Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                             if (shapeB) {
-                                int64_t typeB = shapeB->unk18;
+                                int64_t typeB = shapeB->typeB;
                                 char* disp = (char*)castInput->dispatcher;
                                 unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                                 (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(
@@ -304,7 +304,7 @@ extern "C" void sub_140b5a190(hkpWorld* worldRef /* src: GUESS (medium) */, hkpC
                     if (*allow) {
                         Struct_140b5a190_shapeB* shapeB = (Struct_140b5a190_shapeB*)*(void**)colB;
                         if (shapeB) {
-                            int64_t typeB = shapeB->unk18;
+                            int64_t typeB = shapeB->typeB;
                             char* disp = (char*)castInput->dispatcher;
                             unsigned char idx = *(unsigned char*)((typeA << 5) + disp + typeB + 0x2B0);
                             (*(void(__fastcall**)(void*, void*, void*, void*))(disp + (uint64_t)idx * 0x28 + 0xAC0))(

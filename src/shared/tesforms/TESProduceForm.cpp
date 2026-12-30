@@ -88,8 +88,8 @@ namespace {
 // Struct_1401ee4a0_castResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401ee4a0_castResult {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* harvestSound;                        // 08  src: GUESS (medium)
+    void* produceItem;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401ee4a0_castResult) == 0x18, "Struct_1401ee4a0_castResult layout");
 }
@@ -181,7 +181,7 @@ struct Struct_1401eeb10_firstChild {
     unsigned short unk122;              // 122
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x6];
-    unsigned int unk12C;  // 12C
+    unsigned int visibleBit;  // 12C  src: GUESS (low)
 };
 }
 namespace {
@@ -523,8 +523,8 @@ void TESProduceForm::CopyComponent(BaseFormComponent* apCopyFC /* name src: FO4_
     Struct_1401ee4a0_castResult* castResult = (Struct_1401ee4a0_castResult*)RTDynamicCast_a97da(apCopyFC, 0, BaseFormComponent_TypeDescriptor, TESProduceForm_TypeDescriptor, 0);  // src: GUESS (high)
     if (castResult) {
         // copy the two form pointers from the cast source
-        this->produceItem = (TESBoundObject*)castResult->unk10;
-        this->harvestSound = (BGSSoundDescriptorForm*)castResult->unk08;
+        this->produceItem = (TESBoundObject*)castResult->produceItem;
+        this->harvestSound = (BGSSoundDescriptorForm*)castResult->harvestSound;
         ++castResult;
         if (castResult) {
             // copy the 4-byte produce chance block
@@ -592,7 +592,7 @@ void TESProduceForm::UpdateProduce3D(TESObjectREFR* self, NiObject* target /* sr
             if (firstChild->unk124 == 2) {
                 unsigned visibleBit = (self->formFlags >> 0xd) & 1;  // src: GUESS (medium)
                 if (visibleBit < firstChild->unk122)
-                    firstChild->unk12C = visibleBit;
+                    firstChild->visibleBit = visibleBit;
                 // splitlocal_fix: retail stack record rsp+0x38..0x40 {elapsedTime +0x0, extraCount +0x4} as ONE object (were separate locals)
                 alignas(16) unsigned char slf_v10[0x8 + 0x10];  // src: GUESS (low)
                 using slf_v10_t0 = float;

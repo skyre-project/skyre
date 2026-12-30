@@ -24,7 +24,7 @@ namespace {
 // Struct_141054930_linkedRef: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141054930_linkedRef {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int filterTag;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141054930_linkedRef) == 0x50, "Struct_141054930_linkedRef layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_141054930_rttiList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141054930_rttiList {
     unsigned char _pad_0[0x8];
-    Struct_141054930_rttiList* unk08;  // 08
+    Struct_141054930_rttiList* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141054930_rttiList) == 0x10, "Struct_141054930_rttiList layout");
 }
@@ -68,7 +68,7 @@ extern "C" unsigned int sub_141054930(bhkRefObject* self /* src: GUESS (high) */
                 found = true;
                 break;
             }
-            rttiList = rttiList->unk08;
+            rttiList = rttiList->next;
         }
         bhkRefObject* target = found ? collObj : 0;  // src: GUESS (medium)
         if (target != 0) {
@@ -76,7 +76,7 @@ extern "C" unsigned int sub_141054930(bhkRefObject* self /* src: GUESS (high) */
             if (linked != 0) {
                 Struct_141054930_linkedRef* linkedRef = (Struct_141054930_linkedRef*)*(char**)&linked->referencedObject;  // src: GUESS (medium)
                 unsigned int filterTag = 0;  // src: GUESS (medium)
-                if (linkedRef != 0 && (char*)linkedRef != (char*)-0x20) filterTag = linkedRef->unk4C;
+                if (linkedRef != 0 && (char*)linkedRef != (char*)-0x20) filterTag = linkedRef->filterTag;
                 if (rec[0] != 0) filterTag = filterTag ^ ((rec[0] ^ filterTag) & 0x7f);
                 HavokCollidableRecord* collidable = bhkWorldObject_GetCollidable((bhkWorldObject*)linked);  // src: GUESS (medium)
                 if (collidable != 0) collidable->collisionFilterInfo = filterTag;

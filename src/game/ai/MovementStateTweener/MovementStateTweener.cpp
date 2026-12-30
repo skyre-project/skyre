@@ -56,7 +56,7 @@ namespace {
 // Struct_141233ae0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141233ae0_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* iface;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141233ae0_owner) == 0x10, "Struct_141233ae0_owner layout");
 }
@@ -75,7 +75,7 @@ namespace {
 // Struct_141233460_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141233460_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* provider;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141233460_self) == 0x10, "Struct_141233460_self layout");
 }
@@ -84,7 +84,7 @@ namespace {
 // Struct_1412336e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412336e0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* provider;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412336e0_self) == 0x10, "Struct_1412336e0_self layout");
 }
@@ -218,7 +218,7 @@ void MovementStateTweener::DoGetPathingLocation(char* out /* src: GUESS (low) */
 void MovementStateTweener::DoGetLocation(float* out /* src: GUESS (high) */) {
     SKD_FN(141233460);
     Struct_141233460_self* self = (Struct_141233460_self*)this;
-    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->unk08;  // src: GUESS (high)
+    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->provider;  // src: GUESS (high)
     Struct_141233460_ifc* ifc;  // src: GUESS (high)
     if (!provider || (ifc = (Struct_141233460_ifc*)((void* (*)(void*, void*))((void**)provider->unk00)[3])(provider, IMovementQueryTweener_TypeString)) == 0) {
         void* inner = *(void**)((char*)self - 8);  // src: GUESS (high)
@@ -263,7 +263,7 @@ void MovementStateTweener::DoGetLocation(float* out /* src: GUESS (high) */) {
 void MovementStateTweener::DoGetEulerAngles(float* out /* src: GUESS (medium) */) {
     SKD_FN(1412336e0);
     Struct_1412336e0_self* self /* src: GUESS (high) */ = (Struct_1412336e0_self*)this;
-    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->unk08;  // src: GUESS (medium) interface provider at [self+8]
+    Struct_141233460_ifc* provider = (Struct_141233460_ifc*)self->provider;  // src: GUESS (medium) interface provider at [self+8]
     Struct_141233460_ifc* ifc;  // src: GUESS (medium) tween-transform interface
     if (provider)
         ifc = (Struct_141233460_ifc*)((void* (*)(void*, void*))((void**)provider->unk00)[3])(provider, IMovementQueryTweener_TypeString);
@@ -371,7 +371,7 @@ float MovementStateTweener::GetAdjustedValue() {
 void MovementStateTweener::DoGetMovementRotation(char* out /* src: GUESS (low) */) {
     SKD_FN(141233ae0);
     Struct_141233ae0_owner* owner /* src: GUESS (low) */ = (Struct_141233ae0_owner*)this;
-    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)owner->unk08;  // src: GUESS (medium)
+    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)owner->iface;  // src: GUESS (medium)
     Struct_141233460_ifc* transformObj;  // src: GUESS (medium)
     if (iface)
         transformObj = (Struct_141233460_ifc*)iface->GetInterface_3(IMovementQueryTweener_TypeString);

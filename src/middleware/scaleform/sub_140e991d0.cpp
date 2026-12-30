@@ -37,7 +37,7 @@ namespace {
 // Struct_140e991d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e991d0_a1 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long count;           // 20  src: GUESS (medium)
     unsigned long long unk28;           // 28
     unsigned char _pad_30[0x8];
     unsigned long long unk38;           // 38
@@ -46,7 +46,7 @@ struct Struct_140e991d0_a1 {
     unsigned char _pad_50[0x8];
     unsigned long long unk58;  // 58
     unsigned char _pad_60[0x94];
-    int unkF4;  // F4
+    int style;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e991d0_a1) == 0xF8, "Struct_140e991d0_a1 layout");
 }
@@ -67,8 +67,8 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int vertexA
     unsigned long long cnt2;
     int triangleOffset;
 
-    triangle[2] = *(unsigned int*)&self->unk20;
-    cnt = self->unk20;
+    triangle[2] = *(unsigned int*)&self->count;
+    cnt = self->count;
     source[0] = vertexA;
     source[1] = vertexB;
     source[2] = vertexC;
@@ -84,41 +84,41 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int vertexA
 
     idx = cnt >> 10;
     if (idx >= self->unk28) {
-        GArrayPagedBase_allocatePage_9ac20(&self->unk20, idx);
-        cnt = self->unk20;
+        GArrayPagedBase_allocatePage_9ac20(&self->count, idx);
+        cnt = self->count;
     }
     blk = ((__int64*)self->unk38)[idx];
     p = 3 * (cnt & 0x3FF);  // swapfixA: 12-byte entries = 3 dwords (blk + 4*p)
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk00 = pr;
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk08 = triangleOffset;
     d = (unsigned int)triangleOffset + 1;
-    cnt = self->unk20 + 1;
-    self->unk20 = cnt;
+    cnt = self->count + 1;
+    self->count = cnt;
 
     idx = cnt >> 10;
     if (idx >= self->unk28) {
-        GArrayPagedBase_allocatePage_9ac20(&self->unk20, idx);
-        cnt = self->unk20;
+        GArrayPagedBase_allocatePage_9ac20(&self->count, idx);
+        cnt = self->count;
     }
     p = 3 * (cnt & 0x3FF);  // swapfixA: 12-byte entries = 3 dwords (blk + 4*p)
     blk = ((__int64*)self->unk38)[idx];
     pr = ((unsigned long long)vertexB) | ((unsigned long long)vertexC << 32);
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk00 = pr;
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk08 = d;
-    cnt = self->unk20 + 1;
-    self->unk20 = cnt;
+    cnt = self->count + 1;
+    self->count = cnt;
 
     idx = cnt >> 10;
     if (idx >= self->unk28) {
-        GArrayPagedBase_allocatePage_9ac20(&self->unk20, idx);
-        cnt = self->unk20;
+        GArrayPagedBase_allocatePage_9ac20(&self->count, idx);
+        cnt = self->count;
     }
     p = 3 * (cnt & 0x3FF);  // swapfixA: 12-byte entries = 3 dwords (blk + 4*p)
     blk = ((__int64*)self->unk38)[idx];
     pr = ((unsigned long long)vertexC) | ((unsigned long long)vertexA << 32);
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk00 = pr;
     ((Struct_140e991d0_blk*)(&((unsigned int*)blk)[p]))->unk08 = d + 1;
-    ++self->unk20;
+    ++self->count;
 
     rec = self->unk40;
     idx2 = rec >> 8;
@@ -134,6 +134,6 @@ extern "C" __int64 sub_140e991d0(Struct_140e991d0_a1* self, unsigned int vertexA
     ((Struct_140e991d0_blk_b*)((char*)blk + cnt2))->unk30 = *(unsigned long long*)&((Struct_140e991d0_destination*)destination)->unk10;
     ((Struct_140e991d0_blk_b*)((char*)blk + cnt2))->unk38 = style;
     ++self->unk40;
-    self->unkF4 = style;
+    self->style = style;
     return blk;
 }

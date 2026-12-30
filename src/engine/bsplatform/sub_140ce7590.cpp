@@ -6,7 +6,7 @@ namespace {
 // Struct_140ce7590_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce7590_block {
     unsigned char _pad_0[0x100];
-    unsigned long long unk100;  // 100
+    unsigned long long next;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce7590_block) == 0x108, "Struct_140ce7590_block layout");
 }
@@ -17,7 +17,7 @@ extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 extern "C" void sub_140ce7590(Struct_140ce7470* self /* src: GUESS (medium) */, char selectPath /* src: GUESS (medium) */) {
     unsigned long long* current = &self->unk08;  // src: GUESS (medium)
     Struct_140ce7590_block* head = (Struct_140ce7590_block*)*current;
-    unsigned long long next = head->unk100;  // src: GUESS (medium)
+    unsigned long long next = head->next;  // src: GUESS (medium)
     unsigned long long remembered;  // src: GUESS (medium)
     if ((unsigned long long)head == self->unk18) {
         self->unk10 = current;
@@ -34,7 +34,7 @@ extern "C" void sub_140ce7590(Struct_140ce7470* self /* src: GUESS (medium) */, 
         *current = next;
         return;
     }
-    first->unk100 = self->unk20;
+    first->next = self->unk20;
     unsigned long long old = *current;  // src: GUESS (medium)
     *current = next;
     self->unk20 = old;

@@ -17,10 +17,10 @@ struct Opaque_140eaf320_temp;
 namespace {
 // Struct_140eaf630_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eaf630_out {
-    void* unk00;                        // 00
+    void* buffer;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
-    int unk0C;                          // 0C
-    int unk10;                          // 10
+    int bufferAllocSize;                          // 0C  src: GUESS (medium)
+    int bufferReadSize;                          // 10  src: GUESS (medium)
     int unk14;                          // 14
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -209,10 +209,10 @@ unsigned NiFile::WriteAndSwap(const void* src /* src: GUESS (medium) */, unsigne
 void NiFile::get_info(void* out__p /* src: GUESS (medium) */) {
     SKD_FN(140eaf630);
     Struct_140eaf630_out* out = (Struct_140eaf630_out*)out__p;
-    out->unk00 = this->buffer;
+    out->buffer = this->buffer;
     out->unk08 = this->size();  // slot 0x38 = size()
-    out->unk0C = this->bufferAllocSize;
-    out->unk10 = this->bufferReadSize;
+    out->bufferAllocSize = this->bufferAllocSize;
+    out->bufferReadSize = this->bufferReadSize;
     out->unk14 = this->pos;
     int curPos = this->tell();  // slot 0x18 = tell()  // src: GUESS (medium)
     out->unk18 = curPos;

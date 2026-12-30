@@ -13,8 +13,8 @@ namespace {
 struct Struct_140385520_dest {
     unsigned char _pad_0[0x200];
     Struct_140385520_dest* unk200;      // 200
-    unsigned short unk208;              // 208
-    unsigned short unk20A;              // 20A
+    unsigned short length;              // 208  src: GUESS (low)
+    unsigned short capacity;              // 20A  src: GUESS (low)
     unsigned char _pad_20C[0x4];
 };
 static_assert(sizeof(Struct_140385520_dest) == 0x210, "Struct_140385520_dest layout");
@@ -37,7 +37,7 @@ extern "C" int sub_140385520(Struct_140385520_dest* self /* src: GUESS (medium) 
         ++len;
     } while (Buffer[len]);
     // self's string slot: capacity at +0x20A, pointer at +0x200, length at +0x208
-    unsigned int capacity = self->unk20A;  // src: GUESS (medium)
+    unsigned int capacity = self->capacity;  // src: GUESS (medium)
     unsigned int need = (unsigned int)len + 1;  // src: GUESS (medium)
     char* dest;  // src: GUESS (medium)
     if (need <= capacity) {
@@ -46,7 +46,7 @@ extern "C" int sub_140385520(Struct_140385520_dest* self /* src: GUESS (medium) 
         // no room: fall back to the inline buffer at self, capped at 0x200
         capacity = 0x200;
         self->unk200 = self;
-        self->unk20A = 0x200;
+        self->capacity = 0x200;
         dest = (char*)self;
         if (need > 0x200)
             need = 0x200;
@@ -71,7 +71,7 @@ extern "C" int sub_140385520(Struct_140385520_dest* self /* src: GUESS (medium) 
         } else {
             storedLen = 0;
         }
-        self->unk208 = storedLen;
+        self->length = storedLen;
     }
     return ret;  // src: GUESS (low)
 }

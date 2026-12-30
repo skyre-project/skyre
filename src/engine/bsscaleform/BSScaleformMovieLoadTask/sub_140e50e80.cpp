@@ -18,9 +18,9 @@ namespace {
 struct Struct_140e50e80_line {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned int unk08;                 // 08
+    unsigned int startPos;                 // 08  src: GUESS (low)
     int unk0C;                          // 0C
-    int unk10;                          // 10
+    int lineTop;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x2];
     unsigned short unk16;               // 16
     int unk18;                          // 18
@@ -73,7 +73,7 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
     if (outFlags)
         *outFlags = (line->unk00 >> 28) & 3u;
 
-    uint32_t startPos = line->unk08;  // src: GUESS (medium)
+    uint32_t startPos = line->startPos;  // src: GUESS (medium)
     if ((line->unk00 >> 31) != 0) {
         startPos &= 0xFFFFFFu;
         if (startPos == 0xFFFFFFu)
@@ -162,7 +162,7 @@ extern "C" bool sub_140e50e80(BSTask* textCtx /* src: GUESS (medium) */, uint64_
 
     float glyphLeft = (float)line->unk0C + (float)accumAdv;  // src: GUESS (medium)
     outRect[0] = glyphLeft;
-    float lineTop = line->unk10;  // src: GUESS (medium)
+    float lineTop = line->lineTop;  // src: GUESS (medium)
     outRect[2] = glyphLeft + curAdv;
     outRect[1] = lineTop;
 

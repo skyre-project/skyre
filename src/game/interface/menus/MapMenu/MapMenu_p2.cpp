@@ -87,9 +87,9 @@ namespace {
 struct Struct_14099d000_valArr {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int two;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
+    void* flagQword;                        // 28  src: GUESS (low)
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
 };
@@ -190,7 +190,7 @@ struct Struct_14099b4e0_marker {
     char* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0xC];
-    unsigned int unk18;  // 18
+    unsigned int markerKind;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14099b4e0_marker) == 0x20, "Struct_14099b4e0_marker layout");
@@ -403,12 +403,12 @@ BSEventNotifyControl MapMenu::ProcessEvent(const MenuOpenCloseEvent* a_event_ /*
         s64 flagQword;  // src: GUESS (low)
         *(unsigned char*)&flagQword = eventFlag;
         valArr->unk30 = 2;
-        if ((valArr->unk20 & 0x40) != 0) {
-            GFxValue_ObjectInterface_ObjectRelease(valArr->unk18, (char*)&valArr->unk18, (int*)valArr->unk28);
+        if ((valArr->two & 0x40) != 0) {
+            GFxValue_ObjectInterface_ObjectRelease(valArr->unk18, (char*)&valArr->unk18, (int*)valArr->flagQword);
             valArr->unk18 = 0;
         }
-        valArr->unk20 = two;
-        *(long long*)&valArr->unk28 = flagQword;
+        valArr->two = two;
+        *(long long*)&valArr->flagQword = flagQword;
         Opaque_14099d000_unusedCtx* unusedCtx;  // src: GUESS (low)
         FxValue_AssignAndInvokeCall(((Struct_14099d000_self_b*)self)[-1].unk00, str_ShowJournal, (Provider*)&rec, unusedCtx);
         unsigned char eventFlag2 = a_event->opening;  // src: GUESS (low)
@@ -521,7 +521,7 @@ void MapMenu::MarkerClick(FxDelegateArgs* self /* src: GUESS (low) */) {
 
     bool canFastTravel = Actor_IsOnFlyingMount((*(char**)&g_pPlayer), nullptr) && (uint8_t)GetSetting_bFlyingMountFastTravelCruiseEnabled_GENERAL((*(char**)&g_pPlayer));  // src: GUESS (medium)
 
-    uint32_t markerKind = marker->unk18;  // src: GUESS (medium)
+    uint32_t markerKind = marker->markerKind;  // src: GUESS (medium)
     if (markerKind == 0) {
         target = marker->unk08;
     } else if (markerKind == 1) {

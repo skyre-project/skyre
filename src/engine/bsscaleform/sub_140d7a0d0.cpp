@@ -33,11 +33,11 @@ namespace {
 struct Struct_140d7a0d0_freeNode {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int keyHash;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    unsigned int unk20;  // 20
+    unsigned int flags;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
-    void* unk28;  // 28
+    void* slotPayload;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a0d0_freeNode) == 0x30, "Struct_140d7a0d0_freeNode layout");
 }
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140d7a0d0_freeNode) == 0x30, "Struct_140d7a0d0_freeN
 namespace {
 // Struct_140d7a0d0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a0d0_table {
-    Struct_140d7a0d0_nodes* unk00;  // 00
+    Struct_140d7a0d0_nodes* nodes;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a0d0_table) == 0x8, "Struct_140d7a0d0_table layout");
 }
@@ -57,19 +57,19 @@ extern "C" void GFxResource_Release_07fb0(void* self);  // 140d07fb0
 extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (medium) */, long long sizeHint /* src: GUESS (low) */, Struct_140d7a0d0* record /* src: GUESS (medium) */, unsigned long long hashMask /* src: GUESS (medium) */) {
     long long retval;  // src: GUESS (medium)
     GHashSetBase_CheckExpand_7e8e0(table, (void*)sizeHint);
-    unsigned long long bucket = ((Struct_140d7a0d0_unk00*)table->unk00)->unk08 & hashMask;  // src: GUESS (medium)
-    ++*(unsigned long long*)table->unk00;
-    char* nodes = (char*)table->unk00;  // src: GUESS (medium)
+    unsigned long long bucket = ((Struct_140d7a0d0_unk00*)table->nodes)->unk08 & hashMask;  // src: GUESS (medium)
+    ++*(unsigned long long*)table->nodes;
+    char* nodes = (char*)table->nodes;  // src: GUESS (medium)
     Struct_140d7a0d0_freeNode* slot = (Struct_140d7a0d0_freeNode*)&((Struct_140d7a0d0_nodes_el*)nodes)[bucket];  // src: GUESS (medium)
     unsigned long long slotNext = slot->unk10;  // src: GUESS (low)
     if (slotNext == 0xFFFFFFFFFFFFFFFEull) {
         slot->unk10 = 0xFFFFFFFFFFFFFFFFull;
-        slot->unk18 = record->unk00;
+        slot->keyHash = record->unk00;
         unsigned flags = record->unk08;  // src: GUESS (low)
         retval = flags;
-        slot->unk20 = flags;
+        slot->flags = flags;
         Opaque_140d7a0d0_newPayload* payload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
-        slot->unk28 = payload;
+        slot->slotPayload = payload;
         if (!flags) {
             if (payload)
                 return GFxResource_AddRef_077d0(payload);
@@ -81,46 +81,46 @@ extern "C" long long sub_140d7a0d0(Struct_140d7a0d0_table* table /* src: GUESS (
             probe = capMask & (probe + 1);
         } while (((Struct_140d7a0d0_nodes_el*)nodes)[probe].unk10 != 0xFFFFFFFFFFFFFFFEull);
         Struct_140d7a0d0_freeNode* freeNode = (Struct_140d7a0d0_freeNode*)&((Struct_140d7a0d0_nodes_el*)nodes)[probe];  // src: GUESS (medium)
-        unsigned keyHash = slot->unk18;  // src: GUESS (low)
+        unsigned keyHash = slot->keyHash;  // src: GUESS (low)
         unsigned long long homeBucket = capMask & ((unsigned long long)keyHash ^ ((unsigned long long)keyHash >> 8));  // src: GUESS (low)
         if (homeBucket == bucket) {
             freeNode->unk10 = slotNext;
-            freeNode->unk18 = slot->unk18;
-            unsigned savedFlags = slot->unk20;  // src: GUESS (low)
-            freeNode->unk20 = savedFlags;
-            Opaque_140d7a0d0_newPayload* savedPayload = (Opaque_140d7a0d0_newPayload*)slot->unk28;  // src: GUESS (low)
-            freeNode->unk28 = savedPayload;
+            freeNode->keyHash = slot->keyHash;
+            unsigned savedFlags = slot->flags;  // src: GUESS (low)
+            freeNode->flags = savedFlags;
+            Opaque_140d7a0d0_newPayload* savedPayload = (Opaque_140d7a0d0_newPayload*)slot->slotPayload;  // src: GUESS (low)
+            freeNode->slotPayload = savedPayload;
             if (!savedFlags && savedPayload)
                 GFxResource_AddRef_077d0(savedPayload);
-            retval = GHashNode_assign_7c9c0(&slot->unk18, record);  // src: GUESS (low)
+            retval = GHashNode_assign_7c9c0(&slot->keyHash, record);  // src: GUESS (low)
             slot->unk10 = probe;
         } else {
             u64* link = (u64*)&((Struct_140d7a0d0_nodes_el*)nodes)[homeBucket].unk10;  // src: GUESS (low)
             for (unsigned long long nextIdx = *link; *link != bucket; nextIdx = *link)  // src: GUESS (low)
                 link = (u64*)&((Struct_140d7a0d0_nodes_el*)nodes)[nextIdx].unk10;
             freeNode->unk10 = slotNext;
-            freeNode->unk18 = slot->unk18;
-            unsigned savedFlags2 = slot->unk20;  // src: GUESS (low)
-            freeNode->unk20 = savedFlags2;
-            Opaque_140d7a0d0_newPayload* savedPayload2 = (Opaque_140d7a0d0_newPayload*)slot->unk28;  // src: GUESS (low)
-            freeNode->unk28 = savedPayload2;
+            freeNode->keyHash = slot->keyHash;
+            unsigned savedFlags2 = slot->flags;  // src: GUESS (low)
+            freeNode->flags = savedFlags2;
+            Opaque_140d7a0d0_newPayload* savedPayload2 = (Opaque_140d7a0d0_newPayload*)slot->slotPayload;  // src: GUESS (low)
+            freeNode->slotPayload = savedPayload2;
             if (!savedFlags2 && savedPayload2)
                 GFxResource_AddRef_077d0(savedPayload2);
             *link = probe;
-            slot->unk18 = record->unk00;
+            slot->keyHash = record->unk00;
             if (!record->unk08) {
                 Opaque_140d7a0d0_newPayload* recPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
                 if (recPayload)
                     GFxResource_AddRef_077d0(recPayload);
             }
-            if (!slot->unk20) {
-                Opaque_140d7a0d0_newPayload* slotPayload = (Opaque_140d7a0d0_newPayload*)slot->unk28;  // src: GUESS (low)
+            if (!slot->flags) {
+                Opaque_140d7a0d0_newPayload* slotPayload = (Opaque_140d7a0d0_newPayload*)slot->slotPayload;  // src: GUESS (low)
                 if (slotPayload)
                     GFxResource_Release_07fb0(slotPayload);
             }
-            slot->unk20 = record->unk08;
+            slot->flags = record->unk08;
             Opaque_140d7a0d0_newPayload* newPayload = (Opaque_140d7a0d0_newPayload*)*(void**)&record->unk10;  // src: GUESS (low)
-            slot->unk28 = newPayload;
+            slot->slotPayload = newPayload;
             retval = (long long)newPayload;
             slot->unk10 = 0xFFFFFFFFFFFFFFFFull;
         }

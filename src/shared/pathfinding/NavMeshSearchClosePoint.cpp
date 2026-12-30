@@ -87,7 +87,7 @@ namespace {
 // Struct_1404e84b0_mesh: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404e84b0_mesh {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* verts;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     char* unk28;  // 28
 };
@@ -132,8 +132,8 @@ struct Struct_1404e84b0_navData {
     unsigned char _pad_108[0x22];
     unsigned char unk12A;  // 12A
     unsigned char _pad_12B[0x5];
-    float unk130;                       // 130
-    float unk134;                       // 134
+    float minDist;                       // 130  src: GUESS (low)
+    float maxDist;                       // 134  src: GUESS (low)
     unsigned char unk138;               // 138
     unsigned char stochastic;           // 139  // src: FO4_PDB (confidence: medium) (PathingRequestClosePoint::bStochastic)
     unsigned char _pad_13A[0x2];
@@ -442,14 +442,14 @@ unsigned int NavMeshSearchClosePoint::IsGoalNode(char* apNode /* name src: FO4_P
         Struct_1404e84b0_mesh* mesh = (Struct_1404e84b0_mesh*)((Struct_1404e84b0_apNode*)apNode)->unk08;  // src: GUESS (medium)
         Struct_1404e84b0_tri* tri = (Struct_1404e84b0_tri*)(mesh->unk28 + ((size_t)((Struct_1404e84b0_apNode*)apNode)->unk10 << 4));  // src: GUESS (medium)
         if (navData->unk138 == 0 || ((tri->unk0C >> 6) & 1) != 0) {
-            float maxDist = navData->unk134;
-            float minDist = navData->unk130;
+            float maxDist = navData->maxDist;
+            float minDist = navData->minDist;
             float halfMax = maxDist * kFloat_0p5_copy3;
             minDist = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(minDist), _mm_set_ss(halfMax)));
             float maxDistSq = maxDist * maxDist;
             float minDistSq = minDist * minDist;
 
-            char* verts = mesh->unk10;
+            char* verts = mesh->verts;
             const float* vertA = (const float*)&((Struct_1404e84b0_a2_el*)verts)[((uint16_t*)tri)[0]];  // src: GUESS (low)
             const float* vertB = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->unk02];  // src: GUESS (low)
             const float* vertC = (const float*)&((Struct_1404e84b0_a2_el*)verts)[*(uint16_t*)&tri->unk04];  // src: GUESS (low)

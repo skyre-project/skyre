@@ -7,7 +7,7 @@ struct Struct_140cd58d0_self {
     unsigned char _pad_0[0x60];
     unsigned int unk60;  // 60
     unsigned char _pad_64[0x2C];
-    void* unk90;  // 90
+    void* callback;  // 90  src: GUESS (low)
     unsigned char _pad_98[0x8];
     void* unkA0;  // A0
 };
@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_140cd58d0_self) == 0xA8, "Struct_140cd58d0_self layo
 }
 extern "C" void* sub_140cd58d0(Struct_140cd58d0_self* self /* src: GUESS (medium) */) {
     typedef void (*Fn)(void*, unsigned int);
-    Fn callback = (Fn)self->unk90;  // src: GUESS (medium)
+    Fn callback = (Fn)self->callback;  // src: GUESS (medium)
     if (callback) {
         callback(self->unkA0, self->unk60);
         self->unkA0 = 0;
-        self->unk90 = 0;
+        self->callback = 0;
         return 0;
     }
     return (void*)callback;

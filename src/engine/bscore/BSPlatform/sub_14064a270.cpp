@@ -11,7 +11,7 @@ namespace {
 struct Struct_14064a270_slot {
     unsigned char _pad_0[0x60];
     long long unk60;                    // 60
-    void* unk68;                        // 68
+    void* callbackName;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064a270_slot) == 0x70, "Struct_14064a270_slot layout");
 }
@@ -37,7 +37,7 @@ extern "C" unsigned int sub_14064a270(Struct_140648d70* self, unsigned long long
                 self->unkD0 = 0;
                 functor[1] = (void*)BSPlatformManager_ProcessHandleRequestThunk;
                 functor[7] = functor;
-                if (slot->unk68) callbackName = (const char*)slot->unk68;
+                if (slot->callbackName) callbackName = (const char*)slot->callbackName;
                 long long handle = FileStreamRequests_Start((void*)callbackName, functor);  // src: GUESS (medium)
                 slot->unk60 = handle;
                 if (handle == -1LL && self->unk80) {

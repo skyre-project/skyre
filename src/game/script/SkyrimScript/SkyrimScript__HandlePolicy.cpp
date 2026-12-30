@@ -128,9 +128,9 @@ namespace {
 // Struct_1409b9b00_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409b9b00_entry {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int foundCount;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9b00_entry) == 0x18, "Struct_1409b9b00_entry layout");
 }
@@ -141,7 +141,7 @@ struct Struct_1409b9b00_entry2 {
     unsigned long long unk00;           // 00
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b9b00_entry2) == 0x18, "Struct_1409b9b00_entry2 layout");
 }
@@ -586,22 +586,22 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
         BSCRC32_CRC_8Bytes((unsigned*)&hashLo, handle);
         if (this->handleRefCounts.entries) {
             entry = &((Struct_1409b9b00_entry*)this->handleRefCounts.entries)[(unsigned long long)(hashLo & (this->handleRefCounts.capacity - 1))];
-            doneA = entry->unk10 == nullptr;
+            doneA = entry->next == nullptr;
             while (!doneA) {
                 if (entry->unk00 == handle) {
-                    foundCount = entry->unk08;
+                    foundCount = entry->foundCount;
                     if (foundCount)
                         goto LABEL_16;
                     break;
                 }
-                entry = (Struct_1409b9b00_entry*)entry->unk10;
+                entry = (Struct_1409b9b00_entry*)entry->next;
                 doneA = (char*)entry == (char*)this->handleRefCounts.sentinel;
             }
         }
         BSCRC32_CRC_8Bytes((unsigned*)&hashHi, handle);
         if (this->pendingPersistChanges.entries) {
             entry2 = &((Struct_1409b9b00_entry2*)this->pendingPersistChanges.entries)[(unsigned long long)(hashHi & (this->pendingPersistChanges.capacity - 1))];
-            doneB = entry2->unk10 == nullptr;
+            doneB = entry2->next == nullptr;
             while (!doneB) {
                 if (entry2->unk00 == handle) {
                     if (entry2->unk08)
@@ -609,7 +609,7 @@ long long SkyrimScript__HandlePolicy::RegisterHandleRef(unsigned long long handl
                     BSTHashMap_Erase_bbb20(&this->pendingPersistChanges, &handleKey);
                     goto LABEL_16;
                 }
-                entry2 = (Struct_1409b9b00_entry2*)entry2->unk10;
+                entry2 = (Struct_1409b9b00_entry2*)entry2->next;
                 doneB = (char*)entry2 == (char*)this->pendingPersistChanges.sentinel;
             }
         }

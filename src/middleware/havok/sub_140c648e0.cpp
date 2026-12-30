@@ -15,7 +15,7 @@ namespace {
 // Struct_140c648e0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c648e0_a2 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long memberName;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c648e0_a2) == 0x10, "Struct_140c648e0_a2 layout");
 }
@@ -25,6 +25,6 @@ extern "C" long long* sub_140c648e0(Struct_140c648e0_a1* self /* src: GUESS (med
     char accessor[24];
     hkClassMemberAccessor_ctor_b0160(accessor, &self->unk10, memberName);
     out->unk00 = (long long)self;
-    out->unk08 = memberName;
+    out->memberName = memberName;
     return (long long*)out;
 }

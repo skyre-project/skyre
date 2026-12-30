@@ -14,7 +14,7 @@ namespace {
 // Struct_1411d5750_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411d5750_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -29,7 +29,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0();  // 140ce0ca0
 extern "C" void sub_1411d5750(Struct_1411d5750_self* self /* src: GUESS (low) */) {
     try {
         // array of 0x40-byte entries at +0x8; header lacks these fields, so kept as raw bytes
-        Struct_1411d5750_entries* entries = (Struct_1411d5750_entries*)self->unk08;  // src: GUESS (medium)
+        Struct_1411d5750_entries* entries = (Struct_1411d5750_entries*)self->entries;  // src: GUESS (medium)
         unsigned* entryCount = &self->unk18;  // src: GUESS (medium)
         if (entries) {
             if (*entryCount) {

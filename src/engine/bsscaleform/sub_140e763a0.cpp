@@ -21,8 +21,8 @@ namespace {
 // Struct_140e763a0_g: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e763a0_g {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;               // 02
-    unsigned short unk04;               // 04
+    unsigned short adv;               // 02  src: GUESS (low)
+    unsigned short glyphWord;               // 04  src: GUESS (low)
     unsigned char unk06;                // 06
     unsigned char _pad_7[0x1];
 };
@@ -250,7 +250,7 @@ LABEL_2:
                             Struct_140e763a0_g* g = (Struct_140e763a0_g*)skipIter.cur;
                             if (!g || (uintptr_t)g >= skipIter.end)
                                 break;
-                            uint16_t glyphWord = g->unk04;
+                            uint16_t glyphWord = g->glyphWord;
                             if (glyphWord >= 0x1000u) {
                                 toSkip -= (uint64_t)glyphWord >> 12;
                                 ++skipGlyphs;
@@ -262,7 +262,7 @@ LABEL_2:
                             }
                             ++g;
                             skipIter.cur = (uintptr_t)g;
-                            if ((g->unk04 & 0xF000u) != 0 && st && skipIter.sub_pos < skipIter.sub_end) {
+                            if ((g->glyphWord & 0xF000u) != 0 && st && skipIter.sub_pos < skipIter.sub_end) {
                                 skipIter.sub_pos += st;
                                 Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&skipIter.sub_base);
                                 skipIter.step = 0;
@@ -315,7 +315,7 @@ LABEL_2:
                     if (!g || (uintptr_t)g >= drawIter.end || !curRem)
                         break;
                     if ((uint64_t)gIdx >= skipGlyphs) {
-                        int32_t adv = g->unk02;
+                        int32_t adv = g->adv;
                         if ((g->unk06 >> 6) & 1)
                             adv = -adv;
                         float curX = xAccum;
@@ -323,7 +323,7 @@ LABEL_2:
                         float glyphRight = (float)adv + curX;
                         int lineAscent = Scaleform_Render_Text_LineBuffer_Line_GetHeight((uintptr_t)line);
                         int lineDescent = sub_140e76fb0((uintptr_t)line);
-                        rem -= (uint64_t)(g->unk04) >> 12;
+                        rem -= (uint64_t)(g->glyphWord) >> 12;
                         float glyphBottom = (float)(lineAscent + lineDescent) + 0.0f;
                         if ((uint64_t)gIdx == skipGlyphs) {
                             minY = 0.0f;
@@ -338,10 +338,10 @@ LABEL_2:
                         }
                         minX = glyphLeft;
                     }
-                    int32_t adv2 = g->unk02;
+                    int32_t adv2 = g->adv;
                     if ((g->unk06 >> 6) & 1)
                         adv2 = -adv2;
-                    uint16_t glyphWord = g->unk04;
+                    uint16_t glyphWord = g->glyphWord;
                     uint32_t nextIdx = gIdx + 1;
                     xAccum += adv2;
                     if ((glyphWord & 0xF000u) == 0)
@@ -354,7 +354,7 @@ LABEL_2:
                     }
                     ++g;
                     drawIter.cur = (uintptr_t)g;
-                    if ((g->unk04 & 0xF000u) != 0 && st && drawIter.sub_pos < drawIter.sub_end) {
+                    if ((g->glyphWord & 0xF000u) != 0 && st && drawIter.sub_pos < drawIter.sub_end) {
                         drawIter.sub_pos += st;
                         Scaleform_Render_Text_HighlighterPosIterator_InitCurDesc((char*)&drawIter.sub_base);
                         drawIter.step = 0;

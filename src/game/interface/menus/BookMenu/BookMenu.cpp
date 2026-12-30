@@ -62,7 +62,7 @@ namespace {
 // Struct_140907d90_targetNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140907d90_targetNode {
     unsigned char _pad_0[0x128];
-    void* unk128;  // 128
+    void* shaderProp;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140907d90_targetNode) == 0x130, "Struct_140907d90_targetNode layout");
 }
@@ -72,7 +72,7 @@ namespace {
 struct Struct_140907d90_pageNode {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* pageTexSrc;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140907d90_pageNode) == 0x130, "Struct_140907d90_pageNode layout");
 }
@@ -80,8 +80,8 @@ static_assert(sizeof(Struct_140907d90_pageNode) == 0x130, "Struct_140907d90_page
 namespace {
 // Struct_140907d90_vertBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140907d90_vertBuf {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long vbBase;           // 00  src: GUESS (low)
+    unsigned long long indexData;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140907d90_vertBuf) == 0x10, "Struct_140907d90_vertBuf layout");
 }
@@ -393,7 +393,7 @@ void* BookMenu::InitBook() {
     }
 
     if (this->book != nullptr && pageNode != nullptr && (*(uint64_t(__fastcall**)(char*))(pageNode->unk00 + 0x48))((char*)pageNode) != 0) {
-        char* pageTexSrc = (char*)pageNode->unk128;  // src: GUESS (low)
+        char* pageTexSrc = (char*)pageNode->pageTexSrc;  // src: GUESS (low)
         if (pageTexSrc) {
             *(uint64_t*)&this->pageTexture = (*(uint64_t(__fastcall**)(char*))(*(uint64_t*)pageTexSrc + 0x1b8))(pageTexSrc);
         }
@@ -417,8 +417,8 @@ void* BookMenu::InitBook() {
                 }
                 Struct_140907d90_vertBuf* vertBuf = (Struct_140907d90_vertBuf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (medium)
                 uint64_t vbBase = (uint64_t)triBuf->rawVertexData;  // src: GUESS (low)
-                vertBuf->unk00 = vbBase;
-                vertBuf->unk08 = (uint64_t)triBuf->rawIndexData;
+                vertBuf->vbBase = vbBase;
+                vertBuf->indexData = (uint64_t)triBuf->rawIndexData;
 
                 uint64_t vertDesc = this->pageTextGeo->vertexDesc.desc;  // src: GUESS (low)
                 uint16_t* uvPtr = (uint16_t*)(vbBase + ((vertDesc >> 6) & 0x3c));  // src: GUESS (low)
@@ -505,7 +505,7 @@ void* BookMenu::InitBook() {
                     *(uint8_t*)&this->isNote = 1;
                     break;
                 }
-                BSShaderProperty* shaderProp = (BSShaderProperty*)targetNode->unk128;  // src: GUESS (medium)
+                BSShaderProperty* shaderProp = (BSShaderProperty*)targetNode->shaderProp;  // src: GUESS (medium)
                 Struct_140907d90_matPtr* matPtr = (Struct_140907d90_matPtr*)*(char**)&shaderProp->material;  // src: GUESS (low)
                 if (matPtr->unk30 == 0) {
                     shaderProp->SetMaterial((BSShaderMaterial*)matPtr, true);

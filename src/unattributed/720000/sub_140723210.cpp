@@ -21,7 +21,7 @@ struct Struct_140723210_parent;
 namespace {
 // Struct_140723210_handle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140723210_handle {
-    void* unk00;  // 00
+    void* firstEntry;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140723210_handle) == 0x8, "Struct_140723210_handle layout");
 }
@@ -55,7 +55,7 @@ extern "C" int sub_140723210(Struct_140723210_self* self /* src: GUESS (medium) 
     Struct_140723210_handle* handle = parent->unk260;  // src: GUESS (low)
     if (!handle)
         return 0;
-    Struct_14028baf0* firstEntry = (Struct_14028baf0*)handle->unk00;  // src: GUESS (low)
+    Struct_14028baf0* firstEntry = (Struct_14028baf0*)handle->firstEntry;  // src: GUESS (low)
     float baseScale = kFloat_100;  // src: GUESS (low)
     if (firstEntry && (firstEntry->unk19E & 0x20) && ctx) {
         // Notify the context's vtable (slot 1) when the first entry has flag 0x20 set.

@@ -38,9 +38,9 @@ struct Struct_141464840_w {
     unsigned long long unk180;  // 180
     unsigned char _pad_188[0x1078];
     long long unk1200;                  // 1200
-    long long unk1208;                  // 1208
+    long long job;                  // 1208  src: GUESS (low)
     unsigned char _pad_1210[0x8];
-    long long unk1218;  // 1218
+    long long plen;  // 1218  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141464840_w) == 0x1220, "Struct_141464840_w layout");
 }
@@ -83,7 +83,7 @@ struct Struct_141464840_buf_hdr {
     Struct_141464840_data* unk00;       // 00
     char* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned long long unk18;           // 18
+    unsigned long long avail;           // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141464840_buf_hdr) == 0x28, "Struct_141464840_buf_hdr layout");
@@ -178,7 +178,7 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
     for (;;) {
         Struct_141464840_ws* ws = (Struct_141464840_ws*)self->unk40;
         Struct_141464840_buf_hdr* buf_hdr = (Struct_141464840_buf_hdr*)&ws->unk1D8;
-        unsigned long long avail = buf_hdr->unk18;
+        unsigned long long avail = buf_hdr->avail;
         const Struct_141464840_data* data = buf_hdr->unk00;
         if ((const unsigned char*)data == (const unsigned char*)buf_hdr->unk08) {
             data = (Struct_141464840_data*)&buf_hdr->unk20;
@@ -251,10 +251,10 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
 
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long job = w->unk1200;
-            if (job != w->unk1208) {
-                w->unk1208 = job;
+            if (job != w->job) {
+                w->job = job;
             }
-            w->unk1218 = 0;
+            w->plen = 0;
             ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
 
             {
@@ -278,11 +278,11 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
             if (!bnet_Logger_IsMuted(g_bnet_WebSocketJob_CheckReceiveFrame_index, 0)) {
                 if (bnet_Logger_IsStarted() && (int)bnet_Logger_GetCategoryLevel((char*)(uintptr_t)g_bnet_WebSocketJob_CheckReceiveFrame_index) <= 0) {
                     Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->unk1218, w->unk180);
+                    bnet_Log_BDK_Network_f8170(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->plen, w->unk180);
                 }
                 if (bnet_Logger_GoesToReport(0, g_bnet_WebSocketJob_CheckReceiveFrame_index)) {
                     Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->unk1218, w->unk180);
+                    bnet_ReportLog_bdk_network_f81e0(nullptr, "WebSocket - Payload received, %zu bytes (WebSocketJob OperationId: %llu)", w->plen, w->unk180);
                 }
             }
             Slice arg_slice = frame_slice;
@@ -305,10 +305,10 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
 
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long job = w->unk1200;
-            if (job != w->unk1208) {
-                w->unk1208 = job;
+            if (job != w->job) {
+                w->job = job;
             }
-            w->unk1218 = 0;
+            w->plen = 0;
             ((Struct_141464840_unk60*)self->unk60)->unk108 = 0x2000000000014LL;
 
             {
@@ -355,9 +355,9 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
             bnet_WebSocketJob_AppendPayload((char*)self, (long long*)&arg_slice);
 
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
-            unsigned long long plen = w->unk1218;
+            unsigned long long plen = w->plen;
             const unsigned char* pptr = (const unsigned char*)w->unk1200;
-            if (pptr == (const unsigned char*)w->unk1208) {
+            if (pptr == (const unsigned char*)w->job) {
                 pptr = ((Struct_141464840_w_2*)w)->unk1220;
             }
             Slice pong_slice;
@@ -386,10 +386,10 @@ extern "C" void sub_141464840(Struct_141464840_a1* self /* src: GUESS (medium) *
         reset_payload_and_loop:
             Struct_141464840_w* w = (Struct_141464840_w*)self->unk40;
             long long job = w->unk1200;
-            if (job != w->unk1208) {
-                w->unk1208 = job;
+            if (job != w->job) {
+                w->job = job;
             }
-            w->unk1218 = 0;
+            w->plen = 0;
             continue;
         }
 

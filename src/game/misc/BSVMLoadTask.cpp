@@ -28,7 +28,7 @@ namespace {
 // Struct_1401e7ab0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e7ab0_slot {
     unsigned char _pad_0[0x28];
-    Struct_1401e7ab0_tlsEntry* unk28;  // 28
+    Struct_1401e7ab0_tlsEntry* tlsEntry;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x4];
     unsigned char unk34[0x4];  // 34  src: SHAPE (embedded object: address only)
 };
@@ -123,7 +123,7 @@ __int64 BSVMLoadTask::Finish_1401e7ab0() {
     {
         LockRelease g;  // src: GUESS (medium) scoped lock release guard
         BSAutoLock_BSSpinLock_ctor(&g.p, (volatile unsigned long*)&slot->unk34);
-        Struct_1401e7ab0_tlsEntry* tlsEntry = slot->unk28;  // src: GUESS (medium) TLS slot table entry
+        Struct_1401e7ab0_tlsEntry* tlsEntry = slot->tlsEntry;  // src: GUESS (medium) TLS slot table entry
         cached = TlsGetValue(tlsEntry->unk04);
         if (!cached) {
             cached = nullptr;

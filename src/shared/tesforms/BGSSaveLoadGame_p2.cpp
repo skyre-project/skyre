@@ -277,7 +277,7 @@ struct Struct_140618000_self {
     unsigned char _pad_168[0x8];
     void* unk170;  // 170
     unsigned char _pad_178[0x8];
-    void* unk180;  // 180
+    void* bucketArray;  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140618000_self) == 0x188, "Struct_140618000_self layout");
 }
@@ -286,7 +286,7 @@ namespace {
 struct Struct_140618000_entry {
     int unk00;                          // 00
     int unk04;                          // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140618000_entry) == 0x10, "Struct_140618000_entry layout");
 }
@@ -338,7 +338,7 @@ namespace {
 // Struct_14061a4a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a4a0_prev {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* endNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a4a0_prev) == 0x10, "Struct_14061a4a0_prev layout");
 }
@@ -484,7 +484,7 @@ namespace {
 // Struct_14061aef0_curFree: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061aef0_curFree {
     unsigned char _pad_0[0x200];
-    Struct_14061aef0_curFree* unk200;  // 200
+    Struct_14061aef0_curFree* freePage;  // 200  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061aef0_curFree) == 0x208, "Struct_14061aef0_curFree layout");
 }
@@ -503,9 +503,9 @@ namespace {
 struct Struct_14061aef0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    void* headSlot;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* freePage;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* worldspaceFormIDMap;                        // 30
     unsigned int unk38;                 // 38
@@ -846,12 +846,12 @@ bool BGSSaveLoadGame::AddChangedFormID(unsigned int oldFormId /* src: GUESS (med
     int oldIdSigned = oldFormId;  // src: GUESS (medium) old form ID as signed for compare with stored keys
     BSCRC32_CRC_4Bytes(&bucketHash, oldFormId);
     Struct_140618000_self* self = (Struct_140618000_self*)formMap;  // src: GUESS (medium) FORMS map object
-    char* bucketArray = (char*)self->unk180;  // src: GUESS (medium) bucket array base
+    char* bucketArray = (char*)self->bucketArray;  // src: GUESS (medium) bucket array base
     if (bucketArray) {
         Struct_140618000_entry* entry = (Struct_140618000_entry*)(bucketArray + 0x10ULL * (bucketHash & (unsigned int)(self->unk164 - 1)));  // src: GUESS (medium) first entry in bucket chain
-        if (entry->unk08) {
+        if (entry->next) {
             while (entry->unk00 != oldIdSigned) {
-                entry = (Struct_140618000_entry*)entry->unk08;
+                entry = (Struct_140618000_entry*)entry->next;
                 // Reached chain end without a match: insert as a new entry.
                 if ((char*)entry == (char*)self->unk170)
                     return ((bool (*)(long long param_1, int* param_2, unsigned* param_3, unsigned* param_4))BSTScatterTable_int_int_InsertOrAssign)(formMap + 0x160, &oldFormIdCopy, &newFormIdCopy, &bucketHash);
@@ -945,7 +945,7 @@ void BGSSaveLoadGame::CancelInitPackageLocations(TESForm* form /* src: GUESS (hi
             char* endNode = (char*)this->queuedInitPackageLocations.sentinel;  // src: GUESS (medium)
             if ((char*)after == endNode) {
                 if (prev)
-                    prev->unk08 = endNode;
+                    prev->endNode = endNode;
                 node->unk08 = 0;
                 ++this->queuedInitPackageLocations.free;
             } else {
@@ -1141,7 +1141,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
                     // Last page: reset the cursor state.
                     self->unk28 = 0;
                     *(uint64_t*)&self->worldspaceFormIDMap = 0;
-                    self->unk10 = headSlot;
+                    self->headSlot = headSlot;
                     self->unk18 = nullptr;
                 } else {
                     self->worldspaceFormIDMap = curHead;
@@ -1162,7 +1162,7 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
                 // Last page: reset the cursor state.
                 self->unk28 = 0;
                 *(uint64_t*)&self->worldspaceFormIDMap = 0;
-                self->unk10 = headSlot;
+                self->headSlot = headSlot;
                 self->unk18 = nullptr;
             } else {
                 self->worldspaceFormIDMap = next;
@@ -1173,18 +1173,18 @@ void BGSSaveLoadGame::Destruct_14061aef0() {
         } while (next);
     }
 
-    self->unk10 = headSlot;
+    self->headSlot = headSlot;
     self->unk18 = nullptr;
     self->unk28 = 0;
     self->worldspaceFormIDMap = nullptr;
 
-    if (self->unk20) {
+    if (self->freePage) {
         char* freePage;  // src: GUESS (medium) next page in the free list
         do {
-            Struct_14061aef0_curFree* curFree = (Struct_14061aef0_curFree*)*(char**)&self->unk20;  // src: GUESS (medium) head of the free list
-            freePage = (char*)curFree->unk200;
+            Struct_14061aef0_curFree* curFree = (Struct_14061aef0_curFree*)*(char**)&self->freePage;  // src: GUESS (medium) head of the free list
+            freePage = (char*)curFree->freePage;
             DeallocateFromScrapHeap(self, curFree);
-            self->unk20 = freePage;
+            self->freePage = freePage;
         } while (freePage);
     }
 }

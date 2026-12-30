@@ -50,9 +50,9 @@ namespace {
 // Struct_140d2cdd0_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2cdd0_v14 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
-    long long unk18;                    // 18
+    long long fillNode;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2cdd0_v14) == 0x20, "Struct_140d2cdd0_v14 layout");
 }
@@ -118,11 +118,11 @@ extern "C" void sub_140d2cdd0(GASActionBuffer* self, GASStringContext* stringCon
                 if (newCapacity < (unk18->unk10 >> 1))
                     GArrayDataBase_GASString_Reserve(unk18, unk18, newCapacity);
             }
-            unk18->unk08 = newCapacity;
+            unk18->capacity = newCapacity;
             if (newCapacity > unk20) {
                 long long* cursor = (long long*)(&((unsigned long long*)unk18->unk00)[unk20]);
                 for (unsigned long long i = newCapacity - unk20; i; --i) {
-                    Struct_140d2cdd0_v24* fillNode = (Struct_140d2cdd0_v24*)unk18->unk18;
+                    Struct_140d2cdd0_v24* fillNode = (Struct_140d2cdd0_v24*)unk18->fillNode;
                     *cursor++ = (long long)fillNode;
                     ++fillNode->unk10;
                 }

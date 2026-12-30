@@ -35,7 +35,7 @@ extern "C" long long NiTimeController_ProcessClone(NiTimeController* self, long 
 namespace {
 // Struct_140f983f0_outC: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f983f0_outC {
-    unsigned char unk00;  // 00
+    unsigned char keySize;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
 };
 static_assert(sizeof(Struct_140f983f0_outC) == 0x8, "Struct_140f983f0_outC layout");
@@ -150,11 +150,11 @@ void* NiFloatController::GetAnim(uint32_t* outA, uint32_t* outB, void* outC__p) 
     if (p) {
         *outA = p->numKeys;
         *outB = p->type;
-        outC->unk00 = p->keySize;
+        outC->keySize = p->keySize;
         return p->keys;
     }
     *outA = 0;
     *outB = 0;
-    outC->unk00 = 0;
+    outC->keySize = 0;
     return nullptr;
 }

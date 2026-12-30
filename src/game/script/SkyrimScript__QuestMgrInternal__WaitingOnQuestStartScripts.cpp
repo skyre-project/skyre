@@ -58,7 +58,7 @@ struct Struct_1409c83f0_a1 {
     unsigned char _pad_0[0x8];
     Struct_1409c83f0_unk08_el* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c83f0_a1) == 0x20, "Struct_1409c83f0_a1 layout");
@@ -169,7 +169,7 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
     SKD_FN(1409c83f0);
     Struct_1409c83f0_a1* waitingScripts = (Struct_1409c83f0_a1*)this;
     unsigned int idx = 0;
-    if (waitingScripts->unk18 != 0) {
+    if (waitingScripts->count != 0) {
         bool not_a4 = !forceResume;
         do {
             Entry* entry = (Entry*)(waitingScripts->unk08)[(size_t)idx].unk00;
@@ -218,13 +218,13 @@ void SkyrimScript__QuestMgrInternal__WaitingOnQuestStartScripts::ResumeAllScript
 
         next_iter:
             ++idx;
-        } while (idx < waitingScripts->unk18);
+        } while (idx < waitingScripts->count);
     }
 
     Struct_1409c83f0_arr* arr = (Struct_1409c83f0_arr*)&waitingScripts->unk08;
     Struct_1409c83f0_data* data = arr->unk00;
     if (data) {
-        unsigned int count = waitingScripts->unk18;
+        unsigned int count = waitingScripts->count;
         if (count) {
             void** pObj = (void**)&data->unk10;
             size_t rem = count;

@@ -26,7 +26,7 @@ namespace {
 struct Struct_1404365a0_entry {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404365a0_entry) == 0x18, "Struct_1404365a0_entry layout");
 }
@@ -138,7 +138,7 @@ bool BSFaceGenModelMap::FindAndAssign(long long* pkey, long long** pout) {
     char* buckets = (char*)this->map.entries;  // src: GUESS (medium) (bucket array at +0x28)
     if (buckets != 0) {
         Struct_1404365a0_entry* entry = &((Struct_1404365a0_entry*)buckets)[(unsigned long long)(((int)this->map.capacity - 1u) & hash)];  // src: GUESS (medium) (bucket index masked by size-1 at +0xc)
-        if (entry->unk10 != 0) {
+        if (entry->next != 0) {
             do {
                 if (entry->unk00 == *pkey) {
                     long long* prevValue = *pout;  // src: GUESS (medium) (old value being replaced)
@@ -154,7 +154,7 @@ bool BSFaceGenModelMap::FindAndAssign(long long* pkey, long long** pout) {
                     found = true;
                     break;
                 }
-                entry = (Struct_1404365a0_entry*)entry->unk10;
+                entry = (Struct_1404365a0_entry*)entry->next;
             } while ((long long*)entry != (long long*)this->map.sentinel);
         }
     }

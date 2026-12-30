@@ -8,7 +8,7 @@ namespace {
 // Struct_1407a20d0_array: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407a20d0_array {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* dataBase;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a20d0_array) == 0x10, "Struct_1407a20d0_array layout");
 }
@@ -52,9 +52,9 @@ extern "C" unsigned sub_1407a20d0(Struct_1407a20d0_array* array /* src: GUESS (m
     unsigned* dataBase;  // src: GUESS (medium)
     // High bit set means the storage is inline in the header, otherwise it is a heap pointer.
     if ((*(unsigned*)array & 0x80000000u) == 0)
-        dataBase = (unsigned int*)array->unk08;
+        dataBase = (unsigned int*)array->dataBase;
     else
-        dataBase = (unsigned int*)&array->unk08;
+        dataBase = (unsigned int*)&array->dataBase;
     Struct_1407a20d0_newElem* newElem = (Struct_1407a20d0_newElem*)&((unsigned(*)[8])dataBase)[index];  // src: GUESS (medium)
     // Element layout: two pointer pairs, one pointer, one dword (32 bytes total).
     BSFixedString_ctor_b1040(newElem, (void*)elem);

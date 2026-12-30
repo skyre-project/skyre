@@ -65,8 +65,8 @@ static_assert(sizeof(Struct_140d13b40_old) == 0x14, "Struct_140d13b40_old layout
 namespace {
 // Struct_140d13b40_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13b40_e {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long chainIndex;                    // 00  src: GUESS (low)
+    long long entryNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d13b40_e) == 0x10, "Struct_140d13b40_e layout");
 }
@@ -109,13 +109,13 @@ extern "C" long long sub_140d13b40(long long* pmemAddr /* src: GUESS (medium) */
     unsigned long long m = t->unk08;
     unsigned long long idx = m & h;
     Struct_140d13b40_e* e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[idx];
-    if (e->unk00 == -2 || ((m & ((Struct_140d13b40_unk08*)e->unk08)->unk14) != idx))
+    if (e->chainIndex == -2 || ((m & ((Struct_140d13b40_unk08*)e->entryNode)->unk14) != idx))
         return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
     long long chainIndex = idx;
     for (;;) {
-        Struct_140d13b40_v11* entryNode = (Struct_140d13b40_v11*)e->unk08;
+        Struct_140d13b40_v11* entryNode = (Struct_140d13b40_v11*)e->entryNode;
         if ((m & entryNode->unk14) == idx && (long long)entryNode == (long long)k) break;
-        chainIndex = e->unk00;
+        chainIndex = e->chainIndex;
         if (chainIndex == -1) return GHashSetBase_GHashNode_GASString_GASMember_add_Ref(pmemAddr, pmemAddr, pair, h);
         e = (Struct_140d13b40_e*)&((Struct_140d13b40_unk10_el*)(((Struct_140d13b40_t_2*)t)->unk10))[chainIndex];
     }

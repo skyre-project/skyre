@@ -8,7 +8,7 @@ namespace {
 // Struct_140e090f0_ownerHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e090f0_ownerHolder {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* factory;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e090f0_ownerHolder) == 0x40, "Struct_140e090f0_ownerHolder layout");
 }
@@ -64,7 +64,7 @@ extern "C" void sub_140e090f0(void* ownerRaw /* src: GUESS (low) */, unsigned in
     reader->unk4C = readPos + 2;
     void* factory = *(void**)(*(char**)(*(char**)&self_->unk38) + 0); /* placeholder replaced below */  // src: GUESS (low)
     Struct_140e090f0_ownerHolder* ownerHolder = (Struct_140e090f0_ownerHolder*)*(char**)&self_->unk38;  // src: GUESS (low)
-    factory = ownerHolder->unk38;
+    factory = ownerHolder->factory;
     void* alloc = (*(void* (**)(void*, int))(*(char**)factory + 0x50))(factory, 0x68);  // src: GUESS (low)
     Struct_140e090f0_task* task = (Struct_140e090f0_task*)alloc;  // src: GUESS (medium)
     if (alloc) {

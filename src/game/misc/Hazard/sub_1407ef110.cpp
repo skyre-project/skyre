@@ -52,7 +52,7 @@ struct Struct_1407ef110_q {
     float unk14;                        // 14
     float unk18;                        // 18
     unsigned char _pad_1C[0x1C];
-    void* unk38;  // 38
+    void* cell;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef110_q) == 0x40, "Struct_1407ef110_q layout");
 }
@@ -105,7 +105,7 @@ extern "C" void sub_1407ef110(Struct_1407ed000* self, Struct_1407ef110_query* qu
             Struct_1407ef110_ob* ob = (Struct_1407ef110_ob*)o.p;  // src: GUESS (medium)
             if (ob) {
                 Struct_1407ef110_q* q = (Struct_1407ef110_q*)(query->unk00);  // src: GUESS (low)
-                unsigned* cell = (unsigned int*)q->unk38;  // src: GUESS (low)
+                unsigned* cell = (unsigned int*)q->cell;  // src: GUESS (low)
                 if (cell) {
                     if (ob->unkA8 == *cell) {
                         if (ob->unkC0 == q->unk00) {

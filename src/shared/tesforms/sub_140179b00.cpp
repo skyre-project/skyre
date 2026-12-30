@@ -10,7 +10,7 @@ namespace {
 // Struct_140179b00_cache: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140179b00_cache {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int generation;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -64,10 +64,10 @@ extern "C" void sub_140179b00(Struct_140179b00_self* self0 /* src: GUESS (high) 
                     long long* cacheOwner = (long long*)&cache->unk18;  // src: GUESS (medium) owner object of this cache
                     bool cached = false;  // src: GUESS (medium) entry already resolved for typeId
                     if ((long long)self == *cacheOwner) {
-                        if (cache->unk10 != GlobalStateCounter) {
+                        if (cache->generation != GlobalStateCounter) {
                             *cacheOwner = 0;
                             memset(&cache->unk20, 0, 0x5b0);
-                            cache->unk10 = generation;
+                            cache->generation = generation;
                         }
                         if (typeId < 0xb6 && *(long long*)((long long)cache + (unsigned long long)typeId * 8 + 0x20) != 0)
                             cached = true;

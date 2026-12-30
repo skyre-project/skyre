@@ -34,8 +34,8 @@ namespace {
 // Struct_141587bc0_mapEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141587bc0_mapEntry {
     unsigned char _pad_0[0x40];
-    Struct_141587bc0_shadowNode* unk40;  // 40
-    void* unk48;                         // 48
+    Struct_141587bc0_shadowNode* shadowNode;  // 40  src: GUESS (low)
+    void* shadowObj;                         // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141587bc0_mapEntry) == 0x50, "Struct_141587bc0_mapEntry layout");
 }
@@ -147,7 +147,7 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
     if (((*(uint8_t*)&lightData->flags) & 1) == 0) {
         if (*(uint8_t*)&this->dynamic != 0) {
             Struct_141587bc0_mapEntry* mapEntry = (Struct_141587bc0_mapEntry*)this->shadowMapDataList.data;  // src: GUESS (low)
-            Struct_141587bc0_shadowNode* shadowNode = mapEntry->unk40;  // src: GUESS (medium)
+            Struct_141587bc0_shadowNode* shadowNode = mapEntry->shadowNode;  // src: GUESS (medium)
             shadowNode->unk6C = (*(uint32_t*)&lightData->world.translate.x);
             shadowNode->unk70 = (*(uint32_t*)&lightData->world.translate.y);
             shadowNode->unk74 = (*(uint32_t*)&lightData->world.translate.z);
@@ -174,12 +174,12 @@ bool BSShadowFrustumLight::UpdateCamera(NiCamera* viewCamera /* src: GUESS (high
             TagScope scope(0x1D);
             ShadowObj* newShadowObj = new ShadowObj(0x63);  // src: GUESS (high)
             Struct_141587bc0_mapEntry* mapEntry = (Struct_141587bc0_mapEntry*)this->shadowMapDataList.data;  // src: GUESS (low)
-            ShadowObj* oldShadowObj = (ShadowObj*)mapEntry->unk48;  // src: GUESS (high)
+            ShadowObj* oldShadowObj = (ShadowObj*)mapEntry->shadowObj;  // src: GUESS (high)
             if (oldShadowObj != newShadowObj) {
                 if (newShadowObj) {
                     _InterlockedIncrement(&newShadowObj->refCount);
                 }
-                mapEntry->unk48 = newShadowObj;
+                mapEntry->shadowObj = newShadowObj;
                 if (oldShadowObj && _InterlockedExchangeAdd(&oldShadowObj->refCount, -1) == 1) {
                     ((NiRefObject*)oldShadowObj)->DeleteThis();
                 }

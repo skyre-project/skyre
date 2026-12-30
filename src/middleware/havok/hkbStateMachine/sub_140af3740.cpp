@@ -14,9 +14,9 @@ namespace {
 // Struct_140af3740_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140af3740_ctx {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* entries;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x8];
-    void* unkA8;  // A8
+    void* idxTable;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af3740_ctx) == 0xB0, "Struct_140af3740_ctx layout");
 }
@@ -36,10 +36,10 @@ struct Entry {
 extern "C" void sub_140af3740(void* a1, void** ctxHolder /* src: GUESS (medium) */, Entry* entry /* src: GUESS (medium) */) {
     (void)a1;
     Struct_140af3740_ctx* ctx = (Struct_140af3740_ctx*)((Struct_140af3740_a2*)(*ctxHolder))->unk58;
-    int32_t** idxTable = (int32_t**)ctx->unkA8;
+    int32_t** idxTable = (int32_t**)ctx->idxTable;
     int32_t targetIdx = (*idxTable)[entry->idx74];
     entry->flag89 = 1;
-    Entry** entries = (Entry**)ctx->unk98;
+    Entry** entries = (Entry**)ctx->entries;
     Entry* target = &(*entries)[targetIdx];
     if (target->flag89 != 0) {
         entry->idx68 = target->idx68;

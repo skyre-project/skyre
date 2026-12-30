@@ -28,7 +28,7 @@ struct Struct_140e5a890_self {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x18];
-    void* unk40;                        // 40
+    void* entries;                        // 40  src: GUESS (low)
     void* unk48;                        // 48
     unsigned char _pad_50[0x8];
     void* unk58;                        // 58
@@ -60,7 +60,7 @@ extern "C" void** sub_140e5a890(Struct_140e5a890_self* self /* src: GUESS (mediu
         RefCountImpl_Release(ref11);
     // Release each element of the entry array, walking backwards from the last one.
     size_t count = (size_t)self->unk48;  // src: GUESS (medium)
-    void** cursor = (void**)self->unk40 + (count - 1);  // src: GUESS (medium)
+    void** cursor = (void**)self->entries + (count - 1);  // src: GUESS (medium)
     if (count) {
         do {
             if (*cursor)
@@ -70,7 +70,7 @@ extern "C" void** sub_140e5a890(Struct_140e5a890_self* self /* src: GUESS (mediu
         } while (count);
     }
     // Free the entry array through the allocator vtable.
-    Opaque_140e5a890_entries* entries = (Opaque_140e5a890_entries*)self->unk40;  // src: GUESS (medium)
+    Opaque_140e5a890_entries* entries = (Opaque_140e5a890_entries*)self->entries;  // src: GUESS (medium)
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, entries);
     // Drop the base refcount (tagged pointer, low 2 bits are flags); free when it hits zero.
     if (_InterlockedExchangeAdd((volatile long*)(((uintptr_t)self->unk20 & ~(uintptr_t)3) + 8), -1) == 1)

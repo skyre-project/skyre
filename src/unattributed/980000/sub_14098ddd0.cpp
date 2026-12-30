@@ -21,11 +21,11 @@ namespace {
 // Struct_14098ddd0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14098ddd0_rec {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* refcounted;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x3];
-    float unk1C;                        // 1C
-    float unk20;                        // 20
+    float threshold;                        // 1C  src: GUESS (low)
+    float weight;                        // 20  src: GUESS (low)
     unsigned short unk24;               // 24
     unsigned char unk26;                // 26
     unsigned char unk27;                // 27
@@ -39,17 +39,17 @@ extern "C" void MenuManager_ShowFaderMenuMessage(IUIMessageData* p);  // 14098ee
 
 extern "C" void sub_14098ddd0(float weight /* src: GUESS (low) */, Struct_14098ddd0_refcounted* refcounted /* src: GUESS (medium) */, float threshold /* src: GUESS (low) */) {
     Struct_14098ddd0_rec* rec = (Struct_14098ddd0_rec*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->faderData);  // src: GUESS (medium)
-    rec->unk20 = weight;
+    rec->weight = weight;
     rec->unk24 = 0x100;
     rec->unk26 = 1;
     rec->unk18 = 7;
     if (refcounted) {
         // take a reference on the new holder, release the previous one
         _InterlockedIncrement((volatile long*)refcounted->unk08);
-        Struct_14098ddd0_refcounted* oldPtr = (Struct_14098ddd0_refcounted*)rec->unk10;  // src: GUESS (medium)
+        Struct_14098ddd0_refcounted* oldPtr = (Struct_14098ddd0_refcounted*)rec->refcounted;  // src: GUESS (medium)
         if (refcounted != oldPtr) {
             _InterlockedIncrement((volatile long*)refcounted->unk08);
-            rec->unk10 = refcounted;
+            rec->refcounted = refcounted;
             if (oldPtr) {
                 if (_InterlockedExchangeAdd((volatile long*)oldPtr->unk08, -1) == 1)
                     ((PolymorphicObject*)oldPtr)->DeletingDtor(1);
@@ -59,7 +59,7 @@ extern "C" void sub_14098ddd0(float weight /* src: GUESS (low) */, Struct_14098d
             ((PolymorphicObject*)refcounted)->DeletingDtor(1);
     }
     if (threshold != 0.0f) {
-        rec->unk1C = threshold;
+        rec->threshold = threshold;
         rec->unk27 = 1;
     }
     MenuManager_ShowFaderMenuMessage((IUIMessageData*)rec);

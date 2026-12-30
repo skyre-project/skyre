@@ -41,7 +41,7 @@ namespace {
 // Struct_140224830_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224830_iter {
     unsigned char _pad_0[0x8];
-    Struct_140224830_iter* unk08;  // 08
+    Struct_140224830_iter* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224830_iter) == 0x10, "Struct_140224830_iter layout");
 }
@@ -50,9 +50,9 @@ namespace {
 // Struct_140224830_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140224830_data {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* values;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140224830_data) == 0x28, "Struct_140224830_data layout");
 }
@@ -65,7 +65,7 @@ struct Struct_140224830_table {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    unsigned long long unk98;  // 98
+    unsigned long long buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140224830_table) == 0xA0, "Struct_140224830_table layout");
 }
@@ -75,7 +75,7 @@ namespace {
 struct Struct_140224830_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224830_node) == 0x18, "Struct_140224830_node layout");
 }
@@ -107,7 +107,7 @@ extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const
             found = true;
             break;
         }
-        iter = iter->unk08;
+        iter = iter->next;
     }
     unsigned index = 0;  // src: GUESS (high)
     Struct_140224830_table* table = 0;  // src: GUESS (medium)
@@ -123,13 +123,13 @@ extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const
         BSFixedString_ctor_b1040(&key, nameRef);
         unsigned hash;  // src: GUESS (medium)
         BSCRC32_CRC_8Bytes(&hash, key);
-        unsigned long long buckets = table->unk98;  // src: GUESS (medium)
+        unsigned long long buckets = table->buckets;  // src: GUESS (medium)
         if (buckets) {
             unsigned long long bucketIdx = (unsigned long long)(table->unk7C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
             Struct_140224830_node* node = &((Struct_140224830_node*)buckets)[bucketIdx];  // src: GUESS (medium)
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != key) {
-                    node = (Struct_140224830_node*)node->unk10;
+                    node = (Struct_140224830_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)table->unk88)
                         goto done;
                 }
@@ -142,8 +142,8 @@ extern "C" float sub_140224830(NiAVObject* self /* src: GUESS (medium) */, const
     if (!entry)
         return 0.0f;
     Struct_140224830_data* data = (Struct_140224830_data*)entry->unk38;  // src: GUESS (medium)
-    unsigned count = data->unk18;  // src: GUESS (medium)
-    Struct_140224830_values* values = (Struct_140224830_values*)data->unk20;  // src: GUESS (medium)
+    unsigned count = data->count;  // src: GUESS (medium)
+    Struct_140224830_values* values = (Struct_140224830_values*)data->values;  // src: GUESS (medium)
     size_t len = -1;  // src: GUESS (medium)
     do
         ++len;

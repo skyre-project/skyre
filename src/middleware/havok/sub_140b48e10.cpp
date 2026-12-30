@@ -47,7 +47,7 @@ static_assert(sizeof(Struct_140b48e10_s) == 0x58, "Struct_140b48e10_s layout");
 namespace {
 // Struct_140b48e10_input: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b48e10_input {
-    void* unk00;                        // 00
+    void* sphere;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -78,7 +78,7 @@ __forceinline float sum3(__m128 v) {
 extern "C" void sub_140b48e10(hkpStorageSampledHeightFieldShape* self, Struct_140b48e10_input* input, float* out) {
     hkpStorageSampledHeightFieldShape* s = self;
     int left = input->unk08 - 1;
-    float* sphere = (float*)input->unk00;
+    float* sphere = (float*)input->sphere;
     if (left < 0)
         return;
     do {

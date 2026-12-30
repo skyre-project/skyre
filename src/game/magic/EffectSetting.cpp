@@ -28,7 +28,7 @@ namespace {
 // Struct_14014b6a0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014b6a0_p {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long alt;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014b6a0_p) == 0x38, "Struct_14014b6a0_p layout");
 }
@@ -92,7 +92,7 @@ BGSProjectile* EffectSetting::GetProjectile(bool useOverride) {
     if (useOverride) {
         const Struct_14014b6a0_p* p = (Struct_14014b6a0_p*)self->unk108;
         if (p) {
-            BGSProjectile* alt = (BGSProjectile*)p->unk30;
+            BGSProjectile* alt = (BGSProjectile*)p->alt;
             if (alt)
                 result = alt;
         }

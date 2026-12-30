@@ -41,7 +41,7 @@ namespace {
 // Struct_140436870_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140436870_freeSlot {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long refVal;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140436870_freeSlot) == 0x18, "Struct_140436870_freeSlot layout");
@@ -68,11 +68,11 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
         Struct_140436870_freeSlot* node = homeSlot;  // src: GUESS (medium)
         do {
             if (node->unk00 == *key) {
-                volatile long* oldVal = (volatile long*)node->unk08;  // src: GUESS (medium)
+                volatile long* oldVal = (volatile long*)node->refVal;  // src: GUESS (medium)
                 volatile long* newVal = *valueRef;  // src: GUESS (medium)
                 if (oldVal != newVal) {
                     if (newVal) _InterlockedIncrement(newVal + 2);
-                    node->unk08 = (unsigned long long)newVal;
+                    node->refVal = (unsigned long long)newVal;
                     if (oldVal && !_InterlockedDecrement(oldVal + 2))
                         ((NiRefObject*)oldVal)->DeleteThis();
                 }
@@ -97,10 +97,10 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
         if ((unsigned long long*)homeSlot == occHome) {
             unsigned long long nextChain = homeSlot->unk10;  // src: GUESS (medium)
             BSFixedString_ctor_b1040(freeSlot, key);
-            freeSlot->unk08 = (unsigned long long)*valueRef;
+            freeSlot->refVal = (unsigned long long)*valueRef;
             volatile long* refVal = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(refVal + 2);
-            freeSlot->unk08 = (unsigned long long)refVal;
+            freeSlot->refVal = (unsigned long long)refVal;
             freeSlot->unk10 = nextChain;
             homeSlot->unk10 = (unsigned long long)freeSlot;
         } else {
@@ -110,19 +110,19 @@ extern "C" char sub_140436870(clib::BSTScatterTableBody* map /* src: GUESS (medi
             ((Struct_140436870_occHome*)occHome)->unk10 = (unsigned long long)freeSlot;
             unsigned long long sentinel = ((unsigned long long)map->sentinel);  // src: GUESS (medium)
             BSFixedString_ctor_b1040(homeSlot, key);
-            homeSlot->unk08 = (unsigned long long)*valueRef;
+            homeSlot->refVal = (unsigned long long)*valueRef;
             volatile long* refVal = *valueRef;  // src: GUESS (medium)
             if (*valueRef) _InterlockedIncrement(refVal + 2);
-            homeSlot->unk08 = (unsigned long long)refVal;
+            homeSlot->refVal = (unsigned long long)refVal;
             homeSlot->unk10 = sentinel;
         }
     } else {
         unsigned long long sentinel = ((unsigned long long)map->sentinel);  // src: GUESS (medium)
         BSFixedString_ctor_b1040(homeSlot, key);
-        homeSlot->unk08 = (unsigned long long)*valueRef;
+        homeSlot->refVal = (unsigned long long)*valueRef;
         volatile long* refVal = *valueRef;  // src: GUESS (medium)
         if (*valueRef) _InterlockedIncrement(refVal + 2);
-        homeSlot->unk08 = (unsigned long long)refVal;
+        homeSlot->refVal = (unsigned long long)refVal;
         homeSlot->unk10 = sentinel;
         (*(int*)&map->free)--;
     }

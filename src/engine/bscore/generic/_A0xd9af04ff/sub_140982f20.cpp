@@ -42,7 +42,7 @@ static_assert(sizeof(Struct_140982f20_ref) == 0x28, "Struct_140982f20_ref layout
 namespace {
 // Struct_140982f20_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140982f20_refSlot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140982f20_refSlot) == 0x8, "Struct_140982f20_refSlot layout");
 }
@@ -77,7 +77,7 @@ __forceinline float csqrt(float x) { return _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss
 }
 
 extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src: GUESS (medium) */, Struct_140982f20_refSlot* refSlot /* src: GUESS (medium) */) {
-    Struct_140982f20_target* target = (Struct_140982f20_target*)refSlot->unk00;  // src: GUESS (medium)
+    Struct_140982f20_target* target = (Struct_140982f20_target*)refSlot->ref;  // src: GUESS (medium)
     int kind = target->unk40;  // src: GUESS (low)
     float posX;  // src: GUESS (medium)
     float posY;  // src: GUESS (medium)
@@ -90,10 +90,10 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
                                        (const NiPoint3*)&target->unk50->unkA0,
                                        &posX, &posY, kFloat_1em5);
             if (csqrt((posY - self->cursorPosY) * (posY - self->cursorPosY) + (posX - self->unk28) * (posX - self->unk28)) < self->closestDistance) {
-                Struct_140982f20_newRef* newRef = (Struct_140982f20_newRef*)refSlot->unk00;  // src: GUESS (medium)
+                Struct_140982f20_newRef* newRef = (Struct_140982f20_newRef*)refSlot->ref;  // src: GUESS (medium)
                 Struct_140982f20_oldRef* oldRef = (Struct_140982f20_oldRef*)self->selectedStar;  // src: GUESS (medium)
                 // Swap the held ref: addref the new one, release the old one (refcount at +0x20).
-                if ((char*)refSlot->unk00 != (char*)oldRef) {
+                if ((char*)refSlot->ref != (char*)oldRef) {
                     if (newRef)
                         _InterlockedIncrement((volatile long*)&newRef->unk20);
                     self->selectedStar = newRef;
@@ -106,7 +106,7 @@ extern "C" __int64 sub_140982f20(_A0xd9af04ff__StatsStarSelectorPC* self /* src:
         }
     }
     // Drop the reference taken from refSlot at the top; free when it was the last one.
-    Struct_140982f20_ref* ref = (Struct_140982f20_ref*)refSlot->unk00;  // src: GUESS (medium)
+    Struct_140982f20_ref* ref = (Struct_140982f20_ref*)refSlot->ref;  // src: GUESS (medium)
     if (ref && _InterlockedExchangeAdd((volatile long*)&ref->unk20, -1) == 1)
         ((PolymorphicObject*)ref)->DeletingDtor(1);
     return 1;

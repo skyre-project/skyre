@@ -38,8 +38,8 @@ static_assert(sizeof(Struct_14115dd90_ray) == 0x20, "Struct_14115dd90_ray layout
 // one ray-cast command; src: SHAPE (unk<offset>)
 struct Struct_14115dd90_command {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30  result buffer
-    int unk38;                          // 38  result capacity
+    void* buffer;                        // 30  result buffer  src: GUESS (low)
+    int capacity;                          // 38  result capacity  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     unsigned char unk40;  // 40  use a fixed-buffer collector
     unsigned char _pad_41[0xF];
@@ -52,12 +52,12 @@ struct alignas(16) Struct_14115dd90_query {
     unsigned char _pad_0[0x10];
     void** unk10;  // 10  vtable of the embedded collector
     unsigned char _pad_18[0x68];
-    void* unk80;  // 80  hit collector
+    void* collector;  // 80  hit collector  src: GUESS (low)
     unsigned char _pad_88[0x8];
     alignas(16) float unk90[4];  // 90  hit fraction, splatted
 };
 static_assert(sizeof(Struct_14115dd90_query) == 0xA0, "Struct_14115dd90_query layout");
-static_assert(offsetof(Struct_14115dd90_query, unk80) == 0x80, "Struct_14115dd90_query unk80");
+static_assert(offsetof(Struct_14115dd90_query, collector) == 0x80, "Struct_14115dd90_query unk80");
 static_assert(offsetof(Struct_14115dd90_query, unk90) == 0x90, "Struct_14115dd90_query unk90");
 
 // hkpFixedBufferRayHitCollector as built here; src: SHAPE (unk<offset>)
@@ -67,7 +67,7 @@ struct Struct_14115dd90_fixedCollector {
     unsigned char _pad_0C[0x4];
     void* unk10;                        // 10  output base
     void* unk18;                        // 18  next free output
-    int unk20;                          // 20  capacity
+    int capacity;                          // 20  capacity  src: GUESS (low)
     int unk24;                          // 24  output count
     unsigned long long unk28;           // 28
 };
@@ -183,20 +183,20 @@ extern "C" void sub_14115dd90(Struct_14115dd90_tree* tree /* src: GUESS (high) *
                 if (command->unk40) {
                     Struct_14115dd90_fixedCollector* collector = &scratch[j];
                     if (collector) {
-                        void* buffer = command->unk30;
-                        const int capacity = command->unk38;
+                        void* buffer = command->buffer;
+                        const int capacity = command->capacity;
                         collector->vtbl = vtbl_141a987e8;
                         collector->unk10 = buffer;
                         collector->unk18 = buffer;
                         collector->unk08 = 1.0f;
-                        collector->unk20 = capacity;
+                        collector->capacity = capacity;
                         collector->unk24 = 0;
                         collector->unk28 = 0;
                     }
-                    query->unk80 = collector;
+                    query->collector = collector;
                     g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = hkpFixedBufferRayHitCollector_addRayHitImplementation;
                 } else {
-                    query->unk80 = nullptr;
+                    query->collector = nullptr;
                 }
             }
 

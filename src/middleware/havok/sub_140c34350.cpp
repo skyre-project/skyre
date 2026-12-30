@@ -21,7 +21,7 @@ namespace {
 // Struct_140c34350_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c34350_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -151,7 +151,7 @@ extern "C" unsigned int* sub_140c34350(Struct_140c34350_a1* bodyPair /* src: GUE
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtColl3;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 

@@ -6,13 +6,13 @@ namespace {
 // Struct_1405fc200_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc200_holder {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrl;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc200_holder) == 0x10, "Struct_1405fc200_holder layout");
 }
 
 extern "C" __int64 sub_1405fc200(Struct_1405fc200_holder* holder /* src: GUESS (low) */) {
-    volatile long* ctrl = (volatile long*)holder->unk08;  // src: GUESS (medium) control block at +8
+    volatile long* ctrl = (volatile long*)holder->ctrl;  // src: GUESS (medium) control block at +8
     __int64 status;  // src: GUESS (low) last result / dispose return
     if (ctrl) {
         status = (unsigned int)_InterlockedExchangeAdd(ctrl + 2, -1);  // use count (+0x10)

@@ -38,7 +38,7 @@ namespace {
 struct Struct_140bddf80_slot {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bddf80_slot) == 0x18, "Struct_140bddf80_slot layout");
 }
@@ -90,9 +90,9 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
             if (base != 0) {
                 unsigned mask = t->capacity - 1u;  // src: GUESS (high) capacity - 1
                 Struct_140bddf80_slot* slot = (Struct_140bddf80_slot*)&((Struct_Holder_cap_el*)base)[(unsigned long long)(mask & h[0])];  // src: GUESS (medium) home slot for key
-                if (slot->unk10 == 0) {
+                if (slot->sentinel == 0) {
                     *(Ent*)slot = *(Ent*)e;
-                    slot->unk10 = (unsigned long long)t->sentinel;
+                    slot->sentinel = (unsigned long long)t->sentinel;
                     t->free = t->free - 1;
                 } else {
                     char* fr = 0;  // src: GUESS (medium) free slot found by backward scan
@@ -118,8 +118,8 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
                         } else {
                             *(Ent*)fr = *(Ent*)e;
                         }
-                        NEXTOF(fr) = slot->unk10;
-                        slot->unk10 = (unsigned long long)fr;
+                        NEXTOF(fr) = slot->sentinel;
+                        slot->sentinel = (unsigned long long)fr;
                     } else {
                         char* q = (char*)NEXTOF(home);  // src: GUESS (medium) walks chain from home to occupant
                         while (q != (char*)slot) {
@@ -134,7 +134,7 @@ extern "C" void sub_140bddf80(clib::BSTScatterTableBody* t /* src: GUESS (medium
                         }
                         NEXTOF(home) = (unsigned long long)fr;
                         *(Ent*)slot = *(Ent*)e;
-                        slot->unk10 = (unsigned long long)t->sentinel;
+                        slot->sentinel = (unsigned long long)t->sentinel;
                     }
                 }
             }

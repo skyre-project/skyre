@@ -9,7 +9,7 @@ namespace {
 struct Struct_140e408e0_self {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    unsigned long long unk20;           // 20
+    unsigned long long count;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e408e0_self) == 0x28, "Struct_140e408e0_self layout");
 }
@@ -29,10 +29,10 @@ struct Elem {
 }  // namespace
 
 extern "C" Iter* sub_140e408e0(Struct_140e408e0_self* self, Iter* out /* src: GUESS (medium) */, u64 pos /* src: GUESS (medium) */, u64* outOffset /* src: GUESS (medium) */) {
-    int64_t count = self->unk20;  // src: GUESS (medium) segment count
+    int64_t count = self->count;  // src: GUESS (medium) segment count
     int64_t lo = 0;  // src: GUESS (medium) binary search lower bound
     if (count) {
-        int64_t n = self->unk20;  // src: GUESS (medium) remaining search width
+        int64_t n = self->count;  // src: GUESS (medium) remaining search width
         Elem*** arrPtr = (Elem***)&self->unk18;  // src: GUESS (medium) pointer to segment array
         if (n > 0) {
             Elem** data = *arrPtr;  // src: GUESS (medium) segment array base

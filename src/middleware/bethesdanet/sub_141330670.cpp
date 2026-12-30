@@ -28,7 +28,7 @@ namespace {
 // Struct_141330670_req: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141330670_req {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* callable;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141330670_req) == 0x88, "Struct_141330670_req layout");
 }
@@ -177,7 +177,7 @@ extern "C" bool sub_141330670(void* a1, unsigned long long* record /* src: GUESS
             }
         }
 
-        void* callable = req->unk80;
+        void* callable = req->callable;
         if (callable) {
             unsigned long long keyCopy = record[0];
             int statusCopy = status;

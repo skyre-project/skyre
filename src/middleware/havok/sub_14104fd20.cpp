@@ -54,7 +54,7 @@ namespace {
 // Struct_14104fd20_motion: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14104fd20_motion {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* body;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned short unk20;  // 20
     unsigned char _pad_22[0x6];
@@ -216,7 +216,7 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
                 if (coll->unk28 == 1 &&
                     (node = (Struct_14104fd20_node*)((char*)coll + coll->unk20)) != nullptr &&
                     (motion = (Struct_14104fd20_motion*)node->unk18) != nullptr) {
-                    Struct_14104fd20_rb* rb = (Struct_14104fd20_rb*)motion->unk10;
+                    Struct_14104fd20_rb* rb = (Struct_14104fd20_rb*)motion->body;
                     int val;
                     if (rb) {
                         val = rb->unk160;
@@ -231,7 +231,7 @@ extern "C" void sub_14104fd20(bhkSerializable* serialObj /* src: GUESS (medium) 
                         ++localArr.m_size;
                     }
                     motion->unk20 &= 0xffefu;
-                    hkpEntity* body = (hkpEntity*)motion->unk10;
+                    hkpEntity* body = (hkpEntity*)motion->body;
                     const __m128* linVelRef = body ? (const __m128*)&body->motion.linearVelocity : &kVec4_Zero_copy2;
                     __m128 diff1 = _mm_and_ps(_mm_sub_ps(_mm_loadu_ps((const float*)linVelRef), kVec4_Zero_copy2), kMask_AllA_copy2);
                     if ((_mm_movemask_ps(_mm_cmple_ps(diff1, kVec4_0p001)) & 7) == 7) {

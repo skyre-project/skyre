@@ -10,7 +10,7 @@ namespace {
 // Struct_1411fffb0_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411fffb0_slot {
     unsigned char _pad_0[0x8];
-    Struct_1411fffb0_slotRef* unk08;    // 08
+    Struct_1411fffb0_slotRef* slotRef;    // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1411fffb0_slot) == 0x18, "Struct_1411fffb0_slot layout");
@@ -47,7 +47,7 @@ struct Struct_1411fffb0_table {
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x14];
-    void* unk68;  // 68
+    void* slots;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411fffb0_table) == 0x70, "Struct_1411fffb0_table layout");
 }
@@ -75,7 +75,7 @@ extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (mediu
     }
     Struct_1411fffb0_slot* slot = 0;  // src: GUESS (medium)
     char* slotEnd = 0;  // src: GUESS (medium)
-    char* slots = (char*)table->unk68;  // src: GUESS (medium)
+    char* slots = (char*)table->slots;  // src: GUESS (medium)
     if (slots) {
         slotEnd = slots + 0x18 * (size_t)table->unk4C;
         bool found = false;  // src: GUESS (medium)
@@ -89,11 +89,11 @@ extern "C" char sub_1411fffb0(Struct_1411fffb0_table* table /* src: GUESS (mediu
         } while (!found);
     }
     for (;;) {
-        char* slotsNow = (char*)table->unk68;  // src: GUESS (medium)
+        char* slotsNow = (char*)table->slots;  // src: GUESS (medium)
         char* end = slotsNow ? slotsNow + 0x18 * (size_t)table->unk4C : 0;  // src: GUESS (medium)
         if ((char*)slot == end) break;
         Struct_1411fffb0_slotRef* slotRef = 0;  // src: GUESS (medium)
-        if (slot) slotRef = slot->unk08;
+        if (slot) slotRef = slot->slotRef;
         Opaque_1411fffb0_ptr* ptr = (Opaque_1411fffb0_ptr*)slotRef->unk08;  // src: GUESS (medium)
         unsigned short word = slotRef->unk10;  // src: GUESS (medium)
         IAllocatorFunctor append;  // src: GUESS (low)

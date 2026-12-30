@@ -14,12 +14,12 @@ struct Opaque_1412923d0_a2;
 namespace {
 // Struct_1412923d0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1412923d0_a1 {
-    void* unk00;  // 00
+    void* rootPath;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x640];         // 20
-    void* unk660;                       // 660
+    void* extraText;                       // 660  src: GUESS (low)
     unsigned char _pad_668[0x8];
     void* unk670;  // 670
     unsigned char _pad_678[0x8];
@@ -150,7 +150,7 @@ struct MarketplaceDownload : DownloadBase {
 extern "C" void sub_1412923d0(Struct_1412923d0_a1* source /* src: GUESS (low) */, Opaque_1412923d0_a2* request /* src: GUESS (low) */, Rec* result /* src: GUESS (low) */, BSStr* statusText /* src: GUESS (low) */, u64* outNumber /* src: GUESS (low) */) {
     MarketplaceDownload dl;
 
-    const char* rootPath = (const char*)source->unk00;
+    const char* rootPath = (const char*)source->rootPath;
     if ((const char*)source->unk10 == rootPath)
         rootPath = (char*)&source->unk20;
 
@@ -160,7 +160,7 @@ extern "C" void sub_1412923d0(Struct_1412923d0_a1* source /* src: GUESS (low) */
         BSPlatform_ContentId_assign(dl.path, p);
     }
 
-    const char* extraText = (const char*)source->unk660;
+    const char* extraText = (const char*)source->extraText;
     if ((const char*)source->unk670 == extraText)
         extraText = (char*)&source->unk680;
 

@@ -26,7 +26,7 @@ namespace {
 // Struct_1408bb8d0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408bb8d0_p1* unk158;  // 158
+    Struct_1408bb8d0_p1* tlsContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb8d0_ctx) == 0x160, "Struct_1408bb8d0_ctx layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_1408bb8d0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_p1 {
     unsigned char _pad_0[0x20];
-    Struct_1408bb8d0_p2* unk20;  // 20
+    Struct_1408bb8d0_p2* procState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb8d0_p1) == 0x28, "Struct_1408bb8d0_p1 layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1408bb8d0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_p2 {
     unsigned char _pad_0[0x18];
-    Struct_1408bb8d0_p3* unk18;  // 18
+    Struct_1408bb8d0_p3* flagBlock;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb8d0_p2) == 0x20, "Struct_1408bb8d0_p2 layout");
 }
@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_1408bb8d0_p3) == 0x48, "Struct_1408bb8d0_p3 layout")
 namespace {
 // Struct_1408bb8d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb8d0_slot {
-    Struct_1408bb8d0_ctx* unk00;  // 00
+    Struct_1408bb8d0_ctx* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb8d0_slot) == 0x8, "Struct_1408bb8d0_slot layout");
 }
@@ -88,7 +88,7 @@ namespace {
 // Struct_1408bb920_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_p1 {
     unsigned char _pad_0[0x20];
-    Struct_1408bb920_p2* unk20;  // 20
+    Struct_1408bb920_p2* procState;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb920_p1) == 0x28, "Struct_1408bb920_p1 layout");
 }
@@ -96,7 +96,7 @@ namespace {
 // Struct_1408bb920_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_p2 {
     unsigned char _pad_0[0x18];
-    Struct_1408bb920_p3* unk18;  // 18
+    Struct_1408bb920_p3* flagBlock;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb920_p2) == 0x20, "Struct_1408bb920_p2 layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1408bb920_t: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bb920_t {
     unsigned char _pad_0[0x158];
-    Struct_1408bb920_p1* unk158;  // 158
+    Struct_1408bb920_p1* tlsContext;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408bb920_t) == 0x160, "Struct_1408bb920_t layout");
 }
@@ -125,12 +125,12 @@ void CombatBehaviorEnableBlackboardFlag::Enter() {
     SKD_FN(1408bb8d0);
     Struct_1408bb8d0_a1* flagNode = (Struct_1408bb8d0_a1*)this;
     Struct_1408bb8d0_slot* slot = (Struct_1408bb8d0_slot*)&tls_slot_6a0;
-    Struct_1408bb8d0_ctx* ctx = slot->unk00;
-    Struct_1408bb8d0_p1* tlsContext = ctx->unk158;
-    Struct_1408bb8d0_p2* procState = tlsContext->unk20;
-    Struct_1408bb8d0_p3* flagBlock = procState->unk18;
+    Struct_1408bb8d0_ctx* ctx = slot->context;
+    Struct_1408bb8d0_p1* tlsContext = ctx->tlsContext;
+    Struct_1408bb8d0_p2* procState = tlsContext->procState;
+    Struct_1408bb8d0_p3* flagBlock = procState->flagBlock;
     flagBlock->unk40 |= ((Struct_1408bb8d0_unk00*)flagNode->unk00)->unk08;
-    CombatBehaviorThread_Descend(slot->unk00, nullptr);
+    CombatBehaviorThread_Descend(slot->context, nullptr);
 }
 
 // sub_1408bb920  name: CombatBehaviorEnableBlackboardFlag::Exit  // src: FO4_PDB (order: between 1408bac00 and 1408bcc40; same size, bytes alike, no other candidate close; FO4 size 57, here 57)
@@ -140,8 +140,8 @@ void CombatBehaviorEnableBlackboardFlag::Exit() {
     SKD_FN(1408bb920);
     Struct_1408bb920_a1* flagNode = (Struct_1408bb920_a1*)this;
     Struct_1408bb920_t* t = (Struct_1408bb920_t*)tls_slot_6a0;
-    Struct_1408bb920_p1* tlsContext = t->unk158;
-    Struct_1408bb920_p2* procState = tlsContext->unk20;
-    Struct_1408bb920_p3* flagBlock = procState->unk18;
+    Struct_1408bb920_p1* tlsContext = t->tlsContext;
+    Struct_1408bb920_p2* procState = tlsContext->procState;
+    Struct_1408bb920_p3* flagBlock = procState->flagBlock;
     flagBlock->unk40 &= ~flagNode->unk00->unk08;
 }

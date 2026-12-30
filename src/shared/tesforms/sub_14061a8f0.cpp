@@ -64,7 +64,7 @@ struct Struct_14061a8f0_node {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x38];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a8f0_node) == 0x6C, "Struct_14061a8f0_node layout");
 }
@@ -116,7 +116,7 @@ extern "C" bool sub_14061a8f0(
     int* value /* src: GUESS (medium) (value being inserted) */,
     Struct_14061a8f0_resultSlot* resultSlot /* src: GUESS (low) (flag written on duplicate key) */,
     bool insertOnly /* src: GUESS (low) (duplicate key rejects insert) */) {
-    unsigned int count = node->unk68;  // src: GUESS (medium) (key count)
+    unsigned int count = node->count;  // src: GUESS (medium) (key count)
     unsigned int low = 0;  // src: GUESS (high) (binary search lower bound)
     unsigned int high = count;  // src: GUESS (high) (binary search upper bound)
 
@@ -171,7 +171,7 @@ extern "C" bool sub_14061a8f0(
         ((__int64*)node)[idx] = localEntry.key;
         ((Struct_14061a8f0_node_el_b*)((Struct_14061a8f0_node_h*)node)->unk08)[idx].unk00 = localEntry.val;
         ((__int64*)((Struct_14061a8f0_node_h*)node)->unk40)[(size_t)(high + 1)] = localEntry.child;
-        node->unk68 = count + 1;
+        node->count = count + 1;
         *splitPending = 0;
         return true;
     }
@@ -209,7 +209,7 @@ extern "C" bool sub_14061a8f0(
         }
     }
 
-    node->unk68 = 2;
+    node->count = 2;
     newNode->unk68 = 2;
     newNode->unk40 = promoted->child;
     promoted->child = (__int64)newNode;

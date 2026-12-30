@@ -140,7 +140,7 @@ namespace {
 // Struct_140fee400_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fee400_entry {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int index;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140fee400_entry) == 0x10, "Struct_140fee400_entry layout");
@@ -149,9 +149,9 @@ static_assert(sizeof(Struct_140fee400_entry) == 0x10, "Struct_140fee400_entry la
 namespace {
 // Struct_140fedfc0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fedfc0_rec {
-    long long unk00;                    // 00
-    int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    long long visible;                    // 00  src: GUESS (low)
+    int alphaGroupIndex;                          // 08  src: GUESS (low)
+    unsigned int alphaGroupStopIndex;                 // 0C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fedfc0_rec) == 0x10, "Struct_140fedfc0_rec layout");
 }
@@ -796,9 +796,9 @@ long long BSCullingProcess::AppendVirtual(BSGeometry* visible, int alphaGroupInd
             this, visible, this->alphaGroupStopIndex);
     }
     Struct_140fedfc0_rec* rec = (Struct_140fedfc0_rec*)BSLockFreeQueue_Pop_eef70(((Struct_140fedfc0_this*)this)->unk20150);  // src: GUESS (medium) queued record
-    rec->unk00 = (long long)visible;
-    rec->unk08 = alphaGroupIndex;
-    rec->unk0C = this->alphaGroupStopIndex;
+    rec->visible = (long long)visible;
+    rec->alphaGroupIndex = alphaGroupIndex;
+    rec->alphaGroupStopIndex = this->alphaGroupStopIndex;
     return BSLockFreeQueue_Push_eee50(&((Struct_140fedfc0_this*)this)->unk10140, (s64)rec);
 }
 
@@ -852,7 +852,7 @@ long long BSCullingProcess::ProcessPendingGeometry() {
         entryNode = entry;
         if (!entry)
             break;
-        index = entry->unk08;
+        index = entry->index;
         if ((int)index <= -1) {
             ((void (*)(void*, void*, unsigned))(*(const BSCullingProcess_vtbl**)(self))->AppendNonAccum)(
                 this, entryNode->unk00, entryNode->unk0C);

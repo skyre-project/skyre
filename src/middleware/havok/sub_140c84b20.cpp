@@ -22,7 +22,7 @@ namespace {
 // Struct_140c84b20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84b20_cur {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -33,7 +33,7 @@ namespace {
 // Struct_140c84b20_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84b20_curEnd {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -84,7 +84,7 @@ extern "C" void sub_140c84b20(
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = "TtCapsCaps";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -181,7 +181,7 @@ extern "C" void sub_140c84b20(
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         curEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsEnd->unk08 = (uint64_t)&curEnd->unk10;
     }
 }

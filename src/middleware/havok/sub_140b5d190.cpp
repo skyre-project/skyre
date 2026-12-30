@@ -5,10 +5,10 @@ namespace {
 // Struct_140b5d190_s: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b5d190_s {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
+    void* entList;                        // 40  src: GUESS (low)
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
-    void* unk50;                        // 50
+    void* inactiveList;                        // 50  src: GUESS (low)
     int unk58;                          // 58
     unsigned char _pad_5C[0x4];
 };
@@ -21,18 +21,18 @@ struct Opaque_140b5d190_ctx;  // src: SHAPE (opaque placeholder: the pointer is 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b5d190(Struct_140b5d190_s* self, Opaque_140b5d190_ctx* ctx) {
     Struct_140b5d190_s* s = self;
-    void** entList = (void**)s->unk40;
+    void** entList = (void**)s->entList;
     if (entList != &entList[s->unk48]) {
         do {
             enumerateAllConstraintsInIsland(*entList++, ctx);
-        } while (entList != (void**)(&((unsigned long long*)s->unk40)[s->unk48]));
+        } while (entList != (void**)(&((unsigned long long*)s->entList)[s->unk48]));
     }
-    void** inactiveList = (void**)s->unk50;
+    void** inactiveList = (void**)s->inactiveList;
     long long result = s->unk58;
     if (inactiveList != &inactiveList[result]) {
         do {
             enumerateAllConstraintsInIsland(*inactiveList++, ctx);
-            result = (long long)s->unk50;
+            result = (long long)s->inactiveList;
         } while (inactiveList != &((void**)result)[s->unk58]);
     }
 }

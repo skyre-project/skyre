@@ -51,7 +51,7 @@ namespace {
 struct Struct_140d537c0_v4 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    unsigned char refFlags;                // 10  src: GUESS (low)
     unsigned char _pad_11[0x7];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -104,7 +104,7 @@ extern "C" __int64 sub_140d537c0(GFxMovieRoot* self) {
                     GRefCountBaseGC_323_ReleaseInternal((char*)unk18);
                 }
             }
-            unsigned char refFlags = object->unk10;
+            unsigned char refFlags = object->refFlags;
             if ((refFlags & 2) == 0) {
                 Struct_140d537c0_v12* unk00 = (Struct_140d537c0_v12*)object->unk00;
                 if (unk00) {
@@ -112,7 +112,7 @@ extern "C" __int64 sub_140d537c0(GFxMovieRoot* self) {
                     if ((unk10 & 0x3FFFFFF) != 0) {
                         unk00->unk10 = unk10 - 1;
                         GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
-                        refFlags = object->unk10;
+                        refFlags = object->refFlags;
                     }
                 }
             }

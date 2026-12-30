@@ -7,7 +7,7 @@ namespace {
 struct Struct_1404d20b0_self {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404d20b0_self) == 0x18, "Struct_1404d20b0_self layout");
@@ -28,7 +28,7 @@ struct EntryRef {
 
 extern "C" bool sub_1404d20b0(Struct_1404d20b0_self* self /* src: GUESS (medium) */, __int64* key /* src: GUESS (high) */) {
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (high) (index of matching entry, or -1 if none)
-    unsigned cnt = self->unk10;  // src: GUESS (medium) (element count)
+    unsigned cnt = self->count;  // src: GUESS (medium) (element count)
     unsigned i = 0;  // src: GUESS (high) (scan counter)
     if (cnt) {
         do {
@@ -45,9 +45,9 @@ extern "C" bool sub_1404d20b0(Struct_1404d20b0_self* self /* src: GUESS (medium)
             {
                 EntryRef e((char*)((__int64*)(*(char**)self))[idx]);  // src: GUESS (low) (scoped guard that releases the entry)
             }
-            BSTArrayBase_MoveItems(&self->unk10, *(char**)self, idx,
-                                   self->unk10 - bp, bp, 8);
-            *(int*)&self->unk10 += -1;
+            BSTArrayBase_MoveItems(&self->count, *(char**)self, idx,
+                                   self->count - bp, bp, 8);
+            *(int*)&self->count += -1;
         }
     }
     return idx != 0xFFFFFFFF;

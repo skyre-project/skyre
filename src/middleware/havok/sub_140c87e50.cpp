@@ -40,7 +40,7 @@ namespace {
 // Struct_140c87e50_msShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c87e50_msShape {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int numSpheres;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -50,9 +50,9 @@ static_assert(sizeof(Struct_140c87e50_msShape) == 0x38, "Struct_140c87e50_msShap
 namespace {
 // Struct_140c87e50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c87e50_a1 {
-    void* unk00;  // 00
+    void* msShape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* msTransform;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c87e50_a1) == 0x18, "Struct_140c87e50_a1 layout");
 }
@@ -114,7 +114,7 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (me
     __m128* triTransform = triBody[2];
     __m128* triShape = triBody[0];
     intptr_t i = 2;
-    Struct_140c87e50_msShape* msShape = (Struct_140c87e50_msShape*)multiSphere->unk00;
+    Struct_140c87e50_msShape* msShape = (Struct_140c87e50_msShape*)multiSphere->msShape;
 
     __m128 t0 = triTransform[0];
     __m128 t1 = triTransform[1];
@@ -135,9 +135,9 @@ extern "C" void sub_140c87e50(Struct_140c87e50_a1* multiSphere /* src: GUESS (me
         --i;
     } while (i >= 0);
 
-    __m128* msTransform = (__m128*)multiSphere->unk10;
+    __m128* msTransform = (__m128*)multiSphere->msTransform;
     __m128* spheresSrc = (__m128*)&msShape->unk30;
-    intptr_t numSpheres = msShape->unk20;
+    intptr_t numSpheres = msShape->numSpheres;
     __m128 transformedSpheres[8];
 
     __m128 m0 = msTransform[0];

@@ -29,7 +29,7 @@ struct Struct_1409eca40_owner {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eca40_owner) == 0x28, "Struct_1409eca40_owner layout");
 }
@@ -51,7 +51,7 @@ struct EntryKeyGuard_1409eca40 {
 // body: MUDCRAB (unmapped/support/ScatterTable_9eca40.cpp)
 extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) */) noexcept {
     // owner layout: +0x4 entry count, +0xc flag word, +0x20 entry array pointer
-    Struct_1409eca40_entries* entries = (Struct_1409eca40_entries*)owner->unk20;  // src: GUESS (medium)
+    Struct_1409eca40_entries* entries = (Struct_1409eca40_entries*)owner->entries;  // src: GUESS (medium)
     if (entries) {
         int remaining = owner->unk04;  // src: GUESS (medium)
         while (remaining) {
@@ -64,12 +64,12 @@ extern "C" void sub_1409eca40(Struct_1409eca40_owner* owner /* src: GUESS (low) 
             }
             ++entries;
         }
-        entries = (Struct_1409eca40_entries*)owner->unk20;
+        entries = (Struct_1409eca40_entries*)owner->entries;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
         *(unsigned long long*)&owner->unk04 = 0;
-        owner->unk20 = 0;
+        owner->entries = 0;
         owner->unk0C = 0;
     } else {
         *(unsigned long long*)&owner->unk04 = 0;

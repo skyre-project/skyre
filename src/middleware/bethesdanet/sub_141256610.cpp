@@ -15,7 +15,7 @@ namespace {
 // Struct_141256610_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256610_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256610_a3) == 0x40, "Struct_141256610_a3 layout");
 }
@@ -34,7 +34,7 @@ extern "C" long long sub_141256610(Struct_141256610_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v12 overruns its retail slot");
             copy = 0;
-            void** unk38 = (void**)object->unk38;
+            void** unk38 = (void**)object->function;
             if (unk38) {
                 copy = ((long long (*)(void*, void*))((*(void***)unk38)[0]))(unk38, buf);
                 (void)copy;
@@ -42,11 +42,11 @@ extern "C" long long sub_141256610(Struct_141256610_a1* self /* src: GUESS (medi
             result = BSPlatform_Mods_GetCuratedList_9be00(self->unkD0, listId, buf);
         }
     }
-    void* function = object->unk38;
+    void* function = object->function;
     if (function) {
         bool nz = (char*)function != (char*)object;
         (*(void (**)(void*, bool))((*(char**)function) + 0x20))(function, nz);
-        object->unk38 = 0;
+        object->function = 0;
     }
     return result;
 }

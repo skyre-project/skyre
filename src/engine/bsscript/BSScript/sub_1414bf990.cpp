@@ -33,7 +33,7 @@ struct Struct_1414bf990_self {
     unsigned char unk18[0x93F0];        // 18
     void* arrays;                      // 9408
     unsigned char _pad_9410[0x8];
-    unsigned int unk9418;  // 9418
+    unsigned int count;  // 9418  src: GUESS (low)
     unsigned char _pad_941C[0xB4];
     unsigned int saveArrayCount;  // 94D0
     unsigned char _pad_94D4[0x4];
@@ -80,7 +80,7 @@ extern "C" bool sub_1414bf990(Struct_1414bf990_self* self /* src: GUESS (medium)
         ctx.mgr = (char*)self;
         ctx.flag = true;
         ok = true;
-        unsigned int count = self->unk9418;  // src: GUESS (medium)
+        unsigned int count = self->count;  // src: GUESS (medium)
         if (count) {
             char* begin = (char*)self->arrays;  // src: GUESS (medium)
             char* end = begin + (unsigned long long)count * 8;  // src: GUESS (medium)

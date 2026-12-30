@@ -10,7 +10,7 @@ namespace {
 // Struct_140b87470_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87470_p {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b87470_p) == 0xC, "Struct_140b87470_p layout");
 }
@@ -41,7 +41,7 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
         ((unsigned long long*)p)[0] = (unsigned long long)str_TtDsblConstr;
         unsigned long long tsc = __rdtsc();
-        p->unk08 = tsc;
+        p->tsc = tsc;
         t->unk08 = (unsigned long long*)p + 2;
     }
     void* lv = hkpConstraintInstance_FindModifierAtom(ctx, 0x1e);
@@ -60,7 +60,7 @@ extern "C" void sub_140b87470(hkpConstraintInstance* ctx, void** obj) {
     if ((unsigned long long*)p < (unsigned long long*)t->unk18) {
         ((unsigned long long*)p)[0] = (unsigned long long)str_Et;
         unsigned long long tsc = __rdtsc();
-        p->unk08 = tsc;
+        p->tsc = tsc;
         t->unk08 = (unsigned long long*)p + 2;
     }
 }

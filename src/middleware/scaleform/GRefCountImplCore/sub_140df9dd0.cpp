@@ -10,7 +10,7 @@ struct Struct_140df9dd0_self {
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* context;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
@@ -37,7 +37,7 @@ extern "C" void* sub_140df9dd0(Struct_140df9dd0_self* self, void* contextArg /* 
     self->unk4C = 0x10;
     self->unk50 = 0;
     self->unk18 = 0;
-    self->unk20 = contextArg;
+    self->context = contextArg;
     self->unk28 = parentArg;
     GFxFontManager_commonInit(self);
     return self;

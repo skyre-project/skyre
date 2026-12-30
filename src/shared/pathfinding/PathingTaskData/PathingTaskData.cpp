@@ -67,7 +67,7 @@ namespace {
 // Struct_1411f44d0_holder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f44d0_holder {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int running;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
@@ -560,7 +560,7 @@ namespace {
 // Struct_1411f4b40_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411f4b40_cursor {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
+    unsigned int state;                 // 04  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411f4b40_cursor) == 0x10, "Struct_1411f4b40_cursor layout");
@@ -764,7 +764,7 @@ unsigned PathingTaskData::Process_1411f44d0() {
     BSPathManager_GetSingleton();
     Struct_1411f44d0_holder* holder /* src: GUESS (medium) */ = (Struct_1411f44d0_holder*)*BSPathManager_GetSingleton();
     BSRecursiveLock_Lock((unsigned*)&holder->unk30, 0);
-    unsigned running /* src: GUESS (medium) */ = holder->unk28;
+    unsigned running /* src: GUESS (medium) */ = holder->running;
     if (!running)
         ++holder->unk38;
     UnlockRecursive((char*)&holder->unk30);
@@ -882,7 +882,7 @@ unsigned PathingTaskData::GetRayCastPath(Struct_141207fd0* key0 /* src: GUESS (m
                 goto not_found;
         }
         Struct_1411f4b40_cursor* cursor = (Struct_1411f4b40_cursor*)((char**)this->rayCastPaths.data)[i];  // src: GUESS (medium)
-        state = cursor->unk04;
+        state = cursor->state;
         if (state == 0) {
             *(char*)&this->yielding = 1;
         } else if (state == 1) {

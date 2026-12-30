@@ -29,7 +29,7 @@ namespace {
 // Struct_140b1cdd0_v21: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b1cdd0_v21 {
     unsigned char _pad_0[0x40];
-    float unk40;  // 40
+    float syncSpeed;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x9];
     unsigned char unk4D;  // 4D
     unsigned char _pad_4E[0x1A];
@@ -241,7 +241,7 @@ void* hkbGeneratorTransitionEffect::updateSync(char* contextPtr /* src: GUESS (m
             Struct_140b1cdd0_v21* toNodeInfo = (Struct_140b1cdd0_v21*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, reloadedNodeInfos, toGeneratorIndex);
             if (toNodeInfo->unk89)
                 toNodeInfo = (Struct_140b1cdd0_v21*)ARRAY_ELEMENT(Struct_140acbb50_unk00_el, reloadedNodeInfos, toNodeInfo->unk68);
-            float syncSpeed = toNodeInfo->unk40;
+            float syncSpeed = toNodeInfo->syncSpeed;
             if (syncSpeed != 0.0f && toNodeInfo->unk4D && (unsigned char)this->syncToGeneratorStartTime) {
                 float t = 1.0f / syncSpeed - syncDuration;
                 float clampedDelay = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(t), _mm_setzero_ps()));

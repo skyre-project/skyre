@@ -32,8 +32,8 @@ namespace {
 // Struct_140d48bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d48bf0_self {
     unsigned char _pad_0[0x18];
-    Struct_140d48bf0_forward* unk18;    // 18
-    Struct_140d48bf0_table* unk20;      // 20
+    Struct_140d48bf0_forward* forward;    // 18  src: GUESS (low)
+    Struct_140d48bf0_table* table;      // 20  src: GUESS (low)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d48bf0_self) == 0x30, "Struct_140d48bf0_self layout");
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140d48bf0_forward) == 0x18, "Struct_140d48bf0_forwar
 namespace {
 // Struct_140d48bf0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d48bf0_entry {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     Struct_140d48bf0_unk10* unk10;      // 10
 };
@@ -78,16 +78,16 @@ extern "C" void sub_140d48bf0(Struct_140d48bf0_self* self /* src: GUESS (medium)
         long long* valuePtr = keys;  // src: GUESS (high)
         do {
             if (!*valuePtr) {
-                Struct_140d48bf0_table* table = self->unk20;  // src: GUESS (medium)
+                Struct_140d48bf0_table* table = self->table;  // src: GUESS (medium)
                 if (!table) goto fail;
                 long long key = *keyPtr;  // src: GUESS (medium)
                 long long h = key & table->unk08;  // src: GUESS (low)
                 long long idx = h;  // src: GUESS (low)
                 Struct_140d48bf0_entry* entry = (Struct_140d48bf0_entry*)(&((unsigned long long*)table)[3 * h + 2]);  // src: GUESS (low)
-                if (entry->unk00 == -2) goto fail;
+                if (entry->index == -2) goto fail;
                 if (entry->unk08 != h) goto fail;
                 while (entry->unk08 != h || entry->unk10->unk10 != (int)key) {
-                    idx = entry->unk00;
+                    idx = entry->index;
                     if (idx == -1) goto fail;
                     entry = (Struct_140d48bf0_entry*)(&((unsigned long long*)table)[3 * idx + 2]);
                 }
@@ -109,7 +109,7 @@ extern "C" void sub_140d48bf0(Struct_140d48bf0_self* self /* src: GUESS (medium)
     }
     LeaveCriticalSection((LPCRITICAL_SECTION)&self->unk28);
     if (anyMiss) {
-        Struct_140d48bf0_forward* forward = self->unk18;  // src: GUESS (medium)
+        Struct_140d48bf0_forward* forward = self->forward;  // src: GUESS (medium)
         if (forward) {
             ((GFxStateBag*)&forward->unk10)->vtbl->GetStatesAddRef((GFxStateBag*)&forward->unk10, keys, keyIds, count);
         }

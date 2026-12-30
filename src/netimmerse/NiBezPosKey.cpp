@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140f8e4e0_base) == 0x20, "Struct_140f8e4e0_base layo
 namespace {
 // Struct_140f8e4e0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f8e4e0_block {
-    unsigned long long unk00;           // 00
+    unsigned long long elemCount;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f8e4e0_block) == 0x10, "Struct_140f8e4e0_block layout");
@@ -109,7 +109,7 @@ void* NiBezPosKey::CreateFromStream(BSStream* self /* src: GUESS (medium) */, un
     Struct_140f8e4e0_block* block = (Struct_140f8e4e0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
     Struct_140f8e4e0_base* base;  // src: GUESS (medium)
     if (block) {
-        block->unk00 = elemCount;
+        block->elemCount = elemCount;
         base = (Struct_140f8e4e0_base*)&block->unk08;
         EHVectorConstructorIterator(base, 0x40, elemCount, sub_140f8f240, EmptyFunction_8f270);  // src: GUESS (low)
     } else {

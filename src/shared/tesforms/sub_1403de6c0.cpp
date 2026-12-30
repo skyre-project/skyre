@@ -12,7 +12,7 @@ namespace {
 struct Struct_1403de6c0_elements {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long nullValue;                    // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1403de6c0_elements) == 0x20, "Struct_1403de6c0_elements layout");
@@ -24,7 +24,7 @@ struct Struct_1403de6c0_self {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int nullValue;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x10];
     long long unk20;  // 20
 };
@@ -41,10 +41,10 @@ extern "C" void sub_1403de6c0(Struct_1403de6c0_self* self) noexcept {
         if (count != 0) {
             do {
                 count = count - 1;
-                if (elements->unk10 != 0) {
+                if (elements->nullValue != 0) {
                     // destroy the live payload, then clear its slot
                     EmptyFunction_dfa10(elements, &elements->unk08);
-                    elements->unk10 = nullValue;
+                    elements->nullValue = nullValue;
                 }
                 elements = (Struct_1403de6c0_elements*)(&elements->unk18);
             } while (count != 0);
@@ -55,9 +55,9 @@ extern "C" void sub_1403de6c0(Struct_1403de6c0_self* self) noexcept {
         MemoryManager_Instance_cbuffer.Deallocate(elements, 0);
         *(long long*)&self->unk04 = nullValue;
         self->unk20 = nullValue;
-        self->unk0C = nullValue;
+        self->nullValue = nullValue;
         return;
     }
     *(long long*)&self->unk04 = nullValue;
-    self->unk0C = nullValue;
+    self->nullValue = nullValue;
 }

@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_1416021f0_sub) == 0x1C, "Struct_1416021f0_sub layout
 namespace {
 // Struct_1416030a0_list: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1416030a0_list {
-    char* unk00;  // 00
+    char* listHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416030a0_list) == 0x8, "Struct_1416030a0_list layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1416030a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416030a0_entry {
     unsigned char _pad_0[0xA0];
-    char* unkA0;  // A0
+    char* entryName;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416030a0_entry) == 0xA8, "Struct_1416030a0_entry layout");
 }
@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_141602860_arr) == 0x8, "Struct_141602860_arr layout"
 namespace {
 // Struct_1416030a0_entryName: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416030a0_entryName {
-    Struct_1416030a0_entryName* unk00;  // 00
+    Struct_1416030a0_entryName* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -89,7 +89,7 @@ namespace {
 // Struct_1416032b0_elemAddr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1416032b0_elemAddr {
     unsigned char _pad_0[0xA0];
-    void* unkA0;  // A0
+    void* name;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416032b0_elemAddr) == 0xA8, "Struct_1416032b0_elemAddr layout");
 }
@@ -171,11 +171,11 @@ struct UIImage {
 namespace {
 // Struct_141602860_key: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141602860_key {
-    void* unk00;  // 00
+    void* entryKey;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x60];
-    void* unk80;  // 80
+    void* entryName;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141602860_key) == 0x88, "Struct_141602860_key layout");
 }
@@ -375,15 +375,15 @@ char LoadOrderBox::RemoveEntryByName(Struct_141602860* key__p) {
         if (entry) {
             const char* entryName = str_Empty_19;  // src: GUESS (medium) name of entry, or default
             const char* keyName = str_Empty_19;  // src: GUESS (medium) name of key, or default
-            if (entry->unk80)
-                entryName = (char*)entry->unk80;
+            if (entry->entryName)
+                entryName = (char*)entry->entryName;
             char* keyStr = (char*)key->unk80;  // src: GUESS (medium) key's name string
             if (keyStr)
                 keyName = keyStr;
             if (entryName ? (_stricmp(keyName, entryName) == 0) : (keyStr == 0)) {
                 char* entryKey = (char*)entry;  // src: GUESS (low) string data pointer for entry
                 if (entry->unk18 >= 0x10)
-                    entryKey = (char*)entry->unk00;
+                    entryKey = (char*)entry->entryKey;
                 char* searchKey = (char*)key;  // src: GUESS (low) string data pointer for key
                 if (key->unk18 >= 0x10)
                     searchKey = (char*)key->unk00;
@@ -666,10 +666,10 @@ char LoadOrderBox::FindAndRemoveByName(void* name__p) {
     Struct_1416030a0_entry* entry;  // src: GUESS (medium)
     for (;;) {
         entry = (Struct_1416030a0_entry*)((char**)list)[(size_t)idx];
-        Struct_1416030a0_entryName* entryName = (Struct_1416030a0_entryName*)entry->unkA0;  // src: GUESS (low)
+        Struct_1416030a0_entryName* entryName = (Struct_1416030a0_entryName*)entry->entryName;  // src: GUESS (low)
         if (entryName) {
             if (entryName->unk18 >= 0x10ULL)
-                entryName = entryName->unk00;
+                entryName = entryName->next;
             char* key = (char*)name;  // src: GUESS (low)
             if (name->unk18 >= 0x10ULL)
                 key = (char*)name->unk00;
@@ -695,7 +695,7 @@ char LoadOrderBox::FindAndRemoveByName(void* name__p) {
         ((void (*)(char*, char*))(*(LoadOrderBox_vtbl**)(this))->vfD)((char*)this, (char*)entry);
     }
 LABEL_18: {
-    char* listHead = list->unk00;  // src: GUESS (low)
+    char* listHead = list->listHead;  // src: GUESS (low)
     (void)listHead;
 }
     {
@@ -732,7 +732,7 @@ void* LoadOrderBox::BuildEntryNameList(Opaque_1416032b0_outVec__p* outVec__p) {
     // unk90 is the element count; element 0 is skipped
     for (uint32_t i = 1; i < self_->entries.size; ++i) {
         Struct_1416032b0_elemAddr* elemAddr = (Struct_1416032b0_elemAddr*)((uintptr_t*)(*(void**)&self_->entries))[i];  // src: GUESS (medium)
-        const char* nameStr = (const char*)elemAddr->unkA0;  // src: GUESS (low)
+        const char* nameStr = (const char*)elemAddr->name;  // src: GUESS (low)
         char* curEnd = outVec->end;  // src: GUESS (low)
         if (outVec->cap != curEnd) {
             MarketplaceContent_ctor(curEnd, nameStr);

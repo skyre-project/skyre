@@ -32,7 +32,7 @@ namespace {
 // Struct_141122c60_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141122c60_a3 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int startIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141122c60_a3) == 0x10, "Struct_141122c60_a3 layout");
@@ -143,7 +143,7 @@ extern "C" unsigned char sub_141122c60(Opaque_141122c60_a1* sourceVerts /* src: 
     hkgpMesh_computeVertexNormals(sampler);
     hkgpMesh_buildTriangleTree(sampler, 0.0f);
 
-    intptr_t startIdx = pointSet->unk08;
+    intptr_t startIdx = pointSet->startIndex;
     if (!hkgpMesh_sampleInside(sampler, pointTotal, pointSet, seed)) {
         hkgpMesh_dtor_3ffc0(sampler);
         return 0;

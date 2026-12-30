@@ -18,7 +18,7 @@ namespace {
 struct Struct_140a01c20_functor {
     void* unk00;                        // 00
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
@@ -68,7 +68,7 @@ extern "C" char sub_140a01c20(BSScript__Internal__VirtualMachine* self /* src: G
         int outValue;  // src: GUESS (low) (out param of sub_140687400)
         unsigned* formId = ((Actor*)ref)->GetActorHandle((unsigned*)&outValue);  // src: GUESS (low) (id read from ref)
         functor->unk08 = 0;
-        functor->unk0C = flags;
+        functor->flags = flags;
         functor->unk00 = SkyrimScript_ResurrectFunctor_vftable;
         functor->unk10 = *formId;
         functor->unk18 = self;

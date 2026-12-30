@@ -113,7 +113,7 @@ namespace {
 // Struct_140ac6fb0_p4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac6fb0_p4 {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int version;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x48];
     short unk50;                        // 50
     short unk52;                        // 52
@@ -177,7 +177,7 @@ namespace {
 // Struct_140ac6fb0_rb: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ac6fb0_rb {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x32];
     unsigned char unk4A;  // 4A
     unsigned char _pad_4B[0x115];
@@ -433,9 +433,9 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
 
     if (!(timestep > 0.0f)) {
         Struct_140ac6fb0_p4* p4 = (Struct_140ac6fb0_p4*)(*a4);
-        (((Struct_140ac6fb0_a1_2*)driver)->unkC7) = (p4->unk04 > 6 && !(0.0f >= p4->unk78)) ? 1 : 0;
+        (((Struct_140ac6fb0_a1_2*)driver)->unkC7) = (p4->version > 6 && !(0.0f >= p4->unk78)) ? 1 : 0;
         p4 = (Struct_140ac6fb0_p4*)(*a4);
-        *(unsigned char*)&driver->unkC8 = (p4->unk04 > 4 && !(0.0f >= p4->unk58)) ? 1 : 0;
+        *(unsigned char*)&driver->unkC8 = (p4->version > 4 && !(0.0f >= p4->unk58)) ? 1 : 0;
         hkbRagdollDriver_addRagdollToWorld((char*)driver, (long long)a3, (long long)a4, timestep);
         return;
     }
@@ -480,7 +480,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
     float w78 = 0.0f;
 
     Struct_140ac6fb0_p4* p4 = (Struct_140ac6fb0_p4*)(*a4);
-    if (p4->unk04 > 6 && !(0.0f >= p4->unk78)) {
+    if (p4->version > 6 && !(0.0f >= p4->unk78)) {
         (((Struct_140ac6fb0_a1_2*)driver)->unkC7) = 1;
         int32_t cap = arr32.capAndFlags & 0x3FFFFFFF;
         p4 = (Struct_140ac6fb0_p4*)(*a4);
@@ -528,7 +528,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
     float one = kFloat_1_copy10;
     p4 = (Struct_140ac6fb0_p4*)(*a4);
     bool flagBl = false;
-    if (p4->unk04 <= 4) {
+    if (p4->version <= 4) {
         flagBl = true;
     } else {
         if (!(0.0f >= p4->unk58)) {
@@ -594,7 +594,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
 
     p4 = (Struct_140ac6fb0_p4*)(*a4);
     float val68 = 0.0f;
-    int32_t ver = p4->unk04;
+    int32_t ver = p4->version;
     if (ver > 5 && !(0.0f >= p4->unk68) && p4->unk62 > 0) {
         val68 = *(float*)((int64_t)p4 + p4->unk64);
     }
@@ -613,7 +613,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
     }
 
     p4 = (Struct_140ac6fb0_p4*)(*a4);
-    if (p4->unk04 > 9 && !(0.0f >= p4->unkA8)) {
+    if (p4->version > 9 && !(0.0f >= p4->unkA8)) {
         int32_t sA6 = p4->unkA6;
         int32_t nA0 = p4->unkA0;
         char* srcA4 = (char*)((int64_t)p4 + p4->unkA4);
@@ -628,7 +628,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
     }
 
     p4 = (Struct_140ac6fb0_p4*)(*a4);
-    if (p4->unk04 > 7 && !(0.0f >= p4->unk88)) {
+    if (p4->version > 7 && !(0.0f >= p4->unk88)) {
         hkString_memCpy((char*)&driver->unk50, (char*)((int64_t)p4 + p4->unk84), (char*)8);
     } else {
         driver->unk50 = *(int64_t*)((Struct_140ac6fb0_a1_2*)driver)->unk14;
@@ -712,7 +712,7 @@ extern "C" void sub_140ac6fb0(hkbRagdollDriver* driver /* src: GUESS (low) */, f
                         hkpRigidBody_setMotionType((char*)rb, 4, 1, 0);
                         uint32_t* bitArr = (uint32_t*)driver->reportingWhenKeyframed.data;
                         if ((bitArr[i >> 5] >> (i & 31)) & 1) {
-                            char* world = rb->unk10;
+                            char* world = rb->world;
                             rb->unk4A = 9;
                             if (world) {
                                 hkpWorld_updateCollisionFilterOnEntity(world, (char*)rb, 0, 1);

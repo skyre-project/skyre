@@ -80,7 +80,7 @@ struct Struct_140511fd0_table {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x10];
-    int unk1C;  // 1C
+    int lockVal;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511fd0_table) == 0x20, "Struct_140511fd0_table layout");
 }
@@ -124,11 +124,11 @@ struct EntryPtr {
 
 extern "C" void sub_140511fd0(Struct_140511fd0_table* table /* src: GUESS (medium) */, Struct_140511fd0_flagSrc* flagSrc /* src: GUESS (medium) */) {
     // Spin-acquire the table lock (count in the low 31 bits of the word at 0x1C).
-    long lockVal = table->unk1C;  // src: GUESS (medium)
+    long lockVal = table->lockVal;  // src: GUESS (medium)
     long expected;  // src: GUESS (medium)
     do {
         expected = lockVal & 0x7FFFFFFF;
-        lockVal = _InterlockedCompareExchange((volatile long*)&table->unk1C, expected + 1, expected);
+        lockVal = _InterlockedCompareExchange((volatile long*)&table->lockVal, expected + 1, expected);
     } while (lockVal != expected);
 
     unsigned int idx = 0;  // src: GUESS (high)
@@ -155,6 +155,6 @@ extern "C" void sub_140511fd0(Struct_140511fd0_table* table /* src: GUESS (mediu
     }
 
     // Release the table lock and fence before returning.
-    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _InterlockedDecrement((volatile long*)&table->lockVal);
     _mm_mfence();
 }

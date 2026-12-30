@@ -41,7 +41,7 @@ struct Struct_140946260_a1 {
     unsigned char _pad_0[0x38];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     unsigned char unk50;  // 50
     unsigned char _pad_51[0x7];
@@ -67,7 +67,7 @@ extern "C" unsigned int BSTArrayBase_AddUninitialized(void* size, void* alloc, u
 
 extern "C" void sub_140946260(Struct_140946260_a1* source /* src: GUESS (low) */, Struct_140946260_a2* output /* src: GUESS (low) */) throw(...) {
     if (!source->unk50) {
-        uint32_t count = source->unk48;
+        uint32_t count = source->count;
         if (count) {
             char** it = (char**)source->unk38;
             char** end = it + count;

@@ -303,7 +303,7 @@ struct Struct_14026c270_state {
     float unk3C;  // 3C
     unsigned char _pad_40[0x10];
     float unk50;                        // 50
-    float unk54;                        // 54
+    float secondaryFloat;                        // 54  src: GUESS (low)
     unsigned long long unk58;           // 58
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
@@ -378,7 +378,7 @@ namespace {
 struct Struct_14026c750_node {
     void* unk00;  // 00
     unsigned char _pad_8[0x120];
-    long long unk128;  // 128
+    long long attached;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14026c750_node) == 0x130, "Struct_14026c750_node layout");
 }
@@ -1076,7 +1076,7 @@ void TESEffectShader::ResetEffectShaderData(void* state__p, NiAVObject* root /* 
     if (this->data.edgeEffectAlphaFadeInTime == 0.0f && this->data.edgeEffectFullAlphaTime == 0.0f) {
         secondaryFloat = this->data.edgeEffectFullAlphaRatio;
     }
-    state->unk54 = secondaryFloat;
+    state->secondaryFloat = secondaryFloat;
 
     state->unk58 = 0;
     state->unk60 = *(uint32_t*)&this->data.fillTextureEffectTextureScaleU;
@@ -1140,7 +1140,7 @@ void TESEffectShader::StopEffectShader(void* node__p, void* filter__p) {
             }
         }
     } else {
-        BSShaderProperty* attached = (BSShaderProperty*)node->unk128;  // src: GUESS (medium)
+        BSShaderProperty* attached = (BSShaderProperty*)node->attached;  // src: GUESS (medium)
         if (attached != 0 && (long long)attached->effectData == (long long)filter) attached->SetEffectShaderData(0);
     }
 }

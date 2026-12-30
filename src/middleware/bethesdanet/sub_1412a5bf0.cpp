@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1412a5bf0_v3) == 0x20, "Struct_1412a5bf0_v3 layout")
 namespace {
 // Struct_1412a5bf0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a5bf0_self {
-    char* unk00;  // 00
+    char* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -44,7 +44,7 @@ struct CbFunctor {
 extern "C" unsigned sub_1412a5bf0(void* owner /* src: GUESS (medium) */, void* a2) {
     Struct_1412a5bf0_self* self = (Struct_1412a5bf0_self*)a2;
     unsigned status = 2;
-    Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->unk00;
+    Struct_1412a5bf0_v3* entries = (Struct_1412a5bf0_v3*)self->entries;
     if (entries) {
         unsigned long long n = self->unk10;
         if (n) {

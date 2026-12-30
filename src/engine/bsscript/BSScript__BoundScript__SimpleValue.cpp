@@ -70,10 +70,10 @@ namespace {
 // Struct_141497140_srcRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141497140_srcRec {
     unsigned char _pad_0[0x2];
-    unsigned short unk02;  // 02
+    unsigned short numHeaps;  // 02  src: GUESS (medium)
     unsigned char _pad_4[0x4];
-    long long unk08;                    // 08
-    char* unk10;                        // 10
+    long long heaps;                    // 08  src: GUESS (medium)
+    char* allowOtherContextAllocs;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141497140_srcRec) == 0x18, "Struct_141497140_srcRec layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_141497700_srcArray: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141497700_srcArray {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -154,7 +154,7 @@ namespace {
 struct Struct_141497700_dstElemBool {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0x6];
-    unsigned char unk08;  // 08
+    unsigned char boolValue;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_141497700_dstElemBool) == 0x10, "Struct_141497700_dstElemBool layout");
@@ -164,7 +164,7 @@ namespace {
 struct Struct_141497700_dstElemFloat {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0x6];
-    float unk08;  // 08
+    float floatValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141497700_dstElemFloat) == 0x10, "Struct_141497700_dstElemFloat layout");
@@ -174,7 +174,7 @@ namespace {
 struct Struct_141497700_dstElemInt {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0x6];
-    int unk08;  // 08
+    int intValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141497700_dstElemInt) == 0x10, "Struct_141497700_dstElemInt layout");
@@ -213,20 +213,20 @@ void* BSScript__BoundScript__SimpleValue::SimpleValue(void* srcRec__p) {
     MemoryManager* const self_ = dst;  // src: GUESS (medium)
     MemoryManager* dstRec = dst;  // src: GUESS (medium)
     *(unsigned short*)dstRec = *(unsigned short*)srcRec;
-    self_->numHeaps = srcRec->unk02;
+    self_->numHeaps = srcRec->numHeaps;
     unsigned int type = (unsigned short)*(unsigned int*)dstRec;  // src: GUESS (medium)
     if (type == 2) {
-        BSFixedString_ctor_b1040(&dstRec->heaps, &srcRec->unk08);  // src: GUESS (low)
+        BSFixedString_ctor_b1040(&dstRec->heaps, &srcRec->heaps);  // src: GUESS (low)
         return dstRec;  // src: GUESS (low)
     } else if (type - 0xB > 4) {
-        *(long long*)&self_->heaps = srcRec->unk08;
-        self_->allowOtherContextAllocs = srcRec->unk10;
+        *(long long*)&self_->heaps = srcRec->heaps;
+        self_->allowOtherContextAllocs = srcRec->allowOtherContextAllocs;
         return dstRec;  // src: GUESS (low)
     } else {
         size_t elemIndex = 0;  // src: GUESS (low)
         unsigned int count = 0;  // src: GUESS (medium)
         if ((unsigned int)*(unsigned short*)srcRec - 0xB <= 4)
-            count = *(unsigned int*)&srcRec->unk08;
+            count = *(unsigned int*)&srcRec->heaps;
         BSScript_BoundScript_SimpleValue_ConstructArray(dstRec, count);  // src: GUESS (low)
         if (count) {
             char* dstArray = (char*)self_->allowOtherContextAllocs;  // src: GUESS (medium)
@@ -234,14 +234,14 @@ void* BSScript__BoundScript__SimpleValue::SimpleValue(void* srcRec__p) {
                 size_t remaining = count;  // src: GUESS (medium)
                 do {
                     elemIndex += 8;
-                    *(long long*)&((Struct_141497140_dstArray*)((char*)dstArray + elemIndex))[-1].unk00 = *(long long*)&((Struct_141497140_unk10*)((char*)srcRec->unk10 + elemIndex))[-1].unk00;
+                    *(long long*)&((Struct_141497140_dstArray*)((char*)dstArray + elemIndex))[-1].unk00 = *(long long*)&((Struct_141497140_unk10*)((char*)srcRec->allowOtherContextAllocs + elemIndex))[-1].unk00;
                     --remaining;
                 } while (remaining);
                 return dstRec;  // src: GUESS (low)
             } else {
                 size_t byteOff = 0;  // src: GUESS (low)
                 do {
-                    char* srcArray = srcRec->unk10;  // src: GUESS (medium)
+                    char* srcArray = srcRec->allowOtherContextAllocs;  // src: GUESS (medium)
                     if (*(unsigned short*)dstRec == 0xC)
                         BSFixedString_assign_b11e0((char*)ARRAY_ELEMENT(Struct_Holder_cap_el, dstArray, (unsigned int)elemIndex), (char*)ARRAY_ELEMENT(Struct_Holder_cap_el, srcArray, (unsigned int)elemIndex));
                     else
@@ -587,7 +587,7 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
         unsigned result = *(unsigned short*)srcArray - 0xB;  // src: GUESS (medium)
         if (result > 4)
             return result;
-        unsigned srcCount = srcArray->unk08;  // src: GUESS (medium)
+        unsigned srcCount = srcArray->count;  // src: GUESS (medium)
         if (!srcCount) {
             char* dstElemCursor = (char*)dstArray->data;  // src: GUESS (medium)
             if (dstElemCursor) {
@@ -664,7 +664,7 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
                     ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemInt);
                     result = 3;
                     dstElemInt->unk00 = 3;
-                    dstElemInt->unk08 = intValue;
+                    dstElemInt->intValue = intValue;
                     break;
                 }
                 default:
@@ -674,14 +674,14 @@ char BSScript__BoundScript__SimpleValue::AsArray(ScriptVariableRange* dstArray /
                         Struct_141497700_dstElemFloat* dstElemFloat = (Struct_141497700_dstElemFloat*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                         result = ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemFloat);
                         dstElemFloat->unk00 = 4;
-                        dstElemFloat->unk08 = floatValue;
+                        dstElemFloat->floatValue = floatValue;
                     } else if (*(unsigned short*)srcArray == 0xF) {
                         bool boolValue = *(long long*)(srcOffset8 + srcArray->unk10) != 0;  // src: GUESS (medium)
                         Struct_141497700_dstElemBool* dstElemBool = (Struct_141497700_dstElemBool*)(dstOffset + (long long)dstArray->data);  // src: GUESS (medium)
                         ((unsigned char (*)(char* var))BSScript_BoundScript_SimpleValue_DestructValue)((char*)dstElemBool);
                         result = 5;
                         dstElemBool->unk00 = 5;
-                        dstElemBool->unk08 = boolValue;
+                        dstElemBool->boolValue = boolValue;
                     }
                     break;
                 }

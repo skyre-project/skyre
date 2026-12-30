@@ -6,7 +6,7 @@
 namespace {
 // Struct_141022740_blob: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141022740_blob {
-    unsigned long long unk00;           // 00
+    unsigned long long pDestination;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
 };
 static_assert(sizeof(Struct_141022740_blob) == 0x10, "Struct_141022740_blob layout");
@@ -64,7 +64,7 @@ extern "C" int sub_141022740(const ImageEntry* images /* src: GUESS (high) */, s
     if (hr < 0)
         return hr;
 
-    uint8_t* pDestination = (uint8_t*)blob->unk00;  // src: GUESS (medium)
+    uint8_t* pDestination = (uint8_t*)blob->pDestination;  // src: GUESS (medium)
     hr = DirectX_EncodeDDSHeader(metadata, flags, pDestination, blob->unk08, &required);
     if (hr < 0) {
         MemoryManager_FreeAligned16(blob);

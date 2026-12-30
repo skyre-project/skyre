@@ -9,7 +9,7 @@ struct Struct_140eaeed0_self {
     unsigned char _pad_0[0x24];
     unsigned int unk24;  // 24
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* threadHandle;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eaeed0_self) == 0x38, "Struct_140eaeed0_self layout");
 }
@@ -17,7 +17,7 @@ extern "C" __declspec(dllimport) unsigned long __stdcall SuspendThread(void* h);
 
 // body: MUDCRAB (unmapped/support/FreeFunction_eaeed0.cpp)
 extern "C" int sub_140eaeed0(Struct_140eaeed0_self* self) {
-    Opaque_140eaeed0_threadHandle* threadHandle = (Opaque_140eaeed0_threadHandle*)(self->unk30);  // src: GUESS (high) (worker thread HANDLE per header comment)
+    Opaque_140eaeed0_threadHandle* threadHandle = (Opaque_140eaeed0_threadHandle*)(self->threadHandle);  // src: GUESS (high) (worker thread HANDLE per header comment)
     if (!threadHandle) return -1;
     int prevCount = (int)SuspendThread(threadHandle);  // src: GUESS (high) (previous suspend count per comment)
     // Only mark suspended when the call succeeded.

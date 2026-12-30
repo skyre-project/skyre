@@ -64,7 +64,7 @@ static_assert(sizeof(Struct_141210df0_refObj) == 0x10, "Struct_141210df0_refObj 
 namespace {
 // Struct_141210df0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210df0_entry {
-    int unk00;  // 00
+    int aeResultToSend;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
     int unk10;                          // 10
@@ -127,9 +127,9 @@ static_assert(sizeof(Struct_141210f20_entry) == 0x50, "Struct_141210f20_entry la
 namespace {
 // Struct_141210f20_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141210f20_slot {
-    unsigned int unk00;  // 00
+    unsigned int entryId;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (medium)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -192,7 +192,7 @@ namespace {
 // Struct_1412110c0_root: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412110c0_root {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412110c0_root) == 0x18, "Struct_1412110c0_root layout");
 }
@@ -201,7 +201,7 @@ namespace {
 struct Struct_1412110c0_hitResult {
     int type;  // 00  // src: FO4_PDB (confidence: medium) (MovementAvoidBoxResultSignal::Result::eType)
     unsigned char _pad_4[0x4];
-    Struct_1412110c0_oldRef* unk08;  // 08
+    Struct_1412110c0_oldRef* ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412110c0_hitResult) == 0x10, "Struct_1412110c0_hitResult layout");
 }
@@ -327,7 +327,7 @@ void MovementAvoidBoxManager::RemoveAllPendingOperations(int aeResultToSend /* n
             // spin until the per-entry flag at +0x10 is acquired
             while (_InterlockedCompareExchange((volatile long*)&entry->unk10, -1, 0) != 0) {
             }
-            entry->unk00 = aeResultToSend;
+            entry->aeResultToSend = aeResultToSend;
             Struct_141210df0_refObj* refObj = (Struct_141210df0_refObj*)entry->unk08;  // src: GUESS (medium) ref-counted sub-object
             if (refObj) {
                 entry->unk08 = nullptr;
@@ -384,13 +384,13 @@ unsigned long MovementAvoidBoxManager::Update() {
             if (MovementAvoidBoxManager_CheckAvoidBox(self, &entry->unk08, (unsigned*)&o)) {
                 Struct_141210f20_slot* slot = (Struct_141210f20_slot*)entry->unk48;  // src: GUESS (medium) lock-guarded target
                 while (_InterlockedCompareExchange((volatile long*)&slot->unk10, 0xFFFFFFFF, 0));
-                slot->unk00 = entryId;
-                Struct_141210f20_oldRef* oldRef = (Struct_141210f20_oldRef*)slot->unk08;  // src: GUESS (medium)
+                slot->entryId = entryId;
+                Struct_141210f20_oldRef* oldRef = (Struct_141210f20_oldRef*)slot->ref;  // src: GUESS (medium)
                 Struct_141210f20_newRef* newRef = (Struct_141210f20_newRef*)entryRef;  // src: GUESS (medium)
                 if ((char*)newRef != (char*)oldRef) {
                     if (newRef)
                         _InterlockedIncrement((volatile long*)&newRef->unk08);
-                    slot->unk08 = newRef;
+                    slot->ref = newRef;
                     if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, 0xFFFFFFFF) == 1)
                         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
                 }
@@ -425,9 +425,9 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
     Struct_141210f20* self /* src: GUESS (low) */ = (Struct_141210f20*)this;
     Struct_1412110c0_hitResult* hitResult /* src: GUESS (medium) */ = (Struct_1412110c0_hitResult*)hitResult__p;
     hitResult->type = 1;
-    Struct_1412110c0_oldRef* oldRef = hitResult->unk08;  // src: GUESS (medium)
+    Struct_1412110c0_oldRef* oldRef = hitResult->ref;  // src: GUESS (medium)
     if (oldRef) {
-        hitResult->unk08 = 0;
+        hitResult->ref = 0;
         if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1) {
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
         }
@@ -501,14 +501,14 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
             bool blocked = false;  // src: GUESS (medium)
             s64 count = collector.size;  // src: GUESS (medium)
             for (s64 i = 0; i < count; ++i) {  // src: GUESS (medium)
-                if (hitResult->unk08 != 0) {
+                if (hitResult->ref != 0) {
                     break;
                 }
                 NiAVObject* bodyB = (NiAVObject*)collector.data[i].bodyB;  // src: GUESS (medium)
                 if (bodyB) {
                     Struct_1412110c0_root* root = (Struct_1412110c0_root*)*(char**)bodyB;  // src: GUESS (low)
                     if (root) {
-                        bhkShape* shape = (bhkShape*)root->unk10;  // src: GUESS (low)
+                        bhkShape* shape = (bhkShape*)root->shape;  // src: GUESS (low)
                         if (shape) {
                             unsigned int key = collector.data[i].keyB;  // src: GUESS (low)
                             // sub_141082f40 = bhkShape::func
@@ -521,7 +521,7 @@ char MovementAvoidBoxManager::CheckAvoidBox(float* xform /* src: GUESS (low) */,
                         }
                     }
                     Pathing* mgr = (Pathing*)BSPathing_pInstance;  // src: GUESS (low)
-                    mgr->GetPathingDoorFromCollision(bodyB, &hitResult->unk08);
+                    mgr->GetPathingDoorFromCollision(bodyB, &hitResult->ref);
                 }
             }
             if (blocked) {

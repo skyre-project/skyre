@@ -17,7 +17,7 @@ namespace {
 // Struct_140973680_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140973680_obj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140973680_obj) == 0x10, "Struct_140973680_obj layout");
 }
@@ -38,17 +38,17 @@ extern "C" void sub_140973680(clib::BSTArray<void>* arr /* src: GUESS (medium) *
                 long prevCount;  // src: GUESS (medium)
                 if (obj) {
                     Struct_140973680_base* base = (Struct_140973680_base*)g_BSResource_EntryDB_BSFaceGenDB_pInstance;  // src: GUESS (medium)
-                    refCount = obj->unk0C;
+                    refCount = obj->refCount;
                     do {
                         while (1) {
                             prevCount = refCount;
                             if (refCount == 0x30000001)
                                 break;
-                            refCount = _InterlockedCompareExchange((volatile long*)&obj->unk0C, refCount - 1, refCount);
+                            refCount = _InterlockedCompareExchange((volatile long*)&obj->refCount, refCount - 1, refCount);
                             if (refCount == prevCount)
                                 goto LABEL_9;
                         }
-                        refCount = _InterlockedCompareExchange((volatile long*)&obj->unk0C, 0x40000000, 0x30000001);
+                        refCount = _InterlockedCompareExchange((volatile long*)&obj->refCount, 0x40000000, 0x30000001);
                     } while (refCount != 0x30000001);
                     BSResource_EntryQueue_Push_2ee60(&base->unk1F8, obj, base->unk228 + 1);
                 }

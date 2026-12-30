@@ -14,7 +14,7 @@ namespace {
 struct Struct_140eab440_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140eab440_self) == 0x20, "Struct_140eab440_self layout");
@@ -23,7 +23,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void* sub_140eab440(Struct_140eab440_self* self /* src: GUESS (medium) */, size_t index /* src: GUESS (medium) */) {
     int allocFlags;  // src: GUESS (medium) allocator hint passed by pointer
-    unsigned long long cap = self->unk10;  // src: GUESS (medium) capacity field
+    unsigned long long cap = self->capacity;  // src: GUESS (medium) capacity field
     if (index >= cap) {
         // Grow the element array by 16 slots when the index is past capacity.
         Opaque_140eab440_data* data = (Opaque_140eab440_data*)self->unk18;  // src: GUESS (medium) element array
@@ -37,7 +37,7 @@ extern "C" void* sub_140eab440(Struct_140eab440_self* self /* src: GUESS (medium
                 GMemory_pGlobalHeap, self, 0x80, &allocFlags);
         }
         self->unk18 = newData;
-        self->unk10 += 0x10;
+        self->capacity += 0x10;
     }
     // Allocate the new element node and store it at the requested index.
     allocFlags = 2;

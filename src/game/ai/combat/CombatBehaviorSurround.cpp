@@ -71,7 +71,7 @@ struct Struct_1408835e0_newObj {
     float unk40;                        // 40
     float unk44;                        // 44
     float unk48;                        // 48
-    float unk4C;                        // 4C
+    float midDist;                        // 4C  src: GUESS (low)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408835e0_newObj) == 0x58, "Struct_1408835e0_newObj layout");
@@ -90,13 +90,13 @@ struct Struct_1408835e0_combatState {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int handleA;                 // 28  src: GUESS (low)
+    unsigned int handleB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* actorA;                        // D0  src: GUESS (low)
+    void* actorB;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408835e0_combatState) == 0xE0, "Struct_1408835e0_combatState layout");
 }
@@ -195,10 +195,10 @@ void CombatBehaviorSurround::Enter() {
     Actor* actorA;  // src: GUESS (low) [retyped actorA -> Actor: GUESS (confidence: medium), read off the code]
     unsigned int handleA;  // src: GUESS (low)
     if (combatState->unkC8) {
-        actorA = (Actor*)combatState->unkD0;
+        actorA = (Actor*)combatState->actorA;
         handleA = 0;
     } else {
-        handleA = combatState->unk28;
+        handleA = combatState->handleA;
         actorA = nullptr;
     }
     struct {
@@ -218,10 +218,10 @@ void CombatBehaviorSurround::Enter() {
     Actor* actorB;  // src: GUESS (low)
     unsigned int handleB;  // src: GUESS (low)
     if (combatState2->unkC8) {
-        actorB = (Actor*)combatState2->unkD8;
+        actorB = (Actor*)combatState2->actorB;
         handleB = 0;
     } else {
-        handleB = combatState2->unk2C;
+        handleB = combatState2->handleB;
         actorB = nullptr;
     }
     struct {
@@ -297,7 +297,7 @@ void CombatBehaviorSurround::Enter() {
                 newObj->unk40 = px;
                 newObj->unk44 = py;
                 newObj->unk48 = pz;
-                newObj->unk4C = midDist;
+                newObj->midDist = midDist;
                 _mm_storeu_ps((float*)&newObj->unk50, tailVec);
                 newObj->unk00 = vtbl_14195b450;
             } else {

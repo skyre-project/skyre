@@ -16,7 +16,7 @@ namespace {
 // Struct_140575e30_v5: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140575e30_v5 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* entryBuffer;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x28];
 };
 static_assert(sizeof(Struct_140575e30_v5) == 0x40, "Struct_140575e30_v5 layout");
@@ -47,7 +47,7 @@ extern "C" void sub_140575e30(Struct_140575e30_p* self, bool flag) {
             Struct_140575e30_v5* entryCursor = (Struct_140575e30_v5*)&base->unk28;
             unsigned i = n;
             do {
-                void* entryBuffer = entryCursor->unk10;
+                void* entryBuffer = entryCursor->entryBuffer;
                 if (entryBuffer) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);

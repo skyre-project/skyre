@@ -40,7 +40,7 @@ struct Struct_141460900_a1 {
     unsigned char _pad_130[0x18];
     unsigned char unk148;  // 148
     unsigned char _pad_149[0x7];
-    unsigned long long unk150;          // 150
+    unsigned long long timeout;          // 150  src: GUESS (low)
     unsigned long long unk158;          // 158
     unsigned long long unk160;          // 160
     Struct_141460900_unk168* unk168;    // 168
@@ -48,7 +48,7 @@ struct Struct_141460900_a1 {
     unsigned long long unk178;          // 178
     unsigned char unk180[0x120];        // 180  src: SHAPE (embedded object: address only)
     unsigned char unk2A0[0x120];        // 2A0  src: SHAPE (embedded object: address only)
-    unsigned short unk3C0;              // 3C0
+    unsigned short port;              // 3C0  src: GUESS (low)
     unsigned char _pad_3C2[0x6];
     unsigned long long unk3C8;          // 3C8
     unsigned long long unk3D0;          // 3D0
@@ -129,7 +129,7 @@ extern "C" void* sub_141460900(
     self->unk18 = vtbl_141b1cc08;
     self->unk120 = vtbl_141b1cc18;
     self->unk148 = 0;
-    self->unk150 = timeout;
+    self->timeout = timeout;
     self->unk158 = 0;
     self->unk160 = 0;
 
@@ -146,7 +146,7 @@ extern "C" void* sub_141460900(
     FixedString_ctor_605e0(&self->unk180, text);
     FixedString_ctor_605e0(&self->unk2A0, urlText);
 
-    self->unk3C0 = port;
+    self->port = port;
     self->unk3C8 = 0;
     self->unk3D0 = 0;
     self->unk3D8 = 0;

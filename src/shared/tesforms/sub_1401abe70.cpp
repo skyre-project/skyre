@@ -9,7 +9,7 @@
 namespace {
 // Struct_1401abe70_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401abe70_ctx {
-    void* unk00;  // 00
+    void* query;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401abe70_ctx) == 0x8, "Struct_1401abe70_ctx layout");
 }
@@ -45,7 +45,7 @@ struct LockGuard {
 }
 
 extern "C" int sub_1401abe70(Struct_1401abe70_ctx* ctx /* src: GUESS (low) */, TESObjectCELL* cell /* src: GUESS (medium) */) {
-    Query* query = (Query*)ctx->unk00;  // src: GUESS (low)
+    Query* query = (Query*)ctx->query;  // src: GUESS (low)
     unsigned* lock = (unsigned*)&cell->spinLock;  // src: GUESS (high) (cell+0x120 is the lock passed to BSRecursiveLock::Lock)
     BSRecursiveLock_Lock(lock, 0);
     LockGuard g{lock};  // src: GUESS (low) (RAII release of the recursive lock)

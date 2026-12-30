@@ -15,11 +15,11 @@ namespace {
 // Struct_1414c74c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c74c0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c74c0_self) == 0x28, "Struct_1414c74c0_self layout");
 }
@@ -31,9 +31,9 @@ extern "C" void BSTScatterTableKernel_NoOpFunctor_ca910(void*, void*);  // 1414c
 extern "C" void sub_1414c74c0(Struct_1414c74c0_self* self /* src: GUESS (high) */) {
     try {
         // Entry array pointer; each entry is 0x18 bytes (3 qwords), entries[2] is the live flag/handle.
-        unsigned long long* entries = (unsigned long long*)self->unk20;  // src: GUESS (medium)
+        unsigned long long* entries = (unsigned long long*)self->entries;  // src: GUESS (medium)
         if (entries) {
-            int count = self->unk04;  // src: GUESS (medium)
+            int count = self->count;  // src: GUESS (medium)
             if (count) {
                 do {
                     --count;
@@ -44,17 +44,17 @@ extern "C" void sub_1414c74c0(Struct_1414c74c0_self* self /* src: GUESS (high) *
                     }
                     entries += 3;
                 } while (count);
-                entries = (unsigned long long*)self->unk20;
+                entries = (unsigned long long*)self->entries;
             }
             // One-time init of the memory manager before freeing the buffer.
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-            *(unsigned long long*)&self->unk04 = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
-            self->unk20 = 0;
+            *(unsigned long long*)&self->count = 0;  // src: GUESS (confidence: medium) (read off the code: member none)
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(unsigned long long*)&self->unk04 = 0;
+            *(unsigned long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

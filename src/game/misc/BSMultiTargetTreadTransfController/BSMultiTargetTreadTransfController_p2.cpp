@@ -19,7 +19,7 @@ struct Opaque_140f5a540_v54;
 namespace {
 // Struct_140f5f380_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f380_block {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f5f380_block) == 0x10, "Struct_140f5f380_block layout");
@@ -43,7 +43,7 @@ namespace {
 struct Struct_140f5ec90_slot {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* apLink;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f5ec90_slot) == 0x18, "Struct_140f5ec90_slot layout");
 }
@@ -73,7 +73,7 @@ unsigned short BSMultiTargetTreadTransfController::AddInterpolatorTarget(NiAVObj
     }
     return kInt16_65535;
 found:
-    slot->unk10 = apLink;
+    slot->apLink = apLink;
     *(unsigned short*)((char**)this->linksA)[index] = ausBlendIdx;
     *(void**)(((char**)this->linksA)[index] + 8) = apTarget;
     apTarget->flags |= 0x80u;
@@ -127,7 +127,7 @@ void BSMultiTargetTreadTransfController::AllocateStorage(unsigned short interpCo
         Struct_140f5f380_block* block = (Struct_140f5f380_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocBytes, 0, false);  // src: GUESS (medium)
         BSBlendTreadTransfInterpolator* objArray;  // src: GUESS (medium)
         if (block) {
-            block->unk00 = count;
+            block->count = count;
             objArray = (BSBlendTreadTransfInterpolator*)&block->unk08;
             EHVectorConstructorIterator(objArray, 0x50, count, (void(__cdecl*)(void*))BSBlendTreadTransfInterpolator_ctor,
                                         (void(__cdecl*)(void*))BSBlendTreadTransfInterpolator_dtor_6d040);

@@ -34,7 +34,7 @@ namespace {
 struct Struct_140526290_item {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* children;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -97,9 +97,9 @@ void BGSWaterCollisionManager__bhkWaterfall::ProcessCollisionEntries(float f /* 
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&item->unk20, &node);
         if (node) {
             for (unsigned i = 0; i < item->unk18; ++i) {
-                char* children = (char*)&item->unk08;  // src: GUESS (low)
+                char* children = (char*)&item->children;  // src: GUESS (low)
                 if (item->unk00 >= 0)
-                    children = (char*)item->unk08;
+                    children = (char*)item->children;
                 BGSWaterCollisionManager_ApplyCurrent(f, node, ((Struct_140526290_children_el*)children)[i].unk00, ctx);
             }
         }

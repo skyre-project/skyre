@@ -28,7 +28,7 @@ namespace {
 // Struct_140bda6a0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda6a0_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bda6a0_cur) == 0x18, "Struct_140bda6a0_cur layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140bda6a0_freeNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda6a0_freeNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long resultVal;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bda6a0_freeNode) == 0x18, "Struct_140bda6a0_freeNode layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140bda6a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bda6a0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bda6a0_prev) == 0x18, "Struct_140bda6a0_prev layout");
 }
@@ -124,31 +124,31 @@ extern "C" long long sub_140bda6a0(Struct_140bd5ab0* self /* src: GUESS (high) *
                         if ((char*)bucket == (char*)prev) {
                             if (freeNode) {
                                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)oldNodes));
-                                freeNode->unk10 = oldNodes->unk10;
+                                freeNode->resultVal = oldNodes->unk10;
                                 resultVal = (unsigned long long)bucket->unk10;
-                                freeNode->unk10 = resultVal;
+                                freeNode->resultVal = resultVal;
                                 bucket->unk10 = freeNode;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                                 resultVal = (unsigned long long)bucket->unk10;
-                                freeNode->unk10 = resultVal;
+                                freeNode->resultVal = resultVal;
                                 *(unsigned long long*)&bucket->unk10 = 0;
                             }
                         } else {
-                            Struct_140bda6a0_cur* cur = (Struct_140bda6a0_cur*)prev->unk10;  // src: GUESS (low)
+                            Struct_140bda6a0_cur* cur = (Struct_140bda6a0_cur*)prev->freeNode;  // src: GUESS (low)
                             while ((char*)cur != (char*)bucket) {
                                 prev = (Struct_140bda6a0_prev*)cur;
-                                cur = (Struct_140bda6a0_cur*)cur->unk10;
+                                cur = (Struct_140bda6a0_cur*)cur->next;
                             }
                             if (freeNode) {
                                 _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
-                                freeNode->unk10 = (unsigned long long)bucket->unk10;
+                                freeNode->resultVal = (unsigned long long)bucket->unk10;
                             } else {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prev->unk10 = (char*)freeNode;
+                            prev->freeNode = (char*)freeNode;
                             _mm_storeu_si128((__m128i*)bucket, _mm_loadu_si128((__m128i*)oldNodes));
                             *(unsigned long long*)&bucket->unk10 = oldNodes->unk10;
                             resultVal = self->unk10;

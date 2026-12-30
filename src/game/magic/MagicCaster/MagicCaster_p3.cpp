@@ -176,7 +176,7 @@ namespace {
 // Struct_1405ce750_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ce750_target {
     unsigned char _pad_0[0x80];
-    Struct_1405ce750_effectItem* unk80;  // 80
+    Struct_1405ce750_effectItem* effectItem;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x38];
     char unkC0;  // C0
     unsigned char _pad_C1[0x7];
@@ -963,7 +963,7 @@ bool MagicCaster::FireProjectile(Effect* spell /* src: GUESS (low) */, char* out
         if ((int)spellData->data.delivery == 4 && spellData->data.projectileBase != nullptr) {
             if (target->unkC0 != 0)
                 return false;
-            Struct_1405ce750_effectItem* effectItem = target->unk80;  // src: GUESS (low)
+            Struct_1405ce750_effectItem* effectItem = target->effectItem;  // src: GUESS (low)
             if (!effectItem)
                 return false;
             unsigned int effectType = effectItem->unk2C & 0x7F;  // src: GUESS (low)

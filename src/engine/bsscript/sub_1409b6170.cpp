@@ -54,7 +54,7 @@ struct Struct_1409b6170_bucket {
     void* unk08;                        // 08
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    Struct_1409b6170_bucket* unk20;     // 20
+    Struct_1409b6170_bucket* freeNode;     // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b6170_bucket) == 0x28, "Struct_1409b6170_bucket layout");
 }
@@ -85,7 +85,7 @@ reload:
     mask = table->capacity - 1;
     index = hash & mask;
     bucket = (Struct_1409b6170_bucket*)&((Struct_1408dda00_srcEntries_el*)buckets)[(size_t)index];
-    if (bucket->unk20) {
+    if (bucket->freeNode) {
         Struct_1409b6170_bucket* node = bucket;  // src: GUESS (medium)
         do {
             if (node->unk00 == *key) {
@@ -101,7 +101,7 @@ reload:
                 BSFixedString_assign_b11e0(&node->unk18, value + 2);
                 return 1;
             }
-            node = node->unk20;
+            node = node->freeNode;
         } while ((char*)node != (char*)table->sentinel);
         {
             unsigned count = table->free;  // src: GUESS (medium)
@@ -126,15 +126,15 @@ reload:
             {
                 Struct_1409b6170_homeBucket* homeBucket = (Struct_1409b6170_homeBucket*)&((Struct_1408dda00_srcEntries_el*)buckets)[(size_t)(hashOut2 & (table->capacity - 1))];  // src: GUESS (medium)
                 if ((char*)bucket == (char*)homeBucket) {
-                    BSTScatterTableEntry_Construct(freeNode, bucket->unk20, key, value);
-                    *(char**)&bucket->unk20 = (char*)freeNode;
+                    BSTScatterTableEntry_Construct(freeNode, bucket->freeNode, key, value);
+                    *(char**)&bucket->freeNode = (char*)freeNode;
                 } else {
                     Struct_1409b6170_prev* prev;  // src: GUESS (low)
                     for (prev = (Struct_1409b6170_prev*)homeBucket->unk20; (char*)prev != (char*)bucket; prev = (Struct_1409b6170_prev*)prev->unk20)
                         homeBucket = (Struct_1409b6170_homeBucket*)prev;
                     _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
                     _mm_storeu_si128((__m128i*)&freeNode->unk10, _mm_loadu_si128((__m128i*)&bucket->unk10));
-                    freeNode->unk20 = *(double*)&bucket->unk20;
+                    freeNode->unk20 = *(double*)&bucket->freeNode;
                     homeBucket->unk20 = (char*)freeNode;
                     BSTScatterTableEntry_Construct(bucket, table->sentinel, key, value);
                 }

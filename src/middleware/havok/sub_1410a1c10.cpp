@@ -23,9 +23,9 @@ struct Struct_1410a1c10_a1 {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0xC];
-    unsigned int unk20;  // 20
+    unsigned int tid;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
-    void* unk28;                        // 28
+    void* queue;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1410a1c10_a1) == 0x38, "Struct_1410a1c10_a1 layout");
@@ -139,9 +139,9 @@ struct Obj420 {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* jobState /* src: GUESS (low) */) {
     DWORD tid = GetCurrentThreadId();
-    if (jobState->unk20 == 0) {
+    if (jobState->tid == 0) {
         TagScope tag(0x2F);
-        jobState->unk20 = tid;
+        jobState->tid = tid;
 
         CInfo1 ci1;
         ci1.f0 = jobState->unk10;
@@ -157,9 +157,9 @@ extern "C" void sub_1410a1c10(Struct_1410a1c10_a1* jobState /* src: GUESS (low) 
             ci2.f4 = 0;
 
             Obj420* queue = new Obj420(ci2);
-            jobState->unk28 = queue;
+            jobState->queue = queue;
             RegisterPhysicsJobs(queue);
-            hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)jobState->unk28);
+            hkbBehaviorJobQueueUtils_registerWithJobQueue((long long)jobState->queue);
         }
     }
 }

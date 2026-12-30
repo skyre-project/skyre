@@ -6,7 +6,7 @@ namespace {
 struct Struct_1412299b0_src {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x14];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1412299b0_src) == 0x30, "Struct_1412299b0_src layout
 }
 extern "C" long long sub_1412299b0(PathingStreamSaveGame* self /* src: GUESS (low) */, Struct_1412299b0_src* src /* src: GUESS (low) */) {
     // element count stored at +0x10 of the source object
-    unsigned count = src->unk10;  // src: GUESS (medium)
+    unsigned count = src->count;  // src: GUESS (medium)
     ((long long (*)(void*, unsigned))(*(PathingStreamSaveGame_vtbl**)(self))->DoWrite_4)(self, count);
     if (count) {
         unsigned remaining = count;  // src: GUESS (medium)

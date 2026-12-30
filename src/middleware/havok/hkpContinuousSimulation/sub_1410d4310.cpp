@@ -21,7 +21,7 @@ namespace {
 // Struct_1410d4310_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4310_v5 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -32,7 +32,7 @@ namespace {
 // Struct_1410d4310_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d4310_v8 {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int endTimeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -54,7 +54,7 @@ namespace {
 // Struct_1410d4310_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d4310_v7 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -85,17 +85,17 @@ extern "C" unsigned int sub_1410d4310(hkpContinuousSimulation* self /* src: LE_M
             if ((unsigned long long)unk08 < Value->unk18) {
                 unk08->unk00 = str_TtPostSimCb;
                 unsigned long long timeStamp = __rdtsc();
-                unk08->unk08 = timeStamp;
+                unk08->timeStamp = timeStamp;
                 Value->unk08 = (unsigned long long)&unk08->unk10;
             }
             hkpWorldCallbackUtil_firePostSimulationCallback(self->world);
             Struct_1410d4310_v7* monitorStream = (Struct_1410d4310_v7*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_1410d4310_v8* monitorEntry = (Struct_1410d4310_v8*)monitorStream->unk08;
+            Struct_1410d4310_v8* monitorEntry = (Struct_1410d4310_v8*)monitorStream->monitorEntry;
             if ((unsigned long long)monitorEntry < monitorStream->unk18) {
                 monitorEntry->unk00 = str_Et;
                 unsigned long long endTimeStamp = __rdtsc();
-                monitorEntry->unk08 = endTimeStamp;
-                monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+                monitorEntry->endTimeStamp = endTimeStamp;
+                monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
             }
         }
     }

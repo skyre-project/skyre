@@ -5,7 +5,7 @@
 namespace {
 // Struct_140ce7b80_strSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce7b80_strSlot {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce7b80_strSlot) == 0x8, "Struct_140ce7b80_strSlot layout");
 }
@@ -20,8 +20,8 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_140ce7b80(int* out /* src: GUESS (medium) */, int code /* src: GUESS (medium) */, Struct_140ce7b80_strSlot* strSlot /* src: GUESS (medium) */) {
     try {
         const char* text = str_Empty_19;  // src: GUESS (low) default string when *strSlot is null
-        if (strSlot->unk00)
-            text = (const char*)strSlot->unk00;
+        if (strSlot->text)
+            text = (const char*)strSlot->text;
         *out = -1;  // sentinel until the real code is stored below
         FormatString_27190(out + 2, "%d", 0, 0);
         BSString_Set_0d710(out + 2, text, 0);

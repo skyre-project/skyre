@@ -4,7 +4,7 @@
 namespace {
 // Struct_140a7e7f0_i: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7e7f0_i {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -33,7 +33,7 @@ extern "C" void sub_140a7e7f0(void* object /* src: GUESS (low) */, void* root /*
     while (!((char*)i)[0x19]) {
         sub_140a7e7f0(object, i->unk10);
         unsigned long long unk38 = node->unk38;
-        i = (Struct_140a7e7f0_i*)i->unk00;
+        i = (Struct_140a7e7f0_i*)i->next;
         if (unk38 >= 0x10) {
             char* unk20 = node->unk20;
             if (unk38 + 1 >= 0x1000) {

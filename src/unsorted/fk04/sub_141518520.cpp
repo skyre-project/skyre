@@ -6,19 +6,19 @@ namespace {
 // Struct_141518520_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141518520_a1 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141518520_a1) == 0x30, "Struct_141518520_a1 layout");
 }
 
 extern "C" int sub_141518520(Struct_141518520_a1* property /* src: GUESS (low) */, bool isEnabled /* src: GUESS (low) */) {
     if ((uint8_t)((char*)property)[0x2B] == 6) {
-        uint32_t flags = property->unk2C;
+        uint32_t flags = property->flags;
         if ((bool)((flags >> 9) & 1) != isEnabled) {
             if (isEnabled)
-                property->unk2C = flags | 0x200u;
+                property->flags = flags | 0x200u;
             else
-                property->unk2C = flags & ~0x200u;
+                property->flags = flags & ~0x200u;
             return 1;
         }
     }

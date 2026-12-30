@@ -124,7 +124,7 @@ namespace {
 // Struct_140c5d6c0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5d6c0_obj2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* worldInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5d6c0_obj2) == 0x18, "Struct_140c5d6c0_obj2 layout");
 }
@@ -133,7 +133,7 @@ namespace {
 // Struct_140c5d9e0_registry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5d9e0_registry {
     unsigned char _pad_0[0xA8];
-    void* unkA8;  // A8
+    void* slots;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c5d9e0_registry) == 0xB0, "Struct_140c5d9e0_registry layout");
 }
@@ -201,7 +201,7 @@ StructArrayImplementation* StructArrayImplementation::Construct(Opaque_140c5d6c0
     hkDataClassImpl* o = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium)
     StructArrayImplementation* selfRef = this;  // src: GUESS (medium)
     Struct_140c5d6c0_obj2* obj2 = (Struct_140c5d6c0_obj2*)o->getWorld();  // src: GUESS (low)
-    Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->unk10;  // src: GUESS (low)
+    Struct_140c5d6c0_v11* worldInfo = (Struct_140c5d6c0_v11*)obj2->worldInfo;  // src: GUESS (low)
     Opaque_140c5d6c0_v12* classDict = (Opaque_140c5d6c0_v12*)((char* (*)(void*))(*(const StructArrayImplementation_vtbl**)this)->vf6)(this);  // src: GUESS (low)
     hkSerializeMultiMap_hkDataClassDict_hkDataClassDict_insert(&worldInfo->unkA8, classDict, &selfRef);
     return this;  // src: GUESS (low)
@@ -226,16 +226,16 @@ void** StructArrayImplementation::Destruct() {
     hkDataClassImpl* obj = (hkDataClassImpl*)this->unk20;  // src: GUESS (medium) owner object
     Struct_140c5d9e0_registry* registry = (Struct_140c5d9e0_registry*)((Struct_140c5d9e0_getWorld*)(obj->getWorld()))->unk10;  // src: GUESS (low) registry on owner
     char* key = ((char* (*)(char*))(*(const StructArrayImplementation_vtbl**)this)->vf6)((char*)this);  // src: GUESS (low) key from virtual getter
-    int idx = sub_140c60ae0((char*)&registry->unkA8, key);  // src: GUESS (medium) index of this in registry list
+    int idx = sub_140c60ae0((char*)&registry->slots, key);  // src: GUESS (medium) index of this in registry list
     if (idx != -1) {
-        char* slots = (char*)registry->unkA8;  // src: GUESS (medium) registry node array
+        char* slots = (char*)registry->slots;  // src: GUESS (medium) registry node array
         // Walk the chain to find this, then unlink it.
         while (((char*)this) != ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].unk00) {
             idx = ((Struct_140c5d9e0_slots_el*)slots)[(int)idx].unk08;
             if (idx == -1)
                 goto LABEL_12;
         }
-        hkSerializeMultiMap_removeByIndex_61b20((char*)&registry->unkA8, key, idx);
+        hkSerializeMultiMap_removeByIndex_61b20((char*)&registry->slots, key, idx);
     }
 LABEL_12:
     int capacity = this->memberDataCapacityAndFlags;  // src: GUESS (medium) buffer capacity, sign bit = external flag

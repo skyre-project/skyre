@@ -65,7 +65,7 @@ namespace {
 // Struct_1410049f0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410049f0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410049f0_rtti) == 0x10, "Struct_1410049f0_rtti layout");
 }
@@ -81,7 +81,7 @@ struct Struct_141004350_parent {
     float unkA0;                        // A0
     float unkA4;                        // A4
     float unkA8;                        // A8
-    float unkAC;                        // AC
+    float scale;                        // AC  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141004350_parent) == 0xB0, "Struct_141004350_parent layout");
 }
@@ -317,7 +317,7 @@ void BSLagBoneController::Update(void* arUpdateData /* name src: FO4_PDB */) {
     par.pos[0] = parent->unkA0;
     par.pos[1] = parent->unkA4;
     par.pos[2] = parent->unkA8;
-    par.scale = parent->unkAC;
+    par.scale = parent->scale;
 
     Xf loc;  // target local rotation and scale, the controller's rest translation
     for (int i = 0; i < 9; ++i)
@@ -458,7 +458,7 @@ char BSLagBoneController::IsTargetOfRTTI() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = (Struct_1410049f0_rtti*)rtti->unk08;  // walk the RTTI parent/next chain
+        rtti = (Struct_1410049f0_rtti*)rtti->next;  // walk the RTTI parent/next chain
         if (!rtti)
             return 0;
     }

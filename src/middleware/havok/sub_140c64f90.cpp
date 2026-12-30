@@ -19,7 +19,7 @@ namespace {
 // Struct_140c64f90_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c64f90_v5 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long classRegistry;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
 };
 static_assert(sizeof(Struct_140c64f90_v5) == 0x20, "Struct_140c64f90_v5 layout");
@@ -45,7 +45,7 @@ extern "C" hkDataObjectImpl* /* src: LE_MAP */ sub_140c64f90(hkDataArrayNative* 
     int t = p->unk28;
     if (t == 0x14) {
         unk10 = (Struct_140c64f90_v5*)p->unk10;
-        classRegistry = unk10->unk10;
+        classRegistry = unk10->classRegistry;
         unk18 = unk10->unk18;
         object = *(long long*)((char*)p->unk18 + (long long)(index * p->unk24));
         goto L7;

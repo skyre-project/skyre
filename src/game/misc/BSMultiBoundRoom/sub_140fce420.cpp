@@ -4,7 +4,7 @@
 namespace {
 // Struct_140fce420_current: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fce420_current {
-    long long unk00;  // 00
+    long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -29,7 +29,7 @@ extern "C" __int64 sub_140fce420(Struct_140fce420_list* list /* src: GUESS (medi
     if (list->unk00) {
         do {
             Struct_140fce420_current* current = node;  // src: GUESS (medium) node being freed
-            node = (Struct_140fce420_current*)node->unk00;
+            node = (Struct_140fce420_current*)node->next;
             current->unk10 = 0;
             lastFreeResult = ((__int64 (*)(__int64, int))operator_delete_sized)((__int64)current, 0x18);
         } while (node);

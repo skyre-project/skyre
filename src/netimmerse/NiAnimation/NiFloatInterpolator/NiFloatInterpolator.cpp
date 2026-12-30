@@ -21,7 +21,7 @@ namespace {
 // Struct_140f619a0_interp: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f619a0_interp {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* ref;                        // 20  src: GUESS (medium)
     int unk28;                          // 28
     unsigned char _pad_2C[0x4];
 };
@@ -286,12 +286,12 @@ BSGeometry* NiFloatInterpolator::GetSequenceInterpolator(float startTime /* src:
         OutRef outRef = {nullptr};  // src: GUESS (low)
         NiFloatData_GetSequenceData(floatData, startTime, endTime, &outRef.p);  // src: GUESS (low)
         volatile long* newRef = outRef.p;  // src: GUESS (medium)
-        volatile long* oldRef = (volatile long*)interp->unk20;  // src: GUESS (medium)
+        volatile long* oldRef = (volatile long*)interp->ref;  // src: GUESS (medium)
         if (oldRef != newRef) {
             // Take the new reference before dropping the old one.
             if (newRef)
                 _InterlockedIncrement(newRef + 2);
-            *(volatile long**)&interp->unk20 = newRef;
+            *(volatile long**)&interp->ref = newRef;
             if (oldRef && _InterlockedExchangeAdd(oldRef + 2, -1) == 1) {
                 void* obj = (void*)oldRef;  // src: GUESS (low)
                 ((NiRefObject*)obj)->DeleteThis();

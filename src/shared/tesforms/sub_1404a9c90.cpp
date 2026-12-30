@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1404a9c90_entry) == 0x2C, "Struct_1404a9c90_entry la
 namespace {
 // Struct_1404a9c90_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a9c90_out {
-    void* unk00;  // 00
+    void* prev;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a9c90_out) == 0x8, "Struct_1404a9c90_out layout");
 }
@@ -34,11 +34,11 @@ extern "C" char sub_1404a9c90(Struct_1404a9c90_out* out, int key) {
             if (found) return found;
             Struct_1404a9c90_entry* entry = (Struct_1404a9c90_entry*)g_FindAndRemoveGlobalEntryByKey_BSTArrayHeapAllocator[index];  // src: GUESS (medium) list element at index
             if (entry->unk28 == key) {
-                long long* prev = (long long*)out->unk00;  // src: GUESS (medium) value previously held by *out
+                long long* prev = (long long*)out->prev;  // src: GUESS (medium) value previously held by *out
                 if (prev != (long long*)entry) {
                     // refcount bump on the new entry, then release the old one
                     _InterlockedIncrement((long*)((long long*)entry + 1));
-                    out->unk00 = entry;
+                    out->prev = entry;
                     if (prev) {
                         if (_InterlockedDecrement((long*)(prev + 1)) == 0)
                             ((NiRefObject*)prev)->DeleteThis();

@@ -151,8 +151,8 @@ namespace {
 // Struct_140966320_bucketEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140966320_bucketEntry {
     void* unk00;                          // 00
-    Struct_140966320_newSequence* unk08;  // 08
-    Struct_140966320_bucketEntry* unk10;  // 10
+    Struct_140966320_newSequence* sequence;  // 08  src: GUESS (low)
+    Struct_140966320_bucketEntry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140966320_bucketEntry) == 0x18, "Struct_140966320_bucketEntry layout");
 }
@@ -888,13 +888,13 @@ void MistMenu::InitCamera(char* pathName /* src: GUESS (medium) */) {
                     char* bucketArr = (char*)pathController->stringMap.entries;  // src: GUESS (low)
                     if (bucketArr) {
                         Struct_140966320_bucketEntry* bucketEntry = &((Struct_140966320_bucketEntry*)bucketArr)[(hashOut[0] & (pathController->stringMap.capacity - 1))];  // src: GUESS (low)
-                        if (bucketEntry->unk10) {
+                        if (bucketEntry->next) {
                             while (bucketEntry->unk00 != nameGuard.p) {
-                                bucketEntry = bucketEntry->unk10;
+                                bucketEntry = bucketEntry->next;
                                 if ((void**)bucketEntry == (void**)pathController->stringMap.sentinel)
                                     goto label_22;
                             }
-                            newSequence = bucketEntry->unk08;
+                            newSequence = bucketEntry->sequence;
                         }
                     }
                 label_22:;

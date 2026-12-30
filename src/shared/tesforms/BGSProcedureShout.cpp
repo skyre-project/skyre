@@ -72,7 +72,7 @@ namespace {
 // Struct_1404838c0_source: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404838c0_source {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* checkObj;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404838c0_source) == 0x20, "Struct_1404838c0_source layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_140483950_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140483950_ctx {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* helper;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_140483950_ctx) == 0x28, "Struct_140483950_ctx layout");
@@ -92,7 +92,7 @@ namespace {
 struct Struct_140483800_state {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    void* handler;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
@@ -119,7 +119,7 @@ namespace {
 // Struct_140483b70_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140483b70_base {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* shouts;  // A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140483b70_base) == 0xB0, "Struct_140483b70_base layout");
 }
@@ -350,15 +350,15 @@ void* BGSProcedureShout::InitExecState(char** args /* src: GUESS (low) */) {
     Struct_140483800_owner* owner = (Struct_140483800_owner*)*(char**)ret;  // src: GUESS (low)
     if (owner->unkF8) {
         Struct_140483800_state* state = (Struct_140483800_state*)args[1];  // src: GUESS (medium)
-        IAIWorldLocation* handler = (IAIWorldLocation*)state->unk18;  // src: GUESS (low)
+        IAIWorldLocation* handler = (IAIWorldLocation*)state->handler;  // src: GUESS (low)
         if (!handler || (ret = (char*)(((unsigned long long (*)(char*))(*(const IAIWorldLocation_vtbl**)handler)->IsValid)((char*)handler)), !(unsigned char)(size_t)ret)) {
             unsigned slot;  // src: GUESS (medium)
             state->unk40 = *Actor_GetActorHandle((char*)owner, &slot);
             state->unk28 = 0;
             state->unk38 = 0;
             state->unk10 = 3;
-            this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&state->unk18);
-            IAIWorldLocation* handler2 = (IAIWorldLocation*)state->unk18;  // src: GUESS (low)
+            this->AllocateLocation((Struct_1404696e0*)args, 0, (s64*)&state->handler);
+            IAIWorldLocation* handler2 = (IAIWorldLocation*)state->handler;  // src: GUESS (low)
             if (!handler2) {
                 ret = (char*)((void* (*)(char*))BGSProcessContext_SetNodeFailed)((char*)args);
                 return ret;  // src: GUESS (low)
@@ -379,13 +379,13 @@ void* BGSProcedureShout::InitExecState(char** args /* src: GUESS (low) */) {
 void BGSProcedureShout::InitActorLocation(Struct_1404838c0* context /* src: GUESS (low) */, void* target /* src: GUESS (low) */) {
     SKD_FN(1404838c0);
     Struct_1404838c0_source* source = (Struct_1404838c0_source*)context->unk08;  // src: GUESS (low) -- context+8 holds the source record
-    void* checkObj = source->unk18;  // src: GUESS (medium) -- object checked by vfunc 0x90
+    void* checkObj = source->checkObj;  // src: GUESS (medium) -- object checked by vfunc 0x90
     // Fall back to this's vfunc 9 unless the source object's check passes.
     if (!checkObj || !(*(bool (**)(void*))(*(char**)checkObj + 0x90))(checkObj))
         ((__int64 (*)(void*, void*))(*(const BGSProcedureShout_vtbl**)this)->InitExecState)(this, context);
-    void* checkObj2 = source->unk18;  // src: GUESS (medium) -- reloaded after the virtual call
+    void* checkObj2 = source->checkObj;  // src: GUESS (medium) -- reloaded after the virtual call
     if (checkObj2 && (*(bool (**)(void*))(*(char**)checkObj2 + 0x90))(checkObj2))
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, source->unk18);
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(target, source->checkObj);
 }
 
 // sub_140483950  name: BGSProcedureShout::Process  // src: LE_MAP (?Process@BGSProcedureShout@@UBEXAAVBGSProcessContext@@@Z, matched by vtable slot 0xc of BGSProcedureShout)
@@ -407,14 +407,14 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
             state = (unsigned long long)obj;
             if (firstQword->currentProcess) {
                 Struct_140483950_ctx* ctx = (Struct_140483950_ctx*)((Struct_140483950_args_b*)args)->unk08;  // src: GUESS (low)
-                IAIWorldLocation* helper = (IAIWorldLocation*)ctx->unk18;  // src: GUESS (low)
+                IAIWorldLocation* helper = (IAIWorldLocation*)ctx->helper;  // src: GUESS (low)
                 // Ensure the context's helper is ready before dispatching.
                 if (!helper || !helper->IsValid())
                     ((void (*)(void*, void**))(*(const BGSProcedureShout_vtbl**)this)->InitExecState)(this, args);
                 Struct_140483950_found* found = (Struct_140483950_found*)BGSProcedureBase_ParameterArray_GetParam(&this->parameters, 4u, (unsigned long long)obj->unk10);  // src: GUESS (low)
                 state = (unsigned long long)found;
                 if (!found || (state = found->unk08 >> 1, (state & 1) == 0)) {
-                    state = ((IAIWorldLocation*)ctx->unk18)->IsInSameSpaceAs((void*)firstQword);  // class: GUESS (confidence: medium) (read, not recorded)
+                    state = ((IAIWorldLocation*)ctx->helper)->IsInSameSpaceAs((void*)firstQword);  // class: GUESS (confidence: medium) (read, not recorded)
                     if (!(char)state) {
                         BGSProcedureTravelExecState* cached = (BGSProcedureTravelExecState*)ctx->unk20;  // src: GUESS (low)
                         if (!cached) {
@@ -424,7 +424,7 @@ char BGSProcedureShout::Process(void** args /* src: GUESS (low) */) {
                             u64 newObj = BSTScatterTable_Lookup_5d070((char*)root, (u64*)BGSTypedItem_BGSProcedureTravelExecState_IProcedureTreeExecState_TypeName);  // src: GUESS (low)
                             if (newObj)
                                 created = (BGSProcedureTravelExecState*)((unsigned long long (*)(void*))(*(const AutoRegisterCreator_vtbl**)newObj)->Create)((void*)newObj);
-                            BGSAIWorldLocationRefRadius* owner = (BGSAIWorldLocationRefRadius*)ctx->unk18;  // src: GUESS (low)
+                            BGSAIWorldLocationRefRadius* owner = (BGSAIWorldLocationRefRadius*)ctx->helper;  // src: GUESS (low)
                             ctx->unk20 = created;
                             state = (char)created->BGSProcedureTravelExecState::Init(owner);
                             cached = (BGSProcedureTravelExecState*)ctx->unk20;
@@ -589,7 +589,7 @@ void BGSProcedureShout::ProcessHigh(void* context__p) {
                 // Any shout of the actor's own spell list will do.
                 Struct_140483b70_base* base = (Struct_140483b70_base*)actor->data.objectReference;
                 for (unsigned int i = 0;; ++i) {
-                    Struct_140483b70_shouts* shouts = (Struct_140483b70_shouts*)base->unkA8;  // src: GUESS (low) (shout list of the actor base)
+                    Struct_140483b70_shouts* shouts = (Struct_140483b70_shouts*)base->shouts;  // src: GUESS (low) (shout list of the actor base)
                     if (!shouts || i >= shouts->unk20)
                         break;
                     void* shout = ((void**)shouts->unk10)[i];

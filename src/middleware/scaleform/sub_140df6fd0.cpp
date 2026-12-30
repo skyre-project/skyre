@@ -25,7 +25,7 @@ struct Struct_140df6fd0_p {
     unsigned char _pad_2C[0x4];
     long long unk30;                    // 30
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* pdataDef;                        // 40  src: GUESS (low)
     unsigned char unk48[0x280];         // 48  src: SHAPE (embedded object: address only)
     int unk2C8;                         // 2C8
     int unk2CC;                         // 2CC
@@ -48,7 +48,7 @@ struct Struct_140df6fd0_p {
     long long unk328;                   // 328
     long long unk330;                   // 330
     long long unk338;                   // 338
-    int unk340;                         // 340
+    int loadFlags;                         // 340  src: GUESS (low)
     int unk344;                         // 344
     long long unk348;                   // 348
     long long unk350;                   // 350
@@ -132,10 +132,10 @@ extern "C" void* sub_140df6fd0(GFxLoadProcess* self, GVClass_141a2ddb8* pdataDef
     if (unk38)
         RefCountImpl_Release(unk38);
     p->unk38 = pdataDef->unk40;
-    p->unk40 = pdataDef;
+    p->pdataDef = pdataDef;
     p->unk398 = 0;
     p->unk338 = 0;
-    p->unk340 = loadFlags;
+    p->loadFlags = loadFlags;
     p->unk390 = 0;
     p->unk344 = 0;
     p->unk350 = 0;

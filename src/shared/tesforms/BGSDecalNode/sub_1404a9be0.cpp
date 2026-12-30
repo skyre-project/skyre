@@ -19,7 +19,7 @@ struct Struct_1404a9be0_entry;
 namespace {
 // Struct_1404a9be0_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404a9be0_out {
-    Struct_1404a9be0_entry* unk00;  // 00
+    Struct_1404a9be0_entry* prev;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a9be0_out) == 0x8, "Struct_1404a9be0_out layout");
 }
@@ -36,10 +36,10 @@ extern "C" char sub_1404a9be0(Struct_1404a9be0_out* out /* src: GUESS (medium) *
             if (found != 0) return found;
             long long* entry = g_BSTempEffectSimpleDecal_FinalizeGeometry_BSTArrayHeapAllocator[idx];  // src: GUESS (medium)
             if ((int)((Struct_1404a9be0_entry_b*)entry)->unk28 == key) {
-                long long* prev = (long long*)out->unk00;  // src: GUESS (medium)
+                long long* prev = (long long*)out->prev;  // src: GUESS (medium)
                 if (prev != entry) {
                     AddRef8(entry);
-                    *(long long**)&out->unk00 = entry;
+                    *(long long**)&out->prev = entry;
                     if (prev) Rel8(prev);
                 }
                 BSTArray_RemoveRange_03b80(&g_BSTempEffectSimpleDecal_FinalizeGeometry_BSTArrayHeapAllocator, idx, 1);

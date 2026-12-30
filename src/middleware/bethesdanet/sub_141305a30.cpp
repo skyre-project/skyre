@@ -17,18 +17,18 @@ namespace {
 struct Struct_141305a30_self {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* ctrl;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141305a30_self) == 0x28, "Struct_141305a30_self layout");
 }
 
 extern "C" void** sub_141305a30(Struct_141305a30_self* self, void** out) {
-    Struct_141305a30_ctrl* ctrl = (Struct_141305a30_ctrl*)self->unk20;
+    Struct_141305a30_ctrl* ctrl = (Struct_141305a30_ctrl*)self->ctrl;
     out[0] = nullptr;
     out[1] = nullptr;
     if (ctrl) {
         _InterlockedIncrement((volatile long*)&ctrl->unk08);
-        ctrl = (Struct_141305a30_ctrl*)self->unk20;
+        ctrl = (Struct_141305a30_ctrl*)self->ctrl;
     }
     out[0] = self->unk18;
     out[1] = ctrl;

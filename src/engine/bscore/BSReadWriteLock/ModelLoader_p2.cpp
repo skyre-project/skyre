@@ -13,7 +13,7 @@ struct Struct_140196ad0_owner {
     unsigned char _pad_0[0x68];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* queue;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140196ad0_owner) == 0x78, "Struct_140196ad0_owner layout");
 }
@@ -42,7 +42,7 @@ int ModelLoader::DisplayDebugLoadingText() {
         if (lock)
             BSReadWriteLock_UnlockForRead(lock);  // BSReadWriteLock::UnlockForRead
         Struct_140196ad0_owner* owner = (Struct_140196ad0_owner*)self->backgroundProcessThread;  // src: GUESS (low)
-        void* queue = owner->unk70;  // src: GUESS (low)
+        void* queue = owner->queue;  // src: GUESS (low)
         int pendingBg = (*(int (**)(void*))(*(char**)queue + 0x18))(queue) + owner->unk68;  // src: GUESS (low)
         IOManager* taskMgr = pIOManager;  // src: GUESS (low)
         int taskCount = ((int (*)(void*))(*(IOManager_vtbl**)(taskMgr))->vf10)(taskMgr);  // src: GUESS (low)

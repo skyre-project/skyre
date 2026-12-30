@@ -78,7 +78,7 @@ namespace {
 // Struct_1405faa90_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405faa90_a3 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* callerBuffer;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405faa90_a3) == 0x10, "Struct_1405faa90_a3 layout");
 }
@@ -136,10 +136,10 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
     if (BNETRequestList_Take(g_pRequester + 8, (long long)requestKey, (unsigned int*)&recordTag)) {
         bufferRef.a = 0;
         bufferRef.b = 0;
-        Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
+        Struct_1405faa90_v8* unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
         if (unk08) {
             _InterlockedIncrement((volatile long*)&unk08->unk08);
-            unk08 = (Struct_1405faa90_v8*)bufferPtr->unk08;
+            unk08 = (Struct_1405faa90_v8*)bufferPtr->callerBuffer;
         }
         bufferRef.a = bufferPtr->unk00;
         bufferRef.b = unk08;
@@ -185,7 +185,7 @@ extern "C" long long sub_1405faa90(int requestKind /* src: GUESS (low) */, void*
     FreeBlockAndNull(recordText);
     FreeBlockAndNull((void**)&recordName);
     long long result = 0;
-    Struct_1405faa90_v18* callerBuffer = (Struct_1405faa90_v18*)bufferPtr->unk08;
+    Struct_1405faa90_v18* callerBuffer = (Struct_1405faa90_v18*)bufferPtr->callerBuffer;
     if (callerBuffer) {
         result = (unsigned)_InterlockedExchangeAdd((volatile long*)&callerBuffer->unk08, -1);
         if ((unsigned)result == 1) {

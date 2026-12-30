@@ -30,7 +30,7 @@ struct Struct_14066c880_self {
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14066c880_self) == 0x28, "Struct_14066c880_self layout");
 }
@@ -40,7 +40,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medium) */, __int64 (*callback)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (high) */) {
     __int64 lastResult = 0;  // src: GUESS (medium)
-    Struct_14066c880_elem* elem = (Struct_14066c880_elem*)self->unk20;  // src: GUESS (high)
+    Struct_14066c880_elem* elem = (Struct_14066c880_elem*)self->arrayBase;  // src: GUESS (high)
     if (elem) {
         unsigned count = self->unk04;  // src: GUESS (high)
         if (count) {
@@ -61,12 +61,12 @@ extern "C" __int64 sub_14066c880(Struct_14066c880_self* self /* src: GUESS (medi
             count = self->unk04;
         }
         if (freeArray) {
-            Struct_14066c880_arrayBase* arrayBase = (Struct_14066c880_arrayBase*)self->unk20;  // src: GUESS (high)
+            Struct_14066c880_arrayBase* arrayBase = (Struct_14066c880_arrayBase*)self->arrayBase;  // src: GUESS (high)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayBase = 0;
             count = 0;
         }
         self->unk08 = count;

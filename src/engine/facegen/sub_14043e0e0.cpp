@@ -10,8 +10,8 @@ struct Struct_14043e0e0_lhs {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    int unk18;                          // 18
-    int unk1C;                          // 1C
+    int rows;                          // 18  src: GUESS (low)
+    int cols;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14043e0e0_lhs) == 0x20, "Struct_14043e0e0_lhs layout");
 }
@@ -33,13 +33,13 @@ extern "C" char DAT_1418c0cc0[];
 
 extern "C" Struct_14043dd90* sub_14043e0e0(Struct_14043e0e0_lhs* lhs /* src: GUESS (medium) */, Struct_14043dd90* out /* src: GUESS (high) */, Struct_14043e0e0_rhs* rhs /* src: GUESS (medium) */) {
     try {
-        int rows = lhs->unk18;  // src: GUESS (medium)
-        if (rows != rhs->unk18 || lhs->unk1C != rhs->unk1C) {
+        int rows = lhs->rows;  // src: GUESS (medium)
+        if (rows != rhs->unk18 || lhs->cols != rhs->unk1C) {
             // dimension mismatch: report and continue with lhs rows
             EmptyFunction_a6bb0(str_EBuildagentWorkF683c548f9575350Scripts, 0x174);
-            rows = lhs->unk18;
+            rows = lhs->rows;
         }
-        int cols = lhs->unk1C;  // src: GUESS (medium)
+        int cols = lhs->cols;  // src: GUESS (medium)
         // reset out's storage fields and dimensions before resizing its element vector
         *(void**)out = 0;
         *(void**)&out->unk08 = 0;

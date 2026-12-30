@@ -14,7 +14,7 @@ namespace {
 // Struct_140e14680_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14680_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140e14680_node) == 0x18, "Struct_140e14680_node layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140e14680_rbx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e14680_rbx {
     unsigned char _pad_0[0x30];
-    void* unk30;                        // 30
+    void* next;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
 };
 static_assert(sizeof(Struct_140e14680_rbx) == 0x40, "Struct_140e14680_rbx layout");
@@ -36,14 +36,14 @@ extern "C" __declspec(dllimport) void LeaveCriticalSection(void*);
 extern "C" void sub_140e14680(void** condition /* src: GUESS (low) */) {
     Struct_140e14680_rbx* rbx = (Struct_140e14680_rbx*)*condition;
     EnterCriticalSection(rbx);
-    Struct_140e14680_node* node = (Struct_140e14680_node*)rbx->unk30;
+    Struct_140e14680_node* node = (Struct_140e14680_node*)rbx->next;
     if (node) {
-        Struct_140e14680_next* next = (Struct_140e14680_next*)node->unk08;
+        Struct_140e14680_next* next = (Struct_140e14680_next*)node->next;
         if (next) {
-            rbx->unk30 = next;
+            rbx->next = next;
             next->unk10 = 0;
         } else {
-            rbx->unk30 = 0;
+            rbx->next = 0;
             rbx->unk38 = 0;
         }
         SetEvent(node->unk00);

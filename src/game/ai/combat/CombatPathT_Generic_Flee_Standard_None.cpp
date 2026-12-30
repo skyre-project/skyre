@@ -44,8 +44,8 @@ struct Struct_1408a4600_request {
     unsigned char unk08[0x110];         // 08  src: SHAPE (embedded object: address only)
     int unk118;                         // 118
     int unk11C;                         // 11C
-    int unk120;                         // 120
-    int unk124;                         // 124
+    int retreatCenterZ;                         // 120  src: GUESS (medium)
+    int retreatRadius;                         // 124  src: GUESS (medium)
     unsigned long long unk128;          // 128
     unsigned char unk130[0x8];          // 130  src: SHAPE (embedded object: address only)
 };
@@ -246,8 +246,8 @@ void* CombatPathT_Generic_Flee_Standard_None::CreatePathingRequest_1408a4600() {
         // copy the request parameters from ((char*)this) into the new object
         request->unk118 = (this->unk40);
         request->unk11C = this->unk44;
-        request->unk120 = this->retreatCenterZ;
-        request->unk124 = this->retreatRadius;
+        request->retreatCenterZ = this->retreatCenterZ;
+        request->retreatRadius = this->retreatRadius;
         request->unk128 = this->unk50;
         _mm_storeu_si128((__m128i*)&request->unk130, _mm_loadu_si128((const __m128i*)((Struct_1408a42b0_this*)this)->unk58));
     } else {

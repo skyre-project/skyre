@@ -96,7 +96,7 @@ static_assert(sizeof(Struct_140e29220_a3) == 0x18, "Struct_140e29220_a3 layout")
 namespace {
 // Struct_140e29220_r12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e29220_r12 {
-    unsigned char unk00;                // 00
+    unsigned char headerByte;                // 00  src: GUESS (low)
     unsigned char unk01;                // 01
     unsigned char unk02;                // 02
     unsigned char unk03;                // 03
@@ -126,7 +126,7 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
     unsigned int ebp = 0;
     if (path->unk45) {
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocMemoryBlock((char*)allocator, 1, 1);
-        r12->unk00 = 0;
+        r12->headerByte = 0;
     } else if (bits > 8 || path->unk44 > 0x10 || (ebp = path->unk38) > 4) {
         unsigned int esi = 2;
         unsigned int alignSize = 1;
@@ -158,7 +158,7 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
             flagBytes = ((r8d + 0xf) >> 4) * 2;
         unsigned int size = r9d + 2 * esi * (path->unk40 + 2 * path->unk3C + 1) + flagBytes;
         r12 = (Struct_140e29220_r12*)GFxPathAllocator_AllocPath((char*)allocator, size, alignSize, esi);
-        r12->unk00 = headerByte;
+        r12->headerByte = headerByte;
         Struct_140e29220_r8p* r8p = (Struct_140e29220_r8p*)(((unsigned long long)r12 + alignSize) & (0 - (unsigned long long)alignSize));
         if (alignSize == 1) {
             ((unsigned char*)r8p)[0] = *(unsigned char*)path;
@@ -278,7 +278,7 @@ extern "C" void sub_140e29220(Struct_140e29220_a1* path /* src: GUESS (medium) *
                 j += 2;
             } while (k < path->unk38);
         }
-        r12->unk00 = ((flags & 0xf) << 3) | hdr | 1;
+        r12->headerByte = ((flags & 0xf) << 3) | hdr | 1;
         ebp = 0;
     }
 

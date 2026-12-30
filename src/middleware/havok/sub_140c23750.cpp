@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140c23750_linkInfo) == 0x30, "Struct_140c23750_linkI
 struct Struct_140c23750_queryIn {
     unsigned char _pad_0[0x20];
     float unk20;                        // 20  // src: GUESS (confidence: low) (multiplies the error, tau)
-    float unk24;                        // 24  // src: GUESS (confidence: low) (divided by the diagonal, damping)
+    float damping;                        // 24  // src: GUESS (confidence: low) (divided by the diagonal, damping); name src: GUESS (low)
     unsigned char _pad_28[0x8];
     Struct_140c23750_body* bodyA;       // 30  // src: GUESS (confidence: medium)
     Struct_140c23750_body* bodyB;       // 38  // src: GUESS (confidence: medium)
@@ -65,7 +65,7 @@ extern "C" void sub_140c23750(Struct_140c23750_linkInfo* info /* src: GUESS (med
                               float error /* src: GUESS (medium) */) {
     const Struct_140c23750_body* bodyB = in->bodyB;
     const Struct_140c23750_body* bodyA = in->bodyA;
-    const float damping = in->unk24;
+    const float damping = in->damping;
 
     schema->linear = info->direction;
 

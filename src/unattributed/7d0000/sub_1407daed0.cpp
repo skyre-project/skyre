@@ -20,7 +20,7 @@ namespace {
 // Struct_1407daed0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407daed0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* refHolder;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1407daed0_entry) == 0x18, "Struct_1407daed0_entry layout");
@@ -53,9 +53,9 @@ extern "C" void sub_1407daed0(Struct_1407daed0_self* self /* src: GUESS (medium)
                 --remaining;
                 if (entry->unk10) {
                     // Slot is live: tear down its contents before freeing the slot.
-                    ((void (*)(char*, char*))EmptyFunction_db340)((char*)entry, (char*)&entry->unk08);
+                    ((void (*)(char*, char*))EmptyFunction_db340)((char*)entry, (char*)&entry->refHolder);
                     entry->unk10 = 0;
-                    Struct_1407daed0_refHolder* refHolder = (Struct_1407daed0_refHolder*)entry->unk08;  // src: GUESS (medium) refcounted object owned by slot
+                    Struct_1407daed0_refHolder* refHolder = (Struct_1407daed0_refHolder*)entry->refHolder;  // src: GUESS (medium) refcounted object owned by slot
                     if (refHolder && _InterlockedExchangeAdd((volatile long*)&refHolder->unk08, -1) == 1)
                         ((PolymorphicObject*)refHolder)->DeletingDtor(1);
                     BSFixedString_Release(entry);

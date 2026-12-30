@@ -33,7 +33,7 @@ namespace {
 // Struct_140da31a0_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140da31a0_v4 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -96,7 +96,7 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
         if (!unk10)
             matrixObject = 0;
         if (matrixObject)
-            matrixObject->unk10 = (matrixObject->unk10 + 1) & 0x8FFFFFFF;
+            matrixObject->refCountBits = (matrixObject->refCountBits + 1) & 0x8FFFFFFF;
     } else {
         char* unk520 = object->unk30->unkF0->unk520;
         void* matrixMemory = (*(void* (**)(void*, int))(*(char**)unk520 + 0x50))(unk520, 0x68);
@@ -126,9 +126,9 @@ extern "C" void sub_140da31a0(Struct_140da31a0_a1* object /* src: GUESS (low) */
         }
     }
     if (matrixObject) {
-        int refCountBits = matrixObject->unk10;
+        int refCountBits = matrixObject->refCountBits;
         if (refCountBits & 0x3FFFFFF) {
-            matrixObject->unk10 = refCountBits - 1;
+            matrixObject->refCountBits = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)matrixObject);
         }
     }

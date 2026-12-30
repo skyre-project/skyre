@@ -462,9 +462,9 @@ namespace {
 // Struct_140787b80_arrayRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140787b80_arrayRef {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140787b80_arrayRef) == 0x20, "Struct_140787b80_arrayRef layout");
@@ -588,7 +588,7 @@ struct Struct_140852300_child {
     unsigned char _pad_0[0x20];
     void* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int recordCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140852300_child) == 0x38, "Struct_140852300_child layout");
@@ -730,7 +730,7 @@ struct Struct_1408f2d80_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f2d80_node) == 0x18, "Struct_1408f2d80_node layout");
 }
@@ -750,7 +750,7 @@ struct Struct_1408f3030_entry {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408f3030_entry) == 0x18, "Struct_1408f3030_entry layout");
 }
@@ -1344,9 +1344,9 @@ void Actor::ReleaseRefArrayAndDispatch(Actor* actor /* src: GUESS (medium) */, f
     SKD_FN(140787b80);
     Struct_140787b80_arrayRef* refArray /* src: GUESS (medium) */ = (Struct_140787b80_arrayRef*)refArray__p;
     if (!actor) return;
-    __int64 entries = refArray->unk08;  // src: GUESS (medium)
+    __int64 entries = refArray->entries;  // src: GUESS (medium)
     if (entries) {
-        unsigned count = refArray->unk18;  // src: GUESS (medium)
+        unsigned count = refArray->count;  // src: GUESS (medium)
         if (count) {
             ptrdiff_t remaining = count;  // src: GUESS (medium)
             do {
@@ -1360,7 +1360,7 @@ void Actor::ReleaseRefArrayAndDispatch(Actor* actor /* src: GUESS (medium) */, f
                 --remaining;
             } while (remaining);
         }
-        refArray->unk18 = 0;  // retail +0x77: only when the array has data (jz +0x7e skips it)
+        refArray->count = 0;  // retail +0x77: only when the array has data (jz +0x7e skips it)
     }
     Struct_140787b80_arrayRef* arrayRef = refArray;  // src: GUESS (low)
     // retail: lea rdx,[rbp+0x54] -- the full 64-bit actor pointer + 0x54 (was `int v6 = (int)a2`: a truncated
@@ -1497,7 +1497,7 @@ unsigned Actor::GetActorsTargeting(Actor* key /* src: GUESS (medium) */, void* o
         char** children = (char**)self->sourceFiles.array;  // src: GUESS (medium)
         Struct_140852300_child* child = (Struct_140852300_child*)children[i];  // src: GUESS (medium)
         if (child && CombatGroup_IsTarget_18c50(child, key)) {
-            unsigned recordCount = child->unk30;  // src: GUESS (medium)
+            unsigned recordCount = child->recordCount;  // src: GUESS (medium)
             total += recordCount;
             Rec* rec = 0;  // src: GUESS (medium)
             for (u64 remaining = recordCount; remaining; --remaining, ++rec) {  // src: GUESS (low)
@@ -1943,9 +1943,9 @@ float Actor::GetCombatControllerValue_1408f2d80() {
         BSCRC32_CRC_8Bytes(&slot.hash, (unsigned long long)keyAddr);
         char* buckets = (char*)table->unk28;  // src: GUESS (low)
         Struct_1408f2d80_node* node;  // src: GUESS (low)
-        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->unk0C - 1))], *(char**)&node->unk10)) {
+        if (buckets && (node = &((Struct_1408f2d80_node*)buckets)[(slot.hash & (table->unk0C - 1))], *(char**)&node->next)) {
             while ((char*)node->unk00 != keyAddr) {
-                node = (Struct_1408f2d80_node*)node->unk10;
+                node = (Struct_1408f2d80_node*)node->next;
                 if ((char*)node == (char*)table->unk18)
                     goto L6;
             }
@@ -1977,9 +1977,9 @@ void Actor::GetCombatMovementWeights(float* outFloat0 /* src: GUESS (low) */, fl
         char* table = (char*)ctrlState->unk28;  // src: GUESS (low)
         Struct_1408f3030_entry* entry = 0;  // src: GUESS (low)
         float* valuePtr;  // src: GUESS (low)
-        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->unk0C - 1))], *(char**)&entry->unk10)) {
+        if (table && (entry = &((Struct_1408f3030_entry*)table)[(hash & (unsigned)(ctrlState->unk0C - 1))], *(char**)&entry->next)) {
             while (entry->unk00 != (void*)g_CombatBlackboardKey_AITimeStamp) {
-                entry = (Struct_1408f3030_entry*)entry->unk10;
+                entry = (Struct_1408f3030_entry*)entry->next;
                 if ((char*)entry == (char*)ctrlState->unk18)
                     goto LABEL_6;
             }

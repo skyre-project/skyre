@@ -28,7 +28,7 @@ namespace {
 // Struct_1408daef0_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408daef0_ref {
     unsigned char _pad_0[0x100];
-    unsigned int unk100;  // 100
+    unsigned int actor;  // 100  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408daef0_ref) == 0x104, "Struct_1408daef0_ref layout");
 }
@@ -49,7 +49,7 @@ void CombatPathRequestFlight::SetupRequest(CombatPathT* source /* src: GUESS (lo
     Struct_1408daef0_ref* ref = (self->unk00)->unk118;  // src: GUESS (medium) held object, temporary reference
     if (ref)
         _InterlockedIncrement((volatile long*)((Struct_1408daef0_ref_2*)ref)->unk08);
-    ref->unk100 = source->actor;
+    ref->actor = source->actor;
     // Last reference dropped: release through the vtable slot 0.
     if (_InterlockedExchangeAdd((volatile long*)((Struct_1408daef0_ref_2*)ref)->unk08, -1) == 1)
         ((PolymorphicObject*)((char*)ref))->DeletingDtor(1);

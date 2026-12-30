@@ -8,7 +8,7 @@ namespace {
 struct Struct_140d6d290_a1 {
     unsigned char _pad_0[0x70];
     char* unk70;                        // 70
-    long long unk78;                    // 78
+    long long count;                    // 78  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6d290_a1) == 0x80, "Struct_140d6d290_a1 layout");
 }
@@ -18,7 +18,7 @@ extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newS
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) */, int startIndex /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    long long count = self->unk78;
+    long long count = self->count;
     long long n = removeCount;
     long long start = startIndex;
     if (!count)
@@ -38,7 +38,7 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) *
             offset += 8;
             --rem;
         } while (rem != 0);
-        count = *(int*)&self->unk78;
+        count = *(int*)&self->count;
     }
 
     int idx = start + n;
@@ -53,8 +53,8 @@ extern "C" void sub_140d6d290(Struct_140d6d290_a1* self /* src: GUESS (medium) *
             srcOff += 8;
             *(long long*)(base + dstOff) = *(long long*)(base + srcOff - 8);
             *(long long*)((char*)(*arr) + srcOff - 8) = 0;
-        } while (idx < *(int*)&self->unk78);
+        } while (idx < *(int*)&self->count);
     }
 
-    GArrayData_Resize_6d620(arr, (unsigned long long)self->unk78 - (unsigned long long)n);
+    GArrayData_Resize_6d620(arr, (unsigned long long)self->count - (unsigned long long)n);
 }

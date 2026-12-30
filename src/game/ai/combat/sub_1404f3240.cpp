@@ -23,7 +23,7 @@ struct Struct_1404f3240_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1404f3240_src) == 0x20, "Struct_1404f3240_src layout");
@@ -36,7 +36,7 @@ extern "C" unsigned int BSTArray_BSPathingLocation_BSTArrayHeapAllocator_Add(voi
 extern "C" bool BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(void* arr, unsigned int n);  // 1404f3df0
 
 extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk18;  // src: GUESS (low)
+    unsigned srcCount = src->count;  // src: GUESS (low)
     if (dst->size >= srcCount) {
         unsigned copied = 0;  // src: GUESS (low)
         if (srcCount) {
@@ -49,7 +49,7 @@ extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) *
                     BSPathingLocation_assign(dstRec, srcRec);  // src: GUESS (low)
                     srcRec += 0x30;
                 } while (srcRec != srcEnd);
-                srcCount = src->unk18;
+                srcCount = src->count;
             }
         }
         BSTArray_BSPathingLocation_BSTArrayHeapAllocator_SetSize(dst, srcCount);  // src: GUESS (low)
@@ -67,7 +67,7 @@ extern "C" char sub_1404f3240(Struct_1404f3240_src* src /* src: GUESS (medium) *
     }
     unsigned dstSize = dst->size;  // src: GUESS (medium)
     unsigned dstIdx = 0;  // src: GUESS (low)
-    unsigned srcCount2 = src->unk18;  // src: GUESS (low)
+    unsigned srcCount2 = src->count;  // src: GUESS (low)
     if (srcCount2) {
         char* srcIt = (char*)src->unk08;  // src: GUESS (medium)
         char* srcEnd = (char*)&((Struct_1404f3240_srcIt_el*)srcIt)[(size_t)srcCount2];  // src: GUESS (low)

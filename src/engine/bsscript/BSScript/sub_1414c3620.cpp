@@ -20,7 +20,7 @@ namespace {
 struct Struct_1414c3620_table {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1414c3620_table) == 0x18, "Struct_1414c3620_table layout");
@@ -30,9 +30,9 @@ namespace {
 // Struct_1414c3620_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c3620_ctx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    bool unk18;                         // 18
+    void* policy;                        // 08  src: GUESS (low)
+    void* logger;                        // 10  src: GUESS (low)
+    bool cont;                         // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1414c3620_ctx) == 0x20, "Struct_1414c3620_ctx layout");
@@ -91,7 +91,7 @@ struct TagScope {
 }
 
 extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium) */, Struct_1414c3620_ctx* ctx /* src: GUESS (medium) */) {
-    uint32_t count = table->unk10;  // src: GUESS (medium)
+    uint32_t count = table->count;  // src: GUESS (medium)
     if (!count)
         return true;
 
@@ -105,7 +105,7 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
         FixedStr name;  // src: GUESS (medium)
         uint64_t handle = 0;  // src: GUESS (medium)
         if (*begin) {
-            void* policy = ctx->unk08;  // src: GUESS (medium)
+            void* policy = ctx->policy;  // src: GUESS (medium)
             handle = (*(uint64_t (**)(void*, void*))(*(char**)policy + 0x40))(policy, *begin);  // retail rdx = [r14] (*begin), tested before the call
             TypeInfoPtr ti(*(volatile long**)(*begin + 0x8));  // src: GUESS (medium)
             if (ti.ptr) {
@@ -114,27 +114,27 @@ extern "C" int sub_1414c3620(Struct_1414c3620_table* table /* src: GUESS (medium
         }
 
         bool ok = false;  // src: GUESS (medium)
-        if (ctx->unk18) {
+        if (ctx->cont) {
             if (BSStorage_Write_unsigned_int64(ctx->unk00, handle) == 0) {
-                ctx->unk18 = true;
-                void* policy = ctx->unk08;  // src: GUESS (medium)
+                ctx->cont = true;
+                void* policy = ctx->policy;  // src: GUESS (medium)
                 Opaque_1414c3620_repo* repo = (Opaque_1414c3620_repo*)(*(void* (**)(void*))(*(char**)policy + 0x80))(policy);  // src: GUESS (medium)
                 if (BSScript_Internal_WritableStringTable_WriteStringCI(repo, ctx->unk00, &name.data)) {
                     ok = true;
                 }
             }
         }
-        ctx->unk18 = ok;
+        ctx->cont = ok;
 
         if (!ok) {
             TagScope tag(0x14);  // src: GUESS (medium)
             char buffer[0x400];  // src: GUESS (medium)
             crt_sprintf_s_18990(buffer, 0x400, "Failed to write detached object table entry for script %s to save game", name.data);
-            void* logger = ctx->unk10;  // src: GUESS (medium)
+            void* logger = ctx->logger;  // src: GUESS (medium)
             (*(void (**)(void*, char*, uint32_t))(*(char**)logger + 0x18))(logger, buffer, 2);
         }
 
-        bool cont = ctx->unk18;  // src: GUESS (medium)
+        bool cont = ctx->cont;  // src: GUESS (medium)
         wrote = cont;
         if (!cont)
             break;

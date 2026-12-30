@@ -9,7 +9,7 @@ namespace {
 // Struct_140d5ce20_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5ce20_entry {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int entryValue;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     char* unk18;                        // 18
     char* unk20;                        // 20
@@ -71,7 +71,7 @@ have:
     entry->unk28 = self;
     entry->unk20 = self;
     entry->unk18 = self;
-    entry->unk10 = entryValue;
+    entry->entryValue = entryValue;
     ((char*)entry)[0x61] |= 1;
     return (char*)entry;  // src: GUESS (low)
 }

@@ -11,7 +11,7 @@ struct Struct_1411311d0_a1 {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411311d0_a1) == 0x20, "Struct_1411311d0_a1 layout");
 }
@@ -19,13 +19,13 @@ extern "C" char DAT_1420bce08[];
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1411311d0(Struct_1411311d0_a1* self /* src: GUESS (medium) */) {
-    int capacity = self->unk1C;
+    int capacity = self->capacity;
     self->unk18 = 0;
     if (capacity >= 0) {
         ((void* (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk10, 2 * ((unsigned int)capacity & 0x3FFFFFFFu));
     }
     self->unk10 = 0;
-    self->unk1C = 0x80000000;
+    self->capacity = 0x80000000;
     unsigned int r = self->unk0C;
     long long result = r;
     self->unk08 = 0;

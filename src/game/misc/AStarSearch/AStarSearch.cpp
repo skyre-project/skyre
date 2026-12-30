@@ -49,7 +49,7 @@ namespace {
 // Struct_1411c9180_sentinel: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c9180_sentinel {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* sentinel;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -281,7 +281,7 @@ AStarSearch* AStarSearch::Construct_1411c9180() {
         self->unk00 = AStarSearch_BSPathingDoor_BSTSmartPointerIntrusiveRefCount_22_vftable;
         Struct_1411c9180_sentinel* sentinel = (Struct_1411c9180_sentinel*)&self->unk08;  // src: GUESS (medium) self-linked list head at +8
         sentinel->unk00 = 0;
-        sentinel->unk08 = sentinel;
+        sentinel->sentinel = sentinel;
         sentinel->unk10 = 0;
         sentinel->unk18 = 0;
         sentinel->unk20 = 0;

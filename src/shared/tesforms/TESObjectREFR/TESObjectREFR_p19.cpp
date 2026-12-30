@@ -67,7 +67,7 @@ namespace {
 struct Struct_1402e4d50_node2 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 }
 extern "C" char DAT_1418293f0[];
@@ -123,7 +123,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
 
     Struct_1402e4d50_node2* node2 = (Struct_1402e4d50_node2*)((char* (*)(char*))TESObjectREFR_GetEnableStateChildList)((char*)self);  // src: GUESS (medium)
     while (node2) {
-        if (!node2->unk08 && !node2->unk00)
+        if (!node2->next && !node2->unk00)
             break;
         char* refObj2 = 0;  // src: GUESS (medium)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)node2, &refObj2);
@@ -132,7 +132,7 @@ void TESObjectREFR::RemoveParentsFromPersistentChildren() {
         hold.p = (char*)ref2;
         if (ref2 && ((unsigned char)(ref2->unk10 >> 10) & 1))
             *(unsigned*)&((ExtraMissingRefIDs*)(ExtraDataList_GetOrCreateMissingIDExtra((char*)&ref2->unk70)))->enableParentFormID = self->formID;
-        node2 = (Struct_1402e4d50_node2*)node2->unk08;
+        node2 = (Struct_1402e4d50_node2*)node2->next;
     }
 
     AddExtra extra;  // src: GUESS (medium)

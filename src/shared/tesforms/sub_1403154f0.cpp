@@ -15,7 +15,7 @@ namespace {
 struct Struct_1403154f0_prevNode {
     int unk00;  // 00
     unsigned char _pad_4[0xC];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403154f0_prevNode) == 0x18, "Struct_1403154f0_prevNode layout");
 }
@@ -44,7 +44,7 @@ extern "C" bool sub_1403154f0(clib::BSTScatterTable* self /* src: GUESS (medium)
                     E* nextNode = (E*)*nextSlot;  // src: GUESS (medium)
                     found = true;
                     if ((char*)nextNode == (char*)self->sentinel) {
-                        if (prevNode) prevNode->unk10 = (char*)self->sentinel;
+                        if (prevNode) prevNode->sentinel = (char*)self->sentinel;
                         *nextSlot = 0;
                     } else {
                         *nextSlot = 0;

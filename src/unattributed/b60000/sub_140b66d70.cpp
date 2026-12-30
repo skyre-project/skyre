@@ -48,7 +48,7 @@ namespace {
 // Struct_140b66d70_nextLeft: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b66d70_nextLeft {
     unsigned char _pad_0[0x24];
-    unsigned int unk24;  // 24
+    unsigned int pivotKey;  // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b66d70_nextLeft) == 0x28, "Struct_140b66d70_nextLeft layout");
 }
@@ -66,7 +66,7 @@ extern "C" long long sub_140b66d70(char* records /* src: GUESS (medium) */, int 
         Struct_140b66d70_nextLeft* pivotObj = (Struct_140b66d70_nextLeft*)_mm_cvtsi128_si64(
             _mm_srli_si128(_mm_loadu_si128((__m128i*)&((Struct_140b66d70_records_el*)records)[((long long)(lo + hi) >> 1)]), 8));  // src: GUESS (medium)
         do {
-            unsigned int pivotKey = pivotObj->unk24;  // src: GUESS (medium)
+            unsigned int pivotKey = pivotObj->pivotKey;  // src: GUESS (medium)
             unsigned long long* leftPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[i].unk08[0];  // src: GUESS (medium)
             if (((Struct_140b66d70_leftPtr*)(*leftPtr))->unk24 < pivotKey) {
                 Struct_140b66d70_nextLeft* nextLeft;  // src: GUESS (low)
@@ -75,7 +75,7 @@ extern "C" long long sub_140b66d70(char* records /* src: GUESS (medium) */, int 
                     leftPtr += 2;
                     ++store;
                     ++i;
-                } while (nextLeft->unk24 < pivotKey);
+                } while (nextLeft->pivotKey < pivotKey);
             }
             unsigned long long* rightPtr = (unsigned long long*)&((Struct_140b66d70_records_el*)records)[j].unk08[0];  // src: GUESS (medium)
             if (pivotKey < ((Struct_140b66d70_rightPtr*)(*rightPtr))->unk24) {
@@ -85,7 +85,7 @@ extern "C" long long sub_140b66d70(char* records /* src: GUESS (medium) */, int 
                     rightPtr = (unsigned long long*)((char*)rightPtr - 0x10);
                     --jEnd;
                     --j;
-                } while (pivotKey < prevRight->unk24);
+                } while (pivotKey < prevRight->pivotKey);
             }
             if (j < i)
                 break;

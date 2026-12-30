@@ -29,10 +29,10 @@ namespace {
 // Struct_1409bfc70_map: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409bfc70_map {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x10];
-    void* unk18;                        // 18
-    char* unk20;                        // 20
+    void* defaultHeap;                        // 18  src: GUESS (low)
+    char* buckets;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bfc70_map) == 0x28, "Struct_1409bfc70_map layout");
 }
@@ -64,16 +64,16 @@ extern "C" char* sub_1409bfc70(clib::BSTScatterTable* self /* src: GUESS (medium
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     ScrapHeap* defaultHeap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium)
-    map->unk18 = defaultHeap;
+    map->defaultHeap = defaultHeap;
     Struct_1409bfc70_buckets* buckets;  // src: GUESS (medium)
     if (entryCount)
-        buckets = (Struct_1409bfc70_buckets*)defaultHeap->Allocate(0x20ULL * map->unk04, 8);  // src: GUESS (low)
+        buckets = (Struct_1409bfc70_buckets*)defaultHeap->Allocate(0x20ULL * map->count, 8);  // src: GUESS (low)
     else
         buckets = 0;
-    map->unk20 = (char*)buckets;
+    map->buckets = (char*)buckets;
     if (entryCount) {
         if (buckets) {
-            int count = map->unk04;  // src: GUESS (medium)
+            int count = map->count;  // src: GUESS (medium)
             if (count) {
                 char* node = (char*)&buckets->unk18;  // src: GUESS (medium)
                 do {

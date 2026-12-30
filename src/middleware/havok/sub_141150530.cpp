@@ -22,7 +22,7 @@ namespace {
 // Struct_141150530_pivotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141150530_pivotObj {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int pivot;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141150530_pivotObj) == 0x3C, "Struct_141150530_pivotObj layout");
 }
@@ -37,7 +37,7 @@ extern "C" void sub_141150530(char** arr, int low, int high, bool flag) {
         int i = l;
         Struct_141150530_pivotObj* pivotObj = (Struct_141150530_pivotObj*)arr[(int64_t)(l + (int)h64) >> 1];
         do {
-            int pivot = pivotObj->unk38;
+            int pivot = pivotObj->pivot;
             if (((Struct_141150530_i64*)arr[i64])->unk38 < pivot) {
                 do {
                     ++i64;

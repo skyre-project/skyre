@@ -6,7 +6,7 @@ namespace {
 // Struct_140d6dd20_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6dd20_head {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* headNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d6dd20_head) == 0x10, "Struct_140d6dd20_head layout");
 }
@@ -37,7 +37,7 @@ extern "C" char* sub_140d6dd20(Struct_140d6dd20_self* self /* src: GUESS (medium
     self->unk08 = 1;
     char* headNode = head ? (char*)head - 8 : 0;  // src: GUESS (medium) (list node biased by -8)
     *(char**)(head) = headNode;
-    head->unk08 = headNode;
+    head->headNode = headNode;
     self->unk20 = 0;
     self->unk24 = 0x3f400000;           // 0.75f
     self->unk28 = 0x42500000;           // 52.0f

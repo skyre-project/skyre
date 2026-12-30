@@ -19,7 +19,7 @@ namespace {
 // Struct_140d14640_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d14640_v9 {
     unsigned char _pad_0[0xD0];
-    long long unkD0;  // D0
+    long long characterHandle;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d14640_v9) == 0xD8, "Struct_140d14640_v9 layout");
 }
@@ -27,8 +27,8 @@ static_assert(sizeof(Struct_140d14640_v9) == 0xD8, "Struct_140d14640_v9 layout")
 namespace {
 // Struct_140d14640_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d14640_v8 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* pmovieView;                        // 00  src: GUESS (low)
+    void* puserData;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d14640_v8) == 0x10, "Struct_140d14640_v8 layout");
 }
@@ -44,8 +44,8 @@ extern "C" void sub_140d14640(GASObjectInterface* self, Struct_140d14640_a2* pmo
     Struct_140d14640_v8* holder = (Struct_140d14640_v8*)(char*)((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->AllocAutoHeap_E((GMemoryHeap*)GMemory_pGlobalHeap, (char*)self, 0x10, &allocInfo);
     Struct_140d14640_v9* character = 0;
     if (holder) {
-        holder->unk00 = pmovieView;
-        holder->unk08 = puserData;
+        holder->pmovieView = pmovieView;
+        holder->puserData = puserData;
     } else {
         holder = 0;
     }
@@ -56,7 +56,7 @@ extern "C" void sub_140d14640(GASObjectInterface* self, Struct_140d14640_a2* pmo
         if (isdobj) {
             if ((unsigned)((int (*)(GASObjectInterface*))self->vtbl->GASObjectInterface_02)(self)-2 <= 3)
                 character = (Struct_140d14640_v9*)((char*)self - 0x98);
-            char* characterHandle = (char*)character->unkD0;
+            char* characterHandle = (char*)character->characterHandle;
             if (!characterHandle)
                 characterHandle = (char*)(GFxASCharacter_CreateCharacterHandle((long long*)character));
             curIsdobj = isdobj;

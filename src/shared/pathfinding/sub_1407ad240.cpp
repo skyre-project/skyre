@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1407ad240_data) == 0x10, "Struct_1407ad240_data layo
 namespace {
 // Struct_1407ad240_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407ad240_entry {
-    long long unk00;                    // 00
+    long long keyValue;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_1407ad240_entry) == 0x10, "Struct_1407ad240_entry layout");
@@ -81,7 +81,7 @@ extern "C" __int64* sub_1407ad240(clib::BSScrapArray<void>* cache /* src: GUESS 
     if (newSlot != 0xFFFFFFFFu) {
         if (value) ((IMovementPlayIdleResult*)value)->SelectIdleResultIncRef();
         Struct_1407ad240_entry* entry = &((Struct_1407ad240_entry*)cache->data)[(size_t)newSlot];  // src: GUESS (medium)
-        entry->unk00 = keyValue;
+        entry->keyValue = keyValue;
         entry->unk08 = (__int64)value;
         IMovementPlayIdleResult* valueCopy = (IMovementPlayIdleResult*)value;  // src: GUESS (low)
         if (valueCopy) valueCopy->SelectIdleResultIncRef();

@@ -21,7 +21,7 @@ namespace {
 struct Struct_1407eefd0_searchCtx {
     void* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;  // 38
+    void* wantedId;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407eefd0_searchCtx) == 0x40, "Struct_1407eefd0_searchCtx layout");
 }
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1407eefd0_searchCtx) == 0x40, "Struct_1407eefd0_sear
 namespace {
 // Struct_1407eefd0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407eefd0_ctx {
-    void* unk00;                        // 00
+    void* searchContext;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -102,8 +102,8 @@ extern "C" void sub_1407eefd0(Struct_1407ed000* self, Struct_1407eefd0_ctx* ctx 
             BSPointerHandleManagerInterface_GetSmartPointer_c8c10(&id, &handle.p);
             Struct_1407eefd0_resolved* resolved = (Struct_1407eefd0_resolved*)handle.p;  // src: GUESS (medium) (resolved object)
             if (resolved) {
-                Struct_1407eefd0_searchCtx* searchCtx = (Struct_1407eefd0_searchCtx*)ctx->unk00;  // src: GUESS (medium) (search context record)
-                int* wantedId = (int*)searchCtx->unk38;  // src: GUESS (low) (pointer to context id)
+                Struct_1407eefd0_searchCtx* searchCtx = (Struct_1407eefd0_searchCtx*)ctx->searchContext;  // src: GUESS (medium) (search context record)
+                int* wantedId = (int*)searchCtx->wantedId;  // src: GUESS (low) (pointer to context id)
                 if (wantedId) {
                     if (*wantedId == resolved->unkA8) {
                         if ((char*)resolved->unkC0 == (char*)searchCtx->unk00) {

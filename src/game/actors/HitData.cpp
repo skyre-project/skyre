@@ -20,11 +20,11 @@
 namespace {
 // Struct_1407efb90_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407efb90_record {
-    unsigned int unk00;                 // 00
+    unsigned int ref;                 // 00  src: GUESS (medium)
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int pushBack;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     float unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -36,7 +36,7 @@ struct Struct_1407efb90_record {
     float unk34;                        // 34
     float unk38;                        // 38
     unsigned char _pad_3C[0x4];
-    unsigned int unk40;  // 40
+    unsigned int recordFlags;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407efb90_record) == 0x48, "Struct_1407efb90_record layout");
@@ -48,7 +48,7 @@ struct Struct_1407f0330_targetData {
     void* unk00;                        // 00
     float unk08;                        // 08
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float posZ;                        // 10  src: GUESS (low)
     float unk14;                        // 14
 };
 static_assert(sizeof(Struct_1407f0330_targetData) == 0x18, "Struct_1407f0330_targetData layout");
@@ -96,7 +96,7 @@ unsigned HitData::InitializeHitData(void* record__p, Actor* lookupObj /* src: GU
     this->physicalDamage = sum;
     this->ReduceDamage(false);
     this->DetermineOutcome();
-    this->sourceRef = record->unk00;
+    this->sourceRef = record->ref;
     this->hitPosition.x = record->unk30 * 69.991249f;
     this->hitPosition.y = record->unk34 * 69.991249f;
     this->hitPosition.z = record->unk38 * 69.991249f;
@@ -106,10 +106,10 @@ unsigned HitData::InitializeHitData(void* record__p, Actor* lookupObj /* src: GU
     this->hitDirection.z = record->unk28 * 69.991249f;
     *(unsigned int*)&this->hitDirection.y = saved;
     this->hitDirection.z = this->hitDirection.z;
-    *(unsigned int*)&this->pushBack = record->unk10;
+    *(unsigned int*)&this->pushBack = record->pushBack;
     float value = HitData_CalculateStagger(0, lookupObj, 0, record->unk18);  // src: GUESS (low)
     this->stagger = value;
-    unsigned recordFlags = record->unk40;  // src: GUESS (low)
+    unsigned recordFlags = record->recordFlags;  // src: GUESS (low)
     this->equipIndex = recordFlags;
     return recordFlags;  // src: GUESS (low)
 }
@@ -157,7 +157,7 @@ void HitData::InitFromActor(TESObjectREFR* unusedArg /* src: GUESS (high) */, TE
         bhkRefObject_UnregisterCollisionListener((char*)targetData->unk00);
     }
     this->physicalDamage = this->totalDamage;
-    float posZ = targetData->unk10;  // src: GUESS (medium)
+    float posZ = targetData->posZ;  // src: GUESS (medium)
     float posX = (targetData->unk08 - actorRef->data.location.x) * kFloat_0p25 + actorRef->data.location.x;  // src: GUESS (medium)
     float posY = (targetData->unk0C - actorRef->data.location.y) * kFloat_0p25 + actorRef->data.location.y;  // src: GUESS (medium)
     this->hitPosition.z = posZ;
@@ -172,7 +172,7 @@ void HitData::InitFromActor(TESObjectREFR* unusedArg /* src: GUESS (high) */, TE
         float hitPos[3];  // src: GUESS (medium)
         hitPos[0] = targetData->unk08;
         hitPos[1] = targetData->unk0C;
-        hitPos[2] = targetData->unk10;
+        hitPos[2] = targetData->posZ;
         NiNode* pathHandle = Actor_GetClosestBone(actorRef, hitPos, rotData);  // src: GUESS (low)
         this->damageLimb = Actor_GetDamageLocation((char*)actorRef, (char*)pathHandle);
     }

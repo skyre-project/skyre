@@ -26,7 +26,7 @@ struct Struct_1409aed60_self {
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x14];
-    void* unk48;  // 48
+    void* entries;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409aed60_self) == 0x50, "Struct_1409aed60_self layout");
 }
@@ -40,7 +40,7 @@ extern "C" bool sub_1409aed60(Struct_1409aed60_self* self /* src: GUESS (medium)
     unsigned checkResult = BSStream_WriteUInt32(ctx, self->unk2C - self->unk30);  // src: GUESS (medium)
     if (checkResult)
         return 0;
-    char* entries = (char*)self->unk48;  // src: GUESS (medium)
+    char* entries = (char*)self->entries;  // src: GUESS (medium)
     int keepGoing = (int)checkResult + 1;  // src: GUESS (low)
     bool allPassed = true;  // src: GUESS (medium)
     char* entriesEnd = 0;  // src: GUESS (medium)

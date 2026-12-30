@@ -73,7 +73,7 @@ namespace {
 // Struct_1405bd510_playResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bd510_playResult {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char soundAssumeSuccess;  // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bd510_playResult) == 0x5, "Struct_1405bd510_playResult layout");
 }
@@ -304,7 +304,7 @@ namespace {
 // Struct_1405bc750_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bc750_node {
     ScriptEffect* unk00;                // 00; src: GUESS (confidence: medium) (read off the code: vcall ScriptEffect)
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405bc750_node) == 0x10, "Struct_1405bc750_node layout");
 }
@@ -864,7 +864,7 @@ void ActiveEffect::StartSound() {
         } else {
             Struct_1405bd510_playResult* playResult = (Struct_1405bd510_playResult*)Actor_PlayASound(audioHandle, &handle, levelTmp, flagBit12, (unsigned)flagBit12 * 0x800 + 0x11, 0);  // src: GUESS (medium)
             soundID = ((unsigned*)playResult)[0];
-            soundAssumeSuccess = playResult->unk04;
+            soundAssumeSuccess = playResult->soundAssumeSuccess;
             soundLevel = ((unsigned*)playResult)[2];
         }
         if ((effectFlags & 1) != 0) {
@@ -1112,7 +1112,7 @@ long long ActiveEffect::FinishLoadActiveEffectList(BGSLoadGameBuffer* self /* sr
         do {
             if (node->unk00)
                 ret = node->unk00->FinishLoadGame(self);
-            node = (Struct_1405bc750_node*)node->unk08;
+            node = (Struct_1405bc750_node*)node->next;
         } while (node);
     }
     return ret;  // src: GUESS (low)

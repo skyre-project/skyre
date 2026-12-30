@@ -41,8 +41,8 @@ struct Struct_1411dd270_grid {
     unsigned int gridSize;                 // 00
     float columnSectionLen;                        // 04
     float rowSectionLen;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float minX;                        // 0C  src: GUESS (low)
+    float minY;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -86,8 +86,8 @@ struct Struct_1411dd7d0_grid {
     float unk0C;                        // 0C
     float unk10;                        // 10
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float maxX;                        // 18  src: GUESS (low)
+    float maxY;                        // 1C  src: GUESS (low)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
     void* gridData;  // 28  // src: FO4_PDB (confidence: medium) (BSNavmeshGrid::GridData)
@@ -150,7 +150,7 @@ static_assert(sizeof(Struct_1411dd1c0_rec) == 0x30, "Struct_1411dd1c0_rec layout
 namespace {
 // Struct_1411de020_cell: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411de020_cell {
-    void* unk00;  // 00
+    void* ids;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -222,13 +222,13 @@ void BSNavmeshGrid::GetTriangleData(float* pt /* src: GUESS (medium) */, u64* ou
     SKD_FN(1411dd270);
     Struct_1411dd270_grid* grid /* src: GUESS (medium) */ = (Struct_1411dd270_grid*)this;
     float x = pt[0];  // src: GUESS (medium)
-    float minX = grid->unk0C;  // src: GUESS (medium)
+    float minX = grid->minX;  // src: GUESS (medium)
     if (!(x >= minX) || x > grid->unk18) {
         *outCell = 0;
         return;
     }
     float y = pt[1];  // src: GUESS (medium)
-    float minY = grid->unk10;  // src: GUESS (medium)
+    float minY = grid->minY;  // src: GUESS (medium)
     if (!(y >= minY) || y > grid->unk1C) {
         *outCell = 0;
         return;
@@ -278,9 +278,9 @@ void BSNavmeshGrid::SetBoundingExtents(const uint32_t* origin /* src: GUESS (med
     *(uint32_t*)&grid->unk10 = origin[1];
     grid->unk14 = origin[2];
     float maxX = bounds[0];  // src: GUESS (medium)
-    grid->unk18 = maxX;
+    grid->maxX = maxX;
     float maxY = bounds[1];  // src: GUESS (medium)
-    grid->unk1C = maxY;
+    grid->maxY = maxY;
     grid->unk20 = *(const uint32_t*)&bounds[2];
 
     float extentY = maxY - grid->unk10;  // src: GUESS (medium)
@@ -402,7 +402,7 @@ void BSNavmeshGrid::BSGrid_QueryRectUniqueIds(float* rectMin /* src: GUESS (medi
             if (cell->unk10 != 0) {
                 unsigned k = 0;  // src: GUESS (medium)
                 do {
-                    unsigned short* ids = (unsigned short*)cell->unk00;  // src: GUESS (medium)
+                    unsigned short* ids = (unsigned short*)cell->ids;  // src: GUESS (medium)
                     Functor f;
                     f.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
                     f.owner = out;

@@ -13,7 +13,7 @@ namespace {
 struct Struct_140c669b0_a1 {
     long long unk00;  // 00
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int count;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c669b0_a1) == 0x10, "Struct_140c669b0_a1 layout");
 }
@@ -27,7 +27,7 @@ struct Struct_140c669b0_a2 {
 static_assert(sizeof(Struct_140c669b0_a2) == 0x10, "Struct_140c669b0_a2 layout");
 }
 extern "C" long long sub_140c669b0(Struct_140c669b0_a1* table /* src: GUESS (medium) */, Struct_140c669b0_a2* key /* src: GUESS (medium) */) {
-    int cnt = table->unk0C;
+    int cnt = table->count;
     if (cnt <= 0)
         return cnt + 1;
     unsigned long long k0 = key->unk00;

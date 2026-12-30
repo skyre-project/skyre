@@ -318,7 +318,7 @@ namespace {
 // Struct_140859230_found2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140859230_found2 {
     unsigned char _pad_0[0x8];
-    Struct_140859230_v20* unk08;  // 08
+    Struct_140859230_v20* reservedList;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140859230_found2) == 0x10, "Struct_140859230_found2 layout");
 }
@@ -358,7 +358,7 @@ struct Struct_140859230_v20 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140859230_v20) == 0x20, "Struct_140859230_v20 layout");
@@ -1092,9 +1092,9 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                     }
                 }
                 if (found2) {
-                    Struct_140859230_v20* reservedList = found2->unk08;
+                    Struct_140859230_v20* reservedList = found2->reservedList;
                     if (reservedList) {
-                        unsigned int count = reservedList->unk18;
+                        unsigned int count = reservedList->count;
                         char* arr = (char*)reservedList->unk08;
                         for (unsigned int idx = 0; idx < count; ++idx) {
                             Struct_140859230_item* item = (Struct_140859230_item*)((Struct_140859230_arr_el*)arr)[idx].unk10;
@@ -1140,7 +1140,7 @@ unsigned int CombatTargetLocationSearch::CalculateGoalLocations(CombatNavmeshSea
                         } while ((char*)entry != sentinel);
                     }
                 }
-                Opaque_140859230_v33* unreservedSource = (Opaque_140859230_v33*)(found3 ? (char*)found3->unk08 : nullptr);
+                Opaque_140859230_v33* unreservedSource = (Opaque_140859230_v33*)(found3 ? (char*)found3->reservedList : nullptr);
                 if (unreservedSource) {
                     unsigned int tmp26 = reqId;
                     CombatTargetReservation_GetUnreservedAngle((__int64)unreservedSource, &tmp26, curAngle, spanPair);  // src: GUESS (low)

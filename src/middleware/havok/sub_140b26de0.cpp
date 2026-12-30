@@ -15,7 +15,7 @@ namespace {
 // Struct_140b26de0_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b26de0_v6 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* syncInfo;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x70];
     unsigned char unk80[0x8];  // 80  src: SHAPE (embedded object: address only)
 };
@@ -41,7 +41,7 @@ extern "C" float sub_140b26de0(float value /* src: GUESS (low) */, void* object 
     else
         Value->stack.cur = unk80;
     current->unk00 = object;
-    current->unk08 = syncInfo;
+    current->syncInfo = syncInfo;
     unsigned keys[8];
     float syncPos[4];
     int numOfKeys = hkbSyncUtils_findCommonSyncPoints(current, 2, keys);

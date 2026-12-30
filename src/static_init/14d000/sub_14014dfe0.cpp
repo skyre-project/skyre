@@ -9,7 +9,7 @@ struct Struct_14014dfe0_a1 {
     unsigned char _pad_0[0x68];
     unsigned int unk68;                 // 68
     unsigned char _pad_6C[0x54];
-    int unkC0;                          // C0
+    int index;                          // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014dfe0_a1) == 0xC4, "Struct_14014dfe0_a1 layout");
 }
@@ -29,7 +29,7 @@ extern "C" char DAT_142076030[];
 extern "C" bool sub_14014dfe0(Struct_14014dfe0_a1* object /* src: GUESS (low) */, Struct_14014dfe0_a2* target /* src: GUESS (medium) */) {
     if (target->unk68 == 0)
         return true;
-    long long idx = object->unkC0;
+    long long idx = object->index;
     if (*(int*)(g_EffectItem_GetScript_data + idx * 24) == 0)
         return true;
     if ((object->unk68 & 0x40000) == 0)

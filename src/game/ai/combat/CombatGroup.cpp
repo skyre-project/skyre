@@ -524,7 +524,7 @@ namespace {
 struct Struct_14081aef0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float clamped;  // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4C];
     unsigned char unk58[0x40];          // 58  src: SHAPE (embedded object: address only)
     float unk98;                        // 98
@@ -587,7 +587,7 @@ struct Struct_14081c850_self {
     unsigned char _pad_0[0x20];
     void* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14081c850_self) == 0x38, "Struct_14081c850_self layout");
@@ -625,7 +625,7 @@ struct Struct_14081ca00_self {
     unsigned char _pad_0[0x8];
     void* targetArray;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14081ca00_self) == 0x20, "Struct_14081ca00_self layout");
@@ -649,7 +649,7 @@ namespace {
 // Struct_14081f950_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14081f950_ref {
     unsigned char _pad_0[0x160];
-    char* unk160;  // 160
+    char* linked;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14081f950_ref) == 0x168, "Struct_14081f950_ref layout");
 }
@@ -672,7 +672,7 @@ struct Struct_14081f950_self {
     unsigned char _pad_0[0x20];
     void* memberArray;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x98];
     float unkCC;  // CC
 };
@@ -1218,9 +1218,9 @@ void CombatGroup::UpdateTargetRecord(void*, Actor* ref /* src: GUESS (medium) (t
                 unsigned int zword = *(unsigned int*)&((clib::NiPoint3*)src)->z;  // src: GUESS (low) (third dword of source record)
                 dst->unk10 = src->unk10;
                 *(unsigned int*)&((clib::NiPoint3*)dst)->z = zword;
-                float clamped = entry->unk08;  // src: GUESS (medium) (value clamped to max)
+                float clamped = entry->clamped;  // src: GUESS (medium) (value clamped to max)
                 if (fCombatStealthPointAttackedMaxValue <= clamped) clamped = fCombatStealthPointAttackedMaxValue;
-                entry->unk08 = clamped;
+                entry->clamped = clamped;
                 if (self->searchCount != 0) ((void (*)(void* self, void* rec, float a, float b))CombatGroup_AddSearchLocation)(self, &entry->unk58, kFloat_50, kFloat_NegMax);
             }
         }
@@ -1292,7 +1292,7 @@ void CombatGroup::AccumulateBoundsFromHandles(float* corners /* src: GUESS (high
         } while (cnt);
     }
 
-    uint32_t count = self->unk30;  // src: GUESS (medium) number of handles
+    uint32_t count = self->count;  // src: GUESS (medium) number of handles
     if (count) {
         uintptr_t offset = 0;  // src: GUESS (high) byte offset into the handle array
         u64 rem = count;  // src: GUESS (high) handles left to process
@@ -1370,7 +1370,7 @@ void CombatGroup::ComputeTargetBoundingBox(float* corners /* src: GUESS (high) *
         } while (cnt);
     }
 
-    uint32_t count = self->unk18;  // src: GUESS (medium) handle count
+    uint32_t count = self->count;  // src: GUESS (medium) handle count
     if (count) {
         uintptr_t offset = 0;  // src: GUESS (medium) byte offset into handle array
         u64 rem = count;  // src: GUESS (medium) handles remaining
@@ -1457,7 +1457,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
         return self->unkCC;
     float total = 0.0f;  // src: GUESS (medium)
     unsigned count = 0;  // src: GUESS (medium)
-    unsigned entryCount = self->unk30;  // src: GUESS (medium)
+    unsigned entryCount = self->entryCount;  // src: GUESS (medium)
     if (!entryCount)
         return total;  // src: GUESS (low)
     char* entries = (char*)self->memberArray;  // src: GUESS (medium)
@@ -1468,7 +1468,7 @@ float CombatGroup::GetAverageEntryWeight(char* target /* src: GUESS (medium) */)
         ((bool (*)(void* handle, void* out))BSPointerHandleManagerInterface_GetSmartPointer_8ff80)(entry, &ref);
         if (ref) {
             RefGuard_14081f950 guard(((char*)ref));  // src: GUESS (low)  // releases the resolved ref on scope exit
-            CombatController* linked = (CombatController*)ref->unk160;  // src: GUESS (low)
+            CombatController* linked = (CombatController*)ref->linked;  // src: GUESS (low)
             bool useFallback = false;  // src: GUESS (medium)
             if (target == (char*)ref) {
                 if (!linked) {

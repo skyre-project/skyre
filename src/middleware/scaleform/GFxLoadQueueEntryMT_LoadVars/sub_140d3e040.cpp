@@ -39,7 +39,7 @@ namespace {
 // Struct_140d3e040_srcOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d3e040_srcOwner {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long ownerField;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d3e040_srcOwner) == 0x30, "Struct_140d3e040_srcOwner layout");
 }
@@ -96,7 +96,7 @@ extern "C" unsigned long long* sub_140d3e040(GFxLoadQueueEntryMT_LoadVars* self 
     if (block98) {
         GFxMovieRoot* srcObj = (GFxMovieRoot*)((unsigned long long*)self)[3];  // src: GUESS (medium)
         Struct_140d3e040_srcOwner* srcOwner = (Struct_140d3e040_srcOwner*)(char*)srcObj->pLevel0Def;  // src: GUESS (low)
-        unsigned long long ownerField = srcOwner->unk28;  // src: GUESS (low)
+        unsigned long long ownerField = srcOwner->ownerField;  // src: GUESS (low)
         char* srcSub = (char*)&srcObj->unk10;  // src: GUESS (low)
         void* (*getSubObj)(void*) = *(void* (**)(void*))(*(char**)srcSub);  // src: GUESS (low)
         void* subObj = getSubObj(srcSub);  // src: GUESS (low)

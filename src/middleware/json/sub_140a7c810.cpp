@@ -5,10 +5,10 @@ namespace {
 // Struct_140a7c810_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a7c810_p {
     char* unk00;                        // 00
-    char* unk08;                        // 08
+    char* buffer;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long capacity;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a7c810_p) == 0x28, "Struct_140a7c810_p layout");
 }
@@ -19,9 +19,9 @@ extern "C" __declspec(noreturn) void _invalid_parameter_noinfo_noreturn();
 
 extern "C" void** sub_140a7c810(Struct_140a7c810_p* p) {
     p->unk00 = Json_FastWriter_vftable;
-    unsigned long long cap = p->unk20;
+    unsigned long long cap = p->capacity;
     if (cap >= 0x10) {
-        char* buf = p->unk08;
+        char* buf = p->buffer;
         if (cap + 1 >= 0x1000) {
             unsigned long long d = (unsigned long long)buf - *(unsigned long long*)(buf - 8) - 8;
             if (d > 0x1f)
@@ -31,8 +31,8 @@ extern "C" void** sub_140a7c810(Struct_140a7c810_p* p) {
         ((void (*)(void*))operator_delete_sized)(buf);
     }
     p->unk18 = 0;
-    p->unk20 = 0xf;
-    *(unsigned char*)&p->unk08 = 0;
+    p->capacity = 0xf;
+    *(unsigned char*)&p->buffer = 0;
     p->unk00 = Json_Writer_vftable;
     return (void**)Json_Writer_vftable;
 }

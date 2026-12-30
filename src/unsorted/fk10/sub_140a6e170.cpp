@@ -46,11 +46,11 @@ struct Struct_140a6e170_a2 {
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
     unsigned char unk28[0x18];          // 28
-    void* unk40;                        // 40
+    void* title;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;  // 50
     unsigned char _pad_58[0x8];
-    unsigned int unk60;  // 60
+    unsigned int count;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     void* unk68;                        // 68
     void* unk70;                        // 70
@@ -155,7 +155,7 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
     (void)a1;
     JsonVal document(0);
 
-    unsigned int count = info->unk60;
+    unsigned int count = info->count;
     for (unsigned int i = 0; i < count; ++i) {
         TempVal tmp;
         const char* s = ((const char**)(info->unk50))[i];
@@ -229,8 +229,8 @@ extern "C" void sub_140a6e170(void* a1, Struct_140a6e170_a2* info /* src: GUESS 
     {
         TempVal holderJson;
         const char* title = defStr;
-        if (info->unk40) {
-            title = (const char*)info->unk40;
+        if (info->title) {
+            title = (const char*)info->title;
         }
         Opaque_140a6e170_v24* titleNode = (Opaque_140a6e170_v24*)Json_Value_ctor_7be00(holderJson.buf, title);
         Opaque_140a6e170_v25* titleSlot = (Opaque_140a6e170_v25*)Json_Value_at_7d8b0((void**)document.buf, "Title");

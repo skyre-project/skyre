@@ -444,9 +444,9 @@ namespace {
 // Struct_1402cacc0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cacc0_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x28];
-    void* unk38;  // 38
+    void* childTable;  // 38  src: GUESS (low)
     unsigned char _pad_40[0xD8];
     void* unk118;  // 118
     unsigned char _pad_120[0x4];
@@ -618,7 +618,7 @@ namespace {
 // Struct_1402c4690_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c4690_p {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int objectId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c4690_p) == 0x18, "Struct_1402c4690_p layout");
 }
@@ -1252,11 +1252,11 @@ long long TESObjectCELL::CullChildrenOfMultibounds(char enable /* src: GUESS (hi
     SKD_FN(1402cacc0);
     Struct_1402cacc0_cur* cur = (Struct_1402cacc0_cur*)this->loadedData;  // src: GUESS (low)
     if (cur) {
-        cur = (Struct_1402cacc0_cur*)cur->unk08;
+        cur = (Struct_1402cacc0_cur*)cur->next;
         if (cur) {
             if (cur->unk124 > 7) {
                 cur = (Struct_1402cacc0_cur*)cur->unk118;
-                Struct_1402cacc0_innerNode* childTable = (Struct_1402cacc0_innerNode*)cur->unk38;  // src: GUESS (low)
+                Struct_1402cacc0_innerNode* childTable = (Struct_1402cacc0_innerNode*)cur->childTable;  // src: GUESS (low)
                 if (childTable) {
                     unsigned outerIdx = 0;  // src: GUESS (low)
                     if (childTable->unk122) {
@@ -1595,12 +1595,12 @@ float TESObjectCELL::GetScaleBasedOnLocation(float* position /* src: GUESS (medi
                 int unk14;
                 if (((void* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetParentTexture)(regionGrassObject)) {
                     Struct_1402c4690_p* p = (Struct_1402c4690_p*)((char* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetParentTexture)(regionGrassObject);
-                    unk14 = p->unk14;
+                    unk14 = p->objectId;
                 } else {
                     unk14 = -1;
                 }
                 Struct_1402c4690_p* baseObject = (Struct_1402c4690_p*)((char* (*)(void*))(*(TESRegionGrassObject_vtbl**)regionGrassObject)->GetObjectA)(regionGrassObject);
-                int objectId = baseObject->unk14;
+                int objectId = baseObject->objectId;
                 TESRegionGrassObjectList* entryListNode = (TESRegionGrassObjectList*)((*(void* (**)(void*))(*(char**)grassData + 0x48))(grassData));
                 ok = TESRegionGrassObjectList_Find(entryListNode, objectId, unk14) != 0;
             } else {

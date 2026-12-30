@@ -61,7 +61,7 @@ struct Struct_1402cfbb0_container {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    long long unk20;  // 20
+    long long table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cfbb0_container) == 0x28, "Struct_1402cfbb0_container layout");
 }
@@ -104,7 +104,7 @@ extern "C" long long sub_1402cfbb0(Struct_1402cfbb0_container* container /* src:
     s64* ctxPtr = ctx;  // src: GUESS (low)
     long long* cursor = 0;  // src: GUESS (medium)
     unsigned long long end = 0;  // src: GUESS (medium)
-    long long table = container->unk20;  // src: GUESS (medium)
+    long long table = container->table;  // src: GUESS (medium)
     long long* tableEnd;  // src: GUESS (medium)
     if (table) {
         end = table + 0x10ull * container->unk04;

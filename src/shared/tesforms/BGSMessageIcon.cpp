@@ -22,7 +22,7 @@ namespace {
 // Struct_1401d9250_castResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d9250_castResult {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* rhsStr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d9250_castResult) == 0x18, "Struct_1401d9250_castResult layout");
 }
@@ -81,7 +81,7 @@ void BGSMessageIcon::CopyComponent(BaseFormComponent* rhs) {
     SKD_FN(1401d9250);
     Struct_1401d9250_castResult* castResult = (Struct_1401d9250_castResult*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSMessageIcon_TypeDescriptor, 0);  // src: GUESS (low)
     if (castResult) {
-        void* rhsStr = castResult->unk10;  // src: GUESS (low)
+        void* rhsStr = castResult->rhsStr;  // src: GUESS (low)
         TagScope tagScope;  // src: GUESS (medium)
         tagScope.slot = (unsigned*)(*((char**)__readgsqword(0x58) + g_tls_index) + 0x768);
         tagScope.old = *tagScope.slot;

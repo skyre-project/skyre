@@ -22,7 +22,7 @@ namespace {
 // Struct_1415793b0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415793b0_prevNode {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long freeNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415793b0_prevNode) == 0x10, "Struct_1415793b0_prevNode layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_1415793b0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415793b0_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415793b0_node) == 0x10, "Struct_1415793b0_node layout");
 }
@@ -86,7 +86,7 @@ extern "C" char sub_1415793b0(clib::BSTScatterTableBody* table /* src: GUESS (me
                 node->unk00 = *value;
                 return 1;
             }
-            node = (Struct_1415793b0_node*)node->unk08;
+            node = (Struct_1415793b0_node*)node->next;
         } while ((unsigned long long*)node != (unsigned long long*)table->sentinel);
         count = table->free;
         freeNode = 0;
@@ -107,10 +107,10 @@ extern "C" char sub_1415793b0(clib::BSTScatterTableBody* table /* src: GUESS (me
             ((Struct_1415793b0_value*)freeNode)->unk08 = oldNext;
             bucketHead->unk08 = (long long)freeNode;
         } else {
-            for (walk = (Struct_1415793b0_walk*)prevNode->unk08; (long long)walk != (long long)bucketHead; walk = (Struct_1415793b0_walk*)walk->unk08) prevNode = (Struct_1415793b0_prevNode*)walk;
+            for (walk = (Struct_1415793b0_walk*)prevNode->freeNode; (long long)walk != (long long)bucketHead; walk = (Struct_1415793b0_walk*)walk->unk08) prevNode = (Struct_1415793b0_prevNode*)walk;
             freeNode[0] = (unsigned long long)bucketHead->unk00;
             ((Struct_1415793b0_value*)freeNode)->unk08 = bucketHead->unk08;
-            prevNode->unk08 = (long long)freeNode;
+            prevNode->freeNode = (long long)freeNode;
             headSentinel = (long long)table->sentinel;
             *(unsigned long long*)&bucketHead->unk00 = *value;
             bucketHead->unk08 = headSentinel;

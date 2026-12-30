@@ -18,7 +18,7 @@ namespace {
 struct Struct_1404a33a0_src {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int rad;                 // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a33a0_src) == 0xC, "Struct_1404a33a0_src layout");
 }
@@ -43,7 +43,7 @@ PackageLocation* PackageLocation::Construct(const char* src /* src: GUESS (mediu
     const Struct_1404a33a0_src* source = (const Struct_1404a33a0_src*)src;
     char type = src[0];  // src: GUESS (high) location type selector
     this->locType = type;
-    this->rad = source->unk08;
+    this->rad = source->rad;
 
     switch (type) {
     case 1:

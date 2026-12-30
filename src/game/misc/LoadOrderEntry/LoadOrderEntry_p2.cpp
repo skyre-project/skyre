@@ -68,7 +68,7 @@ struct Struct_141601360_subLabelChars;
 namespace {
 // Struct_141601360_subLabelChars: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141601360_subLabelChars {
-    Struct_141601360_subLabelChars* unk00;  // 00
+    Struct_141601360_subLabelChars* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -200,7 +200,7 @@ long long LoadOrderEntry::Construct_141601360(void* parent /* src: GUESS (medium
 
     Struct_141601360_subLabelChars* subLabelChars = (Struct_141601360_subLabelChars*)&this->unkA0->unk20;  // src: GUESS (medium) sub-label chars
     if ((u64)subLabelChars->unk18 >= 0x10)
-        subLabelChars = subLabelChars->unk00;
+        subLabelChars = subLabelChars->next;
     UIComponent_SetLabelText((char*)this->unk70, (char*)subLabelChars);
 
     if (MemoryManager_Instance_uiinitFence != 2)

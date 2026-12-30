@@ -15,12 +15,12 @@ struct Struct_140e16e20_font {
     unsigned int unk58;                 // 58  glyph count
     unsigned int unk5C;                 // 5C  glyph table offset
     unsigned char _pad_60[0x24];
-    int unk84;  // 84  units per em
+    int unitsPerEm;  // 84  units per em  src: GUESS (low)
 };
 static_assert(offsetof(Struct_140e16e20_font, unk28) == 0x28, "unk28");
 static_assert(offsetof(Struct_140e16e20_font, unk50) == 0x50, "unk50");
 static_assert(offsetof(Struct_140e16e20_font, unk58) == 0x58, "unk58");
-static_assert(offsetof(Struct_140e16e20_font, unk84) == 0x84, "unk84");
+static_assert(offsetof(Struct_140e16e20_font, unitsPerEm) == 0x84, "unk84");
 static_assert(sizeof(Struct_140e16e20_font) == 0x88, "Struct_140e16e20_font layout");
 
 // glyph contour reader on the stack; src: SHAPE
@@ -113,7 +113,7 @@ extern "C" char* sub_140e16e20(Struct_140e16e20_font* font /* src: GUESS (medium
     reader.pos = pos + length;
     GFxGlyphPathIterator_GArrayUnsafeLH_POD_readPathHeader(&reader);
 
-    const int unitsPerEm = font->unk84;
+    const int unitsPerEm = font->unitsPerEm;
     int allocInfo = 0x102;
     void* memory = ((void* (*)(void*, void*, int, int*))GMemory_pGlobalHeap->vtbl[0x70 / 8])(GMemory_pGlobalHeap, font, 0x70, &allocInfo);
     char* shape = memory ? GFxShapeNoStyles_ctor(memory, 0xF2) : nullptr;

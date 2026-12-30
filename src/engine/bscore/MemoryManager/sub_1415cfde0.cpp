@@ -9,7 +9,7 @@ struct Struct_1415cfde0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -59,12 +59,12 @@ extern "C" void sub_1415cfde0() {
                 entry->unk28 = 0;
                 entry->unk30 = 0;
             }
-            size_t capacity = entry->unk18;  // src: GUESS (medium)
+            size_t capacity = entry->capacity;  // src: GUESS (medium)
             if (capacity >= 0x10) {
                 freeBlock((char*)entry->unk00, capacity + 1);
             }
             entry->unk10 = 0;
-            entry->unk18 = 0xF;
+            entry->capacity = 0xF;
             *(unsigned char*)entry = 0;
             release(entry);
         }

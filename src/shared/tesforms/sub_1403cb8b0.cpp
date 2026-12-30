@@ -12,7 +12,7 @@ struct Struct_1403cb8b0_workArr {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403cb8b0_workArr) == 0x20, "Struct_1403cb8b0_workArr layout");
@@ -33,7 +33,7 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
     if (((bits >> (id & 0x1f)) & 1) != 0 && predicate != 0) return 1;
     Struct_1403cb8b0_workArr* workArr = (Struct_1403cb8b0_workArr*)ctx[0];  // src: GUESS (medium) work array
     int foundIdx = -1;  // src: GUESS (medium) index of node in work array, -1 if absent
-    unsigned count = workArr->unk18;  // src: GUESS (medium) element count
+    unsigned count = workArr->count;  // src: GUESS (medium) element count
     if (count != 0) {
         unsigned scanIdx = 0;  // src: GUESS (high)
         do {
@@ -50,7 +50,7 @@ extern "C" int sub_1403cb8b0(long long* ctx /* src: GUESS (high) */, BGSHeadPart
         allocFunctor.arr = workArr;
         unsigned newIdx;  // src: GUESS (medium) slot returned by the allocator
         try {
-            newIdx = BSTArrayBase_AddUninitialized(&workArr->unk18, &allocFunctor, workArr->unk10, 8);
+            newIdx = BSTArrayBase_AddUninitialized(&workArr->count, &allocFunctor, workArr->unk10, 8);
         } catch (...) { throw; }
         if (newIdx != 0xffffffffu) ((char**)workArr->unk08)[(unsigned long long)newIdx] = (char*)node;
     }

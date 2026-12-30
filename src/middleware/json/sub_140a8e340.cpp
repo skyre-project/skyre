@@ -57,8 +57,8 @@ static_assert(sizeof(Struct_140a8e340_hint) == 0x38, "Struct_140a8e340_hint layo
 namespace {
 // Struct_140a8e340_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a8e340_a1 {
-    void* unk00;                        // 00
-    char unk08;                         // 08
+    void* map;                        // 00  src: GUESS (low)
+    char type;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140a8e340_a1) == 0x10, "Struct_140a8e340_a1 layout");
@@ -107,7 +107,7 @@ __forceinline unsigned len_of(const CZString& k) { return k.index_ >> 2; }
 extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) */, const char* keyBegin /* src: GUESS (medium) */, const char* end /* name src: FO4_PDB */) {
     Cleanup guard;
     void* newMap = 0;
-    char type = dst->unk08;
+    char type = dst->type;
     if (type == 0) {
         // null -> empty object
         struct {
@@ -144,7 +144,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
     unsigned keyInfo = (((unsigned)(size_t)end - (unsigned)(size_t)keyBegin) << 2) | 2;
     actualKey.index_ = keyInfo;
 
-    Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)dst->unk00;  // map head node
+    Struct_140a8e340_head* head = (Struct_140a8e340_head*)*(char**)dst->map;  // map head node
     Struct_140a8e340_hint* hint = (Struct_140a8e340_hint*)head;  // lower bound candidate (starts at end())
     Struct_140a8e340_node* node = (Struct_140a8e340_node*)head->unk08;  // root
     while (!node->unk19) {
@@ -172,7 +172,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
         }
     }
 
-    if ((char*)hint != *(char**)dst->unk00) {
+    if ((char*)hint != *(char**)dst->map) {
         const char* hk = hint->unk20;
         bool eq;
         if (hk) {
@@ -195,7 +195,7 @@ extern "C" void* sub_140a8e340(Struct_140a8e340_a1* dst /* src: GUESS (medium) *
     } pair;
     Json_Value_CZString_ctor(&pair.key, &actualKey);
     Json_Value_ctor_7bad0(pair.value, nullValue);
-    char* map = (char*)dst->unk00;
+    char* map = (char*)dst->map;
     Struct_140a8e340_newNode* newNode = (Struct_140a8e340_newNode*)std_Tree_Buynode(map, &pair);
     void* out = newMap;
     std_Tree_Insert_hint_7a180(map, &out, hint, &newNode->unk20, newNode);

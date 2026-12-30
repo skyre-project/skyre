@@ -105,7 +105,7 @@ namespace {
 // Struct_1406f9370_p8: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406f9370_p8 {
     unsigned char _pad_0[0xEC];
-    unsigned int unkEC;  // EC
+    unsigned int hnd;  // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f9370_p8) == 0xF0, "Struct_1406f9370_p8 layout");
 }
@@ -189,15 +189,15 @@ struct Struct_1406f9370_cb {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* actor;                        // 10  src: GUESS (low)
+    char* actionFirstRef;                        // 18  src: GUESS (low)
+    char* actionSecondRef;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
     unsigned long long unk38;           // 38
     char* unk40;                        // 40
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
-    char* unk50;  // 50
+    char* pickNewIdleSlot;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f9370_cb) == 0x58, "Struct_1406f9370_cb layout");
 }
@@ -208,7 +208,7 @@ struct Struct_1406f9370_p3D8 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    unsigned int unk14;                 // 14
+    unsigned int hnd;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406f9370_p3D8) == 0x18, "Struct_1406f9370_p3D8 layout");
 }
@@ -682,7 +682,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
         } else {
             BSPointerHandleManager_GetHandle(&hnd, act);
         }
-        midHigh->unkEC = hnd;
+        midHigh->hnd = hnd;
     }
 
     loadBuffer->LoadDataEndian(&this->middleHigh->wardState, 4u);
@@ -980,7 +980,7 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
             } else {
                 CreateRefHandle(&hnd, ref);
             }
-            p3D8->unk14 = hnd;
+            p3D8->hnd = hnd;
         }
 
         BGSSaveLoadGame_QueueSubBuffer(pSaveLoadGame, 1, (__int64)loadBuffer, 0);
@@ -1237,23 +1237,23 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                     char* pickNewIdleSlot = (char*)&this->high->pickNewIdle;
                     cb->unk08 = 0;
                     *(void**)cb = vtbl_141921640;
-                    cb->unk10 = (char*)this;
+                    cb->actor = (char*)this;
                     Struct_1406f9370_u08* actionFirstRef = actData.unk08;
-                    cb->unk18 = (char*)actionFirstRef;
+                    cb->actionFirstRef = (char*)actionFirstRef;
                     if (actionFirstRef)
                         _InterlockedIncrement((volatile long*)&actionFirstRef->unk28);
-                    cb->unk18 = (char*)actionFirstRef;
+                    cb->actionFirstRef = (char*)actionFirstRef;
                     Struct_1406f9370_u10* actionSecondRef = actData.unk10;
-                    cb->unk20 = (char*)actionSecondRef;
+                    cb->actionSecondRef = (char*)actionSecondRef;
                     if (actionSecondRef)
                         _InterlockedIncrement((volatile long*)&actionSecondRef->unk28);
-                    cb->unk20 = (char*)actionSecondRef;
+                    cb->actionSecondRef = (char*)actionSecondRef;
                     BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->unk28, (void* const*)&actData.str28);
                     BSFixedString_ctor_b1040(&((Struct_1406f9370_cb_2*)cb)->unk30, (void* const*)&actData.str30);
                     cb->unk38 = actData.unk48;
                     cb->unk40 = subGraphBase + 0x60;
                     cb->unk48 = idx28;
-                    cb->unk50 = pickNewIdleSlot;
+                    cb->pickNewIdleSlot = pickNewIdleSlot;
                 } else {
                     cb = nullptr;
                 }
@@ -1286,8 +1286,8 @@ void AIProcess::LoadGame(Actor* actor /* src: GUESS (medium) */, BGSLoadGameBuff
                     if (cb) {
                         cb->unk08 = 0;
                         *(void**)cb = vtbl_1419215a0;
-                        cb->unk10 = (char*)actor;
-                        BSFixedString_ctor_b1040((void**)&cb->unk18, (void* const*)&str40);
+                        cb->actor = (char*)actor;
+                        BSFixedString_ctor_b1040((void**)&cb->actionFirstRef, (void* const*)&str40);
                     } else {
                         cb = nullptr;
                     }

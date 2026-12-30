@@ -26,7 +26,7 @@ namespace {
 // Struct_140b3a140_rbx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3a140_rbx {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3a140_rbx) == 0xC, "Struct_140b3a140_rbx layout");
 }
@@ -101,8 +101,8 @@ extern "C" void* sub_140b3a140(hkpAllCdPointCollector* self, Struct_140b3a140_a2
     Struct_140b3a140_rbx* rbx = (Struct_140b3a140_rbx*)&self->hits;
     if (self->hits.size == (self->hits.capacityAndFlags & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, rbx, 0x40);
-    int idx = rbx->unk08;
-    rbx->unk08 = idx + 1;
+    int idx = rbx->index;
+    rbx->index = idx + 1;
     Struct_140b3a140_v4* entry = &((Struct_140b3a140_v4*)(*(char**)rbx))[(long long)idx];
     *(__m128*)entry = *(__m128*)cdPoint;
     (*(__m128*)&entry->unk10) = *(__m128*)&cdPoint->unk10;

@@ -12,7 +12,7 @@ struct Struct_140eaa720_result {
     unsigned char _pad_C[0x4];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x10];
-    int unk28;  // 28
+    int openMode;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140eaa720_result) == 0x30, "Struct_140eaa720_result layout");
@@ -33,7 +33,7 @@ extern "C" GFile* sub_140eaa720(void* path /* src: GUESS (medium) */, int openMo
         result->unk08 = 1;
         result->unk00 = GFILEFile_vftable;
         GString_ctor_fc640(&result->unk10, (unsigned long long*)path);
-        fileRef->unk28 = openMode;
+        fileRef->openMode = openMode;
         GFILEFile_init(fileRef);
         return (GFile*)fileRef;
     }

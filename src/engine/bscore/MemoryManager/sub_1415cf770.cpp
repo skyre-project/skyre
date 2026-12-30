@@ -15,7 +15,7 @@ struct Struct_1415cf770_record {
     unsigned char _pad_30[0x20];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
-    unsigned long long unk58;  // 58
+    unsigned long long threshold;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x4];
     unsigned int unk64;  // 64
 };
@@ -34,7 +34,7 @@ static_assert(sizeof(Struct_1415cf770_container) == 0x10, "Struct_1415cf770_cont
 namespace {
 // Struct_1415cf770_entryKey: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415cf770_entryKey {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -66,14 +66,14 @@ extern "C" void sub_1415cf770(void* unusedArg /* src: GUESS (low) */, long long*
         entryKey = (Struct_1415cf770_entryKey*)((char*)container->unk00 + byteOffset);
         // long inline key at +0x18 means the real key is stored behind a pointer
         if (entryKey->unk18 >= 0x10)
-            entryKey = (Struct_1415cf770_entryKey*)entryKey->unk00;
+            entryKey = (Struct_1415cf770_entryKey*)entryKey->next;
         if (FindMarketplaceCategory((const char*)entryKey))
             goto next_entry;  // src: GUESS (low)
         record = (Struct_1415cf770_record*)sub_1415cfca0(entryKey, 0);
         retryDelay = 0xA;
         if (((char*)record)[0x60])
             goto next_entry;  // src: GUESS (low)
-        threshold = record->unk58;
+        threshold = record->threshold;
         if (!threshold)
             goto dispatch;  // src: GUESS (low)
         // pending = (end - begin) / 8 entries still queued for this record

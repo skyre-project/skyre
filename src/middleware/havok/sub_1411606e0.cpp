@@ -8,7 +8,7 @@ struct Struct_1411606e0_a2 {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x4];           // 10  src: SHAPE (embedded object: address only)
-    int unk14;                          // 14
+    int numPrims;                          // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
     unsigned int unk1C;                 // 1C
     void* unk20;                        // 20
@@ -19,7 +19,7 @@ extern "C" void hkKdTreeBuildingUtils_buildTree(void* buffers, void* treeOut, vo
 
 struct Opaque_1411606e0_a1;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_1411606e0(Opaque_1411606e0_a1* object /* src: GUESS (low) */, Struct_1411606e0_a2* buildCtx /* src: GUESS (medium) */) {
-    int numPrims = buildCtx->unk14;
+    int numPrims = buildCtx->numPrims;
     if (numPrims > 0)
         hkKdTreeBuildingUtils_buildTree(object, buildCtx->unk00, buildCtx->unk20, buildCtx->unk08,
                                         numPrims, buildCtx->unk1C, &buildCtx->unk10);

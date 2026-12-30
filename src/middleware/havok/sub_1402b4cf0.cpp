@@ -19,7 +19,7 @@ namespace {
 // Struct_1402b4cf0_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402b4cf0_v2 {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* pDefText;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402b4cf0_v2) == 0x38, "Struct_1402b4cf0_v2 layout");
 }
@@ -80,7 +80,7 @@ extern "C" char* sub_1402b4cf0(Struct_1402b4cf0_a1* physicsData /* src: GUESS (m
                 if (_InterlockedExchangeAdd(oldRef + 2, -1) == 1)
                     (*(void (**)(void*))(*(char**)oldRef + 8))((void*)oldRef);
             }
-            cursor->unk30 = pDefText;
+            cursor->pDefText = pDefText;
             cursor = (Struct_1402b4cf0_v2*)((Struct_1402b4cf0_v2_2*)cursor)->unk08;
             --remaining;
         } while (remaining);

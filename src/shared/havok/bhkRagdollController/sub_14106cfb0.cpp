@@ -25,7 +25,7 @@ namespace {
 // Struct_14106cfb0_sceneRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106cfb0_sceneRoot {
     unsigned char _pad_0[0x430];
-    char* unk430;  // 430
+    char* physicsSystem;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106cfb0_sceneRoot) == 0x438, "Struct_14106cfb0_sceneRoot layout");
 }
@@ -85,7 +85,7 @@ extern "C" void sub_14106cfb0(Struct_14106cfb0* self /* src: GUESS (high) */, ch
                     Struct_14106cfb0_sceneRoot* sceneRoot = (container->unk00)->unk10;  // src: GUESS (low)
                     if (sceneRoot) {
                         if (!refObject) {
-                            bhkWorld* physicsSystem = (bhkWorld*)sceneRoot->unk430;  // src: GUESS (low)
+                            bhkWorld* physicsSystem = (bhkWorld*)sceneRoot->physicsSystem;  // src: GUESS (low)
                             if (physicsSystem) {
                                 if (count > 0) {
                                     intptr_t offset = 0;  // src: GUESS (medium)

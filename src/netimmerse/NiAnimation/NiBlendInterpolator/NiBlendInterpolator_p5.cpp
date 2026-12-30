@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_140f68010_interp) == 0x8, "Struct_140f68010_interp l
 namespace {
 // Struct_140f68010_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f68010_rec {
-    Struct_140f68010_interp* unk00;  // 00
+    Struct_140f68010_interp* interp;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     float unk0C;  // 0C
     unsigned char _pad_10[0x8];
@@ -97,7 +97,7 @@ bool NiBlendInterpolator::BlendValues(float time /* src: GUESS (medium) */, NiNo
         do {
             char* base = (char*)this->interpArray;
             Struct_140f68010_rec* rec = &((Struct_140f68010_rec*)base)[i];
-            Struct_140f68010_interp* interp = rec->unk00;
+            Struct_140f68010_interp* interp = rec->interp;
             if (interp) {
                 float w = rec->unk0C;
                 if (w > 0.0f) {

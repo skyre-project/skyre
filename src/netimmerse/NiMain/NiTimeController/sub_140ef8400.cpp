@@ -37,8 +37,8 @@ namespace {
 // Struct_140ef8400_altNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef8400_altNode {
     unsigned char _pad_0[0x120];
-    Struct_140ef8400_primary* unk120;   // 120
-    Struct_140ef8400_primary* unk128;   // 128
+    Struct_140ef8400_primary* secondary;   // 120  src: GUESS (low)
+    Struct_140ef8400_primary* primary;   // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef8400_altNode) == 0x130, "Struct_140ef8400_altNode layout");
 }
@@ -62,7 +62,7 @@ struct Struct_140ef8400_node {
     unsigned char _pad_20[0xF8];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ef8400_node) == 0x128, "Struct_140ef8400_node layout");
@@ -79,22 +79,22 @@ extern "C" __int64 sub_140ef8400(void* self /* src: GUESS (high) */, float f /* 
     }
     Struct_140ef8400_altNode* altNode = (Struct_140ef8400_altNode*)(*(void* (**)(void*))((char*)(node->unk00)->unk38))(node);  // src: GUESS (low) vfunc +0x38 result
     if (altNode) {
-        Struct_140ef8400_primary* primary = altNode->unk128;  // src: GUESS (low) first sub-node slot
+        Struct_140ef8400_primary* primary = altNode->primary;  // src: GUESS (low) first sub-node slot
         if (primary && primary->unk18)
             sub_140ef8400(primary, f);
-        Struct_140ef8400_primary* secondary = altNode->unk120;  // src: GUESS (low) second sub-node slot
+        Struct_140ef8400_primary* secondary = altNode->secondary;  // src: GUESS (low) second sub-node slot
         if (secondary && secondary->unk18)
             sub_140ef8400(secondary, f);
     }
     __int64 retval = (*(__int64 (**)(void*))((char*)(node->unk00)->unk18))(node);  // src: GUESS (low) vfunc +0x18 result
     if (retval) {
         unsigned int childIdx = 0;  // src: GUESS (medium) loop index over child array
-        if (node->unk122) {
+        if (node->retval) {
             do {
                 Opaque_140ef8400_childObj* childObj = (Opaque_140ef8400_childObj*)*(void**)((char*)node->unk118 + childIdx * 8);  // src: GUESS (medium) child array element
                 if (childObj)
                     sub_140ef8400(childObj, f);
-                retval = node->unk122;
+                retval = node->retval;
                 childIdx = childIdx + 1;
             } while (childIdx < (unsigned int)retval);
         }

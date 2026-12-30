@@ -9,10 +9,10 @@ struct Struct_1415ed0f0_anim {
     float unk00;                        // 00
     float unk04;                        // 04
     float unk08;                        // 08
-    int unk0C;                          // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    int curve;                          // 0C  src: GUESS (low)
+    float duration;                        // 10  src: GUESS (low)
+    float elapsed;                        // 14  src: GUESS (medium)
+    float delay;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415ed0f0_anim) == 0x20, "Struct_1415ed0f0_anim layout");
@@ -22,26 +22,26 @@ extern "C" __declspec(dllimport) float fminf(float, float);
 extern "C" float crt_sinf(float);  // 1415a98ee
 
 extern "C" char sub_1415ed0f0(Struct_1415ed0f0_anim* anim /* src: GUESS (medium) */, float dt /* src: GUESS (medium) */) {
-    float delay = anim->unk18;  // src: GUESS (medium) (delay counter at +0x18)
+    float delay = anim->delay;  // src: GUESS (medium) (delay counter at +0x18)
     float step = dt;  // src: GUESS (medium) (time to advance this tick)
     if (delay > 0.0f) {
-        anim->unk18 = delay - dt;
+        anim->delay = delay - dt;
         if (delay - dt > 0.0f)
             return 0;
         step = delay;
-        *(int*)&anim->unk18 = 0;
+        *(int*)&anim->delay = 0;
     } else {
-        if (anim->unk10 <= 0.0f)  // src: GUESS (medium) (duration at +0x10 must be positive)
+        if (anim->duration <= 0.0f)  // src: GUESS (medium) (duration at +0x10 must be positive)
             return 0;
     }
-    float newElapsed = step + anim->unk14;  // src: GUESS (medium) (elapsed at +0x14)
-    float duration = anim->unk10;  // src: GUESS (medium)
-    anim->unk14 = newElapsed;
+    float newElapsed = step + anim->elapsed;  // src: GUESS (medium) (elapsed at +0x14)
+    float duration = anim->duration;  // src: GUESS (medium)
+    anim->elapsed = newElapsed;
     float clampedElapsed = fminf(newElapsed, duration);  // src: GUESS (medium) (clamp to duration)
-    int curve = anim->unk0C;  // src: GUESS (medium) (easing curve id 1..5)
-    float total = anim->unk10;  // src: GUESS (medium)
+    int curve = anim->curve;  // src: GUESS (medium) (easing curve id 1..5)
+    float total = anim->duration;  // src: GUESS (medium)
     float elapsed = clampedElapsed;  // src: GUESS (medium)
-    anim->unk14 = clampedElapsed;
+    anim->elapsed = clampedElapsed;
     float t = clampedElapsed / total;  // src: GUESS (medium) (normalized progress 0..1)
     int curveIdx = curve - 1;  // src: GUESS (low)
     if (!curveIdx) {
@@ -61,9 +61,9 @@ extern "C" char sub_1415ed0f0(Struct_1415ed0f0_anim* anim /* src: GUESS (medium)
     if (!curveIdx4) {
         float head = fminf(t * 4.0f, 1.0f);  // src: GUESS (low)
         float tail = (crt_sinf(t * 9.424778f) * 4.0f) * (1.0f - t);  // src: GUESS (low)
-        total = anim->unk10;
+        total = anim->duration;
         t = head + tail;
-        elapsed = anim->unk14;
+        elapsed = anim->elapsed;
         goto L16;
     }
     if (curveIdx4 == 1) {
@@ -75,7 +75,7 @@ L16: {
     anim->unk00 = (float)((target - anim->unk04) * t) + anim->unk04;  // src: GUESS (medium) (lerp into out at +0)
     if (elapsed >= total) {
         anim->unk00 = target;
-        *(int*)&anim->unk10 = 0;
+        *(int*)&anim->duration = 0;
     }
 }
     return 1;

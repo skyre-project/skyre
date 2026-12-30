@@ -6,10 +6,10 @@
 namespace {
 // Struct_140772e10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140772e10_self {
-    int unk00;  // 00
+    int capacity;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int size;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140772e10_self) == 0x30, "Struct_140772e10_self layout");
@@ -30,9 +30,9 @@ struct Elem16 {
 extern "C" bool sub_140772e10(Struct_140772e10_self* self, unsigned int newSize /* src: GUESS (medium) */) {
     bool ok = true;  // src: GUESS (medium)
     if (newSize != 0) {
-        unsigned int oldSize = self->unk28;  // src: GUESS (medium) element count at +0x28
+        unsigned int oldSize = self->size;  // src: GUESS (medium) element count at +0x28
         if (newSize != oldSize) {
-            int rawCap = self->unk00;  // src: GUESS (medium) high bit is the heap flag
+            int rawCap = self->capacity;  // src: GUESS (medium) high bit is the heap flag
             unsigned int cap = (unsigned int)rawCap & 0x7FFFFFFFu;  // src: GUESS (medium) capacity without flag
             if (newSize > cap) {
                 // grow: reallocate inline or heap storage
@@ -42,7 +42,7 @@ extern "C" bool sub_140772e10(Struct_140772e10_self* self, unsigned int newSize 
                     ok = BSTSmallArrayHeapAllocatorCore_Allocate(self, newSize, 0x10, 0x20);
                 if (!ok)
                     return ok;
-                unsigned int curSize = self->unk28;  // src: GUESS (medium)
+                unsigned int curSize = self->size;  // src: GUESS (medium)
                 sub_14076a6e0(self, curSize, newSize - curSize);
             } else if (newSize >= oldSize) {
                 unsigned int count = newSize - oldSize;  // src: GUESS (medium) number of new elements
@@ -60,6 +60,6 @@ extern "C" bool sub_140772e10(Struct_140772e10_self* self, unsigned int newSize 
             }
         }
     }
-    self->unk28 = newSize;
+    self->size = newSize;
     return ok;
 }

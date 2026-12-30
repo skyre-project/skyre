@@ -14,7 +14,7 @@ namespace {
 // Struct_1408af190_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408af190_base {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -28,7 +28,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void sub_1408af190(ScrapArray* arr /* src: GUESS (medium) */) {
     try {
         Struct_1408af190_base* base = (Struct_1408af190_base*)arr;  // src: GUESS (high)
-        Struct_1408af190_entries* entries = (Struct_1408af190_entries*)base->unk08;  // src: GUESS (medium)
+        Struct_1408af190_entries* entries = (Struct_1408af190_entries*)base->entries;  // src: GUESS (medium)
         unsigned int* count = (unsigned int*)&base->unk18;  // src: GUESS (high)
         if (entries) {
             if (*count) {

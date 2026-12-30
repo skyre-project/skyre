@@ -12,7 +12,7 @@ struct Struct_1406b7e60_container {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* elems;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4];
     unsigned char _pad_58[0x48];
@@ -40,8 +40,8 @@ void IAnimationGraphManagerHolder::SetRagdollPhysicsWorld(Struct_140556020* visi
         if (container->unk50 != 0) {
             do {
                 if (keepGoing != 1) break;
-                char* elems = (char*)&container->unk48;  // src: GUESS (medium) inline array base
-                if (container->unk40 >= 0) elems = (char*)container->unk48;
+                char* elems = (char*)&container->elems;  // src: GUESS (medium) inline array base
+                if (container->unk40 >= 0) elems = (char*)container->elems;
                 keepGoing = RagdollSystemUtils_SetPhysicsWorldFunctor_call(visitor, (char*)&((Struct_140669920_a1_el*)elems)[(unsigned long long)index]);
                 index++;
             } while (index < container->unk50);

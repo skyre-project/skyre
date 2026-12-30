@@ -12,7 +12,7 @@ namespace {
 // Struct_140dd55f0_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd55f0_v8 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* listenerRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd55f0_v8) == 0x18, "Struct_140dd55f0_v8 layout");
 }
@@ -68,7 +68,7 @@ extern "C" long long sub_140dd55f0(GVClass_141a38b00* imeContainer /* src: GUESS
 
     if (targetCharacter) {
         Struct_140dd55f0_v8* targetHandle = (Struct_140dd55f0_v8*)(*(char*(__fastcall**)(long long))(*(char**)targetCharacter + 0xB8))(targetCharacter);
-        void* listenerRef = targetHandle->unk10;
+        void* listenerRef = targetHandle->listenerRef;
         if (listenerRef) {
             (*(void(__fastcall**)(void*, char*))(*(char**)listenerRef + 0x10))(listenerRef, (char*)targetHandle);
         }

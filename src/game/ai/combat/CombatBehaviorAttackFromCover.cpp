@@ -44,7 +44,7 @@ namespace {
 // Struct_1408d3d20_target_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3d20_target_2 {
     unsigned char _pad_0[0x94];
-    unsigned int unk94;  // 94
+    unsigned int targetFlags;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_target_2) == 0x98, "Struct_1408d3d20_target_2 layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1408d3d20_aiState_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3d20_aiState_2 {
     unsigned char _pad_0[0x158];
-    char* unk158;  // 158
+    char* combatCtrl;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_aiState_2) == 0x160, "Struct_1408d3d20_aiState_2 layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1408d3d20_combatCtrl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3d20_combatCtrl {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* combatContext;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_combatCtrl) == 0x28, "Struct_1408d3d20_combatCtrl layout");
 }
@@ -81,7 +81,7 @@ namespace {
 // Struct_1408d3d20_tlsData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d3d20_tlsData {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d3d20_aiState* unk6A0;  // 6A0
+    Struct_1408d3d20_aiState* aiState;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_tlsData) == 0x6A8, "Struct_1408d3d20_tlsData layout");
 }
@@ -89,11 +89,11 @@ namespace {
 // Struct_1408d3d20_combatCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d3d20_combatCtx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3d20_combatCtx) == 0xD8, "Struct_1408d3d20_combatCtx layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_1408d3e80_s2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408d3e80_s2 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d3e80_s2) == 0x18, "Struct_1408d3e80_s2 layout");
 }
@@ -163,7 +163,7 @@ struct Struct_1408d3e80_ctx {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    char* unkD0;  // D0
+    char* cached;  // D0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_ctx) == 0xD8, "Struct_1408d3e80_ctx layout");
 }
@@ -184,7 +184,7 @@ struct Struct_1408d3e80_ctx2 {
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0xC];
-    void* unkD8;  // D8
+    void* cached;  // D8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408d3e80_ctx2) == 0xE0, "Struct_1408d3e80_ctx2 layout");
 }
@@ -240,24 +240,24 @@ void CombatBehaviorAttackFromCover::Enter() {
     SKD_FN(1408d3d20);
     CombatBehaviorAttackFromCover* out /* src: GUESS (low) */ = this;
     Struct_1408d3d20_tlsData* tlsData = (Struct_1408d3d20_tlsData*)*(char**)(__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium) (TLS slot lookup)
-    Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->unk6A0;  // src: GUESS (low) (TLS sub-object)
+    Struct_1408d3d20_aiState_2* aiState = (Struct_1408d3d20_aiState_2*)tlsData->aiState;  // src: GUESS (low) (TLS sub-object)
     Buf buf;
     buf.x = _mm_loadu_si128((const __m128i*)((Struct_1408d3d20_aiState_3*)aiState)->unk128);
     Struct_1408d3d20_handleSlot* handleSlot = 0;  // src: GUESS (medium) (handle slot pointer)
     if (buf.b.base)
         handleSlot = (Struct_1408d3d20_handleSlot*)(*(char**)buf.b.base + buf.b.off);
     Struct_1408d3d20_target_2* target = (Struct_1408d3d20_target_2*)handleSlot->unk00;  // src: GUESS (low) (object behind handle)
-    unsigned targetFlags = target->unk94;  // src: GUESS (medium) (flags word)
+    unsigned targetFlags = target->targetFlags;  // src: GUESS (medium) (flags word)
     if ((unsigned char)(targetFlags >> 2) & 1) {
-        Struct_1408d3d20_combatCtrl* combatCtrl = (Struct_1408d3d20_combatCtrl*)aiState->unk158;  // src: GUESS (low) (controller)
-        Struct_1408d3d20_combatCtx* combatCtx = (Struct_1408d3d20_combatCtx*)combatCtrl->unk20;  // src: GUESS (low) (context)
+        Struct_1408d3d20_combatCtrl* combatCtrl = (Struct_1408d3d20_combatCtrl*)aiState->combatCtrl;  // src: GUESS (low) (controller)
+        Struct_1408d3d20_combatCtx* combatCtx = (Struct_1408d3d20_combatCtx*)combatCtrl->combatContext;  // src: GUESS (low) (context)
         char* targetObj;  // src: GUESS (low) (resolved target object)
         unsigned targetId;  // src: GUESS (low) (target handle id)
         if (combatCtx->unkC8) {
-            targetObj = (char*)combatCtx->unkD0;
+            targetObj = (char*)combatCtx->targetObj;
             targetId = 0;
         } else {
-            targetId = combatCtx->unk28;
+            targetId = combatCtx->targetId;
             targetObj = 0;
         }
         buf.h.id = targetId;
@@ -301,7 +301,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
     if (s) {
         s->Update();
         Struct_1408d3e80_s2* pathRef = (Struct_1408d3e80_s2*)coverNode->path;
-        int state = pathRef->unk14;
+        int state = pathRef->state;
         if (state == 5) {
             char* mgr = tls_tls6a0;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);
@@ -340,7 +340,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
 
         HandlePair speakerPair;
         if (ctx->unkC8 != 0) {
-            speakerPair.cached = ctx->unkD0;
+            speakerPair.cached = ctx->cached;
             speakerPair.handle = 0;
         } else {
             speakerPair.handle = ctx->unk28;
@@ -361,7 +361,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
         Struct_1408d3e80_ctx2* ctx2 = (Struct_1408d3e80_ctx2*)((Struct_1408d3e80_unk158*)mgr->unk158)->unk20;
         HandlePair targetPair;
         if (ctx2->unkC8 != 0) {
-            targetPair.cached = (char*)ctx2->unkD8;
+            targetPair.cached = (char*)ctx2->cached;
             targetPair.handle = 0;
         } else {
             targetPair.handle = ctx2->unk2C;
@@ -397,7 +397,7 @@ void CombatBehaviorAttackFromCover::Update(CombatBehaviorThread* behaviorThread 
 
         HandlePair waitPair;
         if (ctx->unkC8 != 0) {
-            waitPair.cached = ctx->unkD0;
+            waitPair.cached = ctx->cached;
             waitPair.handle = 0;
         } else {
             waitPair.handle = ctx->unk28;

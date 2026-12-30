@@ -28,7 +28,7 @@ namespace {
 struct Struct_14120a720_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    Struct_14120a720_entry* unk10;  // 10
+    Struct_14120a720_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14120a720_entry) == 0x18, "Struct_14120a720_entry layout");
 }
@@ -44,7 +44,7 @@ struct Struct_14120a720_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120a720_table) == 0x30, "Struct_14120a720_table layout");
 }
@@ -108,11 +108,11 @@ extern "C" void sub_14120a720(
             BSCRC32_CRC_4Bytes(&hash, key);
 
             // walk the bucket chain for this key in the hash table
-            char* entries = (char*)table->unk28;  // src: GUESS (medium)
+            char* entries = (char*)table->entries;  // src: GUESS (medium)
             if (entries) {
                 unsigned int mask = table->unk0C - 1;  // src: GUESS (medium)
                 Struct_14120a720_entry* entry = &((Struct_14120a720_entry*)entries)[(uint64_t)(hash & mask)];  // src: GUESS (medium)
-                for (bool done = (entry->unk10 == nullptr);  // src: GUESS (medium)
+                for (bool done = (entry->next == nullptr);  // src: GUESS (medium)
                      !done;
                      done = ((char*)entry == (char*)table->unk18)) {
                     if (entry->unk00 == key) {
@@ -145,7 +145,7 @@ extern "C" void sub_14120a720(
                         }
                         break;
                     }
-                    entry = entry->unk10;
+                    entry = entry->next;
                 }
             }
             ++idx;

@@ -41,7 +41,7 @@ namespace {
 // Struct_140526820_worldBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140526820_worldBase {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* listener;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140526820_worldBase) == 0x438, "Struct_140526820_worldBase layout");
 }
@@ -86,13 +86,13 @@ bool hkpWorldObject::UpdateWaterActivation(float threshold /* src: GUESS (medium
             Struct_140526820_worldBase* worldBase = (Struct_140526820_worldBase*)this->world;  // src: GUESS (medium)
             if (worldBase) {
                 // Notify the world's listener before and after the state change.
-                char* listener = (char*)worldBase->unk430;  // src: GUESS (medium)
+                char* listener = (char*)worldBase->listener;  // src: GUESS (medium)
                 if (listener)
                     bhkWorld_LockForWrite(listener);
             }
             hkpEntity_deactivate(this);
             if (worldBase) {
-                char* listener = (char*)worldBase->unk430;  // src: GUESS (medium)
+                char* listener = (char*)worldBase->listener;  // src: GUESS (medium)
                 if (listener)
                     bhkWorld_UnlockForWrite(listener);
             }

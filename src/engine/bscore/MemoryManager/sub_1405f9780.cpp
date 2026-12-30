@@ -26,7 +26,7 @@ struct Struct_1405f9780_req {
     void* unk18;                        // 18
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int flags;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     int unk30;                          // 30
     int unk34;                          // 34
@@ -43,11 +43,11 @@ namespace {
 struct Struct_1405f9780_srcDesc {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9780_srcDesc) == 0x28, "Struct_1405f9780_srcDesc layout");
 }
@@ -89,8 +89,8 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     RefGuard g;
     const char* defaultName = str_Empty_19;  // src: GUESS (medium) (fallback name string)
     const char* name = str_Empty_19;  // src: GUESS (medium) (name from srcDesc, else default)
-    if (srcDesc->unk08)
-        name = (char*)srcDesc->unk08;
+    if (srcDesc->name)
+        name = (char*)srcDesc->name;
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     Struct_1405f9780_req* obj = (Struct_1405f9780_req*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x60, 0, 0);  // src: GUESS (medium) (new 0x60-byte request object)
@@ -106,7 +106,7 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
         obj->unk18 = 0;
         obj->unk20 = 0;
         BSString_Set_0d710(&obj->unk18, name, 0);
-        req->unk28 = flags;
+        req->flags = flags;
         req->unk38 = 0;
         req->unk40 = 0;
         BSTArray_ModListRecord_ctor(&req->unk48, srcData);
@@ -117,8 +117,8 @@ extern "C" void sub_1405f9780(Struct_1405f9780_owner* owner /* src: GUESS (low) 
     ptrOut = (char*)&req->unk10;
     req->unk30 = srcDesc->unk18;
     req->unk34 = srcDesc->unk1C;
-    if (srcDesc->unk20)
-        defaultName = (char*)srcDesc->unk20;
+    if (srcDesc->defaultName)
+        defaultName = (char*)srcDesc->defaultName;
     BSString_Set_0d710(&req->unk38, defaultName, 0);
     pair.a = 0;
     pair.b = 0;

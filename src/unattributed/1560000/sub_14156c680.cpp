@@ -4,7 +4,7 @@
 namespace {
 // Struct_14156c680_strRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14156c680_strRef {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14156c680_strRef) == 0x8, "Struct_14156c680_strRef layout");
 }
@@ -16,11 +16,11 @@ extern "C" void crt_NiFree(const char* a);  // 140eaca30
 // name: sub_14156c680  // src: GUESS (confidence: medium) (copy-on-write string detach, then ASCII uppercase)
 // Copy-on-write detach of a refcounted string buffer, then ASCII lowercase->uppercase over its length.
 extern "C" void sub_14156c680(Struct_14156c680_strRef* strRef /* src: GUESS (medium) */) {
-    volatile long long* buf = (volatile long long*)strRef->unk00;  // src: GUESS (medium)
+    volatile long long* buf = (volatile long long*)strRef->buffer;  // src: GUESS (medium)
     if (buf) {
         // Refcount lives two qwords before the character data; detach when shared.
         if ((unsigned long long)buf[-2] > 1) {
-            strRef->unk00 = NiString_AllocateAndCopyHandle(strRef->unk00);
+            strRef->buffer = NiString_AllocateAndCopyHandle(strRef->buffer);
             if (buf) {
                 _InterlockedDecrement64(buf - 2);
                 if (!buf[-2])
@@ -29,7 +29,7 @@ extern "C" void sub_14156c680(Struct_14156c680_strRef* strRef /* src: GUESS (med
         }
         // Loop bound comes from the string length helper; each byte is converted in place.
         for (unsigned int index = 0; index < BSString_GetLength_6b750(strRef); ++index) {  // src: GUESS (medium)
-            char* ch = (char*)strRef->unk00 + index;  // src: GUESS (medium)
+            char* ch = (char*)strRef->buffer + index;  // src: GUESS (medium)
             // 'a'..'z' range check (0x61..0x7A) via unsigned wraparound.
             if ((unsigned char)(*ch - 0x61) <= 0x19)
                 *ch -= 0x20;

@@ -108,7 +108,7 @@ namespace {
 // Struct_1403349c0_actor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403349c0_actor {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* process;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403349c0_actor) == 0x100, "Struct_1403349c0_actor layout");
 }
@@ -118,7 +118,7 @@ namespace {
 // Struct_140334e30_ref: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140334e30_ref {
     unsigned char _pad_0[0xC8];
-    unsigned int unkC8;  // C8
+    unsigned int flags;  // C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140334e30_ref) == 0xCC, "Struct_140334e30_ref layout");
 }
@@ -246,7 +246,7 @@ namespace {
 struct Struct_14034e050_queue {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x370];         // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk378;                // 378
+    unsigned int count;                // 378  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14034e050_queue) == 0x37C, "Struct_14034e050_queue layout");
 }
@@ -363,7 +363,7 @@ namespace {
 // Struct_14035b5a0_linkedRefData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035b5a0_linkedRefData {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int outRef;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035b5a0_linkedRefData) == 0x18, "Struct_14035b5a0_linkedRefData layout");
 }
@@ -1018,7 +1018,7 @@ char Script::IsWeaponInListConditionFunction(TESObjectREFR* self /* src: GUESS (
             actor = (Struct_1403349c0_actor*)self;
     }
     if (actor) {
-        AIProcess* process = (AIProcess*)actor->unkF8;  // src: GUESS (low)
+        AIProcess* process = (AIProcess*)actor->process;  // src: GUESS (low)
         if (process) {
             if (weaponList) {
                 InventoryEntryData* currentWeaponInfo = process->GetCurrentWeapon(0);  // src: GUESS (medium)
@@ -1054,7 +1054,7 @@ char Script::GetKnockedStateConditionFunction(TESObjectREFR* self /* src: GUESS 
         ref = (Struct_140334e30_ref*)self;
     double knockedValue = 0.0;  // src: GUESS (medium)
     if (ref) {
-        unsigned int flags = ref->unkC8;  // src: GUESS (medium)
+        unsigned int flags = ref->flags;  // src: GUESS (medium)
         unsigned int flagMask = flags & 0xe000000u;  // src: GUESS (medium)
         if (flagMask > 0x4000000u && flagMask <= 0x8000000u) {
             knockedValue = 1.0;
@@ -1642,7 +1642,7 @@ bool Script::ToggleMapMarkersFunction(SCRIPT_PARAMETER* apParameters /* name src
 
     InterfaceStrings* strHolder = g_pInterfaceStrings;  // src: GUESS (medium) (source of message strings)
     Struct_14034e050_queue* queue = (Struct_14034e050_queue*)g_pUIMessageQueue;  // src: GUESS (medium) (UI message queue)
-    unsigned int count = queue->unk378;
+    unsigned int count = queue->count;
     UIMessageNode* nodeSlot;  // src: GUESS (medium) (queue slot being filled)
 
     if (count < 0x40) {
@@ -1651,10 +1651,10 @@ bool Script::ToggleMapMarkersFunction(SCRIPT_PARAMETER* apParameters /* name src
         poolNode->type = 0;
         poolNode->data = nullptr;
         poolNode->flags = 1;
-        nodeSlot = (UIMessageNode*)((char*)queue + ((unsigned long long)(queue->unk378 + 0x1C) << 5));
+        nodeSlot = (UIMessageNode*)((char*)queue + ((unsigned long long)(queue->count + 0x1C) << 5));
         BSTCommonStaticMessageQueue* qInterface = (BSTCommonStaticMessageQueue*)&queue->unk08;  // src: GUESS (low) (queue sub-interface) [retyped qInterface -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
         (unsigned char)qInterface->Push(&nodeSlot);
-        ++queue->unk378;
+        ++queue->count;
     } else {
         UIMessageNode* heapNode = new UIMessageNode();  // src: GUESS (medium) (overflow node on heap)
         nodeSlot = heapNode;
@@ -2005,7 +2005,7 @@ char Script::GetLinkedRefFunction(SCRIPT_PARAMETER* self /* src: GUESS (medium) 
         if (refHandle) {
             Struct_14035b5a0_linkedRefData* linkedRefData = (Struct_14035b5a0_linkedRefData*)((char* (*)(char*, long long))TESObjectREFR_GetLinkedRef)((char*)refHandle, linkedHandle);  // src: GUESS (medium)
             if (linkedRefData) {
-                *(unsigned int*)&outRef = linkedRefData->unk14;
+                *(unsigned int*)&outRef = linkedRefData->outRef;
                 Script_PutNumericIDInFloat(&outRef, outPtr);
             }
         }

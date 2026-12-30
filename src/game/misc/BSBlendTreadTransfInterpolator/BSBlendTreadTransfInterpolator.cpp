@@ -26,7 +26,7 @@ struct Opaque_140f6d060_interpTarget;
 namespace {
 // Struct_140f6d060_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f6d060_entry {
-    void* unk00;  // 00
+    void* subBytes;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
     float unk0C;  // 0C
     unsigned char _pad_10[0x8];
@@ -235,7 +235,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
         float accum = 0.0f;  // src: GUESS (medium)
         for (; i < this->arraySize; ++i) {
             Struct_140f6d060_entry* entry = (Struct_140f6d060_entry*)((char*)this->interpArray + ((size_t)i << 5));  // src: GUESS (medium)
-            void* sub = entry->unk00;  // src: GUESS (medium)
+            void* sub = entry->subBytes;  // src: GUESS (medium)
             if (sub != nullptr && entry->unk0C > 0.0f) {
                 float t = time;  // src: GUESS (medium)
                 if ((this->flags & 1) != 0) {
@@ -251,7 +251,7 @@ bool BSBlendTreadTransfInterpolator::Update1(float time /* src: GUESS (medium) *
 
                     VFunc128 fn = *(VFunc128*)(*(char**)sub + 0x128);  // src: GUESS (medium)
                     if (fn(sub, t, interpTarget, &localOut)) {
-                        Struct_140f6d060_subBytes* subBytes = (Struct_140f6d060_subBytes*)entry->unk00;  // src: GUESS (medium)
+                        Struct_140f6d060_subBytes* subBytes = (Struct_140f6d060_subBytes*)entry->subBytes;  // src: GUESS (medium)
                         accum += subBytes->unk28 * entry->unk0C;
                     }
                 }

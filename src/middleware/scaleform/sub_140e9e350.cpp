@@ -41,11 +41,11 @@ namespace {
 struct Struct_140e9e350_v2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long pSlot;           // 10  src: GUESS (medium)
+    unsigned long long pNext;           // 18  src: GUESS (medium)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
-    short unk30;                        // 30
+    short origin;                        // 30  src: GUESS (medium)
     short unk32;                        // 32
     unsigned char _pad_34[0x1B94];
     void* unk1BC8;  // 1BC8
@@ -79,12 +79,12 @@ extern "C" void* sub_140e9e350(Struct_140e9e350_a* a, GFxGlyphNode* src) {
         }
     }
     _mm_storeu_si128((__m128i*)unk18, _mm_loadu_si128((const __m128i*)src));
-    unk18->unk10 = (unsigned long long)(void*)src->pSlot;
-    unk18->unk18 = (unsigned long long)(void*)src->pNext;
+    unk18->pSlot = (unsigned long long)(void*)src->pSlot;
+    unk18->pNext = (unsigned long long)(void*)src->pNext;
     unk18->unk20 = (unsigned long long)(void*)src->pNex2;
     unk18->unk28 = *(unsigned long long*)&src->Rect;
     short unk32 = src->unk32;
-    unk18->unk30 = src->Origin;
+    unk18->origin = src->Origin;
     unk18->unk32 = unk32;
     return unk18;
 }

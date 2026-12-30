@@ -12,18 +12,18 @@ namespace {
 // field names: those of hkbComputeRotationToTargetModifier at the same offsets
 struct Struct_140b274d0_modifier {
     unsigned char _pad_0[0x50];
-    __m128 unk50;                       // 50  output rotation
+    __m128 turn;                       // 50  output rotation  src: GUESS (low)
     __m128 unk60;                       // 60  first position
     __m128 unk70;                       // 70  second position
-    __m128 unk80;                       // 80  current rotation
+    __m128 rot;                       // 80  current rotation  src: GUESS (low)
     __m128 unk90;                       // 90  up axis; also the fallback turn
     __m128 unkA0;                       // A0  second direction
     unsigned char resultIsDelta;                // B0  nonzero: store the turn alone
 };
-static_assert(offsetof(Struct_140b274d0_modifier, unk50) == 0x50, "unk50 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, turn) == 0x50, "unk50 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unk60) == 0x60, "unk60 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unk70) == 0x70, "unk70 offset");
-static_assert(offsetof(Struct_140b274d0_modifier, unk80) == 0x80, "unk80 offset");
+static_assert(offsetof(Struct_140b274d0_modifier, rot) == 0x80, "unk80 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unk90) == 0x90, "unk90 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, unkA0) == 0xA0, "unkA0 offset");
 static_assert(offsetof(Struct_140b274d0_modifier, resultIsDelta) == 0xB0, "unkB0 offset");
@@ -86,7 +86,7 @@ __forceinline __m128 ComposeRotation(__m128 turn, __m128 current) {
 
 extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: GUESS (high) */) {
     const __m128 axis = self->unk90;
-    const __m128 rot = self->unk80;
+    const __m128 rot = self->rot;
     const __m128 k = _mm_loadu_ps(kVec4_Neg0p5);
 
     // First direction: the vector from unk70 to unk60, carried by the rotation and projected across the axis.
@@ -127,9 +127,9 @@ extern "C" unsigned char* sub_140b274d0(Struct_140b274d0_modifier* self /* src: 
     }
 
     if (self->resultIsDelta) {
-        self->unk50 = turn;
+        self->turn = turn;
     } else {
-        self->unk50 = ComposeRotation(turn, self->unk80);
+        self->turn = ComposeRotation(turn, self->rot);
     }
     return result;
 }

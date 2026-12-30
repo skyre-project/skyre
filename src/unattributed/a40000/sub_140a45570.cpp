@@ -24,12 +24,12 @@ namespace {
 struct Struct_140a45570_req {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int dropFlags;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
-    int unk18;                          // 18
+    unsigned int formId;                 // 14  src: GUESS (low)
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a45570_req) == 0x28, "Struct_140a45570_req layout");
 }
@@ -82,12 +82,12 @@ extern "C" char sub_140a45570(BSScript__Internal__VirtualMachine* ctx /* src: GU
             unsigned formId /* src: GUESS (medium) */ = item->formID;
             unsigned* srcVal /* src: GUESS (low) */ = srcData->GetHandle(&srcHandle);
             req->unk08 = 0;
-            req->unk0C = dropFlags;
+            req->dropFlags = dropFlags;
             req->unk00 = SkyrimScript_DropObjectFunctor_vftable;
             req->unk10 = *srcVal;
-            req->unk14 = formId;
-            req->unk18 = count;
-            req->unk20 = ctx;
+            req->formId = formId;
+            req->count = count;
+            req->context = ctx;
             if (ctx)
                 _InterlockedIncrement((volatile long*)&ctx->_refCount);
         } else {

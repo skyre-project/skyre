@@ -8,7 +8,7 @@ namespace {
 // Struct_140914af0_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140914af0_target {
     unsigned char _pad_0[0x1A];
-    unsigned char unk1A;  // 1A
+    unsigned char formType;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140914af0_target) == 0x1B, "Struct_140914af0_target layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_140914af0_targetData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140914af0_targetData {
     unsigned char _pad_0[0x218];
-    unsigned long long unk218;  // 218
+    unsigned long long requiredKey;  // 218  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140914af0_targetData) == 0x220, "Struct_140914af0_targetData layout");
 }
@@ -136,13 +136,13 @@ extern "C" bool sub_140914af0(FilterParams* filter /* src: GUESS (medium) */, En
         Struct_140914af0_target* target = (Struct_140914af0_target*)filter->target;
         Struct_140914af0_requiredKey* requiredKey /* src: GUESS (low) */ = 0;
         if (target) {
-            uint8_t formType = target->unk1A;
+            uint8_t formType = target->formType;
             char* actorTarget /* src: GUESS (low) */ = (formType == 0x3E) ? (char*)target : nullptr;
             if (actorTarget) {
                 char* actorArg /* src: GUESS (low) */ = (formType == 0x3E) ? (char*)target : nullptr;
                 Struct_140914af0_targetData* targetData /* src: GUESS (low) */ = (Struct_140914af0_targetData*)Actor_GetActorBase(actorArg);
                 if (targetData)
-                    requiredKey = (Struct_140914af0_requiredKey*)targetData->unk218;
+                    requiredKey = (Struct_140914af0_requiredKey*)targetData->requiredKey;
             }
         }
 

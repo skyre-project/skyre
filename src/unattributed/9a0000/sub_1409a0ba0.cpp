@@ -12,7 +12,7 @@ namespace {
 // Struct_1409a0ba0_secondaryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409a0ba0_secondaryObj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* secondaryPayload;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409a0ba0_secondaryObj) == 0x18, "Struct_1409a0ba0_secondaryObj layout");
 }
@@ -45,7 +45,7 @@ extern "C" long long sub_1409a0ba0(char releaseMode /* src: GUESS (low) (only pa
     if (secondaryObj) {
         if (selectedObj) {
             if ((char*)secondaryObj != TESWorldSpace_GetTerrainManager((char*)selectedObj)) {
-                BGSTerrainNode* secondaryPayload = (BGSTerrainNode*)secondaryObj->unk10;  // src: GUESS (low) (payload of secondaryObj)
+                BGSTerrainNode* secondaryPayload = (BGSTerrainNode*)secondaryObj->secondaryPayload;  // src: GUESS (low) (payload of secondaryObj)
                 if (secondaryPayload)
                     BGSTerrainNode_Show(secondaryPayload, true);
             }

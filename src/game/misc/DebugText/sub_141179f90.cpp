@@ -8,7 +8,7 @@ struct Struct_141179f90_current;
 namespace {
 // Struct_141179f90_current: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179f90_current {
-    Struct_141179f90_current* unk00;  // 00
+    Struct_141179f90_current* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -33,7 +33,7 @@ extern "C" __int64 sub_141179f90(Struct_141179f90_list* list /* src: GUESS (medi
     if (node) {
         do {
             Struct_141179f90_current* current = node;  // src: GUESS (high) node being freed
-            node = node->unk00;  // next pointer is at +0x0
+            node = node->next;  // next pointer is at +0x0
             current->unk10 = 0;
             lastResult = ((__int64 (*)(void*, unsigned))operator_delete_sized)(current, 0x18);
         } while (node);

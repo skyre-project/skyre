@@ -5,7 +5,7 @@ namespace {
 // Struct_140506c00_nextBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506c00_nextBlock {
     unsigned char _pad_0[0x400];
-    char* unk400;  // 400
+    char* followBlock;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506c00_nextBlock) == 0x408, "Struct_140506c00_nextBlock layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140506c00_nextBlock) == 0x408, "Struct_140506c00_nex
 namespace {
 // Struct_140506c00_linkEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506c00_linkEnd {
-    void* unk00;  // 00
+    void* nextBlock;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506c00_linkEnd) == 0x8, "Struct_140506c00_linkEnd layout");
 }
@@ -23,9 +23,9 @@ namespace {
 struct Struct_140506c00_blockList {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    void* headSlot;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* nextList;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -46,11 +46,11 @@ extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUES
             if ((unsigned long long)blockList->unk30 < (unsigned long long)linkEnd) {
                 nextBlock = (Struct_140506c00_nextBlock*)*headSlot;
             } else {
-                nextBlock = (Struct_140506c00_nextBlock*)linkEnd->unk00;
+                nextBlock = (Struct_140506c00_nextBlock*)linkEnd->nextBlock;
                 if ((char*)*headSlot == (char*)blockList->unk18) {
                     blockList->unk28 = 0;
                     *(unsigned long long*)&blockList->unk30 = 0;
-                    blockList->unk10 = headSlot;
+                    blockList->headSlot = headSlot;
                     blockList->unk18 = nullptr;
                 } else {
                     blockList->unk30 = nextBlock;
@@ -65,11 +65,11 @@ extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUES
     if (nextBlock) {
         char* followBlock;  // src: GUESS (medium)
         do {
-            followBlock = nextBlock->unk400;
+            followBlock = nextBlock->followBlock;
             if ((char*)nextBlock == (char*)blockList->unk18) {
                 blockList->unk28 = 0;
                 *(unsigned long long*)&blockList->unk30 = 0;
-                blockList->unk10 = headSlot;
+                blockList->headSlot = headSlot;
                 blockList->unk18 = nullptr;
             } else {
                 blockList->unk30 = followBlock;
@@ -79,16 +79,16 @@ extern "C" void sub_140506c00(Struct_140506c00_blockList* blockList /* src: GUES
             nextBlock = (Struct_140506c00_nextBlock*)followBlock;
         } while (followBlock);
     }
-    blockList->unk10 = headSlot;
+    blockList->headSlot = headSlot;
     blockList->unk18 = nullptr;
     blockList->unk28 = 0;
     blockList->unk30 = nullptr;
-    if (blockList->unk20) {
+    if (blockList->nextList) {
         char* nextList;  // src: GUESS (medium)
         do {
-            nextList = *(char**)((char*)blockList->unk20 + 0x400);
-            DeallocateFromScrapHeap(blockList, blockList->unk20);
-            blockList->unk20 = nextList;
+            nextList = *(char**)((char*)blockList->nextList + 0x400);
+            DeallocateFromScrapHeap(blockList, blockList->nextList);
+            blockList->nextList = nextList;
         } while (nextList);
     }
     return ScrapHeapAllocator_Dtor();

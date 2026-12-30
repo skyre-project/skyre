@@ -27,7 +27,7 @@ namespace {
 // Struct_140540ea0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140540ea0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -47,7 +47,7 @@ struct TailGuard {
 
 extern "C" void sub_140540ea0(Struct_140540ea0_self* self /* src: GUESS (high) */) {
     TailGuard guard{(char*)&self->unk18};  // runs sub_140ce0ca0 on scope exit (src: GUESS (low))
-    Struct_140540ea0_entries* entries = (Struct_140540ea0_entries*)self->unk08;  // src: GUESS (medium)
+    Struct_140540ea0_entries* entries = (Struct_140540ea0_entries*)self->entries;  // src: GUESS (medium)
     unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (entries) {
         if (*count) {

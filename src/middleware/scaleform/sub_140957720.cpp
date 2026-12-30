@@ -11,7 +11,7 @@ namespace {
 // Struct_140957720_entryObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140957720_entryObj {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* buffer;                        // 08  src: GUESS (medium)
     unsigned short unk10;               // 10
     unsigned short unk12;               // 12
     unsigned char _pad_14[0xC];
@@ -36,7 +36,7 @@ namespace {
 // Struct_140957720_matchedVal: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140957720_matchedVal {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* effectStr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     void* unk20;                        // 20
     unsigned int unk28;                 // 28
@@ -194,7 +194,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
 
         if (hasMatch) {
             GFxVal negEffect;
-            const char* srcStr = (const char*)matchedVal->unk08;
+            const char* srcStr = (const char*)matchedVal->effectStr;
             if (!srcStr)
                 srcStr = str_Empty_19;
 
@@ -207,7 +207,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
             }
 
             unsigned int reqSize = (unsigned int)len + 1;
-            char* oldBuf = entryObj->unk08;
+            char* oldBuf = entryObj->buffer;
             unsigned int curCap = entryObj->unk12;
             char* dstBuf = oldBuf;
 
@@ -215,14 +215,14 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                 if (MemoryManager_Instance_uiinitFence != 2)
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 char* newBuf = (char*)MemoryManager_Allocate_size_align_aligned(MemoryManager_Instance_cbuffer, reqSize, 0, false);
-                entryObj->unk08 = newBuf;
+                entryObj->buffer = newBuf;
                 unsigned int allocCap = newBuf ? reqSize : 0;
                 uint16_t capped = (allocCap <= 0xFFFF) ? (uint16_t)allocCap : 0xFFFF;
                 entryObj->unk12 = capped;
                 curCap = capped;
                 if (capped < reqSize)
                     reqSize = capped;
-                dstBuf = entryObj->unk08;
+                dstBuf = entryObj->buffer;
             }
 
             unsigned int copyLen = reqSize - 1;
@@ -237,7 +237,7 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                         } else if (dstBuf != srcStr) {
                             crt_memcpy_s_0c240(dstBuf, (uint16_t)curCap, srcStr, copyLen);
                         }
-                        (entryObj->unk08)[copyLen] = 0;
+                        (entryObj->buffer)[copyLen] = 0;
                         entryObj->unk10 = (copyLen <= 0xFFFF) ? (uint16_t)copyLen : 0xFFFF;
                     } else {
                         entryObj->unk10 = 0;
@@ -246,18 +246,18 @@ extern "C" void sub_140957720(MagicMenuAddActiveEffectVisitor* visitorState /* s
                     *dstBuf = 0;
                     entryObj->unk10 = 0;
                 } else {
-                    entryObj->unk08 = nullptr;
+                    entryObj->buffer = nullptr;
                     *(uint32_t*)&entryObj->unk10 = 0;
                 }
 
-                if (oldBuf != entryObj->unk08 && oldBuf) {
+                if (oldBuf != entryObj->buffer && oldBuf) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         ((MemoryManager*)MemoryManager_Instance_cbuffer)->OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     ((MemoryManager*)MemoryManager_Instance_cbuffer)->Deallocate(oldBuf, false);
                 }
             }
 
-            const char* effectStr = (const char*)matchedVal->unk08;
+            const char* effectStr = (const char*)matchedVal->effectStr;
             if (!effectStr)
                 effectStr = str_Empty_19;
 

@@ -5,14 +5,14 @@ namespace {
 // Struct_14120f5a0_params: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120f5a0_params {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
+    float firstKnot;                        // 10  src: GUESS (low)
+    float secondKnot;                        // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120f5a0_params) == 0x18, "Struct_14120f5a0_params layout");
 }
 extern "C" float sub_14120f5a0(float t /* src: GUESS (medium) */, Struct_14120f5a0_params* params /* src: GUESS (medium) */) {
-    float firstKnot = params->unk10;  // src: GUESS (medium) (end of first segment, offset 0x10)
-    float secondKnot = params->unk14;  // src: GUESS (medium) (end of second segment, offset 0x14)
+    float firstKnot = params->firstKnot;  // src: GUESS (medium) (end of first segment, offset 0x10)
+    float secondKnot = params->secondKnot;  // src: GUESS (medium) (end of second segment, offset 0x14)
     if (t <= firstKnot) {
         if (firstKnot > 0.0f)
             return t / firstKnot;
@@ -21,7 +21,7 @@ extern "C" float sub_14120f5a0(float t /* src: GUESS (medium) */, Struct_14120f5
     if (t < secondKnot) {
         float span = secondKnot - firstKnot;  // src: GUESS (high) (width of the middle segment)
         if (span <= 0.0f)
-            return params->unk10;
+            return params->firstKnot;
         return (t - firstKnot) / span + 1.0f;
     }
     if (secondKnot <= 0.0f)

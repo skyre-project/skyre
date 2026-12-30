@@ -47,7 +47,7 @@ namespace {
 // Struct_140c5c790_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c5c790_obj {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* table;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -130,7 +130,7 @@ extern "C" void sub_140c5c790(hkDataWorldDict* self, char** classRef, char* oldM
         Struct_140c5c790_obj* obj = (Struct_140c5c790_obj*)objs.data[i];
         long long n = obj->unk20;
         if (n > 0) {
-            char* tbl = obj->unk18;
+            char* tbl = obj->table;
             for (long long j = 0; j < n; ++j) {
                 if (((Struct_140c5c790_tbl_el*)tbl)[j].unk00 == oldName) {
                     ((Struct_140c5c790_tbl_el*)tbl)[j].unk00 = newName;

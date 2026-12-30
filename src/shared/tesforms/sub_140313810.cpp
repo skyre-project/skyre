@@ -21,7 +21,7 @@ namespace {
 struct Struct_140313810_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140313810_arr) == 0x18, "Struct_140313810_arr layout");
@@ -93,7 +93,7 @@ extern "C" unsigned int sub_140313810(clib::BSTScatterTableBody* scatterTable /*
     do {
         Struct_140313810_arr* arr = (Struct_140313810_arr*)cur->list;  // src: GUESS (medium)
         if (arr) {
-            uint32_t count = arr->unk10;  // src: GUESS (medium)
+            uint32_t count = arr->count;  // src: GUESS (medium)
             if (count) {
                 size_t offset = 0;  // src: GUESS (medium)
                 u64 rem = count;  // src: GUESS (medium)

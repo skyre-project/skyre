@@ -31,7 +31,7 @@ namespace {
 // Struct_141329fa0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141329fa0_a3 {
     void* unk00;                        // 00
-    unsigned char unk08;                // 08
+    unsigned char midSession;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
     void* unk10;                        // 10
     void* unk18;                        // 18
@@ -140,7 +140,7 @@ extern "C" void* sub_141329fa0(void* out /* src: GUESS (medium) */, unsigned lon
     JsonWriter_ctor_ffec0((char*)json);
     JsonWriter_BeginObject((char*)json);
     bnet_Telemetry_WriteCommonFields((char**)&ctx, json);
-    unsigned char midSession = info->unk08;
+    unsigned char midSession = info->midSession;
     JsonWriter_BeginMember((char*)json);
     JsonWriter_WriteKey(json, "is_mid_session");
     {

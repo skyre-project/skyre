@@ -8,7 +8,7 @@ namespace {
 struct Struct_14148c050_srcVec {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* items;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148c050_srcVec) == 0x10, "Struct_14148c050_srcVec layout");
 }
@@ -80,9 +80,9 @@ L20:
     retVal = srcVec->unk00;
     // Inline storage holds one element; larger arrays store a data pointer at +8.
     if ((unsigned int)retVal <= 1)
-        srcItems = (char*)&srcVec->unk08;
+        srcItems = (char*)&srcVec->items;
     else
-        srcItems = srcVec->unk08;
+        srcItems = srcVec->items;
     // Copy each pointer, addref the new one and release the old one.
     if ((unsigned int)retVal) {
         do {

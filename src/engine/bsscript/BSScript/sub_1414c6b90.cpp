@@ -5,7 +5,7 @@ namespace {
 // Struct_1414c6b90_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c6b90_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -27,7 +27,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_1414c6b90(Struct_1414c6b90_self* self /* src: GUESS (medium) self-object pointer */) {
     try {
-        void** entries = (void**)self->unk08;  // src: GUESS (medium) pointer array at +0x8
+        void** entries = (void**)self->entries;  // src: GUESS (medium) pointer array at +0x8
         unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*countPtr) {

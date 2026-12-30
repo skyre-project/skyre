@@ -202,7 +202,7 @@ namespace {
 // Struct_1406be2f0_rb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406be2f0_rb {
     unsigned char _pad_0[0x18];
-    char* unk18;                        // 18
+    char* rigidBodyRef;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1406be2f0_rb) == 0x28, "Struct_1406be2f0_rb layout");
@@ -638,7 +638,7 @@ unsigned int Actor::SnapToNavmeshAndUpdateController(float* startPos /* src: GUE
 
             Struct_1406be2f0_rb* rb = (Struct_1406be2f0_rb*)((char* (*)(char*))(*(bhkCharacterController_vtbl**)ctrl)->GetBodyImpl)((char*)ctrl);  // src: GUESS (low) (rigid body)
             if (rb) {
-                bhkRefObject* rigidBodyRef = (bhkRefObject*)rb->unk18;  // src: GUESS (low) (rigid body world)
+                bhkRefObject* rigidBodyRef = (bhkRefObject*)rb->rigidBodyRef;  // src: GUESS (low) (rigid body world)
                 if (rigidBodyRef) {
                     Struct_1406be2f0_v42* bodyRecord = (Struct_1406be2f0_v42*)*(char**)&rigidBodyRef->referencedObject;  // src: GUESS (low) (world child)
                     Struct_1406be2f0_v43* bodyDetail = (Struct_1406be2f0_v43*)(bodyRecord ? (char*)&bodyRecord->unk20 : nullptr);  // src: GUESS (low) (child body)

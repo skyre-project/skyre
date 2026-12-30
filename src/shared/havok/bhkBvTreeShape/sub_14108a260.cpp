@@ -15,7 +15,7 @@ namespace {
 // Struct_14108a260_ownerBase: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14108a260_ownerBase {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* refHolder;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_14108a260_ownerBase) == 0x20, "Struct_14108a260_ownerBase layout");
@@ -29,7 +29,7 @@ extern "C" void sub_14108a260(bhkBvTreeShape* self /* src: GUESS (high) */) {
             // Step back from the returned subobject pointer to its owning object.
             --ownerBase;
             if (ownerBase) {
-                Struct_14108a260_refHolder* refHolder = (Struct_14108a260_refHolder*)ownerBase->unk10;  // src: GUESS (low)
+                Struct_14108a260_refHolder* refHolder = (Struct_14108a260_refHolder*)ownerBase->refHolder;  // src: GUESS (low)
                 if (refHolder)
                     _InterlockedIncrement((volatile long*)&refHolder->unk08);
             }

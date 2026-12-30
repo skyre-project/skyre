@@ -23,7 +23,7 @@ namespace {
 // Struct_1405936a0_objRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405936a0_objRef {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* refCountBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405936a0_objRef) == 0x10, "Struct_1405936a0_objRef layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned char sub_1405936a0(Opaque_1405936a0_ctx* ctx /* src: GUESS (
     // Tag 0 objects get an extra notification call before the release.
     if (!obj->unk18)
         BSPlatform_NotifyUserContentEvent(0x26u, &obj->unk38, obj->unk24, 0);
-    NiRefObject* refCountBlock = (NiRefObject*)objRef->unk08;  // src: GUESS (medium) (second slot holds a refcounted handle)
+    NiRefObject* refCountBlock = (NiRefObject*)objRef->refCountBlock;  // src: GUESS (medium) (second slot holds a refcounted handle)
     if (refCountBlock) {
         // Strong count (+8) drops to zero: destroy the payload, then drop the weak count (+0xC).
         if (_InterlockedExchangeAdd((volatile long*)&refCountBlock->_refCount, -1) == 1) {

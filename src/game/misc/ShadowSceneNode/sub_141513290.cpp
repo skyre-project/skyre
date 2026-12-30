@@ -69,7 +69,7 @@ struct Struct_141513290_v17 {
     float unkA4;                        // A4
     float unkA8;                        // A8
     unsigned char _pad_AC[0xB4];
-    float unk160;  // 160
+    float scale;  // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_141513290_v17) == 0x168, "Struct_141513290_v17 layout");
@@ -274,7 +274,7 @@ extern "C" unsigned char sub_141513290(char* scene /* src: GUESS (high) */, BSLi
                     BSPortalGraphEntry_SetPortalGraph(parabolicCullingProcess->portalGraphEntry, (BSPortalGraph*)(*(void**)&g_pMainShadowSceneNode->portalGraph));
                     parabolicCullingProcess->portalGraphEntry->cellId = ((BSPortalGraph*)g_pMainShadowSceneNode->portalGraph)->cellID;
                 }
-                float scale = camera->unk160;
+                float scale = camera->scale;
                 float pos[3];
                 pos[0] = scale * camera->unk7C + camera->unkA0;
                 pos[1] = scale * camera->unk88 + camera->unkA4;

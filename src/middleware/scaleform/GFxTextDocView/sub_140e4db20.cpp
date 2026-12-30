@@ -24,9 +24,9 @@ namespace {
 // Struct_140e4db20_row: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e4db20_row {
     unsigned char _pad_0[0xB];
-    unsigned char unk0B;  // 0B
+    unsigned char rowKind;  // 0B  src: GUESS (low)
     unsigned char _pad_C[0xA];
-    unsigned short unk16;  // 16
+    unsigned short rowBase;  // 16  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e4db20_row) == 0x18, "Struct_140e4db20_row layout");
 }
@@ -75,7 +75,7 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
         if ((void*)self->pEditorKit == nullptr || (((Struct_140e4db20_unk180*)(void*)self->pEditorKit)->unk88 & 1) != 0) {
             unsigned rowKind;  // src: GUESS (low) negative-tag rows store a byte here
             if (*(int*)row < 0)
-                rowKind = row->unk0B;
+                rowKind = row->rowKind;
             else
                 rowKind = ((int*)row)[8];  // src: GUESS (low)
             if (rowKind == 0) {
@@ -90,7 +90,7 @@ extern "C" int sub_140e4db20(GFxTextDocView* self /* src: GUESS (medium) */) {
                 row = (Struct_140e4db20_row*)((int**)rows)[rowIndex];
                 unsigned rowBase;  // src: GUESS (low) row top used for the visibility test
                 if (*(int*)row < 0)
-                    rowBase = row->unk16;
+                    rowBase = row->rowBase;
                 else
                     rowBase = ((int*)row)[6];  // src: GUESS (low)
                 for (;;) {

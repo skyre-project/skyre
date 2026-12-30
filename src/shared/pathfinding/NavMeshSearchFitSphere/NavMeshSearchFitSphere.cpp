@@ -47,7 +47,7 @@ namespace {
 // Struct_1404eb2d0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404eb2d0_record {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404eb2d0_record) == 0x30, "Struct_1404eb2d0_record layout");
 }
@@ -369,7 +369,7 @@ unsigned int NavMeshSearchFitSphere::IsGoalNode(char* apNode /* name src: FO4_PD
                 goto done;
         } else {
             Struct_1404eb2d0_record* record = (Struct_1404eb2d0_record*)hit->data;  // src: GUESS (medium)
-            char* table = (char*)record->unk28;  // src: GUESS (medium)
+            char* table = (char*)record->table;  // src: GUESS (medium)
             unsigned short index = hit->capacity;  // src: GUESS (medium)
             unsigned int flags = ((Struct_1404eb2d0_table_el*)table)[(size_t)index].unk0C;  // src: GUESS (low)
             // bit 9 of the table entry rejects the hit; otherwise CheckSphere decides

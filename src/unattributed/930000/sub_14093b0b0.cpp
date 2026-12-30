@@ -30,7 +30,7 @@ namespace {
 // Struct_14093b0b0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14093b0b0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* entryObj;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14093b0b0_entry) == 0x18, "Struct_14093b0b0_entry layout");
@@ -44,7 +44,7 @@ namespace {
 struct Struct_14093b0b0_entryObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int arrayCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14093b0b0_entryObj) == 0x18, "Struct_14093b0b0_entryObj layout");
@@ -56,7 +56,7 @@ struct Struct_14093b0b0_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14093b0b0_self) == 0x28, "Struct_14093b0b0_self layout");
 }
@@ -77,7 +77,7 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
     Struct_14093b0b0_entry* entry = 0;  // src: GUESS (medium) -- current table entry
     unsigned outRef = 0;  // src: GUESS (low) -- out slot for sub_1403e2be0
     char* entryEnd = 0;  // src: GUESS (medium) -- one past the last entry
-    char* entries = (char*)self->unk20;  // src: GUESS (low)
+    char* entries = (char*)self->entries;  // src: GUESS (low)
     char* endEntry;  // src: GUESS (low) -- one past the last entry, used as loop end
     if (entries) {
         char found = 0;  // src: GUESS (low)
@@ -97,12 +97,12 @@ extern "C" int sub_14093b0b0(Struct_14093b0b0_self* self /* src: GUESS (medium) 
     }
     if ((char*)entry == endEntry) return 1;
     do {
-        Struct_14093b0b0_entryObj* entryObj = (Struct_14093b0b0_entryObj*)entry->unk08;  // src: GUESS (low)
-        char** cursor = entryObj->unk10 ? (char**)entryObj->unk00 : 0;  // src: GUESS (medium) -- walks the handle array
+        Struct_14093b0b0_entryObj* entryObj = (Struct_14093b0b0_entryObj*)entry->entryObj;  // src: GUESS (low)
+        char** cursor = entryObj->arrayCount ? (char**)entryObj->unk00 : 0;  // src: GUESS (medium) -- walks the handle array
         while (1) {
             bool needsVisit = false;  // src: GUESS (medium)
             if (bShowQuestMarkers_GamePlay[0] && ctx->unk14BC < 0x10u) {
-                unsigned long long arrayCount = entryObj->unk10;  // src: GUESS (low)
+                unsigned long long arrayCount = entryObj->arrayCount;  // src: GUESS (low)
                 bits |= 1u;
                 char** arrayEnd = (unsigned)arrayCount ? (char**)entryObj->unk00 + arrayCount : 0;  // src: GUESS (low)
                 if (cursor != arrayEnd) needsVisit = true;

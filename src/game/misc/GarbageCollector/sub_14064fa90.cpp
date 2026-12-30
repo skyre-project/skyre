@@ -20,7 +20,7 @@ namespace {
 struct Struct_14064fa90_holder {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14064fa90_holder) == 0x18, "Struct_14064fa90_holder layout");
@@ -59,7 +59,7 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
     BSNavmesh* subobj = (BSNavmesh*)&owner->triangles;  // src: GUESS (medium)
     unsigned released = subobj->QNavmeshID();  // src: GUESS (medium)
     if (released == 0) {
-        int count = holder->unk10;  // src: GUESS (medium)
+        int count = holder->count;  // src: GUESS (medium)
         unsigned e = count - 1;  // src: GUESS (low)
         int n = e < 1u ? (int)e : 1;  // src: GUESS (low)
         BSNavmesh* heldRef = (BSNavmesh*)*(char**)(holder->unk00);  // src: GUESS (medium)
@@ -68,9 +68,9 @@ extern "C" long long sub_14064fa90(Struct_14064fa90_self* self /* src: GUESS (me
             if (_InterlockedExchangeAdd((volatile long*)&heldRef->triangles.capacity, -1) == 1)
                 ((PolymorphicObject*)heldRef)->DeletingDtor(1);
         }
-        int cnt = holder->unk10;  // src: GUESS (medium)
-        BSTArrayBase_MoveItems(&holder->unk10, holder->unk00, 0, cnt - n, n, 8);
-        --holder->unk10;
+        int cnt = holder->count;  // src: GUESS (medium)
+        BSTArrayBase_MoveItems(&holder->count, holder->unk00, 0, cnt - n, n, 8);
+        --holder->count;
         return 1;
     }
     if (self->unkE0 != 0) {

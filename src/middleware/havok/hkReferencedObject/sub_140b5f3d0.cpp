@@ -60,10 +60,10 @@ struct Struct_140b5f3d0_ent {
     unsigned char _pad_0[0xFC];
     unsigned short unkFC;  // FC
     unsigned char _pad_FE[0x2];
-    void* unk100;                       // 100
-    unsigned short unk108;              // 108
+    void* cPtr;                       // 100  src: GUESS (low)
+    unsigned short numConstraints;              // 108  src: GUESS (low)
     unsigned char _pad_10A[0x26];
-    char* unk130;  // 130
+    char* targetIsl;  // 130  src: GUESS (low)
     unsigned char _pad_138[0x2A];
     unsigned short unk162;              // 162
     unsigned short unk164;              // 164
@@ -120,7 +120,7 @@ struct Struct_140b5f3d0_trk {
     unsigned char unk02;  // 02
     unsigned char _pad_3[0x5];
     char* unk08;                        // 08
-    int unk10;                          // 10
+    int numSectors;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140b5f3d0_trk) == 0x18, "Struct_140b5f3d0_trk layout");
@@ -132,8 +132,8 @@ struct Struct_140b5f3d0_curEntry {
     unsigned char _pad_0[0x3];
     unsigned char unk03;  // 03
     unsigned char _pad_4[0x14];
-    char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* bodyA;                        // 18  src: GUESS (low)
+    char* bodyB;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5f3d0_curEntry) == 0x28, "Struct_140b5f3d0_curEntry layout");
 }
@@ -161,7 +161,7 @@ namespace {
 // Struct_140b5f3d0_act: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5f3d0_act {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* targetIsl;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5f3d0_act) == 0x20, "Struct_140b5f3d0_act layout");
 }
@@ -170,9 +170,9 @@ namespace {
 // Struct_140b5f3d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5f3d0_a2 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* fixedIsl;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xEC];
-    int unk124;  // 124
+    int maxW;  // 124  src: GUESS (low)
     unsigned char _pad_128[0x2D];
     unsigned char unk155;  // 155
     unsigned char _pad_156[0x28F];
@@ -196,7 +196,7 @@ namespace {
 // Struct_140b5f3d0_master: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5f3d0_master {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* mSub;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b5f3d0_master) == 0x68, "Struct_140b5f3d0_master layout");
 }
@@ -433,7 +433,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         v67 = v68;
                     if (v67 <= 5)
                         ((int*)lbActive.ptr)[cIdx] = 1;
-                    int w = ent->unk108;
+                    int w = ent->numConstraints;
                     if (w < 1)
                         w = 1;
                     weights[cIdx] += w;
@@ -443,7 +443,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)((char**)(*(char**)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk00))))[(size_t)i];
                     int cIdx = (*(int**)graph[0])[i];
                     ((int*)lbActive.ptr)[cIdx] = 1;
-                    int w = ent->unk108;
+                    int w = ent->numConstraints;
                     if (w < 1)
                         w = 1;
                     weights[cIdx] += w;
@@ -463,7 +463,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     pAct[i] = curId;
                     if (w >= 0) {
                         for (intptr_t j = i + 1; j < nComps; ++j) {
-                            int maxW = world->unk124;
+                            int maxW = world->maxW;
                             if (w + 10 >= maxW)
                                 break;
                             if (weights[j] >= 0 && w + weights[j] < maxW) {
@@ -481,7 +481,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
             lifoFree((char*)weights, sz);
         }
     } else {
-        if (world->unk124 == 0) {
+        if (world->maxW == 0) {
             hkString_memSet((char*)compFlags, nullptr, (char*)(uintptr_t)(unsigned int)(compSizes.size + 1));
         } else {
             intptr_t nComps = compSizes.size;
@@ -512,7 +512,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         v67 = v68;
                     if (v67 <= 5)
                         ((int*)lbActive.ptr)[cIdx] = 1;
-                    int w = ent->unk108;
+                    int w = ent->numConstraints;
                     if (w < 1)
                         w = 1;
                     weights[cIdx] += w;
@@ -522,7 +522,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)((char**)(*(char**)((char*)a1 + offsetof(hkpSimulationIsland, entities.unk00))))[(size_t)i];
                     int cIdx = (*(int**)graph[0])[i];
                     ((int*)lbActive.ptr)[cIdx] = 1;
-                    int w = ent->unk108;
+                    int w = ent->numConstraints;
                     if (w < 1)
                         w = 1;
                     weights[cIdx] += w;
@@ -542,7 +542,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     pAct[i] = curId;
                     if (w >= 0) {
                         for (intptr_t j = i + 1; j < nComps; ++j) {
-                            int maxW = world->unk124;
+                            int maxW = world->maxW;
                             if (w + 10 >= maxW)
                                 break;
                             if (weights[j] >= 0 && w + weights[j] < maxW) {
@@ -621,13 +621,13 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
             for (intptr_t i = 0; i < oldEntLen; ++i) {
                 Struct_140b5f3d0_ent* ent = (Struct_140b5f3d0_ent*)oldEntArray[i];
                 Struct_140b5f3d0_targetIsl* targetIsl = (Struct_140b5f3d0_targetIsl*)islands[((int*)lb0.ptr)[i]];
-                ent->unk130 = (char*)targetIsl;
+                ent->targetIsl = (char*)targetIsl;
                 ent->unkFC = targetIsl->unk68;
                 ((char**)targetIsl->unk60)[(*(int*)&targetIsl->unk68)++] = (char*)ent;
 
                 if ((char*)a1 != (char*)targetIsl) {
-                    uint16_t numConstraints = ent->unk108;
-                    uint16_t* cPtr = (uint16_t*)ent->unk100;
+                    uint16_t numConstraints = ent->numConstraints;
+                    uint16_t* cPtr = (uint16_t*)ent->cPtr;
                     for (int c = 0; c < (int)numConstraints; ++c, cPtr += 0x20) {
                         uint16_t v165 = cPtr[0x12];
                         uint16_t v166 = cPtr[0x13];
@@ -635,11 +635,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         --a1->numConstraints;
                         Struct_140b5f3d0_master* master = (Struct_140b5f3d0_master*)*(char**)cPtr;
                         int v171 = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, constraintInfo.maxSizeOfSchema));
-                        if (master->unk60 != nullptr) {
+                        if (master->mSub != nullptr) {
                             *(int*)((char*)a1 + offsetof(hkpSimulationIsland, constraintInfo.sizeOfSchemas)) -= v165;
                             *(int*)((char*)a1 + offsetof(hkpSimulationIsland, constraintInfo.numSolverResults)) -= v166;
                             *(int*)((char*)a1 + offsetof(hkpSimulationIsland, constraintInfo.numSolverElemTemps)) -= v168;
-                            uint16_t* mSub = (uint16_t*)master->unk60;
+                            uint16_t* mSub = (uint16_t*)master->mSub;
                             mSub[0x13] -= v166;
                             mSub[0x14] -= v168;
                             mSub[0x12] -= v165;
@@ -671,7 +671,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
             }
 
             char** actions = *(char***)((char*)a1 + offsetof(hkpSimulationIsland, actions.data));
-            char* fixedIsl = world->unk30;
+            char* fixedIsl = world->fixedIsl;
             intptr_t numActions = *(int*)((char*)a1 + offsetof(hkpSimulationIsland, actions.size));
             *(int*)((char*)a1 + offsetof(hkpSimulationIsland, actions.size)) = 0;
             for (intptr_t i = 0; i < numActions; ++i) {
@@ -696,7 +696,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     }
                     actEnts.data = nullptr;
                     actEnts.capAndFlags = 0x80000000;
-                    act->unk18 = targetIsl;
+                    act->targetIsl = targetIsl;
                     ArrData* tActArr = (ArrData*)(targetIsl + 0x48);
                     if (tActArr->size == (tActArr->capAndFlags & 0x3FFFFFFF)) {
                         hkArrayUtil_reserveMore(&hkContainerHeapAllocator_s_alloc, tActArr, 8);
@@ -714,14 +714,14 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
             if (8 * (origEntCount - (int)firstCompSize) < origEntCount) {
                 for (intptr_t t = 0; t < 2; ++t) {
                     Struct_140b5f3d0_trk* trk = (Struct_140b5f3d0_trk*)tracks[t];
-                    for (int s = 0; s < trk->unk10; ++s) {
+                    for (int s = 0; s < trk->numSectors; ++s) {
                         uintptr_t secStart = ((uintptr_t*)trk->unk08)[(size_t)s];
                         Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart;
                         while ((uintptr_t)curEntry < secStart + (int)sub_140b621e0(trk, s)) {
-                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->unk18;
+                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
                             char* isl = ((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->unk20))->unk130;
                             if (((Struct_140b5f3d0_isl*)isl)->unk2C == 0xFFFF) {
-                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->unk20;
+                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
                                 isl = ((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->unk20))->unk130;
                             }
                             if (isl == (char*)a1) {
@@ -731,7 +731,7 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                                 char* dstTrk = (t == 0) ? ((char*)&((Struct_140b5f3d0_isl_2*)isl)->unk98[0]) : ((char*)&((Struct_140b5f3d0_isl_2*)isl)->unk78[0]);
                                 hkAgentNnMachine_CopyAndRelinkAgentEntry(dstTrk, (char*)curEntry);
                                 hkAgentNnMachine_InternalDeallocateEntry(trk, (uintptr_t)curEntry);
-                                if (s >= trk->unk10)
+                                if (s >= trk->numSectors)
                                     break;
                                 secStart = ((uintptr_t*)trk->unk08)[(size_t)s];
                                 curEntry = (Struct_140b5f3d0_curEntry*)(secStart + offset);
@@ -749,11 +749,11 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                     tempTrk.capAndFlags = 0x80000001;
                     tempTrk.val0 = 0x3C0;
 
-                    int numSectors = trk->unk10;
+                    int numSectors = trk->numSectors;
                     if (numSectors == 1) {
                         tempTrk.storage[0] = *(uint64_t*)trk->unk08;
                         tempTrk.size = 1;
-                        trk->unk10 = 0;
+                        trk->numSectors = 0;
                     } else if (numSectors > 1) {
                         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, (ArrData*)&tempTrk.data, 2, 8);
                         sub_140b62200((char*)&tempTrk.data, (char*)&trk->unk08);
@@ -769,10 +769,10 @@ extern "C" void sub_140b5f3d0(hkpSimulationIsland* a1, Struct_140b5f3d0_a2* worl
                         int bytesInSec = (s == totalSectors) ? (int)tempTrk.val0 : 0x3C0;
                         uintptr_t secEnd = secStart + bytesInSec;
                         for (Struct_140b5f3d0_curEntry* curEntry = (Struct_140b5f3d0_curEntry*)secStart; (uintptr_t)curEntry < secEnd;) {
-                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->unk18;
+                            Struct_140b5f3d0_bodyA* bodyA = (Struct_140b5f3d0_bodyA*)curEntry->bodyA;
                             Struct_140b5f3d0_isl* isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyA_b*)((char*)bodyA + bodyA->unk20))->unk130;
                             if (isl->unk2C == 0xFFFF) {
-                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->unk20;
+                                Struct_140b5f3d0_bodyA* bodyB = (Struct_140b5f3d0_bodyA*)curEntry->bodyB;
                                 isl = (Struct_140b5f3d0_isl*)((Struct_140b5f3d0_bodyB*)((char*)bodyB + bodyB->unk20))->unk130;
                             }
                             char* dstTrk = (t == 0) ? ((char*)((Struct_140b5f3d0_isl_2*)isl)->unk98) : ((char*)((Struct_140b5f3d0_isl_2*)isl)->unk78);

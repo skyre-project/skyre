@@ -43,7 +43,7 @@ namespace {
 // Struct_140405d70_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140405d70_entry {
     unsigned char _pad_0[0x8];
-    Struct_140405d70_entry* unk08;  // 08
+    Struct_140405d70_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140405d70_entry) == 0x10, "Struct_140405d70_entry layout");
 }
@@ -52,7 +52,7 @@ namespace {
 // Struct_1410547e0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410547e0_entry {
     unsigned char _pad_0[0x8];
-    Struct_1410547e0_entry* unk08;  // 08
+    Struct_1410547e0_entry* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410547e0_entry) == 0x10, "Struct_1410547e0_entry layout");
 }
@@ -63,7 +63,7 @@ struct Struct_140405d70_children {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140405d70_children) == 0x128, "Struct_140405d70_children layout");
@@ -250,7 +250,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
                 found = true;
                 break;
             }
-            entry = entry->unk08;
+            entry = entry->next;
         }
         if (found)
             match = list;
@@ -260,7 +260,7 @@ unsigned long long NiAVObject::FindCollisionObjectRecursive(void** outNode /* sr
 
     Struct_140405d70_children* children = (Struct_140405d70_children*)(long long)this->AsNode();  // src: GUESS (medium)
     if (children != 0) {
-        unsigned short childCount = children->unk122;  // src: GUESS (medium)
+        unsigned short childCount = children->childCount;  // src: GUESS (medium)
         unsigned long long ret = count;  // src: GUESS (medium)
         if (childCount != 0) {
             unsigned int idx = 0;  // src: GUESS (medium)
@@ -302,7 +302,7 @@ unsigned long long NiAVObject::SetCollisionFilterInfoRecursive(unsigned int* tag
                 found = true;
                 break;
             }
-            entry = entry->unk08;
+            entry = entry->next;
         }
         long long* match = found ? list : 0;  // src: GUESS (medium)
         if (match != 0) {

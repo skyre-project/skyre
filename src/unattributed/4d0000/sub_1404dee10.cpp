@@ -9,7 +9,7 @@ struct Struct_1404dee10_elems {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404dee10_elems) == 0x18, "Struct_1404dee10_elems layout");
@@ -29,7 +29,7 @@ struct AllocFn {
 extern "C" unsigned sub_1404dee10(s64* array /* src: GUESS (medium) */, __int64 item /* src: GUESS (medium) */) {
     Struct_1404dee10_elems* elems = (Struct_1404dee10_elems*)(*array);  // src: GUESS (medium) // header block; data pointer at +0x0
     unsigned idx = 0xFFFFFFFF;  // src: GUESS (high)
-    unsigned count = elems->unk10;  // src: GUESS (medium) // size at +0x10
+    unsigned count = elems->count;  // src: GUESS (medium) // size at +0x10
     unsigned i = 0;  // src: GUESS (high)
     if (count) {
         do {
@@ -45,7 +45,7 @@ extern "C" unsigned sub_1404dee10(s64* array /* src: GUESS (medium) */, __int64 
         f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         f.self = (char*)elems;
         // capacity at +0x8 is passed to the allocator; new slot index returned
-        idx = BSTArrayBase_AddUninitialized(&elems->unk10, &f, elems->unk08, 8);
+        idx = BSTArrayBase_AddUninitialized(&elems->count, &f, elems->unk08, 8);
         (((long long*)elems->unk00))[idx] = item;
     } catch (...) {
         throw;

@@ -10,7 +10,7 @@ namespace {
 // Struct_140cf6b80_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cf6b80_blk {
     unsigned char _pad_0[0x400];
-    long long unk400;  // 400
+    long long pReserved;  // 400  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cf6b80_blk) == 0x408, "Struct_140cf6b80_blk layout");
 }
@@ -19,7 +19,7 @@ extern "C" void GArrayDataBase_GASPagedStack_Page_GAllocatorLH_GArrayDefaultPoli
 extern "C" void sub_140cf6b80(GASPagedStack_GASValue_32* p) {
     Struct_140cf6b80_blk* blk = (Struct_140cf6b80_blk*)p->pReserved;
     if (blk != 0) {
-        p->pReserved = blk->unk400;
+        p->pReserved = blk->pReserved;
     } else {
         typedef long long (*Fn)(void*, void*, unsigned, int);
         blk = (Struct_140cf6b80_blk*)(*(Fn*)((char*)*GMemory_pGlobalHeap + 0x70))(GMemory_pGlobalHeap, p, 0x408, 0);
@@ -41,7 +41,7 @@ extern "C" void sub_140cf6b80(GASPagedStack_GASValue_32* p) {
         p->Pages_Size = n;
         ((long long*)p->Pages_Data)[n - 1] = (long long)blk;
         p->pPrevPageTop = (long long)p->pPageEnd - 0x20;
-        p->pPageEnd = (long long)&blk->unk400;
+        p->pPageEnd = (long long)&blk->pReserved;
         p->pPageStart = (long long)blk;
         p->pCurrent = (long long)blk;
         return;

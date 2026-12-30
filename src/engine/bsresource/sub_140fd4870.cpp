@@ -44,10 +44,10 @@ namespace {
 // Struct_140fd4870_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fd4870_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;                 // 0C
-    unsigned long long unk10;           // 10
+    unsigned int stateWord;                 // 0C  src: GUESS (low)
+    unsigned long long pendingNode;           // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
+    void* resolver;                        // 20  src: GUESS (medium)
     unsigned char unk28[0x1];           // 28 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_140fd4870_entry) == 0x30, "Struct_140fd4870_entry layout");
@@ -82,7 +82,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
                                   s64* mostRecent /* src: GUESS (medium) */,
                                   long long outCtx /* src: GUESS (low) */) {
     Scope guard;
-    unsigned stateWord = entry->unk0C;  // src: GUESS (low)
+    unsigned stateWord = entry->stateWord;  // src: GUESS (low)
     unsigned failed = 0;  // src: GUESS (low)
     BSResource__Stream* resolver = 0;  // src: GUESS (low)
     unsigned spinCount = 0;  // src: GUESS (low)
@@ -106,11 +106,11 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
                     ++spinCount;
                     Sleep(0);
                 }
-                stateWord = entry->unk0C;
+                stateWord = entry->stateWord;
             }
         }
         {
-            void* oldResolver = entry->unk20;  // src: GUESS (low)
+            void* oldResolver = entry->resolver;  // src: GUESS (low)
             Struct_140fd4870_newResolver* newResolver = (Struct_140fd4870_newResolver*)resolver;  // src: GUESS (low)
             if (newResolver != oldResolver) {
                 if (newResolver) {
@@ -121,7 +121,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
                         rcCur = _InterlockedCompareExchange(rc, rcCur + 0x1000, rcCur);
                     } while (rcCur != rcPrev);
                 }
-                entry->unk20 = newResolver;
+                entry->resolver = newResolver;
                 if (oldResolver)
                     relRef((BSResource__StreamBase*)oldResolver);
             }
@@ -136,7 +136,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
         lockedWord = (stateWord & 0x7FFFFFFu) | 0xA0000000u;
         {
             unsigned expected = stateWord & 0x7FFFFFFFu;  // src: GUESS (low)
-            unsigned oldWord = _InterlockedCompareExchange((volatile long*)&entry->unk0C, lockedWord, expected);  // src: GUESS (low)
+            unsigned oldWord = _InterlockedCompareExchange((volatile long*)&entry->stateWord, lockedWord, expected);  // src: GUESS (low)
             casDone = (expected == oldWord);
             stateWord = oldWord;
         }
@@ -145,9 +145,9 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
     resolvedOut[0] = 0;
     {
         // Take the pending node and return it to the table's slot pool.
-        unsigned long long pendingNode = entry->unk10;
+        unsigned long long pendingNode = entry->pendingNode;
         if (pendingNode) {
-            entry->unk10 = 0;
+            entry->pendingNode = 0;
             unsigned long long poolBase = (unsigned long long)(&table->nodePool);
             if (pendingNode >= poolBase && pendingNode < poolBase + 0x4000) {
                 BSFixedString_Release((void*)(pendingNode + 8));
@@ -178,7 +178,7 @@ extern "C" unsigned sub_140fd4870(BSResourceLoaderContext* table /* src: GUESS (
         unsigned curBits = lockedWord, prevBits;  // src: GUESS (low)
         do {
             prevBits = curBits;
-            curBits = _InterlockedCompareExchange((volatile long*)&entry->unk0C, newBits | (curBits & 0x7FFFFFFu), curBits);
+            curBits = _InterlockedCompareExchange((volatile long*)&entry->stateWord, newBits | (curBits & 0x7FFFFFFu), curBits);
         } while (curBits != prevBits);
     }
     BSFixedString_Release(resolvedOut);

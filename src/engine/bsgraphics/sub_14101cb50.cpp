@@ -53,7 +53,7 @@ namespace {
 struct Struct_14101cb50_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14101cb50_arr) == 0x18, "Struct_14101cb50_arr layout");
@@ -100,7 +100,7 @@ extern "C" unsigned sub_14101cb50(char* owner /* src: GUESS (medium) */, NiCamer
     Struct_14101cb50_self* self = (Struct_14101cb50_self*)owner;
     char* match = 0;  // src: GUESS (medium) found record, or null on a miss
     Struct_14101cb50_arr* arr = (Struct_14101cb50_arr*)&self->unkB8;
-    unsigned count = arr->unk10;  // src: GUESS (medium) record count
+    unsigned count = arr->count;  // src: GUESS (medium) record count
     if (count) {
         Struct_14101cb50_rec* rec = (Struct_14101cb50_rec*)arr->unk00;  // src: GUESS (medium) first record
         char* recEnd = (char*)((Struct_14101cb50_rec_el*)rec)[count].unk00;  // src: GUESS (medium) one past last record

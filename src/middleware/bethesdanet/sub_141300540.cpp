@@ -19,7 +19,7 @@ struct Struct_141300540_b {
     long long unk1020;                  // 1020
     long long unk1028;                  // 1028
     unsigned char _pad_1030[0x8];
-    long long unk1038;  // 1038
+    long long index;  // 1038  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141300540_b) == 0x1040, "Struct_141300540_b layout");
 }
@@ -33,7 +33,7 @@ extern "C" long long sub_141300540(void* self, void* p) {
     char* r8 = (char*)rc - 4;
     if (rc == b->unk1028)
         r8 = (char*)((Struct_141300540_b_2*)b)->unk103C;
-    long long idx = b->unk1038;
+    long long idx = b->index;
     if (r8[idx * 8])
         bnet_FixedString_Append_00740(self, str_Char2C);
     return bnet_FixedString_Append_00740(self, p);

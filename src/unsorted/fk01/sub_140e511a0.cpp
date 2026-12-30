@@ -10,7 +10,7 @@ namespace {
 struct Struct_140e511a0_p {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x3C];  // +48
-    unsigned int unk84;  // 84
+    unsigned int offX;  // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e511a0_p) == 0x88, "Struct_140e511a0_p layout");
 }
@@ -61,7 +61,7 @@ extern "C" bool sub_140e511a0(BSTask* taskHost /* src: GUESS (medium) */, uint64
     bool res = sub_140e50e80(taskHost, keyId, rectOut, offsetXOut, offsetYOut, isFinal, flagsOut);
     if (res) {
         Struct_140e511a0_p* p = (Struct_140e511a0_p*)*(uintptr_t*)&taskHost->unk10;
-        uint32_t offX = p->unk84;
+        uint32_t offX = p->offX;
         uint32_t offY = GFxTextLineBuffer_GetVScrollOffsetInTwips((const Container*)&p->unk48[0]);
 
         RectF* r = (RectF*)rectOut;

@@ -5,7 +5,7 @@
 namespace {
 // Struct_141301920_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141301920_a1 {
-    int unk00;                          // 00
+    int language;                          // 00  src: GUESS (low)
     unsigned char unk04[0x4];           // 04  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141301920_a1) == 0x8, "Struct_141301920_a1 layout");
@@ -18,7 +18,7 @@ extern "C" void* sub_141301920(Struct_141301920_a1* self /* src: GUESS (medium) 
         *(char*)&self->unk04 = 0;
     } else {
         *(char*)&self->unk04 = 1;
-        self->unk00 = language;
+        self->language = language;
     }
     return self;
 }

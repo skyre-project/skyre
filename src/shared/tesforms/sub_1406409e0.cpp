@@ -40,7 +40,7 @@ namespace {
 // Struct_1406409e0_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406409e0_container {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int count;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     int unk14;  // 14
     unsigned char _pad_18[0x10];
@@ -63,7 +63,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
     char found;  // src: GUESS (medium) (set once a live entry is seen)
     if (entries) {
         entry = (Struct_1406409e0_entry*)entries;
-        entriesEnd = (char*)&((Struct_1406409e0_entries_el*)entries)[(size_t)container->unk0C];
+        entriesEnd = (char*)&((Struct_1406409e0_entries_el*)entries)[(size_t)container->count];
         found = 0;
         do {
             // find the first entry whose +0x18 slot (object pointer) is set
@@ -74,7 +74,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
             else
                 ++entry;
         } while (!found);
-        end = (char*)&((Struct_1406409e0_entries_el*)entries)[(size_t)container->unk0C];
+        end = (char*)&((Struct_1406409e0_entries_el*)entries)[(size_t)container->count];
     } else {
         end = 0;
     }
@@ -89,7 +89,7 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
     }
     Struct_1406409e0_arrayBase* arrayBase = (Struct_1406409e0_arrayBase*)container->unk28;  // src: GUESS (medium) (array to free)
     if (arrayBase) {
-        int count = container->unk0C;  // src: GUESS (medium) (entry count)
+        int count = container->count;  // src: GUESS (medium) (entry count)
         if (count) {
             do {
                 --count;
@@ -106,6 +106,6 @@ extern "C" void sub_1406409e0(Opaque_1406409e0_owner* owner /* src: GUESS (low) 
         MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);  // free the array
         container->unk28 = 0;
     }
-    *(unsigned long long*)&container->unk0C = 0;
+    *(unsigned long long*)&container->count = 0;
     container->unk14 = 0;
 }

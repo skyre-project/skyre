@@ -19,18 +19,18 @@ struct Struct_1413914d0_self {
     unsigned char _pad_8[0x10];
     char* unk18;  // 18
     unsigned char _pad_20[0x28];
-    char* unk48;                        // 48
+    char* firstBuffer;                        // 48  src: GUESS (low)
     char* unk50;                        // 50
     char* unk58;                        // 58
     unsigned char _pad_60[0x30];
-    char* unk90;                        // 90
+    char* secondBuffer;                        // 90  src: GUESS (low)
     char* unk98;                        // 98
     char* unkA0;                        // A0
     unsigned char _pad_A8[0x40];
     unsigned char unkE8;  // E8
     unsigned char _pad_E9[0x7];
     unsigned char unkF0[0x228];         // F0  src: SHAPE (embedded object: address only)
-    char* unk318;                       // 318
+    char* weakBlock;                       // 318  src: GUESS (low)
     unsigned char _pad_320[0x8];
     char* unk328;                       // 328
     unsigned char unk330[0x8];          // 330  src: SHAPE (embedded object: address only)
@@ -55,25 +55,25 @@ extern "C" void** sub_1413914d0(Struct_1413914d0_self* self) {
     if (cb)
         cb(self->unk328);
     self->unk328 = nullptr;
-    Struct_1413914d0_v3* weakBlock = (Struct_1413914d0_v3*)self->unk318;
+    Struct_1413914d0_v3* weakBlock = (Struct_1413914d0_v3*)self->weakBlock;
     if (weakBlock && _InterlockedExchangeAdd((volatile long*)&weakBlock->unk0C, -1) == 1)
         (*(void (**)(char*))(*(char**)weakBlock + 8))((char*)weakBlock);
     bnet_Buffer_Close_90b30((char*)&self->unkF0);
     if (self->unkE8)
         self->unkE8 = 0;
-    char* secondBuffer = self->unk90;
+    char* secondBuffer = self->secondBuffer;
     if (secondBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)(secondBuffer);
-        self->unk90 = nullptr;
+        self->secondBuffer = nullptr;
         self->unk98 = nullptr;
         self->unkA0 = nullptr;
     }
-    char* firstBuffer = self->unk48;
+    char* firstBuffer = self->firstBuffer;
     if (firstBuffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(char*))g_bnet_ModDetails_dtor_ptr)(firstBuffer);
-        self->unk48 = nullptr;
+        self->firstBuffer = nullptr;
         self->unk50 = nullptr;
         self->unk58 = nullptr;
     }

@@ -15,7 +15,7 @@ namespace {
 struct Struct_140c592f0_base {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* entryCls;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -130,7 +130,7 @@ extern "C" void sub_140c592f0(hkPackfileWriter* self, unsigned long long object,
                     long long stepOffset = 0;
                     do {
                         Struct_140c592f0_base* base = (Struct_140c592f0_base*)(col.entries + offset);
-                        char* entryCls = (char*)base->unk10;
+                        char* entryCls = (char*)base->entryCls;
                         unsigned long long unk08 = base->unk08;
                         char* v40_ptr = entryCls;
                         if (entryCls && unk08) {

@@ -37,7 +37,7 @@ struct Struct_140bf07e0_data {
     unsigned char unk70[0x52];          // 70  src: SHAPE (embedded object: address only)
     unsigned char unkC2;                // C2
     unsigned char _pad_C3[0x9];
-    float unkCC;  // CC
+    float angle;  // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bf07e0_data) == 0xD0, "Struct_140bf07e0_data layout");
 }
@@ -111,7 +111,7 @@ extern "C" void sub_140bf07e0(Struct_140ac6fb0* self, __m128* pose) {
             axis = *(const __m128*)kVec4_1_0_0_0;
             q = q2;
             hkQuaternion_ComputeRelativeRotationAngle(&q, &axis, &rest, &angle);
-            data->unkCC = angle;
+            data->angle = angle;
         } else if (type == 7) {
             char tmp[8];  // rsp+0xd0 (home slot)
             if (*sub_140b65860(data, tmp) != 0) {

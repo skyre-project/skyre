@@ -11,7 +11,7 @@ namespace {
 struct Struct_140d50b60_a1 {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     void* unk20;                        // 20
@@ -27,7 +27,7 @@ extern "C" void sub_140d50b60(Struct_140d50b60_a1* self) {
     if ((self->unk00 & 1) != 0) {
         uint64_t unk10 = self->unk10;
         if (unk10) {
-            void** item = (void**)(&((unsigned long long*)self->unk08)[unk10 - 1]);
+            void** item = (void**)(&((unsigned long long*)self->buffer)[unk10 - 1]);
             do {
                 if (*item)
                     GRefCountNTSImpl_Release(*item);
@@ -35,15 +35,15 @@ extern "C" void sub_140d50b60(Struct_140d50b60_a1* self) {
                 --unk10;
             } while (unk10);
             if ((self->unk18 & ~1ULL) != 0) {
-                void* buf = self->unk08;
+                void* buf = self->buffer;
                 if (buf) {
                     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buf);
-                    *(uint64_t*)&self->unk08 = unk10;
+                    *(uint64_t*)&self->buffer = unk10;
                 }
                 self->unk18 = 0;
             }
         } else if (self->unk18 == 0) {
-            GArrayDataBase_Reserve_50380(&self->unk08, (char*)self->unk20, 0);
+            GArrayDataBase_Reserve_50380(&self->buffer, (char*)self->unk20, 0);
         }
         self->unk10 = 0;
         self->unk00 = 0;

@@ -39,7 +39,7 @@ namespace {
 // Struct_1408b2f60_threadLocals: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b2f60_threadLocals {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b2f60_ctx* unk6A0;  // 6A0
+    Struct_1408b2f60_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b2f60_threadLocals) == 0x6A8, "Struct_1408b2f60_threadLocals layout");
 }
@@ -47,13 +47,13 @@ namespace {
 // Struct_1408b2f60_aiState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b2f60_aiState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int formIdA;                 // 28  src: GUESS (low)
+    unsigned int formIdB;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    long long unkD0;                    // D0
-    long long unkD8;                    // D8
+    long long refA;                    // D0  src: GUESS (low)
+    long long handleB;                    // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b2f60_aiState) == 0xE0, "Struct_1408b2f60_aiState layout");
 }
@@ -107,7 +107,7 @@ long long CombatBehaviorPursueTarget::Enter() {
     SKD_FN(1408b2f60);
     s64* slot /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408b2f60_threadLocals* threadLocals = (Struct_1408b2f60_threadLocals*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    Struct_1408b2f60_ctx* ctx = threadLocals->unk6A0;  // src: GUESS (medium)
+    Struct_1408b2f60_ctx* ctx = threadLocals->context;  // src: GUESS (medium)
     Struct_1408b2f60_aiState* aiState = (Struct_1408b2f60_aiState*)ctx->unk158->unk20;  // src: GUESS (medium)
     long long refA;  // src: GUESS (medium)
     unsigned formIdA;  // src: GUESS (medium)
@@ -120,10 +120,10 @@ long long CombatBehaviorPursueTarget::Enter() {
     long long ret;  // src: GUESS (low)
 
     if (aiState->unkC8) {
-        refA = aiState->unkD0;
+        refA = aiState->refA;
         formIdA = 0;
     } else {
-        formIdA = aiState->unk28;
+        formIdA = aiState->formIdA;
         refA = 0;
     }
     keyA = formIdA;
@@ -132,17 +132,17 @@ long long CombatBehaviorPursueTarget::Enter() {
     if (formIdA) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&keyA, &tempRefA[0]);
         refA = tempRefA[0];
-        ctx = threadLocals->unk6A0;
+        ctx = threadLocals->context;
     }
     tempRefA[1] = refA;
     Struct_1408b2f60_aiState* aiStateB = (Struct_1408b2f60_aiState*)ctx->unk158->unk20;  // src: GUESS (medium)
     long long handleB;  // src: GUESS (medium)
     unsigned formIdB;  // src: GUESS (medium)
     if (aiStateB->unkC8) {
-        handleB = aiStateB->unkD8;
+        handleB = aiStateB->handleB;
         formIdB = 0;
     } else {
-        formIdB = aiStateB->unk2C;
+        formIdB = aiStateB->formIdB;
         handleB = 0;
     }
     keyB = formIdB;

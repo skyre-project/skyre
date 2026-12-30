@@ -7,7 +7,7 @@ namespace {
 // Struct_1410b0540_object: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410b0540_object {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short objectKey;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410b0540_object) == 0x10, "Struct_1410b0540_object layout");
@@ -17,7 +17,7 @@ extern "C" DWORD DAT_14325a844;
 
 extern "C" __int64 sub_1410b0540(Struct_1410b0540_object* object /* src: GUESS (low) */, unsigned int fallbackKey /* src: GUESS (low) */) {
     try {
-        unsigned short objectKey = object->unk08;  // src: GUESS (medium) u16 at +8 of the object
+        unsigned short objectKey = object->objectKey;  // src: GUESS (medium) u16 at +8 of the object
         char* dispatcher = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low) TLS slot object
         unsigned int key = fallbackKey;  // src: GUESS (low)
         if (objectKey != 0xFFFF)  // 0xFFFF means "no per-object key"

@@ -27,7 +27,7 @@ namespace {
 // Struct_1402a3140_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a3140_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402a3140_prev) == 0x18, "Struct_1402a3140_prev layout");
 }
@@ -74,7 +74,7 @@ extern "C" bool sub_1402a3140(clib::BSTScatterTable* table /* src: GUESS (medium
         if (*nextSlot == sentinel) {
             // matched node is the last in its chain: unlink it from prev
             if (prev)
-                prev->unk10 = sentinel;
+                prev->sentinel = sentinel;
             char* obj = node->unk08;  // src: GUESS (low)
             *nextSlot = 0;
             if (obj) {

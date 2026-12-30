@@ -142,7 +142,7 @@ namespace {
 // Struct_141557090_entry1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141557090_entry1 {
     unsigned char _pad_0[0x48];
-    Struct_141557090_lgt* unk48;  // 48
+    Struct_141557090_lgt* lgt;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141557090_entry1) == 0x50, "Struct_141557090_entry1 layout");
 }
@@ -179,7 +179,7 @@ namespace {
 struct Struct_141557090_skinInst {
     unsigned char _pad_0[0x60];
     void* unk60;                        // 60
-    unsigned int unk68;                 // 68
+    unsigned int boneCount;                 // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_141557090_skinInst) == 0x70, "Struct_141557090_skinInst layout");
@@ -213,7 +213,7 @@ struct Struct_141557090_lgt {
     float unk11C;                       // 11C
     float unk120;                       // 120
     float unk124;                       // 124
-    float unk128;                       // 128
+    float radius;                       // 128  src: GUESS (low)
     unsigned char _pad_12C[0x8];
     float unk134;  // 134
 };
@@ -647,7 +647,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
             if (numPt != 0) {
                 for (uint32_t i = 0; i < numPt; ++i) {
                     Struct_141557090_entry1* entry1 = (Struct_141557090_entry1*)BSRenderPass_QLights(passData)[i + 1];
-                    Struct_141557090_lgt* lgt = entry1->unk48;
+                    Struct_141557090_lgt* lgt = entry1->lgt;
                     Struct_141557090_entry2* entry2 = (Struct_141557090_entry2*)BSRenderPass_QLights(passData)[i + 1];
                     float fade = entry2->unk14 * lgt->unk134;
                     pColR[i] = fade * lgt->unk11C;
@@ -666,7 +666,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
                         lpos.x += eye[0];
                         lpos.y += eye[1];
                         lpos.z += eye[2];
-                        radius = lgt->unk128;
+                        radius = lgt->radius;
                     } else {
                         const float* eye = (g_BSShaderManager_SetRenderMode_int == 0x16 || g_BSShaderManager_SetRenderMode_int == 0x11)
                                                ? (const float*)&g_pMainShadowSceneNode->lightingOffset
@@ -676,7 +676,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
                         lpos.z += eye[2];
                         mapped = lpos;
                         D3DXVec3TransformCoord_a9ca2(&lpos, &mapped, inverseWorld);
-                        radius = lgt->unk128 / shapeGeometry->world.scale;
+                        radius = lgt->radius / shapeGeometry->world.scale;
                     }
                     pBase[radOff + i] = radius;
                     pPosX[i] = lpos.x;
@@ -700,7 +700,7 @@ int64_t BSEffectShader::SetupGeometry(char* a2__p) {
 
         if ((int8_t)*(char*)&this->currentTechniqueID < 0) {
             Struct_141557090_skinInst* skinInst = (Struct_141557090_skinInst*)(((Struct_141557090_v137_2*)shapeGeometry)->unk158);
-            uint32_t boneCount = skinInst->unk68;
+            uint32_t boneCount = skinInst->boneCount;
             char* boneBuf = nullptr;
             long long* lockHandle = sub_1410104f0(BSGraphics_gRenderer, (void*)0x80, (long long*)&boneBuf, 0xB);
             crt_memcpy_s_0c240(boneBuf, 0x10ULL * boneCount, skinInst->unk60, 0x10ULL * boneCount);

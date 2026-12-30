@@ -24,7 +24,7 @@ struct Struct_14120aff0_origin {
     float unk00;                        // 00
     float unk04;                        // 04
     unsigned int unk08;                 // 08
-    float unk0C;                        // 0C
+    float originT;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120aff0_origin) == 0x10, "Struct_14120aff0_origin layout");
 }
@@ -86,7 +86,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
     unsigned char flags[3];  // src: GUESS (medium) walker flag bytes +4..+6
 
     float radius = walker->radius;  // src: GUESS (medium) walker radius
-    float originT = origin->unk0C;  // src: GUESS (medium) origin time
+    float originT = origin->originT;  // src: GUESS (medium) origin time
     ((Struct_14120aff0_d*)loc.d)->unk00 = start->unk00;
     ((Struct_14120aff0_d*)loc.d)->unk08 = start->unk08;
     ((Struct_14120aff0_d*)loc.d)->unk18 = start->unk18;
@@ -120,7 +120,7 @@ bool PathSmootherActorWidthCast::DoubleCheckArcAgainstNavMesh(void* start__p, vo
         if (!(unsigned char)CheckArcAgainstNavMesh_0d640(&walkerRef, &spanA, probe, dir, &spanB))
             return false;
     }
-    float originT2 = origin->unk0C;  // src: GUESS (medium) origin time, reread for leg 2
+    float originT2 = origin->originT;  // src: GUESS (medium) origin time, reread for leg 2
     float reach2 = (dir->unk10 != 0) ? originT2 - radius : originT2 + radius;  // src: GUESS (medium) leg 2 reach
     x = origin->unk00;
     y = origin->unk04;

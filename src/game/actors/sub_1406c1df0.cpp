@@ -15,7 +15,7 @@ struct Struct_1406c1df0_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned long unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -90,11 +90,11 @@ extern "C" void sub_1406c1df0(Struct_1406c1df0_self* self, long long item /* src
     // Remove the item from the second array, shifting the tail down by up to one element.
     unsigned idx = FindIdx((clib::BSTArray<void>*)&self->unk30, item);  // src: GUESS (medium) index of item to remove
     if (idx != 0xFFFFFFFF) {
-        unsigned cnt = self->unk40;  // src: GUESS (medium) element count
+        unsigned cnt = self->count;  // src: GUESS (medium) element count
         unsigned n = cnt - idx - 1;  // src: GUESS (medium) number of trailing elements to move
         if (n > 1)
             n = 1;
-        BSTArrayBase_MoveItems(&self->unk40, self->unk30, idx, cnt - n, n, 8);
-        --*(int*)&self->unk40;
+        BSTArrayBase_MoveItems(&self->count, self->unk30, idx, cnt - n, n, 8);
+        --*(int*)&self->count;
     }
 }

@@ -150,7 +150,7 @@ namespace {
 struct Struct_1414983b0_table {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk10;                 // 10
+    unsigned int flags;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -451,7 +451,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
     SKD_FN(1414983b0);
     Struct_1414983b0_table* table /* src: GUESS (medium) */ = (Struct_1414983b0_table*)table__p;
     TagScope outerTag(0x18);
-    unsigned int initialCapacity /* src: GUESS (medium) */ = table->unk10 >> 3;
+    unsigned int initialCapacity /* src: GUESS (medium) */ = table->flags >> 3;
 
     ScrapArray scrap;
     scrap.allocator = nullptr;
@@ -470,7 +470,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
         reserveFunctor.vtbl = vtbl_1417e1408;
     }
 
-    unsigned int rawFlags = table->unk10;
+    unsigned int rawFlags = table->flags;
     unsigned int total /* src: GUESS (medium) */ = rawFlags >> 3;
     if (total) {
         char* entry /* src: GUESS (medium) */ = (char*)&table->unk20;
@@ -491,7 +491,7 @@ void BSScript__BoundScript::MakeDiff(volatile long** outRef /* src: GUESS (mediu
             entry += 0x20;
             --remaining;
         } while (remaining);
-        rawFlags = table->unk10;
+        rawFlags = table->flags;
     }
 
     int tableType /* src: GUESS (medium) */ = (int)(rawFlags << 29) >> 29;

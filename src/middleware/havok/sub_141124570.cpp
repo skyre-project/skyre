@@ -22,8 +22,8 @@ struct Struct_141124570_pending {
     int unk10;                          // 10  // src: GUESS (confidence: low) (count of moved entities, added on each move)
     unsigned char _pad_14[0x74];
     Struct_141124570_entity** unk88;    // 88  pending entities
-    int unk90;                          // 90  number of pending entities
-    int unk94;                          // 94  capacity; bit 31 set = the array is not owned (hkArray flag)
+    int count;                          // 90  number of pending entities  src: GUESS (low)
+    int capFlags;                          // 94  capacity; bit 31 set = the array is not owned (hkArray flag)  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141124570_pending) == 0x98, "Struct_141124570_pending layout");
 
@@ -49,7 +49,7 @@ struct Struct_141124570_job {
     unsigned short unk10;  // 10  // src: GUESS (confidence: low) (counter, copied from the active islands, stepped up when idle)
     unsigned char _pad_12[0x6];
     Struct_141124570_work* unk18;       // 18  (taken job) work record
-    Struct_141124570_pending* unk20;    // 20  (job) pending entities
+    Struct_141124570_pending* pending;    // 20  (job) pending entities  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned short unk30;  // 30  // src: GUESS (confidence: low) (steps left)
     unsigned char _pad_32[0x6];
@@ -79,9 +79,9 @@ __forceinline void AppendEntity(Struct_141124570_islandList* list, Struct_141124
 extern "C" int sub_141124570(Struct_141124570_job* job /* src: GUESS (high) */,
                              const Struct_141124570_islands* activeIslands /* src: GUESS (high) */,
                              Struct_141124570_job* taken /* src: GUESS (high) */) {
-    Struct_141124570_pending* pending = job->unk20;
-    if (pending && pending->unk90 != 0) {
-        const int count = pending->unk90;
+    Struct_141124570_pending* pending = job->pending;
+    if (pending && pending->count != 0) {
+        const int count = pending->count;
         pending->unk0C += count;
         pending->unk10 += count;
         job->unk10 = activeIslands->unk08;
@@ -92,15 +92,15 @@ extern "C" int sub_141124570(Struct_141124570_job* job /* src: GUESS (high) */,
             AppendEntity(list, pending->unk88[i]);
 
         // Release the pending array: it is freed unless the array is not owned.
-        const int capFlags = pending->unk94;
-        pending->unk90 = 0;
+        const int capFlags = pending->capFlags;
+        pending->count = 0;
         if (capFlags >= 0) {
             void** vtable = *(void***)&hkContainerHeapAllocator_s_alloc;
             ((HeapFreeFn)vtable[4])(&hkContainerHeapAllocator_s_alloc, pending->unk88,
                                     static_cast<unsigned int>(capFlags & 0x3FFFFFFF) << 3);
         }
         pending->unk88 = nullptr;
-        pending->unk94 = 0x80000000u;
+        pending->capFlags = 0x80000000u;
         return 1;
     }
 

@@ -6,7 +6,7 @@ namespace {
 struct Struct_1405690c0_a2 {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0xC];           // 04  src: SHAPE (embedded object: address only)
-    float unk10;                        // 10
+    float radius;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405690c0_a2) == 0x14, "Struct_1405690c0_a2 layout");
 }
@@ -14,6 +14,6 @@ extern "C" float GetSquaredConeDistance(float* cone, float* point);  // 14056602
 
 extern "C" bool sub_1405690c0(float* cone /* src: GUESS (low) */, Struct_1405690c0_a2* sphere /* src: GUESS (low) */) {
     float limit = GetSquaredConeDistance(cone, (float*)&sphere->unk04);  // src: GUESS (low) returned threshold from helper
-    float radius = sphere->unk10;  // src: GUESS (medium) squared-compare operand at +0x10
+    float radius = sphere->radius;  // src: GUESS (medium) squared-compare operand at +0x10
     return radius * radius > limit;
 }

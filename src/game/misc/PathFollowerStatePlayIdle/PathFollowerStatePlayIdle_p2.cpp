@@ -54,7 +54,7 @@ struct Struct_141245800_ctx {
     Struct_141245800_ctx_unk18* unk18;  // 18
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* iface;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141245800_ctx) == 0x38, "Struct_141245800_ctx layout");
 }
@@ -104,7 +104,7 @@ long long PathFollowerStatePlayIdle::Update_141245800(void* ctx__p, void** newId
                 ret = destroyIdle(oldIdle);
         }
     }
-    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)ctx->unk30;  // src: GUESS (medium)
+    IMovementControllerRegisterInterface* iface = (IMovementControllerRegisterInterface*)ctx->iface;  // src: GUESS (medium)
     char* found;  // src: GUESS (low)
     if (iface && (ret = (long long)iface->GetInterface_3(IMovementSelectIdle_TypeString),
                   (found = (char*)ret) != 0)) {

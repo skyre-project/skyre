@@ -10,7 +10,7 @@ namespace {
 // Struct_14066dfa0_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14066dfa0_item {
     unsigned char _pad_0[0x19D];
-    unsigned char unk19D;  // 19D
+    unsigned char level;  // 19D  src: GUESS (low)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_14066dfa0_item) == 0x1A0, "Struct_14066dfa0_item layout");
@@ -45,7 +45,7 @@ BSEventNotifyControl CriticalHitToMiscStatHandler::ProcessEvent(void* ctx__p) {
         if (obj->HasPerkEntries(0x12)) {
             Struct_14066dfa0_item* item = (Struct_14066dfa0_item*)ctx->unk08;  // src: GUESS (low)
             if (item) {
-                unsigned char level = item->unk19D;  // src: GUESS (low)
+                unsigned char level = item->level;  // src: GUESS (low)
                 if (level <= 4u || level == 8)
                     MiscStatManager_Increment(&TESTrackedEvents_strBackstabs, 0);
             }

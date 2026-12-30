@@ -71,7 +71,7 @@ struct Struct_1409b6c80_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b6c80_node* unk10;       // 10
+    Struct_1409b6c80_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b6c80_node) == 0x18, "Struct_1409b6c80_node layout");
 }
@@ -129,7 +129,7 @@ extern "C" char sub_1409b6c80(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         freeCount = map->free;
         candidate = 0;

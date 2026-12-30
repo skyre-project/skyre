@@ -23,8 +23,8 @@ namespace {
 struct Struct_1409b7930_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    Struct_1409b7930_node* unk10;       // 10
+    void* ref;                        // 08  src: GUESS (low)
+    Struct_1409b7930_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b7930_node) == 0x18, "Struct_1409b7930_node layout");
 }
@@ -42,14 +42,14 @@ extern "C" unsigned char sub_1409b7930(clib::BSTScatterTable* map /* src: GUESS 
         unsigned mask = map->capacity - 1;  // src: GUESS (medium)
         unsigned long long idx = (unsigned long long)(unsigned)hash & (unsigned long long)mask;  // src: GUESS (medium)
         Struct_1409b7930_node* node = &((Struct_1409b7930_node*)buckets)[idx];  // src: GUESS (medium)
-        if (node->unk10 != nullptr) {
+        if (node->next != nullptr) {
             while (node->unk00 != *key) {
-                node = node->unk10;
+                node = node->next;
                 // Walked off the end of the chain: key not present.
                 if ((char*)node == (char*)map->sentinel)
                     return 0;
             }
-            volatile signed __int32* newRef = (volatile int*)node->unk08;  // src: GUESS (medium)
+            volatile signed __int32* newRef = (volatile int*)node->ref;  // src: GUESS (medium)
             volatile Struct_1409b7930_oldRef* oldRef = (Struct_1409b7930_oldRef*)*outRef;  // src: GUESS (medium)
             if (newRef != &oldRef->unk00) {
                 if (newRef)

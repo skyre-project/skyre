@@ -27,7 +27,7 @@ struct Struct_1412c0fe0_a1 {
     void* unk38;                        // 38
     int unk40;                          // 40
     unsigned char _pad_44[0x4];
-    unsigned long long unk48;           // 48
+    unsigned long long timestamp;           // 48  src: GUESS (low)
     int unk50;                          // 50
     unsigned char _pad_54[0x4];
     unsigned long long unk58;           // 58
@@ -42,7 +42,7 @@ namespace {
 // Struct_1412c0fe0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c0fe0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c0fe0_a2) == 0x40, "Struct_1412c0fe0_a2 layout");
 }
@@ -62,13 +62,13 @@ extern "C" bool BSString_Set_0d710(BSStr* self, const char* src, unsigned reserv
 }  // namespace
 extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* self /* src: GUESS (low) */, Struct_1412c0fe0_a2* source /* src: GUESS (low) */, int kind /* src: GUESS (low) */, uint64_t timestamp /* src: GUESS (low) */, const char* src /* src: GUESS (medium) */) {
     self->unk38 = nullptr;
-    void* impl = source->unk38;
+    void* impl = source->impl;
     if (impl) {
         self->unk38 = (*(void* (**)(void*, char*))(*(char**)impl))(impl, (char*)self);
     }
 
     self->unk40 = kind;
-    self->unk48 = timestamp;
+    self->timestamp = timestamp;
     self->unk50 = 0;
     self->unk58 = 0xFFFFFFFFFFFFFFFFull;
 
@@ -88,10 +88,10 @@ extern "C" char* sub_1412c0fe0(Struct_1412c0fe0_a1* self /* src: GUESS (low) */,
         BSString_Set_0d710(desc, src, 0);
     }
 
-    void* origImpl = source->unk38;
+    void* origImpl = source->impl;
     if (origImpl) {
         (*(void (**)(void*, bool))(*(char**)origImpl + 0x20))(origImpl, origImpl != (void*)source);
-        source->unk38 = nullptr;
+        source->impl = nullptr;
     }
 
     return (char*)self;

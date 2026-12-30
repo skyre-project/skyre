@@ -5,7 +5,7 @@ namespace {
 // Struct_14017b760_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017b760_child {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017b760_child) == 0x10, "Struct_14017b760_child layout");
 }
@@ -16,18 +16,18 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 
 extern "C" void sub_14017b760(Struct_14017b760_child* list /* src: GUESS (medium) */) throw(...) {
     long long* lastLink = 0;  // src: GUESS (medium) address of the last node's link field
-    Struct_14017b760_child* node = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) head node
+    Struct_14017b760_child* node = (Struct_14017b760_child*)list->next;  // src: GUESS (medium) head node
     if (node) {
         do {
-            lastLink = &node->unk08;
-            node = (Struct_14017b760_child*)node->unk08;
+            lastLink = &node->next;
+            node = (Struct_14017b760_child*)node->next;
             *lastLink = 0;
-            Struct_14017b760_child* child = (Struct_14017b760_child*)list->unk08;  // src: GUESS (medium) current head to tear down
+            Struct_14017b760_child* child = (Struct_14017b760_child*)list->next;  // src: GUESS (medium) current head to tear down
             if (child) {
                 CallNoexcept(sub_14017b760, child);
                 CallNoexcept(operator_delete_sized, child, 16);
             }
-            list->unk08 = (long long)node;
+            list->next = (long long)node;
         } while (node);
         list->unk00 = 0;
     } else {

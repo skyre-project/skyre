@@ -51,7 +51,7 @@ namespace {
 struct Struct_1414a8e70_slot {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a8e70_slot) == 0x18, "Struct_1414a8e70_slot layout");
 }
@@ -97,9 +97,9 @@ extern "C" void sub_1414a8e70(clib::BSTScatterTableBody* table /* src: GUESS (me
             if (arr != 0) {
                 unsigned mask = table->capacity - 1u;  // src: GUESS (medium)
                 Struct_1414a8e70_slot* slot = (Struct_1414a8e70_slot*)&((Struct_Holder_cap_el*)arr)[(unsigned long long)(mask & hash[0])];  // src: GUESS (medium)
-                if (slot->unk10 == 0) {
+                if (slot->sentinel == 0) {
                     *(Ent*)slot = *(Ent*)old_ent;
-                    slot->unk10 = (unsigned long long)table->sentinel;
+                    slot->sentinel = (unsigned long long)table->sentinel;
                     table->free = table->free - 1;
                 } else {
                     Struct_1414a8e70_free_slot* free_slot = 0;  // src: GUESS (medium)
@@ -125,8 +125,8 @@ extern "C" void sub_1414a8e70(clib::BSTScatterTableBody* table /* src: GUESS (me
                         } else {
                             *(Ent*)free_slot = *(Ent*)old_ent;
                         }
-                        free_slot->unk10 = slot->unk10;
-                        slot->unk10 = (unsigned long long)free_slot;
+                        free_slot->unk10 = slot->sentinel;
+                        slot->sentinel = (unsigned long long)free_slot;
                     } else {
                         // walk the chain from the occupant's home to find its predecessor
                         char* walk = (char*)NEXTOF(home);  // src: GUESS (medium)
@@ -142,7 +142,7 @@ extern "C" void sub_1414a8e70(clib::BSTScatterTableBody* table /* src: GUESS (me
                         }
                         NEXTOF(home) = (unsigned long long)free_slot;
                         *(Ent*)slot = *(Ent*)old_ent;
-                        slot->unk10 = (unsigned long long)table->sentinel;
+                        slot->sentinel = (unsigned long long)table->sentinel;
                     }
                 }
             }

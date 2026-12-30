@@ -25,7 +25,7 @@ struct Struct_141307f30_self {
     void* unk30;                        // 30
     unsigned char unk38[0x10];          // 38  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
-    void* unk60;                        // 60
+    void* buffer;                        // 60  src: GUESS (low)
     void* unk68;                        // 68
     void* unk70;                        // 70
     unsigned char _pad_78[0x40];
@@ -71,11 +71,11 @@ extern "C" void* sub_141307f30(Struct_141307f30_self* self) {
     if (fn0)
         fn0(self->unkB8);
     self->unkB8 = nullptr;
-    void* buffer = self->unk60;
+    void* buffer = self->buffer;
     if (buffer) {
         if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
             ((void (*)(void*))g_bnet_ModDetails_dtor_ptr)(buffer);
-        self->unk60 = nullptr;
+        self->buffer = nullptr;
         self->unk68 = nullptr;
         self->unk70 = nullptr;
     }

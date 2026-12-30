@@ -6,7 +6,7 @@ namespace {
 // Struct_140d1d440_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1d440_v5 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int functionRefs;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1d440_v5) == 0x18, "Struct_140d1d440_v5 layout");
@@ -16,7 +16,7 @@ namespace {
 // Struct_140d1d440_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1d440_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int frameRefs;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d1d440_v7) == 0x18, "Struct_140d1d440_v7 layout");
@@ -31,9 +31,9 @@ extern "C" char* sub_140d1d440(GASFunctionRef* self, char flags) {
     if ((unk10 & 2) == 0) {
         Struct_140d1d440_v5* unk00 = (Struct_140d1d440_v5*)(void*)self->Function;
         if (unk00) {
-            int functionRefs = unk00->unk10;
+            int functionRefs = unk00->functionRefs;
             if ((functionRefs & 0x3FFFFFF) != 0) {
-                unk00->unk10 = functionRefs - 1;
+                unk00->functionRefs = functionRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk00);
                 unk10 = self->Flags;
             }
@@ -43,9 +43,9 @@ extern "C" char* sub_140d1d440(GASFunctionRef* self, char flags) {
     if ((unk10 & 1) == 0) {
         Struct_140d1d440_v7* unk08 = (Struct_140d1d440_v7*)(void*)self->LocalFrame;
         if (unk08) {
-            int frameRefs = unk08->unk10;
+            int frameRefs = unk08->frameRefs;
             if ((frameRefs & 0x3FFFFFF) != 0) {
-                unk08->unk10 = frameRefs - 1;
+                unk08->frameRefs = frameRefs - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)unk08);
             }
         }

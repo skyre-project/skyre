@@ -15,9 +15,9 @@ namespace {
 // Struct_140dbf3e0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dbf3e0_slot {
     unsigned char _pad_0[0x7C];
-    char unk7C;  // 7C
+    char slotFlag;  // 7C  src: GUESS (low)
     unsigned char _pad_7D[0x3];
-    int unk80;  // 80
+    int slotCount;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dbf3e0_slot) == 0x84, "Struct_140dbf3e0_slot layout");
 }
@@ -51,7 +51,7 @@ namespace {
 struct Struct_140dbf3e0_top {
     char unk00;  // 00
     unsigned char _pad_1[0x7];
-    unsigned int unk08;  // 08
+    unsigned int pushMark;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dbf3e0_top) == 0x10, "Struct_140dbf3e0_top layout");
@@ -97,8 +97,8 @@ extern "C" void sub_140dbf3e0(
     size_t off = (size_t)pushMark * 12;
     ((Struct_140dbf3e0_a1_b*)((char*)keyObject + off))->unk78 = slotIndex;
     Struct_140dbf3e0_slot* slot = (Struct_140dbf3e0_slot*)((char*)keyObject + off);
-    slot->unk7C = slotFlag;
-    slot->unk80 = slotCount;
+    slot->slotFlag = slotFlag;
+    slot->slotCount = slotCount;
 
     sp.a = stackFlag;
     sp.d = 0;
@@ -120,7 +120,7 @@ extern "C" void sub_140dbf3e0(
                     }
                     Struct_140dbf3e0_top* top = (Struct_140dbf3e0_top*)rsi->unk10;
                     pushed = 1;
-                    top->unk08 = pushMark;
+                    top->pushMark = pushMark;
                     top->unk00 = 4;
                 }
 

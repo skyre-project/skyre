@@ -16,7 +16,7 @@ namespace {
 struct Struct_140a46950_request {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
@@ -77,7 +77,7 @@ extern "C" char sub_140a46950(BSScript__Internal__VirtualMachine* self /* src: G
             unsigned tmpOut;  // src: GUESS (low)
             unsigned* srcInfo = ref->GetHandle(&tmpOut);  // src: GUESS (low)
             request->unk08 = 0;
-            request->unk0C = flags;
+            request->flags = flags;
             request->unk00 = SkyrimScript_MoveToOwnEditorLocFunctor_vftable;
             request->unk10 = *srcInfo;
             request->unk18 = self;

@@ -14,7 +14,7 @@ namespace {
 // Struct_140e1d530_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e1d530_a1 {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
+    unsigned int position;                 // 08  src: GUESS (low)
     unsigned short unk0C;               // 0C
     unsigned short unk0E;               // 0E
     unsigned short unk10;               // 10
@@ -32,7 +32,7 @@ __forceinline int rdByte(char* a1, unsigned int p) {
 
 extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (medium) */, unsigned int position /* src: GUESS (medium) */) {
     unsigned int pos = position;
-    self->unk08 = position;
+    self->position = position;
 
     int v = rdByte((char*)self, pos);
     int w = v >> 1;
@@ -43,7 +43,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
     }
     pos = pos + adv;
     self->unk0C = w;
-    self->unk08 = pos;
+    self->position = pos;
 
     v = rdByte((char*)self, pos);
     w = v >> 1;
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
     }
     pos = pos + adv;
     self->unk0E = w;
-    self->unk08 = pos;
+    self->position = pos;
 
     v = rdByte((char*)self, pos);
     w = v >> 1;
@@ -65,7 +65,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
     }
     pos = pos + adv;
     self->unk10 = w;
-    self->unk08 = pos;
+    self->position = pos;
 
     v = rdByte((char*)self, pos);
     w = v >> 1;
@@ -75,7 +75,7 @@ extern "C" unsigned int sub_140e1d530(Struct_140e1d530_a1* self /* src: GUESS (m
         adv = 2;
     }
     unsigned int result = pos + adv;
-    self->unk08 = result;
+    self->position = result;
     self->unk12 = w;
     return result;
 }

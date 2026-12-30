@@ -14,7 +14,7 @@ namespace {
 // Struct_140420330_fallbackRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140420330_fallbackRef {
     unsigned char _pad_0[0x19A];
-    unsigned char unk19A;  // 19A
+    unsigned char scale;  // 19A  src: GUESS (low)
     unsigned char _pad_19B[0x5];
 };
 static_assert(sizeof(Struct_140420330_fallbackRef) == 0x1A0, "Struct_140420330_fallbackRef layout");
@@ -24,7 +24,7 @@ namespace {
 // Struct_140420330_shooter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140420330_shooter {
     unsigned char _pad_0[0x80];
-    unsigned char unk80;  // 80
+    unsigned char scale;  // 80  src: GUESS (low)
     unsigned char _pad_81[0x7];
 };
 static_assert(sizeof(Struct_140420330_shooter) == 0x88, "Struct_140420330_shooter layout");
@@ -34,13 +34,13 @@ namespace {
 // Struct_140420330_weapon: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140420330_weapon {
     unsigned char _pad_0[0x17C];
-    float unk17C;  // 17C
+    float rangeBase;  // 17C  src: GUESS (low)
     unsigned char _pad_180[0x10];
-    int unk190;  // 190
+    int attackType;  // 190  src: GUESS (low)
     unsigned char _pad_194[0x4];
     unsigned char unk198;  // 198
     unsigned char _pad_199[0x4];
-    unsigned char unk19D;  // 19D
+    unsigned char weaponType;  // 19D  src: GUESS (low)
     unsigned char _pad_19E[0x2];
 };
 static_assert(sizeof(Struct_140420330_weapon) == 0x1A0, "Struct_140420330_weapon layout");
@@ -101,9 +101,9 @@ extern "C" float sub_140420330(
 
     float scale;  // src: GUESS (low)
     if (shooter) {
-        scale = shooter->unk80;
+        scale = shooter->scale;
     } else if (fallbackRef) {
-        scale = fallbackRef->unk19A;
+        scale = fallbackRef->scale;
     } else {
         scale = 1.0f;
     }
@@ -118,12 +118,12 @@ extern "C" float sub_140420330(
         goto LABEL_61D;
     }
     {
-        int weaponType = (int8_t)weapon->unk19D;  // src: GUESS (low)
+        int weaponType = (int8_t)weapon->weaponType;  // src: GUESS (low)
         if ((uint32_t)(weaponType + 1) <= 7) {
             goto LABEL_61D;
         }
         if ((uint8_t)(weaponType - 7) > 2 || (((uint8_t)(weaponType - 7)) & 0xFD) == 0) {
-            if ((((uint8_t)(weaponType - 7)) & 0xFD) == 0 && ((weapon->unk198 >> 5) & 1) != 0 && distance > weapon->unk17C) {
+            if ((((uint8_t)(weaponType - 7)) & 0xFD) == 0 && ((weapon->unk198 >> 5) & 1) != 0 && distance > weapon->rangeBase) {
                 return 0.0f;
             }
             float reach = tanf((fVATSRangeSpreadUncertainty + fVATSSpreadMult) * 0.017453292f) * distance;  // src: GUESS (low)
@@ -149,11 +149,11 @@ extern "C" float sub_140420330(
             }
             goto LABEL_637;
         } else {
-            float rangeBase = weapon->unk17C;  // src: GUESS (low)
+            float rangeBase = weapon->rangeBase;  // src: GUESS (low)
             if (distance > fVATSThrownWeaponRangeMult * rangeBase) {
                 return 0.0f;
             }
-            int attackType = weapon->unk190;  // src: GUESS (low)
+            int attackType = weapon->attackType;  // src: GUESS (low)
             float falloff = 1.0f - (max_ss(distance - fVATSGrenadeRangeMin, 0.0f) / ((fVATSGrenadeRangeMult * rangeBase) - fVATSGrenadeRangeMin));  // src: GUESS (low)
             if ((uint32_t)(attackType - 6) <= 0x11) {
                 float constantB = fVATSGrenadeSkillFactor;  // src: GUESS (low)

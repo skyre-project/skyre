@@ -11,7 +11,7 @@ namespace {
 struct Struct_14084d800_elems {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long nullValue;                    // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_14084d800_elems) == 0x20, "Struct_14084d800_elems layout");
@@ -40,10 +40,10 @@ extern "C" void sub_14084d800(Struct_14084d800_self* self) noexcept {
         if (remaining != 0) {
             do {
                 remaining = remaining - 1;
-                if (elems->unk10 != 0) {
+                if (elems->nullValue != 0) {
                     // destroy the live payload and null its slot
                     EmptyFunction_50f70(elems, &elems->unk08);
-                    elems->unk10 = nullValue;
+                    elems->nullValue = nullValue;
                 }
                 elems = (Struct_14084d800_elems*)(&elems->unk18);
             } while (remaining != 0);

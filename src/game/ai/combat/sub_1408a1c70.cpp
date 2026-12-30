@@ -18,7 +18,7 @@ namespace {
 // Struct_1408a1c70_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a1c70_form {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* formTable;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a1c70_form) == 0x30, "Struct_1408a1c70_form layout");
 }
@@ -46,7 +46,7 @@ extern "C" bool sub_1408a1c70(Struct_1408a1c70_ctx* ctx /* src: GUESS (low) */, 
     bool usable = false;  // src: GUESS (medium)
     if (CombatPathingGoalPolicyRetreat_IsGoal(ctx, record)) {
         Struct_1408a1c70_form* form = (Struct_1408a1c70_form*)*(char**)record;  // src: GUESS (medium)
-        char* formTable = (char*)form->unk28;  // src: GUESS (medium)
+        char* formTable = (char*)form->formTable;  // src: GUESS (medium)
         unsigned entryFlags = *(unsigned*)(formTable + (size_t)record[4] * 0x10 + 0xc);  // src: GUESS (medium)
         usable = true;
         // bit 9 set: also require bit 4 clear in the owner's flags

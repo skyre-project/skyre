@@ -39,7 +39,7 @@ struct Struct_140812240_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_140812240_node* unk10;       // 10
+    Struct_140812240_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812240_node) == 0x18, "Struct_140812240_node layout");
 }
@@ -66,11 +66,11 @@ namespace {
 // Struct_140812370_val: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140812370_val {
     unsigned char _pad_0[0x54];
-    float unk54;                        // 54
+    float maxSpan;                        // 54  src: GUESS (low)
     void* unk58;                        // 58
     unsigned int unk60;                 // 60
     unsigned char _pad_64[0x4];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140812370_val) == 0x70, "Struct_140812370_val layout");
@@ -80,8 +80,8 @@ namespace {
 struct Struct_140812370_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* coverEntry;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140812370_entry) == 0x18, "Struct_140812370_entry layout");
 }
@@ -226,12 +226,12 @@ bool CombatCoverMap::FindCoverReservations(Struct_140811630* keySource /* src: G
     char* buckets = (char*)self->entries;  // src: GUESS (medium)
     if (buckets) {
         Struct_140812240_node* node = &((Struct_140812240_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium)
-        bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium)
+        bool atEnd = node->next == nullptr;  // src: GUESS (medium)
         for (; !atEnd; atEnd = ((char*)node == (char*)self->sentinel)) {
             if (node->unk00 == key) {
                 return sub_1408116f0(node->unk08, argA, argB);
             }
-            node = node->unk10;
+            node = node->next;
         }
     }
     bool result;  // src: GUESS (medium)
@@ -275,13 +275,13 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GU
     char* table = (char*)self->unk28;
     if (table) {
         Struct_140812370_entry* entry = &((Struct_140812370_entry*)table)[(hash & (self->unk0C - 1))];
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             for (;;) {
                 if (entry->unk00 == key) {
-                    coverEntry = (Struct_140812370_val*)entry->unk08;
+                    coverEntry = (Struct_140812370_val*)entry->coverEntry;
                     goto found;
                 }
-                entry = (Struct_140812370_entry*)entry->unk10;
+                entry = (Struct_140812370_entry*)entry->next;
                 if ((char*)entry == (char*)self->unk18)
                     break;
             }
@@ -296,25 +296,25 @@ Struct_1408141f0* CombatCoverMap::ReserveCover(Struct_140812370* edge /* src: GU
     }
 
 found:
-    float maxSpan = coverEntry->unk54;
+    float maxSpan = coverEntry->maxSpan;
     float a3_8 = segment->unk08;
     float prod = (a3_8 + a3_8) * fCombatCoverReservationWidthMult;
     float reserveWidth = _mm_cvtss_f32(_mm_min_ss(_mm_set_ss(maxSpan), _mm_set_ss(prod)));
 
-    unsigned int count = coverEntry->unk68;
+    unsigned int count = coverEntry->count;
     if (!count) {
         Elem10 temp;
         temp.ptr = nullptr;
         unsigned int idx;
         {
             FunctorGuard func((char*)&coverEntry->unk58);
-            idx = BSTArrayBase_AddUninitialized(&coverEntry->unk68, &func, coverEntry->unk60, 0x10);
+            idx = BSTArrayBase_AddUninitialized(&coverEntry->count, &func, coverEntry->unk60, 0x10);
         }
         temp.minVal = 0.0f;
         temp.maxVal = maxSpan;
         Elem10* arr = (Elem10*)coverEntry->unk58;
         arr[idx] = temp;
-        count = coverEntry->unk68;
+        count = coverEntry->count;
     }
 
     void* result = nullptr;
@@ -330,7 +330,7 @@ found:
                 }
             }
             ++i;
-        } while (i < coverEntry->unk68);
+        } while (i < coverEntry->count);
     }
 
     return (Struct_1408141f0*)result;

@@ -26,7 +26,7 @@ namespace {
 struct Struct_14039d850_src {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* text;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned short unk18;               // 18
     unsigned short unk1A;               // 1A
@@ -47,7 +47,7 @@ extern "C" char DAT_141b58020[];
 
 // Copies the fields of a source record into dst, including its string at +8.
 extern "C" unsigned int sub_14039d850(Struct_14039d850_dst* dst /* src: GUESS (medium) */, Struct_14039d850_src* src /* src: GUESS (medium) */) {
-    const char* srcText = (char*)src->unk08;  // src: GUESS (medium)
+    const char* srcText = (char*)src->text;  // src: GUESS (medium)
     const char* text = str_Empty_19;  // src: GUESS (medium)  // fallback when the source string is null
     if (srcText) text = srcText;
     // BSString::Set (sub_14010d710) copies the string into dst+8

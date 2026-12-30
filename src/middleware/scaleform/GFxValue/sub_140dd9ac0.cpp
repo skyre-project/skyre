@@ -12,7 +12,7 @@ struct Struct_140dd9ac0_a1 {
     int Conditions;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140dd9ac0_a1) == 0x20, "Struct_140dd9ac0_a1 layout");
@@ -55,7 +55,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
         GFxLogBase_LogParseAction_2b8f0((char*)object, str_actionsInButton);
         GASActionBufferData* actionBufferData = GASActionBufferData_CreateNew();
         GASActionBufferData_Read_2d260(actionBufferData, (char*)object, bytesLeft);
-        unsigned long long unk10 = self->unk10;
+        unsigned long long unk10 = self->capacity;
         unsigned long long unk18 = self->unk18;
         unsigned long long newCapacity = unk10 + 1;
         if (newCapacity >= unk10) {
@@ -67,7 +67,7 @@ extern "C" void sub_140dd9ac0(Struct_140dd9ac0_a1* self, Struct_140d271d0* objec
             GArrayDataBase_Reserve_daf10((char*)&self->unk08, (char*)&self->unk08, newCapacity);
         }
         char* unk08 = (char*)self->unk08;
-        self->unk10 = newCapacity;
+        self->capacity = newCapacity;
         *(void**)(unk08 + 8 * newCapacity - 8) = actionBufferData;
     }
 }

@@ -9,7 +9,7 @@ namespace {
 // Struct_140d73420_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d73420_owner {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* factory;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d73420_owner) == 0x28, "Struct_140d73420_owner layout");
 }
@@ -184,7 +184,7 @@ extern "C" void sub_140d73420(GLongFormatter* longFmt /* src: GUESS (medium) */,
                 break;
             default: {
                 Struct_140d73420_owner* owner = (Struct_140d73420_owner*)longFmt->pParentFmt;
-                void* factory = owner->unk20;
+                void* factory = owner->factory;
                 if (factory) {
                     char dummy;
                     InitStruct init = {(char*)owner, &cur, &dummy};

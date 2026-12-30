@@ -38,9 +38,9 @@ namespace {
 // Struct_1403fc940_entryTarget: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc940_entryTarget {
     unsigned char _pad_0[0x10];
-    Struct_1403fc940_entryTarget* unk10;  // 10
+    Struct_1403fc940_entryTarget* next;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int slotId;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1403fc940_entryTarget) == 0x28, "Struct_1403fc940_entryTarget layout");
@@ -49,7 +49,7 @@ static_assert(sizeof(Struct_1403fc940_entryTarget) == 0x28, "Struct_1403fc940_en
 namespace {
 // Struct_1403fc940_slotEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403fc940_slotEntry {
-    Struct_1403fc940_entryTarget* unk00;  // 00
+    Struct_1403fc940_entryTarget* entryTarget;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x24];
     unsigned char unk2C;  // 2C
     unsigned char _pad_2D[0x3];
@@ -74,8 +74,8 @@ extern "C" TES* DAT_1432303b8;
 extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium) */, int slotIdx /* src: GUESS (high) */) {
     s64 idx64 = slotIdx;  // src: GUESS (high) -- widened copy of slotIdx
     Struct_1403fc940_slotEntry* slotEntry = (Struct_1403fc940_slotEntry*)((char*)((long long*)slots)[idx64 + 1] + 0x20);  // src: GUESS (medium) -- record pointer slot of this slot object
-    Struct_1403fc940_entryTarget* entryTarget = slotEntry->unk00;  // src: GUESS (medium) -- object referenced by the record
-    if (entryTarget) entryTarget = entryTarget->unk10;
+    Struct_1403fc940_entryTarget* entryTarget = slotEntry->entryTarget;  // src: GUESS (medium) -- object referenced by the record
+    if (entryTarget) entryTarget = entryTarget->next;
     if ((slotEntry->unk2C & 0x7f) == 0x11) {
         float* vec = (float*)slots->unk28;  // src: GUESS (medium) -- float triple being forwarded
         float scaledPos[4];  // src: GUESS (medium) -- retail: {x, y, z} at rsp+0x30; the 4th dword is never written
@@ -87,7 +87,7 @@ extern "C" unsigned sub_1403fc940(Struct_1403fcbb0* slots /* src: GUESS (medium)
         return g_tes->GetLandMaterialType(scaledPos);
     }
     if (!entryTarget) return 0;
-    unsigned slotId = entryTarget->unk20;  // src: GUESS (medium) -- fallback return value
+    unsigned slotId = entryTarget->slotId;  // src: GUESS (medium) -- fallback return value
     hkpShape* shapeData = (hkpShape*)GetCdBodyShapeCollection(slotEntry);  // src: GUESS (low) -- lookup result
     if (shapeData) {
         unsigned count = ((Struct_1403fc940_idx64*)(((long long*)slots)[idx64 + 1]))->unk139;  // src: GUESS (low) -- entry count

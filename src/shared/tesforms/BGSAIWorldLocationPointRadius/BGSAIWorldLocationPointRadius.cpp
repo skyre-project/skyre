@@ -20,8 +20,8 @@ struct Struct_140448c10_record {
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     void* unk18;                        // 18
-    void* unk20;                        // 20
-    float unk28;                        // 28
+    void* worldSpaceOrData;                        // 20  src: GUESS (low)
+    float radius;                        // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     unsigned char unk30;                // 30
     unsigned char unk31;                // 31
@@ -97,8 +97,8 @@ char* BGSAIWorldLocationPointRadius::Clone() {
     record->unk0C = *(unsigned int*)&this->point.y;
     record->unk10 = *(unsigned int*)&this->point.z;
     record->unk18 = cell;
-    record->unk20 = worldSpaceOrData;
-    record->unk28 = radius;
+    record->worldSpaceOrData = worldSpaceOrData;
+    record->radius = radius;
     record->unk30 = 0;
     record->unk31 = fAIDistanceRadiusMinLocation >= radius;
     if (cell) {
@@ -108,7 +108,7 @@ char* BGSAIWorldLocationPointRadius::Clone() {
             if ((*(unsigned char*)&cell->cellFlags & 1) == 0)
                 worldSpaceOrData = cell->worldSpace;
         }
-        record->unk20 = worldSpaceOrData;
+        record->worldSpaceOrData = worldSpaceOrData;
         if ((*(unsigned char*)&cell->cellFlags & 1) != 0)
             refOut = cell;
         record->unk18 = refOut;

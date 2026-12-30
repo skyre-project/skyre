@@ -9,8 +9,8 @@ namespace {
 // Struct_1414e3fe0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414e3fe0_bucket {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long outp;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e3fe0_bucket) == 0x18, "Struct_1414e3fe0_bucket layout");
 }
@@ -25,14 +25,14 @@ extern "C" unsigned char sub_1414e3fe0(clib::BSTScatterTable* self, void** key /
     if (buckets) {
         unsigned int bucketIdx = keyHash & (self->capacity - 1);  // mask by bucket count - 1 (src: GUESS (low))
         Struct_1414e3fe0_bucket* bucket = &((Struct_1414e3fe0_bucket*)buckets)[bucketIdx];  // 0x18-byte bucket entries  // src: GUESS (medium)
-        if (bucket->unk10) {
+        if (bucket->next) {
             unsigned long long k = (unsigned long long)*key;  // src: GUESS (medium)
             do {
                 if (bucket->unk00 == k) {
-                    *outp = bucket->unk08;
+                    *outp = bucket->outp;
                     found = true;
                 } else {
-                    bucket = (Struct_1414e3fe0_bucket*)bucket->unk10;  // follow chain link
+                    bucket = (Struct_1414e3fe0_bucket*)bucket->next;  // follow chain link
                 }
             } while (!found && (unsigned long long*)bucket != (unsigned long long*)self->sentinel);  // sentinel end of chain
         }

@@ -20,7 +20,7 @@ namespace {
 // Struct_140360a60_target: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140360a60_target {
     unsigned char _pad_0[0xF8];
-    long long unkF8;  // F8
+    long long explosionContext;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140360a60_target) == 0x100, "Struct_140360a60_target layout");
 }
@@ -38,7 +38,7 @@ extern "C" char sub_140360a60(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
             if (resultForm->unk1A == 0x3e)
                 target = (Struct_140360a60_target*)resultForm;
             if (target) {
-                AIProcess* explosionCtx = (AIProcess*)target->unkF8;  // src: GUESS (medium) (+0xF8 slot passed to KnockExplosion)
+                AIProcess* explosionCtx = (AIProcess*)target->explosionContext;  // src: GUESS (medium) (+0xF8 slot passed to KnockExplosion)
                 if (explosionCtx) {
                     if (!Actor_GetProcessLevel_af250((long long)target)) {
                         float pos[3];  // src: GUESS (medium) (three floats from sourceRef+0x54)

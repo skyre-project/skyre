@@ -33,9 +33,9 @@ namespace {
 // Struct_140ca0b40_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca0b40_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* nextBlock;                        // 08  src: GUESS (low)
     int unk10;                          // 10
-    int unk14;                          // 14
+    int numShapeKeys;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ca0b40_a1) == 0x18, "Struct_140ca0b40_a1 layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140ca0b40_v21: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca0b40_v21 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -91,7 +91,7 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
         cur->unk08 = __rdtsc();
         value->unk08 = &cur->unk10;
     }
-    self->unk14 = numShapeKeys;
+    self->numShapeKeys = numShapeKeys;
 
     hkMemoryRouter* memoryRouter = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int allocBytes = (4 * numShapeKeys + 0x87) & (int)0xFFFFFF80;
@@ -104,21 +104,21 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
 
     int i = 0;
     for (;;) {
-        if (self->unk14 != 0 && self->unk10 == 0x7E) {
-            char** unk08 = (char**)self->unk08;
+        if (self->numShapeKeys != 0 && self->unk10 == 0x7E) {
+            char** unk08 = (char**)self->nextBlock;
             char* nextBlock = *unk08;
             hkMemoryRouter* alloc = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* obj = alloc->heap;
             obj->blockFree(unk08, 0x200);
-            self->unk08 = nextBlock;
+            self->nextBlock = nextBlock;
             self->unk10 = 0;
         }
         long long unk10 = self->unk10;
-        char* srcBase = (char*)self->unk08;
+        char* srcBase = (char*)self->nextBlock;
         int unk14 = 0x7E - (int)unk10;
-        if (self->unk14 < 0x7E - (int)unk10)
-            unk14 = self->unk14;
-        self->unk14 -= unk14;
+        if (self->numShapeKeys < 0x7E - (int)unk10)
+            unk14 = self->numShapeKeys;
+        self->numShapeKeys -= unk14;
         self->unk10 += unk14;
         if (unk14 <= 0)
             break;
@@ -136,11 +136,11 @@ extern "C" void* sub_140ca0b40(Struct_140ca0b40_a1* self, int numShapeKeys) {
     ((int*)current)[numShapeKeys + 1] = -1;
 
     Struct_140ca0b40_v21* monitorStream = (Struct_140ca0b40_v21*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140ca0b40_v22* timerCommand = (Struct_140ca0b40_v22*)monitorStream->unk08;
+    Struct_140ca0b40_v22* timerCommand = (Struct_140ca0b40_v22*)monitorStream->timerCommand;
     if ((char*)timerCommand < (char*)monitorStream->unk18) {
         timerCommand->unk00 = str_Et;
         timerCommand->unk08 = __rdtsc();
-        monitorStream->unk08 = &timerCommand->unk10;
+        monitorStream->timerCommand = &timerCommand->unk10;
     }
     return current;
 }

@@ -387,25 +387,25 @@ static_assert(sizeof(Struct_140634210_slotPtr) == 0x28, "Struct_140634210_slotPt
 namespace {
 // Struct_140634210_curGroup: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_curGroup {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* nextGroup;                        // 00  src: GUESS (low)
+    unsigned int grpType;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* itemNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140634210_curGroup) == 0x18, "Struct_140634210_curGroup layout");
 }
 namespace {
 // Struct_140634210_curItemNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_curItemNode {
-    void* unk00;                          // 00
-    Struct_140634210_curItemNode* unk08;  // 08
+    void* miscItem;                          // 00  src: GUESS (low)
+    Struct_140634210_curItemNode* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140634210_curItemNode) == 0x10, "Struct_140634210_curItemNode layout");
 }
 namespace {
 // Struct_140634210_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140634210_elem {
-    unsigned long long unk00;           // 00
+    unsigned long long packedInit;           // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -416,7 +416,7 @@ namespace {
 struct Struct_140634210_miscItem {
     unsigned char _pad_0[0x104];
     int unk104;                         // 104
-    int unk108;                         // 108
+    int mDbg;                         // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
 };
 static_assert(sizeof(Struct_140634210_miscItem) == 0x110, "Struct_140634210_miscItem layout");
@@ -428,8 +428,8 @@ struct Struct_140634210_item {
     unsigned int unk04;                 // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int dOver;                          // 10  src: GUESS (low)
+    int dDebug;                          // 14  src: GUESS (low)
     Struct_140634210_f3* unk18;         // 18
     unsigned char unk20;                // 20
     unsigned char unk21;                // 21
@@ -759,9 +759,9 @@ void BGSSaveLoadStatsMap::OutputStats() {
             unsigned int grpMin = 0xFFFFFFFF;
             unsigned int grpMax = 0;
 
-            unsigned int grpType = curGroup->unk08;
-            Struct_140634210_curItemNode* curItemNode = (Struct_140634210_curItemNode*)curGroup->unk10;
-            char* nextGroup = (char*)curGroup->unk00;
+            unsigned int grpType = curGroup->grpType;
+            Struct_140634210_curItemNode* curItemNode = (Struct_140634210_curItemNode*)curGroup->itemNode;
+            char* nextGroup = (char*)curGroup->nextGroup;
 
             if (!nextGroup) {
                 typedef unsigned int(__fastcall * HashFn)(char*, unsigned int);
@@ -800,7 +800,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 unsigned int slot = BSTArrayBase_AddUninitialized(&flagStats.size, (IAllocatorFunctor*)&fn, flagStats.cap, 0xC);
                 fn.vtbl = &vtbl_1417e1408;
                 Struct_140634210_elem* elem = (Struct_140634210_elem*)((Struct_140634210_data_el*)flagStats.data)[slot].unk00;
-                elem->unk00 = packedInit;
+                elem->packedInit = packedInit;
                 elem->unk08 = 0;
                 ++bitIdx;
                 bitMask = _rotl(bitMask, 1);
@@ -816,7 +816,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
             baseTable.entries = nullptr;
 
             while (curItemNode) {
-                Struct_140634210_item* item = (Struct_140634210_item*)curItemNode->unk00;
+                Struct_140634210_item* item = (Struct_140634210_item*)curItemNode->miscItem;
                 if (item) {
                     crt_memset(changesBuf, 0, 0x3E8u);
                     int baseSize = 0;
@@ -965,7 +965,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                         strcpy_s(Destination, 0x3E8u, "UNLOADED");
                     }
 
-                    int overAndDbg = item->unk10 + item->unk14;
+                    int overAndDbg = item->dOver + item->dDebug;
                     crt_sprintf_s_18990(
                         Buffer,
                         0x3E8u,
@@ -981,8 +981,8 @@ void BGSSaveLoadStatsMap::OutputStats() {
                     WriteStreamStr(this->file, Buffer, &outFlag2);
                 }
 
-                int dDebug = item->unk14;
-                int dOver = item->unk10;
+                int dDebug = item->dDebug;
+                int dOver = item->dOver;
                 int dData2 = item->unk0C;
                 int dData1 = item->unk08;
 
@@ -1008,7 +1008,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
                 if (itemTotal2 > maxFormSize)
                     maxFormSize = itemTotal2;
 
-                curItemNode = curItemNode->unk08;
+                curItemNode = curItemNode->next;
             }
 
             crt_sprintf_s_18990(
@@ -1239,17 +1239,17 @@ void BGSSaveLoadStatsMap::OutputStats() {
 
     Struct_140634210_curItemNode* miscNode = (Struct_140634210_curItemNode*)&this->miscSaveStats;
     while (miscNode) {
-        Struct_140634210_miscItem* miscItem = (Struct_140634210_miscItem*)miscNode->unk00;
+        Struct_140634210_miscItem* miscItem = (Struct_140634210_miscItem*)miscNode->miscItem;
         if (miscItem) {
             crt_sprintf_s_18990(
                 Buffer,
                 0x3E8u,
                 "  %8i      %s\r\n",
-                miscItem->unk104 + miscItem->unk108,
+                miscItem->unk104 + miscItem->mDbg,
                 (char*)miscItem);
             WriteStreamStr(this->file, Buffer, &outFlag1);
 
-            unsigned int mDbg = miscItem->unk108;
+            unsigned int mDbg = miscItem->mDbg;
             ++miscCount;
             miscData += miscItem->unk104;
             miscDebug += mDbg;
@@ -1258,7 +1258,7 @@ void BGSSaveLoadStatsMap::OutputStats() {
             if (mDbg > maxMiscSize)
                 maxMiscSize = mDbg;
         }
-        miscNode = miscNode->unk08;
+        miscNode = miscNode->next;
     }
 
     crt_sprintf_s_18990(

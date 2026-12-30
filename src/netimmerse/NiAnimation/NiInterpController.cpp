@@ -28,7 +28,7 @@ namespace {
 // Struct_140f5f870_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f870_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f5f870_rtti* unk08;  // 08
+    Struct_140f5f870_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f870_rtti) == 0x10, "Struct_140f5f870_rtti layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140f5f870_rtti2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f870_rtti2 {
     unsigned char _pad_0[0x8];
-    Struct_140f5f870_rtti2* unk08;  // 08
+    Struct_140f5f870_rtti2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f870_rtti2) == 0x10, "Struct_140f5f870_rtti2 layout");
 }
@@ -57,7 +57,7 @@ struct Struct_140f5f870_parent {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f5f870_parent) == 0x128, "Struct_140f5f870_parent layout");
@@ -111,7 +111,7 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
         bool matched;  // src: GUESS (low)
         if (rtti) {
             while ((char*)rtti != NiInterpController_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto L5;
             }
@@ -137,7 +137,7 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
                     bool matched2;  // src: GUESS (low)
                     if (rtti2) {
                         while ((char*)rtti2 != NiInterpController_ms_RTTI) {
-                            rtti2 = rtti2->unk08;
+                            rtti2 = rtti2->next;
                             if (!rtti2)
                                 goto L18;
                         }
@@ -159,12 +159,12 @@ __int64 NiInterpController::GuaranteeTimeRange_140f5f870(void* self__p, float ti
     }
     __int64 retval = (long long)((NiAVObject*)self)->AsNode();  // src: GUESS (medium)
     Struct_140f5f870_parent* parent = (Struct_140f5f870_parent*)retval;  // src: GUESS (medium)
-    if (retval && parent->unk122) {
+    if (retval && parent->retval) {
         do {
             Opaque_140f5f870_child* child = (Opaque_140f5f870_child*)((char**)parent->unk118)[(__int64)i];  // src: GUESS (medium)
             if (child)
                 NiInterpController_GuaranteeTimeRange((Struct_140f5f870_self*)child, timeStep, scale);
-            retval = parent->unk122;
+            retval = parent->retval;
             ++i;
         } while (i < (unsigned)retval);
     }

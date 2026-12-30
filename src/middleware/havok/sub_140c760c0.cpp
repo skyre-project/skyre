@@ -103,7 +103,7 @@ struct Struct_140c760c0_a2 {
     Struct_140c760c0_unk08_el* unk08;   // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    Struct_140c760c0_unk18_el* unk18;  // 18
+    Struct_140c760c0_unk18_el* pairs;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;                        // 28
     unsigned char unk30[0x20];          // 30  src: SHAPE (embedded object: address only)
@@ -120,7 +120,7 @@ namespace {
 // Struct_140c760c0_fix: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c760c0_fix {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* entries;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -211,17 +211,17 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
                 long long outOff = 8;
                 long long inOff = 0;
                 do {
-                    char* entries = (char*)fix->unk10;
+                    char* entries = (char*)fix->entries;
                     int res = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(lookup, ((Struct_140c760c0_entries*)((char*)entries + inOff))->unk08, 0xFFFFFFFFFFFFFFFDull);
                     if (res >= 0) {
                         long long pairOff = (long long)res * 8;
-                        char* pairs = (char*)blob->unk18;
+                        char* pairs = (char*)blob->pairs;
                         if (*(int*)(pairs + pairOff) >= 0) {
-                            char* base1 = (char*)fix->unk10;
+                            char* base1 = (char*)fix->entries;
                             int val0 = *(int*)(base1 + inOff) - sec->unk14;
                             *(int*)((char*)arr1.data + outOff - 8) = val0;
-                            *(int*)((char*)arr1.data + outOff - 4) = *(int*)((char*)blob->unk18 + pairOff);
-                            *(int*)((char*)arr1.data + outOff) = ((Struct_140c760c0_unk18*)((char*)blob->unk18 + pairOff))->unk04;
+                            *(int*)((char*)arr1.data + outOff - 4) = *(int*)((char*)blob->pairs + pairOff);
+                            *(int*)((char*)arr1.data + outOff) = ((Struct_140c760c0_unk18*)((char*)blob->pairs + pairOff))->unk04;
                             outOff += 0xC;
                         }
                     }
@@ -343,10 +343,10 @@ extern "C" void** sub_140c760c0(hkBinaryPackfileWriter* packWriter /* src: GUESS
     hkOArchive_ctor((char*)writer2, (char*)blob->unk28, diffByte);
 
     long long c8Idx1 = packWriter->contentsPtrPWIndex;
-    hkOArchive_write32((long long)writer2, blob->unk18[c8Idx1].unk00);
+    hkOArchive_write32((long long)writer2, blob->pairs[c8Idx1].unk00);
 
     long long c8Idx2 = packWriter->contentsPtrPWIndex;
-    hkOArchive_write32((long long)writer2, blob->unk18[c8Idx2].unk04);
+    hkOArchive_write32((long long)writer2, blob->pairs[c8Idx2].unk04);
 
     long long ccIdx = packWriter->contentsClassPWIndex;
     char* targetObj = ((Struct_140c760c0_data_el*)packWriter->pendingWrites.data)[ccIdx].unk00;

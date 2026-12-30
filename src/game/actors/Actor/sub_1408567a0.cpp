@@ -22,7 +22,7 @@ struct Struct_1408567a0_self {
     unsigned char _pad_0[0x80];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_1408567a0_self) == 0x98, "Struct_1408567a0_self layout");
@@ -36,7 +36,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" char sub_1408567a0(Struct_1408567a0_self* owner /* src: GUESS (low) */, Opaque_1408567a0_scanArg* scanArg /* src: GUESS (low) */) {
     Struct_1408567a0_self* self = owner;  // src: GUESS (medium) object owning the 0x20-stride array
-    unsigned count = self->unk90;  // src: GUESS (medium) entry count
+    unsigned count = self->count;  // src: GUESS (medium) entry count
     unsigned i = 0;  // src: GUESS (medium) loop index
     if (!count)
         return 1;
@@ -49,15 +49,15 @@ extern "C" char sub_1408567a0(Struct_1408567a0_self* owner /* src: GUESS (low) *
             int n = 1;  // src: GUESS (medium) number of elements to move
             if (count - i == 1)
                 n = count - i - 1;
-            BSTArrayBase_MoveItems(&self->unk90, base, i, count - n, n, 0x20);
-            --self->unk90;
+            BSTArrayBase_MoveItems(&self->count, base, i, count - n, n, 0x20);
+            --self->count;
             --i;
             goto next;
         }
         if (BGSWorldLocation_GetDistanceSquared(entry, scanArg) < keepLimit)
             return 0;
     next:
-        count = self->unk90;
+        count = self->count;
         if (++i >= count)
             return 1;
     }

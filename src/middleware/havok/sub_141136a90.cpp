@@ -27,7 +27,7 @@ namespace {
 struct Struct_141136a90_a1 {
     unsigned char _pad_0[0x10];
     Struct_141136a90_a1_unk10* unk10;   // 10
-    unsigned short unk18;               // 18
+    unsigned short firstNode;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x2];
     int unk1C;                          // 1C
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
@@ -83,7 +83,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
     ArrData arr2;
     ArrData arr1;
 
-    unsigned short firstNode = tree->unk18;
+    unsigned short firstNode = tree->firstNode;
     arr4.data = nullptr;
     arr4.size = 0;
     arr4.capAndFlags = 0x80000000;
@@ -99,7 +99,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
         short* idxArr = (short*)arr3.data;
         do {
             short id = *idxArr;
-            if (id != (short)tree->unk18) {
+            if (id != (short)tree->firstNode) {
                 hkAabbTreeNodeManager_deleteNode_372f0((char*)&tree->unk20, id);
                 n3 = arr3.size;
             }
@@ -163,7 +163,7 @@ extern "C" void sub_141136a90(Struct_141136a90_a1* tree /* src: GUESS (medium) *
             hkAabbTree_buildBranch_33ed0((char*)tree, arr2.data, leafPtrs, finalCount, tree->unk10, &arr4, 1);
         }
 
-        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_refitNode((char*)tree, tree->unk10, tree->unk18, 0x7fff);
+        hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_refitNode((char*)tree, tree->unk10, tree->firstNode, 0x7fff);
         hkAabbTree_hkAabbTreeData_hkAabbTreeAabb_u16_visitNodes((char*)tree, tree->unk10, 0);
 
         arr1.size = 0;

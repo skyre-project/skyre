@@ -24,7 +24,7 @@ struct Struct_141351950_a2 {
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x100];         // 20
-    void* unk120;                       // 120
+    void* cursorBase;                       // 120  src: GUESS (low)
     void* unk128;                       // 128
     unsigned char _pad_130[0x8];
     unsigned long long unk138;          // 138
@@ -109,12 +109,12 @@ extern "C" void sub_141351950(Struct_141351950_a1* writer /* src: GUESS (medium)
 
     JsonWriter_BeginArray_Named(unk21FB8, "hardware_platforms");
 
-    uint64_t* unk120 = (uint64_t*)object->unk120;
+    uint64_t* unk120 = (uint64_t*)object->cursorBase;
     if (unk120 == (uint64_t*)object->unk128)
         unk120 = &object->unk140;
 
     for (;;) {
-        uint64_t* cursorBase = (uint64_t*)object->unk120;
+        uint64_t* cursorBase = (uint64_t*)object->cursorBase;
         uint64_t* endCursor;
         if (cursorBase != (uint64_t*)object->unk128) {
             endCursor = cursorBase + object->unk138;

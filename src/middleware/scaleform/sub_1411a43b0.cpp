@@ -6,7 +6,7 @@
 namespace {
 // Struct_1411a43b0_a6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a43b0_a6 {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -19,8 +19,8 @@ struct Struct_1411a43b0_v12 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* texKey;                        // 18  src: GUESS (low)
+    int texFlags;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411a43b0_v12) == 0x28, "Struct_1411a43b0_v12 layout");
@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1411a43b0_v12) == 0x28, "Struct_1411a43b0_v12 layout
 namespace {
 // Struct_1411a43b0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411a43b0_v9 {
-    void* unk00;                        // 00
+    void* texture;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1411a43b0_v9) == 0x10, "Struct_1411a43b0_v9 layout");
@@ -39,21 +39,21 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
     Struct_1411a43b0_v9* unk00;
     void* oldTexture;
     Struct_1411a43b0_v12* unk08;
-    if (cachedTexture && (unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00, cachedTexture == *(void**)cacheSlot->unk00)) {
+    if (cachedTexture && (unk00 = (Struct_1411a43b0_v9*)cacheSlot->texture, cachedTexture == *(void**)cacheSlot->texture)) {
         if (unk00)
             return unk00;
     } else {
-        unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00;
+        unk00 = (Struct_1411a43b0_v9*)cacheSlot->texture;
     }
-    oldTexture = unk00->unk00;
-    if (unk00->unk00 != cachedTexture) {
+    oldTexture = unk00->texture;
+    if (unk00->texture != cachedTexture) {
         if (oldTexture)
             (*(void (**)(void*, void**))(*(char**)oldTexture + 0xE8))(oldTexture, (void**)unk00);
-        unk00->unk00 = 0;
+        unk00->texture = 0;
         unk00->unk08 = 0;
     }
-    *(void**)cacheSlot->unk00 = cachedTexture;
-    unk00 = (Struct_1411a43b0_v9*)cacheSlot->unk00;
+    *(void**)cacheSlot->texture = cachedTexture;
+    unk00 = (Struct_1411a43b0_v9*)cacheSlot->texture;
     cacheSlot->unk08 = 0;
     if (!unk00)
         return 0;
@@ -63,8 +63,8 @@ extern "C" void* sub_1411a43b0(Struct_1411a43b0_v12* object /* src: GUESS (low) 
         unk08->unk00 = object;
         *(void**)object->unk08 = unk08;
         object->unk08 = unk08;
-        unk08->unk18 = texKey;
-        unk08->unk20 = texFlags;
+        unk08->texKey = texKey;
+        unk08->texFlags = texFlags;
         unk08->unk10 = unk00;
     }
     unk00->unk08 = unk08;

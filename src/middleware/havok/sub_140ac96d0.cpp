@@ -31,7 +31,7 @@ struct Struct_140ac96d0_p3 {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
+    short partialLength;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -60,7 +60,7 @@ namespace {
 // Struct_140ac96d0_v77: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac96d0_v77 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* partialSkel;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* unk30;  // 30
 };
@@ -161,7 +161,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
     hkaSkeleton* skel = v4->skeleton;
     Struct_140ac96d0_v77* retargetInfo = (Struct_140ac96d0_v77*)((Struct_140ac96d0_a2*)(*context))->unk50;
     int count = skel->bones.size;
-    hkaSkeleton* partialSkel = (hkaSkeleton*)retargetInfo->unk20;
+    hkaSkeleton* partialSkel = (hkaSkeleton*)retargetInfo->partialSkel;
 
     int sz10;
     void* buf9 = lifoAlloc(count, sz10);
@@ -194,7 +194,7 @@ extern "C" void sub_140ac96d0(hkbRagdollDriver* driver /* src: GUESS (medium) */
         if (p3->unk04 <= 2) {
             partialLen = 0;
         } else {
-            partialLen = p3->unk32;
+            partialLen = p3->partialLength;
         }
     }
 

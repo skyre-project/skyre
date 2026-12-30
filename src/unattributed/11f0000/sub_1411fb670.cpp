@@ -7,7 +7,7 @@ namespace {
 struct Struct_1411fb670_outPoint {
     float unk00;                        // 00
     float unk04;                        // 04
-    float unk08;                        // 08
+    float zBits;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411fb670_outPoint) == 0x10, "Struct_1411fb670_outPoint layout");
@@ -18,7 +18,7 @@ namespace {
 struct Struct_1411fb670_segStart {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    int unk08;                          // 08
+    int zBits;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1411fb670_segStart) == 0x10, "Struct_1411fb670_segStart layout");
@@ -33,7 +33,7 @@ extern "C" __int64 sub_1411fb670(Struct_1411fb670_segStart* segStart /* src: GUE
         outPoint->unk00 = ax;
         result = segStart->unk04;
         *(int*)&outPoint->unk04 = result;
-        *(int*)&outPoint->unk08 = segStart->unk08;
+        *(int*)&outPoint->zBits = segStart->zBits;
     } else {
         float yD = pointD[1];  // src: GUESS (low)
         float ay = ptA[1];  // src: GUESS (medium)
@@ -49,7 +49,7 @@ extern "C" __int64 sub_1411fb670(Struct_1411fb670_segStart* segStart /* src: GUE
             // Segments cross: output the intersection point.
             outPoint->unk00 = ix;
             outPoint->unk04 = iy;
-            outPoint->unk08 = iz;
+            outPoint->zBits = iz;
         } else {
             // No crossing: output whichever endpoint is closer to the intersection.
             int zBits;  // src: GUESS (low)
@@ -62,9 +62,9 @@ extern "C" __int64 sub_1411fb670(Struct_1411fb670_segStart* segStart /* src: GUE
                 outPoint->unk00 = ax;
                 result = segStart->unk04;
                 *(int*)&outPoint->unk04 = result;
-                zBits = segStart->unk08;
+                zBits = segStart->zBits;
             }
-            *(int*)&outPoint->unk08 = zBits;
+            *(int*)&outPoint->zBits = zBits;
         }
     }
     return result;

@@ -89,10 +89,10 @@ struct Struct_140f04cc0_clone {
     unsigned char _pad_0[0x138];
     void* unk138;  // 138
     unsigned char _pad_140[0x20];
-    unsigned short unk160;              // 160
-    unsigned short unk162;              // 162
-    unsigned short unk164;              // 164
-    unsigned short unk166;              // 166
+    unsigned short farFadeBegin;              // 160  src: GUESS (medium)
+    unsigned short farFadeEnd;              // 162  src: GUESS (medium)
+    unsigned short nearFadeBegin;              // 164  src: GUESS (medium)
+    unsigned short nearFadeEnd;              // 166  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f04cc0_clone) == 0x168, "Struct_140f04cc0_clone layout");
 }
@@ -351,10 +351,10 @@ void* NiParticles::CreateClone_140f04cc0(NiCloningProcess* cloneContext /* src: 
     Struct_140f04cc0_clone* clone = (Struct_140f04cc0_clone*)(new NiParticles_140f04cc0());
     BSGeometry_CopyMembers(source, clone, cloneContext);
 
-    clone->unk160 = source->farFadeBegin;
-    clone->unk162 = source->farFadeEnd;
-    clone->unk164 = source->nearFadeBegin;
-    clone->unk166 = source->nearFadeEnd;
+    clone->farFadeBegin = source->farFadeBegin;
+    clone->farFadeEnd = source->farFadeEnd;
+    clone->nearFadeBegin = source->nearFadeBegin;
+    clone->nearFadeEnd = source->nearFadeEnd;
 
     Opaque_140f04cc0_oldData* oldData = (Opaque_140f04cc0_oldData*)clone->unk138;
     if (oldData) {

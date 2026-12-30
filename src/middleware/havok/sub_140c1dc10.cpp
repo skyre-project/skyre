@@ -46,7 +46,7 @@ struct Struct_140c1dc10_a4_2 {
     unsigned char _pad_0[0x2];
     unsigned short unk02;  // 02
     unsigned char _pad_4[0x4];
-    float unk08;                        // 08
+    float tau;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_140c1dc10_a4_2) == 0x10, "Struct_140c1dc10_a4_2 layout");
@@ -106,7 +106,7 @@ extern "C" void sub_140c1dc10(Struct_140c1dc10_a1* info /* src: GUESS (medium) *
         for (long long i = 0; i < (int)n; ++i) {
             Struct_140c1dc10_A* A = (Struct_140c1dc10_A*)(bodies + offs[i]);
             Struct_140c1dc10_A* B = (Struct_140c1dc10_A*)(bodies + offs[i + 1]);
-            float tau = element->unk08;
+            float tau = element->tau;
             __m128* J = jac + 3 * i;
             __m128 A50 = *(__m128*)A->unk50;
             __m128 B50 = *(__m128*)B->unk50;

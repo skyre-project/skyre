@@ -13,7 +13,7 @@ namespace {
 // Struct_140738120_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140738120_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140738120_rtti) == 0x10, "Struct_140738120_rtti layout");
 }
@@ -22,7 +22,7 @@ namespace {
 // Struct_140738270_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140738270_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140738270_rtti) == 0x10, "Struct_140738270_rtti layout");
 }
@@ -97,7 +97,7 @@ void BSPlayerDistanceCheckController::Update(void* /*data*/) {
     // Walk the parent RTTI chain looking for the expected type.
     if (rtti) {
         while ((char*)rtti != NiAVObject_ms_RTTI) {
-            rtti = (Struct_140738120_rtti*)rtti->unk08;
+            rtti = (Struct_140738120_rtti*)rtti->next;
             if (!rtti) goto L7;
         }
         rttiMatch = true;
@@ -155,7 +155,7 @@ bool BSPlayerDistanceCheckController::TargetIsRequiredType() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = (Struct_140738270_rtti*)rtti->unk08;  // parent link of the RTTI node
+        rtti = (Struct_140738270_rtti*)rtti->next;  // parent link of the RTTI node
         if (!rtti)
             return 0;
     }

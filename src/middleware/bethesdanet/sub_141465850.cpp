@@ -4,7 +4,7 @@ namespace {
 // Struct_141465850_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465850_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handler;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141465850_self) == 0x10, "Struct_141465850_self layout");
 }
@@ -24,7 +24,7 @@ struct Guard2 {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long* sub_141465850(Struct_141465850_self* self, unsigned long long* out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     Guard2 g;
-    void* handler = self->unk08;
+    void* handler = self->handler;
     unsigned long long* v = bnet_std_Functional_ctor_5d800(&g, &handler, buffer, room);
     out[0] = v[0];
     out[1] = v[1];

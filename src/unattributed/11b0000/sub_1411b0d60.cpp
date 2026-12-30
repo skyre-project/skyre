@@ -14,9 +14,9 @@ namespace {
 // Struct_1411b0d60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b0d60_node {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* sibling;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x20];
-    unsigned long long unk48;  // 48
+    unsigned long long nodeKey;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b0d60_node) == 0x50, "Struct_1411b0d60_node layout");
 }
@@ -41,7 +41,7 @@ extern "C" long long sub_1411b0d60(s64* treeRoot /* src: GUESS (medium) root slo
         Struct_1411b0d60_pending* pending = 0;  // src: GUESS (low) candidate recorded during descent, revisited below
         unsigned long long bit = key;  // src: GUESS (low) shifted each step; sign bit selects child
         for (;; bit *= 2) {
-            unsigned long long nodeKey = node->unk48;  // src: GUESS (medium) node key at +0x48
+            unsigned long long nodeKey = node->nodeKey;  // src: GUESS (medium) node key at +0x48
             u64 diff = nodeKey - key;  // src: GUESS (medium) distance above search key
             if (nodeKey >= key && diff < bestDiff) {
                 best = (char*)node;
@@ -49,7 +49,7 @@ extern "C" long long sub_1411b0d60(s64* treeRoot /* src: GUESS (medium) root slo
                 if (!diff)
                     return (long long)node;
             }
-            char* sibling = node->unk20;  // src: GUESS (low) second child link at +0x20
+            char* sibling = node->sibling;  // src: GUESS (low) second child link at +0x20
             node = (Struct_1411b0d60_node*)((char**)(((Struct_1411b0d60_node_2*)node)->unk18))[(bit >> 0x3f)];
             if (sibling && sibling != (char*)node)
                 pending = (Struct_1411b0d60_pending*)sibling;

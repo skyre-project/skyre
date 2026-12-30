@@ -30,9 +30,9 @@ namespace {
 // Struct_141538fa0_mgr: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141538fa0_mgr {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* cam;  // 128  src: GUESS (low)
     unsigned char _pad_130[0xC];
-    float unk13C;  // 13C
+    float fov;  // 13C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141538fa0_mgr) == 0x140, "Struct_141538fa0_mgr layout");
 }
@@ -300,8 +300,8 @@ extern "C" uint64_t sub_141538fa0(bool wantShadowCam /* src: GUESS (low) */, boo
             }
 
             if ((g_Main_DrawWorldStandard_flag_2 != 0 || g_BSShaderManager_RenderShadowAndFirstPersonPass_flag == 0) && mgr && g_ToggleDepthShift_Execute_flag != 0) {
-                NiCamera* cam = (NiCamera*)(mgr->unk128);
-                float fov = mgr->unk13C;
+                NiCamera* cam = (NiCamera*)(mgr->cam);
+                float fov = mgr->fov;
                 float n2 = ((BSSceneGraph*)mgr)->GetNearDistance();
                 cam->SetPerspectiveFrustum(fov, n2, g_BSGraphics_float_2, g_BSGraphics_Renderer_Init_07b70_int_33, g_BSGraphics_Renderer_Init_07b70_int_34, false, false, lodRef);
                 BSGraphics_State_SetViewDepthRange((long long)g_BSGraphics_ShadowSampleSet, g_BSGraphics_float_3, g_BSGraphics_float_4);

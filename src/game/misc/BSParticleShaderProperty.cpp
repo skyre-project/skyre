@@ -224,10 +224,10 @@ namespace {
 // Struct_141533780_sample: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141533780_sample {
     unsigned char _pad_0[0xE4];
-    unsigned int unkE4;                 // E4
+    unsigned int accum;                 // E4  src: GUESS (low)
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
-    float unkF0;                        // F0
+    float weight;                        // F0  src: GUESS (low)
     unsigned char _pad_F4[0x4];
 };
 static_assert(sizeof(Struct_141533780_sample) == 0xF8, "Struct_141533780_sample layout");
@@ -270,7 +270,7 @@ namespace {
 // Struct_141533870_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141533870_page {
     unsigned char _pad_0[0x1A];
-    unsigned short unk1A;  // 1A
+    unsigned short pageCount;  // 1A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141533870_page) == 0x1C, "Struct_141533870_page layout");
 }
@@ -423,13 +423,13 @@ void BSParticleShaderProperty::UpdateGeometryBounds() {
     for (unsigned idx = 0; idx < (this->particleEmitters.size); ++idx) {  // src: GUESS (high) (loop index)
         BSParticleShaderEmitter* entry = ((BSParticleShaderEmitter**)this->particleEmitters.data)[(size_t)idx];  // src: GUESS (medium) (element of array at +0x150)
         Struct_141533780_sample* sample = (Struct_141533780_sample*)entry->GetBoundsObject();  // src: GUESS (medium) (result of vcall slot 2)
-        if (sample && (*(unsigned*)&sample->unkF0)) {
+        if (sample && (*(unsigned*)&sample->weight)) {
             if (haveFirst) {
-                accum->Merge((float*)&sample->unkE4);  // NiBound::Merge into the accumulator
+                accum->Merge((float*)&sample->accum);  // NiBound::Merge into the accumulator
             } else {
                 haveFirst = true;
-                float weight = sample->unkF0;  // src: GUESS (low) (weight field of sample)
-                *(unsigned*)accum = sample->unkE4;
+                float weight = sample->weight;  // src: GUESS (low) (weight field of sample)
+                *(unsigned*)accum = sample->accum;
                 *(unsigned int*)&accum->center.y = sample->unkE8;
                 *(unsigned int*)&accum->center.z = sample->unkEC;
                 accum->radius = weight;
@@ -517,7 +517,7 @@ void BSParticleShaderProperty::FillParticleVertexBuffer(void* a2__p, unsigned in
             break;
 
         Struct_141533870_page* page = (Struct_141533870_page*)((uintptr_t*)this->particleEmitters.data)[(uintptr_t)pageIdx];
-        unsigned int pageCount = page->unk1A;
+        unsigned int pageCount = page->pageCount;
         const __m128i* src = (const __m128i*)((uintptr_t)page + 0x30);
 
         unsigned int n = particleCount;

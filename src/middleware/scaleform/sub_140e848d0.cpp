@@ -7,7 +7,7 @@ namespace {
 struct Struct_140e848d0_a1 {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int processed;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
@@ -86,7 +86,7 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* self /* src: GUESS (medium) *
     uint64_t offsetLast = (uint8_t)lastIdx;
     self->unk0C = pageLast[offsetLast].f0;
     self->unk10 = pageLast[offsetLast].f4;
-    self->unk08 = 0;
+    self->processed = 0;
 
     do {
         Elem1C initElem;
@@ -113,7 +113,7 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* self /* src: GUESS (medium) *
 
         GRectPacker_packRects(self, 0, 0);
 
-        if (self->unk08 > prevProcessed) {
+        if (self->processed > prevProcessed) {
             uint64_t i = 0;
             uint32_t start38 = *(uint32_t*)&self->unk38;
             uint32_t cur38 = start38;
@@ -160,6 +160,6 @@ extern "C" void sub_140e848d0(Struct_140e848d0_a1* self /* src: GUESS (medium) *
             ++self->unk58;
         }
 
-        prevProcessed = self->unk08;
+        prevProcessed = self->processed;
     } while ((uint64_t)prevProcessed < *pCount18);
 }

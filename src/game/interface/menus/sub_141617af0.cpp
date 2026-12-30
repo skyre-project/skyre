@@ -31,7 +31,7 @@ namespace {
 // Struct_141617af0_queue: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141617af0_queue {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* queueEnd;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_141617af0_queue) == 0x18, "Struct_141617af0_queue layout");
@@ -94,12 +94,12 @@ extern "C" void* sub_141617af0(char* archive /* src: GUESS (low) */, void* ancho
         void* lastResult = UI_DialogYesNo_InitChildWidgets(dialog, &params, anchor, secondScratch, firstScratch);  // src: GUESS (low)
         UI_DialogYesNo* dialogItem = dialog;  // src: GUESS (medium)
         Struct_141617af0_queue* queue = (Struct_141617af0_queue*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (medium)
-        Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->unk08;  // src: GUESS (medium)
+        Struct_141617af0_queueEnd* queueEnd = (Struct_141617af0_queueEnd*)queue->queueEnd;  // src: GUESS (medium)
         if ((void**)queue->unk10 == (void**)queueEnd) {
             lastResult = std_vector_EmplaceReallocate_2f9c0(queue, queueEnd, &dialogItem);  // src: GUESS (low)
         } else {
             *(void**)queueEnd = dialogItem;
-            queue->unk08 = &queueEnd->unk08;
+            queue->queueEnd = &queueEnd->unk08;
         }
         char* a3Child2 = (char*)holderB->unk38;  // src: GUESS (medium)
         if (a3Child2) {

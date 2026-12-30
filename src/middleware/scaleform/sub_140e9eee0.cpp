@@ -15,7 +15,7 @@ namespace {
 // Struct_140e9eee0_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9eee0_v1 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140e9eee0_v1) == 0x18, "Struct_140e9eee0_v1 layout");
@@ -53,7 +53,7 @@ extern "C" unsigned int sub_140e9eee0(Struct_140e9eee0_a1* self) {
             GFxGlyphSlotQueue_computeGlyphArea(self, unk10->unk20, &used);
             copy = used;
         }
-        unk50 = (Struct_140e9eee0_v1*)unk50->unk08;
+        unk50 = (Struct_140e9eee0_v1*)unk50->next;
     }
     return i;
 }

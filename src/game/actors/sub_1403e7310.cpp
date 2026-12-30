@@ -32,7 +32,7 @@ namespace {
 // Struct_1403e7310_slotBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e7310_slotBase {
     unsigned char _pad_0[0x4A8];
-    void* unk4A8;  // 4A8
+    void* slotObj;  // 4A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e7310_slotBase) == 0x4B0, "Struct_1403e7310_slotBase layout");
 }
@@ -60,7 +60,7 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
     if (!entry)
         return;
     Struct_1403e7310_slotBase* slotBase = (Struct_1403e7310_slotBase*)(self + (long long)slotIndex * 8);  // src: GUESS (medium)
-    Struct_1403e7310_slotObj* slotObj = (Struct_1403e7310_slotObj*)slotBase->unk4A8;  // src: GUESS (medium)
+    Struct_1403e7310_slotObj* slotObj = (Struct_1403e7310_slotObj*)slotBase->slotObj;  // src: GUESS (medium)
     if (!slotObj) {
         // Lazy init guarded by the one-time flag (2 = already initialised).
         if (MemoryManager_Instance_uiinitFence != 2)
@@ -70,7 +70,7 @@ extern "C" void sub_1403e7310(char* self /* src: GUESS (medium) */, int slotInde
             slotObj = (Struct_1403e7310_slotObj*)TESRace_FaceRelatedData_ctor(rawSlot);
         else
             slotObj = 0;
-        slotBase->unk4A8 = slotObj;
+        slotBase->slotObj = slotObj;
     }
     Struct_1403e7310_array* array = (Struct_1403e7310_array*)slotObj->unk90;  // src: GUESS (medium)
     if (!array) {

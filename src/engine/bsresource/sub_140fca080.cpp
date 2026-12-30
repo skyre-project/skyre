@@ -7,7 +7,7 @@ namespace {
 struct Struct_140fca080_leftHead {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    void* leftPayload;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fca080_leftHead) == 0x28, "Struct_140fca080_leftHead layout");
 }
@@ -17,7 +17,7 @@ namespace {
 struct Struct_140fca080_rightHead {
     unsigned char _pad_0[0x18];
     long long unk18;                    // 18
-    void* unk20;                        // 20
+    void* rightPayload;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fca080_rightHead) == 0x28, "Struct_140fca080_rightHead layout");
 }
@@ -72,10 +72,10 @@ extern "C" void sub_140fca080(void* unusedPrimary /* src: GUESS (medium) */, s64
         for (;;) {
             if (leftRemaining != 0) {
                 if (rightRemaining != 0 && rightHead != 0) {
-                    Struct_140fca080_leftPayload* leftPayload = (Struct_140fca080_leftPayload*)leftHead->unk20;  // src: GUESS (low)
+                    Struct_140fca080_leftPayload* leftPayload = (Struct_140fca080_leftPayload*)leftHead->leftPayload;  // src: GUESS (low)
                     leftKey = 0;
                     if (leftPayload != 0) leftKey = (unsigned long long)((BSResource__StreamBase*)leftPayload)->DoGetKey();
-                    Struct_140fca080_leftPayload* rightPayload = (Struct_140fca080_leftPayload*)rightHead->unk20;  // src: GUESS (low)
+                    Struct_140fca080_leftPayload* rightPayload = (Struct_140fca080_leftPayload*)rightHead->rightPayload;  // src: GUESS (low)
                     rightKey = 0;
                     if (rightPayload != 0) rightKey = (unsigned long long)((BSResource__StreamBase*)rightPayload)->DoGetKey();
                     if (rightKey <= leftKey) {

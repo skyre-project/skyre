@@ -104,11 +104,11 @@ struct Struct_140c41900_a1 {
     unsigned char _pad_0[0x40];
     void* unk40;                        // 40
     Struct_140c41900_a1_unk48* unk48;   // 48
-    void* unk50;                        // 50
+    void* chosen;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
     void* unk60;                        // 60
     unsigned char _pad_68[0xC];
-    int unk74;  // 74
+    int index;  // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c41900_a1) == 0x78, "Struct_140c41900_a1 layout");
 }
@@ -119,9 +119,9 @@ struct Struct_140c41900_v1 {
     unsigned char _pad_0[0x98];
     void* unk98;  // 98
     unsigned char _pad_A0[0x8];
-    void* unkA8;  // A8
+    void* childTable;  // A8  src: GUESS (low)
     unsigned char _pad_B0[0x48];
-    void* unkF8;  // F8
+    void* outIdxTable;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c41900_v1) == 0x100, "Struct_140c41900_v1 layout");
 }
@@ -131,10 +131,10 @@ namespace {
 struct Struct_140c41900_v6 {
     unsigned char _pad_0[0x50];
     void* unk50;                        // 50
-    void* unk58;                        // 58
+    void* nodeClone;                        // 58  src: GUESS (low)
     void* unk60;                        // 60
     unsigned char _pad_68[0x8];
-    int unk70;                          // 70
+    int numChildren;                          // 70  src: GUESS (low)
     int unk74;                          // 74
     unsigned char _pad_78[0xD];
     unsigned char unk85;  // 85
@@ -212,19 +212,19 @@ __forceinline void MonitorPush1(const char* s1) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */) {
     Struct_140c41900_v1* graph = (Struct_140c41900_v1*)data->unk40;
-    int64_t idx = data->unk74;
-    int32_t* outIdxTable = (int32_t*)graph->unkF8;
-    int32_t** childTable = (int32_t**)graph->unkA8;
+    int64_t idx = data->index;
+    int32_t* outIdxTable = (int32_t*)graph->outIdxTable;
+    int32_t** childTable = (int32_t**)graph->childTable;
     Struct_140c41900_v6* nodeRec = (Struct_140c41900_v6*)&((Struct_140c41900_unk98_el*)(*(char**)graph->unk98))[idx];
 
     if (nodeRec->unk85 == 0) {
-        data->unk74 += 1;
+        data->index += 1;
         return;
     }
 
     MonitorPush2(str_LtgenerateANodeOnCPU, str_StprepareChildrenOutputs);
 
-    int32_t numChildren = nodeRec->unk70;
+    int32_t numChildren = nodeRec->numChildren;
 
     hkMemoryRouter* lifo1 = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int32_t size1 = (numChildren * 8 + 0x7F) & ~0x7F;
@@ -259,10 +259,10 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
                 int32_t outIdx = outIdxTable[childIdx * 3];
                 OutputSlot* chosen;
                 if (outIdx == -1) {
-                    chosen = (OutputSlot*)data->unk50;
+                    chosen = (OutputSlot*)data->chosen;
                 } else {
                     if (slotPtr != nullptr) {
-                        int32_t stride = (**(int32_t**)data->unk50) >> 4;
+                        int32_t stride = (**(int32_t**)data->chosen) >> 4;
                         slotPtr->tracks = (char*)&((Struct_140c41900_unk58_el*)data->unk58)[(int64_t)(stride * outIdx)];
                         slotPtr->allocated = 0;
                     }
@@ -279,8 +279,8 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
 
     MonitorPush1(str_StprepareMainOutput);
 
-    int32_t mainOutIdx = outIdxTable[data->unk74 * 3];
-    char* mainTracks = *(char**)data->unk50;
+    int32_t mainOutIdx = outIdxTable[data->index * 3];
+    char* mainTracks = *(char**)data->chosen;
     if (mainOutIdx != -1) {
         int32_t stride = (*(int32_t*)mainTracks) >> 4;
         mainTracks = (char*)&((Struct_140c41900_unk58_el*)data->unk58)[(int64_t)(stride * mainOutIdx)];
@@ -313,7 +313,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
     }
 
     data->unk48->unk08 = nodeRec->unk60;
-    char* nodeClone = (char*)nodeRec->unk58;
+    char* nodeClone = (char*)nodeRec->nodeClone;
 
     MonitorPush1(str_StsyncVariables);
 
@@ -321,7 +321,7 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
 
     MonitorPush1(str_StcallGenerate);
 
-    OutputSlot* outArg = (mainOutIdx == -1) ? (OutputSlot*)data->unk50 : &mainOut;
+    OutputSlot* outArg = (mainOutIdx == -1) ? (OutputSlot*)data->chosen : &mainOut;
     typedef void(__fastcall * GenerateFn)(char*, void*, OutputSlot**, OutputSlot*, float);
     GenerateFn genFn = *(GenerateFn*)&((Struct_140c41900_nodeClone*)(*(char**)nodeClone))->unkB8[0];
     genFn(nodeClone, data->unk48, childrenOutputs, outArg, 0.0f);
@@ -367,5 +367,5 @@ extern "C" void sub_140c41900(Struct_140c41900_a1* data /* name src: FO4_PDB */)
         lifoRel1->stack.cur = childrenOutputs;
     }
 
-    data->unk74 += 1;
+    data->index += 1;
 }

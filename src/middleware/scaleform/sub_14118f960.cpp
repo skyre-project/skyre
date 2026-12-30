@@ -6,7 +6,7 @@ namespace {
 struct Struct_14118f960_a {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118f960_a) == 0x18, "Struct_14118f960_a layout");
 }
@@ -14,7 +14,7 @@ extern "C" void GArrayDataBase_GRenderer_BlendType_Reserve(void*, void*, unsigne
 
 extern "C" void sub_14118f960(Struct_14118f960_a* rcx, unsigned long long rdx) {
     Struct_14118f960_a* a = rcx;
-    unsigned long long cap = a->unk10;
+    unsigned long long cap = a->capacity;
     if (rdx >= a->unk08) {
         if (rdx >= cap) {
             GArrayDataBase_GRenderer_BlendType_Reserve(rcx, rcx, rdx + (rdx >> 2));

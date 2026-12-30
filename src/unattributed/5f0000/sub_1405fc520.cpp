@@ -6,12 +6,12 @@ namespace {
 // Struct_1405fc520_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fc520_owner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ctrl;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fc520_owner) == 0x10, "Struct_1405fc520_owner layout");
 }
 extern "C" __int64 sub_1405fc520(Struct_1405fc520_owner* owner /* src: GUESS (low) */) {
-    volatile long* ctrl = (volatile long*)owner->unk08;  // src: GUESS (medium) control block at +8
+    volatile long* ctrl = (volatile long*)owner->ctrl;  // src: GUESS (medium) control block at +8
     __int64 result;  // src: GUESS (low) value returned from the first vcall
     if (ctrl) {
         result = (unsigned int)_InterlockedExchangeAdd(ctrl + 2, 0xFFFFFFFF);

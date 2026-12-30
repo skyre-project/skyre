@@ -561,7 +561,7 @@ namespace {
 // Struct_140345c50_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140345c50_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140345c50_node) == 0x10, "Struct_140345c50_node layout");
 }
@@ -590,7 +590,7 @@ namespace {
 // Struct_140301890_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140301890_ctx {
     unsigned char _pad_0[0x18];
-    Struct_140301890_manager* unk18;  // 18
+    Struct_140301890_manager* manager;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140301890_ctx) == 0x20, "Struct_140301890_ctx layout");
 }
@@ -732,7 +732,7 @@ namespace {
 struct Struct_1402e0270_found {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x4];           // 18  src: SHAPE (embedded object: address only)
-    float unk1C;                        // 1C
+    float fSubtitleSpeechDelay;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x50];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -758,7 +758,7 @@ namespace {
 // Struct_1402e5c00_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e5c00_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1402e5c00_rtti* unk08;  // 08
+    Struct_1402e5c00_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e5c00_rtti) == 0x10, "Struct_1402e5c00_rtti layout");
 }
@@ -866,10 +866,10 @@ struct Struct_1402e2520_ctx {
 namespace {
 // Struct_1402e2520_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2520_e {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float startX;                        // 00  src: GUESS (low)
+    float startY;                        // 04  src: GUESS (low)
+    float startZ;                        // 08  src: GUESS (low)
+    float endX;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     void* unk18;                        // 18
@@ -883,7 +883,7 @@ struct Struct_1402e2520_st {
     unsigned char _pad_1[0xF];
     Struct_1402e2520_root* unk10;  // 10
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* buffer;  // 28  src: GUESS (low)
 };
 }
 extern "C" float DAT_1418215d4;
@@ -955,7 +955,7 @@ namespace {
 // Struct_1402f5cd0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402f5cd0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1402f5cd0_rtti* unk08;  // 08
+    Struct_1402f5cd0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f5cd0_rtti) == 0x10, "Struct_1402f5cd0_rtti layout");
 }
@@ -975,14 +975,14 @@ struct Struct_1402f5cd0_obj {
     float unkA0;                        // A0
     float unkA4;                        // A4
     float unkA8;                        // A8
-    float unkAC;                        // AC
+    float scale;                        // AC  src: GUESS (low)
     unsigned char _pad_B0[0x68];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short count;              // 122  src: GUESS (low)
     unsigned short unk124;              // 124
     unsigned char _pad_126[0x2];
-    Struct_1402f5cd0_multiBound* unk128;  // 128
+    Struct_1402f5cd0_multiBound* multiBound;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f5cd0_obj) == 0x130, "Struct_1402f5cd0_obj layout");
 }
@@ -990,7 +990,7 @@ namespace {
 // Struct_1402f5cd0_multiBound: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402f5cd0_multiBound {
     unsigned char _pad_0[0x18];
-    Struct_1402f5cd0_shape* unk18;  // 18
+    Struct_1402f5cd0_shape* shape;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402f5cd0_multiBound) == 0x20, "Struct_1402f5cd0_multiBound layout");
 }
@@ -1830,7 +1830,7 @@ bool TESObjectREFR::Script_IsRegistered() {
     if (this) {
         Struct_140345c50_node* node = (Struct_140345c50_node*)g_Script_data_2;  // src: GUESS (medium)
         while (node->unk00 != (void*)this) {
-            node = (Struct_140345c50_node*)node->unk08;
+            node = (Struct_140345c50_node*)node->next;
             if (!node)
                 goto done;
         }
@@ -1909,7 +1909,7 @@ bool TESObjectREFR::QBoundInsideMultibound(void* ctx__p) {
     Struct_140301890_ctx* ctx /* src: GUESS (low) */ = (Struct_140301890_ctx*)ctx__p;
     NiAVObject* obj = this->Get3D2();  // src: GUESS (medium) (vtbl slot 0x70 = Get3D2)
     if ((*(int*)&obj->worldBound.radius) == 0) return false;
-    Struct_140301890_manager* manager = ctx->unk18;  // src: GUESS (low)
+    Struct_140301890_manager* manager = ctx->manager;  // src: GUESS (low)
     return ((int (*)(void*, void*))((void**)manager->unk00)[0x140 / 8])(manager, &obj->worldBound) == 2;
 }
 
@@ -2113,7 +2113,7 @@ void* TESObjectREFR::SayToCallBack(unsigned formId /* src: GUESS (high) */, char
                 if (flag)
                     *(char*)&found->unk18 = 1;
                 else
-                    found->unk1C = fSubtitleSpeechDelay;
+                    found->fSubtitleSpeechDelay = fSubtitleSpeechDelay;
             }
         }
     }
@@ -2138,7 +2138,7 @@ char TESObjectREFR::AddAddonNodes(BSFadeNode* node /* src: GUESS (medium) */) {
     Struct_1402e5c00_rtti* rtti = (Struct_1402e5c00_rtti*)((NiObject*)self)->GetRTTI();  // src: GUESS (medium) RTTI chain walk
     if (rtti) {
         while ((char*)rtti != BSValueNode_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti)
                 goto LABEL_21;
         }
@@ -2236,7 +2236,7 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     bhkNiCollisionObject* const collObj = self;  // src: GUESS (high) same object viewed as collision object
     Struct_1402e2520_st* st = ctx->unk10;  // src: GUESS (medium) load-game state
     Struct_1402e2520_arr* arr = ctx->unk18;  // src: GUESS (medium) scrap array
-    BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)st->unk28;  // src: GUESS (medium) BGSLoadGameBuffer
+    BGSLoadGameBuffer* buf = (BGSLoadGameBuffer*)st->buffer;  // src: GUESS (medium) BGSLoadGameBuffer
     char* obj = (char*)collObj->body;  // src: GUESS (high) physics body at +0x20
     *(unsigned short*)&self->flags &= 0xffbf;
     if (!obj) return;
@@ -2353,10 +2353,10 @@ void TESObjectREFR::LoadHavokDataForCollisionObject(bhkCollisionObject* self, vo
     unsigned idx = ((unsigned (*)(unsigned* size, void* alloc, unsigned cap, unsigned arg))BSTArrayBase_AddUninitialized)((unsigned*)&arr->unk18, functor, arr->unk10, 0x28);
     if (idx == 0xffffffffu) return;
     Struct_1402e2520_e* e = &arr->unk08[(unsigned long long)idx];
-    e->unk00 = startX;
-    e->unk04 = startY;
-    e->unk08 = startZ;
-    e->unk0C = endX;
+    e->startX = startX;
+    e->startY = startY;
+    e->startZ = startZ;
+    e->endX = endX;
     e->unk10 = b1;
     e->unk14 = b2;
     e->unk18 = stored;
@@ -2377,7 +2377,7 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
     unsigned int idx = 0;  // src: GUESS (medium)
     if (rtti) {
         while (rtti != (void*)BSMultiBoundNode_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti)
                 goto check_children;
         }
@@ -2389,8 +2389,8 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
         NiMatrix3_ExtractAngleAndAxis(&obj->unk7C, &zAngle, &yAngle, &xAngle, &wAngle);
 
         bool hasRot = fabs(zAngle) > kInt4_88e368f1_3ee4f8b5_eb1c432d_3f1a36e2;  // src: GUESS (medium)
-        Struct_1402f5cd0_multiBound* multiBound = obj->unk128;  // src: GUESS (medium)
-        Struct_1402f5cd0_shape* shape = multiBound->unk18;  // src: GUESS (medium)
+        Struct_1402f5cd0_multiBound* multiBound = obj->multiBound;  // src: GUESS (medium)
+        Struct_1402f5cd0_shape* shape = multiBound->shape;  // src: GUESS (medium)
 
         float* aabb = (float*)RTDynamicCast_a97da(shape, 0, desc_1420e10a0, desc_1420e1078, 0);  // src: GUESS (medium)
         float* obb = (float*)RTDynamicCast_a97da(shape, 0, desc_1420e10a0, desc_1420e10c8, 0);  // src: GUESS (medium)
@@ -2430,10 +2430,10 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
                 shape->unk60 = obj->unk9C;
                 shape->unk64 = BSMultiBoundOBB_IsRotationAxisAligned((const float*)shape);
 
-                NiRefObject* oldShape = (NiRefObject*)multiBound->unk18;  // src: GUESS (medium)
+                NiRefObject* oldShape = (NiRefObject*)multiBound->shape;  // src: GUESS (medium)
                 if (((char*)oldShape) != (char*)shape) {
                     _InterlockedIncrement((volatile long*)&shape->unk08);
-                    multiBound->unk18 = shape;
+                    multiBound->shape = shape;
                     if (oldShape) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldShape->_refCount, -1) == 1) {
                             oldShape->DeleteThis();
@@ -2450,9 +2450,9 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
 
         if (obj->unk124 == 1) {
             unsigned int i = 0;  // src: GUESS (medium)
-            unsigned int count = obj->unk122;  // src: GUESS (medium)
+            unsigned int count = obj->count;  // src: GUESS (medium)
             if (count) {
-                char** children = (char**)obj->unk118;  // src: GUESS (medium)
+                char** children = (char**)obj->children;  // src: GUESS (medium)
                 while (true) {
                     Struct_1402f5cd0_child* child = (Struct_1402f5cd0_child*)children[i];  // src: GUESS (medium)
                     if (child) {
@@ -2469,7 +2469,7 @@ bool TESObjectREFR::UpdateMultiboundShapeTransformsRecursive(void* obj__p) {
 
         (*(void(__fastcall**)(char*, float*))(*(char**)shape + 0x168))((char*)shape, center);
 
-        float scale = obj->unkAC;  // src: GUESS (medium)
+        float scale = obj->scale;  // src: GUESS (medium)
         extX *= scale;
         extY *= scale;
         extZ *= scale;

@@ -13,9 +13,9 @@ namespace {
 // Struct_1415ee690_uiManager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ee690_uiManager {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* rootNode;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x18];
-    void* unk38;  // 38
+    void* subObject;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ee690_uiManager) == 0x40, "Struct_1415ee690_uiManager layout");
 }
@@ -57,13 +57,13 @@ struct Widget {
 
 extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low) */, UIScrollingListEntry* name /* src: GUESS (medium) */) {
     Struct_1415ee690_uiManager* uiManager = (Struct_1415ee690_uiManager*)g_MemoryManager_Shutdown_bb9b0_pGlobalMgr;  // src: GUESS (medium) (global UI manager)
-    SideBar* subObject = (SideBar*)uiManager->unk38;  // src: GUESS (medium) (+0x38 sub-object)
+    SideBar* subObject = (SideBar*)uiManager->subObject;  // src: GUESS (medium) (+0x38 sub-object)
     if (!subObject) return;
     const char* widgetKey = (name->nameCapacity >= 0x10) ? (const char*)name->unk00 : (char*)name;  // src: GUESS (high) (SSO string data pointer)
     SideBar_FindOrCreateNodeByName(subObject, widgetKey);
-    UI_ScrollingList* widget = (UI_ScrollingList*)new Widget((void*)uiManager->unk18, (char*)name);  // src: GUESS (medium) (new scrolling list)
+    UI_ScrollingList* widget = (UI_ScrollingList*)new Widget((void*)uiManager->rootNode, (char*)name);  // src: GUESS (medium) (new scrolling list)
     if (*(void**)widget != (void*)vtbl_141b5b570) ((void (*)(void*))(*(void***)widget)[0x78 / 8])(widget);
-    Struct_1415ee690* rootNode = (Struct_1415ee690*)uiManager->unk18;  // src: GUESS (medium) (manager root)
+    Struct_1415ee690* rootNode = (Struct_1415ee690*)uiManager->rootNode;  // src: GUESS (medium) (manager root)
     if ((int)rootNode->unkF0 == 0) {
         ((char*)widget)[0x98] = 0;
         void** vtable = *(void***)widget;  // src: GUESS (medium) (object vtable)
@@ -90,7 +90,7 @@ extern "C" void sub_1415ee690(Opaque_1415d2bb0_owner* unused /* src: GUESS (low)
         widget->unk64 = 3840.0f;
         (*(unsigned long long*)&widget->unk68) = 3;
         (*(unsigned long long*)&widget->unk70) = 0;
-        rootNode = (Struct_1415ee690*)uiManager->unk18;
+        rootNode = (Struct_1415ee690*)uiManager->rootNode;
     }
     void** childArray = &rootNode->unkE0;  // src: GUESS (medium) (root child array)
     Functor functor;  // src: GUESS (medium) (heap-allocator functor for child array)

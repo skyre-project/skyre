@@ -17,23 +17,23 @@ namespace {
 struct Struct_14101f570_header {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int height;                 // 08  src: GUESS (low)
+    unsigned int width;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
-    unsigned int unk14;                 // 14
-    unsigned int unk18;                 // 18
+    unsigned int depth;                 // 14  src: GUESS (low)
+    unsigned int mipCount;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x2C];
     unsigned char unk48[0x4];  // +48
-    unsigned int unk4C;                 // 4C
+    unsigned int pfFlags;                 // 4C  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned int unk54;                 // 54
     unsigned char _pad_58[0x14];
     unsigned int unk6C;  // 6C
     unsigned char _pad_70[0xC];
-    int unk7C;                          // 7C
-    unsigned int unk80;                 // 80
+    int format;                          // 7C  src: GUESS (low)
+    unsigned int resDim;                 // 80  src: GUESS (low)
     unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
+    unsigned int arraySize;                 // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
 };
 static_assert(sizeof(Struct_14101f570_header) == 0x90, "Struct_14101f570_header layout");
@@ -89,35 +89,35 @@ extern "C" long long sub_14101f570(
     Opaque_14101f570_ppResource* ppResource,
     u64 maxsize,
     int forceSRGB) {
-    unsigned long long width = (const unsigned int)header->unk0C;
-    unsigned long long height = (const unsigned int)header->unk08;
-    unsigned long long depth = (const unsigned int)header->unk14;
+    unsigned long long width = (const unsigned int)header->width;
+    unsigned long long height = (const unsigned int)header->height;
+    unsigned long long depth = (const unsigned int)header->depth;
 
     unsigned int resDim = 0;
     unsigned long long arraySize = 1;
     int format = 0;
     bool isCubeMap = false;
 
-    unsigned long long mipCount = (const unsigned int)header->unk18;
+    unsigned long long mipCount = (const unsigned int)header->mipCount;
     if (mipCount == 0)
         mipCount = 1;
 
     unsigned char* tempBuf = nullptr;  // raw: retail leaks it on every early return
 
-    unsigned int pfFlags = header->unk4C;
+    unsigned int pfFlags = header->pfFlags;
     if ((pfFlags & 4) != 0 && (const unsigned int)header->unk50 == 0x30315844) {
-        arraySize = (const unsigned int)header->unk88;
+        arraySize = (const unsigned int)header->arraySize;
         if (arraySize == 0)
             return 0x8007000DLL;
 
-        format = header->unk7C;
+        format = header->format;
         if (GetDXGIFormatBitsPerPixel_1f150(format) == 0)
             return 0x80070032LL;
 
         if (forceSRGB)
             format = sub_14101f0a0(format);
 
-        resDim = header->unk80;
+        resDim = header->resDim;
         switch (resDim) {
         case 2:
             if ((*(const unsigned char*)&header->unk04 & 2) != 0 && height != 1)

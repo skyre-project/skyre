@@ -27,7 +27,7 @@ namespace {
 struct Struct_141230670_src {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* ref;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141230670_src) == 0x18, "Struct_141230670_src layout");
@@ -38,7 +38,7 @@ namespace {
 struct Struct_141230670_dst {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141230670_dst) == 0x10, "Struct_141230670_dst layout");
 }
@@ -49,13 +49,13 @@ extern "C" bool sub_141230670(Struct_141230670_src* src /* src: GUESS (low) */, 
     bool acquired = prevLock == 1;  // src: GUESS (medium)
     if (prevLock == 1) {
         dst->unk00 = src->unk00;
-        Struct_141230670_srcRef* srcRef = (Struct_141230670_srcRef*)src->unk08;  // src: GUESS (medium)
-        Struct_141230670_dstRef* dstRef = (Struct_141230670_dstRef*)dst->unk08;  // src: GUESS (medium)
+        Struct_141230670_srcRef* srcRef = (Struct_141230670_srcRef*)src->ref;  // src: GUESS (medium)
+        Struct_141230670_dstRef* dstRef = (Struct_141230670_dstRef*)dst->ref;  // src: GUESS (medium)
         if ((char*)srcRef != (char*)dstRef) {
             // Take a reference on the new target before dropping the old one.
             if (srcRef)
                 _InterlockedIncrement((volatile long*)&srcRef->unk08);
-            dst->unk08 = srcRef;
+            dst->ref = srcRef;
             if (dstRef && _InterlockedExchangeAdd((volatile long*)&dstRef->unk08, -1) == 1)
                 ((PolymorphicObject*)dstRef)->DeletingDtor(1);
         }

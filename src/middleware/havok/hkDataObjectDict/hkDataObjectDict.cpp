@@ -20,7 +20,7 @@ struct Struct_140c5ed20_level {
     void* unk28;  // 28
     unsigned char _pad_30[0x10];
     Struct_140c5ed20_matched* unk40;    // 40
-    int unk48;                          // 48
+    int levelCount;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_140c5ed20_level) == 0x50, "Struct_140c5ed20_level layout");
@@ -100,7 +100,7 @@ unsigned int hkDataObjectDict::_hasMember(s64 key /* src: GUESS (medium) */) {
     }
     // walk the parent-level chain; each level keeps its 0x28-byte entries at +0x40
     for (Struct_140c5ed20_level* level = (Struct_140c5ed20_level*)self->memberDataData; level; level = (Struct_140c5ed20_level*)level->unk28) {  // src: GUESS (medium) parent level chain
-        int levelCount = level->unk48;  // src: GUESS (medium) entry count of parent level
+        int levelCount = level->levelCount;  // src: GUESS (medium) entry count of parent level
         int entryIndex = 0;  // src: GUESS (high) entry index
         long long* entry = (long long*)level->unk40;  // src: GUESS (medium) 0x28-byte entry array
         for (long long i = 0; i < levelCount; ++i, ++entryIndex, entry += 5) {  // src: GUESS (high) loop index

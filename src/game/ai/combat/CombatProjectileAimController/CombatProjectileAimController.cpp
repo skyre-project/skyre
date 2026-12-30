@@ -63,7 +63,7 @@ struct Struct_14080c820_lookupId {
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    long long unkD0;  // D0
+    long long resolvedObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14080c820_lookupId) == 0xD8, "Struct_14080c820_lookupId layout");
 }
@@ -746,7 +746,7 @@ char CombatProjectileAimController::RefreshCachedTarget() {
         lookupId = (Struct_14080c820_lookupId*)lookupId->unk28;
         resolvedObj = 0;
     } else {
-        resolvedObj = lookupId->unkD0;
+        resolvedObj = lookupId->resolvedObj;
         lookupId = 0;
     }
     Arg arg;  // src: GUESS (low)

@@ -58,8 +58,8 @@ static_assert(sizeof(Struct_140bbbcd0_tlsBlock) == 0x60, "Struct_140bbbcd0_tlsBl
 namespace {
 // Struct_140bbbd30_ring: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bbbd30_ring {
-    long long unk00;                    // 00
-    int unk08;                          // 08
+    long long buffer;                    // 00  src: GUESS (low)
+    int capacity;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     int unk10;                          // 10
     int unk14;                          // 14
@@ -176,16 +176,16 @@ void BSTimerModifier::Update(void** ctx /* src: GUESS (low) */, float dt /* src:
                 slot = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(&owner->unk20, (long long)slot + 1, 0xFFFFFFFFFFFFFFFFull);
             }
         }
-        int capacity = ring->unk08;  // src: GUESS (medium)
+        int capacity = ring->capacity;  // src: GUESS (medium)
         rec.idx = slot;
         if (ring->unk14 >= capacity) {
             int want = capacity ? 2 * capacity : 8;
             hkbEventQueue_Reserve(ring, want);
         }
-        if (ring->unk10 == ring->unk08)
+        if (ring->unk10 == ring->capacity)
             ring->unk10 = 0;
         long long slotOff = 3LL * ring->unk10;  // src: GUESS (low)
-        char* buf = (char*)ring->unk00;  // src: GUESS (medium)
+        char* buf = (char*)ring->buffer;  // src: GUESS (medium)
         *(Ent*)&((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->unk00[0] = rec;
         ((Struct_140bbbd30_buf*)(&((unsigned long long*)buf)[slotOff]))->unk10 = (char*)this;
         ++ring->unk10;

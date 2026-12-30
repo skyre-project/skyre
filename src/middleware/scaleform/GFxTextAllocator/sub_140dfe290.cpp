@@ -43,7 +43,7 @@ namespace {
 struct Struct_140dfe290_res {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x2C];
-    void* unk30;  // 30
+    void* fontHandle;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xA];
     unsigned short unk42;  // 42
     unsigned char _pad_44[0x4];
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140dfe290_res) == 0x48, "Struct_140dfe290_res layout
 namespace {
 // Struct_140dfe290_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfe290_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long probe;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -94,7 +94,7 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
             if (((Struct_140dfe290_data_el_2*)table->data)[lVar3].unk00 != -2 && entry->unk08 == bucket) {
                 unsigned long long probe = bucket;  // src: GUESS (low)
                 while (entry->unk08 != bucket || !GFxTextFormat_equals((char*)entry->unk10, (char*)key)) {
-                    probe = entry->unk00;
+                    probe = entry->probe;
                     if (probe == 0xffffffffffffffffULL) goto miss;
                     entry = (Struct_140dfe290_entry*)&((Struct_140dfe290_data_el*)table->data)[probe].unk10[0];
                 }
@@ -102,8 +102,8 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
                     tableData = (unsigned long long*)table->data;
                     entry = &((Struct_140dfe290_entry*)((Struct_140dfe290_tableData_h*)tableData)->unk20)[probe];
                     if (entry != 0) {
-                        *(int*)entry->unk00 = *(int*)entry->unk00 + 1;
-                        return (unsigned*)entry->unk00;
+                        *(int*)entry->probe = *(int*)entry->probe + 1;
+                        return (unsigned*)entry->probe;
                     }
                 }
             }
@@ -128,9 +128,9 @@ extern "C" unsigned* sub_140dfe290(BSScaleformResourceTable* table /* src: GUESS
     // flag bit 0 of table+0x80 set and new entry has bit 11 set: release the attached object
     if ((table->purgePending & 1) != 0 &&
         (res->unk42 >> 0xb & 1) != 0) {
-        int* fontHandle /* src: GUESS (medium) */ = (int*)res->unk30;
+        int* fontHandle /* src: GUESS (medium) */ = (int*)res->fontHandle;
         if (fontHandle != 0) GFxFontHandle_Release(fontHandle);
-        res->unk30 = 0;
+        res->fontHandle = 0;
         res->unk42 = res->unk42 & 0xf7ff;
     }
     if ((key->PresentMask >> 9 & 1) == 0) {

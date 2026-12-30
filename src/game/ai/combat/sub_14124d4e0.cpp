@@ -20,7 +20,7 @@ namespace {
 struct Struct_14124d4e0_nodeMem {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x7F8];         // 08  src: SHAPE (embedded object: address only)
-    char* unk800;                       // 800
+    char* freePage;                       // 800  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124d4e0_nodeMem) == 0x808, "Struct_14124d4e0_nodeMem layout");
 }
@@ -209,13 +209,13 @@ extern "C" void sub_14124d4e0(Builder* self) {
         if (!page || (nodeMem = (Struct_14124d4e0_nodeMem*)pool->curPtr, (char*)nodeMem == (char*)&page->unk800)) {
             nodeMem = (Struct_14124d4e0_nodeMem*)pool->freePage;
             if (nodeMem) {
-                pool->freePage = nodeMem->unk800;
+                pool->freePage = nodeMem->freePage;
             } else {
                 nodeMem = (Struct_14124d4e0_nodeMem*)AllocateFromScrapHeap((char*)pool, (char*)(uintptr_t)0x808);
             }
-            nodeMem->unk800 = nullptr;
+            nodeMem->freePage = nullptr;
             *pool->tailLink = (char*)nodeMem;
-            pool->tailLink = &nodeMem->unk800;
+            pool->tailLink = &nodeMem->freePage;
             pool->curPage = (char*)nodeMem;
             pool->curPtr = (char*)nodeMem;
             if (!pool->firstPage) {

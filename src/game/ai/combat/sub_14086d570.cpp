@@ -20,7 +20,7 @@ namespace {
 struct Struct_14086d570_entries {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14086d570_entries) == 0x18, "Struct_14086d570_entries layout");
@@ -32,7 +32,7 @@ extern "C" bool CombatUtilities_IsOffensiveItem(TESForm* p);  // 14086b1b0
 extern "C" void sub_14086d570(AIProcess* self /* src: GUESS (medium) */, unsigned int* flags /* src: GUESS (medium) */) {
     Struct_14086d570_entries* entries = (Struct_14086d570_entries*)&self->equippedForms;  // sub-array at +0xA0 (src: GUESS (low))
     if (!entries) return;
-    unsigned int count = entries->unk10;  // entry count (src: GUESS (low))
+    unsigned int count = entries->count;  // entry count (src: GUESS (low))
     if (!count) return;
     char** cur = (char**)entries->unk00;  // src: GUESS (medium)
     char** end = cur + 2ULL * count;  // one past last entry (src: GUESS (medium))

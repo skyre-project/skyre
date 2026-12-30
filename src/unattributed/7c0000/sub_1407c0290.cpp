@@ -7,7 +7,7 @@ namespace {
 // Struct_1407c0290_slotObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407c0290_slotObj {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* innerObj;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407c0290_slotObj) == 0x38, "Struct_1407c0290_slotObj layout");
 }
@@ -25,7 +25,7 @@ extern "C" long long sub_1407c0290(Struct_1407c0290_self* self /* src: GUESS (me
     long long ret;  // src: GUESS (low)
     Struct_1407c0290_slotObj* slotObj = (Struct_1407c0290_slotObj*)self->unk38;  // src: GUESS (medium)
     if (slotObj) {
-        char* innerObj = (char*)slotObj->unk30;  // src: GUESS (low)
+        char* innerObj = (char*)slotObj->innerObj;  // src: GUESS (low)
         if (innerObj)
             ret = (*(long long (**)(void*, void*))(*(char**)innerObj + 0x1c0))(innerObj, slotObj);
         volatile long* refCounted = (volatile long*)self->unk38;  // src: GUESS (medium)

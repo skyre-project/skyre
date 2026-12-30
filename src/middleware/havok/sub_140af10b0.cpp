@@ -140,7 +140,7 @@ struct Struct_140af10b0_v59 {
     unsigned char _pad_0[0x4E];
     unsigned char unk4E;  // 4E
     unsigned char _pad_4F[0x1];
-    void* unk50;                        // 50
+    void* keyPtr;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
     void* unk60;                        // 60
     int unk68;                          // 68
@@ -400,7 +400,7 @@ extern "C" __int64 sub_140af10b0(
     recEntry->unk58 = unk58;
     recEntry->unk60 = unk60;
     recEntry->unk70 = unk70;
-    recEntry->unk50 = keyPtr;
+    recEntry->keyPtr = keyPtr;
     recEntry->unk6C = 0;
     *(uint64_t*)&recEntry->unk74 = 0xFFFFFFFFFFFFFFFFULL;
     recEntry->unk7C = -1;

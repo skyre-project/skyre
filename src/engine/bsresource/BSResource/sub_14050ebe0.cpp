@@ -21,7 +21,7 @@ namespace {
 // Struct_14050ebe0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14050ebe0_entry {
     unsigned char _pad_0[0x20];
-    long long unk20;                    // 20
+    long long stream;                    // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_14050ebe0_entry) == 0x30, "Struct_14050ebe0_entry layout");
@@ -32,7 +32,7 @@ namespace {
 struct Struct_14050ebe0_shapeData {
     long long unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned short unk48;               // 48
+    unsigned short shortVal;               // 48  src: GUESS (low)
     unsigned short unk4A;               // 4A
     unsigned char _pad_4C[0x4];
 };
@@ -193,13 +193,13 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
     if (mode == 0x10000000) {
         result = BSResource_GetOrLoadEntry(loader, entry, (void*)skipInit, (void*)loader->unk160, &ptrGuard.p);
     } else {
-        long long stream /* src: GUESS (medium) */ = entry->unk20;
+        long long stream /* src: GUESS (medium) */ = entry->stream;
         long long streamCopy /* src: GUESS (medium) */ = stream;
         if (stream) {
             AddRefStream(stream);
             stream = streamCopy;
         }
-        BSTSmartPointer_CompareExchange_51e20(&entry->unk20, &streamCopy, &ptrGuard.p);
+        BSTSmartPointer_CompareExchange_51e20(&entry->stream, &streamCopy, &ptrGuard.p);
         if (stream) {
             volatile long* rc = (volatile long*)(stream + 0x10);
             signed int v = *rc;
@@ -236,7 +236,7 @@ extern "C" unsigned int sub_14050ebe0(Struct_14050ebe0* loader /* src: GUESS (lo
                 entryObj->flags = 1;
                 Struct_14050ebe0_shapeData* shapeData /* src: GUESS (low) */ = (Struct_14050ebe0_shapeData*)entryObj->refCount;
                 mode = (int16_t)shapeData->unk4A;
-                int shortVal /* src: GUESS (low) */ = (int16_t)shapeData->unk48;
+                int shortVal /* src: GUESS (low) */ = (int16_t)shapeData->shortVal;
                 BGSTerrainManager_SetNeedsImmediateUpdate((BGSTerrainManager*)shapeData->unk00, &shortVal, &mode);
             }
         }

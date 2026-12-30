@@ -14,7 +14,7 @@ namespace {
 // Struct_140f02560_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02560_table {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_140f02560_table) == 0x18, "Struct_140f02560_table la
 namespace {
 // Struct_140f02560_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f02560_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -39,7 +39,7 @@ extern "C" long long sub_140f02560() {
     Struct_140f02560_table* table = (Struct_140f02560_table*)g_GetPerThreadEntry_ptr;  // src: GUESS (medium) global table pointer
     if (!table)
         return 0;
-    unsigned count = table->unk08;  // src: GUESS (medium) entry count
+    unsigned count = table->count;  // src: GUESS (medium) entry count
     unsigned index = 0;  // src: GUESS (high) bucket scan index
     Struct_140f02560_node* node = 0;  // src: GUESS (low) current list node
     if (count) {
@@ -54,12 +54,12 @@ extern "C" long long sub_140f02560() {
         do {
             Struct_140f02560_table* table2 = (Struct_140f02560_table*)g_GetPerThreadEntry_ptr;  // src: GUESS (medium) reloaded table pointer
             Struct_140f02560_payload* payload = (Struct_140f02560_payload*)node->unk10;  // src: GUESS (low) per-node payload
-            if (node->unk00) {
-                node = (Struct_140f02560_node*)node->unk00;
+            if (node->next) {
+                node = (Struct_140f02560_node*)node->next;
             } else {
                 // lookup returns the bucket index of the removed key; scan continues after it
                 int lookupIndex = (*(int (**)(void*, unsigned))(*(char**)g_GetPerThreadEntry_ptr + 8))(g_GetPerThreadEntry_ptr, node->unk08);  // src: GUESS (low) bucket index returned by lookup
-                unsigned count2 = table2->unk08;  // src: GUESS (medium) entry count
+                unsigned count2 = table2->count;  // src: GUESS (medium) entry count
                 unsigned nextIndex = lookupIndex + 1;  // src: GUESS (low) next bucket after lookup
                 if (nextIndex >= count2) {
                     node = 0;

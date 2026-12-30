@@ -14,7 +14,7 @@ struct Struct_141010ba0_table {
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned long long unk48;  // 48
+    unsigned long long bucketTable;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141010ba0_table) == 0x50, "Struct_141010ba0_table layout");
 }
@@ -33,8 +33,8 @@ namespace {
 // Struct_141010ba0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141010ba0_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long valueNode;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141010ba0_entry) == 0x18, "Struct_141010ba0_entry layout");
 }
@@ -50,20 +50,20 @@ extern "C" char sub_141010ba0(Opaque_141010ba0_a1* a1 /* src: GUESS (low) */, un
     BSGraphics_CollectGPUTimerResults(table);
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    unsigned long long bucketTable = table->unk48;  // src: GUESS (medium)
+    unsigned long long bucketTable = table->bucketTable;  // src: GUESS (medium)
     if (!bucketTable)
         goto L5;
     // bucket entries are 0x18 bytes; mask is bucketCount - 1
     Struct_141010ba0_entry* entry = (Struct_141010ba0_entry*)(bucketTable + 0x18ULL * (hash & (table->unk2C - 1)));  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         goto L5;
     while (entry->unk00 != *key) {
-        entry = (Struct_141010ba0_entry*)entry->unk10;
+        entry = (Struct_141010ba0_entry*)entry->next;
         if ((unsigned long long*)entry == (unsigned long long*)table->unk38)
             goto L5;
     }
     {
-        Struct_141010ba0_valueNode* valueNode = (Struct_141010ba0_valueNode*)entry->unk08;  // src: GUESS (medium)
+        Struct_141010ba0_valueNode* valueNode = (Struct_141010ba0_valueNode*)entry->valueNode;  // src: GUESS (medium)
         if (valueNode) {
             *outSize = valueNode->unk18 - valueNode->unk10;
             return 1;

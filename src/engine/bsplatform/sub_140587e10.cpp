@@ -63,7 +63,7 @@ namespace {
 struct Struct_140587e10_a2 {
     Struct_140587e10_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140587e10_a2) == 0x18, "Struct_140587e10_a2 layout");
@@ -263,11 +263,11 @@ struct AutoPtrVec {
 extern "C" void sub_140587e10(unsigned int eventCode /* src: GUESS (low) */, Struct_140587e10_a2* recordList /* src: GUESS (low) */, int kind /* src: GUESS (low) */) {
     AutoVec vec;
 
-    unsigned int count = recordList->unk10;
+    unsigned int count = recordList->count;
     Struct_140587e10_base* base = (Struct_140587e10_base*)(count ? (char*)recordList->unk00 : nullptr);
 
     for (Struct_140587e10_i* i = (Struct_140587e10_i*)&base->unkB8;; ++i) {
-        unsigned int c = recordList->unk10;
+        unsigned int c = recordList->count;
         char* end = c ? (char*)(recordList->unk00)[c].unk00 : nullptr;
         Struct_140588720* item = (Struct_140588720*)((char*)i - 0xB8);  // src: GUESS (confidence: low) (read off the code: item -> Struct_140588720)
         if ((char*)item == end)

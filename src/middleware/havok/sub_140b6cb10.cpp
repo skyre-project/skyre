@@ -31,7 +31,7 @@ namespace {
 // Struct_140b6cb10_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6cb10_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long recPtr;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -42,7 +42,7 @@ namespace {
 // Struct_140b6cb10_t: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b6cb10_t {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -62,22 +62,22 @@ extern "C" unsigned long long sub_140b6cb10(hkpWorld* self, hkpContactProcessEve
         result = (unsigned long long)self->contactListeners.data;
         if (((unsigned long long*)result)[i]) {
             Struct_140b6cb10_Value* Value = (Struct_140b6cb10_Value*)TlsGetValue(hkMonitorStream_m_instance);
-            Struct_140b6cb10_v7* recPtr = (Struct_140b6cb10_v7*)Value->unk08;
+            Struct_140b6cb10_v7* recPtr = (Struct_140b6cb10_v7*)Value->recPtr;
             if ((unsigned long long)recPtr < Value->unk18) {
                 recPtr->unk00 = str_TtcpProcCb;
                 recPtr->unk08 = __rdtsc();
-                Value->unk08 = (unsigned long long)&recPtr->unk10;
+                Value->recPtr = (unsigned long long)&recPtr->unk10;
             }
             void* listener = ((void**)self->contactListeners.data)[i];
             (*(void (**)(void*, void*, void*))(*(char**)listener + 0x30))(listener, evt, Value);
             Struct_140b6cb10_t* t = (Struct_140b6cb10_t*)TlsGetValue(hkMonitorStream_m_instance);
             result = (unsigned long long)t;
-            Struct_140b6cb10_v11* endRec = (Struct_140b6cb10_v11*)t->unk08;
+            Struct_140b6cb10_v11* endRec = (Struct_140b6cb10_v11*)t->endRec;
             if ((unsigned long long)endRec < t->unk18) {
                 endRec->unk00 = str_Et;
                 result = __rdtsc();
                 endRec->unk08 = result;
-                t->unk08 = (unsigned long long)&endRec->unk10;
+                t->endRec = (unsigned long long)&endRec->unk10;
             }
         }
     }

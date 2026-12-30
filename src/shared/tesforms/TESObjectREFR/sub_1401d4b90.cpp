@@ -14,7 +14,7 @@ namespace {
 // Struct_1401d4b90_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4b90_listHead {
     unsigned char _pad_0[0x8];
-    Struct_1401d4b90_listHead* unk08;  // 08
+    Struct_1401d4b90_listHead* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4b90_listHead) == 0x10, "Struct_1401d4b90_listHead layout");
 }
@@ -63,7 +63,7 @@ extern "C" void sub_1401d4b90(Opaque_1401d4b90_ctx* ctx /* src: GUESS (low) */, 
     Struct_1401d4b90_listHead* listHead = (Struct_1401d4b90_listHead*)(*(void* (**)(void*))(*(char**)obj + 0x10))(obj);  // src: GUESS (medium)
     if (listHead) {
         while ((char*)listHead != BSDamageStage_ms_RTTI) {
-            listHead = listHead->unk08;
+            listHead = listHead->next;
             if (!listHead)
                 goto LABEL_10;
         }

@@ -8,10 +8,10 @@ namespace {
 // Struct_140ed5900_cacheBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed5900_cacheBlock {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    void* state;                        // 08  src: GUESS (low)
+    unsigned long long rangeStart;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long rangeEnd;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
     unsigned char unk38;                // 38
@@ -50,11 +50,11 @@ void LooseFileStreamBase::Destruct_140ed5900() {
         TagScope ts(0xA);
         Struct_140ed5900_cacheBlock* cache = (Struct_140ed5900_cacheBlock*)self->unk58;  // src: GUESS (medium) write-cache block object
         if (cache->unk38 & 2) {
-            unsigned long long rangeStart = cache->unk10;  // src: GUESS (medium) dirty range begin
-            unsigned long long rangeEnd = cache->unk20;  // src: GUESS (medium) dirty range end
+            unsigned long long rangeStart = cache->rangeStart;  // src: GUESS (medium) dirty range begin
+            unsigned long long rangeEnd = cache->rangeEnd;  // src: GUESS (medium) dirty range end
             if (rangeStart < rangeEnd && rangeEnd <= cache->unk18) {
                 u64 doneBytes = 0;  // src: GUESS (low) out-param of the flush call
-                unsigned* state = (unsigned int*)cache->unk08;  // src: GUESS (medium) status word
+                unsigned* state = (unsigned int*)cache->state;  // src: GUESS (medium) status word
                 int status = BSSystemFile_DoWrite(state, cache->unk30, rangeEnd - rangeStart, &doneBytes);  // src: GUESS (medium) flush result
                 *state &= 0xA0000000;
                 *state |= status;

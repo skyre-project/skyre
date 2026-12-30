@@ -7,10 +7,10 @@ namespace {
 // Struct_1409ed3e0_ArenaH_ar: the fields this code uses; src: SHAPE (26 accesses, class not known)
 struct Struct_1409ed3e0_ArenaH_ar {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* nextPage;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
     unsigned long long unk18;           // 18
-    char* unk20;                        // 20
+    char* nextOther;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     unsigned int unk38;                 // 38
@@ -39,7 +39,7 @@ struct ArenaH {
     ~ArenaH() {
         Struct_1409ed3e0_ArenaH_ar* ar = (Struct_1409ed3e0_ArenaH_ar*)this->ar;
         if (ar) {
-            char* pageHead = (char*)&ar->unk08;  // src: GUESS (medium) head link of the page list
+            char* pageHead = (char*)&ar->nextPage;  // src: GUESS (medium) head link of the page list
             Struct_1409ed3e0_ArenaH_cur* nextPage;  // src: GUESS (low) page cursor after the first pass
             if (ar->unk38) {
                 do {
@@ -63,9 +63,9 @@ struct ArenaH {
                     }
                 } while ((ar->unk38)-- != 1);
             } else {
-                nextPage = (Struct_1409ed3e0_ArenaH_cur*)ar->unk08;
+                nextPage = (Struct_1409ed3e0_ArenaH_cur*)ar->nextPage;
             }
-            char* headLink = (char*)&ar->unk08;  // src: GUESS (medium) same head slot, reset below
+            char* headLink = (char*)&ar->nextPage;  // src: GUESS (medium) same head slot, reset below
             if (nextPage) {
                 char* next;  // src: GUESS (medium) next page in the chain
                 do {
@@ -87,13 +87,13 @@ struct ArenaH {
             ar->unk18 = 0;
             ar->unk28 = 0;
             ar->unk30 = 0;
-            if (ar->unk20) {
+            if (ar->nextOther) {
                 char* nextOther;  // src: GUESS (low) next link in the second chain
                 do {
-                    Struct_1409ed3e0_ArenaH_cur* cur = (Struct_1409ed3e0_ArenaH_cur*)ar->unk20;  // src: GUESS (medium) page of the second chain
+                    Struct_1409ed3e0_ArenaH_cur* cur = (Struct_1409ed3e0_ArenaH_cur*)ar->nextOther;  // src: GUESS (medium) page of the second chain
                     nextOther = cur->unk1010;
                     DeallocateFromScrapHeap(ar, cur);
-                    ar->unk20 = nextOther;
+                    ar->nextOther = nextOther;
                 } while (nextOther);
             }
             ScrapHeapAllocator_Dtor(ar);

@@ -18,9 +18,9 @@ namespace {
 // Struct_14158f4c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14158f4c0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* mmBlockA;                        // 08  src: GUESS (low)
+    void* mmBlockB;                        // 10  src: GUESS (low)
+    void* mmBlockC;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_14158f4c0_self) == 0x28, "Struct_14158f4c0_self layout");
@@ -30,15 +30,15 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14158f4c0(Struct_14158f4c0_self* self /* src: GUESS (medium) */) {
-    Opaque_14158f4c0_mmBlockA* mmBlockA = (Opaque_14158f4c0_mmBlockA*)self->unk08;  // src: GUESS (medium) (MM-owned block at +0x8)
+    Opaque_14158f4c0_mmBlockA* mmBlockA = (Opaque_14158f4c0_mmBlockA*)self->mmBlockA;  // src: GUESS (medium) (MM-owned block at +0x8)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(mmBlockA, 0);
-    Opaque_14158f4c0_mmBlockB* mmBlockB = (Opaque_14158f4c0_mmBlockB*)self->unk10;  // src: GUESS (medium) (MM-owned block at +0x10)
+    Opaque_14158f4c0_mmBlockB* mmBlockB = (Opaque_14158f4c0_mmBlockB*)self->mmBlockB;  // src: GUESS (medium) (MM-owned block at +0x10)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(mmBlockB, 0);
-    Opaque_14158f4c0_mmBlockC* mmBlockC = (Opaque_14158f4c0_mmBlockC*)self->unk18;  // src: GUESS (medium) (MM-owned block at +0x18)
+    Opaque_14158f4c0_mmBlockC* mmBlockC = (Opaque_14158f4c0_mmBlockC*)self->mmBlockC;  // src: GUESS (medium) (MM-owned block at +0x18)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(mmBlockC, 0);

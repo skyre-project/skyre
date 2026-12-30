@@ -7,7 +7,7 @@ struct Struct_14084a4f0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14084a4f0_node) == 0x18, "Struct_14084a4f0_node layout");
 }
@@ -20,7 +20,7 @@ struct Struct_14084a4f0_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_14084a4f0_self) == 0x38, "Struct_14084a4f0_self layout");
@@ -36,15 +36,15 @@ extern "C" unsigned long long* sub_14084a4f0(Struct_14084a4f0_self* self, unsign
     unsigned long long bucketIndex;  // src: GUESS (medium) (hash masked by capacity - 1)
     double* valuePtr;  // src: GUESS (medium) (pointer to the stored 8-byte value) [retyped valuePtr -> double*: GUESS (confidence: low), read off the code]
     BSCRC32_CRC_8Bytes(&hash, key);
-    buckets = (char*)self->unk28;
+    buckets = (char*)self->buckets;
     if (!buckets)
         goto miss;
     bucketIndex = hash & (unsigned)(self->unk0C - 1);
     node = (Struct_14084a4f0_node*)(buckets + 0x18 * bucketIndex);
-    if (node->unk10 == nullptr)
+    if (node->next == nullptr)
         goto miss;
     while (node->unk00 != key) {
-        node = (Struct_14084a4f0_node*)node->unk10;
+        node = (Struct_14084a4f0_node*)node->next;
         if ((char*)node == (char*)self->unk18)
             goto miss;
     }

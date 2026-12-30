@@ -145,7 +145,7 @@ namespace {
 // Struct_140d989c0_v22: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d989c0_v22 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long entryNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d989c0_v22) == 0x10, "Struct_140d989c0_v22 layout");
 }
@@ -253,9 +253,9 @@ extern "C" GASFunctionRef* sub_140d989c0(GASFunctionRef* constructor, Struct_140
         unsigned long long slotIndex = (unsigned long long)key->unk14 & unk08;
         long long unk00 = slotIndex;
         Struct_140d989c0_v22* entry = (Struct_140d989c0_v22*)&((Struct_140d989c0_unk10_el*)(&unk510->unk10))[slotIndex];
-        if (entry->unk00 != -2 && ((unsigned long long)((Struct_140d989c0_unk08*)entry->unk08)->unk14 & unk08) == slotIndex) {
+        if (entry->unk00 != -2 && ((unsigned long long)((Struct_140d989c0_unk08*)entry->entryNode)->unk14 & unk08) == slotIndex) {
             for (;;) {
-                Struct_140d989c0_v23* entryNode = (Struct_140d989c0_v23*)entry->unk08;
+                Struct_140d989c0_v23* entryNode = (Struct_140d989c0_v23*)entry->entryNode;
                 if (((unsigned long long)entryNode->unk14 & unk08) == slotIndex && (char*)entryNode == (char*)key)
                     break;
                 unk00 = entry->unk00;

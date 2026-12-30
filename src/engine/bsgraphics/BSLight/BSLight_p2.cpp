@@ -58,7 +58,7 @@ struct Opaque_141577940_childObj;
 namespace {
 // Struct_141577170_np: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141577170_np {
-    long long unk00;                    // 00
+    long long geomListFence;                    // 00  src: GUESS (medium)
     long long unk08;                    // 08
     Struct_141577170_unk10* unk10;      // 10
 };
@@ -304,7 +304,7 @@ void BSLight::RemoveStaleGeometry_77170() {
     SKD_FN(141577170);
     Struct_141577170_np* cur = (Struct_141577170_np*)this->geomListFence;  // src: GUESS (medium) detached list node
     if ((long long*)cur == *(long long**)&this->geomList) {
-        *(long long*)&this->geomListFence = cur->unk00;
+        *(long long*)&this->geomListFence = cur->geomListFence;
         Struct_141577170_nx* nx = (Struct_141577170_nx*)**(long long**)&this->geomList;  // src: GUESS (high) next node
         *(long long*)&this->geomList = (long long)nx;
         if (nx == 0)
@@ -321,7 +321,7 @@ void BSLight::RemoveStaleGeometry_77170() {
             *pv = 0;
     } else {
         long long* pv = (long long*)cur->unk08;  // src: GUESS (medium) previous node
-        Struct_141577170_nx* nx = (Struct_141577170_nx*)cur->unk00;  // src: GUESS (high) next node
+        Struct_141577170_nx* nx = (Struct_141577170_nx*)cur->geomListFence;  // src: GUESS (high) next node
         this->geomListFence = nx;
         if (pv != 0) *pv = (long long)nx;
         if (nx != 0) *(long long**)&nx->unk08 = pv;
@@ -329,7 +329,7 @@ void BSLight::RemoveStaleGeometry_77170() {
     this->geomList.unk10 = (int)this->geomList.unk10 - 1;
     Struct_141577170_np* n = (Struct_141577170_np*)this->geomListFence;  // src: GUESS (medium) drain cursor
     while (n != 0) {
-        *(long long*)&this->geomListFence = n->unk00;
+        *(long long*)&this->geomListFence = n->geomListFence;
         if (n->unk10 != 0) {
             Opaque_141577170_h* h = (Opaque_141577170_h*)((Struct_141577170_unk128*)n->unk10->unk128)->unk70;  // src: GUESS (medium) owner handler
             if (h != 0) BSShaderPropertyLightData_RemoveLight((char*)h, this);

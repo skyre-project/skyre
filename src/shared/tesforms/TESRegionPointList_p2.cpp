@@ -60,7 +60,7 @@ namespace {
 // Struct_140259ae0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140259ae0_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140259ae0_node) == 0x10, "Struct_140259ae0_node layout");
 }
@@ -90,7 +90,7 @@ namespace {
 // Struct_140259d60_newNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140259d60_newNode {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140259d60_newNode) == 0x10, "Struct_140259d60_newNode layout");
 }
@@ -142,7 +142,7 @@ struct Struct_14025aa30_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    char unk18;                         // 18
+    char ownsPointMemory;                         // 18  src: GUESS (medium)
     unsigned char _pad_19[0x3];
     unsigned int unk1C;                 // 1C
     unsigned int unk20;                 // 20
@@ -204,8 +204,8 @@ struct Opaque_14025b250_curForm;
 namespace {
 // Struct_14025b250_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14025b250_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* form;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025b250_cur) == 0x10, "Struct_14025b250_cur layout");
 }
@@ -251,7 +251,7 @@ namespace {
 // Struct_14025acb0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025acb0_cur {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025acb0_cur) == 0x10, "Struct_14025acb0_cur layout");
 }
@@ -259,7 +259,7 @@ namespace {
 // Struct_14025acb0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025acb0_next {
     void* unk00;                        // 00
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14025acb0_next) == 0x10, "Struct_14025acb0_next layout");
 }
@@ -368,7 +368,7 @@ char TESRegionPointList::LoadPoints(TESFile* apFile /* name src: FO4_PDB */) {
             } else {
                 nodeOut = 0;
             }
-            nodeOut->unk08 = list->next;
+            nodeOut->next = list->next;
             list->next = (unsigned long long)nodeOut;
         }
         list->item = rec;
@@ -419,7 +419,7 @@ char TESRegionPointList::Add(float* point /* src: GUESS (medium) */, float minDi
         } else {
             newNode = nullptr;
         }
-        newNode->unk08 = (long long)list->next;
+        newNode->next = (long long)list->next;
         list->next = newNode;
     }
 LABEL_11:
@@ -680,7 +680,7 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
         node = (Struct_14025aa30_node*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x38, 0, false);  // src: GUESS (low)
         if (node) {
             // flag byte at +0x18 is inherited from the first list item
-            node->unk18 = itemList->ownsPointMemory;
+            node->ownsPointMemory = itemList->ownsPointMemory;
             node->unk00 = 0;
             node->unk08 = 0;
             *(unsigned long long*)((Struct_14025aa30_node_2*)node)->unk2C = 0x400;
@@ -696,7 +696,7 @@ void* TESRegionPointList::Copy(void* existingNode__p) {
     }
     // walk the item list, adding each entry to the node
     while (itemList) {
-        if (node->unk18) {
+        if (node->ownsPointMemory) {
             void* item = TESRegionPoint_Copy(itemList->item, 0);  // src: GUESS (medium)
             if (!TESRegionPointList_Add(node, item, 0.0f))  // src: GUESS (low)
                 operator_delete_sized(item, 8);
@@ -950,8 +950,8 @@ char TESRegionPointList::SegmentIntersects(void* ctxA__p, void* ctxB__p) {
         return 0;
     Struct_14025b250_cur* cur = (Struct_14025b250_cur*)this;  // src: GUESS (medium)
     for (;;) {
-        void** next = (void**)cur->unk08;  // src: GUESS (medium)
-        Opaque_14025b250_curForm* curForm = (Opaque_14025b250_curForm*)cur->unk00;  // src: GUESS (medium)
+        void** next = (void**)cur->next;  // src: GUESS (medium)
+        Opaque_14025b250_curForm* curForm = (Opaque_14025b250_curForm*)cur->form;  // src: GUESS (medium)
         if (!next)
             next = (void**)this;
         if (TESRegionPoint_LineSegmentsIntersect(ctxA, ctxB, curForm, *next))
@@ -1116,7 +1116,7 @@ char TESRegionPointList::SelfIntersects(char allowWrap /* src: GUESS (low) */) {
         char** nextSlot = (char**)&node->unk08;  // src: GUESS (medium)
         if (cur) {
             for (;;) {
-                Struct_14025acb0_next* next = (Struct_14025acb0_next*)cur->unk08;  // src: GUESS (medium)
+                Struct_14025acb0_next* next = (Struct_14025acb0_next*)cur->next;  // src: GUESS (medium)
                 char reachedEnd = 0;  // src: GUESS (medium)
                 do {
                     if (!next) {
@@ -1130,7 +1130,7 @@ char TESRegionPointList::SelfIntersects(char allowWrap /* src: GUESS (low) */) {
                         return 1;
                     cur = (Struct_14025acb0_cur*)next;
                     if (next)
-                        next = (Struct_14025acb0_next*)next->unk08;
+                        next = (Struct_14025acb0_next*)next->next;
                 } while (!reachedEnd);
                 prev = (char*)node;
                 node = (Struct_14025acb0_node*)*nextSlot;

@@ -62,7 +62,7 @@ namespace {
 // Struct_141127d30_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127d30_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -81,12 +81,12 @@ struct Opaque_141127d30_a1;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS (low) */, Struct_141127d30_a2* oldJob) {
     Struct_141127d30_tls* tls = (Struct_141127d30_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127d30_v6* unk08 = (Struct_141127d30_v6*)tls->unk08;
+    Struct_141127d30_v6* unk08 = (Struct_141127d30_v6*)tls->timerCommand;
     if ((unsigned long long)unk08 < tls->unk18) {
         unk08->unk00 = "TtCpuKdTreeBuildFastDistributedSub";
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
-        tls->unk08 = (unsigned long long)&unk08->unk10;
+        tls->timerCommand = (unsigned long long)&unk08->unk10;
     }
 
     __m128 bestSplitCost = *(__m128*)((Struct_141127d30_a2_2*)oldJob)->unk70;
@@ -145,12 +145,12 @@ extern "C" unsigned int sub_141127d30(Opaque_141127d30_a1* object /* src: GUESS 
     EmptyFunction_5e4d0();
 
     tls = (Struct_141127d30_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127d30_v14* timerCommand = (Struct_141127d30_v14*)tls->unk08;
+    Struct_141127d30_v14* timerCommand = (Struct_141127d30_v14*)tls->timerCommand;
     if ((unsigned long long)timerCommand < tls->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         timerCommand->unk08 = t;
-        tls->unk08 = (unsigned long long)&timerCommand->unk10;
+        tls->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return result;
 }

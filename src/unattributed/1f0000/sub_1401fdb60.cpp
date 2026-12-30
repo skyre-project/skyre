@@ -13,7 +13,7 @@ struct Struct_1401fdb60_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1401fdb60_node* unk10;       // 10
+    Struct_1401fdb60_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fdb60_node) == 0x18, "Struct_1401fdb60_node layout");
 }
@@ -27,9 +27,9 @@ extern "C" unsigned char sub_1401fdb60(clib::BSTScatterTable* self /* src: GUESS
     unsigned char found = 0;  // src: GUESS (high) lookup result flag
     if (buckets) {
         Struct_1401fdb60_node* node = &((Struct_1401fdb60_node*)buckets)[(hash & (unsigned)(self->capacity - 1))];  // src: GUESS (medium) current node; bucket count is a power of two
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != *key) {
-                node = node->unk10;  // walk chain
+                node = node->next;  // walk chain
                 if ((char*)node == (char*)self->sentinel)  // chain sentinel: key not present
                     return 0;
             }

@@ -102,17 +102,17 @@ static_assert(sizeof(Struct_1407341d0_refCountedObj) == 0x10, "Struct_1407341d0_
 namespace {
 // Struct_1407341d0_listNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407341d0_listNode {
-    char* unk00;                        // 00
+    char* linkSlot;                        // 00  src: GUESS (low)
     char* unk08;                        // 08
     unsigned char _pad_10[0x28];
-    char* unk38;  // 38
+    char* refCountedObj;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407341d0_listNode) == 0x40, "Struct_1407341d0_listNode layout");
 }
 namespace {
 // Struct_1407341d0_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407341d0_listHead {
-    void* unk00;  // 00
+    void* listNode;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407341d0_listHead) == 0x8, "Struct_1407341d0_listHead layout");
 }
@@ -224,7 +224,7 @@ void MiddleHighUtil::LoadQueuedItems(void* listHead__p, int nodeCount /* src: GU
 void MiddleHighUtil::InitLoadGame_QueuedItems(void* listHead__p, BGSLoadGameBuffer* ctx /* src: GUESS (low) */) {
     SKD_FN(1407341d0);
     Struct_1407341d0_listHead* listHead /* src: GUESS (low) */ = (Struct_1407341d0_listHead*)listHead__p;
-    Struct_1407341d0_listNode* listNode = (Struct_1407341d0_listNode*)listHead->unk00;  // src: GUESS (medium)
+    Struct_1407341d0_listNode* listNode = (Struct_1407341d0_listNode*)listHead->listNode;  // src: GUESS (medium)
     void** linkSlot = (void**)listHead;  // src: GUESS (medium)
     while ((*linkSlot)) {
         if (listNode->unk08) {
@@ -234,8 +234,8 @@ void MiddleHighUtil::InitLoadGame_QueuedItems(void* listHead__p, BGSLoadGameBuff
             linkSlot = (void**)listNode;
         } else {
             // unlink node from the list
-            *linkSlot = listNode->unk00;
-            Struct_1407341d0_refCountedObj* refCountedObj = (Struct_1407341d0_refCountedObj*)listNode->unk38;  // src: GUESS (medium)
+            *linkSlot = listNode->linkSlot;
+            Struct_1407341d0_refCountedObj* refCountedObj = (Struct_1407341d0_refCountedObj*)listNode->refCountedObj;  // src: GUESS (medium)
             if (refCountedObj) {
                 // drop a reference; destroy the object when the count hits zero
                 if (_InterlockedExchangeAdd((volatile long*)&refCountedObj->unk08, -1) == 1)

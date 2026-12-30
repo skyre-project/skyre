@@ -9,9 +9,9 @@ namespace {
 // Struct_140190a00_o: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140190a00_o {
     unsigned char _pad_0[0x10];
-    unsigned char unk10;  // 10
+    unsigned char flags;  // 10  src: GUESS (medium)
     unsigned char _pad_11[0x1];
-    unsigned short unk12;  // 12
+    unsigned short type;  // 12  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140190a00_o) == 0x18, "Struct_140190a00_o layout");
@@ -24,6 +24,6 @@ void MapMarkerData::Copy(void* o__p) {
     MapMarkerData* self = this;
     Struct_140190a00_o* o = (Struct_140190a00_o*)o__p;
     (*(void (**)(void*))((char*)*(void**)self + 0x18))(self);
-    self->flags = o->unk10;
-    self->type = o->unk12;
+    self->flags = o->flags;
+    self->type = o->type;
 }

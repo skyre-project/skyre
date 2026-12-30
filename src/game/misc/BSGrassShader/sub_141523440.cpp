@@ -13,7 +13,7 @@ namespace {
 // Struct_141523440_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141523440_src {
     unsigned char _pad_0[0x170];
-    unsigned int unk170;  // 170
+    unsigned int size;  // 170  src: GUESS (low)
     unsigned char _pad_174[0x4];
 };
 static_assert(sizeof(Struct_141523440_src) == 0x178, "Struct_141523440_src layout");
@@ -23,7 +23,7 @@ extern "C" char DAT_143331f40[];
 extern "C" void* DAT_143331f30;
 
 extern "C" long long sub_141523440(Opaque_141523440_ctx* ctx /* src: GUESS (low) */, Struct_141523440_src* src /* src: GUESS (medium) */, BSGrassShaderProperty* prop /* src: GUESS (high) */) {
-    unsigned int clampedSize = src->unk170;  // src: GUESS (medium)
+    unsigned int clampedSize = src->size;  // src: GUESS (medium)
     if (clampedSize > 0x3C0)
         clampedSize = 0x3C0;
     prop->GrowFadeAlphas(clampedSize);

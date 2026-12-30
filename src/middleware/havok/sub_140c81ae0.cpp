@@ -12,7 +12,7 @@ struct Struct_140c81ae0_r {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* contactMgr;                        // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
 };
@@ -27,7 +27,7 @@ extern "C" void* sub_140c81ae0(void* a1, void* a2, void* a3, hkpSimpleConstraint
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140c81ae0_r* r = (Struct_140c81ae0_r*)alloc->blockAlloc(0x20);
     r->unk08 = 0x1ffff;
-    r->unk10 = contactMgr;
+    r->contactMgr = contactMgr;
     r->unk00 = hkpSphereSphereAgent_vftable;
     r->unk18 = 0xffff;
     return r;

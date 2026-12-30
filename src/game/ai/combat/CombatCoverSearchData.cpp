@@ -107,7 +107,7 @@ struct Struct_140813f00_self {
     unsigned char actorLocation[0xC];           // 1C
     unsigned char threatLocation[0x10];          // 28
     Struct_140813f00_unk38_el* secondaryThreatArray;   // 38
-    unsigned int unk40;                 // 40
+    unsigned int capacity;                 // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned int unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -243,7 +243,7 @@ void CombatCoverSearchData::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (me
     if (want) {
         unsigned int curSize = self->unk48;  // src: GUESS (medium) (current element count)
         if (want != curSize) {
-            unsigned int cap = self->unk40;  // src: GUESS (medium) (array capacity)
+            unsigned int cap = self->capacity;  // src: GUESS (medium) (array capacity)
             if (want > cap) {
                 bool ok;  // src: GUESS (low)
                 if (cap == 0)

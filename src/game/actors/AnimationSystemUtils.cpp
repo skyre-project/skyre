@@ -362,7 +362,7 @@ namespace {
 struct Struct_140548290_record {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    float unk10;                        // 10
+    float scale;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
 };
 static_assert(sizeof(Struct_140548290_record) == 0x20, "Struct_140548290_record layout");
@@ -912,7 +912,7 @@ float AnimationSystemUtils::GetAnimationEndTime(MovementWeightedPoseTrack* self 
         Struct_140548290_target* target = (Struct_140548290_target*)record->unk08;  // src: GUESS (medium)
         if (!target)
             continue;
-        float scale = record->unk10;  // src: GUESS (medium)
+        float scale = record->scale;  // src: GUESS (medium)
         float value = target->unk20;  // src: GUESS (medium)
         // a scale at or below FLT_EPSILON is treated as no scaling
         if (scale > 1.1920929e-7f)

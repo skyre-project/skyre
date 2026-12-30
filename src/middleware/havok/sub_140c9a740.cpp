@@ -16,7 +16,7 @@ namespace {
 struct Struct_140c9a740_a1 {
     unsigned char unk00;                // 00
     unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char count;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140c9a740_a1) == 0x8, "Struct_140c9a740_a1 layout");
@@ -28,7 +28,7 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (m
 
     _mm_store_ps((float*)used, _mm_setzero_ps());
 
-    uint64_t count = manifold->unk02;
+    uint64_t count = manifold->count;
     if (count != 0) {
         uint8_t* p = (uint8_t*)manifold + 8;
         uint64_t n = count;
@@ -64,7 +64,7 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (m
     manifold->unk00 = newFirst;
     manifold->unk01 = outIdx - newFirst;
 
-    if (manifold->unk02 > 0) {
+    if (manifold->count > 0) {
         do {
             uint64_t idx = j++;
             uint8_t* entry = (uint8_t*)&((unsigned long long*)manifold)[idx];
@@ -72,7 +72,7 @@ extern "C" uint64_t sub_140c9a740(Struct_140c9a740_a1* manifold /* src: GUESS (m
             entry[9] = remap[entry[9] >> 4];
             entry[10] = remap[entry[10] >> 4];
             entry[11] = remap[entry[11] >> 4];
-            result = manifold->unk02;
+            result = manifold->count;
         } while (j < (uint32_t)result);
     }
     return result;

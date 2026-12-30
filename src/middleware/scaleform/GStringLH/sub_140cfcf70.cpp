@@ -15,7 +15,7 @@ struct Struct_140cfcf70_data_b {
 namespace {
 // Struct_140cfcf70_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfcf70_data {
-    unsigned long long unk00;           // 00
+    unsigned long long size;           // 00  src: GUESS (low)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
 };
@@ -35,7 +35,7 @@ extern "C" unsigned long long* sub_140cfcf70(GStringLH* outHandle /* src: GUESS 
         data = (Struct_140cfcf70_data*)(*(void* (**)(void*, unsigned long long, unsigned long long))(*(char**)pool + 0x50))(pool, size + 0x10, 0);
         ((Struct_140cfcf70_data_b*)((char*)data + size))->unk0C = 0;
         data->unk08 = 1;
-        data->unk00 = size;
+        data->size = size;
     } else {
         // Empty case: bump the shared counter and use the static sentinel.
         _InterlockedExchangeAdd(&g_GString_data, 1);

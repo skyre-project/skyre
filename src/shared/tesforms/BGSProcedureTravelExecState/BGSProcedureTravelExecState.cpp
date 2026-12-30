@@ -126,7 +126,7 @@ struct Struct_140488760_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* bucket;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140488760_table) == 0x1A8, "Struct_140488760_table layout");
 }
@@ -136,7 +136,7 @@ namespace {
 struct Struct_140488760_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140488760_node) == 0x18, "Struct_140488760_node layout");
 }
@@ -418,12 +418,12 @@ void BGSProcedureTravelExecState::LoadGame(BGSLoadGameBuffer* buf /* src: GUESS 
         char* resolved = 0;  // src: GUESS (medium) resolved object
         Struct_140488760_table* table = (Struct_140488760_table*)BSTSingletonImplicit_QInstance();  // src: GUESS (low) lookup table owner
         BSCRC32_CRC_8Bytes(&hashKey, refKey);
-        char* bucket = (char*)table->unk1A0;  // src: GUESS (low) hash bucket array
+        char* bucket = (char*)table->bucket;  // src: GUESS (low) hash bucket array
         if (bucket) {
             Struct_140488760_node* node = (Struct_140488760_node*)(bucket + 0x18 * (hashKey & (unsigned)(table->unk0C - 1)));  // src: GUESS (low)
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != refKey) {
-                    node = (Struct_140488760_node*)node->unk10;
+                    node = (Struct_140488760_node*)node->next;
                     if ((char*)node == (char*)table->unk18)
                         goto LABEL_9;
                 }

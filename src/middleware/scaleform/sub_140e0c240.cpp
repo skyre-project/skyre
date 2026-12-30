@@ -9,7 +9,7 @@ namespace {
 // Struct_140e0c240_sprite: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e0c240_sprite {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int flags;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140e0c240_sprite) == 0x20, "Struct_140e0c240_sprite layout");
@@ -37,7 +37,7 @@ extern "C" void sub_140e0c240(GFxLoadProcess* self /* src: GUESS (medium) */) {
     unsigned int priority = flags;  // src: GUESS (low) out-param to sub_140d64a60
     GFxSpriteDef_Read(sprite, self, &priority);
     void* parent = (self->pLoadData);  // src: GUESS (medium) same owner pointer, used for the attach call
-    sprite->unk18 = flags;
+    sprite->flags = flags;
     priority = flags;
     GFxMovieDataDef_LoadTaskData_AddResource(parent, &priority, sprite);
     GFxResource_Release_07fb0((void**)sprite);

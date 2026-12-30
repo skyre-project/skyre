@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1414dd4f0_unk00_el) == 0x10, "Struct_1414dd4f0_unk00
 namespace {
 // Struct_1414dd4f0_key: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414dd4f0_key {
-    void* unk00;  // 00
+    void* keyPtr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414dd4f0_key) == 0x8, "Struct_1414dd4f0_key layout");
 }
@@ -55,7 +55,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
         if (!table->data) return false;
         int mask = (int)table->capacity - 1;  // src: GUESS (high) -- slot count minus one
         unsigned hash;  // src: GUESS (medium)
-        BSCRC32_GenerateCRC_e2240(&hash, (char*)key->unk00, 2);
+        BSCRC32_GenerateCRC_e2240(&hash, (char*)key->keyPtr, 2);
         u64 homeSlot = mask & hash;  // src: GUESS (medium)
         hash = homeSlot;
         unsigned probeSlot = homeSlot;  // src: GUESS (medium)
@@ -81,7 +81,7 @@ extern "C" bool sub_1414dd4f0(clib::BSTArray<void>* table /* src: GUESS (medium)
                 entryPtr = (void**)(entries->unk00)[id].unk00;
             }
             char* entryKey = (char*)*entryPtr;  // src: GUESS (medium)
-            char* keyPtr = (char*)key->unk00;  // src: GUESS (medium)
+            char* keyPtr = (char*)key->keyPtr;  // src: GUESS (medium)
             found = entryKey == keyPtr;
             if (entryKey == keyPtr) {
                 *outId = id;

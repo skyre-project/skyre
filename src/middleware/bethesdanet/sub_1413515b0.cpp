@@ -68,7 +68,7 @@ namespace {
 // Struct_1413515b0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413515b0_v9 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* answer;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x440];
     unsigned char unk4C8;  // 4C8
     unsigned char _pad_4C9[0x7];
@@ -188,8 +188,8 @@ extern "C" void** sub_1413515b0(Struct_1413515b0_a1* client /* src: GUESS (mediu
                 void* (*oldDel)(void*) = *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88;
                 *(void* (**)(void*))((Struct_1413515b0_v9_2*)targetState)->unk88 = DeleteReleaseNotes;
                 uptr.deleter = oldDel;
-                void* oldPtr = targetState->unk80;
-                targetState->unk80 = answer;
+                void* oldPtr = targetState->answer;
+                targetState->answer = answer;
                 uptr.ptr = oldPtr;
                 if (oldDel) {
                     oldDel(oldPtr);

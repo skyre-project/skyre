@@ -7,7 +7,7 @@ namespace {
 // Struct_141465610_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141465610_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* handler;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141465610_self) == 0x10, "Struct_141465610_self layout");
 }
@@ -25,7 +25,7 @@ struct Tmp {
 extern "C" void* sub_141465610(Struct_141465610_self* self, void** out, void* buffer /* src: GUESS (medium) */, unsigned long long room /* src: GUESS (medium) */) {
     try {
         Tmp t;
-        void* handler = self->unk08;
+        void* handler = self->handler;
         void** r = (void**)bnet_std_Functional_ctor_5d200(&t, &handler, buffer, room);
         out[0] = r[0];
         out[1] = r[1];

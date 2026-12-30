@@ -33,7 +33,7 @@ namespace {
 struct Struct_140197870_queues {
     unsigned char _pad_0[0xD0];
     unsigned char unkD0[0x158];         // D0  src: SHAPE (embedded object: address only)
-    unsigned int unk228;                // 228
+    unsigned int index;                // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140197870_queues) == 0x22C, "Struct_140197870_queues layout");
 }
@@ -78,8 +78,8 @@ extern "C" void sub_140197870(Struct_1401952c0* reader /* src: GUESS (low) */, c
         do {
             unsigned idx;  // src: GUESS (medium) active buffer index
             for (;;) {
-                idx = queues->unk228;
-                if ((unsigned)_InterlockedCompareExchange((long*)&queues->unk228, (idx - 1) & 1, idx) == idx)
+                idx = queues->index;
+                if ((unsigned)_InterlockedCompareExchange((long*)&queues->index, (idx - 1) & 1, idx) == idx)
                     break;
             }
             u64 u = idx;  // src: GUESS (low) widened buffer index

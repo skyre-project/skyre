@@ -41,7 +41,7 @@ struct Struct_141421260_self {
     unsigned long long unk198;          // 198
     unsigned long long unk1A0;          // 1A0
     unsigned long long unk1A8;          // 1A8
-    unsigned long long unk1B0;          // 1B0
+    unsigned long long count;          // 1B0  src: GUESS (low)
     unsigned long long unk1B8;          // 1B8
     Struct_141421260_unk1C0* unk1C0;    // 1C0
 };
@@ -115,7 +115,7 @@ extern "C" void* sub_141421260(void* task /* src: GUESS (medium) */, unsigned lo
         _InterlockedIncrement((volatile long*)(weakBlock + 0xC));
     self->unk1A0 = session[0];
     self->unk1A8 = session[1];
-    self->unk1B0 = count;
+    self->count = count;
     self->unk1B8 = *priority;
     (*(void (**)(void*, void*))(*(char**)callback + 0x18))(callback, &self->unk1C0);
     self->unk1C0->unk78 = self->unk180;

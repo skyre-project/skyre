@@ -51,7 +51,7 @@ struct Struct_140972b20_menuData {
     void* unk20;                        // 20
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;                        // 30
+    void* strList;                        // 30  src: GUESS (low)
     void* unk38;                        // 38
     void* unk40;                        // 40
 };
@@ -188,7 +188,7 @@ extern "C" int sub_140972b20(Struct_140972b20_menuData* menuData /* src: GUESS (
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);
             nameCopy = (char*)heap->Allocate(nameLen + 1, 8);
             strcpy_s(nameCopy, nameLen + 1, name);
-            Struct_140972b20_strList* strList = (Struct_140972b20_strList*)menuData->unk30;  // src: GUESS (low)
+            Struct_140972b20_strList* strList = (Struct_140972b20_strList*)menuData->strList;  // src: GUESS (low)
             unsigned slot;  // src: GUESS (low) (index into string list)
             {
                 IAllocatorFunctor func(((char*)strList));

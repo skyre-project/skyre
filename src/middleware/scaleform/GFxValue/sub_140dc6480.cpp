@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140dc6480_v7) == 0x2BE8, "Struct_140dc6480_v7 layout
 namespace {
 // Struct_140dc6480_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dc6480_v10 {
-    long long unk00;  // 00
+    long long markerType;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -42,7 +42,7 @@ extern "C" char sub_140dc6480(GASFnCall* object /* src: GUESS (low) */) {
         char* argumentSlot = GASFnCall_Arg((char*)object, 0);
         Struct_140dc6480_v10* markerNode;
         GASValue_ToStringImpl(argumentSlot, (long long*)&markerNode, unk30, -1, 0);
-        long long markerType = markerNode->unk00;
+        long long markerType = markerNode->markerType;
         Struct_140dc6480_v7* movieRoot = (Struct_140dc6480_v7*)((char* (*)(char*))GASEnvironment_GetMovieRoot)((char*)object->Env);
         result = GFxAmpViewStats_AddMarker(movieRoot->unk2BE0, markerType);
         if ((markerNode->unk10)-- == 1)

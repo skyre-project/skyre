@@ -57,7 +57,7 @@ namespace {
 // Struct_14048b6a0_state: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14048b6a0_state {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long subData;           // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -115,7 +115,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     PackageProcedureNodeState* targetObj = AIProcess_GetActorPackage((AIProcess*)((Struct_14048b6a0_arContext*)(**arContext))->unkF8);  // src: GUESS (low)
     u64 targetVal = targetObj ? (u64)targetObj->package : 0;  // src: GUESS (low)
 
-    if ((u64)state->unk08 != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
+    if ((u64)state->subData != 0 && ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21 == 0) {
         uint32_t idx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // class: GUESS (confidence: low) (placeholder: class not known)
         item = (BGSProcedureTreeProcedure*)((char**)this->children.data)[idx];
     } else {
@@ -147,7 +147,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
             } while (i < count);
         }
 
-        if ((u64)state->unk08 != 0) {
+        if ((u64)state->subData != 0) {
             uint32_t newIdx = ((uint32_t(__fastcall*)(char*))((const StackedProcedureState_vtbl*)state->unk00)->GetRunningIndex)((char*)state);  // src: GUESS (medium); class: GUESS (confidence: low) (placeholder: class not known)
             if (oldIdx != newIdx || item == nullptr) {
                 // TESForm::SetBoundObject
@@ -157,7 +157,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
     }
 
     if (item != nullptr) {
-        bool hasSub = ((u64)state->unk08 != 0);
+        bool hasSub = ((u64)state->subData != 0);
         char flag = ((Struct_14048b6a0_arContext_b*)(*arContext))->unk21;  // src: GUESS (low)
         if (!hasSub) {
             u64 v = ((u64(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->CreateExecState)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
@@ -170,7 +170,7 @@ void BGSProcedureTreeStacked::Process(uint64_t** arContext /* name src: FO4_PDB 
             ApplyFlagOverrides(arContext, item);
         }
 
-        u64 subData = state->unk08;  // src: GUESS (low)
+        u64 subData = state->subData;  // src: GUESS (low)
         char successCompletes = ((char(__fastcall*)(char*))(*(const IProcedureTreeItem_vtbl**)item)->GetSuccessCompletesPackage)((char*)item);  // class: GUESS (confidence: medium) (read, not recorded)
         ActionParam actionParam;  // src: GUESS (low)
         actionParam.f12 = successCompletes;

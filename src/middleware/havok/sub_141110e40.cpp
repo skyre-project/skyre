@@ -43,7 +43,7 @@ struct Struct_141110e40_p {
     int unk10;                          // 10
     int unk14;                          // 14
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int index;                          // 20  src: GUESS (low)
     int unk24;                          // 24
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -96,12 +96,12 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* node /* src: GUESS (medi
             ++p->unk2C;
         if (p->unk28 > 1 || p->unk2C > 1)
             p->unk31 = 1;
-        if (p->unk20 == (p->unk24 & 0x3fffffff))
+        if (p->index == (p->unk24 & 0x3fffffff))
             Grow(&p->unk18, 4);
         {
-            int idx = p->unk20;
+            int idx = p->index;
             ((int*)p->unk18)[idx] = triangleIndex;
-            ++p->unk20;
+            ++p->index;
         }
         if (p->unk10 == (p->unk14 & 0x3fffffff))
             Grow(&p->unk08, 0x18);
@@ -114,7 +114,7 @@ extern "C" long long sub_141110e40(Struct_141110e40_a1* node /* src: GUESS (medi
             }
         }
         ++p->unk10;
-        if (p->unk20 > 2)
+        if (p->index > 2)
             p->unk30 = 1;
         return (long long)result;
     }

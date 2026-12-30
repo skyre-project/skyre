@@ -22,7 +22,7 @@ namespace {
 // Struct_141100aa0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141100aa0_prev {
     unsigned char _pad_0[0x1010];
-    long long unk1010;  // 1010
+    long long next;  // 1010  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141100aa0_prev) == 0x1018, "Struct_141100aa0_prev layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_141100aa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141100aa0_node {
     unsigned char _pad_0[0x1008];
-    void* unk1008;                      // 1008
+    void* prev;                      // 1008  src: GUESS (low)
     void* unk1010;                      // 1010
 };
 static_assert(sizeof(Struct_141100aa0_node) == 0x1018, "Struct_141100aa0_node layout");
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_141100aa0_node) == 0x1018, "Struct_141100aa0_node la
 namespace {
 // Struct_141100aa0_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141100aa0_listHead {
-    long long unk00;                    // 00
+    long long next;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
@@ -50,22 +50,22 @@ static_assert(sizeof(Struct_141100aa0_listHead) == 0x18, "Struct_141100aa0_listH
 extern "C" char DAT_1420bce08[];
 
 extern "C" __int64 sub_141100aa0(Struct_141100aa0_listHead* listHead /* src: GUESS (high) */) {
-    if (listHead->unk00) {
+    if (listHead->next) {
         do {
-            Struct_141100aa0_node* node = (Struct_141100aa0_node*)listHead->unk00;  // src: GUESS (medium)
-            Struct_141100aa0_prev* prev = (Struct_141100aa0_prev*)node->unk1008;  // src: GUESS (medium)
+            Struct_141100aa0_node* node = (Struct_141100aa0_node*)listHead->next;  // src: GUESS (medium)
+            Struct_141100aa0_prev* prev = (Struct_141100aa0_prev*)node->prev;  // src: GUESS (medium)
             __int64 next = (long long)node->unk1010;  // src: GUESS (medium)
             // unlink node: update predecessor's next or the list head
             if (prev)
-                prev->unk1010 = next;
+                prev->next = next;
             else
-                listHead->unk00 = next;
+                listHead->next = next;
             Struct_141100aa0_next* nextNode = (Struct_141100aa0_next*)node->unk1010;  // src: GUESS (medium)
             if (nextNode)
-                *(long long*)&nextNode->unk1008 = (long long)node->unk1008;
+                *(long long*)&nextNode->unk1008 = (long long)node->prev;
             // free node (0x1020 bytes) through the global allocator's vtbl slot 2
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(node, 0x1020);
-        } while (listHead->unk00);
+        } while (listHead->next);
         listHead->unk08 = 0;
         listHead->unk10 = 0;
         return 0;

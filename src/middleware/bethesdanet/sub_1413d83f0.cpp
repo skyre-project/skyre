@@ -8,7 +8,7 @@ struct Struct_1413d83f0_o {
     unsigned char _pad_0[0x78];
     long long unk78;  // 78
     unsigned char _pad_80[0x10];
-    long long unk90;  // 90
+    long long error;  // 90  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413d83f0_o) == 0x98, "Struct_1413d83f0_o layout");
 }
@@ -32,7 +32,7 @@ extern "C" void* sub_1413d83f0(void* object /* src: GUESS (low) */, long long er
     bnet_AsyncOperationProxy_AsyncOperationProxy_Failed((Proxy*)object, (void*)error);
     g.st = 1;
     Struct_1413d83f0_o* o = (Struct_1413d83f0_o*)*callback;
-    o->unk90 = error;
+    o->error = error;
     o->unk78 = ((long long*)object)[1];
     long long v8 = *callback;
     void (*callbackFn)(long long) = (void (*)(long long))callback[1];

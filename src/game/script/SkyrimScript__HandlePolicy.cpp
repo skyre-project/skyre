@@ -28,7 +28,7 @@ struct Struct_1409ba4a0_liveTable {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ba4a0_liveTable) == 0x30, "Struct_1409ba4a0_liveTable layout");
 }
@@ -38,7 +38,7 @@ struct Struct_1409ba4a0_e {
     unsigned long long unk00;           // 00
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ba4a0_e) == 0x18, "Struct_1409ba4a0_e layout");
 }
@@ -147,12 +147,12 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
                             unsigned long long key = ((Struct_1409ba4a0_cursor*)cursor)[-1].unk00;
                             unsigned hash;
                             BSCRC32_CRC_8Bytes(&hash, key);
-                            char* tbl = (char*)liveTable->unk28;
+                            char* tbl = (char*)liveTable->table;
                             bool found = false;
                             if (tbl) {
                                 unsigned long long idx = (unsigned long long)(liveTable->unk0C - 1) & (unsigned long long)hash;
                                 Struct_1409ba4a0_e* e = &((Struct_1409ba4a0_e*)tbl)[idx];
-                                if (e->unk10 != nullptr) {
+                                if (e->next != nullptr) {
                                     for (;;) {
                                         if (e->unk00 == key) {
                                             if (e->unk08 != val)
@@ -160,7 +160,7 @@ unsigned SkyrimScript__HandlePolicy::DrainPendingTable() {
                                             found = true;
                                             break;
                                         }
-                                        e = (Struct_1409ba4a0_e*)e->unk10;
+                                        e = (Struct_1409ba4a0_e*)e->next;
                                         if ((char*)e == (char*)liveTable->unk18)
                                             break;
                                     }

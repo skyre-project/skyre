@@ -16,7 +16,7 @@ namespace {
 // Struct_14127cbd0_obj2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14127cbd0_obj2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14127cbd0_obj2) == 0x40, "Struct_14127cbd0_obj2 layout");
 }
@@ -61,10 +61,10 @@ extern "C" long long sub_14127cbd0(void* unusedArg /* src: GUESS (low) */, void*
         (void)copy;
     }
     Struct_14127cbd0_obj2* obj2 = (Struct_14127cbd0_obj2*)object;
-    void* function = obj2->unk38;
+    void* function = obj2->function;
     if (function) {
         result = (*(long long (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)object);
-        obj2->unk38 = 0;
+        obj2->function = 0;
     }
     return result;
 }

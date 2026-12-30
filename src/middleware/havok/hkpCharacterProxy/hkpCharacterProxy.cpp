@@ -157,7 +157,7 @@ namespace {
 // Struct_140b9ffa0_tab: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b9ffa0_tab {
     unsigned char _pad_0[0xB8];
-    void* unkB8;                        // B8
+    void* ent;                        // B8  src: GUESS (low)
     int unkC0;                          // C0
     unsigned char _pad_C4[0x4];
 };
@@ -261,7 +261,7 @@ void hkpCharacterProxy::resolveContacts(char* object /* src: GUESS (low) */, voi
         Struct_140b9ffa0_tab* tab = (Struct_140b9ffa0_tab*)((char*)unk30 + unk30->unk20);
         long long n = tab->unkC0;
         if (n > 0) {
-            int* ent = (int*)tab->unkB8;
+            int* ent = (int*)tab->ent;
             long long k = 0;
             while (k < n && ent[4 * k] != 0x1300)
                 ++k;

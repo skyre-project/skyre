@@ -17,7 +17,7 @@ namespace {
 struct Struct_140792f10_oldBuckets {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long freeNode;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140792f10_oldBuckets) == 0x18, "Struct_140792f10_oldBuckets layout");
 }
@@ -35,7 +35,7 @@ namespace {
 // Struct_140792f10_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140792f10_cur {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140792f10_cur) == 0x18, "Struct_140792f10_cur layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140792f10_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140792f10_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140792f10_prev) == 0x18, "Struct_140792f10_prev layout");
 }
@@ -83,14 +83,14 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
     if (oldBuckets && oldCapacity) {
         do {
             --oldCapacity;
-            if (oldBuckets->unk10) {
+            if (oldBuckets->freeNode) {
                 int hash1;  // src: GUESS (medium)
                 BSCRC32_CRC_4Bytes((unsigned*)&hash1, ((unsigned*)oldBuckets)[0]);
                 char* buckets = (char*)self->unk618;  // src: GUESS (medium)
                 if (buckets) {
                     int mask = self->unk04 - 1;  // src: GUESS (medium)
                     Struct_140792f10_oldBuckets* slot = (Struct_140792f10_oldBuckets*)(buckets + 0x18ULL * ((unsigned)hash1 & (unsigned)mask));  // src: GUESS (medium)
-                    if (slot->unk10) {
+                    if (slot->freeNode) {
                         int freeCount = self->unk08;  // src: GUESS (low)
                         Struct_140792f10_freeNode* freeNode = 0;  // src: GUESS (low)
                         if (freeCount) {
@@ -113,44 +113,44 @@ extern "C" unsigned long long sub_140792f10(Struct_140792b90* self /* src: GUESS
                             if (freeNode) {
                                 freeNode->unk00 = *(unsigned long long*)oldBuckets;
                                 freeNode->unk08 = oldBuckets->unk08;
-                                *(unsigned long long*)&freeNode->unk10 = oldBuckets->unk10;
-                                result = slot->unk10;
+                                *(unsigned long long*)&freeNode->unk10 = oldBuckets->freeNode;
+                                result = slot->freeNode;
                                 *(unsigned long long*)&freeNode->unk10 = result;
-                                *(char**)&slot->unk10 = (char*)freeNode;
+                                *(char**)&slot->freeNode = (char*)freeNode;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
                                 sub_1000000000001a3();
-                                result = slot->unk10;
-                                slot->unk10 = result;
-                                slot->unk10 = 0;
+                                result = slot->freeNode;
+                                slot->freeNode = result;
+                                slot->freeNode = 0;
                             }
                         } else {
-                            Struct_140792f10_cur* cur = (Struct_140792f10_cur*)prev->unk10;  // src: GUESS (medium)
+                            Struct_140792f10_cur* cur = (Struct_140792f10_cur*)prev->freeNode;  // src: GUESS (medium)
                             while ((char*)cur != (char*)slot) {
                                 prev = (Struct_140792f10_prev*)cur;
-                                cur = (Struct_140792f10_cur*)cur->unk10;
+                                cur = (Struct_140792f10_cur*)cur->next;
                             }
                             if (freeNode) {
                                 freeNode->unk00 = *(unsigned long long*)slot;
                                 freeNode->unk08 = slot->unk08;
-                                *(unsigned long long*)&freeNode->unk10 = slot->unk10;
+                                *(unsigned long long*)&freeNode->unk10 = slot->freeNode;
                             } else {
                                 *sub_1000000000001a1() = 0x16;
                                 sub_1000000000001a3();
                             }
-                            prev->unk10 = (char*)freeNode;
+                            prev->freeNode = (char*)freeNode;
                             *(unsigned long long*)slot = *(unsigned long long*)oldBuckets;
                             slot->unk08 = oldBuckets->unk08;
-                            slot->unk10 = oldBuckets->unk10;
+                            slot->freeNode = oldBuckets->freeNode;
                             result = self->unk10;
-                            slot->unk10 = result;
+                            slot->freeNode = result;
                         }
                     } else {
                         *(unsigned long long*)slot = *(unsigned long long*)oldBuckets;
                         slot->unk08 = oldBuckets->unk08;
-                        slot->unk10 = oldBuckets->unk10;
+                        slot->freeNode = oldBuckets->freeNode;
                         result = self->unk10;
-                        slot->unk10 = result;
+                        slot->freeNode = result;
                         --*(int*)&self->unk08;
                     }
                 }

@@ -24,7 +24,7 @@ namespace {
 // Struct_140fc60b0_nodeAddr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc60b0_nodeAddr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* freeList;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc60b0_nodeAddr) == 0x10, "Struct_140fc60b0_nodeAddr layout");
 }
@@ -216,14 +216,14 @@ extern "C" bool sub_140fc60b0(Ctx* c, unsigned bucket, Opaque_140fc60b0_key* key
                             _mm_mfence();
                             if (okUnlink) {
                                 Struct_140fc60b0_nodeAddr* nodeAddr = (Struct_140fc60b0_nodeAddr*)(c->cur & ~1ULL);
-                                RefObj* oldObj = (RefObj*)nodeAddr->unk08;
+                                RefObj* oldObj = (RefObj*)nodeAddr->freeList;
                                 if (oldObj) {
-                                    nodeAddr->unk08 = nullptr;
+                                    nodeAddr->freeList = nullptr;
                                     if (oldObj) {
                                         oldObj->Release();
                                     }
                                 }
-                                *(uint64_t*)&nodeAddr->unk08 = c->freeList;
+                                *(uint64_t*)&nodeAddr->freeList = c->freeList;
                                 c->freeList = (uint64_t)nodeAddr;
                                 ++c->freeCount;
                                 if (c->freeCount == c->table->reclaimMax) {
@@ -252,12 +252,12 @@ extern "C" bool sub_140fc60b0(Ctx* c, unsigned bucket, Opaque_140fc60b0_key* key
                     goto retry_search;
                 }
                 Struct_140fc60b0_nodeAddr* retired = (Struct_140fc60b0_nodeAddr*)(c->cur & ~1ULL);
-                RefObj* obj = (RefObj*)retired->unk08;
+                RefObj* obj = (RefObj*)retired->freeList;
                 if (obj) {
-                    retired->unk08 = nullptr;
+                    retired->freeList = nullptr;
                     obj->Release();
                 }
-                *(uint64_t*)&retired->unk08 = c->freeList;
+                *(uint64_t*)&retired->freeList = c->freeList;
                 c->freeList = (uint64_t)retired;
                 if (++c->freeCount == c->table->reclaimMax) {
                     BSSynchronizedMap_PruneStaleNodes((char**)c);

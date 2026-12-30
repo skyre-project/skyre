@@ -22,7 +22,7 @@ namespace {
 struct Struct_140c78550_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int mask;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c78550_a1) == 0x10, "Struct_140c78550_a1 layout");
 }
@@ -40,12 +40,12 @@ extern "C" __int64 hkMapBase_int_resizeTable(void* self, void* allocator, int wa
 struct Opaque_140c78550_a2;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" uint32_t sub_140c78550(Struct_140c78550_a1* map /* src: GUESS (low) */, Opaque_140c78550_a2* allocator /* src: GUESS (medium) */, uint32_t hashKey /* src: GUESS (medium) */, const Val24* key /* src: GUESS (low) */) {
     int count = map->unk08 & 0x7FFFFFFF;
-    int mask = map->unk0C;
+    int mask = map->mask;
     if (count * 2 > mask) {
         hkMapBase_int_resizeTable(map, allocator, mask * 2 + 2);
     }
 
-    uint32_t curMask = map->unk0C;
+    uint32_t curMask = map->mask;
     uint32_t isNew = 1;
     char* data = (char*)map->unk00;
     uint32_t idx = (hashKey * 0x9E3779B1u) & curMask;

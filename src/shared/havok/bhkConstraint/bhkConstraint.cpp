@@ -179,7 +179,7 @@ namespace {
 // Struct_141091970_v3: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141091970_v3 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* referencedObject;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141091970_v3) == 0x30, "Struct_141091970_v3 layout");
 }
@@ -247,7 +247,7 @@ namespace {
 struct Struct_141091ca0_entry1 {
     unsigned long long unk00;           // 00
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141091ca0_entry1) == 0x18, "Struct_141091ca0_entry1 layout");
 }
@@ -256,8 +256,8 @@ namespace {
 struct Struct_141091ca0_linkedNode {
     Struct_141091ca0_unk00* unk00;  // 00
     unsigned char _pad_8[0x10];
-    long long unk18;                    // 18
-    unsigned long long unk20;           // 20
+    long long firstLink;                    // 18  src: GUESS (low)
+    unsigned long long secondLink;           // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141091ca0_linkedNode) == 0x28, "Struct_141091ca0_linkedNode layout");
 }
@@ -517,11 +517,11 @@ void bhkConstraint::SetEntityA_141091970(hkReferencedObject* referencedObject) {
         if (referencedObject) {
             referencedObject->AddReference();
         }
-        RefObj* refObj = (RefObj*)wrapper->unk28;
+        RefObj* refObj = (RefObj*)wrapper->referencedObject;
         if (refObj) {
             ((void (*)(hkReferencedObject* obj))hkReferencedObject_RemoveReference)((hkReferencedObject*)refObj);
         }
-        wrapper->unk28 = referencedObject;
+        wrapper->referencedObject = referencedObject;
     }
 }
 
@@ -550,12 +550,12 @@ Struct_141091ca0_entry1* CloneMapFind_141091ca0(NiCloningProcess* cache, unsigne
     if (!entry)
         return 0;
     entry += (cache->cloneMap.capacity - 1) & hash;
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     do {
         if (entry->unk00 == key)
             return entry;
-        entry = (Struct_141091ca0_entry1*)entry->unk10;
+        entry = (Struct_141091ca0_entry1*)entry->next;
     } while ((char*)entry != (char*)cache->cloneMap.sentinel);
     return 0;
 }
@@ -575,12 +575,12 @@ void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low)
     if (cache->scale.x != 1.0f)
         ((hkConstraintCinfo*)linkedNode)->CloneData(nullptr, cache);
 
-    hkpWorldObject* firstLink = (hkpWorldObject*)linkedNode->unk18;  // src: GUESS (medium) link at node+0x18
+    hkpWorldObject* firstLink = (hkpWorldObject*)linkedNode->firstLink;  // src: GUESS (medium) link at node+0x18
     unsigned long long key1 = firstLink ? firstLink->userData : 0;  // src: GUESS (medium) first node key
-    hkpWorldObject* secondLink = (hkpWorldObject*)linkedNode->unk20;  // src: GUESS (medium) link at node+0x20
+    hkpWorldObject* secondLink = (hkpWorldObject*)linkedNode->secondLink;  // src: GUESS (medium) link at node+0x20
     NiObject* key2 = (NiObject*)(secondLink ? secondLink->userData : 0);  // src: GUESS (medium) second node key
-    linkedNode->unk18 = 0;
-    linkedNode->unk20 = 0;
+    linkedNode->firstLink = 0;
+    linkedNode->secondLink = 0;
 
     // first key: its clone is the cached entry, if the map has one
     if (key1) {
@@ -588,7 +588,7 @@ void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low)
         Struct_141091ca0_entry1* entry1 = CloneMapFind_141091ca0(cache, key1, hash1);
         if (entry1) {
             bhkRefObject* found1 = (bhkRefObject*)entry1->unk08;
-            linkedNode->unk18 = found1 ? (long long)found1->referencedObject : 0;
+            linkedNode->firstLink = found1 ? (long long)found1->referencedObject : 0;
         }
 
         // second key: the same lookup, falling back to a fresh clone of the object
@@ -596,7 +596,7 @@ void bhkConstraint::CopyMembers_141091ca0(bhkConstraint* ctx /* src: GUESS (low)
             BSCRC32_CRC_8Bytes(&hash2, (unsigned long long)key2);
             Struct_141091ca0_entry1* entry2 = CloneMapFind_141091ca0(cache, (unsigned long long)key2, hash2);
             long long found2 = entry2 ? entry2->unk08 : (long long)key2->CreateClone(cache);
-            linkedNode->unk20 = found2 ? (unsigned long long)((bhkRefObject*)found2)->referencedObject : 0;
+            linkedNode->secondLink = found2 ? (unsigned long long)((bhkRefObject*)found2)->referencedObject : 0;
         }
     }
     }

@@ -84,7 +84,7 @@ namespace {
 // Struct_14050e440_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050e440_head {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long stripeHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050e440_head) == 0x20, "Struct_14050e440_head layout");
 }
@@ -274,7 +274,7 @@ namespace {
 // Struct_140fcb160_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcb160_node {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcb160_node) == 0x20, "Struct_140fcb160_node layout");
 }
@@ -368,9 +368,9 @@ char BSResource::DrainStripedQueue(char* self) {
         Struct_14050e440_head* head = (Struct_14050e440_head*)(*stripeHead);  // src: GUESS (medium) (popped list head)
         if (head) {
             node = head;
-            *stripeHead = head->unk18;
+            *stripeHead = head->stripeHead;
             hasNode = 1;
-            head->unk18 = 0;
+            head->stripeHead = 0;
             if (!*stripeHead)
                 *(long long**)&((Struct_14050e440_self_el*)((Struct_14050e440_self_h*)self)->unk128)[stripe].unk10[0] = stripeHead;
         } else {
@@ -682,8 +682,8 @@ void BSResource::DrainSubmissionSlot(Struct_14020bed0* self) {
         MergeSortLinkedListByKey_ca080(&slot->unk60, &list, tmp);
         Struct_140fcb160_node* node = (Struct_140fcb160_node*)list;  // src: GUESS (medium) current node being dispatched
         while (node != 0) {
-            char* next = node->unk18;  // src: GUESS (medium) next node in the detached list
-            node->unk18 = 0;
+            char* next = node->next;  // src: GUESS (medium) next node in the detached list
+            node->next = 0;
             BSResource_EntryDB_ReleaseEntry_0c050(self, node);
             node = (Struct_140fcb160_node*)next;
         }

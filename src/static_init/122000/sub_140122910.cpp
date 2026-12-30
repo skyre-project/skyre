@@ -4,7 +4,7 @@
 namespace {
 // Struct_140122910_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140122910_a {
-    char* unk00;                        // 00
+    char* leftChars;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned long long unk18;           // 18
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140122910_a) == 0x20, "Struct_140122910_a layout");
 namespace {
 // Struct_140122910_b: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140122910_b {
-    char* unk00;                        // 00
+    char* rightChars;                        // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned long long unk18;           // 18
@@ -28,9 +28,9 @@ extern "C" bool sub_140122910(void* Buf1, void* Buf2) {
   Struct_140122910_a* a = (Struct_140122910_a*)Buf1;
   Struct_140122910_b* b = (Struct_140122910_b*)Buf2;
   const char* rightChars = (char*)b;
-  if (b->unk18 >= 0x10) rightChars = b->unk00;
+  if (b->unk18 >= 0x10) rightChars = b->rightChars;
   const char* leftChars = (char*)a;
-  if (a->unk18 >= 0x10) leftChars = a->unk00;
+  if (a->unk18 >= 0x10) leftChars = a->leftChars;
   size_t n = *(size_t*)&a->unk10;
   return n == *(size_t*)&b->unk10 && !crt_memcmp(leftChars, rightChars, n);
 }

@@ -4,7 +4,7 @@ namespace {
 // Struct_140d4c9c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4c9c0_a1 {
     char unk00;                         // 00
-    char unk01;                         // 01
+    char secondChar;                         // 01  src: GUESS (low)
     char unk02;                         // 02
     char unk03;                         // 03
     char unk04;                         // 04
@@ -28,7 +28,7 @@ extern "C" int sub_140d4c9c0(Struct_140d4c9c0_a1* textCursor /* src: GUESS (medi
     }
     if (c0 != 0x5F)
         return -1;
-    char secondChar = textCursor->unk01;
+    char secondChar = textCursor->secondChar;
     if (isCaseSensitive) {
         if (secondChar != 0x6C || textCursor->unk02 != 0x65 || textCursor->unk03 != 0x76 || textCursor->unk04 != 0x65 || textCursor->unk05 != secondChar)
             return -1;

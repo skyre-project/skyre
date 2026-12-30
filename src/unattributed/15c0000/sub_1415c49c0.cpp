@@ -18,9 +18,9 @@ namespace {
 // Struct_1415c49c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c49c0_self {
     unsigned char _pad_0[0xA0];
-    Struct_1415c49c0_subB* unkA0;  // A0
+    Struct_1415c49c0_subB* subA;  // A0  src: GUESS (low)
     unsigned char _pad_A8[0x8];
-    Struct_1415c49c0_subB* unkB0;  // B0
+    Struct_1415c49c0_subB* subB;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c49c0_self) == 0xB8, "Struct_1415c49c0_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" char DAT_141b59b80[];
 
 extern "C" long long sub_1415c49c0(Struct_1415c49c0_self* self /* src: GUESS (high) */) {
     typedef long long (*Fn)(void*);
-    Struct_1415c49c0_subB* subA = self->unkA0;  // src: GUESS (medium) first ArrowScroller sub-object
+    Struct_1415c49c0_subB* subA = self->subA;  // src: GUESS (medium) first ArrowScroller sub-object
     Fn teardownA = *(Fn*)(subA->unk00)->unk10;  // src: GUESS (medium) slot-2 teardown
     if ((char*)subA->unk00 == ArrowScroller_vftable) {
         if (subA->unk8C) {
@@ -57,7 +57,7 @@ extern "C" long long sub_1415c49c0(Struct_1415c49c0_self* self /* src: GUESS (hi
     } else {
         teardownA(subA);
     }
-    Struct_1415c49c0_subB* subB = self->unkB0;  // src: GUESS (medium) second ArrowScroller sub-object
+    Struct_1415c49c0_subB* subB = self->subB;  // src: GUESS (medium) second ArrowScroller sub-object
     long long result = (long long)subB->unk00;  // src: GUESS (medium) return value of the last teardown
     Fn teardownB = *(Fn*)(subB->unk00)->unk10;  // src: GUESS (medium) slot-2 teardown
     if ((char*)subB->unk00 != ArrowScroller_vftable)

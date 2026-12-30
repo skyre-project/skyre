@@ -29,7 +29,7 @@ namespace {
 // Struct_140a92680_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a92680_v4 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* leadingComment;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140a92680_v4) == 0x18, "Struct_140a92680_v4 layout");
@@ -38,7 +38,7 @@ namespace {
 // Struct_140a92680_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a92680_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a92680_a2) == 0x18, "Struct_140a92680_a2 layout");
 }
@@ -201,11 +201,11 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
     if ((unsigned int)this->commentStyle == 0)
         return;
 
-    Struct_140a92680_v4* comments = (Struct_140a92680_v4*)jsonNode->unk10;
+    Struct_140a92680_v4* comments = (Struct_140a92680_v4*)jsonNode->comments;
     if (!comments)
         return;
 
-    const char* leadingComment = (const char*)comments->unk08;
+    const char* leadingComment = (const char*)comments->leadingComment;
     if (leadingComment) {
         {
             StdStrNoReset tmp1;
@@ -217,7 +217,7 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
                 std_Insert_string(this->sout, tmp2.c_str(), tmp2.size);
             }
         }
-        comments = (Struct_140a92680_v4*)jsonNode->unk10;
+        comments = (Struct_140a92680_v4*)jsonNode->comments;
     }
 
     if (comments && comments->unk10) {
@@ -229,7 +229,7 @@ void Json__BuiltStyledStreamWriter::writeValue(void* a2__p) {
             if (prefix->res >= 0x10)
                 pstr = prefix->ptr;
             std_Insert_string(os, pstr, plen);
-            comments = (Struct_140a92680_v4*)jsonNode->unk10;
+            comments = (Struct_140a92680_v4*)jsonNode->comments;
         }
 
         StdStrNoReset tmp3;

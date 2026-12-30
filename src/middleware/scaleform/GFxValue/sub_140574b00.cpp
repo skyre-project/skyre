@@ -20,7 +20,7 @@ struct Struct_140574b00_v6 {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int code;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0xC];
     void* unk28;  // 28
 };
@@ -79,7 +79,7 @@ struct GFxValue {
 
 extern "C" void sub_140574b00(Struct_140570af0* object /* src: GUESS (low) */, EventArg event /* src: GUESS (low) */, char* out /* src: GUESS (medium) */) {
     Struct_140574b00_v6* data = (Struct_140574b00_v6*)event.data;
-    unsigned int code = data->unk18;
+    unsigned int code = data->code;
     if (code == 0) {
         g_bContentMenuHandleNextImageFailure = 1;
         const char* str = (const char*)data->unk28;

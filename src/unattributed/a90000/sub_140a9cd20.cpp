@@ -9,9 +9,9 @@
 namespace {
 // Struct_140a9cd20_treeDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9cd20_treeDesc {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long tree;                    // 00  src: GUESS (low)
+    long long maxCode;                    // 08  src: GUESS (low)
+    long long statDesc;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a9cd20_treeDesc) == 0x18, "Struct_140a9cd20_treeDesc layout");
 }
@@ -19,10 +19,10 @@ static_assert(sizeof(Struct_140a9cd20_treeDesc) == 0x18, "Struct_140a9cd20_treeD
 namespace {
 // Struct_140a9cd20_statDesc: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a9cd20_statDesc {
-    long long unk00;                    // 00
+    long long stree;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long extraBase;                    // 10  src: GUESS (low)
+    long long maxLength;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a9cd20_statDesc) == 0x20, "Struct_140a9cd20_statDesc layout");
 }
@@ -34,13 +34,13 @@ struct Ct {
 }  // namespace
 
 extern "C" void sub_140a9cd20(Struct_140a97980* self /* src: GUESS (high) deflate_state */, Struct_140a9cd20_treeDesc* treeDesc /* src: GUESS (high) tree_desc */) {
-    Struct_140a9cd20_statDesc* statDesc = (Struct_140a9cd20_statDesc*)treeDesc->unk10;  // src: GUESS (medium) stat_desc pointer
-    Ct* tree = (Ct*)treeDesc->unk00;  // src: GUESS (medium) dyn_tree nodes
-    int maxCode = treeDesc->unk08;  // src: GUESS (medium) max_code
-    Ct* stree = (Ct*)statDesc->unk00;  // src: GUESS (medium) static_tree
+    Struct_140a9cd20_statDesc* statDesc = (Struct_140a9cd20_statDesc*)treeDesc->statDesc;  // src: GUESS (medium) stat_desc pointer
+    Ct* tree = (Ct*)treeDesc->tree;  // src: GUESS (medium) dyn_tree nodes
+    int maxCode = treeDesc->maxCode;  // src: GUESS (medium) max_code
+    Ct* stree = (Ct*)statDesc->stree;  // src: GUESS (medium) static_tree
     int* extra = (int*)statDesc->unk08;  // src: GUESS (medium) extra_bits
-    int extraBase = statDesc->unk10;  // src: GUESS (medium) extra_base
-    int maxLen = statDesc->unk18;  // src: GUESS (medium) max_length
+    int extraBase = statDesc->extraBase;  // src: GUESS (medium) extra_base
+    int maxLen = statDesc->maxLength;  // src: GUESS (medium) max_length
     unsigned short* blCount = &self->unkB88;  // src: GUESS (medium) bl_count
     int* heap = (int*)&self->unkBA8;  // src: GUESS (medium) heap
     int overflow = 0;  // src: GUESS (medium) Kraft-sum overflow

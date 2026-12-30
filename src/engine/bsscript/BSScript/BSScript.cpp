@@ -342,11 +342,11 @@ namespace {
 // Struct_140a18520_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a18520_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a18520_self) == 0x28, "Struct_140a18520_self layout");
 }
@@ -874,9 +874,9 @@ long long BSScript::ClearEntries(void* self__p) {
     SKD_FN(140a18520);
     Struct_140a18520_self* self /* src: GUESS (medium) */ = (Struct_140a18520_self*)self__p;
     s64 ret_value;  // src: GUESS (low) unused return slot
-    Struct_140a18520_entries* entries = (Struct_140a18520_entries*)self->unk20;  // src: GUESS (medium) entry array base
+    Struct_140a18520_entries* entries = (Struct_140a18520_entries*)self->entries;  // src: GUESS (medium) entry array base
     if (entries) {
-        unsigned count = self->unk04;  // src: GUESS (medium) entry count
+        unsigned count = self->count;  // src: GUESS (medium) entry count
         if (count) {
             do {
                 --count;
@@ -887,17 +887,17 @@ long long BSScript::ClearEntries(void* self__p) {
                 }
                 ++entries;
             } while (count);
-            entries = (Struct_140a18520_entries*)self->unk20;
+            entries = (Struct_140a18520_entries*)self->entries;
         }
         // One-time init guard for the memory manager.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entries, false);
-        *(long long*)&self->unk04 = 0;
-        self->unk20 = 0;
+        *(long long*)&self->count = 0;
+        self->entries = 0;
         self->unk0C = 0;
     } else {
-        *(long long*)&self->unk04 = 0;
+        *(long long*)&self->count = 0;
         self->unk0C = 0;
     }
     return ret_value;  // src: GUESS (low)

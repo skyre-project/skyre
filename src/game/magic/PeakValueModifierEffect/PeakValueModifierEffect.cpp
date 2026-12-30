@@ -19,7 +19,7 @@ namespace {
 // Struct_1405d9ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d9ec0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d9ec0_node) == 0x10, "Struct_1405d9ec0_node layout");
 }
@@ -125,7 +125,7 @@ long long PeakValueModifierEffect::ClearTargetImpl_1405d9ec0() {
                 else
                     matched = 0;
             }
-            node = (Struct_1405d9ec0_node*)node->unk08;
+            node = (Struct_1405d9ec0_node*)node->next;
         } while (!matched);
     }
     return ValueModifierEffect_ClearTargetImpl(this);

@@ -26,7 +26,7 @@ struct Struct_141248430_data {
     unsigned char _pad_1C[0x4];
     char* unk20;  // 20
     unsigned char _pad_28[0x78];
-    unsigned int unkA0;  // A0
+    unsigned int count;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141248430_data) == 0xA8, "Struct_141248430_data layout");
@@ -63,6 +63,6 @@ extern "C" long long sub_141248430(Struct_141248430_data* data /* src: GUESS (me
         } while (idx < count);
     }
     ((FnCount)(*(const MovementPlannerAgentNavmeshBounds_vtbl**)archive)->RegisterWithController)(archive, &count);  // class: GUESS (confidence: medium) (read, not recorded)
-    data->unkA0 = count;
+    data->count = count;
     return count;  // src: GUESS (low)
 }

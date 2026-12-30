@@ -11,7 +11,7 @@ namespace {
 // Struct_141241420_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141241420_self {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float radius;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_141241420_self) == 0x10, "Struct_141241420_self layout");
@@ -53,7 +53,7 @@ bool GroundPathRayValidator::ValidateZDelta_141241420(float* origin /* src: GUES
     Struct_141241420_self* self /* src: GUESS (low) */ = (Struct_141241420_self*)this;
     float radius;  // src: GUESS (medium) -- kind-dependent radius
     if (*(int*)target == 3)
-        radius = self->unk08;
+        radius = self->radius;
     else
         radius = *(float*)fSmoothingStepHeight_Pathfinding;  // src: GUESS (low)
     float dy = target[2] - origin[2];  // src: GUESS (medium)

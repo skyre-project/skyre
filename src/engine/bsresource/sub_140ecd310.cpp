@@ -17,8 +17,8 @@ namespace {
 // Struct_140ecd310_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ecd310_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* job;                        // 10  src: GUESS (low)
+    int index;                          // 18  src: GUESS (low)
     unsigned int unk1C;                 // 1C
 };
 static_assert(sizeof(Struct_140ecd310_self) == 0x20, "Struct_140ecd310_self layout");
@@ -31,13 +31,13 @@ extern "C" void sub_140ecd310(Struct_140ecd310_self* self /* src: GUESS (medium)
             ((void (*)(void*))(((void**)job->unk00))[2])(job);
             _mm_mfence();
         }
-        self->unk18 = idx;  // src: GUESS (medium) cursor index of the submitted job
+        self->index = idx;  // src: GUESS (medium) cursor index of the submitted job
     } else {
         if (((bool (*)(void*))(((void**)job->unk00))[1])(job)) {
             // enqueue job into the ring and advance the write pointer and count
-            *(char**)self->unk10 = (char*)job;
+            *(char**)self->job = (char*)job;
             ++self->unk1C;
-            self->unk10 = &job->unk10;
+            self->job = &job->unk10;
             _mm_mfence();
             job->unk08 = 0;  // release the job slot back to free
         } else {
@@ -46,6 +46,6 @@ extern "C" void sub_140ecd310(Struct_140ecd310_self* self /* src: GUESS (medium)
             job->unk08 = 0;
             ((void (*)(void*))vt[2])(job);
         }
-        self->unk18 = idx;  // src: GUESS (medium) cursor index of the submitted job
+        self->index = idx;  // src: GUESS (medium) cursor index of the submitted job
     }
 }

@@ -10,7 +10,7 @@ struct Struct_1402422f0_obj {
     unsigned char _pad_0[0x1A];
     char unk1A;  // 1A
     unsigned char _pad_1B[0x182];
-    signed char unk19D;  // 19D
+    signed char index;  // 19D  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402422f0_obj) == 0x19E, "Struct_1402422f0_obj layout");
 }
@@ -32,7 +32,7 @@ extern "C" __int64 sub_1402422f0(InventoryUtils___A0x3f954fdf__GetWornMaskVisito
                 obj = (Struct_1402422f0_obj*)*itemRef;
                 if (obj && obj->unk1A != 0x1f) {
                     if (obj->unk1A == 0x29) {
-                        int idx = obj->unk19D;
+                        int idx = obj->index;
                         wornMask = -1;
                         if (idx != -1 && idx < 10)
                             wornMask = weaponToBipedObject[idx];

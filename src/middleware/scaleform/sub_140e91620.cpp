@@ -57,7 +57,7 @@ struct Struct_140e91620_e {
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int flags;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e91620_e) == 0x34, "Struct_140e91620_e layout");
 }
@@ -69,7 +69,7 @@ struct Struct_140e91620_seg {
     unsigned int unk04;                 // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e91620_seg) == 0x18, "Struct_140e91620_seg layout");
 }
@@ -85,7 +85,7 @@ struct Struct_140e91620_a1 {
     unsigned long long unk118;          // 118
     unsigned char _pad_120[0x8];
     void* unk128;                       // 128
-    unsigned long long unk130;          // 130
+    unsigned long long capacity;          // 130  src: GUESS (low)
     unsigned char _pad_138[0x8];
     void* unk140;                       // 140
     unsigned long long unk148;          // 148
@@ -125,10 +125,10 @@ static_assert(sizeof(Struct_140e91620_m) == 0x14, "Struct_140e91620_m layout");
 namespace {
 // Struct_140e91620_ne: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91620_ne {
-    char* unk00;  // 00
+    char* seg;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
+    float xTop;                        // 0C  src: GUESS (low)
+    float xBot;                        // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
@@ -143,7 +143,7 @@ namespace {
 // Struct_140e91620_v68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91620_v68 {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
+    float leftEndX;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     unsigned char _pad_14[0x20];
     unsigned int unk34;  // 34
@@ -155,7 +155,7 @@ namespace {
 // Struct_140e91620_v69: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e91620_v69 {
     unsigned char _pad_0[0xC];
-    float unk0C;                        // 0C
+    float rightStartX;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     unsigned char _pad_14[0x20];
     unsigned int unk34;  // 34
@@ -222,11 +222,11 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
         do {
             Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)tessellator->unk110)[edgeSeq];
             Struct_140e91620_seg* seg = (Struct_140e91620_seg*)*(char**)e;
-            unsigned flags = e->unk30 & 0xFFFFFFF7u;
-            e->unk30 = flags;
+            unsigned flags = e->flags & 0xFFFFFFF7u;
+            e->flags = flags;
             float yb = vpos((char*)tessellator, seg->unk04)[1];
             if (yb == scanY) {
-                char* next = seg->unk10;
+                char* next = seg->next;
                 if (next) {
                     *(char**)e = next;
                     e->unk0C = *(unsigned*)vpos((char*)tessellator, *(unsigned*)next);
@@ -240,11 +240,11 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
                     unsigned* list = (unsigned int*)tessellator->unk140;
                     tessellator->unk148 = n + 1;
                     list[n] = edgeSeq;
-                    e->unk30 |= 8u;
+                    e->flags |= 8u;
                 } else {
                     flagBits |= 2u;
                     e->unk0C = *(unsigned*)&e->unk10;
-                    e->unk30 = flags | 0xA;
+                    e->flags = flags | 0xA;
                 }
             } else {
                 e->unk0C = *(unsigned*)&e->unk10;
@@ -267,11 +267,11 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
     // insert the new edges, ordered by (x top, x bottom)
     for (; newEdgeLeft; --newEdgeLeft) {
         Struct_140e91620_ne* ne = (Struct_140e91620_ne*)((char**)tessellator->unkD8)[start++];
-        Struct_140e91620_seg* seg = (Struct_140e91620_seg*)ne->unk00;
+        Struct_140e91620_seg* seg = (Struct_140e91620_seg*)ne->seg;
         unsigned va = *(unsigned*)seg;
         unsigned vb = seg->unk04;
         float xTop = vpos((char*)tessellator, va)[0];
-        ne->unk0C = xTop;
+        ne->xTop = xTop;
         ne->unk30 = 8;
         float* pb = vpos((char*)tessellator, vb);
         float xBot;
@@ -281,7 +281,7 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
             float* pa = vpos((char*)tessellator, va);
             xBot = (scanYBottom - pa[1]) * seg->unk08 + pa[0];
         }
-        ne->unk10 = xBot;
+        ne->xBot = xBot;
 
         long long lo = 0;
         long long cnt = tessellator->unk118;
@@ -330,7 +330,7 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
         if (tessellator->unk118) {
             do {
                 Struct_140e91620_e* e = (Struct_140e91620_e*)((char**)tessellator->unk110)[edgeIdx];
-                if (!(*(unsigned char*)&e->unk30 & 2)) {
+                if (!(*(unsigned char*)&e->flags & 2)) {
                     unsigned long long n = tessellator->unk148;
                     unsigned* list = (unsigned int*)tessellator->unk140;
                     tessellator->unk148 = n + 1;
@@ -360,7 +360,7 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
                         if ((char*)edgeArrayRef != (char*)&tessellator->unk128) {
                             unsigned long long capacity = tessellator->unk118;
                             GArrayUnsafeBase_Reserve_8e020(&tessellator->unk128, capacity, 0);
-                            tessellator->unk130 = capacity;
+                            tessellator->capacity = capacity;
                             if (capacity) memmove(tessellator->unk128, *(void**)edgeArrayRef, 8 * capacity);
                             listIdx = listIdxSaved;
                         }
@@ -374,8 +374,8 @@ extern "C" int sub_140e91620(Struct_140e91620_a1* tessellator /* src: GUESS (med
                             } while ((unsigned long long)rebuildIdx < tessellator->unk118);
                         }
                     }
-                    float rightStartX = rightEdge->unk0C;
-                    float leftEndX = leftEdge->unk0C;
+                    float rightStartX = rightEdge->rightStartX;
+                    float leftEndX = leftEdge->leftEndX;
                     struct {
                         unsigned a;
                         unsigned b;

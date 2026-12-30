@@ -7,7 +7,7 @@ namespace {
 // Struct_141257c70_a5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257c70_a5 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141257c70_a5) == 0x40, "Struct_141257c70_a5 layout");
 }
@@ -23,15 +23,15 @@ extern "C" long long sub_141257c70(char* self /* src: GUESS (medium) */, char* o
     long long requestMarketplaceById = -1;
     if (self[9]) {
         copy = 0;
-        void** unk38 = (void**)callbackHolder->unk38;
+        void** unk38 = (void**)callbackHolder->function;
         if (unk38)
             copy = ((long long (*)(void*, void*))(*(void***)unk38)[0])(unk38, buffer);
         requestMarketplaceById = sub_141292a50(object, requestFirst, requestSecond, buffer);
     }
-    char* function = (char*)callbackHolder->unk38;
+    char* function = (char*)callbackHolder->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callbackHolder);
-        callbackHolder->unk38 = 0;
+        callbackHolder->function = 0;
     }
     return requestMarketplaceById;
 }

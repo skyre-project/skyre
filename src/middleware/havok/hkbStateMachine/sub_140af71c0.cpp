@@ -75,7 +75,7 @@ namespace {
 struct Struct_140af71c0_sm {
     unsigned char _pad_0[0x90];
     unsigned char unk90[0x6C];          // 90  src: SHAPE (embedded object: address only)
-    int unkFC;                          // FC
+    int startId;                          // FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af71c0_sm) == 0x100, "Struct_140af71c0_sm layout");
 }
@@ -145,7 +145,7 @@ extern "C" void sub_140af71c0(hkbStateMachine* self, Struct_140c40020* ctx, Ref*
             startId = findState(self, ref->toStateId);
         } else {
             sm = (Struct_140af71c0_sm*)hkbBehaviorGraph_getNodeClone_ce3b0(graph, hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(graph->globalTransitionData + 0x50, ref->smId, 0));
-            startId = sm->unkFC;
+            startId = sm->startId;
         }
         void* n = hkbStateMachine_getNestedStateMachineTemplate(sm, graph, startId);
         if (n) {

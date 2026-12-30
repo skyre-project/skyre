@@ -41,7 +41,7 @@ namespace {
 // Struct_1403c2ae0_actor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c2ae0_actor {
     unsigned char _pad_0[0xF8];
-    void* unkF8;  // F8
+    void* proc;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c2ae0_actor) == 0x100, "Struct_1403c2ae0_actor layout");
 }
@@ -110,7 +110,7 @@ void TESNPC::InitParts(TESObjectREFR* ref /* src: GUESS (high) */, Opaque_1403c2
             if (*(void**)slot) return;
     }
     Struct_1403c2ae0_actor* actor = (Struct_1403c2ae0_actor*)(ref->formType == '>' ? ((char*)ref) : 0);  // src: GUESS (medium) actor-type ref
-    if (actor && actor->unkF8) AIProcess_Set3DUpdateFlag(actor->unkF8, 1);
+    if (actor && actor->proc) AIProcess_Set3DUpdateFlag(actor->proc, 1);
     if (!TESObjectREFR_Get3D2(ref) || force) {
         unsigned char run = TESActorBase_ShouldRunInitDefaultWorn(this, ref) | (unsigned char)force;  // src: GUESS (medium) run default outfit
         if ((this->bodyTintColorR || ((int)this->formID) == 7) &&
@@ -127,7 +127,7 @@ void TESNPC::InitParts(TESObjectREFR* ref /* src: GUESS (high) */, Opaque_1403c2
         if (run) {
             bool def = true;  // src: GUESS (low) default-outfit flag
             if (actor) {
-                Struct_1403c2ae0_proc* proc = (Struct_1403c2ae0_proc*)actor->unkF8;  // src: GUESS (low) actor process
+                Struct_1403c2ae0_proc* proc = (Struct_1403c2ae0_proc*)actor->proc;  // src: GUESS (low) actor process
                 if (proc) {
                     char* t = proc->unk20 ? (char*)&proc->unk18 : 0;  // src: GUESS (low) process sub-object
                     if (t && ((((Struct_1403c2ae0_t*)t)->unk24 >> 21) & def)) def = false;

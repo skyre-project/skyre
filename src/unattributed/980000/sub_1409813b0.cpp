@@ -17,7 +17,7 @@ namespace {
 struct Struct_1409813b0_bucket {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_1409813b0_bucket* unk10;  // 10
+    Struct_1409813b0_bucket* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409813b0_bucket) == 0x18, "Struct_1409813b0_bucket layout");
 }
@@ -29,9 +29,9 @@ struct Struct_1409813b0_graph {
     unsigned char unk08[0x4];           // 08
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* endNode;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_1409813b0_graph) == 0x38, "Struct_1409813b0_graph layout");
@@ -50,14 +50,14 @@ extern "C" unsigned int sub_1409813b0(BGSSkillPerkTreeNode* node /* src: GUESS (
     unsigned int hashKey;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hashKey, (unsigned long long)node);
 
-    char* buckets = (char*)graph->unk28;  // src: GUESS (medium)
+    char* buckets = (char*)graph->buckets;  // src: GUESS (medium)
     if (buckets) {
         uint64_t bucketIdx = (uint64_t)(graph->unk0C - 1) & (uint64_t)hashKey;  // src: GUESS (low)
         Struct_1409813b0_bucket* bucket = (Struct_1409813b0_bucket*)(buckets + bucketIdx * 0x18);  // src: GUESS (low)
-        if (bucket->unk10 != nullptr) {
-            char* endNode = (char*)graph->unk18;  // src: GUESS (low)
+        if (bucket->next != nullptr) {
+            char* endNode = (char*)graph->endNode;  // src: GUESS (low)
             while ((char*)bucket->unk00 != (char*)node) {
-                bucket = bucket->unk10;
+                bucket = bucket->next;
                 if ((char*)bucket == endNode)
                     goto not_found;
             }

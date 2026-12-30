@@ -23,7 +23,7 @@ namespace {
 struct Struct_140835ac0_handleSrc {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* threatRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140835ac0_handleSrc) == 0x10, "Struct_140835ac0_handleSrc layout");
 }
@@ -137,7 +137,7 @@ long long CombatMagicCasterStagger::CheckStartCast_140835ac0(CombatController* a
             BSPointerHandleManagerInterface_GetSmartPointer_676c0((unsigned*)handleSrc, &threatResolved);
             threatRef = (Actor*)threatResolved;
         } else {
-            threatRef = (Actor*)handleSrc->unk08;
+            threatRef = (Actor*)handleSrc->threatRef;
         }
         threatPtr = (char*)threatRef;
         if (threatRef) {

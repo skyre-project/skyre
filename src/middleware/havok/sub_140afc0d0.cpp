@@ -8,7 +8,7 @@ namespace {
 struct Struct_140afc0d0_a1 {
     void* attachments;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140afc0d0_a1) == 0x10, "Struct_140afc0d0_a1 layout");
 }
@@ -23,13 +23,13 @@ extern "C" long long sub_140afc0d0(Struct_140afc0d0_a1* self /* src: GUESS (high
         result = hkbAttachmentManager_detach(self, 0, ((void**)self->attachments)[i]);
         i--;
     }
-    int capacity = self->unk0C;
+    int capacity = self->capacity;
     self->unk08 = 0;
     if (capacity >= 0) {
         hkMemoryAllocator* obj = (hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc;
         result = ((long long (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)obj)->bufFree)(obj, self->attachments, (capacity & 0x3fffffff) << 3);
     }
-    self->unk0C = 0x80000000u;
+    self->capacity = 0x80000000u;
     self->attachments = 0;
     return result;
 }

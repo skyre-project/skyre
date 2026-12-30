@@ -55,7 +55,7 @@ namespace {
 // Struct_1414d79f0_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d79f0_block {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
     Struct_1414d79f0_unk18_el* unk18;  // 18
@@ -161,6 +161,6 @@ extern "C" void sub_1414d79f0(BSScript__UnlinkedTypes__InstructionStream* func /
                 ++opIndex;
             } while (opIndex < block->unk10);
         }
-        block = (Struct_1414d79f0_block*)block->unk08;
+        block = (Struct_1414d79f0_block*)block->next;
     }
 }

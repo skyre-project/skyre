@@ -18,7 +18,7 @@ struct Struct_140926f90_a2 {
     char* unk00;  // 00
     unsigned char _pad_8[0x4];
     unsigned char unk0C;                // 0C
-    unsigned char unk0D;                // 0D
+    unsigned char bval;                // 0D  src: GUESS (medium)
     unsigned char _pad_E[0x2];
 };
 static_assert(sizeof(Struct_140926f90_a2) == 0x10, "Struct_140926f90_a2 layout");
@@ -65,9 +65,9 @@ extern "C" void sub_140926f90(char* itemMovie /* src: GUESS (medium) */, Struct_
         SetMember(itemMovie, "count", v);
     }
     {
-        bool en = entry->unk0D != 0;
+        bool en = entry->bval != 0;
         GFxVal v(en);
-        v.bval = entry->unk0D;
+        v.bval = entry->bval;
         SetMember(itemMovie, "enabled", v);
     }
 }

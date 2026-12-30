@@ -31,9 +31,9 @@ namespace {
 struct Struct_140b48490_a2 {
     Struct_140b48490_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int xRes;                          // 20  src: GUESS (medium)
+    int zRes;                          // 24  src: GUESS (medium)
+    int heightCenter;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140b48490_a2) == 0x30, "Struct_140b48490_a2 layout");
@@ -59,12 +59,12 @@ extern "C" void* sub_140b48490(hkpCompressedSampledHeightFieldShape* self, Struc
     heightField->storage.size = 0;
     heightField->storage.capacityAndFlags = 0x80000000u;
     heightField->heightfieldType = 1;
-    heightField->xRes = srcData->unk20;
-    heightField->zRes = srcData->unk24;
+    heightField->xRes = srcData->xRes;
+    heightField->zRes = srcData->zRes;
     (*(void (**)(void*, unsigned char*))(srcData->unk00)->unk70)(srcData, &flag);
     int cellCount = heightField->zRes * heightField->xRes;
     *(unsigned char*)&heightField->triangleFlip = flag;
-    *(int*)&heightField->heightCenter = srcData->unk28;
+    *(int*)&heightField->heightCenter = srcData->heightCenter;
     (*(__m128*)&heightField->intToFloatScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk30;
     (*(__m128*)&heightField->floatToIntScale.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk40;
     (*(__m128*)&heightField->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48490_a2_2*)srcData)->unk50;

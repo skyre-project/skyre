@@ -185,7 +185,7 @@ namespace {
 // Struct_14099c180_v35: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14099c180_v35 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* eventId;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099c180_v35) == 0x20, "Struct_14099c180_v35 layout");
 }
@@ -1498,7 +1498,7 @@ __int64 MapMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
         case 7: {
             Struct_14099c180_v35* keyInfo = (Struct_14099c180_v35*)*(char**)&msg->data;
             if (keyInfo && !*(uint8_t*)&this->fastTravelConfirmed) {
-                Opaque_14099c180_v36* eventId = (Opaque_14099c180_v36*)keyInfo->unk18;
+                Opaque_14099c180_v36* eventId = (Opaque_14099c180_v36*)keyInfo->eventId;
                 UserEvents* userEvents = g_pUserEvents;
                 if (eventId == (void*)userEvents->cancel.data || eventId == (void*)userEvents->quickMap.data) {
                     this->ResetState();

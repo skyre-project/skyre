@@ -27,7 +27,7 @@ struct Struct_140e199b0_v18 {
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* exportFont;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     unsigned char unk30[0x10];          // 30  src: SHAPE (embedded object: address only)
     char unk40;                         // 40
@@ -45,7 +45,7 @@ struct Struct_140e199b0_v8 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* pprovider;                        // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
@@ -99,7 +99,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         _ReadWriteBarrier();
         memory->unk08 = 1;
         memory->unk00 = vtbl_141a3e5c0;
-        memory->unk10 = 0;
+        memory->pprovider = 0;
         GString_ctor_fc9d0(&memory->unk18);
 
         unsigned long long lowerString;
@@ -122,10 +122,10 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
         keyData->unk20 = fontFlags & 3;
         if (pprovider)
             RefCountImpl_AddRef((char*)pprovider);
-        RefObj* old10 = (RefObj*)keyData->unk10;
+        RefObj* old10 = (RefObj*)keyData->pprovider;
         if (old10)
             RefCountImpl_Release(old10);
-        keyData->unk10 = pprovider;
+        keyData->pprovider = pprovider;
     } else {
         keyData = 0;
     }
@@ -155,7 +155,7 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             pres->unk08 = 1;
             pres->unk00 = vtbl_141a3e110;
             pres->unk18 = 0;
-            pres->unk20 = 0;
+            pres->exportFont = 0;
             pres->unk28 = 0;
             GFxResourceKey_ctor_06980((char*)&pres->unk30);
             RefCountImpl_AddRef(unk18);
@@ -166,10 +166,10 @@ extern "C" GFxFontResource* sub_140e199b0(const char* name, unsigned int fontFla
             Struct_140e199b0_v24* exportFont = (Struct_140e199b0_v24*)(*(char* (**)(char*))(*(char**)unk18 + 8))(unk18);
             if (exportFont)
                 ++exportFont->unk08;
-            void* unk20 = pres->unk20;
+            void* unk20 = pres->exportFont;
             if (unk20)
                 GRefCountNTSImpl_Release(unk20);
-            pres->unk20 = exportFont;
+            pres->exportFont = exportFont;
             pres->unk40 = 0;
             pres->unk48 = 0;
             GFxResourceKey_assign((void**)&pres->unk30, (void**)resourceKey);

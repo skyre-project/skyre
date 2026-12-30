@@ -55,7 +55,7 @@ struct Struct_140bbd520_lp {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
+    short bones;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -68,7 +68,7 @@ struct Struct_140bbd520_pose {
     unsigned char _pad_0[0x4];
     int unk04;  // 04
     unsigned char _pad_8[0x2A];
-    short unk32;                        // 32
+    short nBones;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -83,7 +83,7 @@ extern "C" long long sub_140bbd520(BSBoneSwitchGenerator* self, char* childPoses
     if (pose->unk04 <= 2)
         nBones = 0;
     else
-        nBones = pose->unk32;
+        nBones = pose->nBones;
     char* data = (char*)pose + pose->unk34;
     long long result = (long long)(unsigned int)(((nBones + 0x20) >> 5) | 0x80000000);
     char* mask = (char*)&((Struct_140bbd520_data_el*)data)[nBones];
@@ -106,7 +106,7 @@ extern "C" long long sub_140bbd520(BSBoneSwitchGenerator* self, char* childPoses
                             if (lp->unk04 <= 2)
                                 srcBones = 0;
                             else
-                                srcBones = lp->unk32;
+                                srcBones = lp->bones;
                             char* srcMask = (char*)&((Struct_140bbd520_src_el*)src)[srcBones];
                             for (int j = 0; j < nBones; ++j) {
                                 if (((float*)weights->unk30)[j] > 0.0f) {

@@ -19,20 +19,20 @@ namespace {
 // Struct_14124f9f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14124f9f0_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14124f9f0_self) == 0x40, "Struct_14124f9f0_self layout");
 }
 
 extern "C" int sub_14124f9f0(Struct_14124f9f0_self* self /* src: GUESS (medium) */, Struct_14124f9f0_entry* key /* src: GUESS (medium) */) {
-    unsigned int count = self->unk38;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     unsigned int index = 0;  // src: GUESS (high)
     if (!count)
         return -1;
-    long long** entries = (long long**)self->unk28;  // src: GUESS (medium)
+    long long** entries = (long long**)self->entries;  // src: GUESS (medium)
     long long key0 = key->unk00;  // src: GUESS (high)
     while (1) {
         Struct_14124f9f0_entry* entry = (Struct_14124f9f0_entry*)entries[index];  // src: GUESS (medium)

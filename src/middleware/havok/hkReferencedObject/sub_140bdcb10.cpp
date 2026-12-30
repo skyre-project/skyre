@@ -10,7 +10,7 @@ namespace {
 struct Struct_140bdcb10_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -60,10 +60,10 @@ extern "C" void sub_140bdcb10(Struct_140bdcb10_a1* buffer /* src: GUESS (medium)
         else
             t->stack.cur = p;
         buffer->unk08 = 0;
-        int cap = buffer->unk0C;
+        int cap = buffer->capacity;
         if (cap >= 0)
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(buffer->unk00, (unsigned)(cap & 0x3FFFFFFF) << 4);
         buffer->unk00 = 0;
-        buffer->unk0C = 0x80000000;
+        buffer->capacity = 0x80000000;
     } catch (...) { throw; }
 }

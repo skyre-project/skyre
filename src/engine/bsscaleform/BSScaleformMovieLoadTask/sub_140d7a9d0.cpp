@@ -54,7 +54,7 @@ namespace {
 struct Struct_140d7a9d0_movedRef {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a9d0_movedRef) == 0x10, "Struct_140d7a9d0_movedRef layout");
 }
@@ -63,12 +63,12 @@ namespace {
 // Struct_140d7a9d0_otherSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a9d0_otherSlot {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long chainNext;                    // 10  src: GUESS (low)
     long long unk18;                    // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    int movedTag;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    long long unk30;  // 30
+    long long movedRef;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7a9d0_otherSlot) == 0x38, "Struct_140d7a9d0_otherSlot layout");
 }
@@ -77,10 +77,10 @@ namespace {
 // Struct_140d7a9d0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7a9d0_slot {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long probe;                    // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    int unk28;                          // 28
+    int movedTag;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     long long unk30;  // 30
 };
@@ -123,11 +123,11 @@ L6:
     Struct_140d7a9d0_slot* slot = (Struct_140d7a9d0_slot*)&((Struct_140d7a9d0_entries_el*)entries)[bucket];  // src: GUESS (medium)
     Struct_140d7a9d0_storedRef* storedRef;  // src: GUESS (medium)
     if (chainNext == -2) {
-        slot->unk10 = -1;
+        slot->probe = -1;
         GStringLH_CopyConstructHelper(&slot->unk20, valueSrc->unk00);
         storedRef = (Struct_140d7a9d0_storedRef*)valueSrc->unk08;
         int tag = storedRef->unk00;  // src: GUESS (medium)
-        slot->unk28 = storedRef->unk00;
+        slot->movedTag = storedRef->unk00;
         long long refPtr = storedRef->unk08;  // src: GUESS (medium)
         slot->unk30 = refPtr;
         if (!tag && refPtr) {
@@ -143,39 +143,39 @@ L6:
         Struct_140d7a9d0_otherSlot* otherSlot = (Struct_140d7a9d0_otherSlot*)&((Struct_140d7a9d0_entries_el*)entries)[probe];  // src: GUESS (medium)
         long long homeBucket = slot->unk18;  // src: GUESS (medium)
         if ((unsigned long long)homeBucket == bucket) {
-            GHashsetCachedNodeEntry_ctor_7af60(&otherSlot->unk10, &slot->unk10);
+            GHashsetCachedNodeEntry_ctor_7af60(&otherSlot->chainNext, &slot->probe);
             storedRef = (Struct_140d7a9d0_storedRef*)GStringLH_HashNode_assign_7cae0(&slot->unk20, valueSrc);  // src: GUESS (low)
-            slot->unk10 = probe;
+            slot->probe = probe;
         } else {
             s64* prevLink = &((s64*)entries)[(5 * homeBucket + 2)];  // src: GUESS (medium)
             for (long long next = *prevLink; *prevLink != (long long)bucket; next = *prevLink)
                 prevLink = &((s64*)entries)[(5 * next + 2)];
-            otherSlot->unk10 = chainNext;
+            otherSlot->chainNext = chainNext;
             otherSlot->unk18 = slot->unk18;
             GStringLH_CopyConstructHelper(&otherSlot->unk20, &slot->unk20);
-            int movedTag = slot->unk28;  // src: GUESS (medium)
-            otherSlot->unk28 = movedTag;
+            int movedTag = slot->movedTag;  // src: GUESS (medium)
+            otherSlot->movedTag = movedTag;
             long long movedRef = slot->unk30;  // src: GUESS (medium)
-            otherSlot->unk30 = movedRef;
+            otherSlot->movedRef = movedRef;
             if (!movedTag && movedRef)
                 GFxResource_AddRef_077d0(movedRef);
             *prevLink = probe;
             GString_assign_fd1f0(&slot->unk20, valueSrc->unk00);
             Struct_140d7a9d0_movedRef* valueRec = valueSrc->unk08;  // src: GUESS (medium)
             if (!valueRec->unk00) {
-                long long refPtr2 = valueRec->unk08;  // src: GUESS (medium)
+                long long refPtr2 = valueRec->ref;  // src: GUESS (medium)
                 if (refPtr2)
                     GFxResource_AddRef_077d0(refPtr2);
             }
-            if (!slot->unk28) {
+            if (!slot->movedTag) {
                 Struct_140d7a9d0_movedRef* refPtr3 = (Struct_140d7a9d0_movedRef*)slot->unk30;  // src: GUESS (medium)
                 if (refPtr3)
                     GFxResource_Release_07fb0(refPtr3);
             }
-            slot->unk28 = valueRec->unk00;
-            storedRef = (Struct_140d7a9d0_storedRef*)valueRec->unk08;
+            slot->movedTag = valueRec->unk00;
+            storedRef = (Struct_140d7a9d0_storedRef*)valueRec->ref;
             slot->unk30 = (long long)storedRef;
-            slot->unk10 = -1;
+            slot->probe = -1;
         }
     }
     slot->unk18 = bucket;

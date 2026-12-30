@@ -23,7 +23,7 @@ namespace {
 // Struct_140fb0220_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb0220_cur {
     unsigned char _pad_0[0x8];
-    Struct_140fb0220_cur* unk08;  // 08
+    Struct_140fb0220_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fb0220_cur) == 0x10, "Struct_140fb0220_cur layout");
 }
@@ -38,7 +38,7 @@ struct Struct_140fb0220_candidate;
 namespace {
 // Struct_140fb0220_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fb0220_node {
-    Struct_140fb0220_node* unk00;  // 00
+    Struct_140fb0220_node* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fb0220_candidate* unk10;  // 10
 };
@@ -152,7 +152,7 @@ bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p
     Struct_140fb0220_candidate* candidate;  // src: GUESS (low)
     for (;;) {
         candidate = node->unk10;
-        node = node->unk00;
+        node = node->next;
         if (candidate) {
             if ((char*)candidate->unk10 == (char*)(*(void**)&this->modifierName))
                 break;
@@ -164,7 +164,7 @@ bool NiPSysFieldMaxDistanceCtlr::InterpTargetIsCorrectType(NiObjectNET* owner__p
     if (!cur)
         return 0;
     while ((char*)cur != NiPSysFieldModifier_ms_RTTI) {
-        cur = cur->unk08;
+        cur = cur->next;
         if (!cur)
             return 0;
     }

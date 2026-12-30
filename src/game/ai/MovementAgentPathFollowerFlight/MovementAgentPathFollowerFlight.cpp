@@ -115,7 +115,7 @@ struct Struct_141228600_self {
     unsigned char _pad_0[0x14];
     float unk14;                        // 14
     unsigned char _pad_18[0x8];
-    char* unk20;                        // 20
+    char* pathMgr;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     int unk30;                          // 30
     unsigned char _pad_34[0x4];
@@ -283,7 +283,7 @@ namespace {
 // Struct_141228840_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141228840_a1 {
     unsigned char _pad_0[0x10];
-    int unk10;                          // 10
+    int state;                          // 10  src: GUESS (low)
     float unk14;                        // 14
     unsigned char _pad_18[0x10];
     float unk28;                        // 28
@@ -298,7 +298,7 @@ struct Struct_141228eb0_out {
     float unk04;                        // 04
     unsigned char _pad_8[0x4];
     float unk0C;                        // 0C
-    float unk10;                        // 10
+    float aux;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141228eb0_out) == 0x14, "Struct_141228eb0_out layout");
 }
@@ -350,7 +350,7 @@ struct Struct_141229100_pathData {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* elems;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x68];
     int unk80;                          // 80
     unsigned char _pad_84[0x4];
@@ -593,7 +593,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocation(float
   LockGuard_141228600 g = { (char*)&self->curve };
   unsigned char handled = 0;  // src: GUESS (medium)
   if ((*(int*)(uint64_t*)&whole->unk38) == 1) {
-    Struct_141228600_pathMgr* pathMgr = (Struct_141228600_pathMgr*)self->unk20;  // src: GUESS (medium)
+    Struct_141228600_pathMgr* pathMgr = (Struct_141228600_pathMgr*)self->pathMgr;  // src: GUESS (medium)
     if (pathMgr && pathMgr->unkA0 != 0) {
       IMovementState* target = *(IMovementState**)&((Struct_141228600_self_b*)self)[-1].unk00;  // src: GUESS (low)
       float speed = target->DoGetMovementSpeed();  // src: GUESS (low)
@@ -601,7 +601,7 @@ unsigned int MovementAgentPathFollowerFlight::CalculateAnticipatedLocation(float
       float threshold = BSBezierCurve_QApproximateLength(&self->unk38);  // src: GUESS (low)
       if (pos >= threshold) {
         float zero = 0.0f;  // src: GUESS (low)
-        BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)self->unk20, (float)(unsigned int)(self->unk30 - 1),
+        BSPathingSolution_ComputeApproxLocationForDistance((MovementAgentPathFollowerStandard*)self->pathMgr, (float)(unsigned int)(self->unk30 - 1),
                       pos - threshold, &zero, (int*)ctx);
       } else {
         MovementAgentPathFollowerFlight_GetPositionAtDistance(&self->unk38, pos, ctx);
@@ -784,7 +784,7 @@ void* MovementAgentPathFollowerFlight::GetPipelineStageInterface_141227ed0(const
 bool MovementAgentPathFollowerFlight::GetDistanceToCurrentGoal(float* remaining /* src: GUESS (medium) */) {
     SKD_FN(141228840);
     const Struct_141228840_a1* follower = (const Struct_141228840_a1*)this;
-    int state = follower->unk10;
+    int state = follower->state;
     bool result = (state == 1);
     *remaining = 0.0f;
     if (state == 1)
@@ -855,7 +855,7 @@ void MovementAgentPathFollowerFlight::ProcessUpdate(float* scale /* src: GUESS (
     out->unk04 = -atan2f_a996c(dir.z, _mm_cvtss_f32(_mm_sqrt_ss(_mm_set_ss(dy * dy + dx * dx))));
     ((unsigned*)out)[2] = 0u;
     out->unk0C = atan2f_a996c(dx, dy);
-    out->unk10 = aux;
+    out->aux = aux;
 }
 
 // sub_141229100  name: MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath  // src: LE_MAP (?ProcessFollowingVirtualPath@MovementAgentPathFollowerFlight@@AAEXABUMovementPlannerUpdateDataLargeDelta@@AAVMovementPlannerAgentReturnDataLargeDelta@@@Z, matched within its source file (tools: small pool), confidence: high: second source: the FO4 pair found the same way)
@@ -918,9 +918,9 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     float dx, dy, dz;
 
     for (;;) {
-        char* elems = (char*)&pathData->unk10;
+        char* elems = (char*)&pathData->elems;
         if (pathData->unk08 >= 0) {
-            elems = (char*)pathData->unk10;
+            elems = (char*)pathData->elems;
         }
         ++idx;
         float* wp = (float*)(elems + (size_t)idx * 0x38);  // src: GUESS (confidence: low) (read off the code: wp -> float*)
@@ -994,9 +994,9 @@ void MovementAgentPathFollowerFlight::ProcessFollowingVirtualPath(float* deltaTi
     MovementMessageWarpToLocation* mem = (MovementMessageWarpToLocation*)(EventObj::operator new(0x50));
     if (mem) {
         Struct_141229100_pathData* pData = follower->path;
-        char* elems = (char*)&pData->unk10;
+        char* elems = (char*)&pData->elems;
         if (pData->unk08 >= 0) {
-            elems = (char*)pData->unk10;
+            elems = (char*)pData->elems;
         }
         Opaque_141229100_ref* ref = (Opaque_141229100_ref*)BSPathingLocation_GetCell(elems + (size_t)(follower->curPathNodeIndex) * 0x38);
         TempArg temp(&pos, (char*)ref);

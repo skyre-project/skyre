@@ -19,7 +19,7 @@ namespace {
 // Struct_1407a6be0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407a6be0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a6be0_prev) == 0x18, "Struct_1407a6be0_prev layout");
 }
@@ -44,7 +44,7 @@ struct Struct_1407a6be0_cursor {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1407a6be0_cursor* unk10;     // 10
+    Struct_1407a6be0_cursor* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407a6be0_cursor) == 0x18, "Struct_1407a6be0_cursor layout");
 }
@@ -86,7 +86,7 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
                 cursor->unk08 = *value;
                 return 1;
             }
-            cursor = cursor->unk10;
+            cursor = cursor->next;
         } while ((char*)cursor != (char*)self->unk10);
         int freeCount = self->unk08;  // src: GUESS (medium) free node count
         Struct_1407a6be0_freeNode* freeNode = 0;  // src: GUESS (medium) free node found by cursor scan
@@ -112,11 +112,11 @@ extern "C" char sub_1407a6be0(Struct_1407a6be0* self /* src: GUESS (medium) map 
             homeNode->unk10 = freeNode;
         } else {
             Struct_1407a6be0_walk* walk;  // src: GUESS (medium) chain walk to predecessor
-            for (walk = (Struct_1407a6be0_walk*)prev->unk10; (char*)walk != (char*)homeNode; walk = (Struct_1407a6be0_walk*)walk->unk10)
+            for (walk = (Struct_1407a6be0_walk*)prev->freeNode; (char*)walk != (char*)homeNode; walk = (Struct_1407a6be0_walk*)walk->unk10)
                 prev = (Struct_1407a6be0_prev*)walk;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)homeNode));
             freeNode->unk10 = homeNode->unk10;
-            prev->unk10 = (char*)freeNode;
+            prev->freeNode = (char*)freeNode;
             char* sentinel = (char*)self->unk10;  // src: GUESS (medium) chain end sentinel
             homeNode->unk00 = *key;
             homeNode->unk08 = *value;

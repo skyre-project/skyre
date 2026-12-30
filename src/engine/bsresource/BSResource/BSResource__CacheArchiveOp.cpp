@@ -20,7 +20,7 @@ namespace {
 // Struct_140ecc310_entryObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecc310_entryObj {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int flags;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecc310_entryObj) == 0x14, "Struct_140ecc310_entryObj layout");
 }
@@ -44,14 +44,14 @@ struct Struct_140ecc310_cache {
     unsigned char _pad_0[0x4];
     long unk04;                         // 04
     Struct_140ecc310_newEntry* unk08;   // 08
-    void* unk10;                        // 10
+    void* pendingEntry;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     long long unk20;                    // 20
     void* unk28;                        // 28
     long long unk30;                    // 30
     long long unk38;                    // 38
     long long unk40;                    // 40
-    int unk48;                          // 48
+    int cacheRank;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
     long long unk50;                    // 50
     int unk58;                          // 58
@@ -118,9 +118,9 @@ void BSResource__CacheArchiveOp::SetCachedEntry(char* stream /* src: GUESS (medi
         if (!(*(unsigned int (**)(char*, char*, EntryRef*, long long*, char))(*(char**)stream + 0x18))(stream, streamKey, &entry, &entryTag, 0)) {
             Struct_140ecc310_entryObj* entryObj = (Struct_140ecc310_entryObj*)entry.p;  // src: GUESS (medium)
             long oldFlags;  // src: GUESS (low)
-            _m_prefetchw(&entryObj->unk10);
-            do oldFlags = entryObj->unk10;
-            while (oldFlags != _InterlockedCompareExchange((volatile long*)&entryObj->unk10, oldFlags | 8, oldFlags));  // src: GUESS (low)
+            _m_prefetchw(&entryObj->flags);
+            do oldFlags = entryObj->flags;
+            while (oldFlags != _InterlockedCompareExchange((volatile long*)&entryObj->flags, oldFlags | 8, oldFlags));  // src: GUESS (low)
             if (!(*(unsigned int (**)(char*))(*(char**)entryObj + 8))((char*)entryObj)) {
                 Struct_140ecc310_cache* cache = ((Struct_140ecc310_unk58*)this->unk58)->unk18;  // src: GUESS (medium)
                 volatile long* volatile spinLock = &cache->unk04;  // src: GUESS (medium)
@@ -140,9 +140,9 @@ void BSResource__CacheArchiveOp::SetCachedEntry(char* stream /* src: GUESS (medi
                     cache->unk08 = newEntry;
                     if (prevEntry) decref((char*)prevEntry);
                 }
-                Opaque_140ecc310_pendingEntry* pendingEntry = (Opaque_140ecc310_pendingEntry*)cache->unk10;  // src: GUESS (low)
+                Opaque_140ecc310_pendingEntry* pendingEntry = (Opaque_140ecc310_pendingEntry*)cache->pendingEntry;  // src: GUESS (low)
                 if (pendingEntry) {
-                    cache->unk10 = 0;
+                    cache->pendingEntry = 0;
                     decref((char*)pendingEntry);
                 }
                 int cacheRank = (*(int (**)(char*))(*(char**)cache->unk18 + 0x50))((char*)cache->unk18);  // src: GUESS (low)
@@ -151,7 +151,7 @@ void BSResource__CacheArchiveOp::SetCachedEntry(char* stream /* src: GUESS (medi
                 cache->unk30 = 0;
                 cache->unk38 = 0;
                 cache->unk40 = 0;
-                cache->unk48 = cacheRank;
+                cache->cacheRank = cacheRank;
                 cache->unk50 = savedField;
                 cache->unk58 = 0;
                 if (spinLock) {

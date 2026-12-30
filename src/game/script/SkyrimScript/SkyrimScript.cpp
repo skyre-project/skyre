@@ -730,7 +730,7 @@ namespace {
 struct Struct_140a1d240_forceStartFn {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    void* unk28;                        // 28
+    void* handleRef;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x20];
     void* unk50;                        // 50
 };
@@ -787,7 +787,7 @@ namespace {
 struct Struct_140a22a80_skillFunc {
     void* unk00;                        // 00
     unsigned char _pad_8[0x20];
-    unsigned long long unk28;           // 28
+    unsigned long long flags;           // 28  src: GUESS (low)
     unsigned char _pad_30[0x12];
     unsigned char unk42;                // 42
     unsigned char _pad_43[0xD];
@@ -2235,7 +2235,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         forceStartFn->unk00 = vtbl_14199c9c0;
         forceStartFn->unk50 = (void*)Papyrus_Scene_ForceStart;
         unsigned savedTag1 = *tlsTag;  // src: GUESS (medium)
-        forceStartFn->unk28 = 0;
+        forceStartFn->handleRef = 0;
         *tlsTag = savedTag1;
     } else {
         forceStartFn = 0;
@@ -2267,7 +2267,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
             BSScript_ObjectTypeInfo_dtor((BSScript__ObjectTypeInfo*)typeInfoCopy);
             operator_delete_sized((void*)typeInfoCopy, 0x38);
         }
-        getOwningQuestFn->unk28 = (void*)handleRef;
+        getOwningQuestFn->handleRef = (void*)handleRef;
         *tlsTag = savedTag2;
     } else {
         getOwningQuestFn = 0;
@@ -2299,7 +2299,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         isPlayingFn->unk00 = vtbl_14199cc00;
         isPlayingFn->unk50 = (void*)sub_140a1df70;
         unsigned savedTag4 = *tlsTag;  // src: GUESS (medium)
-        isPlayingFn->unk28 = (void*)5;
+        isPlayingFn->handleRef = (void*)5;
         *tlsTag = savedTag4;
     } else {
         isPlayingFn = 0;
@@ -2314,7 +2314,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         startFn->unk00 = vtbl_14199c9c0;
         startFn->unk50 = (void*)Papyrus_Scene_Start;
         unsigned savedTag5 = *tlsTag;  // src: GUESS (medium)
-        startFn->unk28 = 0;
+        startFn->handleRef = 0;
         *tlsTag = savedTag5;
     } else {
         startFn = 0;
@@ -2329,7 +2329,7 @@ unsigned int SkyrimScript::BindBGSSceneToScript(void** owner /* src: GUESS (low)
         stopFn->unk00 = vtbl_14199c9c0;
         stopFn->unk50 = (void*)sub_140a1d210;
         unsigned savedTag6 = *tlsTag;  // src: GUESS (medium)
-        stopFn->unk28 = 0;
+        stopFn->handleRef = 0;
         *tlsTag = savedTag6;
     } else {
         stopFn = 0;
@@ -2361,7 +2361,7 @@ long long SkyrimScript::BindEffectSettingToScript(void** vmArgs /* src: GUESS (m
         skillFunc->unk00 = vtbl_14199e598;
         flags = 0;
         *(unsigned*)&flags = 2;
-        skillFunc->unk28 = flags;
+        skillFunc->flags = flags;
         skillFunc->unk42 = 1;
     } else {
         skillFunc = nullptr;

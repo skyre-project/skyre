@@ -13,7 +13,7 @@ struct Struct_1409ad950_dst {
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* debugIn;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ad950_dst) == 0x18, "Struct_1409ad950_dst layout");
 }
@@ -41,12 +41,12 @@ extern "C" bool sub_1409ad950(Struct_1409ad950_dst* dst /* src: GUESS (medium) *
         ok = 1;
     }
     // swap the ref-counted debugInterface pointer stored at dst+0x10
-    oldDebugIn = (BSScript__IVirtualMachine*)dst->unk10;
+    oldDebugIn = (BSScript__IVirtualMachine*)dst->debugIn;
     newDebugIn = GameVM_pInstance->impl;
     if (newDebugIn != oldDebugIn) {
         if (newDebugIn)
             _InterlockedIncrement((volatile long*)&newDebugIn->_refCount);
-        dst->unk10 = newDebugIn;
+        dst->debugIn = newDebugIn;
         if (oldDebugIn && _InterlockedExchangeAdd((volatile long*)&oldDebugIn->_refCount, 0xFFFFFFFF) == 1)
             ((void (*)(BSScript__IVirtualMachine*, unsigned int))(*(BSScript__IVirtualMachine_vtbl**)oldDebugIn)->__vecDelDtor)(oldDebugIn, 1);
     }

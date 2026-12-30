@@ -19,7 +19,7 @@ struct Struct_141134cf0_cur {
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
     int unk28;                          // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int rightIndex;                 // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141134cf0_cur) == 0x30, "Struct_141134cf0_cur layout");
 }
@@ -56,7 +56,7 @@ extern "C" void sub_141134cf0(Struct_141134cf0_a1* nodeManager /* src: GUESS (lo
                 break;
 
             cur = (Struct_141134cf0_cur*)hkAabbTreeNodeManager_getNode(&nodeManager->unk20, (char*)(uintptr_t)cur->unk20);
-            unsigned int rightIdx = cur->unk2C;
+            unsigned int rightIdx = cur->rightIndex;
             void* rightNode;
             if (rightIdx == 0x7fffffffu) {
                 rightNode = nullptr;

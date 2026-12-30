@@ -13,7 +13,7 @@ namespace {
 // Struct_140bda2c0_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bda2c0_obj {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int type;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x50];
     float unk58;  // 58
     unsigned char _pad_5C[0x14];
@@ -37,7 +37,7 @@ extern "C" unsigned char sub_140bda2c0(s64* handle /* src: GUESS (medium) */, in
     s64 loopCount = count;  // src: GUESS (medium)
     if (!handle) return result;
     Struct_140bda2c0_obj* obj = (Struct_140bda2c0_obj*)(*handle);  // src: GUESS (medium)
-    int type = obj->unk04;  // src: GUESS (low)
+    int type = obj->type;  // src: GUESS (low)
     if ((type <= 4 || !(obj->unk58 > 0.0f)) &&
         (type <= 8 || !(obj->unk98 > 0.0f)) &&
         (type <= 9 || !(obj->unkA8 > 0.0f)) &&

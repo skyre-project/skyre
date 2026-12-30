@@ -23,7 +23,7 @@ namespace {
 // Struct_14063f650_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14063f650_form {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int formKey;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14063f650_form) == 0x18, "Struct_14063f650_form layout");
 }
@@ -83,7 +83,7 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
     BSAutoLock_BSSpinLock_ctor(&lock, owner + 200);
     char altTable = (*(VF*)(*(long long*)form + 0x308))((long long*)form);  // src: GUESS (medium) (vfunc 0x308 selects table)
     long long tableOffset = altTable != '\0' ? 0x70 : 0x40;  // src: GUESS (medium) (0x40 or 0x70 table selector)
-    int formKey = form->unk14;  // src: GUESS (high) (form key used as hash input)
+    int formKey = form->formKey;  // src: GUESS (high) (form key used as hash input)
     Struct_14063f650_table* table = (Struct_14063f650_table*)(tableOffset + owner);  // src: GUESS (medium) (selected scatter table)
     BSCRC32_CRC_4Bytes(hashOut, formKey);
 
@@ -98,7 +98,7 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
                 formKey = (int)*(long long*)(cursor + 4) + -1;
                 entry.uses = ((unsigned long long)*(long long*)(cursor + 4) & 0xffffffff00000000ULL) | (unsigned)formKey;
                 if (formKey == 0) {
-                    formKey = form->unk14;
+                    formKey = form->formKey;
                     BSCRC32_CRC_4Bytes(hashOut2, formKey);
                     table = (Struct_14063f650_table*)*(long long*)(tableOffset + 0x20 + owner);
                     prevNode = 0;
@@ -108,7 +108,7 @@ extern "C" void sub_14063f650(long long owner /* src: GUESS (medium) */, Struct_
                         goto LAB_7e1;
                     goto LAB_762;
                 }
-                keyBuf[0] = form->unk14;
+                keyBuf[0] = form->formKey;
                 BSTHashMap_Insert_40b30((long long)table, keyBuf, &entry, scratch);
                 break;
             }

@@ -55,7 +55,7 @@ namespace {
 struct Struct_141146130_p {
     Struct_141146130_p* unk00;  // 00
     unsigned char _pad_8[0x4C];
-    unsigned int unk54;  // 54
+    unsigned int mark;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141146130_p) == 0x58, "Struct_141146130_p layout");
 }
@@ -150,5 +150,5 @@ void hkgpMesh::setVerticesTag_46130(uint32_t mark /* src: GUESS (low) */) {
     SKD_FN(141146130);
     Struct_141146130_a1* self = (Struct_141146130_a1*)this;
     for (Struct_141146130_p* p = self->unk18; p; p = p->unk00)
-        p->unk54 = mark;
+        p->mark = mark;
 }

@@ -99,7 +99,7 @@ struct Struct_140e23da0_rsi {
     unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x14];
-    char* unk50;  // 50
+    char* table;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x20];
     unsigned char unk78;  // 78
     unsigned char _pad_79[0x7];
@@ -208,7 +208,7 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                         float pathsArea = 0.0f;
                         unsigned int index = 0;
                         do {
-                            char* tbl = rsi->unk50;
+                            char* tbl = rsi->table;
                             minimumX = 1.0e30f;
                             minimumY = 1.0e30f;
                             maximumX = -1.0e30f;
@@ -221,7 +221,7 @@ extern "C" void sub_140e23da0(GFxShapeBase* self, GFxMeshSet* meshSet, float tol
                         float diff = pathsArea - (float)((float)(maximumY - minimumY) * (float)(maximumX - minimumX));
                         float x = fabs(diff);
                         if (!(1600.0f < x)) {
-                            int* pathRecord = *(int**)rsi->unk50;
+                            int* pathRecord = *(int**)rsi->table;
                             int lStyle = pathRecord[4];
                             if (((lStyle ^ pathRecord[5]) < 0) && (int)pathRecord[6] < 0) {
                                 if (lStyle < 0)

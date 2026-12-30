@@ -92,13 +92,13 @@ struct Struct_140dd0340_a1 {
     float unk28;                        // 28
     float unk2C;                        // 2C
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
+    void* fontSrc;                        // 38  src: GUESS (low)
     unsigned long long unk40;           // 40
-    float unk48;                        // 48
-    int unk4C;                          // 4C
-    unsigned char unk50;                // 50
+    float heightVal;                        // 48  src: GUESS (low)
+    int colorInt;                          // 4C  src: GUESS (low)
+    unsigned char sel;                // 50  src: GUESS (low)
     unsigned char _pad_51[0x7];
-    Struct_140dd0340_a1_unk58* unk58;   // 58
+    Struct_140dd0340_a1_unk58* context;   // 58  src: GUESS (low)
     void* unk60;                        // 60
 };
 static_assert(sizeof(Struct_140dd0340_a1) == 0x68, "Struct_140dd0340_a1 layout");
@@ -163,7 +163,7 @@ __forceinline void SetMemberCStr(char* obj, char* ctx, const char* name, GASValu
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) */) {
-    GASEnvironment* ctx = (GASEnvironment*)runState->unk58;
+    GASEnvironment* ctx = (GASEnvironment*)runState->context;
     void* heap = ((Struct_140dd0340_unkF0*)(*(int64_t*)&ctx->StringContext_pContext))->unk520;
     typedef void** (*AllocFn)(void*, size_t, unsigned);
     void** mem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x68, 0);
@@ -175,33 +175,33 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
 
     val1.u.i32 = runState->unk40;
     val1.type = 4;
-    SetMemberBuiltin((char*)obj, (char*)runState->unk58, "indexInRun", 10, &val1, &flagsSlot);
+    SetMemberBuiltin((char*)obj, (char*)runState->context, "indexInRun", 10, &val1, &flagsSlot);
 
-    void* fontSrc = runState->unk38;
+    void* fontSrc = runState->fontSrc;
     typedef const void* (*GetNameFn)(void*);
     const void* fontNamePtr = (*(GetNameFn*)(*(char**)fontSrc + 0x78))(fontSrc);
-    char* mgr = runState->unk58->unkF0->unk4F8;
+    char* mgr = runState->context->unkF0->unk4F8;
     Obj* fontStr = (Obj*)GASStringManager_CreateStringNode_09c80(mgr, fontNamePtr);
     fontStr->refCount++;
     val2.u.ptr = fontStr;
     val2.type = 5;
     fontStr->refCount++;
-    SetMemberBuiltin((char*)obj, (char*)runState->unk58, "font", 4, &val2, &flagsSlot);
+    SetMemberBuiltin((char*)obj, (char*)runState->context, "font", 4, &val2, &flagsSlot);
     GASValue_dtor((char*)&val2);
     if (--fontStr->refCount == 0)
         GASStringNode_ReleaseNode(fontStr);
 
-    int colorInt = runState->unk4C;
+    int colorInt = runState->colorInt;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.type = 3;
     val1.u.num = (double)(float)colorInt;
-    SetMemberBuiltin((char*)obj, (char*)runState->unk58, "color", 5, &val1, &flagsSlot);
+    SetMemberBuiltin((char*)obj, (char*)runState->context, "color", 5, &val1, &flagsSlot);
 
-    float heightVal = runState->unk48;
+    float heightVal = runState->heightVal;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
-    Struct_140dd0340_ctx2* ctx2 = (Struct_140dd0340_ctx2*)runState->unk58;
+    Struct_140dd0340_ctx2* ctx2 = (Struct_140dd0340_ctx2*)runState->context;
     val1.type = 3;
     flagsSlot = 0;
     val1.u.num = heightVal;
@@ -213,11 +213,11 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
         &val1,
         &flagsSlot);
 
-    unsigned char sel = runState->unk50;
+    unsigned char sel = runState->sel;
     GASValue_DropRefs(&val1.type);
     val1.type = 2;
     val1.u.b = sel;
-    SetMemberBuiltin((char*)obj, (char*)runState->unk58, "selected", 8, &val1, &flagsSlot);
+    SetMemberBuiltin((char*)obj, (char*)runState->context, "selected", 8, &val1, &flagsSlot);
 
     float scale = kFloat_20;
 
@@ -226,42 +226,42 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
         GASValue_DropRefs(&val1.type);
     val1.u.num = ma;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_a", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_a", &val1, &flagsSlot);
 
     double mb = runState->unk14 / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mb;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_b", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_b", &val1, &flagsSlot);
 
     double mc = runState->unk0C / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mc;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_c", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_c", &val1, &flagsSlot);
 
     double md = runState->unk18 / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = md;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_d", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_d", &val1, &flagsSlot);
 
     double mtx = runState->unk10 / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mtx;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_tx", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_tx", &val1, &flagsSlot);
 
     double mty = runState->unk1C / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = mty;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "matrix_ty", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "matrix_ty", &val1, &flagsSlot);
 
     float c0x_raw = runState->unk20;
     float c0y_raw = runState->unk2C;
@@ -274,53 +274,53 @@ extern "C" void sub_140dd0340(Struct_140dd0340_a1* runState /* src: GUESS (low) 
         GASValue_DropRefs(&val1.type);
     val1.u.num = c0x_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner0x", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner0x", &val1, &flagsSlot);
 
     double c0y_d = c0y_raw / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c0y_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner0y", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner0y", &val1, &flagsSlot);
 
     double c1x_d = c1x_raw / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c1x_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner1x", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner1x", &val1, &flagsSlot);
 
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c0y_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner1y", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner1y", &val1, &flagsSlot);
 
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c1x_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner2x", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner2x", &val1, &flagsSlot);
 
     double c2y_d = c2y_raw / scale;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c2y_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner2y", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner2y", &val1, &flagsSlot);
 
     double c3x_d = c0x_f;
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c3x_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner3x", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner3x", &val1, &flagsSlot);
 
     if (val1.type >= 5u)
         GASValue_DropRefs(&val1.type);
     val1.u.num = c2y_d;
     val1.type = 3;
-    SetMemberCStr((char*)obj, (char*)runState->unk58, "corner3y", &val1, &flagsSlot);
+    SetMemberCStr((char*)obj, (char*)runState->context, "corner3y", &val1, &flagsSlot);
 
     unsigned char* elementSlot = GASValue_ctor_0bb00(&val2.type, (char*)obj);
     GASArrayObject_PushBack_6cd40((char*)runState->unk60, (char*)elementSlot);

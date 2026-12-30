@@ -25,10 +25,10 @@ namespace {
 // Struct_140e52130_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e52130_src {
     unsigned char _pad_0[0x7C];
-    unsigned int unk7C;                 // 7C
-    unsigned int unk80;                 // 80
-    unsigned int unk84;                 // 84
-    unsigned char unk88;                // 88
+    unsigned int requestIndex;                 // 7C  src: GUESS (medium)
+    unsigned int flags;                 // 80  src: GUESS (medium)
+    unsigned int readCount;                 // 84  src: GUESS (medium)
+    unsigned char isCached;                // 88  src: GUESS (medium)
     unsigned char _pad_89[0x7];
 };
 static_assert(sizeof(Struct_140e52130_src) == 0x90, "Struct_140e52130_src layout");
@@ -66,10 +66,10 @@ extern "C" void sub_140e52130(GFxTextCompositionString* self, unsigned long long
         Struct_140e52130_src* src = (Struct_140e52130_src*)&((Struct_140d8f7e0_unk28_el*)self)[(long long)slot];  // src: GUESS (low)
         record->loadState = baseOffset;
         record->movieName = size;
-        record->requestIndex = src->unk7C;
-        record->flags = src->unk80;
-        record->readCount = src->unk84;
-        record->isCached = src->unk88;
+        record->requestIndex = src->requestIndex;
+        record->flags = src->flags;
+        record->readCount = src->readCount;
+        record->isCached = src->isCached;
         GFxTextDocView_InvalidateHighlighter(*(void**)&((GFxTextEditorKit*)((void*)self->pEditorKit))->pDocView);
         if (size) {
             GFxTextEditorKit_ScrollToPosition(((void*)self->pEditorKit),

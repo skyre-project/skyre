@@ -52,11 +52,11 @@ namespace {
 // Struct_1405f8d60_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f8d60_info {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* primaryName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* name;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f8d60_info) == 0x28, "Struct_1405f8d60_info layout");
 }
@@ -72,14 +72,14 @@ extern "C" void sub_1405f8d60(Struct_1405f8d60_self* self /* src: GUESS (medium)
     int idCopy = id;  // src: GUESS (low)
     const char* name = str_Empty_19;  // src: GUESS (medium)
     const char* primaryName = str_Empty_19;  // src: GUESS (medium)
-    if (info->unk08) primaryName = (const char*)info->unk08;
+    if (info->primaryName) primaryName = (const char*)info->primaryName;
     const char* nameRef = primaryName;  // src: GUESS (medium)
     __m128i rec;  // src: GUESS (low)
     BNETRequester_UInt32ListRequestResponse_make_shared(&rec, info, &nameRef, &idCopy, ctx);  // src: GUESS (low)
     Struct_1405f8d60_record* record = (Struct_1405f8d60_record*)*(char**)&rec;  // src: GUESS (medium)
     record->unk20 = info->unk18;
     record->unk24 = info->unk1C;
-    if (info->unk20) name = (char*)info->unk20;
+    if (info->name) name = (char*)info->name;
     BSString_Set_0d710(&record->unk28, name, 0);
     __m128i copy = _mm_setzero_si128();  // src: GUESS (medium)
     Struct_1405f8d60_refObj* refObj = (Struct_1405f8d60_refObj*)*(char**)((char*)&rec + 8);  // src: GUESS (medium)

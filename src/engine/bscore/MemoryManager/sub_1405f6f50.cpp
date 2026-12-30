@@ -15,11 +15,11 @@ struct Struct_1405f6f50_block_2 {
     unsigned char _pad_0[0x8];
     int unk08;                          // 08
     int unk0C;                          // 0C
-    int unk10;                          // 10
+    int requestCode;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0xC];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
-    int unk28;  // 28
+    int req;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x14];
     int unk40;  // 40
 };
@@ -89,11 +89,11 @@ extern "C" void sub_1405f6f50(Struct_1405f3c30* queue /* src: GUESS (low) */, un
         block->unk08 = 1;
         block->unk0C = 1;
         ((long long*)block)[0] = (long long)vtbl_1418ffce0;
-        block->unk10 = requestCode;
+        block->requestCode = requestCode;
         ((long long*)block)[3] = 0;
         block->unk20 = 0;
         BSString_Set_0d710((long long*)block + 3, (const char*)nameStr, 0);
-        block->unk28 = reqParam;
+        block->req = reqParam;
         ((long long*)block)[7] = 0;
         block->unk40 = 0;
         requestObj = (Struct_1405f6f50_block*)block;

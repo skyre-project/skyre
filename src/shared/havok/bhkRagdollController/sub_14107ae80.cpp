@@ -28,7 +28,7 @@ namespace {
 struct Struct_14107ae80_block {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x8B8];         // 48  src: SHAPE (embedded object: address only)
-    char* unk900;                       // 900
+    char* freeList;                       // 900  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107ae80_block) == 0x908, "Struct_14107ae80_block layout");
 }
@@ -86,7 +86,7 @@ namespace {
 // Struct_14107ae80_nodeEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107ae80_nodeEntry {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* subNode;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107ae80_nodeEntry) == 0x78, "Struct_14107ae80_nodeEntry layout");
 }
@@ -220,7 +220,7 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
                 srcData = (const TransformData*)&node->unk48;
             } else {
                 Struct_14107ae80_nodeEntry* nodeEntry = (Struct_14107ae80_nodeEntry*)(node->unk130 + ((int64_t)nodeIdx << 7));  // src: GUESS (medium)
-                Struct_14107ae80_subNode* subNode = (Struct_14107ae80_subNode*)nodeEntry->unk70;  // src: GUESS (medium)
+                Struct_14107ae80_subNode* subNode = (Struct_14107ae80_subNode*)nodeEntry->subNode;  // src: GUESS (medium)
                 srcData = (const TransformData*)&subNode->unk48;
                 if (!subNode) {
                     srcData = (const TransformData*)nodeEntry;
@@ -243,13 +243,13 @@ extern "C" __int64 __fastcall sub_14107ae80(Context* ctx /* src: GUESS (high) */
         if (!curBlock || (block = (Struct_14107ae80_block*)queue->writePtr, (char*)block == (char*)&curBlock->unk900)) {
             block = (Struct_14107ae80_block*)queue->freeList;
             if (block) {
-                queue->freeList = block->unk900;
+                queue->freeList = block->freeList;
             } else {
                 block = (Struct_14107ae80_block*)ScrapHeap_Allocate(queue->heap, 0x908u, 0x10u);
             }
-            block->unk900 = 0;
+            block->freeList = 0;
             *queue->tailNextPtr = (u64*)block;
-            queue->tailNextPtr = (u64**)&block->unk900;
+            queue->tailNextPtr = (u64**)&block->freeList;
             queue->curBlock = (char*)block;
             queue->writePtr = (char*)block;
             if (!queue->firstBlock) {

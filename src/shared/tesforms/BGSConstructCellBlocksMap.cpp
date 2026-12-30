@@ -15,7 +15,7 @@ struct Struct_1401f96b0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401f96b0_node) == 0x18, "Struct_1401f96b0_node layout");
 }
@@ -97,9 +97,9 @@ long long BGSConstructCellBlocksMap::AddCellForm(TESObjectCELL* ref /* src: GUES
     char* bucketArray = (char*)self->cellBlockMapEntries;  // hash buckets, 0x18 bytes each (src: GUESS (low))
     Struct_1401f96b0_node* node;  // src: GUESS (low)
     if (bucketArray && (node = (Struct_1401f96b0_node*)(bucketArray + 0x18ULL * ((unsigned)hashValue & (self->cellBlockMapCapacity - 1))),
-                        *(char**)&node->unk10)) {
+                        *(char**)&node->next)) {
         while (node->unk00 != formKey) {
-            node = (Struct_1401f96b0_node*)node->unk10;
+            node = (Struct_1401f96b0_node*)node->next;
             if ((char*)node == (char*)self->cellBlockMapSentinel)
                 goto LABEL_16;
         }

@@ -17,7 +17,7 @@ struct Struct_14048c090_singleton {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x1800];
-    void* unk1820;  // 1820
+    void* bucketTable;  // 1820  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14048c090_singleton) == 0x1828, "Struct_14048c090_singleton layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_14048c090_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14048c090_entry) == 0x18, "Struct_14048c090_entry layout");
 }
@@ -78,13 +78,13 @@ void BGSProcedureTreeSimultaneousExecState__ChildInfo::LoadGame(BGSLoadGameBuffe
     buf->LoadStringA_140637c30(&keyGuard.key);
     singleton = (Struct_14048c090_singleton*)BGSProcedureTreeExecStateFactory_QInstance();
     BSCRC32_CRC_8Bytes(&hash, keyGuard.key);
-    bucketTable = (char*)singleton->unk1820;
+    bucketTable = (char*)singleton->bucketTable;
     if (bucketTable) {
         unsigned long long idx = hash & (unsigned)(singleton->unk0C - 1);  // src: GUESS (medium)
         entry = (Struct_14048c090_entry*)(bucketTable + 0x18 * idx);
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != keyGuard.key) {
-                entry = (Struct_14048c090_entry*)entry->unk10;
+                entry = (Struct_14048c090_entry*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)singleton->unk18)
                     goto LABEL_8;
             }

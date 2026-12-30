@@ -22,9 +22,9 @@ struct Struct_14154bb90_light {
     unsigned char _pad_0[0x14];
     float unk14;  // 14
     unsigned char _pad_18[0x30];
-    void* unk48;  // 48
+    void* lightData;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x4D0];
-    unsigned int unk520;  // 520
+    unsigned int pShadow;  // 520  src: GUESS (low)
     unsigned char _pad_524[0x4];
 };
 static_assert(sizeof(Struct_14154bb90_light) == 0x528, "Struct_14154bb90_light layout");
@@ -37,7 +37,7 @@ struct Struct_14154bb90_lightData {
     float unk11C;                       // 11C
     float unk120;                       // 120
     float unk124;                       // 124
-    float unk128;                       // 128
+    float radius;                       // 128  src: GUESS (low)
     unsigned char _pad_12C[0x8];
     float unk134;  // 134
 };
@@ -78,7 +78,7 @@ extern "C" void sub_14154bb90(LightingConstantBuffer* lightCB /* src: GUESS (low
         for (; lightIndex < lightCount; ++lightIndex, pPos += 4, pColor += 4, ++pShadow) {
             void** list = (void**)BSRenderPass_QLights(renderCtx);  // src: GUESS (low)
             Struct_14154bb90_light* light = (Struct_14154bb90_light*)list[lightIndex + 1];  // src: GUESS (low)
-            Struct_14154bb90_lightData* lightData = (Struct_14154bb90_lightData*)light->unk48;  // src: GUESS (low)
+            Struct_14154bb90_lightData* lightData = (Struct_14154bb90_lightData*)light->lightData;  // src: GUESS (low)
 
             float scale = lightData->unk134 * light->unk14;  // src: GUESS (low)
             pColor[0] = scale * lightData->unk11C;
@@ -98,7 +98,7 @@ extern "C" void sub_14154bb90(LightingConstantBuffer* lightCB /* src: GUESS (low
                 pos.y += offset[1];
                 pos.z += offset[2];
                 D3DXVec3TransformCoord_a9ca2(pPos, &pos, viewXform);
-                radius = lightData->unk128 / radiusScale;
+                radius = lightData->radius / radiusScale;
             } else {
                 *(Vec3*)pPos = *(const Vec3*)((Struct_14154bb90_lightData_2*)lightData)->unkA0;
                 float x = pPos[0] - g_BSGraphics_UpdateCameraState_float[0];  // src: GUESS (low)
@@ -119,13 +119,13 @@ extern "C" void sub_14154bb90(LightingConstantBuffer* lightCB /* src: GUESS (low
                 pPos[0] = x + offset[0];
                 pPos[1] = y + offset[1];
                 pPos[2] = z + offset[2];
-                radius = lightData->unk128;
+                radius = lightData->radius;
             }
             pPos[3] = radius;
 
             // shadow index is only written for the first shadowLightCount lights
             if (lightIndex < shadowLightCount) {
-                *pShadow = (float)(int64_t)light->unk520;
+                *pShadow = (float)(int64_t)light->pShadow;
             }
         }
     }

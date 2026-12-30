@@ -41,8 +41,8 @@ static_assert(sizeof(Struct_140d27330_v8) == 0x18, "Struct_140d27330_v8 layout")
 namespace {
 // Struct_140d27330_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d27330_v7 {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long nextSlot;                    // 00  src: GUESS (low)
+    long long entryNode;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d27330_v7) == 0x10, "Struct_140d27330_v7 layout");
 }
@@ -58,13 +58,13 @@ extern "C" long long sub_140d27330(long long* self, long long* key /* src: GUESS
     nextSlot = (unsigned long long)((Struct_140d27330_v3*)searchedNode)->unk14 & (unsigned long long)unk08;
     slotIndex = nextSlot;
     entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
-    if (entry->unk00 == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->unk08)->unk14 & (unsigned long long)unk08) != (unsigned long long)nextSlot)
+    if (entry->nextSlot == -2 || ((unsigned long long)((Struct_140d27330_v3*)entry->entryNode)->unk14 & (unsigned long long)unk08) != (unsigned long long)nextSlot)
         goto L10;
     for (;;) {
-        Struct_140d27330_v8* entryNode = (Struct_140d27330_v8*)entry->unk08;
+        Struct_140d27330_v8* entryNode = (Struct_140d27330_v8*)entry->entryNode;
         if (((unsigned long long)entryNode->unk14 & (unsigned long long)unk08) == (unsigned long long)slotIndex && (long long)entryNode == searchedNode)
             break;
-        nextSlot = entry->unk00;
+        nextSlot = entry->nextSlot;
         if (nextSlot == -1) goto L10;
         entry = (Struct_140d27330_v7*)&((Struct_140d27330_tableData_el*)tableData)[nextSlot].unk10[0];
     }

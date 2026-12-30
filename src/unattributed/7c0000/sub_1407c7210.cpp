@@ -39,7 +39,7 @@ namespace {
 struct Struct_1407c7210_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407c7210_node) == 0x18, "Struct_1407c7210_node layout");
 }
@@ -79,9 +79,9 @@ extern "C" bool sub_1407c7210(Opaque_1407c7210_unused* unused /* src: GUESS (low
     if (GetStaticTableInstance_static_ptr_2) {
         unsigned long long bucketIdx = (unsigned long long)((unsigned)GetStaticTableInstance_static_qword_2 - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_1407c7210_node* node = (Struct_1407c7210_node*)(GetStaticTableInstance_static_ptr_2 + bucketIdx * 24);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != *key) {
-                node = (Struct_1407c7210_node*)node->unk10;
+                node = (Struct_1407c7210_node*)node->next;
                 if ((void*)node == GetStaticTableInstance_static_ptr)
                     goto LABEL_9;
             }

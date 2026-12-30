@@ -9,7 +9,7 @@ namespace {
 // Struct_140aeb420_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeb420_v10 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float time;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aeb420_v10) == 0x14, "Struct_140aeb420_v10 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_140aeb420_v13: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140aeb420_v13 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float startOffset;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aeb420_v13) == 0x14, "Struct_140aeb420_v13 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140aeb420_v5: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aeb420_v5 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float remainingGap;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x24];
     void* unk38;  // 38
     unsigned char _pad_40[0x5C];
@@ -99,8 +99,8 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
     Struct_140aeb420_v5* unk88 = (Struct_140aeb420_v5*)self->animationControl;
     float unk58 = self->cropStartAmountLocalTime;
     unk88->unk9C = unk58;
-    if (!(unk58 <= unk88->unk10))
-        unk88->unk10 = unk58;
+    if (!(unk58 <= unk88->remainingGap))
+        unk88->remainingGap = unk58;
 
     Struct_140aeb420_v5* animationControl = (Struct_140aeb420_v5*)self->animationControl;
     Struct_140aeb420_v6* unk38 = (Struct_140aeb420_v6*)animationControl->unk38;
@@ -109,8 +109,8 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
             float unk5C = self->cropEndAmountLocalTime;
             animationControl->unkA0 = unk5C;
             float remainingGap = unk38->unk18->unk14 - unk5C;
-            if (remainingGap <= animationControl->unk10)
-                animationControl->unk10 = remainingGap;
+            if (remainingGap <= animationControl->remainingGap)
+                animationControl->remainingGap = remainingGap;
         }
     }
 
@@ -119,13 +119,13 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
         Struct_140aeb420_v10* heldControl = (Struct_140aeb420_v10*)self->animationControl;
         float heldTime = (float)(timeRemaining * self->userControlledTimeFraction) + self->cropStartAmountLocalTime;
         self->localTime = heldTime;
-        heldControl->unk10 = heldTime;
+        heldControl->time = heldTime;
     } else {
         if (!self->ignoreStartTime) {
             float startOffset = hkbClipGenerator_computeStartTime(self) + self->cropStartAmountLocalTime;
             Struct_140aeb420_v13* secondControl = (Struct_140aeb420_v13*)self->animationControl;
             self->localTime = startOffset;
-            secondControl->unk10 = startOffset;
+            secondControl->startOffset = startOffset;
         }
         Struct_140aeb420_v5* thirdControl = (Struct_140aeb420_v5*)self->animationControl;
         float unk9C = thirdControl->unk9C;
@@ -139,7 +139,7 @@ extern "C" void* sub_140aeb420(Struct_140aeb420_self* clip /* src: GUESS (medium
         }
         float unk10 = unk9C + copy;
         self->localTime = unk10;
-        thirdControl->unk10 = unk10;
+        thirdControl->remainingGap = unk10;
     }
 
     self->atEnd = 0;

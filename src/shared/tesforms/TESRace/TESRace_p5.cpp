@@ -15,7 +15,7 @@ namespace {
 // Struct_1403e6e70_container: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6e70_container {
     unsigned char _pad_0[0xA8];
-    char* unkA8;  // A8
+    char* list;  // A8  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e6e70_container) == 0xB0, "Struct_1403e6e70_container layout");
 }
@@ -72,7 +72,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
                 container = 0;
             slotEntry->unk4A8 = container;
         }
-        Struct_1403e6e70_list* list = (Struct_1403e6e70_list*)container->unkA8;  // src: GUESS (medium)
+        Struct_1403e6e70_list* list = (Struct_1403e6e70_list*)container->list;  // src: GUESS (medium)
         if (!list) {
             if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
@@ -84,7 +84,7 @@ void TESRace::sub_1403e6e70(int slot /* src: GUESS (medium) */, char* item /* sr
             } else {
                 list = 0;
             }
-            container->unkA8 = (char*)list;
+            container->list = (char*)list;
         }
         void* pushArgs[2];  // src: GUESS (low)
         pushArgs[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

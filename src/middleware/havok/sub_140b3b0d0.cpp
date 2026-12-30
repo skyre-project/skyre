@@ -39,7 +39,7 @@ namespace {
 // Struct_140b3b0d0_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3b0d0_v3 {
     Struct_140b3b0d0_v7* unk00;         // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140b3b0d0_v3) == 0x10, "Struct_140b3b0d0_v3 layout");
@@ -49,9 +49,9 @@ namespace {
 // Struct_140b3b0d0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b3b0d0_v7 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int shapeKey;                          // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* rootB;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -67,19 +67,19 @@ extern "C" unsigned long long sub_140b3b0d0(bhkFilteredCdBodyCollector* self, hk
     if (self->hitCount == (((Struct_140b3b0d0_a1*)self)->unk1C & 0x3FFFFFFF))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)unk10, 0x20);
     char* unk00 = (char*)bodyA;
-    long long idx = unk10->unk08;
+    long long idx = unk10->index;
     Struct_140b3b0d0_v7* newPair = &unk10->unk00[idx];
-    unk10->unk08 = (int)idx + 1;
+    unk10->index = (int)idx + 1;
     Struct_140b3b0d0_i* i;
     for (i = (Struct_140b3b0d0_i*)bodyA->parent; i; i = i->unk18)
         unk00 = (char*)i;
     newPair->unk00 = unk00;
     char* rootB = (char*)bodyB;
-    newPair->unk08 = bodyA->shapeKey;
+    newPair->shapeKey = bodyA->shapeKey;
     Struct_140b3b0d0_j* j;
     for (j = (Struct_140b3b0d0_j*)bodyB->parent; j; j = j->unk18)
         rootB = (char*)j;
-    newPair->unk10 = rootB;
+    newPair->rootB = rootB;
     unsigned int result = bodyB->shapeKey;
     newPair->unk18 = result;
     return result;

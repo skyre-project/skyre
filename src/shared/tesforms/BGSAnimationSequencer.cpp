@@ -16,7 +16,7 @@ struct Struct_1401f3ad0_self {
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0x10];
-    void* unk30;  // 30
+    void* entries;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f3ad0_self) == 0x38, "Struct_1401f3ad0_self layout");
 }
@@ -58,7 +58,7 @@ struct Opaque_1401f3d70_outObj;
 void BGSAnimationSequencer::Destruct_1401f3ad0() {
     SKD_FN(1401f3ad0);
     Struct_1401f3ad0_self* self = (Struct_1401f3ad0_self*)this;
-    En23* entries = (En23*)self->unk30;  // src: GUESS (medium) (array base at +0x30, stride 0x18)
+    En23* entries = (En23*)self->entries;  // src: GUESS (medium) (array base at +0x30, stride 0x18)
     unsigned liveCount;  // src: GUESS (low) (count written to +0x18 and +0x1c)
     // a null array has nothing to destroy; only the count is reset
     if (entries == 0) {

@@ -44,7 +44,7 @@ namespace {
 // Struct_140b166c0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b166c0_v10 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -68,12 +68,12 @@ extern "C" void* sub_140b166c0(hkbKeyframeBonesModifier* self, hkbContext* conte
     hkbRagdollModifierUtils_keyframeBonesModifierModify(self, inOut);
     void* result = TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b166c0_v10* monitorStream = (Struct_140b166c0_v10*)result;
-    Struct_140b166c0_v11* monitorEntry = (Struct_140b166c0_v11*)monitorStream->unk08;
+    Struct_140b166c0_v11* monitorEntry = (Struct_140b166c0_v11*)monitorStream->monitorEntry;
     if ((unsigned long long)monitorEntry < monitorStream->unk18) {
         monitorEntry->unk00 = str_Et;
         result = (void*)__rdtsc();
         monitorEntry->unk08 = (unsigned)(unsigned long long)result;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
     return result;
 }

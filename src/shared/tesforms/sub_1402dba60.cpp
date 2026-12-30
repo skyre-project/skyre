@@ -22,7 +22,7 @@ struct Struct_1402dba60_oldRef;
 namespace {
 // Struct_1402dba60_out: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dba60_out {
-    Struct_1402dba60_oldRef* unk00;  // 00
+    Struct_1402dba60_oldRef* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402dba60_out) == 0x8, "Struct_1402dba60_out layout");
 }
@@ -33,7 +33,7 @@ struct Struct_1402dba60_cell {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402dba60_cell) == 0x28, "Struct_1402dba60_cell layout");
 }
@@ -63,7 +63,7 @@ extern "C" int sub_1402dba60(Struct_1402dba60_cell* cell /* src: GUESS (medium) 
     char** entry = nullptr;  // src: GUESS (medium) (current hash slot)
     char** entryEnd = nullptr;  // src: GUESS (medium) (end of hash slots)
     char** scanEnd = nullptr;  // src: GUESS (medium) (end of slots used by the scan)
-    char** entries = (char**)cell->unk20;  // src: GUESS (medium) (reference hash table)
+    char** entries = (char**)cell->entries;  // src: GUESS (medium) (reference hash table)
     bool searching = true;  // src: GUESS (high) (cleared once the result is set; returned as "not found")
     if (entries) {
         scanEnd = entries + (unsigned long long)cell->unk04 * 2;
@@ -83,10 +83,10 @@ extern "C" int sub_1402dba60(Struct_1402dba60_cell* cell /* src: GUESS (medium) 
             char* base = ref->unk40;  // src: GUESS (medium) (reference base object)
             if (base && (!*(unsigned char*)query->unk10 || !((ref->unk10 >> 5) & 1)) && base == *(char**)query->unk08) {
                 Struct_1402dba60_out* out = (Struct_1402dba60_out*)query->unk00;  // src: GUESS (medium) (result slot)
-                char* oldRef = (char*)out->unk00;  // src: GUESS (medium) (previous result)
+                char* oldRef = (char*)out->ref;  // src: GUESS (medium) (previous result)
                 if (oldRef != (char*)ref) {
                     _InterlockedIncrement((volatile long*)&ref->unk28);
-                    *(char**)&out->unk00 = (char*)ref;
+                    *(char**)&out->ref = (char*)ref;
                     RefRelease(oldRef);
                 }
             }

@@ -17,9 +17,9 @@ namespace {
 struct Struct_140244d60_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    void* nextPending;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     unsigned long long unk30;           // 30
     int unk38;                          // 38
@@ -47,7 +47,7 @@ extern "C" void sub_140244d60(Struct_140244d60_self* self /* src: GUESS (high) *
                 if (*listHead == self->unk18) {
                     self->unk28 = 0;
                     self->unk30 = 0;
-                    self->unk10 = listHead;
+                    self->listHead = listHead;
                     self->unk18 = 0;
                 } else {
                     self->unk30 = next;
@@ -65,7 +65,7 @@ extern "C" void sub_140244d60(Struct_140244d60_self* self /* src: GUESS (high) *
             if (next == self->unk18) {
                 self->unk28 = 0;
                 self->unk30 = 0;
-                self->unk10 = listHead;
+                self->listHead = listHead;
                 self->unk18 = 0;
             } else {
                 self->unk30 = nextNode;
@@ -75,15 +75,15 @@ extern "C" void sub_140244d60(Struct_140244d60_self* self /* src: GUESS (high) *
             next = nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = 0;
     self->unk28 = 0;
     self->unk30 = 0;
-    if (self->unk20) {
+    if (self->nextPending) {
         do {
-            nextPending = *(uint64_t*)((uint64_t)self->unk20 + 0x400);
-            DeallocateFromScrapHeap(self, self->unk20);
-            *(uint64_t*)&self->unk20 = nextPending;
+            nextPending = *(uint64_t*)((uint64_t)self->nextPending + 0x400);
+            DeallocateFromScrapHeap(self, self->nextPending);
+            *(uint64_t*)&self->nextPending = nextPending;
         } while (nextPending);
     }
     ScrapHeapAllocator_Dtor(self);

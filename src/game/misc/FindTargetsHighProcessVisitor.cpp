@@ -31,7 +31,7 @@ namespace {
 // Struct_1407ef530_spellHolder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ef530_spellHolder {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* spell;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef530_spellHolder) == 0xA0, "Struct_1407ef530_spellHolder layout");
 }
@@ -44,7 +44,7 @@ struct Struct_1407ef530_sourceRef {
     float unk5C;                        // 5C
     unsigned char _pad_60[0x5C];
     float unkBC;                        // BC
-    void* unkC0;                        // C0
+    void* spellHolder;                        // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ef530_sourceRef) == 0xC8, "Struct_1407ef530_sourceRef layout");
 }
@@ -80,8 +80,8 @@ char FindTargetsHighProcessVisitor::sub_1407ef530(int* handleSlot /* src: GUESS 
             float fz = sourceRef->unk5C - target->data.location.z;
             float distanceSq = fx * fx + fy * fy + fz * fz;
             if (distanceSq <= args[4]) {  // squared distance gate
-                Struct_1407ef530_spellHolder* spellHolder = (Struct_1407ef530_spellHolder*)sourceRef->unkC0;  // src: GUESS (low)
-                SpellItem* spell = (SpellItem*)spellHolder->unk98;  // src: GUESS (low) spell to cast
+                Struct_1407ef530_spellHolder* spellHolder = (Struct_1407ef530_spellHolder*)sourceRef->spellHolder;  // src: GUESS (low)
+                SpellItem* spell = (SpellItem*)spellHolder->spell;  // src: GUESS (low) spell to cast
                 if (spell) {
                     if (!MagicTarget_IsSpellTarget((MagicTarget*)&((Struct_1407ef530_target*)target)->unkA0, spell)) {
                         Guard g;

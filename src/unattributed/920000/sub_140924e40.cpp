@@ -3,10 +3,10 @@
 namespace {
 // Struct_140924e40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140924e40_self {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08
-    int unk18;                          // 18
+    int elementTotal;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140924e40_self) == 0x20, "Struct_140924e40_self layout");
@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140924e40_self) == 0x20, "Struct_140924e40_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" __int64 sub_140924e40(Struct_140924e40_self* self /* src: GUESS (high) */, int index /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
-    long long elementTotal = (unsigned)self->unk18;  // src: GUESS (medium) (stored element total)
-    int* countPtr = &self->unk18;  // src: GUESS (medium) (element count field)
-    int flags = self->unk00;  // src: GUESS (medium) (high bit selects inline vs heap storage)
+    long long elementTotal = (unsigned)self->elementTotal;  // src: GUESS (medium) (stored element total)
+    int* countPtr = &self->elementTotal;  // src: GUESS (medium) (element count field)
+    int flags = self->flags;  // src: GUESS (medium) (high bit selects inline vs heap storage)
     char* elementBuffer = (char*)&self->unk08;  // src: GUESS (medium) (element buffer or pointer to it)
     if (count == (int)elementTotal) {
         // Removing everything: just reset the count if there is storage.
@@ -28,7 +28,7 @@ extern "C" __int64 sub_140924e40(Struct_140924e40_self* self /* src: GUESS (high
         int tailCount = (int)elementTotal - index - count;  // src: GUESS (medium) (elements after the removed range)
         if (flags >= 0)
             elementBuffer = *(char**)elementBuffer;
-        BSTArrayBase_MoveItems(&self->unk18, elementBuffer, index, index + count, tailCount, 4);
+        BSTArrayBase_MoveItems(&self->elementTotal, elementBuffer, index, index + count, tailCount, 4);
         *countPtr -= count;
     }
     return elementTotal;  // src: GUESS (low)

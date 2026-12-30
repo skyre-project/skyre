@@ -7,7 +7,7 @@ namespace {
 struct Struct_14017ac40_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14017ac40_self) == 0x18, "Struct_14017ac40_self layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14017ac40_self) == 0x18, "Struct_14017ac40_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" bool sub_14017ac40(Struct_14017ac40_self* self, u64* key /* src: GUESS (high) */) {
-    unsigned count = self->unk10;  // src: GUESS (medium) (element count at +0x10)
+    unsigned count = self->count;  // src: GUESS (medium) (element count at +0x10)
     unsigned i = 0;  // src: GUESS (high) (loop index)
     int foundIdx = -1;  // src: GUESS (medium) (index of matching key, -1 if none)
     if (count) {
@@ -36,8 +36,8 @@ extern "C" bool sub_14017ac40(Struct_14017ac40_self* self, u64* key /* src: GUES
         if (tailCount < 1)
             moveCount = tailCount;
         // erase: shift the tail down over the matched slot, then drop the count
-        BSTArrayBase_MoveItems(&self->unk10, data, foundIdx, count - moveCount, moveCount, 8);
-        --*(int*)&self->unk10;
+        BSTArrayBase_MoveItems(&self->count, data, foundIdx, count - moveCount, moveCount, 8);
+        --*(int*)&self->count;
     }
     return foundIdx != -1;
 }

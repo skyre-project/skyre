@@ -13,7 +13,7 @@ namespace {
 // Struct_140e84130_P: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e84130_P {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* ctbl;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e84130_P) == 0x28, "Struct_140e84130_P layout");
 }
@@ -22,10 +22,10 @@ namespace {
 // Struct_140e84130_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e84130_a1 {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;           // 18
+    unsigned long long count;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
+    void* table;                        // 30  src: GUESS (low)
     unsigned char unk38;                // 38
     unsigned char _pad_39[0x7];
 };
@@ -59,18 +59,18 @@ struct F3 {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) */, Struct_140e84130_a2* source /* src: GUESS (medium) */, void* shapeOut /* src: GUESS (medium) */, unsigned char forceBoth /* src: GUESS (medium) */) {
     unsigned int pointIndex = 0;
-    stroker->unk18 = 0;
+    stroker->count = 0;
     stroker->unk38 = 0;
     if (source->unk08) {
         unsigned long long outCount = 0;
         do {
             unsigned idx = source->unk0C + pointIndex;
             Struct_140e84130_P* P = (Struct_140e84130_P*)source->unk00;
-            unsigned long long* ctbl = (unsigned long long*)P->unk20;
+            unsigned long long* ctbl = (unsigned long long*)P->ctbl;
             char* E = (char*)ctbl[idx >> 8];
             F2 point = *(F2*)&((Struct_140e84130_E_el*)E)[(unsigned char)idx].unk00[0];
             if (outCount > 1) {
-                unsigned long long* tbl = (unsigned long long*)stroker->unk30;
+                unsigned long long* tbl = (unsigned long long*)stroker->table;
                 F3* pa = ((F3*)tbl[(outCount - 1) >> 6]) + ((outCount - 1) & 0x3f);
                 F3* pb = ((F3*)tbl[(outCount - 2) >> 6]) + ((outCount - 2) & 0x3f);
                 float dy = pa->y - pb->y;
@@ -80,25 +80,25 @@ extern "C" void* sub_140e84130(Struct_140e84130_a1* stroker /* src: GUESS (low) 
                 pb->z = r;
                 const float eps = 0.0001f;
                 if (!(r > eps)) {
-                    unsigned long long cnt = stroker->unk18;
+                    unsigned long long cnt = stroker->count;
                     if (cnt)
-                        stroker->unk18 = cnt - 1;
+                        stroker->count = cnt - 1;
                 }
             }
-            unsigned long long c = stroker->unk18;
+            unsigned long long c = stroker->count;
             unsigned long long chunk = c >> 6;
             if (chunk >= stroker->unk20) {
-                GArrayPagedBase_GStrokeVertexType_allocatePage(&stroker->unk18, chunk);
-                c = stroker->unk18;
+                GArrayPagedBase_GStrokeVertexType_allocatePage(&stroker->count, chunk);
+                c = stroker->count;
             }
             ++pointIndex;
-            unsigned long long* tbl2 = (unsigned long long*)stroker->unk30;
+            unsigned long long* tbl2 = (unsigned long long*)stroker->table;
             F3* dst = ((F3*)tbl2[chunk]) + (c & 0x3f);
             *(F2*)dst = point;
             ((unsigned*)dst)[2] = 0;
-            outCount = ++stroker->unk18;
+            outCount = ++stroker->count;
         } while (pointIndex < source->unk08);
     }
-    GStrokePath_ClosePolygon(&stroker->unk18, forceBoth ^ 1);
+    GStrokePath_ClosePolygon(&stroker->count, forceBoth ^ 1);
     return StrokePath_BuildOutline(stroker, shapeOut, forceBoth);
 }

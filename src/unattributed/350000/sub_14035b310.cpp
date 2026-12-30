@@ -15,7 +15,7 @@ namespace {
 // Struct_14035b310_handleOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035b310_handleOut {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int handleId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035b310_handleOut) == 0x18, "Struct_14035b310_handleOut layout");
 }
@@ -60,7 +60,7 @@ extern "C" char sub_14035b310(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         {
             RefGuard guard = {(char*)handleOut};  // src: GUESS (high) releases the handle on scope exit
             if (handleOut) {
-                handleId = handleOut->unk14;
+                handleId = handleOut->handleId;
                 Script_PutNumericIDInFloat(&handleId, outBuf);
             }
         }

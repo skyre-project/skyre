@@ -28,7 +28,7 @@ namespace {
 // Struct_140321760_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140321760_child {
     unsigned char _pad_0[0x8];
-    Struct_140321760_child* unk08;  // 08
+    Struct_140321760_child* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140321760_child) == 0x10, "Struct_140321760_child layout");
 }
@@ -36,7 +36,7 @@ static_assert(sizeof(Struct_140321760_child) == 0x10, "Struct_140321760_child la
 namespace {
 // Struct_140321760_streamProps: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140321760_streamProps {
-    void* unk00;  // 00
+    void* propRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140321760_streamProps) == 0x8, "Struct_140321760_streamProps layout");
 }
@@ -90,12 +90,12 @@ long long BGSMaterialObject::LoadPropertiesFromFileData() {
                                         *(void**)(fileOffset + (long long)this->fileData.data),
                                         *(unsigned*)(fileOffset + (long long)this->fileData.data + 8))) {
                     Struct_140321760_streamProps* streamProps = (Struct_140321760_streamProps*)*(void***)&((Struct_140321760_streamBuf*)streamBuf)->unk260;  // src: GUESS (low)
-                    NiObject* propRef = (NiObject*)streamProps->unk00;  // src: GUESS (medium)
+                    NiObject* propRef = (NiObject*)streamProps->propRef;  // src: GUESS (medium)
                     if (propRef) {
                         Struct_140321760_child* child = (Struct_140321760_child*)propRef->GetRTTI();  // src: GUESS (low)
                         if (child) {
                             while (child != (void*)NiProperty_ms_RTTI) {
-                                child = child->unk08;
+                                child = child->next;
                                 if (!child)
                                     goto LABEL_23;
                             }

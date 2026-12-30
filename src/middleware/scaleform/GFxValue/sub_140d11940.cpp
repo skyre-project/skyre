@@ -25,7 +25,7 @@ namespace {
 // Struct_140d11940_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d11940_q {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int callbackFlags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140d11940_q) == 0x18, "Struct_140d11940_q layout");
@@ -52,9 +52,9 @@ extern "C" char sub_140d11940(GASObject__Watchpoint* self) {
     if ((callbackFlags & 1) == 0) {
         Struct_140d11940_q* q = (Struct_140d11940_q*)self->Callback_LocalFrame;
         if (q) {
-            callbackFlags = q->unk10;
+            callbackFlags = q->callbackFlags;
             if (callbackFlags & 0x3ffffff) {
-                q->unk10 = callbackFlags - 1;
+                q->callbackFlags = callbackFlags - 1;
                 GRefCountBaseGC_323_ReleaseInternal((char*)q);
             }
         }

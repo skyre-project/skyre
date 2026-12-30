@@ -130,7 +130,7 @@ static_assert(sizeof(Struct_1408d8620_other) == 0x18, "Struct_1408d8620_other la
 namespace {
 // Struct_1408d8620_recordPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8620_recordPtr {
-    void* unk00;                        // 00
+    void* recordBase;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -345,7 +345,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextUsePotion(
 
     recordPtr = (Struct_1408d8620_recordPtr*)*(char**)saved;
     if (recordPtr) {
-        src = (char*)recordPtr->unk00 + ((Struct_14087c870_outRecord*)saved)->unk08;
+        src = (char*)recordPtr->recordBase + ((Struct_14087c870_outRecord*)saved)->unk08;
     } else {
         src = 0;
     }
@@ -356,7 +356,7 @@ void CombatBehaviorTreeCreateContextNode1::Enter_CombatBehaviorContextUsePotion(
 
     memcpy(saved, (char*)&((CombatBehaviorThread*)owner)->currentContextPtr.stack, 16);
     recordPtr = (Struct_1408d8620_recordPtr*)ByteBuffer_ReserveAdvance((void**)owner, (void**)scratch, 0x10);
-    recordBase = (Struct_14055f2f0_handle*)recordPtr->unk00;
+    recordBase = (Struct_14055f2f0_handle*)recordPtr->recordBase;
     if (recordBase) {
         dstRec = (char*)recordBase->unk00 + recordPtr->unk08;
     }

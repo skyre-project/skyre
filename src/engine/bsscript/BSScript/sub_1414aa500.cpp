@@ -55,7 +55,7 @@ namespace {
 struct Struct_1414aa500_entries {
     unsigned char _pad_0[0x8];
     char* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -181,7 +181,7 @@ extern "C" bool sub_1414aa500(CompiledScriptStringTable* strtab, Store* store, i
     }
     unsigned oldCount = entries->unk18;  // src: GUESS (medium)
     if (entryCount != oldCount) {
-        unsigned capacity = entries->unk10;  // src: GUESS (medium)
+        unsigned capacity = entries->capacity;  // src: GUESS (medium)
         if (entryCount <= capacity) {
             if (entryCount < oldCount) {
                 BSScript_StringArray_DestroyEntries(entries, entryCount, oldCount - entryCount);

@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140d66970_v4) == 0x18, "Struct_140d66970_v4 layout")
 namespace {
 // Struct_140d66970_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66970_v2 {
-    void* unk00;                        // 00
+    void* stringNode;                        // 00  src: GUESS (low)
     float unk08;                        // 08
     unsigned char _pad_C[0x44];
     void* unk50;                        // 50
@@ -58,7 +58,7 @@ extern "C" long long sub_140d66970(GFxSprite* self, float count) {
         userData = (Struct_140d66970_v2*)obj->vtbl->Alloc_A(obj, 0x70, 0);
         if (userData) {
             Struct_140d66970_v4* stringNode = (Struct_140d66970_v4*)GASStringManager_CreateStringNode_09c80(((Struct_140d66970_unk258*)self->ASEnvironment_StringContext_pContext)->unk4F8, 0);
-            userData->unk00 = stringNode;
+            userData->stringNode = stringNode;
             ++stringNode->unk10;
             *(int*)&userData->unk08 = 0;
             userData->unk50 = 0;

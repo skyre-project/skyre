@@ -73,7 +73,7 @@ namespace {
 // Struct_140538710_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140538710_e {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int aval;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -84,9 +84,9 @@ namespace {
 // Struct_1405382a0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405382a0_node {
     unsigned long long unk00;           // 00
-    float unk08;                        // 08
+    float hoursUntilReset;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405382a0_node) == 0x18, "Struct_1405382a0_node layout");
 }
@@ -219,7 +219,7 @@ namespace {
 // Struct_1405376d0_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_home {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* freeSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405376d0_home) == 0x10, "Struct_1405376d0_home layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_1405376d0_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405376d0_freeSlot {
     unsigned long long unk00;           // 00
-    Struct_1405376d0_freeSlot* unk08;   // 08
+    Struct_1405376d0_freeSlot* nextNode;   // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405376d0_freeSlot) == 0x10, "Struct_1405376d0_freeSlot layout");
 }
@@ -263,7 +263,7 @@ struct Struct_140538150_self {
     unsigned char _pad_70[0x8];
     void* unk78;  // 78
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* bucket;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140538150_self) == 0x90, "Struct_140538150_self layout");
 }
@@ -271,9 +271,9 @@ namespace {
 // Struct_140538150_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140538150_entry {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int flags;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140538150_entry) == 0x18, "Struct_140538150_entry layout");
 }
@@ -291,14 +291,14 @@ float BGSStoryManagerQuestNode::GetPerQuestHoursUntilReset(TESQuest* key /* src:
         // Bucket index is hash masked by (capacity - 1); collisions are chained through node+0x10.
         unsigned long long bucket = (unsigned long long)hash & (unsigned)(this->perQuestHoursUntilReset.capacity - 1);  // src: GUESS (medium)
         Struct_1405382a0_node* node = &((Struct_1405382a0_node*)entries)[bucket];  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == (unsigned long long)key) {
-                    hoursUntilReset = node->unk08;
+                    hoursUntilReset = node->hoursUntilReset;
                     found = true;
                 } else {
-                    node = (Struct_1405382a0_node*)node->unk10;
+                    node = (Struct_1405382a0_node*)node->next;
                 }
             } while (!found && (char*)node != (char*)this->perQuestHoursUntilReset.sentinel);
         }
@@ -389,7 +389,7 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
         unsigned aval;  // src: GUESS (low) value from table A
         Struct_140538710_e* e = (Struct_140538710_e*)Find(tblA, id);  // src: GUESS (medium) table entry
         if (e) {
-            aval = e->unk08;
+            aval = e->aval;
             if (quest)
                 BSTHashMap_Insert_39290(tblA, &q, &aval, (char*)dummyOut);
             Erase(tblA, id);
@@ -400,7 +400,7 @@ unsigned BGSStoryManagerQuestNode::InitItemImpl_140538710() {
         e = (Struct_140538710_e*)Find((char*)tblB, id);
         if (e) {
             found = true;
-            bval = *(float*)&e->unk08;
+            bval = *(float*)&e->aval;
         }
         if (found) {
             if (quest)
@@ -666,14 +666,14 @@ restart:
                 if ((char*)bucket == (char*)home) {
                     Struct_1405376d0_bucket* nextNode = bucket->unk08;  // src: GUESS (medium)
                     freeSlot->unk00 = *key;
-                    *(void**)&freeSlot->unk08 = nextNode;
+                    *(void**)&freeSlot->nextNode = nextNode;
                     *(char**)&bucket->unk08 = (char*)freeSlot;
                 } else {
-                    for (Struct_1405376d0_i* i = (Struct_1405376d0_i*)home->unk08; (char*)i != (char*)bucket; i = (Struct_1405376d0_i*)i->unk08)  // src: GUESS (low)
+                    for (Struct_1405376d0_i* i = (Struct_1405376d0_i*)home->freeSlot; (char*)i != (char*)bucket; i = (Struct_1405376d0_i*)i->unk08)  // src: GUESS (low)
                         home = (Struct_1405376d0_home*)i;
                     freeSlot->unk00 = bucket->unk00;
-                    *(void**)&freeSlot->unk08 = bucket->unk08;
-                    home->unk08 = (char*)freeSlot;
+                    *(void**)&freeSlot->nextNode = bucket->unk08;
+                    home->freeSlot = (char*)freeSlot;
                     bucket->unk00 = *key;
                     *(void**)&bucket->unk08 = table->sentinel;
                 }
@@ -725,18 +725,18 @@ __int64 BGSStoryManagerQuestNode::SetHashedFlagBit(unsigned long long key /* src
     unsigned bitMask;  // src: GUESS (high) 1 << bit
     unsigned newFlags;  // src: GUESS (medium) flags with bit set or cleared
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hash, key);
-    bucket = (char*)self->unk88;
+    bucket = (char*)self->bucket;
     if (bucket) {
         // bucket count is a power of two, so (count - 1) masks the hash into range
         entry = (Struct_140538150_entry*)(bucket + 0x18ULL * ((unsigned long long)hash & (unsigned)(self->unk6C - 1)));
-        if (entry->unk10) {
+        if (entry->next) {
             // walk the chain until the key matches or the chain end sentinel is reached
             while (entry->unk00 != key) {
-                entry = (Struct_140538150_entry*)entry->unk10;
+                entry = (Struct_140538150_entry*)entry->next;
                 if ((char*)entry == (char*)self->unk78)
                     goto done;
             }
-            flags = entry->unk08;
+            flags = entry->flags;
         }
     }
 done:

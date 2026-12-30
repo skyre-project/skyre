@@ -13,7 +13,7 @@ struct Struct_140d74830_self {
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int waitValue;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140d74830_self) == 0x30, "Struct_140d74830_self layout");
@@ -60,7 +60,7 @@ extern "C" void* sub_140d74830(Struct_140d74830_self* waitable /* src: GUESS (me
     self->unk00 = GSemaphoreWaitableIncrement_vftable;
     self->unk20 = object;
     self->unk18 = GSemaphoreWaitableIncrement_vftable_GAcquireInterface;
-    self->unk28 = waitValue;
+    self->waitValue = waitValue;
     GWaitable_AddWaitHandler(object, (void*)&sub_140d75f10, waitable);
     return waitable;
 }

@@ -7,7 +7,7 @@ namespace {
 // Struct_140de55d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de55d0_self {
     unsigned char _pad_0[0x140];
-    void* unk140;  // 140
+    void* sharedBlock;  // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de55d0_self) == 0x148, "Struct_140de55d0_self layout");
 }
@@ -16,12 +16,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140de55d0(Struct_140de55d0_self* self) {
-    void** sharedBlock = (void**)self->unk140;
+    void** sharedBlock = (void**)self->sharedBlock;
     if (sharedBlock) {
         GMemoryHeap* mgr = GMemory_pGlobalHeap;
         mgr->vtbl->Free(mgr, *sharedBlock);
         mgr = GMemory_pGlobalHeap;
-        mgr->vtbl->Free(mgr, self->unk140);
+        mgr->vtbl->Free(mgr, self->sharedBlock);
     }
     GASObject_Finalize_GC(self);
 }

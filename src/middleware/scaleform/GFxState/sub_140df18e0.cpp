@@ -45,7 +45,7 @@ namespace {
 struct Struct_140df18e0_v3 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    char* unk10;                        // 10
+    char* ownerShape;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
@@ -64,7 +64,7 @@ struct Struct_140df18e0_v10 {
     void* unk08;                        // 08
     void* unk10;                        // 10
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* meshSet;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     unsigned char _pad_30[0x17A0];
     void* unk17D0;  // 17D0
@@ -104,7 +104,7 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
         unk28->unk18 = 0;
         unk28->unk30 = (char*)&unk28->unk20;
         unk28->unk38 = (char*)&unk28->unk20;
-        unk28->unk10 = (char*)ownerShape;
+        unk28->ownerShape = (char*)ownerShape;
         *(void**)&ownerShape->unk28 = unk28;
         ownerShape->unk20 = self;
     }
@@ -131,7 +131,7 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
             self->unk48 = unk48 + 1;
         }
     }
-    unk50->unk20 = meshSet;
+    unk50->meshSet = meshSet;
     unk50->unk28 = unk28;
     char* unk60 = (char*)self->FrameQueue;
     unk50->unk08 = &self->FrameQueue;
@@ -145,7 +145,7 @@ extern "C" unsigned int sub_140df18e0(GFxMeshCache* self, GFxShapeBase* ownerSha
     unk28->unk30 = (char*)unk50;
     ++unk28->unk18;
     ++self->NumMeshes;
-    unsigned int result = GFxMeshSet_GetNumStrokes((char*)unk50->unk20);
+    unsigned int result = GFxMeshSet_GetNumStrokes((char*)unk50->meshSet);
     *(uint32_t*)&self->NumStrokes += result;
     *(void**)&self->pSafetyBag = 0;
     return result;

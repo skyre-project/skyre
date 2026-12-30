@@ -10,19 +10,19 @@ struct Struct_140f2a720_self {
     unsigned char _pad_9C[0x8];
     float unkA4;  // A4
     unsigned char _pad_A8[0x8];
-    float unkB0;  // B0
+    float projPos;  // B0  src: GUESS (low)
     unsigned char _pad_B4[0x8];
     float unkBC;  // BC
     unsigned char _pad_C0[0x8];
     float unkC8;  // C8
     unsigned char _pad_CC[0x8];
-    float unkD4;  // D4
+    float projVel;  // D4  src: GUESS (low)
     unsigned char _pad_D8[0x54];
-    float unk12C;  // 12C
+    float maxA;  // 12C  src: GUESS (low)
     unsigned char _pad_130[0x98];
     float unk1C8;                       // 1C8
     float unk1CC;                       // 1CC
-    float unk1D0;                       // 1D0
+    float extB;                       // 1D0  src: GUESS (low)
     unsigned char _pad_1D4[0x44];
     unsigned int unk218;                // 218
     unsigned char unk21C[0xC];          // 21C  src: SHAPE (embedded object: address only)
@@ -46,7 +46,7 @@ struct Int3 {
 }  // namespace
 
 extern "C" bool sub_140f2a720(Struct_140f2a720_self* self /* src: GUESS (medium) */) {
-    float maxA = self->unk12C;  // src: GUESS (medium)
+    float maxA = self->maxA;  // src: GUESS (medium)
     int idxB2 = 2;  // src: GUESS (low)
     float projPos = self->unkA4 - self->unk98;  // src: GUESS (medium)
     float projVel = self->unkC8 - self->unkBC;  // src: GUESS (medium)
@@ -58,9 +58,9 @@ extern "C" bool sub_140f2a720(Struct_140f2a720_self* self /* src: GUESS (medium)
     Int3 ordB;  // src: GUESS (medium)
 
     valA.v[1] = maxA;
-    self->unkB0 = projPos;
-    self->unkD4 = projVel;
-    self->unk1D0 = extB;
+    self->projPos = projPos;
+    self->projVel = projVel;
+    self->extB = extB;
 
     float minA;  // src: GUESS (medium)
     int idxA2;  // src: GUESS (low)

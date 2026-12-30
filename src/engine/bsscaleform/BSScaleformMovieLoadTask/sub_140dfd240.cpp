@@ -38,9 +38,9 @@ namespace {
 // Struct_140dfd240_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfd240_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
-    void* unk20;                        // 20
+    unsigned long long probe;           // 10  src: GUESS (low)
+    unsigned long long index;           // 18  src: GUESS (low)
+    void* inserted;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfd240_freeSlot) == 0x28, "Struct_140dfd240_freeSlot layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140dfd240_freeSlot) == 0x28, "Struct_140dfd240_freeS
 namespace {
 // Struct_140dfd240_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfd240_table {
-    Struct_140dfd240_base* unk00;  // 00
+    Struct_140dfd240_base* hdr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dfd240_table) == 0x8, "Struct_140dfd240_table layout");
 }
@@ -58,7 +58,7 @@ extern "C" long long BSTHashMap_Resize_00b00(void* tbl, void* ctx, unsigned long
 
 // Hash-table insert (chained, 0x18-byte slots, refcounted value); grows table when needed.
 extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (medium) */, Opaque_140dfd240_ctx* ctx /* src: GUESS (medium) */, int** value /* src: GUESS (medium) */, u64 hash /* src: GUESS (medium) */) {
-    u64* hdr = (u64*)table->unk00;  // src: GUESS (medium) header: [0]=count, [1]=mask
+    u64* hdr = (u64*)table->hdr;  // src: GUESS (medium) header: [0]=count, [1]=mask
     u64 newcnt = 8;  // src: GUESS (medium) initial capacity
     bool grow = true;  // src: GUESS (medium) first insert always grows
     if (hdr) {
@@ -69,56 +69,56 @@ extern "C" int* sub_140dfd240(Struct_140dfd240_table* table /* src: GUESS (mediu
     if (grow)
         BSTHashMap_Resize_00b00(table, ctx, newcnt);
 
-    Struct_140dfd240_base_2* base = (Struct_140dfd240_base_2*)table->unk00;  // src: GUESS (medium) bucket array base
+    Struct_140dfd240_base_2* base = (Struct_140dfd240_base_2*)table->hdr;  // src: GUESS (medium) bucket array base
     u64 idx = base->unk08 & hash;  // src: GUESS (medium) bucket index
     ++*(u64*)base;
-    base = (Struct_140dfd240_base_2*)table->unk00;
+    base = (Struct_140dfd240_base_2*)table->hdr;
     Struct_140dfd240_freeSlot* slot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[idx].unk00;  // src: GUESS (medium) slot for idx
-    u64 cur = slot->unk10;  // src: GUESS (medium) slot key/state
+    u64 cur = slot->probe;  // src: GUESS (medium) slot key/state
     void* inserted;  // src: GUESS (medium) returned value pointer
     if (cur == 0xFFFFFFFFFFFFFFFEULL) {
-        slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        slot->probe = 0xFFFFFFFFFFFFFFFFULL;
         inserted = *(void**)value;
         if (inserted) {
             ++*(int*)inserted;
             inserted = *(void**)value;
         }
-        slot->unk20 = inserted;
+        slot->inserted = inserted;
     } else {
         u64 probe = idx;  // src: GUESS (medium) free-slot search index
         do {
             probe = base->unk08 & (probe + 1);
         } while (((Struct_140dfd240_base_el*)base)[probe].unk10 != 0xFFFFFFFFFFFFFFFEULL);
         Struct_140dfd240_freeSlot* freeSlot = (Struct_140dfd240_freeSlot*)((Struct_140dfd240_base_el*)base)[probe].unk00;  // src: GUESS (medium) free slot
-        u64 chain = slot->unk18;  // src: GUESS (medium) chain link of slot
+        u64 chain = slot->index;  // src: GUESS (medium) chain link of slot
         if (chain == idx) {
-            freeSlot->unk10 = cur;
-            freeSlot->unk18 = slot->unk18;
-            void* obj = slot->unk20;  // src: GUESS (medium) refcounted value
+            freeSlot->probe = cur;
+            freeSlot->index = slot->index;
+            void* obj = slot->inserted;  // src: GUESS (medium) refcounted value
             if (obj) {
                 ++*(int*)obj;
-                obj = slot->unk20;
+                obj = slot->inserted;
             }
-            freeSlot->unk20 = obj;
-            inserted = GFxTextFormatPtrWrapper_GFxTextFormat_assign(&slot->unk20, value);
-            slot->unk10 = probe;
+            freeSlot->inserted = obj;
+            inserted = GFxTextFormatPtrWrapper_GFxTextFormat_assign(&slot->inserted, value);
+            slot->probe = probe;
         } else {
             u64* link = &((Struct_140dfd240_base_el*)base)[chain].unk10;  // src: GUESS (medium) walks chain to predecessor
             while ((u64)(*link) != idx)
                 link = &((Struct_140dfd240_base_el*)base)[((u64)(*link))].unk10;
-            freeSlot->unk10 = cur;
-            freeSlot->unk18 = slot->unk18;
-            void* obj = slot->unk20;  // src: GUESS (medium) refcounted value
+            freeSlot->probe = cur;
+            freeSlot->index = slot->index;
+            void* obj = slot->inserted;  // src: GUESS (medium) refcounted value
             if (obj) {
                 ++*(int*)obj;
-                obj = slot->unk20;
+                obj = slot->inserted;
             }
-            freeSlot->unk20 = obj;
+            freeSlot->inserted = obj;
             *link = probe;
-            inserted = GFxTextFormatPtrWrapper_GFxTextFormat_assign(&slot->unk20, value);
-            slot->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            inserted = GFxTextFormatPtrWrapper_GFxTextFormat_assign(&slot->inserted, value);
+            slot->probe = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    slot->unk18 = idx;
+    slot->index = idx;
     return (int*)inserted;
 }

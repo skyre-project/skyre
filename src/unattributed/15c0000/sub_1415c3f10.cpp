@@ -21,7 +21,7 @@ struct Struct_1415c3f10_self {
     unsigned char _pad_0[0x58];
     void* unk58;                        // 58
     Struct_1415c3f10_other* unk60;      // 60
-    float unk68;                        // 68
+    float scale;                        // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1415c3f10_self) == 0x70, "Struct_1415c3f10_self layout");
@@ -32,10 +32,10 @@ namespace {
 struct Struct_1415c3f10_other {
     Struct_1415c3f10_unk00* unk00;  // 00
     unsigned char _pad_8[0x4];
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
+    float rectLeft;                        // 0C  src: GUESS (low)
+    float rectTop;                        // 10  src: GUESS (low)
+    float rectRight;                        // 14  src: GUESS (low)
+    float rectBottom;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1415c3f10_other) == 0x20, "Struct_1415c3f10_other layout");
@@ -45,7 +45,7 @@ extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (mediu
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (medium) */) {
     float* rec = (float*)self->unk58;  // src: GUESS (medium) first record (UI_image3 quad)
-    float scale = self->unk68;  // src: GUESS (medium) scale factor
+    float scale = self->scale;  // src: GUESS (medium) scale factor
     float rectLeft = rec[3] - (scale * 88.900002f);  // src: GUESS (low) quad component 0
     float rectRight = (scale * 88.900002f) + rec[5];  // src: GUESS (low) quad component 2
     float rectTop = rec[4] - (scale * 50.0f);  // src: GUESS (low) quad component 1
@@ -76,9 +76,9 @@ extern "C" void** sub_1415c3f10(Struct_1415c3f10_self* self /* src: GUESS (mediu
     if ((void**)other->unk00 != (void**)UI_image3_vftable) {
         return (*(void** (**)(void*, float*))(other->unk00)->unk40)(other, quad);
     }
-    other->unk0C = rectLeft;
-    other->unk10 = rectTop;
-    other->unk14 = rectRight;
-    other->unk18 = rectBottom;
+    other->rectLeft = rectLeft;
+    other->rectTop = rectTop;
+    other->rectRight = rectRight;
+    other->rectBottom = rectBottom;
     return ret;  // src: GUESS (low)
 }

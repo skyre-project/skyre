@@ -41,7 +41,7 @@ namespace {
 struct Struct_1414e4080_bucket {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    Struct_1414e4080_bucket* unk10;     // 10
+    Struct_1414e4080_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e4080_bucket) == 0x18, "Struct_1414e4080_bucket layout");
 }
@@ -56,10 +56,10 @@ extern "C" bool sub_1414e4080(clib::BSTScatterTable* self, u64* key /* src: GUES
     unsigned long long bucketIndex = (unsigned)(self->capacity - 1);  // src: GUESS (medium) — mask = bucketCount - 1
     bucketIndex &= (unsigned long long)hashValue;
     Struct_1414e4080_bucket* bucket = &((Struct_1414e4080_bucket*)buckets)[bucketIndex];  // src: GUESS (medium) — 0x18-byte bucket entry
-    if (bucket->unk10 == nullptr) return false;
+    if (bucket->next == nullptr) return false;
     Struct_1414e4080_bucket* node = bucket;  // src: GUESS (medium) — chain node: [key, value, next]
     while (node->unk00 != (void*)(*key)) {
-        node = node->unk10;
+        node = node->next;
         if ((void**)node == (void**)self->sentinel) return false;  // end-of-chain sentinel
     }
     Struct_1414e4080_newValue* newValue = (Struct_1414e4080_newValue*)node->unk08;  // src: GUESS (medium) — refcounted value on hit

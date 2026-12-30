@@ -22,7 +22,7 @@ struct Struct_14057f5d0_v10 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
     unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short capacity;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
     int unk38;                          // 38
@@ -94,7 +94,7 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
     const char* lit = "$CreateAcct_BNET_CANNOT_CONNECT";
     unsigned copyLimit = 0x1f;
     char* old = (char*)messageObj->unk10;
-    unsigned short cap = messageObj->unk1A;
+    unsigned short cap = messageObj->capacity;
     char* data = old;
     char* cur = old;
     unsigned copyCapacity = 0x20;
@@ -102,7 +102,7 @@ extern "C" void sub_14057f5d0(char* menuBase /* src: GUESS (low) */, unsigned co
         void* p = mmAlloc(0x20);
         messageObj->unk10 = p;
         unsigned nc = p ? 0x20 : 0;
-        messageObj->unk1A = nc;
+        messageObj->capacity = nc;
         cap = nc;
         if (nc < 0x20)
             copyCapacity = nc;

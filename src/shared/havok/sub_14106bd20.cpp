@@ -21,11 +21,11 @@ struct Struct_14106bd20_dst {
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int tailDword;                 // 3C  src: GUESS (low)
     void* unk40;                        // 40
     unsigned int unk48;                 // 48
     unsigned char _pad_4C[0x4];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14106bd20_dst) == 0x58, "Struct_14106bd20_dst layout");
@@ -50,10 +50,10 @@ struct Struct_14106bd20_src {
     unsigned int unk30;                 // 30
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int tailDword;                 // 3C  src: GUESS (low)
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14106bd20_src) == 0x58, "Struct_14106bd20_src layout");
@@ -65,20 +65,20 @@ extern "C" bool BSTArrayHeapAllocator_Reallocate(void* arr, unsigned int want, u
 extern "C" unsigned long long sub_14106bd20(Struct_14106bd20_dst* dstp /* src: GUESS (medium) */, Struct_14106bd20_src* srcp /* src: GUESS (medium) */) {
     Struct_14106bd20_dst* dst = dstp;  // src: GUESS (medium)
     Struct_14106bd20_src* src = srcp;  // src: GUESS (medium)
-    unsigned srcCount = src->unk50;  // src: GUESS (medium)
+    unsigned srcCount = src->count;  // src: GUESS (medium)
     unsigned i = 0;  // src: GUESS (high)
     unsigned dstCount, dstCap;  // src: GUESS (medium)
     bool grown;  // src: GUESS (medium)
     // grow the u16 array at +0x40 only when the source count needs more room
-    if (!srcCount || (dstCount = dst->unk50, srcCount == dstCount) || (dstCap = dst->unk48, srcCount <= dstCap) || ((dstCap) ? (grown = BSTArrayHeapAllocator_Reallocate(&dst->unk40, srcCount, dstCount, 0, 0, 2)) : (grown = BSTArrayHeapAllocator_Allocate(&dst->unk40, srcCount, i + 2)), grown)) {
-        dst->unk50 = srcCount;
+    if (!srcCount || (dstCount = dst->count, srcCount == dstCount) || (dstCap = dst->unk48, srcCount <= dstCap) || ((dstCap) ? (grown = BSTArrayHeapAllocator_Reallocate(&dst->unk40, srcCount, dstCount, 0, 0, 2)) : (grown = BSTArrayHeapAllocator_Allocate(&dst->unk40, srcCount, i + 2)), grown)) {
+        dst->count = srcCount;
     }
-    if (src->unk50) {
+    if (src->count) {
         do {
             *(unsigned short*)((char*)dst->unk40 + 2 * i) =
                 *(unsigned short*)((char*)src->unk40 + 2 * i);
             i = i + 1;
-        } while (i < src->unk50);
+        } while (i < src->count);
     }
     // copy the header block field by field (byte flag at +0x0, dwords up to +0x3C)
     dst->unk00 = src->unk00;
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_14106bd20(Struct_14106bd20_dst* dstp /* src: G
     dst->unk30 = src->unk30;
     dst->unk34 = src->unk34;
     dst->unk38 = src->unk38;
-    unsigned tailDword = src->unk3C;  // src: GUESS (low)
-    dst->unk3C = tailDword;
+    unsigned tailDword = src->tailDword;  // src: GUESS (low)
+    dst->tailDword = tailDword;
     return tailDword;  // src: GUESS (low)
 }

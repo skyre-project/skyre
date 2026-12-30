@@ -33,7 +33,7 @@ struct Struct_14104e210_entry {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x28];
-    signed char unk40;  // 40
+    signed char offset;  // 40  src: GUESS (low)
     unsigned char _pad_41[0x7];
     char unk48;  // 48
     unsigned char _pad_49[0x7];
@@ -59,7 +59,7 @@ namespace {
 // Struct_14104e210_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104e210_target {
     unsigned char _pad_0[0x18];
-    Struct_14104e210_refNode* unk18;  // 18
+    Struct_14104e210_refNode* refNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104e210_target) == 0x20, "Struct_14104e210_target layout");
 }
@@ -138,10 +138,10 @@ void bhkWorld::RemoveBatchedEntities() {
                     Struct_14104e210_entry* entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->unk980 + 8 * (unsigned long long)idx);  // src: GUESS (medium)
                     if (entry->unk48 == 1) {
                         char* fieldBase = (char*)((Struct_14104e210_entry_2*)entry)->unk20;  // src: GUESS (low)
-                        long long offset = entry->unk40;  // src: GUESS (low)
+                        long long offset = entry->offset;  // src: GUESS (low)
                         Struct_14104e210_target* target = (Struct_14104e210_target*)(fieldBase + offset);  // src: GUESS (low)
                         if (target) {
-                            Struct_14104e210_refNode* refNode = target->unk18;  // src: GUESS (low)
+                            Struct_14104e210_refNode* refNode = target->refNode;  // src: GUESS (low)
                             if (refNode) {
                                 refNode->unk20 &= 0xFFDF;
                                 entry = (Struct_14104e210_entry*)*(char**)((char*)&((Struct_14104e210_this*)this)->unk980 + 8 * (unsigned long long)idx);

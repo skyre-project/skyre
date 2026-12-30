@@ -6,7 +6,7 @@ namespace {
 // Struct_1409ad830_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409ad830_self {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int count;                          // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
@@ -37,8 +37,8 @@ __forceinline Variant::~Variant() {
 }  // namespace
 extern "C" void sub_1409ad830(Struct_1409ad830_self* self /* src: GUESS (high) */, unsigned char flag /* src: GUESS (medium) */) {
     // counter at +4; the callback fires when it reaches zero
-    int count = self->unk04;  // src: GUESS (medium)
-    if (count == 0 || (--count, self->unk04 = count, count == 0)) {
+    int count = self->count;  // src: GUESS (medium)
+    if (count == 0 || (--count, self->count = count, count == 0)) {
         void* target = self->unk10;  // src: GUESS (medium)
         Variant variant(flag);  // src: GUESS (medium)
         (*(void (**)(void*, unsigned int, Variant*))(*(char**)target + 0x158))(

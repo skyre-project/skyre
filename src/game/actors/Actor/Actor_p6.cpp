@@ -174,7 +174,7 @@ namespace {
 // Struct_1406cd850_pickRes: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cd850_pickRes {
     unsigned char _pad_0[0x38];
-    unsigned int unk38;  // 38
+    unsigned int shapeKey;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_pickRes) == 0x3C, "Struct_1406cd850_pickRes layout");
 }
@@ -183,7 +183,7 @@ namespace {
 // Struct_1406cd850_Wrapper: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406cd850_Wrapper {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* hkpShape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_Wrapper) == 0x18, "Struct_1406cd850_Wrapper layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_1406cd850_cdInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_cdInfo {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int cdMat;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_cdInfo) == 0x24, "Struct_1406cd850_cdInfo layout");
 }
@@ -239,7 +239,7 @@ namespace {
 // Struct_1406cd850_hkpBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_hkpBody {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_hkpBody) == 0x18, "Struct_1406cd850_hkpBody layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_1406cd850_s1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_s1 {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int materialID;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_s1) == 0x24, "Struct_1406cd850_s1 layout");
 }
@@ -264,7 +264,7 @@ struct Opaque_1406cd850_pickInfo;
 namespace {
 // Struct_1406cd850_cdBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_cdBody {
-    Struct_1406cd850_cdShape* unk00;  // 00
+    Struct_1406cd850_cdShape* cdShape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x24];
     unsigned int unk2C;  // 2C
 };
@@ -284,7 +284,7 @@ namespace {
 // Struct_1406cd850_d: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_d {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* impactSetHolder;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_d) == 0x10, "Struct_1406cd850_d layout");
 }
@@ -293,7 +293,7 @@ namespace {
 // Struct_1406cd850_worldLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406cd850_worldLock {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* lockObj;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406cd850_worldLock) == 0x438, "Struct_1406cd850_worldLock layout");
 }
@@ -583,7 +583,7 @@ char* Actor::ObjectHit() {
                     if (body) {
                         Struct_1406cd850_hkpBody* hkpBody = (Struct_1406cd850_hkpBody*)*(char**)&body->body;
                         if (hkpBody) {
-                            Struct_1406cd850_shape* shape = (Struct_1406cd850_shape*)hkpBody->unk10;
+                            Struct_1406cd850_shape* shape = (Struct_1406cd850_shape*)hkpBody->shape;
                             Struct_1406cd850_coll* coll = (Struct_1406cd850_coll*)(shape ? (char*)&shape->unk20 : nullptr);
                             if (shape && coll) {
                                 colFilter = coll->unk2C >> 16;
@@ -684,10 +684,10 @@ char* Actor::ObjectHit() {
             }
             weapWeight += kFloat_3_copy2;
 
-            uint32_t shapeKey = pickRes->unk38;
+            uint32_t shapeKey = pickRes->shapeKey;
             uint32_t materialID = 0;
 
-            Struct_1406cd850* hkpShape = (Struct_1406cd850*)Wrapper->unk10;
+            Struct_1406cd850* hkpShape = (Struct_1406cd850*)Wrapper->hkpShape;
             Struct_1406cd850_collPtr* collPtr = (Struct_1406cd850_collPtr*)(hkpShape ? (char*)&hkpShape->unk20 : nullptr);
             uint32_t layer = 0;
             if (hkpShape && collPtr) {
@@ -701,7 +701,7 @@ char* Actor::ObjectHit() {
                 if (collShape) {
                     Struct_1406cd850_s1* shapeInfo = (Struct_1406cd850_s1*)collShape->unk10;
                     if (shapeInfo) {
-                        materialID = shapeInfo->unk20;
+                        materialID = shapeInfo->materialID;
                         if (shapeKey != 0xFFFFFFFF) {
                             char* shapeCollection = (char*)((bhkRigidBody*)shapeInfo)->GetRotation(collPtr);  // rdx = collidable, left live
                             if (shapeCollection) {
@@ -726,7 +726,7 @@ char* Actor::ObjectHit() {
                 impX *= ratio;
             }
 
-            Struct_1406cd850* hkpShape2 = (Struct_1406cd850*)Wrapper->unk10;
+            Struct_1406cd850* hkpShape2 = (Struct_1406cd850*)Wrapper->hkpShape;
             Struct_1406cd850_collPtr2* collPtr2 = (Struct_1406cd850_collPtr2*)(hkpShape2 ? (char*)&hkpShape2->unk20 : nullptr);
             uint32_t layer2 = 0;
             if (hkpShape2 && collPtr2) {
@@ -748,7 +748,7 @@ char* Actor::ObjectHit() {
 
             Struct_1406cd850_worldLock* worldLock = (Struct_1406cd850_worldLock*)((char* (*)(char*, char*))(*(const bhkWorld_vtbl**)bhkWorld)->GetWorld2)(bhkWorld, (char*)collPtr2);  // rdx = collidable, left live; class: GUESS (confidence: medium) (read, not recorded)
             if (worldLock) {
-                char* lockObj = (char*)worldLock->unk430;
+                char* lockObj = (char*)worldLock->lockObj;
                 if (lockObj) bhkWorld_LockForWrite(lockObj);
             }
 
@@ -758,7 +758,7 @@ char* Actor::ObjectHit() {
             bodyMotion->applyPointImpulse(impulse, pickInfo);
 
             if (worldLock) {
-                char* lockObj = (char*)worldLock->unk430;
+                char* lockObj = (char*)worldLock->lockObj;
                 if (lockObj) bhkWorld_UnlockForWrite(lockObj);
             }
 
@@ -797,7 +797,7 @@ char* Actor::ObjectHit() {
             if ((hitData.flags & 0x4000) != 0) {
                 Struct_1406cd850_d* d = (Struct_1406cd850_d*)TESForm_GetMaterialObject((char*)rsi_weap);
                 if (d) {
-                    impactSetHolder = (BGSImpactDataSet*)d->unk08;
+                    impactSetHolder = (BGSImpactDataSet*)d->impactSetHolder;
                 } else {
                     impactSetHolder = pUnarmed->impactDataSet;
                 }
@@ -883,13 +883,13 @@ char* Actor::ObjectHit() {
                     if (!cdBody) continue;
                     uint32_t cdKey = *(uint32_t*)&((Struct_1406cd850_data_el*)collector.data)[(long long)i].unk18;
                     uint32_t cdMat = 0;
-                    Struct_1406cd850_cdShape* cdShape = cdBody->unk00;
+                    Struct_1406cd850_cdShape* cdShape = cdBody->cdShape;
                     if (!cdShape) continue;
                     Struct_1406cd850_cdInfo* cdInfo = (Struct_1406cd850_cdInfo*)cdShape->unk10;
                     if (!cdInfo) continue;
 
                     if (cdKey == 0xFFFFFFFF) {
-                        cdMat = cdInfo->unk20;
+                        cdMat = cdInfo->cdMat;
                     } else {
                         char* container = ((char* (*)(char*))(*(const bhkShape_vtbl**)cdInfo)->FindShapeCollection)((char*)cdInfo);  // class: GUESS (confidence: medium) (read, not recorded)
                         if (container) {

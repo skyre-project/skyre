@@ -15,14 +15,14 @@ namespace {
 // Struct_1413361e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413361e0_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* callback;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413361e0_self) == 0x10, "Struct_1413361e0_self layout");
 }
 
 // releases the shared control block stored at [this+8] (use count +8, weak count +0xC)
 extern "C" void sub_1413361e0(Struct_1413361e0_self* self) {
-    Struct_1413361e0_cb* cb = (Struct_1413361e0_cb*)self->unk08;
+    Struct_1413361e0_cb* cb = (Struct_1413361e0_cb*)self->callback;
     if (cb) {
         if (_InterlockedExchangeAdd((volatile long*)&cb->unk08, -1) == 1) {
             (*(void (**)(void*))(cb->unk00))(cb);

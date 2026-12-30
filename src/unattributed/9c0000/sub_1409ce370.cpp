@@ -32,7 +32,7 @@ struct Struct_1409ce370_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409ce370_node* unk10;       // 10
+    Struct_1409ce370_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409ce370_node) == 0x18, "Struct_1409ce370_node layout");
 }
@@ -49,10 +49,10 @@ extern "C" bool sub_1409ce370(clib::BSTScatterTable* map /* src: GUESS (medium) 
         return 0;
     u64 idx = hash & (u64)(map->capacity - 1);  // src: GUESS (medium)
     Struct_1409ce370_node* node = buckets + idx;  // src: GUESS (medium)
-    if (node->unk10 == nullptr)
+    if (node->next == nullptr)
         return 0;
     while (node->unk00 != *key) {
-        node = node->unk10;
+        node = node->next;
         if ((char*)node == (char*)map->sentinel)
             return 0;
     }

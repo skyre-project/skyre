@@ -19,9 +19,9 @@ namespace {
 // Struct_1415c41f0_curEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c41f0_curEntry {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
-    void* unk60;                        // 60
-    float unk68;                        // 68
+    void* imgD;                        // 58  src: GUESS (low)
+    void* imgE;                        // 60  src: GUESS (low)
+    float scale;                        // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1415c41f0_curEntry) == 0x70, "Struct_1415c41f0_curEntry layout");
@@ -32,7 +32,7 @@ namespace {
 struct Struct_1415c41f0_imgObj {
     Struct_1415c41f0_unk00* unk00;  // 00
     unsigned char _pad_8[0xA8];
-    long long unkB0;  // B0
+    long long texObj;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c41f0_imgObj) == 0xB8, "Struct_1415c41f0_imgObj layout");
 }
@@ -43,7 +43,7 @@ struct Struct_1415c41f0_rectObj {
     unsigned char _pad_0[0x59];
     unsigned char unk59;  // 59
     unsigned char _pad_5A[0x56];
-    void* unkB0;  // B0
+    void* texRes;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c41f0_rectObj) == 0xB8, "Struct_1415c41f0_rectObj layout");
 }
@@ -52,8 +52,8 @@ namespace {
 // Struct_1415c41f0_texRes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c41f0_texRes {
     unsigned char _pad_0[0x8];
-    float unk08;                        // 08
-    float unk0C;                        // 0C
+    float texW;                        // 08  src: GUESS (low)
+    float texH;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c41f0_texRes) == 0x10, "Struct_1415c41f0_texRes layout");
 }
@@ -77,7 +77,7 @@ struct Struct_1415c41f0_listData {
     unsigned char _pad_0[0x100];
     unsigned long long unk100;  // 100
     unsigned char _pad_108[0x8];
-    unsigned long long unk110;          // 110
+    unsigned long long listBeg;          // 110  src: GUESS (low)
     unsigned long long unk118;          // 118
 };
 static_assert(sizeof(Struct_1415c41f0_listData) == 0x120, "Struct_1415c41f0_listData layout");
@@ -116,9 +116,9 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
         if (selIdx < entryCount) {
             char** entryList = (char**)self->unk58;  // src: GUESS (medium)
             Struct_1415c41f0_rectObj* rectObj = (Struct_1415c41f0_rectObj*)*(char**)(entryList[(uint32_t)selIdx] + 0x58);  // src: GUESS (medium)
-            Struct_1415c41f0_texRes* texRes = (Struct_1415c41f0_texRes*)rectObj->unkB0;  // src: GUESS (medium)
-            float texW = texRes->unk08;  // src: GUESS (medium)
-            float texH = texRes->unk0C;  // src: GUESS (medium)
+            Struct_1415c41f0_texRes* texRes = (Struct_1415c41f0_texRes*)rectObj->texRes;  // src: GUESS (medium)
+            float texW = texRes->texW;  // src: GUESS (medium)
+            float texH = texRes->texH;  // src: GUESS (medium)
             float boxW;  // src: GUESS (medium)
             float boxH;  // src: GUESS (medium)
             if (self->unk9E) {
@@ -145,7 +145,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                 (*(void (**)(void*, float))(*(char**)entryObj + 0x18))(entryObj, dt);
             }
 
-            uint64_t listBeg = listData->unk110;  // src: GUESS (medium)
+            uint64_t listBeg = listData->listBeg;  // src: GUESS (medium)
             int64_t listLen = (int64_t)(listData->unk118 - listBeg) >> 3;  // src: GUESS (medium)
             long long texHandle;  // src: GUESS (medium)
             uint32_t curIdx;  // src: GUESS (medium)
@@ -188,7 +188,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
         self->unk10 = baseY - 200.0f;
         self->unk18 = baseY + 700.0f;
 
-        if (((int64_t)(listData->unk118 - listData->unk110) >> 3) != 0) {
+        if (((int64_t)(listData->unk118 - listData->listBeg) >> 3) != 0) {
             uint32_t entIdx = 0;  // src: GUESS (medium)
             if (entryCount) {
                 do {
@@ -201,7 +201,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
 
                     UIImageTextureSlot* texObj = 0;  // src: GUESS (medium)
                     if ((int32_t)entIdx >= 0) {
-                        uint64_t listBeg = listData->unk110;  // src: GUESS (low)
+                        uint64_t listBeg = listData->listBeg;  // src: GUESS (low)
                         uint64_t listLen = (int64_t)(listData->unk118 - listBeg) >> 3;  // src: GUESS (low)
                         if ((uint64_t)(int64_t)(int32_t)entIdx < listLen) {
                             texObj = (UIImageTextureSlot*)RecordCache_GetTexture(*(uint64_t*)(listBeg + 8 * (int64_t)(int32_t)entIdx));  // src: GUESS (low)
@@ -211,7 +211,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     float imgW = 50.0f;  // src: GUESS (medium)
                     float imgH = 50.0f;  // src: GUESS (medium)
                     Struct_1415c41f0_imgObj* imgObj = (Struct_1415c41f0_imgObj*)*(char**)(((char**)self->unk58)[entIdx] + 0x58);  // src: GUESS (medium)
-                    imgObj->unkB0 = (long long)texObj;
+                    imgObj->texObj = (long long)texObj;
                     if (texObj) {
                         imgH = texObj->height;
                         imgW = texObj->width;
@@ -253,8 +253,8 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                     }
 
                     Struct_1415c41f0_curEntry* curEntry = (Struct_1415c41f0_curEntry*)((char**)self->unk58)[entIdx];  // src: GUESS (medium)
-                    float* imgD = (float*)curEntry->unk58;  // src: GUESS (medium)
-                    float scale = curEntry->unk68;  // src: GUESS (medium)
+                    float* imgD = (float*)curEntry->imgD;  // src: GUESS (medium)
+                    float scale = curEntry->scale;  // src: GUESS (medium)
                     float ox = scale * 88.900002f;  // src: GUESS (low)
                     float oy = scale * 50.0f;  // src: GUESS (low)
                     float newX1 = imgD[3] - ox;  // src: GUESS (medium)
@@ -280,7 +280,7 @@ extern "C" long long sub_1415c41f0(Struct_1415c41f0* self /* src: GUESS (high) *
                         (*(void (**)(void*, RectF*))(*(char**)imgD + 0x40))(imgD, &imageRect);
                     }
 
-                    float* imgE = (float*)curEntry->unk60;  // src: GUESS (medium)
+                    float* imgE = (float*)curEntry->imgE;  // src: GUESS (medium)
                     boxRect.x1 = newX1;
                     boxRect.y1 = newY1;
                     boxRect.x2 = newX2;

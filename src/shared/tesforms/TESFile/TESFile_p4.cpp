@@ -91,9 +91,9 @@ namespace {
 // Struct_1401ce980_hashTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ce980_hashTable {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int bucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* buckets;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ce980_hashTable) == 0x18, "Struct_1401ce980_hashTable layout");
 }
@@ -102,7 +102,7 @@ namespace {
 // Struct_1401ce980_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ce980_table {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tableBucketCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* unk10;  // 10
 };
@@ -627,7 +627,7 @@ static_assert(sizeof(Struct_14028dff0_rec) == 0x84, "Struct_14028dff0_rec layout
 namespace {
 // Struct_14028dff0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14028dff0_out {
-    long long unk00;                    // 00
+    long long subData;                    // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
     unsigned int unk10;                 // 10
@@ -1267,10 +1267,10 @@ void TESFile::DestroyThreadSafeFileMap() {
     Struct_1401ce980_hashTable* hashTable = (Struct_1401ce980_hashTable*)this->threadSafeFileMap;  // src: GUESS (medium) hashtable at +0x10
     if (hashTable) {
         unsigned bucketIdx = 0;  // src: GUESS (medium) bucket scan index
-        unsigned bucketCount = hashTable->unk08;  // src: GUESS (medium) bucket count
+        unsigned bucketCount = hashTable->bucketCount;  // src: GUESS (medium) bucket count
         void** node = nullptr;  // src: GUESS (medium) current chain node
         if (bucketCount) {
-            void*** buckets = (void***)hashTable->unk10;  // src: GUESS (medium) bucket array
+            void*** buckets = (void***)hashTable->buckets;  // src: GUESS (medium) bucket array
             while (1) {
                 node = (void**)(*buckets)[bucketIdx];
                 if (node) break;
@@ -1284,7 +1284,7 @@ void TESFile::DestroyThreadSafeFileMap() {
                     node = (void**)*node;
                 } else {
                     unsigned nextIdx = (*(unsigned (**)(void*, unsigned))(*(char**)table + 8))(this->threadSafeFileMap, *((unsigned*)node + 2)) + 1;  // src: GUESS (low) hash-index lookup via vtbl slot 1
-                    unsigned tableBucketCount = table->unk08;  // src: GUESS (medium) bucket count
+                    unsigned tableBucketCount = table->tableBucketCount;  // src: GUESS (medium) bucket count
                     if (nextIdx >= tableBucketCount) {
                         node = nullptr;
                     } else {
@@ -2216,7 +2216,7 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
         rec = (Struct_14028dff0_rec*)recordBuf;
     }
 
-    uint32_t* subData = (uint32_t*)out->unk00;  // src: GUESS (medium)
+    uint32_t* subData = (uint32_t*)out->subData;  // src: GUESS (medium)
     if (!subData) {
         if (g_TESFile_LoadDNAMData_float_4 != rec->unk1C ||
             g_TESFile_LoadDNAMData_float != rec->unk48 ||
@@ -2231,9 +2231,9 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
                 if ((*(volatile int*)&MemoryManager_Instance_uiinitFence) != 2) {
                     MemoryManager_Instance_cbuffer.OneTimeInit(&(*(volatile int*)&MemoryManager_Instance_uiinitFence));
                 }
-                out->unk00 = (long long)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
+                out->subData = (long long)((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0x1C, 0, false);
             }
-            subData = (uint32_t*)out->unk00;
+            subData = (uint32_t*)out->subData;
             if (subData) {
                 goto fill_sub;
             }
@@ -2241,12 +2241,12 @@ void TESFile::ReadDNAM(void* out__p, uint8_t* srcBuf /* src: GUESS (medium) */) 
     } else {
     fill_sub:
         subData[0] = *(uint32_t*)&rec->unk1C;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk04 = *(uint32_t*)&rec->unk48;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk10 = *(uint32_t*)&rec->unk58;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk08 = *(uint32_t*)&rec->unk50;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk0C = *(uint32_t*)&rec->unk54;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk14 = *(uint32_t*)&rec->unk60;
-        ((Struct_14028dff0_unk00*)out->unk00)->unk18 = ((uint8_t*)rec)[0x32];
+        ((Struct_14028dff0_unk00*)out->subData)->unk04 = *(uint32_t*)&rec->unk48;
+        ((Struct_14028dff0_unk00*)out->subData)->unk10 = *(uint32_t*)&rec->unk58;
+        ((Struct_14028dff0_unk00*)out->subData)->unk08 = *(uint32_t*)&rec->unk50;
+        ((Struct_14028dff0_unk00*)out->subData)->unk0C = *(uint32_t*)&rec->unk54;
+        ((Struct_14028dff0_unk00*)out->subData)->unk14 = *(uint32_t*)&rec->unk60;
+        ((Struct_14028dff0_unk00*)out->subData)->unk18 = ((uint8_t*)rec)[0x32];
     }
 
     out->unk08 = rec->unk04;

@@ -23,7 +23,7 @@ namespace {
 // Struct_140187020_freeList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140187020_freeList {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140187020_freeList) == 0x10, "Struct_140187020_freeList layout");
 }
@@ -80,7 +80,7 @@ struct Struct_1401870f0_rec {
     int unk00;                          // 00
     int unk04;                          // 04
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int leaderNavMeshID;                          // 0C  src: GUESS (medium)
     long long unk10;                    // 10
     int unk18;                          // 18
     int unk1C;                          // 1C
@@ -107,15 +107,15 @@ void** ExtraFollowerSwimBreadcrumbs::Destruct() {
         // first pass: release each node's payload (0x24-byte block)
         do {
             operator_delete_sized(node->unk00, 0x24);
-            node = (Struct_140187020_freeList*)node->unk08;
+            node = (Struct_140187020_freeList*)node->next;
         } while (node);
     }
     // second pass: unlink and release remaining entries (0x10-byte blocks)
-    for (next = (Struct_140187020_next*)freeList->unk08; next; freeList->unk08 = next) {
+    for (next = (Struct_140187020_next*)freeList->next; next; freeList->next = next) {
         nextLink = (void**)&next->unk08;
         next = (Struct_140187020_next*)*nextLink;
         *nextLink = nullptr;
-        data = (Opaque_140187020_data*)freeList->unk08;
+        data = (Opaque_140187020_data*)freeList->next;
         if (data) {
             ClearLinkedNodeChain_8e9d0(data);
             operator_delete_sized(data, 0x10);
@@ -139,7 +139,7 @@ ExtraFollowerSwimBreadcrumbs* ExtraFollowerSwimBreadcrumbs::DeletingDtor(unsigne
         do {
             // free each node's payload (size 0x24)
             operator_delete_sized(node->unk00, 0x24);
-            node = (Struct_140187020_freeList*)node->unk08;
+            node = (Struct_140187020_freeList*)node->next;
         } while (node);
     }
     ClearLinkedNodeChain_8e9d0(&self->crumbs);  // ClearLinkedNodeChain
@@ -189,7 +189,7 @@ unsigned long long ExtraFollowerSwimBreadcrumbs::UpdateLeaderInfo(int newState /
             rec->unk00 = obj->unk14;
             rec->unk04 = obj->unk18;
             rec->unk08 = obj->unk1C;
-            rec->unk0C = obj->leaderNavMeshID;
+            rec->leaderNavMeshID = obj->leaderNavMeshID;
             *(int*)&rec->unk10 = newVals[0];
             ((Struct_1401870f0_rec_2*)rec)->unk14 = newVals[1];
             rec->unk18 = newVals[2];

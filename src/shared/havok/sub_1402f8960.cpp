@@ -26,7 +26,7 @@ namespace {
 // Struct_1402f8960_shape: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1402f8960_shape {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int shapeWord;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402f8960_shape) == 0x50, "Struct_1402f8960_shape layout");
 }
@@ -108,7 +108,7 @@ extern "C" unsigned long long sub_1402f8960(Struct_1402f8960_query* query /* src
     Struct_1402f8960_shape* shape = (Struct_1402f8960_shape*)*(char**)&owner->referencedObject;  // src: GUESS (medium)
     unsigned shapeWord = 0;  // src: GUESS (medium)
     if (shape && (char*)shape != (char*)-0x20)
-        shapeWord = shape->unk4C;
+        shapeWord = shape->shapeWord;
     unsigned shapeType = shapeWord & 0x7f;  // src: GUESS (medium)
     if (shapeType != 8 && shapeType - 0x20 > 1)
         return 0;

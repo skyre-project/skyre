@@ -22,7 +22,7 @@ namespace {
 // Struct_1413811a0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413811a0_ctx {
     unsigned char _pad_0[0xD9D0];
-    void* unkD9D0;  // D9D0
+    void* sessId;  // D9D0  src: GUESS (low)
     unsigned char _pad_D9D8[0x8];
     void* unkD9E0;  // D9E0
     unsigned char _pad_D9E8[0x8];
@@ -161,7 +161,7 @@ extern "C" void* sub_1413811a0(
             bnet_Telemetry_WideToJsonText(writer, str_platformId, platId);
 
             Struct_1413811a0_ctx* ctx = (Struct_1413811a0_ctx*)*(char**)(bnet_GetGlobalContext() + 0x1a70);
-            void* sessId = ctx->unkD9D0;
+            void* sessId = ctx->sessId;
             if (ctx->unkD9E0 == sessId) {
                 sessId = &ctx->unkD9F0;
             }

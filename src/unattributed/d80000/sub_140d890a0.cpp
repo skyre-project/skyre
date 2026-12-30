@@ -64,7 +64,7 @@ struct Struct_140d890a0_owner {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x50];
-    void* unk170;  // 170
+    void* pending;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d890a0_owner) == 0x178, "Struct_140d890a0_owner layout");
 }
@@ -93,7 +93,7 @@ extern "C" void sub_140d890a0(GASFnCall* self /* src: GUESS (high) */) {
     Struct_140d890a0_owner* owner = (Struct_140d890a0_owner*)(thisRef - 0x98);  // src: GUESS (medium)
     if (!thisRef)
         owner = 0;
-    s64* pending = (s64*)owner->unk170;  // src: GUESS (low)
+    s64* pending = (s64*)owner->pending;  // src: GUESS (low)
     if (pending && *pending)
         return;
     int argCount = self->NArgs;  // src: GUESS (medium)

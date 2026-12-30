@@ -11,7 +11,7 @@ struct Struct_140605a40_self {
     unsigned char _pad_0[0x88];
     void* unk88;  // 88
     unsigned char _pad_90[0x4];
-    unsigned int unk94;  // 94
+    unsigned int percent;  // 94  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140605a40_self) == 0x98, "Struct_140605a40_self layout");
 }
@@ -55,8 +55,8 @@ extern "C" void sub_140605a40(Struct_140605a40_self* self /* src: GUESS (medium)
         snprintf_9b5e0(Buffer, 0x200u, str_SSD, fallbackName, name, level);
         MessageBoxMenu_SetMessageText(self->unk88, Buffer);
         // keep the cached minimum percent at +0x94
-        if (percent < self->unk94)
-            self->unk94 = percent;
+        if (percent < self->percent)
+            self->percent = percent;
     }
     toFree = statusName;
     if (toFree) {

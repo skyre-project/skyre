@@ -8,7 +8,7 @@ namespace {
 struct Struct_1411a5950_v6 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -27,7 +27,7 @@ extern "C" unsigned long long sub_1411a5950(Struct_1411a53a0* traits /* src: GUE
                 alignedStart = 0;
             result = (*(unsigned long long (**)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))(*(char**)visitor + 8))(
                 visitor, category, 0, (unk20 - alignedStart + 0xFFF) & ~0xFFFull, (alignedStart + unk10->unk28) & ~0xFFFull);
-            unk10 = (Struct_1411a5950_v6*)unk10->unk10;
+            unk10 = (Struct_1411a5950_v6*)unk10->next;
         } while (unk10);
     }
     return result;

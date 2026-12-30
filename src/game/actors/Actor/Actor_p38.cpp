@@ -88,7 +88,7 @@ namespace {
 struct Struct_140671ed0_obj {
     Struct_140671ed0_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* nextObj;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140671ed0_obj) == 0x130, "Struct_140671ed0_obj layout");
 }
@@ -192,7 +192,7 @@ namespace {
 // Struct_14069c5f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c5f0_self {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* list;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -271,7 +271,7 @@ namespace {
 // Struct_14069c700_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14069c700_self {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* refData;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x28];
     unsigned char unk70[0x8];  // 70  src: SHAPE (embedded object: address only)
 };
@@ -316,7 +316,7 @@ struct Struct_1406a6cb0_refData {
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned char unkA0[0x10];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkB0;                 // B0
+    unsigned int index;                 // B0  src: GUESS (low)
     unsigned char _pad_B4[0x4];
 };
 static_assert(sizeof(Struct_1406a6cb0_refData) == 0xB8, "Struct_1406a6cb0_refData layout");
@@ -420,7 +420,7 @@ namespace {
 struct Struct_1406bcea0_smallArr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406bcea0_smallArr) == 0x10, "Struct_1406bcea0_smallArr layout");
 }
@@ -433,7 +433,7 @@ namespace {
 struct Struct_1406bcea0_ctrlObj2 {
     unsigned char _pad_0[0x208];
     void* unk208;                       // 208
-    int unk210;                         // 210
+    int listCount;                         // 210  src: GUESS (low)
     unsigned char _pad_214[0x4];
 };
 static_assert(sizeof(Struct_1406bcea0_ctrlObj2) == 0x218, "Struct_1406bcea0_ctrlObj2 layout");
@@ -759,7 +759,7 @@ namespace {
 // Struct_1406d4d40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406d4d40_self {
     unsigned char _pad_0[0x188];
-    void* unk188;  // 188
+    void* next;  // 188  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406d4d40_self) == 0x190, "Struct_1406d4d40_self layout");
 }
@@ -777,7 +777,7 @@ namespace {
 // Struct_1406d84d0_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406d84d0_self {
     unsigned char _pad_0[0xF8];
-    char* unkF8;  // F8
+    char* link;  // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406d84d0_self) == 0x100, "Struct_1406d84d0_self layout");
 }
@@ -901,7 +901,7 @@ unsigned long long Actor::FadeSkins(void* node /* src: GUESS (medium) */, float 
     Struct_140671ed0_obj* obj = (Struct_140671ed0_obj*)((NiAVObject*)node)->AsGeometry();  // src: GUESS (low)
     if (obj) {
         if (!(*(long long (**)(void*))(obj->unk00)->unk88)(obj)) {
-            BSShaderProperty* nextObj = (BSShaderProperty*)obj->unk128;  // src: GUESS (low)
+            BSShaderProperty* nextObj = (BSShaderProperty*)obj->nextObj;  // src: GUESS (low)
             if (nextObj)
                 nextObj->SetMaterialAlpha(delta);
         }
@@ -1030,7 +1030,7 @@ unsigned int Actor::SumCollectedElementCounts() {
     unsigned int sum = 0;  // src: GUESS (high)
     TempArray arr;  // src: GUESS (medium)
 
-    Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)self->unk40;  // src: GUESS (low)
+    Struct_14069c5f0_list* list = (Struct_14069c5f0_list*)self->list;  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
     Struct_14069c5f0_found* found = (Struct_14069c5f0_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->unk70);  // src: GUESS (low)
     if (found) {
@@ -1057,7 +1057,7 @@ unsigned int Actor::GetTotalInventoryValue() {
     unsigned int total = 0;  // src: GUESS (medium)
     TempArray collected;  // src: GUESS (medium)
 
-    Struct_14069c700_refData* refData = (Struct_14069c700_refData*)self->unk40;  // src: GUESS (low)
+    Struct_14069c700_refData* refData = (Struct_14069c700_refData*)self->refData;  // src: GUESS (low)
     typedef char* (*Fn171100)(char*);
     Struct_14069c700_found* found = (Struct_14069c700_found*)((Fn171100)(uintptr_t)&ExtraDataList_GetFactionChangesExtra)((char*)&self->unk70);  // src: GUESS (low)
     if (found) {
@@ -1131,7 +1131,7 @@ uint8_t Actor::VisitActiveSlotLocked(void* visitorArg__p) {
             TagScope tag(0x3A);  // src: GUESS (low)
             {
                 LockGuard lg((volatile unsigned long*)&refData->unkA0);  // src: GUESS (low)
-                uint32_t idx = refData->unkB0;  // src: GUESS (medium)
+                uint32_t idx = refData->index;  // src: GUESS (medium)
                 if (idx < refData->unk50) {
                     void** base = (refData->unk40 < 0) ? (void**)&refData->unk48 : (void**)refData->unk48;  // src: GUESS (low)
                     AnimationSystemUtils_GetMotionStateFunctor_call(&vis, base + idx);
@@ -1207,9 +1207,9 @@ void Actor::AddTrackedRef(void* ref__p) {
             do {
                 if (foundIdx != 0xFFFFFFFF)
                     break;
-                RefObj** items = (RefObj**)&smallArr->unk08;  // src: GUESS (medium) inline storage
+                RefObj** items = (RefObj**)&smallArr->items;  // src: GUESS (medium) inline storage
                 if (smallArr->unk00 >= 0)
-                    items = (RefObj**)smallArr->unk08;
+                    items = (RefObj**)smallArr->items;
                 foundIdx = i;
                 if (items[i] != ref)
                     foundIdx = 0xFFFFFFFF;
@@ -1226,9 +1226,9 @@ void Actor::AddTrackedRef(void* ref__p) {
             if (allocIdx != 0xFFFFFFFF) {
                 RefObj** items;  // src: GUESS (medium) element storage
                 if (smallArr->unk00 < 0)
-                    items = (RefObj**)&smallArr->unk08;
+                    items = (RefObj**)&smallArr->items;
                 else
-                    items = (RefObj**)smallArr->unk08;
+                    items = (RefObj**)smallArr->items;
                 items[allocIdx] = ref;
                 if (ref)
                     _InterlockedIncrement(&ref->refCount);
@@ -1256,7 +1256,7 @@ void Actor::AddTrackedRef(void* ref__p) {
 
     char* ctrl2 = (*(char* (**)(RefObj*))((Struct_1406bcea0_vtbl*)ref->vtbl)->unk78)(ref);  // src: GUESS (medium) controller of ref
     Struct_1406bcea0_ctrlObj2* ctrlObj2 = (Struct_1406bcea0_ctrlObj2*)(*(char* (**)(char*))(*(char**)ctrl2 + 0x140))(ctrl2);  // src: GUESS (medium) object owned by the controller
-    intptr_t listCount = ctrlObj2->unk210;  // src: GUESS (medium) registered-entry count
+    intptr_t listCount = ctrlObj2->listCount;  // src: GUESS (medium) registered-entry count
     int matchIdx = 0;  // src: GUESS (medium) scan position of self in the list
     if (listCount > 0) {
         s64 k = 0;  // src: GUESS (high) loop index
@@ -1463,7 +1463,7 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
     unsigned old = *slot;  // src: GUESS (medium) (saved tag to restore on exit)
     *slot = 0x5F;
 
-    Node* cur = (Node*)self->unk188;  // src: GUESS (medium) (head of the node list)
+    Node* cur = (Node*)self->next;  // src: GUESS (medium) (head of the node list)
     Node* prev = nullptr;  // src: GUESS (medium) (node preceding cur)
     if (cur) {
         while (true) {
@@ -1480,7 +1480,7 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
         if (prev)
             prev->next = cur->next;
         else
-            self->unk188 = cur->next;
+            self->next = cur->next;
         operator_delete_sized((__int64)cur, 0x18);
     }
     *slot = old;
@@ -1492,7 +1492,7 @@ void Actor::RemoveCastPower(uint64_t key /* src: GUESS (high) */) {
 int Actor::GetWardState() {
     SKD_FN(1406d84d0);
     Struct_1406d84d0_self* self /* src: GUESS (low) */ = (Struct_1406d84d0_self*)this;
-    Struct_1406d84d0_link* link = (Struct_1406d84d0_link*)self->unkF8;  // src: GUESS (low)
+    Struct_1406d84d0_link* link = (Struct_1406d84d0_link*)self->link;  // src: GUESS (low)
     if (!link) return 0;
     Struct_1406d84d0_inner* inner = link->unk08;  // src: GUESS (low)
     if (!inner) return 0;

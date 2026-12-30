@@ -132,10 +132,10 @@ struct Struct_14050c6d0_input {
     void* unk00;                        // 00
     void* unk08;                        // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x8];
     unsigned char shaderPropertyUpToDate;  // 24  // src: FO4_PDB (confidence: medium) (BGSDistantTreeBlock::TreeGroup::bShaderPropertyUpToDate)
-    unsigned char unk25;                   // 25
+    unsigned char typeIndex;                   // 25  src: GUESS (low)
     unsigned char _pad_26[0x2];
 };
 static_assert(sizeof(Struct_14050c6d0_input) == 0x28, "Struct_14050c6d0_input layout");
@@ -258,8 +258,8 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
     TagScope_14050c6d0 tagGuard(0x57);  // src: GUESS (medium) RAII scope for TLS alloc tag
 
     unsigned int count = 0x4B;  // src: GUESS (medium) clamped to 0x4B
-    if (input->unk18 < 0x4Bu) {
-        count = input->unk18;
+    if (input->count < 0x4Bu) {
+        count = input->count;
     }
 
     if (MemoryManager_Instance_uiinitFence != 2) {
@@ -310,7 +310,7 @@ void BGSDistantTreeBlock::SetupInstanceVB(BSInstanceTriShape* input__p) {
         } while (i < count);
     }
 
-    uint32_t typeIdx = input->unk25;  // src: GUESS (medium) type index
+    uint32_t typeIdx = input->typeIndex;  // src: GUESS (medium) type index
     Struct_14050c6d0_entry* entry = (Struct_14050c6d0_entry*)((typeIdx < g_BGSDistantTreeBlock_BSTArrayBase) ? ((char*)&((Struct_BSTArray_BGSDistantTreeBlock_TreeTypes_el*)BSTArray_BGSDistantTreeBlock_TreeTypes)[typeIdx]) : BSTArray_BGSDistantTreeBlock_TreeTypes);  // src: GUESS (medium) per-type record
 
     float entryMax = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(entry->unk08), _mm_set_ss(entry->unk04)));  // src: GUESS (low) max of two record floats

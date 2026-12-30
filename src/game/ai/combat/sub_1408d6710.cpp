@@ -5,7 +5,7 @@ namespace {
 // Struct_1408d6710_shared: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d6710_shared {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long ctrlRefCount;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d6710_shared) == 0x10, "Struct_1408d6710_shared layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_1408d6710_shared) == 0x10, "Struct_1408d6710_shared 
 extern "C" __int64 sub_1408d6710(Struct_1408d6710_shared* shared /* src: GUESS (medium) */) {
     __int64 result = 0;  // src: GUESS (medium) last call result, returned at end
     try {
-        volatile long* ctrlRefCount = (volatile long*)shared->unk08;  // src: GUESS (medium) refcount in control block at +8
+        volatile long* ctrlRefCount = (volatile long*)shared->ctrlRefCount;  // src: GUESS (medium) refcount in control block at +8
         long minusOne = -1;  // src: GUESS (high) decrement amount
         if (ctrlRefCount) {
             result = (unsigned int)_InterlockedExchangeAdd(ctrlRefCount + 2, minusOne);

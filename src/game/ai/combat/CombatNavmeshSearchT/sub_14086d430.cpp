@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_14086d430_query_unk10) == 0x30, "Struct_14086d430_qu
 namespace {
 // Struct_14086d430_query: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d430_query {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float originX;                        // 00  src: GUESS (low)
+    float originY;                        // 04  src: GUESS (low)
+    float originZ;                        // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     Struct_14086d430_query_unk10* unk10;  // 10
     unsigned char _pad_18[0x10];
@@ -62,9 +62,9 @@ extern "C" char sub_14086d430(Struct_14086d430_query* query /* src: GUESS (low) 
         ctxHandle = query->unk10->unk28;
         ctxU16 = flags16;
         unsigned int edgeInit = 0xFFFFFFFFu;  // src: GUESS (low)
-        float originX = query->unk00;  // src: GUESS (low)
-        float originY = query->unk04;  // src: GUESS (low)
-        float originZ = query->unk08;  // src: GUESS (low)
+        float originX = query->originX;  // src: GUESS (low)
+        float originY = query->originY;  // src: GUESS (low)
+        float originZ = query->originZ;  // src: GUESS (low)
         // ONE 0x28 navmesh hit {mesh v14; u16 poly v15 @8; u32 edge @0x10; point v16/v17 @0x18} (retail rsp0-0xa0):
         // sub_14086ca50 (WalkLineToTarget) writes all of it
         struct {

@@ -11,7 +11,7 @@ struct Struct_140c825b0_result {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* contactMgr;                        // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
 };
@@ -26,7 +26,7 @@ extern "C" void* sub_140c825b0(void* a1, void* a2, void* a3, void* contactMgr /*
     hkMemoryAllocator* alloc = tls->heap;
     Struct_140c825b0_result* result = (Struct_140c825b0_result*)alloc->blockAlloc(0x20);
     result->unk08 = 0x1FFFF;
-    result->unk10 = contactMgr;
+    result->contactMgr = contactMgr;
     result->unk18 = 0xFFFF;
     result->unk00 = hkpSymmetricAgentLinearCast_hkpSphereCapsuleAgent_vftable;
     return result;

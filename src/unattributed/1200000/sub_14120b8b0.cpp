@@ -6,9 +6,9 @@ namespace {
 // Struct_14120b8b0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120b8b0_src {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;                // 04
-    unsigned char unk05;                // 05
-    unsigned char unk06;                // 06
+    unsigned char flagFirst;                // 04  src: GUESS (low)
+    unsigned char flagSecond;                // 05  src: GUESS (low)
+    unsigned char flagThird;                // 06  src: GUESS (low)
     unsigned char _pad_7[0x1];
 };
 static_assert(sizeof(Struct_14120b8b0_src) == 0x8, "Struct_14120b8b0_src layout");
@@ -30,9 +30,9 @@ extern "C" long long sub_14120b8b0(Struct_14120b8b0_src* src /* src: GUESS (medi
     slf_v8_t2& flagThird = *reinterpret_cast<slf_v8_t2*>(slf_v8 + 0x8 + 0x2);  // src: GUESS (low) (copy of src[6])
     static_assert(sizeof(slf_v8_t2) <= 0x1, "splitlocal_fix: flagThird overruns its retail slot");
     long long packed[2];  // src: GUESS (medium) (argument pair built from lo/hi)
-    flagFirst = src->unk04;
-    flagSecond = src->unk05;
-    flagThird = src->unk06;
+    flagFirst = src->flagFirst;
+    flagSecond = src->flagSecond;
+    flagThird = src->flagThird;
     packed[0] = lo;
     packed[1] = hi;
     return CombatNavmeshSearch_WalkStraightAcrossNavmesh(packed, &scratch, &flagFirst, (long long)ctx);

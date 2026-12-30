@@ -14,8 +14,8 @@ static_assert(sizeof(Struct_140e413d0_recordList) == 0xC, "Struct_140e413d0_reco
 namespace {
 // Struct_140e413d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e413d0_record {
-    void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    void* chars;                        // 00  src: GUESS (low)
+    unsigned long long length;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e413d0_record) == 0x10, "Struct_140e413d0_record layout");
 }
@@ -29,8 +29,8 @@ extern "C" void* sub_140e413d0(GFxStyledText* self /* src: GUESS (high) */, void
     long long recordIndex = 0;  // src: GUESS (medium)
     while (recordList && recordIndex >= 0 && recordIndex < recordList->unk08) {
         Struct_140e413d0_record* record = (Struct_140e413d0_record*)((char**)(*(char**)recordList))[recordIndex];  // src: GUESS (medium)
-        unsigned long long length = record->unk08;  // src: GUESS (medium)
-        const unsigned short* chars = (const unsigned short*)record->unk00;  // src: GUESS (medium)
+        unsigned long long length = record->length;  // src: GUESS (medium)
+        const unsigned short* chars = (const unsigned short*)record->chars;  // src: GUESS (medium)
         if (length) {
             unsigned long long lastIndex = length - 1;  // src: GUESS (medium)
             const unsigned short* lastChar;  // src: GUESS (medium)

@@ -130,7 +130,7 @@ namespace {
 // Struct_14092fd90_callbackArgs: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092fd90_callbackArgs {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long callbackContext;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
 };
@@ -281,7 +281,7 @@ void GiftMenu::UpdatePlayerInfo() {
 void GiftMenu::ZoomItemModel() {
     SKD_FN(14092fd90);
     Struct_14092fd90_callbackArgs* callbackArgs /* src: GUESS (medium) */ = (Struct_14092fd90_callbackArgs*)this;
-    Struct_14092fd90_callbackCtx* callbackCtx = (Struct_14092fd90_callbackCtx*)callbackArgs->unk18;  // src: GUESS (low)
+    Struct_14092fd90_callbackCtx* callbackCtx = (Struct_14092fd90_callbackCtx*)callbackArgs->callbackContext;  // src: GUESS (low)
     double fadeValue = *reinterpret_cast<double*>((uintptr_t)callbackArgs->unk28 + 0x10);  // src: GUESS (medium)
     GFxValue_14092fd90 val(fadeValue);  // src: GUESS (medium)
 

@@ -67,7 +67,7 @@ namespace {
 struct Struct_140593a00_obj {
     unsigned char _pad_0[0x24];
     unsigned int unk24;                 // 24
-    void* unk28;                        // 28
+    void* keyStr;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x1];  // 38 only its address is used: extent unknown
 };
@@ -106,7 +106,7 @@ namespace {
 // Struct_140594480_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140594480_obj {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeTag;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x8];
     int unk24;  // 24
     unsigned char _pad_28[0x10];
@@ -118,7 +118,7 @@ namespace {
 // Struct_140594480_pair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140594480_pair {
     Struct_140594480_obj* unk00;        // 00
-    long long unk08;                    // 08
+    long long refBlock;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140594480_pair) == 0x10, "Struct_140594480_pair layout");
 }
@@ -223,8 +223,8 @@ bool MarketplaceDataProducer::sub_140593a00(void* refs__p) {
         char otherRec[32];  // src: GUESS (low)
         BSPlatform_ContentVersion_ctor((Rec*)keyRec, 0, nullptr, nullptr);
         const char* keyStr = str_Empty_19;  // src: GUESS (low)
-        if (obj->unk28)
-            keyStr = (const char*)obj->unk28;
+        if (obj->keyStr)
+            keyStr = (const char*)obj->keyStr;
         sub_140ce7d10((int*)keyRec, obj->unk24, (char*)keyStr);
         Rec_ctor_e7ac0((Rec*)otherRec, (const Rec*)&subobj->version[0]);
         bool matched = IsVersionNewer(otherRec, keyRec);  // src: GUESS (medium)
@@ -270,7 +270,7 @@ __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS 
     SKD_FN(140594480);
     Struct_140594480_pair* pair /* src: GUESS (low) */ = (Struct_140594480_pair*)pair__p;
     Struct_140594480_obj* obj = pair->unk00;  // src: GUESS (medium) first element of pair, object with type tag at +0x18
-    int typeTag = obj->unk18;  // src: GUESS (medium) type tag read from object
+    int typeTag = obj->typeTag;  // src: GUESS (medium) type tag read from object
     unsigned char isFlagged;  // src: GUESS (medium) boolean result of tag lookup
     switch (typeTag) {
     case 0:
@@ -294,7 +294,7 @@ __int64 MarketplaceDataProducer::sub_140594480(unsigned int flags /* src: GUESS 
     }
     if (typeTag == 0)
         ((void (*)(unsigned int, void*, int, char))BSPlatform_NotifyUserContentEvent)(flags, &obj->unk38, obj->unk24, flag);
-    volatile long* refBlock = (volatile long*)pair->unk08;  // src: GUESS (medium) refcount block pointer
+    volatile long* refBlock = (volatile long*)pair->refBlock;  // src: GUESS (medium) refcount block pointer
     if (refBlock) {
         // refcount decrement; on zero, destroy and free the block
         if (!_InterlockedDecrement(refBlock + 2)) {

@@ -9,7 +9,7 @@ namespace {
 // Struct_140522b00_shared: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140522b00_shared {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     int unk18;                          // 18
     unsigned char unk1C[0x10];          // 1C  src: SHAPE (embedded object: address only)
@@ -61,7 +61,7 @@ extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium)
         shared = (Struct_140522b00_shared*)mem;
         if (mem) {
             BSTArrayHeapAllocator_ctor(shared);
-            BSTArrayBase_ctor(&shared->unk10);
+            BSTArrayBase_ctor(&shared->refCount);
             shared->unk18 = 2;
             _mm_storeu_si128((__m128i*)&shared->unk1C, *(__m128i*)g_AcquireSharedObject_vector);
             _mm_storeu_si128((__m128i*)&shared->unk2C, *(__m128i*)g_AcquireSharedObject_vector_2);
@@ -73,9 +73,9 @@ extern "C" long long sub_140522b00(Struct_140522b00* slot /* src: GUESS (medium)
         slot->unk00 = shared;
         cur = (Struct_140522b00_cur*)shared;
     }
-    int refCount = shared->unk10;  // src: GUESS (high) refcount at +0x10
+    int refCount = shared->refCount;  // src: GUESS (high) refcount at +0x10
     if (refCount > 2) {
-        shared->unk10 = refCount - 1;
+        shared->refCount = refCount - 1;
         cur = (Struct_140522b00_cur*)slot->unk00;
     }
     BSGeometryListCullingProcess_AppendVirtual(cur, (void*)arg);

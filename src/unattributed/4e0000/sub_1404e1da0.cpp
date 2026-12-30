@@ -27,7 +27,7 @@ namespace {
 // Struct_1404e1da0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e1da0_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e1da0_prevNode) == 0x18, "Struct_1404e1da0_prevNode layout");
 }
@@ -54,7 +54,7 @@ struct Struct_1404e1da0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1404e1da0_node* unk10;       // 10
+    Struct_1404e1da0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e1da0_node) == 0x18, "Struct_1404e1da0_node layout");
 }
@@ -98,7 +98,7 @@ LOOP:
                 node->unk08 = *val;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->unk10);
         freeCount = self->unk08;
         freeSlot = 0;
@@ -128,11 +128,11 @@ LOOP:
             homeBucket->unk10 = freeSlot;
         } else {
             // Colliding entry is foreign: move it to the free slot and take its place.
-            for (cur = (Struct_1404e1da0_cur_2*)prevNode->unk10; (char*)cur != (char*)homeBucket; cur = (Struct_1404e1da0_cur_2*)cur->unk10)
+            for (cur = (Struct_1404e1da0_cur_2*)prevNode->freeSlot; (char*)cur != (char*)homeBucket; cur = (Struct_1404e1da0_cur_2*)cur->unk10)
                 prevNode = (Struct_1404e1da0_prevNode*)cur;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)homeBucket));
             freeSlot->unk10 = homeBucket->unk10;
-            prevNode->unk10 = (char*)freeSlot;
+            prevNode->freeSlot = (char*)freeSlot;
             head = (char*)self->unk10;
             homeBucket->unk00 = *key;
             homeBucket->unk08 = *val;

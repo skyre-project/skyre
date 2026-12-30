@@ -18,11 +18,11 @@ struct Opaque_1405aab80_v9;
 namespace {
 // Struct_1405aab80_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405aab80_query {
-    unsigned long long unk00;  // 00
+    unsigned long long queryKey;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x60];
-    unsigned long long unk80;  // 80
+    unsigned long long keyText;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405aab80_query) == 0x88, "Struct_1405aab80_query layout");
 }
@@ -84,8 +84,8 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     key.p = 0;
     key.len = 0;
     char* keyText = str_Empty_19;
-    if (query->unk80)
-        keyText = (char*)query->unk80;
+    if (query->keyText)
+        keyText = (char*)query->keyText;
     BSString_Set_0d710(&key, keyText, 0);
     sub_1405889a0(&key, &info);
     // ONE 0x28 record (retail rbp-0x29): Tmp t {ids; BSString s @+0x8} + BSString v15_s (+0x18); sub_14125b1d0 and
@@ -136,7 +136,7 @@ extern "C" void sub_1405aab80(Struct_1405aab80_query* query /* src: GUESS (low) 
     } else {
         void* queryKey = query;  // src: GUESS (low) key pointer, inline or heap buffer
         if (query->unk18 >= 0x10u)
-            queryKey = (void*)query->unk00;
+            queryKey = (void*)query->queryKey;
         changeResult = InstalledContent_ActivateNamedEntry(g_pInstalledContent, queryKey);
     }
     unsigned flags = 0xfffffff8u;  // src: GUESS (low) result flags from lookup status

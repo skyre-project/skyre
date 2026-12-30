@@ -6,7 +6,7 @@ namespace {
 // Struct_1410cf6d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410cf6d0_a1 {
     unsigned char _pad_0[0x2A0];
-    char* unk2A0;  // 2A0
+    char* stream;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410cf6d0_a1) == 0x2A8, "Struct_1410cf6d0_a1 layout");
 }
@@ -46,7 +46,7 @@ extern "C" void sub_1410cf6d0(Struct_1410cf6d0_a1* saveCtx /* src: GUESS (medium
     int id = (*(int (**)(void*))(*(char**)newChild + 0x58))(newChild);
     char* wrapper = (char*)bhkConstraintManager_GetInfo(id);
     hkConstraintCinfo_SetData(wrapper, newChild);
-    Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)saveCtx->unk2A0;
+    Struct_1410cf6d0_stream* stream = (Struct_1410cf6d0_stream*)saveCtx->stream;
     int elemSize = 4;
     stream->unk08 += (((int (*)(void*, int*, int, int*, int))stream->unk18))(stream, &id, 4, &elemSize, 1);
     (*(void (**)(void*, char*))(*(char**)wrapper + 0x18))(wrapper, (char*)saveCtx);

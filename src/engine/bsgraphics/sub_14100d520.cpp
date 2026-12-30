@@ -11,7 +11,7 @@ namespace {
 struct Struct_14100d520_state {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long stateKey;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100d520_state) == 0x18, "Struct_14100d520_state layout");
 }
@@ -37,10 +37,10 @@ extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUE
     static_assert(sizeof(slf_zeroField_t1) <= 0x4, "splitlocal_fix: valueField overruns its retail slot");
     unsigned long long stateKey;  // src: GUESS (medium)
 
-    if (g_BSGraphics_SetupRenderPass_qword == state->unk10) {
+    if (g_BSGraphics_SetupRenderPass_qword == state->stateKey) {
         flagsCache = g_BSGraphics_RenderLocalMap_pStateCache;
     } else {
-        g_BSGraphics_SetupRenderPass_qword = state->unk10;
+        g_BSGraphics_SetupRenderPass_qword = state->stateKey;
         flagsCache = g_BSGraphics_RenderLocalMap_pStateCache | 0x400;
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x400;
     }
@@ -50,7 +50,7 @@ extern "C" long long sub_14100d520(Opaque_14100d520_context* context /* src: GUE
     }
     BSGraphics_State_FlushDeferredState(0);
     ((void (*)(void*, long long, int, int))(*(ID3D11DeviceContext_vtbl**)BSGraphics_pContext)->IASetIndexBuffer)(BSGraphics_pContext, state->unk08, 0x39, 0);
-    stateKey = state->unk10;
+    stateKey = state->stateKey;
     zeroField = 0;
     valueField = stateValue;
     offsets[0] = (4 * (unsigned char)stateKey) & 0x3C;

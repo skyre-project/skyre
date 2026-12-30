@@ -81,7 +81,7 @@ namespace {
 struct Struct_140f0a190_node {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f0a190_node) == 0x18, "Struct_140f0a190_node layout");
 }
@@ -307,9 +307,9 @@ char NiSkinInstance::NeedClone(void* table__p) {
     BSCRC32_CRC_8Bytes(&hash, rootKey);
     buckets = (char*)tableBytes->unk28;
     // buckets are 0x18 bytes each; index is hash masked by (count - 1) at table+0xc
-    if (buckets && (node = (Struct_140f0a190_node*)(buckets + 0x18ULL * (hash & (unsigned)(tableBytes->unk0C - 1))), node->unk10)) {
+    if (buckets && (node = (Struct_140f0a190_node*)(buckets + 0x18ULL * (hash & (unsigned)(tableBytes->unk0C - 1))), node->next)) {
         while (node->unk00 != rootKey) {
-            node = (Struct_140f0a190_node*)node->unk10;
+            node = (Struct_140f0a190_node*)node->next;
             // chain sentinel stored at table+0x18
             if ((unsigned long long*)node == (unsigned long long*)tableBytes->unk18)
                 goto LABEL_5;
@@ -328,7 +328,7 @@ LABEL_5:
         bucketsNext = (char*)tableBytes->unk28;
         if (bucketsNext) {
             nodeNext = (Struct_140f0a190_node*)(bucketsNext + 0x18ULL * (hash & (unsigned)(tableBytes->unk0C - 1)));
-            if (nodeNext->unk10)
+            if (nodeNext->next)
                 break;
         }
     LABEL_11:
@@ -336,7 +336,7 @@ LABEL_5:
             return 0;
     }
     while (nodeNext->unk00 != boneKey) {
-        nodeNext = (Struct_140f0a190_node*)nodeNext->unk10;
+        nodeNext = (Struct_140f0a190_node*)nodeNext->next;
         if ((unsigned long long*)nodeNext == (unsigned long long*)tableBytes->unk18)
             goto LABEL_11;
     }

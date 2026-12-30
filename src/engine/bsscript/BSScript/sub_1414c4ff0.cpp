@@ -22,7 +22,7 @@ struct Struct_1414c4ff0_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* entryTable;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c4ff0_self) == 0x28, "Struct_1414c4ff0_self layout");
 }
@@ -31,7 +31,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 
 extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) */, void (*callback)(char*, void**) /* src: GUESS (medium) */, bool releaseBlock /* src: GUESS (medium) */) {
-    char* entryTable = (char*)self->unk20;  // src: GUESS (medium)
+    char* entryTable = (char*)self->entryTable;  // src: GUESS (medium)
     if (entryTable) {
         int liveCount = self->unk04;  // src: GUESS (medium)
         if (liveCount) {
@@ -50,13 +50,13 @@ extern "C" void sub_1414c4ff0(Struct_1414c4ff0_self* self /* src: GUESS (high) *
             liveCount = self->unk04;
         }
         if (releaseBlock) {
-            Opaque_1414c4ff0_block* block = (Opaque_1414c4ff0_block*)self->unk20;  // src: GUESS (medium)
+            Opaque_1414c4ff0_block* block = (Opaque_1414c4ff0_block*)self->entryTable;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(block, false);
             self->unk04 = 0;
             liveCount = 0;
-            self->unk20 = 0;
+            self->entryTable = 0;
         }
         self->unk08 = liveCount;
         self->unk0C = liveCount;

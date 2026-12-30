@@ -145,9 +145,9 @@ namespace {
 // Struct_1401d5580_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d5580_table {
     unsigned char _pad_0[0x4];
-    unsigned char unk04;  // 04
+    unsigned char count;  // 04  src: GUESS (low)
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* entryPtr;  // 08  src: GUESS (low)
 };
 }
 extern "C" float ExtraDataList_GetObjectHealth(void*);  // 140170dc0
@@ -169,9 +169,9 @@ unsigned long long BGSDestructibleObjectForm::CalcDestructionStage(TESObjectREFR
     float pctExact = (weight * 100.0f) / (float)total;  // src: GUESS (medium)
     weight = (float)(int)pctExact;  // ceil(pctExact) via truncation then adjust
     if (weight - pctExact < 0.0f) weight = weight + 1.0f;
-    unsigned long long count = table->unk04;  // src: GUESS (medium)
-    if (table->unk04 != 0) {
-        unsigned long long* entryPtr = (unsigned long long*)table->unk08;  // src: GUESS (medium)
+    unsigned long long count = table->count;  // src: GUESS (medium)
+    if (table->count != 0) {
+        unsigned long long* entryPtr = (unsigned long long*)table->entryPtr;  // src: GUESS (medium)
         table = 0;
         do {
             if (*(unsigned char*)(*entryPtr + 1) < (unsigned char)(int)weight) return (unsigned long long)table;

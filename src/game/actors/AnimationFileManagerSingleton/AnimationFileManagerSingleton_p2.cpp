@@ -111,7 +111,7 @@ static_assert(sizeof(Struct_140be94d0_p) == 0x68, "Struct_140be94d0_p layout");
 namespace {
 // Struct_140be94d0_queuedRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be94d0_queuedRecord {
-    int unk00;  // 00
+    int tailType;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x8];
     unsigned int unk0C;  // 0C
 };
@@ -222,7 +222,7 @@ struct Struct_140be8f30_v7 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int queueCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140be8f30_v7) == 0x18, "Struct_140be8f30_v7 layout");
@@ -659,7 +659,7 @@ unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GU
         Struct_140be8f30_v7* queueArray = (Struct_140be8f30_v7*)&this->queuedAnimations;
         unsigned matchIndex = 0xFFFFFFFF;
         unsigned scanIndex = 0;
-        unsigned queueCount = queueArray->unk10;
+        unsigned queueCount = queueArray->queueCount;
         if (queueCount) {
             do {
                 if (matchIndex != 0xFFFFFFFF)
@@ -674,14 +674,14 @@ unsigned AnimationFileManagerSingleton::FindOrAddEntry(int* keyTriple /* src: GU
                 ++scanIndex;
             } while (scanIndex < queueCount);
         }
-        if (matchIndex >= queueCount || (++((Rec*)queueArray->unk00)[matchIndex].flag, matchIndex >= queueArray->unk10)) {
+        if (matchIndex >= queueCount || (++((Rec*)queueArray->unk00)[matchIndex].flag, matchIndex >= queueArray->queueCount)) {
             unsigned keyFirst = keyTriple[0];
             int keySecond = keyTriple[1];
             int keyThird = keyTriple[2];
             AllocTmp f;
             f.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
             f.owner = queueArray;
-            unsigned insertIndex = BSTArrayBase_AddUninitialized(&queueArray->unk10, (IAllocatorFunctor*)&f,
+            unsigned insertIndex = BSTArrayBase_AddUninitialized(&queueArray->queueCount, (IAllocatorFunctor*)&f,
                                                          queueArray->unk08, 0x10);
             f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
             if (insertIndex != 0xFFFFFFFF) {
@@ -804,7 +804,7 @@ long long AnimationFileManagerSingleton::ProcessQueuedAnimations() {
         if (!queuedCount)
             break;
         Struct_140be94d0_queuedRecord* queuedRecord = (Struct_140be94d0_queuedRecord*)self->queuedAnimations.data;  // src: GUESS (high) first queued entry
-        tailType = queuedRecord->unk00;
+        tailType = queuedRecord->tailType;
         key.extra = queuedRecord->unk0C;
         key.id = *(long long*)((Struct_140be94d0_queuedRecord_2*)queuedRecord)->unk04;
         if (queuedCount == 1) {

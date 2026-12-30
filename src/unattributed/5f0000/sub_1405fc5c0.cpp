@@ -18,8 +18,8 @@ struct Struct_1405fc5c0_self {
     unsigned char unkA0[0x30];          // A0  src: SHAPE (embedded object: address only)
     unsigned char unkD0[0x30];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unk100[0x20];         // 100  src: SHAPE (embedded object: address only)
-    char* unk120;                       // 120
-    char* unk128;                       // 128
+    char* entryBegin;                       // 120  src: GUESS (low)
+    char* entryEnd;                       // 128  src: GUESS (low)
     unsigned long long unk130;          // 130
 };
 static_assert(sizeof(Struct_1405fc5c0_self) == 0x138, "Struct_1405fc5c0_self layout");
@@ -60,9 +60,9 @@ __forceinline void free_str(char* s /* src: GUESS (medium) */) {
 }
 
 extern "C" void sub_1405fc5c0(Struct_1405fc5c0_self* self /* src: GUESS (high) */) {
-    char* entryBegin = self->unk120;  // src: GUESS (medium) first 0x40-byte entry
+    char* entryBegin = self->entryBegin;  // src: GUESS (medium) first 0x40-byte entry
     if (entryBegin) {
-        char* entryEnd = self->unk128;  // src: GUESS (medium) one past last entry
+        char* entryEnd = self->entryEnd;  // src: GUESS (medium) one past last entry
         if (entryBegin != entryEnd) {
             char* subField = entryBegin + 0x38;  // src: GUESS (medium) field pointer walked with entries
             do {
@@ -72,11 +72,11 @@ extern "C" void sub_1405fc5c0(Struct_1405fc5c0_self* self /* src: GUESS (high) *
                 entryBegin += 0x40;
                 subField += 0x40;
             } while (entryBegin != entryEnd);
-            entryBegin = self->unk120;
+            entryBegin = self->entryBegin;
         }
         free_buf(entryBegin, (self->unk130 - (unsigned long long)entryBegin) & ~0x3Full);
-        self->unk120 = 0;
-        self->unk128 = 0;
+        self->entryBegin = 0;
+        self->entryEnd = 0;
         self->unk130 = 0;
     }
     FreeBlockAndNull(&self->unk100);

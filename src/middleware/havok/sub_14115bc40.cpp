@@ -16,12 +16,12 @@ struct Struct_14115bc40_bundle {
     __m128 unk60;                       // 60  box 2 min
     __m128 unk70;                       // 70  box 2 max
     __m128 unk80;                       // 80
-    __m128 unk90;                       // 90  box 3 min
-    __m128 unkA0;                       // A0  box 3 max
+    __m128 lastMin;                       // 90  box 3 min  src: GUESS (low)
+    __m128 lastMax;                       // A0  box 3 max  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14115bc40_bundle) == 0xB0, "Struct_14115bc40_bundle layout");
-static_assert(offsetof(Struct_14115bc40_bundle, unk90) == 0x90, "unk90");
-static_assert(offsetof(Struct_14115bc40_bundle, unkA0) == 0xA0, "unkA0");
+static_assert(offsetof(Struct_14115bc40_bundle, lastMin) == 0x90, "unk90");
+static_assert(offsetof(Struct_14115bc40_bundle, lastMax) == 0xA0, "unkA0");
 
 // the three per-axis vectors of a 4x3 transpose; src: GUESS (high)
 struct Transposed {
@@ -56,8 +56,8 @@ extern "C" void sub_14115bc40(Struct_14115bc40_bundle* bundle /* src: GUESS (med
     boundsA[2] = bundle->unk60;
     boundsB[2] = bundle->unk70;
 
-    const __m128 lastMin = bundle->unk90;
-    const __m128 lastMax = bundle->unkA0;
+    const __m128 lastMin = bundle->lastMin;
+    const __m128 lastMax = bundle->lastMax;
 
     const Transposed mins = Transpose(boundsA, lastMin);
     boundsA[1] = mins.y;

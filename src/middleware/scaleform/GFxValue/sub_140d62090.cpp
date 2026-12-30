@@ -17,7 +17,7 @@ namespace {
 // Struct_140d62090_p: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d62090_p {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int frameNumber;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x3];
@@ -100,7 +100,7 @@ extern "C" unsigned char sub_140d62090(GFxSprite* self, int id, unsigned char* o
         Struct_140d62090_p* p = (Struct_140d62090_p*)self->pRootNode;
         if (!p || p->unk28)
             goto case_5;
-        frameNumber = p->unk20;
+        frameNumber = p->frameNumber;
         GASValue_SetInt(out, frameNumber);
         return 1;
     }

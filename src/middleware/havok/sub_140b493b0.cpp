@@ -19,7 +19,7 @@ namespace {
 // Struct_140b493b0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b493b0_a3 {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* fobj;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b493b0_a3) == 0x30, "Struct_140b493b0_a3 layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_140b493b0_V2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b493b0_V2 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -96,11 +96,11 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
     unsigned char shapeBuffer[512];
     unsigned char childHit;
     unsigned char isEnabled;
-    if (queryIn->unk28) {
+    if (queryIn->fobj) {
         char* self = (char*)&collection->unk20;
         unsigned int i = (*(unsigned int (**)(char*))(*(char**)self + 0x10))(self);
         while (i != 0xFFFFFFFF) {
-            char* fobj = queryIn->unk28;
+            char* fobj = queryIn->fobj;
             unsigned char* r = (*(unsigned char* (**)(char*, unsigned char*, char*, char*, char*, unsigned int))(*(char**)fobj))(fobj, &isEnabled, (char*)queryIn, (char*)collection, self, i);
             if (*r) {
                 char* o = (*(char* (**)(char*, unsigned int, unsigned char*))(*(char**)self + 0x28))(self, i, shapeBuffer);
@@ -125,12 +125,12 @@ extern "C" bool* sub_140b493b0(Struct_140b493b0_a1* collection /* src: GUESS (me
     if (esi != 0xFFFFFFFF)
         ((unsigned int*)&hitCtx->unk20[0])[(int)hitCtx->unk40] = esi;
     Struct_140b493b0_V2* V2 = (Struct_140b493b0_V2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b493b0_v19* timerCommand = (Struct_140b493b0_v19*)V2->unk08;
+    Struct_140b493b0_v19* timerCommand = (Struct_140b493b0_v19*)V2->timerCommand;
     if ((unsigned long long)timerCommand < V2->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long t2 = __rdtsc();
         timerCommand->unk08 = (unsigned int)t2;
-        V2->unk08 = (unsigned long long)&timerCommand->unk10;
+        V2->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     *out = (esi != 0xFFFFFFFF);
     return out;

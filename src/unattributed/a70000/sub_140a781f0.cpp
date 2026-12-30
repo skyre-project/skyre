@@ -18,7 +18,7 @@ namespace {
 struct Struct_140a781f0_key {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* keyName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a781f0_key) == 0x10, "Struct_140a781f0_key layout");
 }
@@ -29,7 +29,7 @@ struct Struct_140a781f0_self {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140a781f0_self) == 0x30, "Struct_140a781f0_self layout");
@@ -41,9 +41,9 @@ struct Struct_140a781f0_entry {
     unsigned char _pad_0[0x10];
     int unk10;                          // 10
     int unk14;                          // 14
-    void* unk18;                        // 18
+    void* nameSource;                        // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* secondSource;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a781f0_entry) == 0x30, "Struct_140a781f0_entry layout");
 }
@@ -59,7 +59,7 @@ extern "C" char DAT_141b58020[];
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium) */, Struct_140a781f0_key* key /* src: GUESS (medium) */) {
     unsigned idx = 0;  // src: GUESS (high)
-    if (self->unk28) {
+    if (self->count) {
         while (1) {
             Struct_140a781f0_entry* entry = (Struct_140a781f0_entry*)((char**)self->unk18)[idx];  // src: GUESS (medium)
             // ONE 0x28 record (retail rsp0-0x50): ids recordIds (+0x0), BSString String2/nameLength (+0x8), BSString v19_s (+0x18);
@@ -84,8 +84,8 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             String2 = 0;
             nameLength = 0;
             char* nameSource = str_Empty_19;
-            if (entry->unk18)
-                nameSource = (char*)entry->unk18;
+            if (entry->nameSource)
+                nameSource = (char*)entry->nameSource;
             BSString_Set_0d710(&rec.s8, nameSource, 0);
             auto& v19_s = rec.s18;
             v19_s.a = 0;
@@ -93,13 +93,13 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             char*& v19 = v19_s.a;
             int& v20 = v19_s.b;
             char* secondSource = str_Empty_19;
-            if (entry->unk28)
-                secondSource = (char*)entry->unk28;
+            if (entry->secondSource)
+                secondSource = (char*)entry->secondSource;
             BSString_Set_0d710(&v19_s, secondSource, 0);
             char* entryName = str_Empty_19;  // src: GUESS (medium)
             if (String2)
                 entryName = String2;
-            char* keyName = (char*)key->unk08;  // src: GUESS (medium)
+            char* keyName = (char*)key->keyName;  // src: GUESS (medium)
             const char* keyStr = str_Empty_19;  // src: GUESS (medium)
             if (keyName)
                 keyStr = keyName;
@@ -108,7 +108,7 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             BSPlatform_ContentId_dtor(&rec);
             if (match)
                 break;
-            if (++idx >= (unsigned int)self->unk28) {
+            if (++idx >= (unsigned int)self->count) {
                 BSPlatform_ContentId_dtor(key);
                 return;
             }
@@ -121,14 +121,14 @@ extern "C" void sub_140a781f0(Struct_140a781f0_self* self /* src: GUESS (medium)
             BSFixedString_Release(removed);
             operator_delete_sized(removed, 0x38);
         }
-        int count = self->unk28;  // src: GUESS (medium)
+        int count = self->count;  // src: GUESS (medium)
         if (count == 1) {
             if (self->unk18)
-                self->unk28 = 0;
+                self->count = 0;
         } else {
             // close the gap left by the removed entry
-            BSTArrayBase_MoveItems(&self->unk28, self->unk18, idx, idx + 1, count - idx - 1, 8);
-            --self->unk28;
+            BSTArrayBase_MoveItems(&self->count, self->unk18, idx, idx + 1, count - idx - 1, 8);
+            --self->count;
         }
     }
     BSPlatform_ContentId_dtor(key);

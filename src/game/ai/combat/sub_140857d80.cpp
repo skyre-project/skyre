@@ -6,7 +6,7 @@ namespace {
 // Struct_140857d80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140857d80_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* refs;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 
 extern "C" void sub_140857d80(Struct_140857d80_self* self /* src: GUESS (low) */) {
-    volatile long** refs = (volatile long**)self->unk08;  // src: GUESS (medium)
+    volatile long** refs = (volatile long**)self->refs;  // src: GUESS (medium)
     unsigned* count = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (refs) {
         if (*count) {

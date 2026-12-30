@@ -18,7 +18,7 @@ namespace {
 // Struct_140258f80_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140258f80_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140258f80_list) == 0x10, "Struct_140258f80_list layout");
 }
@@ -27,19 +27,19 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size) thro
 #include "call_noexcept.h"
 
 extern "C" void sub_140258f80(Struct_140258f80_list* list /* src: GUESS (medium) */) throw(...) {
-    Struct_140258f80_list* node = (Struct_140258f80_list*)list->unk08;  // src: GUESS (medium)
+    Struct_140258f80_list* node = (Struct_140258f80_list*)list->next;  // src: GUESS (medium)
     void** nextLink = 0;  // src: GUESS (low)
     if (node) {
         do {
-            nextLink = &node->unk08;
-            node = (Struct_140258f80_list*)node->unk08;
+            nextLink = &node->next;
+            node = (Struct_140258f80_list*)node->next;
             *nextLink = 0;
-            Struct_140258f80_child* child = (Struct_140258f80_child*)list->unk08;  // src: GUESS (medium)
+            Struct_140258f80_child* child = (Struct_140258f80_child*)list->next;  // src: GUESS (medium)
             if (child) {
                 CallNoexcept(sub_140258f80, (Struct_140258f80_list*)child);
                 CallNoexcept(operator_delete_sized, (void*)(child), 0x10);
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

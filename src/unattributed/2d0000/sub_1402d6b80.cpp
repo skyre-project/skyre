@@ -28,7 +28,7 @@ struct Struct_1402d6b80_self {
     unsigned char _pad_0[0x94];
     unsigned int unk94;  // 94
     unsigned char _pad_98[0x18];
-    long long unkB0;  // B0
+    long long entries;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d6b80_self) == 0xB8, "Struct_1402d6b80_self layout");
 }
@@ -47,7 +47,7 @@ extern "C" unsigned char sub_1402d6b80(Struct_1402d6b80_self* self) {
     long long* entry = 0;  // src: GUESS (medium) current 16-byte entry cursor
     unsigned long long entriesEnd = 0;  // src: GUESS (medium) end address of entry array
     long long* rangeEnd = 0;  // src: GUESS (medium) loop bound for entry cursor
-    Struct_1402d6b80_entries* entries = (Struct_1402d6b80_entries*)self->unkB0;
+    Struct_1402d6b80_entries* entries = (Struct_1402d6b80_entries*)self->entries;
     if (entries) {
         entriesEnd = (unsigned long long)entries + 0x10ULL * self->unk94;
         unsigned char found = 0;  // src: GUESS (low) set when a non-null entry is seen

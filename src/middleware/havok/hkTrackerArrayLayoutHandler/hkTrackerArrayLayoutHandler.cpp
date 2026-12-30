@@ -14,7 +14,7 @@ namespace {
 // Struct_140ac5f00_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac5f00_a2 {
     unsigned char _pad_0[0x10];
-    Struct_140ac5f00_memberInfo* unk10;  // 10
+    Struct_140ac5f00_memberInfo* memberInfo;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac5f00_a2) == 0x18, "Struct_140ac5f00_a2 layout");
 }
@@ -23,7 +23,7 @@ namespace {
 struct Struct_140ac5f00_memberInfo {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x18];          // 08  src: SHAPE (embedded object: address only)
-    void* unk20;                        // 20
+    void* subType;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac5f00_memberInfo) == 0x28, "Struct_140ac5f00_memberInfo layout");
 }
@@ -78,15 +78,15 @@ void hkTrackerArrayLayoutHandler::calcReferencedTypes_140ac5f00(void* a2__p, voi
     ArrData* refs = (ArrData*)a6__p;
     (void)((void*)this);
     HkArrayHeader* arr = a5;
-    Struct_140ac5f00_memberInfo* memberInfo = a2->unk10;
+    Struct_140ac5f00_memberInfo* memberInfo = a2->memberInfo;
     long long dataPtr = arr->data;
-    unsigned int* subType = (unsigned int*)memberInfo->unk20;
+    unsigned int* subType = (unsigned int*)memberInfo->subType;
     if (!dataPtr)
         return;
 
     char* attrOut;
     if (!hkTrackerSnapshot_findExactAllocation((char*)snapshot, dataPtr)) {
-        if (!*hkSubString_equals_bb490(&a2->unk10->unk08, &attrOut, "hkInplaceArray"))
+        if (!*hkSubString_equals_bb490(&a2->memberInfo->unk08, &attrOut, "hkInplaceArray"))
             return;
         if ((unsigned long long)(dataPtr - (long long)arr - 0x10) > 0x10)
             return;

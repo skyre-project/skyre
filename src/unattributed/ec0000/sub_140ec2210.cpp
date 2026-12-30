@@ -8,7 +8,7 @@ namespace {
 struct Struct_140ec2210_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140ec2210_self) == 0x18, "Struct_140ec2210_self layout");
@@ -30,7 +30,7 @@ struct Scan {
 
 extern "C" long long sub_140ec2210(Struct_140ec2210_self* self) {
     s64 total = 8;  // src: GUESS (medium)
-    unsigned count = self->unk10;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
         long long* entry = (long long*)self->unk00;  // src: GUESS (medium)
         long long* end = (long long*)((char*)entry + ((unsigned long long)count << 4));  // src: GUESS (medium)

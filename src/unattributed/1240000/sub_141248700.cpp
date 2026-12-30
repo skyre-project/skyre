@@ -27,7 +27,7 @@ struct Struct_141248700_curve {
     unsigned char _pad_0[0x18];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;  // 20
+    void* firstPoints;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x70];
     unsigned int unk98;  // 98
     unsigned char _pad_9C[0x4];
@@ -100,11 +100,11 @@ extern "C" unsigned int sub_141248700(float* xform /* src: GUESS (medium) */, cl
             unsigned int j = 0;  // src: GUESS (high)
             if (curve->unk98 != 1) {
                 do {
-                    float* firstPoints = (float*)&curve->unk20;  // src: GUESS (medium)
+                    float* firstPoints = (float*)&curve->firstPoints;  // src: GUESS (medium)
                     float* secondPoints = firstPoints;  // src: GUESS (medium)
                     if (curve->unk18 >= 0) {
                         secondPoints = *(float**)firstPoints;
-                        firstPoints = (float*)curve->unk20;
+                        firstPoints = (float*)curve->firstPoints;
                     }
                     unsigned int next_j = j + 1;  // src: GUESS (high)
                     size_t idx0 = 3ULL * j;  // src: GUESS (high)

@@ -60,11 +60,11 @@ namespace {
 // Struct_1408b2900_behavior: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b2900_behavior {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* handleObj;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b2900_behavior) == 0xD8, "Struct_1408b2900_behavior layout");
 }
@@ -115,10 +115,10 @@ extern "C" int sub_1408b2900(CombatBehaviorTreeNodeObjectBase* ctx /* src: GUESS
         Actor* handleObj;  // src: GUESS (low) [retyped handleObj -> Actor: GUESS (confidence: medium), read off the code]
         unsigned int handleId;  // src: GUESS (low)
         if (behavior->unkC8) {
-            handleObj = (Actor*)behavior->unkD0;
+            handleObj = (Actor*)behavior->handleObj;
             handleId = 0;
         } else {
-            handleId = behavior->unk28;
+            handleId = behavior->handleId;
             handleObj = 0;
         }
         unsigned int handleIdRef = handleId;  // src: GUESS (low)

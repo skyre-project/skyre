@@ -119,7 +119,7 @@ namespace {
 // Struct_1405bdb00_baseForm: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405bdb00_baseForm {
     unsigned char _pad_0[0xC0];
-    unsigned int unkC0;  // C0
+    unsigned int formType;  // C0  src: GUESS (low)
     unsigned char _pad_C4[0x4];
 };
 static_assert(sizeof(Struct_1405bdb00_baseForm) == 0xC8, "Struct_1405bdb00_baseForm layout");
@@ -416,7 +416,7 @@ bool ActiveEffect::CheckSkillUseConditions() {
     Struct_1405bdb00_self* self /* src: GUESS (medium) */ = (Struct_1405bdb00_self*)this;
     Effect* container = self->effect;  // src: GUESS (low)
     Struct_1405bdb00_baseForm* baseForm = (Struct_1405bdb00_baseForm*)container->baseEffect;  // src: GUESS (low)
-    unsigned long long formType = baseForm->unkC0;  // src: GUESS (medium)
+    unsigned long long formType = baseForm->formType;  // src: GUESS (medium)
     // flag bit 7 of the per-type table gates the whole check
     if (((g_EffectSetting_InitItemImpl_data[6 * formType] >> 7) & 1) == 0)
         return 0;

@@ -7,7 +7,7 @@ namespace {
 struct Struct_14053dda0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14053dda0_self) == 0x18, "Struct_14053dda0_self layout");
@@ -15,17 +15,17 @@ static_assert(sizeof(Struct_14053dda0_self) == 0x18, "Struct_14053dda0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" long long sub_14053dda0(Struct_14053dda0_self* self /* src: GUESS (medium) */, int index /* src: GUESS (medium) */, int count /* src: GUESS (medium) */) {
-    unsigned int cnt = self->unk10;  // src: GUESS (medium)
+    unsigned int cnt = self->count;  // src: GUESS (medium)
     s64 result = cnt;  // src: GUESS (medium)
     char* base = (char*)self->unk00;  // src: GUESS (medium)
     if (count == (int)cnt) {
         // Erasing the whole range: just reset the count if there is storage.
         if (base)
-            self->unk10 = 0;
+            self->count = 0;
     } else {
         // Shift the tail down over the erased range, then shrink the count.
-        BSTArrayBase_MoveItems(&self->unk10, base, index, index + count, (int)cnt - index - count, 8);
-        *(int*)&self->unk10 -= count;
+        BSTArrayBase_MoveItems(&self->count, base, index, index + count, (int)cnt - index - count, 8);
+        *(int*)&self->count -= count;
     }
     return result;
 }

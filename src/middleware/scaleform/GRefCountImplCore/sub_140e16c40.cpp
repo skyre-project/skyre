@@ -27,7 +27,7 @@ namespace {
 // Struct_140e16c40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e16c40_a1 {
     unsigned char _pad_0[0x58];
-    unsigned long long unk58;           // 58
+    unsigned long long stream;           // 58  src: GUESS (medium)
     unsigned int unk60;                 // 60
     unsigned int unk64;                 // 64
     unsigned char _pad_68[0x24];
@@ -71,7 +71,7 @@ extern "C" __m128* sub_140e16c40(Struct_140e16c40_a1* self, uint32_t glyphIndex 
     } else {
         uint32_t unk64 = self->unk64;
         GlyphBounds gb;
-        gb.stream = self->unk58;
+        gb.stream = self->stream;
         uint32_t glyphPosition = unk64 + 8 * glyphIndex;
         uint64_t** pagedStream = (uint64_t**)((Struct_140e16c40_stream*)gb.stream)->unk18;
         uint32_t bytePosLow = glyphPosition + 4;

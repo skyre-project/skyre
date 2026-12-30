@@ -8,7 +8,7 @@
 namespace {
 // Struct_1413c1fe0_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413c1fe0_v10 {
-    void* unk00;  // 00
+    void* urlText;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x18];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
 };
@@ -97,7 +97,7 @@ extern "C" void* sub_1413c1fe0(Struct_14134dc00* req /* src: GUESS (medium) */, 
         bnet_Url_AppendPath((char*)&pb, s);
         bnet_Url_AppendPath((char*)&pb, str_secondaryIds);
 
-        void* urlText = pathNode->unk00;
+        void* urlText = pathNode->urlText;
         if (*((void**)pathNode + 2) == urlText) {
             urlText = &pathNode->unk20;
         }

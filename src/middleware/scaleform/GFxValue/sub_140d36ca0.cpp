@@ -8,7 +8,7 @@ namespace {
 struct Struct_140d36ca0_a1 {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long allocSize;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d36ca0_a1) == 0x18, "Struct_140d36ca0_a1 layout");
 }
@@ -23,18 +23,18 @@ extern "C" void sub_140d36ca0(Struct_140d36ca0_a1* self, long long pheapAddr /* 
         if (unk00) {
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, (void*)(unk00));
             self->unk00 = 0;
-            self->unk10 = 0;
+            self->allocSize = 0;
             return;
         }
     } else {
         allocSize = (newCapacity + 3) & ~3ULL;
         if (unk00) {
             self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk00, allocSize);
-            self->unk10 = allocSize;
+            self->allocSize = allocSize;
             return;
         }
         int statId = 2;
         self->unk00 = (long long)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, allocSize, &statId);
     }
-    self->unk10 = allocSize;
+    self->allocSize = allocSize;
 }

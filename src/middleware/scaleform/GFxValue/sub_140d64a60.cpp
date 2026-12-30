@@ -58,7 +58,7 @@ struct Struct_140d64a60_a2 {
     unsigned char unk48[0x348];         // 48  src: SHAPE (embedded object: address only)
     unsigned int unk390;                // 390
     unsigned char _pad_394[0x4];
-    void* unk398;  // 398
+    void* spriteDef;  // 398  src: GUESS (low)
     unsigned char _pad_3A0[0x38];
     unsigned long long unk3D8;  // 3D8
     unsigned char _pad_3E0[0x8];
@@ -134,7 +134,7 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         s = (Struct_140d271d0*)&loader->unk48;
     unsigned end = GFxStream_GetTagEndPosition((char*)s);
     loader->unk390 = 1;
-    loader->unk398 = spriteDef;
+    loader->spriteDef = spriteDef;
     unsigned pos = s->unk4C;
     int avail = s->unk50 - (int)pos;
     s->unk29 = 0;
@@ -213,6 +213,6 @@ extern "C" void sub_140d64a60(unsigned* spriteDef /* src: GUESS (medium) */, Str
         GFxLoadProcess_CommitFrameTags((char*)loader);
     }
     loader->unk390 = 0;
-    loader->unk398 = 0;
+    loader->spriteDef = 0;
     GFxLogBase_LogParse_634c0((char*)s, "  -- sprite END, char id = %d --\n", (int)*characterId);
 }

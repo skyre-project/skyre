@@ -39,7 +39,7 @@ namespace {
 // Struct_141568080_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141568080_subObj {
     unsigned char _pad_0[0x54];
-    int unk54;  // 54
+    int index;  // 54  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141568080_subObj) == 0x58, "Struct_141568080_subObj layout");
 }
@@ -104,7 +104,7 @@ extern "C" void sub_141568080(BSRenderPass* state /* src: GUESS (low) */, uint32
     char** arr1 = flag ? (char**)state->sceneLights : nullptr;  // src: GUESS (medium) entry array
     Struct_141568080_elem1* elem1 = (Struct_141568080_elem1*)arr1[index];  // src: GUESS (medium) entry at index
     Struct_141568080_subObj* subObj = elem1->unk148;  // src: GUESS (low) sub-object of entry
-    int64_t idx = subObj->unk54;  // src: GUESS (medium) texture slot index
+    int64_t idx = subObj->index;  // src: GUESS (medium) texture slot index
 
     char** arr2 = flag ? (char**)state->sceneLights : nullptr;  // src: GUESS (medium) entry array
     BSShadowLight* elem2 = (BSShadowLight*)arr2[index];  // src: GUESS (medium) entry at index

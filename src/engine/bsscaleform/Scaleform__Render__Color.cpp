@@ -6,10 +6,10 @@
 namespace {
 // Struct_140e74cc0_a: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e74cc0_a {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
-    unsigned char unk03;                // 03
+    unsigned char channelA;                // 00  src: GUESS (low)
+    unsigned char channelB;                // 01  src: GUESS (low)
+    unsigned char channelC;                // 02  src: GUESS (low)
+    unsigned char channelD;                // 03  src: GUESS (low)
     unsigned char _pad_4[0x4];
 };
 static_assert(sizeof(Struct_140e74cc0_a) == 0x8, "Struct_140e74cc0_a layout");
@@ -26,17 +26,17 @@ uint8_t* Scaleform__Render__Color::Blend(void* out__p, void* a__p, void* b__p, f
     Struct_140e74cc0_a* out = (Struct_140e74cc0_a*)out__p;
     const Struct_140e74cc0_a* a = (const Struct_140e74cc0_a*)a__p;
     const Struct_140e74cc0_a* b = (const Struct_140e74cc0_a*)b__p;
-    float channelC = (float)(const uint8_t)a->unk02;
-    out->unk02 = (uint8_t)(int)(((float)(const uint8_t)b->unk02 - channelC) * t + channelC + 0.5f);
+    float channelC = (float)(const uint8_t)a->channelC;
+    out->channelC = (uint8_t)(int)(((float)(const uint8_t)b->channelC - channelC) * t + channelC + 0.5f);
 
-    float channelB = (float)(const uint8_t)a->unk01;
-    out->unk01 = (uint8_t)(int)(((float)(const uint8_t)b->unk01 - channelB) * t + channelB + 0.5f);
+    float channelB = (float)(const uint8_t)a->channelB;
+    out->channelB = (uint8_t)(int)(((float)(const uint8_t)b->channelB - channelB) * t + channelB + 0.5f);
 
-    float channelA = (float)(const uint8_t)a->unk00;
-    out->unk00 = (uint8_t)(int)(((float)(const uint8_t)b->unk00 - channelA) * t + channelA + 0.5f);
+    float channelA = (float)(const uint8_t)a->channelA;
+    out->channelA = (uint8_t)(int)(((float)(const uint8_t)b->channelA - channelA) * t + channelA + 0.5f);
 
-    float channelD = (float)(const uint8_t)a->unk03;
-    out->unk03 = (uint8_t)(int)(((float)(const uint8_t)b->unk03 - channelD) * t + channelD + 0.5f);
+    float channelD = (float)(const uint8_t)a->channelD;
+    out->channelD = (uint8_t)(int)(((float)(const uint8_t)b->channelD - channelD) * t + channelD + 0.5f);
 
     return (uint8_t*)out;
 }

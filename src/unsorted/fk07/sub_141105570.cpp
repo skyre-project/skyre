@@ -30,7 +30,7 @@ struct Struct_141105570_ch {
     unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
     unsigned char unkE0[0x10];          // E0  src: SHAPE (embedded object: address only)
     char* unkF0;                        // F0
-    int unkF8;                          // F8
+    int count;                          // F8  src: GUESS (low)
     int unkFC;                          // FC
 };
 static_assert(sizeof(Struct_141105570_ch) == 0x100, "Struct_141105570_ch layout");
@@ -118,7 +118,7 @@ extern "C" void sub_141105570(Struct_141105570_a1* clientList /* src: GUESS (low
                 want = cap * 2;
             hkArrayUtil_reserve(hkContainerHeapAllocator_s_alloc, (ArrData*)&ch->unkF0, want, 0x30);
         }
-        ch->unkF8 = count;
+        ch->count = count;
         hkString_memCpy(
             ch->unkF0,
             (char*)charSource->unk70,

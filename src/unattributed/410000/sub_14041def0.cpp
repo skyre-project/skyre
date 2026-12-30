@@ -20,7 +20,7 @@ namespace {
 struct Struct_14041def0_pivot {
     unsigned char _pad_0[0x8];
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float pivotKey;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041def0_pivot) == 0x10, "Struct_14041def0_pivot layout");
 }
@@ -37,7 +37,7 @@ extern "C" unsigned sub_14041def0(Struct_14041def0_container* container /* src: 
         Struct_14041def0_pivot* pivot = (Struct_14041def0_pivot*)(base + 0x18 * (size_t)i);  // src: GUESS (medium)
         for (;;) {
             base = (char*)container->unk08;
-            float pivotKey = pivot->unk0C;  // src: GUESS (medium)
+            float pivotKey = pivot->pivotKey;  // src: GUESS (medium)
             for (;;) {
                 float jKey = *(float*)(base + 0x18 * (size_t)j + 0xC);  // src: GUESS (low)
                 float* jRec = (float*)(base + 0x18 * (size_t)j);  // src: GUESS (low)

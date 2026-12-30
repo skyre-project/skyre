@@ -8,7 +8,7 @@ namespace {
 struct Struct_1415dd6c0_self {
     unsigned char _pad_0[0x4720];
     unsigned int unk4720;               // 4720
-    int unk4724;                        // 4724
+    int bitCount;                        // 4724  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415dd6c0_self) == 0x4728, "Struct_1415dd6c0_self layout");
 }
@@ -18,14 +18,14 @@ extern "C" void stbi_grow_buffer_unsafe(void* j);  // 1415dd8e0
 extern "C" unsigned int DAT_141b54f80[];
 
 extern "C" unsigned int sub_1415dd6c0(Struct_1415dd6c0_self* self /* src: GUESS (high) */, int bitsWanted /* src: GUESS (medium) */) {
-    int bitCount = self->unk4724;  // src: GUESS (medium) bits available in buffer
+    int bitCount = self->bitCount;  // src: GUESS (medium) bits available in buffer
     s64 index = bitsWanted;  // src: GUESS (medium)
     if (bitCount < bitsWanted) {
         stbi_grow_buffer_unsafe(self);
-        bitCount = self->unk4724;
+        bitCount = self->bitCount;
     }
     unsigned int rotated = _rotl(self->unk4720, index);  // src: GUESS (medium)
-    self->unk4724 = bitCount - (int)index;
+    self->bitCount = bitCount - (int)index;
     unsigned int mask = Table_stbi_jpeg_huffman_decode[index];  // src: GUESS (low)
     self->unk4720 = rotated & ~mask;
     return rotated & mask;

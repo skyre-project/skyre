@@ -15,7 +15,7 @@ namespace {
 // Struct_141257950_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141257950_a4 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141257950_a4) == 0x40, "Struct_141257950_a4 layout");
 }
@@ -34,15 +34,15 @@ extern "C" long long sub_141257950(Struct_141257950_a1* self /* src: GUESS (medi
         Buf64 buf;
         volatile long long& copy = *reinterpret_cast<volatile long long*>(buf.d + 0x38);
         copy = 0;
-        void* unk38 = callback->unk38;
+        void* unk38 = callback->function;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, &buf);
         rdi = sub_141292960(object, basePath, (char*)&buf);
     }
-    void* function = callback->unk38;
+    void* function = callback->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (void*)callback);
-        callback->unk38 = 0;
+        callback->function = 0;
     }
     return rdi;
 }

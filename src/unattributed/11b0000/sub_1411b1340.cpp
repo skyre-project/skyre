@@ -7,7 +7,7 @@ namespace {
 // Struct_1411b1340_left: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1340_left {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long successor;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b1340_left) == 0x30, "Struct_1411b1340_left layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_1411b1340_right: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1340_right {
     unsigned char _pad_0[0x28];
-    unsigned long long unk28;  // 28
+    unsigned long long successor;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b1340_right) == 0x30, "Struct_1411b1340_right layout");
 }
@@ -79,12 +79,12 @@ extern "C" void sub_1411b1340(unsigned long long* root_head /* src: GUESS (mediu
             left = (Struct_1411b1340_left*)node->leftChild;
             if (left) {
                 ((BSFreeBlockTreeNode*)successor)->leftChild = (unsigned long long)left;
-                left->unk28 = (unsigned long long)successor;
+                left->successor = (unsigned long long)successor;
             }
             right = (Struct_1411b1340_right*)node->rightChild;
             if (right) {
                 ((BSFreeBlockTreeNode*)successor)->rightChild = (unsigned long long)right;
-                right->unk28 = (unsigned long long)successor;
+                right->successor = (unsigned long long)successor;
             }
         }
     }

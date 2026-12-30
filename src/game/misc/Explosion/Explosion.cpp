@@ -301,7 +301,7 @@ namespace {
 // Struct_1407e6850_shape0: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407e6850_shape0 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shape;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e6850_shape0) == 0x18, "Struct_1407e6850_shape0 layout");
 }
@@ -322,7 +322,7 @@ namespace {
 struct Struct_1407e6850_hit {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
-    char* unk50;                        // 50
+    char* hitBody;                        // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e6850_hit) == 0x58, "Struct_1407e6850_hit layout");
 }
@@ -332,7 +332,7 @@ namespace {
 struct Struct_1407e6850_pt {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x20];          // 10  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    char* cdBody;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e6850_pt) == 0x38, "Struct_1407e6850_pt layout");
 }
@@ -380,7 +380,7 @@ namespace {
 // Struct_1407e5a70_subNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e5a70_subNode {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char subFlag;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_1407e5a70_subNode) == 0x168, "Struct_1407e5a70_subNode layout");
@@ -1456,7 +1456,7 @@ void Explosion::FindTargets() {
                         if (procEntry->unk28 == 1) {
                             Struct_1407e5a70_subNode* subNode = (Struct_1407e5a70_subNode*)((char*)procEntry + procEntry->unk20);  // src: GUESS (low)
                             if (subNode) {
-                                int subFlag = subNode->unk160;  // src: GUESS (low)
+                                int subFlag = subNode->subFlag;  // src: GUESS (low)
                                 flagResult = IsDynamicMotionType(&subFlag);
                             }
                         }
@@ -1770,7 +1770,7 @@ void Explosion::ApplyImpactDecals() {
             Struct_1407e6850_pt* pt = (Struct_1407e6850_pt*)&((Struct_1407e6850_collector_points_el*)collector.points)[ptIdx];
             __m128 contactPos = _mm_loadu_ps((const float*)pt);
             __m128 contactNormal = _mm_loadu_ps((const float*)&pt->unk10);
-            NiAVObject* cdBody = (NiAVObject*)pt->unk30;
+            NiAVObject* cdBody = (NiAVObject*)pt->cdBody;
             if (cdBody) {
                 TESObjectREFR* bodyOwner = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject(cdBody);
                 TESForm* refObj = (TESForm*)TESObjectREFR_FindReferenceFor3D(bodyOwner);
@@ -1842,7 +1842,7 @@ void Explosion::ApplyImpactDecals() {
                             Struct_1407e6850_hit* hit = (Struct_1407e6850_hit*)(rayHits.hits + hitOff);
                             uint32_t shapeKeys[8];
                             memcpy(shapeKeys, &hit->unk20, 0x20);
-                            NiObjectNET* hitBody = (NiObjectNET*)hit->unk50;
+                            NiObjectNET* hitBody = (NiObjectNET*)hit->hitBody;
                             TESObjectREFR* hitOwner = (TESObjectREFR*)TESHavokUtilities_FindCollidableObject((NiAVObject*)hitBody);
                             TESForm* hitRef = (TESForm*)TESObjectREFR_FindReferenceFor3D(hitOwner);
                             if (hitRef)
@@ -1963,7 +1963,7 @@ void Explosion::ApplyImpactDecals() {
                                                     if (key != 0xFFFFFFFF) {
                                                         Struct_1407e6850_shape0* shape0 = cd->unk00;
                                                         if (shape0) {
-                                                            char* shape = shape0->unk10;
+                                                            char* shape = shape0->shape;
                                                             if (shape) {
                                                                 char* mats = ((char* (*)(char*))(*(const bhkShape_vtbl**)shape)->FindShapeCollection)(shape);  // class: GUESS (confidence: medium) (read, not recorded)
                                                                 if (mats)
@@ -1974,7 +1974,7 @@ void Explosion::ApplyImpactDecals() {
                                                     } else {
                                                         Struct_1407e6850_shape0* shape0 = cd->unk00;
                                                         if (shape0) {
-                                                            bhkShape* shape = (bhkShape*)shape0->unk10;
+                                                            bhkShape* shape = (bhkShape*)shape0->shape;
                                                             if (shape) {
                                                                 bodyMat = shape->materialID;
                                                                 ok = true;

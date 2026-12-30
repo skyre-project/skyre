@@ -16,7 +16,7 @@ struct Struct_14149c290_block {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14149c290_block) == 0x18, "Struct_14149c290_block layout");
@@ -57,10 +57,10 @@ extern "C" void* sub_14149c290(void* blockp /* src: GUESS (medium) */, u64* type
         block->unk08 = typeWord & 0xFFFFFFFFFFFFFFFEULL;
     }
 L10:
-    block->unk10 = count;
+    block->count = count;
     unsigned i = 0;  // src: GUESS (high) loop index
     *(unsigned long long*)((Struct_14149c290_block_2*)block)->unk14 = 0;
-    while (i < (unsigned int)block->unk10) {
+    while (i < (unsigned int)block->count) {
         unsigned long long idx = i++;  // src: GUESS (medium) entry index
         unsigned long long slot = 2 * (idx + 2);  // src: GUESS (medium) 8-byte slot, entries start at +0x20
         ((unsigned long long*)block)[slot] = *typeIn;

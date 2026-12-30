@@ -8,7 +8,7 @@ namespace {
 // Struct_140d75c00_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d75c00_v6 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* notifyHandle;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x10];
     unsigned char unk28[0x28];          // 28  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
@@ -33,7 +33,7 @@ struct Struct_140d75c00_a1 {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* syncBlock;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140d75c00_a1) == 0x20, "Struct_140d75c00_a1 layout");
@@ -58,13 +58,13 @@ extern "C" long long sub_140d75c00(Struct_140d75c00_a1* handleBlock /* src: GUES
             ++i;
         } while (i < handleBlock->unk08);
     }
-    Struct_140d75c00_v6* syncBlock = (Struct_140d75c00_v6*)handleBlock->unk10;
+    Struct_140d75c00_v6* syncBlock = (Struct_140d75c00_v6*)handleBlock->syncBlock;
     char* syncLock = (char*)&syncBlock->unk28;
     GMutex_Lock(syncLock);
     ((char*)syncBlock)[0x20] = 1;
     ((char*)syncBlock)[0x21] = 1;
     GWaitCondition_Notify((void**)&syncBlock->unk50);
-    Struct_140d75c00_v8* notifyHandle = (Struct_140d75c00_v8*)syncBlock->unk10;
+    Struct_140d75c00_v8* notifyHandle = (Struct_140d75c00_v8*)syncBlock->notifyHandle;
     if (notifyHandle) {
         _InterlockedExchangeAdd((volatile long*)notifyHandle, 1);
     }

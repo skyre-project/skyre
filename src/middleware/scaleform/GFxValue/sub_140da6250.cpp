@@ -11,7 +11,7 @@ namespace {
 struct Struct_140da6250_v12 {
     char T;  // 00
     unsigned char _pad_1[0x7];
-    char unk08;  // 08
+    char isContained;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140da6250_v12) == 0x10, "Struct_140da6250_v12 layout");
@@ -62,7 +62,7 @@ extern "C" void sub_140da6250(GASFnCall* object /* src: GUESS (low) */) {
                                        otherX >= rect[0] && otherY >= rect[1];
                     Struct_140da6250_v12* unk08 = (Struct_140da6250_v12*)object->Result;
                     GASValue_DropRefs((unsigned char*)unk08);
-                    unk08->unk08 = isContained;
+                    unk08->isContained = isContained;
                     unk08->T = 2;
                 }
             } else {

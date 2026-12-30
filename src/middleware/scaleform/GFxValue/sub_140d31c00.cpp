@@ -32,7 +32,7 @@ struct Struct_140d31c00_a2 {
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     unsigned char _pad_70[0x68];
-    void* unkD8;                        // D8
+    void* geomDataType;                        // D8  src: GUESS (low)
     unsigned char unkE0[0x8];           // E0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d31c00_a2) == 0xE8, "Struct_140d31c00_a2 layout");
@@ -55,7 +55,7 @@ extern "C" void* sub_140d31c00(Struct_140d31c00* self /* src: GUESS (medium) */,
     self->unk68 = source->unk68;
     self->unk6C = source->unk6C;
     void* result = GFxASCharacter_EventHandlerTable_Assign(((Struct_140d31c00_a1*)self)->unkE0, &source->unkE0);
-    void* geomDataType = source->unkD8;
+    void* geomDataType = source->geomDataType;
     if (geomDataType)
         return GFxASCharacter_SetGeomData(self, geomDataType);
     return result;

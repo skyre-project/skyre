@@ -6,9 +6,9 @@ namespace {
 struct Struct_14107a620_self {
     void* unk00;                        // 00
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
-    unsigned long long unk20;           // 20
+    unsigned long long nodeNext;           // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -54,7 +54,7 @@ extern "C" void sub_14107a620(Struct_14107a620_self* self /* src: GUESS (high) *
                 if (head == self->unk18) {
                     self->unk28 = 0;
                     *(u64*)&self->unk30 = 0;
-                    self->unk10 = listHead;
+                    self->listHead = listHead;
                     self->unk18 = 0;
                 } else {
                     *(u64*)&self->unk30 = next;
@@ -73,7 +73,7 @@ extern "C" void sub_14107a620(Struct_14107a620_self* self /* src: GUESS (high) *
             if (next == self->unk18) {
                 self->unk28 = 0;
                 *(u64*)&self->unk30 = 0;
-                self->unk10 = listHead;
+                self->listHead = listHead;
                 self->unk18 = 0;
             } else {
                 *(u64*)&self->unk30 = nextNode;
@@ -83,17 +83,17 @@ extern "C" void sub_14107a620(Struct_14107a620_self* self /* src: GUESS (high) *
             next = nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = 0;
     self->unk28 = 0;
     self->unk30 = nullptr;
-    if (self->unk20) {
+    if (self->nodeNext) {
         // Drain the secondary list at this+0x20.
         do {
-            node = self->unk20;
+            node = self->nodeNext;
             nodeNext = ((Struct_14107a620_next*)node)->unk800;
             ScrapHeap_Deallocate((char*)self->unk00, node);
-            self->unk20 = nodeNext;
+            self->nodeNext = nodeNext;
         } while (nodeNext);
     }
     ScrapHeapAllocator_Dtor(self);

@@ -43,26 +43,26 @@ static_assert(sizeof(Struct_141495450_srcObj) == 0x10, "Struct_141495450_srcObj 
 namespace {
 // Struct_141495450_dstSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141495450_dstSlot {
-    void* unk00;  // 00
+    void* callResult;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141495450_dstSlot) == 0x8, "Struct_141495450_dstSlot layout");
 }
 
 extern "C" long long sub_141495450(Struct_141495450_dstSlot* dstSlot /* src: GUESS (low) */, Struct_141495450_dstSlot* srcSlot /* src: GUESS (low) */) {
-    Struct_141495450_srcObj* srcObj = (Struct_141495450_srcObj*)srcSlot->unk00;  // src: GUESS (medium)
-    Struct_141495450_oldSrc* oldSrc = (Struct_141495450_oldSrc*)srcSlot->unk00;  // src: GUESS (medium)
+    Struct_141495450_srcObj* srcObj = (Struct_141495450_srcObj*)srcSlot->callResult;  // src: GUESS (medium)
+    Struct_141495450_oldSrc* oldSrc = (Struct_141495450_oldSrc*)srcSlot->callResult;  // src: GUESS (medium)
     long long callResult;  // src: GUESS (medium)
     Struct_141495450_oldDst* oldDst;  // src: GUESS (medium)
     if (srcObj) {
         // addref the incoming object before it is stored in the destination
         _InterlockedIncrement((volatile long*)&srcObj->unk08);
-        oldSrc = (Struct_141495450_oldSrc*)srcSlot->unk00;
+        oldSrc = (Struct_141495450_oldSrc*)srcSlot->callResult;
     }
-    callResult = (long long)dstSlot->unk00;
+    callResult = (long long)dstSlot->callResult;
     if ((char*)callResult != (char*)oldSrc) {
         if (callResult)
             _InterlockedIncrement((volatile long*)&((Struct_141495450_ret*)callResult)->unk08[0]);
-        srcSlot->unk00 = (char*)callResult;
+        srcSlot->callResult = (char*)callResult;
         if (oldSrc) {
             // release the previous source object, destroy it when the count hits zero
             callResult = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldSrc->unk08, -1);
@@ -70,11 +70,11 @@ extern "C" long long sub_141495450(Struct_141495450_dstSlot* dstSlot /* src: GUE
                 callResult = (long long)((PolymorphicObject*)oldSrc)->DeletingDtor(1);
         }
     }
-    oldDst = (Struct_141495450_oldDst*)dstSlot->unk00;
-    if ((char*)srcObj != (char*)dstSlot->unk00) {
+    oldDst = (Struct_141495450_oldDst*)dstSlot->callResult;
+    if ((char*)srcObj != (char*)dstSlot->callResult) {
         if (srcObj)
             _InterlockedIncrement((volatile long*)&srcObj->unk08);
-        dstSlot->unk00 = srcObj;
+        dstSlot->callResult = srcObj;
         if (oldDst) {
             // release the previous destination object, destroy it when the count hits zero
             callResult = (unsigned)_InterlockedExchangeAdd((volatile long*)&oldDst->unk08, -1);

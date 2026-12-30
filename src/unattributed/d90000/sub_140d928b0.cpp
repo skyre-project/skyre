@@ -7,7 +7,7 @@ namespace {
 // Struct_140d928b0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d928b0_result {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long lookupIndex;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d928b0_result) == 0x10, "Struct_140d928b0_result layout");
 }
@@ -19,11 +19,11 @@ extern "C" void* sub_140d928b0(Struct_140d911e0* owner /* src: GUESS (medium) */
     if (lookupIndex >= 0) {
         unsigned long long count = (unsigned long long)owner->unk08;  // src: GUESS (medium)
         if ((unsigned long long)lookupIndex < count)
-            result->unk08 = (unsigned long long)lookupIndex;
+            result->lookupIndex = (unsigned long long)lookupIndex;
         else
-            result->unk08 = count - 1;  // clamp to last valid index
+            result->lookupIndex = count - 1;  // clamp to last valid index
     } else {
-        result->unk08 = 0;
+        result->lookupIndex = 0;
     }
     return result;
 }

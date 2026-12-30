@@ -7,7 +7,7 @@ namespace {
 // Struct_14036c9d0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036c9d0_found {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036c9d0_found) == 0x10, "Struct_14036c9d0_found layout");
 }
@@ -54,7 +54,7 @@ extern "C" void sub_14036c9d0(Struct_14036c9d0_self* self /* src: GUESS (medium)
         char flag;  // src: GUESS (medium)
         if (found) {
             while ((char*)found != bhkRigidBody_ms_RTTI) {
-                found = (Struct_14036c9d0_found*)found->unk08;
+                found = (Struct_14036c9d0_found*)found->next;
                 if (!found)
                     goto L5;
             }

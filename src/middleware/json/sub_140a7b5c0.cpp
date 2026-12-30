@@ -5,7 +5,7 @@
 namespace {
 // Struct_140a7b5c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a7b5c0_a1 {
-    void* unk00;                        // 00
+    void* memory;                        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -40,15 +40,15 @@ extern "C" void* MemoryManager_Allocate_0b9f0(unsigned long long size);  // 1401
 // Constructs container at a1: two self-linked 0x10-byte head nodes, zeroed fields, copies *a2 into +0xB8.
 extern "C" void* sub_140a7b5c0(Struct_140a7b5c0_a1* self, unsigned int* features /* src: GUESS (medium) */) {
     Struct_140a7b5c0_a1* ourReader = self;
-    ourReader->unk00 = 0;
+    ourReader->memory = 0;
     ourReader->unk08 = 0;
     ourReader->unk10 = 0;
     ourReader->unk18 = 0;
     ourReader->unk20 = 0;
     void** memory = (void**)MemoryManager_Allocate_0b9f0(0x10);
-    ourReader->unk00 = memory;
+    ourReader->memory = memory;
     _mm_storeu_si128((__m128i*)memory, _mm_setzero_si128());
-    *(void**)(ourReader->unk00) = ourReader;
+    *(void**)(ourReader->memory) = ourReader;
     ourReader->unk28 = 0;
     ourReader->unk30 = 0;
     ourReader->unk38 = 0;

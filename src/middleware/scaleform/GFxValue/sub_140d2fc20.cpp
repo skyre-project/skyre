@@ -28,7 +28,7 @@ namespace {
 // Struct_140d2fc20_base: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2fc20_base {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2fc20_base) == 0x10, "Struct_140d2fc20_base layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140d2fc20_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2fc20_table {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2fc20_table) == 0x10, "Struct_140d2fc20_table layout");
 }
@@ -71,12 +71,12 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
     if (!table) {
         GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, 8);
     } else {
-        unsigned long long mask = table->unk08;
+        unsigned long long mask = table->mask;
         if (table->unk00 * 5 > mask * 4 + 4)
             GHashSetBase_GHashNode_setRawCapacity(tableRef, heapOwner, mask * 2 + 2);
     }
     table = (Struct_140d2fc20_table*)(*self);
-    unsigned long long home = hash & table->unk08;
+    unsigned long long home = hash & table->mask;
     ++table->unk00;
     Struct_140d2fc20_base* base = (Struct_140d2fc20_base*)*self;
     Entry* nat = (Entry*)((Struct_140d2fc20_base_el*)base)[home].unk00;
@@ -88,7 +88,7 @@ extern "C" void sub_140d2fc20(void** tableRef /* src: GUESS (high) */, void* hea
         nat->home = home;
         return;
     }
-    unsigned long long mask = base->unk08;
+    unsigned long long mask = base->mask;
     unsigned long long freeIdx = home;
     do {
         freeIdx = (freeIdx + 1) & mask;

@@ -19,7 +19,7 @@ struct Struct_140cffee0_v11_2 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x10];
-    unsigned int unk30;  // 30
+    unsigned int variableCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140cffee0_v11_2) == 0x38, "Struct_140cffee0_v11_2 layout");
@@ -79,7 +79,7 @@ struct Struct_140cffee0_a1 {
     unsigned char _pad_0[0x58];
     void* unk58;  // 58
     unsigned char _pad_60[0x2448];
-    Struct_140cffee0_a1_unk24A8* unk24A8;  // 24A8
+    Struct_140cffee0_a1_unk24A8* variableNames;  // 24A8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cffee0_a1) == 0x24B0, "Struct_140cffee0_a1 layout");
 }
@@ -116,13 +116,13 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
     char presult[0x20];
     presult[0] = 0;
     if (GASEnvironment_GetVariable(environment, (long long*)&varname, presult, 0, 0, 0, 0)) {
-        self->unk24A8->unk30 = 0;
-        GArrayDataBase_GASString_Resize(&self->unk24A8->unk10, 1);
-        Struct_140cffee0_v11* unk24A8 = (Struct_140cffee0_v11*)self->unk24A8;
+        self->variableNames->unk30 = 0;
+        GArrayDataBase_GASString_Resize(&self->variableNames->unk10, 1);
+        Struct_140cffee0_v11* unk24A8 = (Struct_140cffee0_v11*)self->variableNames;
         unsigned int unk30 = unk24A8->unk30;
         unk24A8->unk30 = unk30 + 1;
-        Struct_140cffee0_v11_2* variableNames = (Struct_140cffee0_v11_2*)self->unk24A8;
-        unsigned int variableCount = variableNames->unk30;
+        Struct_140cffee0_v11_2* variableNames = (Struct_140cffee0_v11_2*)self->variableNames;
+        unsigned int variableCount = variableNames->variableCount;
         if (variableNames->unk18 < variableCount) {
             if (!variableCount)
                 variableCount = 1;
@@ -132,7 +132,7 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
         GASValue_ToStringImpl(presult, (long long*)&object, (long long)environment, -1, 0);
         unsigned long long slotOffset = 8ULL * unk30;
         long long savedObject = (long long)object;
-        char* unk10 = self->unk24A8->unk10;
+        char* unk10 = self->variableNames->unk10;
         ++object->unk10;
         Struct_140cffee0_v16* previousNode = (Struct_140cffee0_v16*)*(char**)(unk10 + slotOffset);
         if (--previousNode->unk10 == 0)
@@ -140,7 +140,7 @@ extern "C" long long sub_140cffee0(Struct_140cffee0_a1* self /* src: GUESS (medi
         *(long long*)(unk10 + slotOffset) = savedObject;
         if (--object->unk10 == 0)
             GASStringNode_ReleaseNode((Obj*)object);
-        result = **(long long**)(self->unk24A8->unk10 + slotOffset);
+        result = **(long long**)(self->variableNames->unk10 + slotOffset);
     }
     GASValue_dtor(presult);
     long long nameNode = (long long)varname;

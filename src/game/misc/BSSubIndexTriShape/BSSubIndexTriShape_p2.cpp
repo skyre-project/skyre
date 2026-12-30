@@ -40,7 +40,7 @@ namespace {
 struct Struct_140ff6800_segment {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
-    char unk08;                         // 08
+    char active;                         // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140ff6800_segment) == 0x10, "Struct_140ff6800_segment layout");
@@ -84,7 +84,7 @@ bool BSSubIndexTriShape::UpdateSegmentActiveFlag(unsigned idx /* src: GUESS (med
     SKD_FN(140ff6800);
     Struct_140ff6800_segment* segment = (Struct_140ff6800_segment*)((Struct_140ff6800_segmentData_el*)this->segmentData)[idx].unk00;  // src: GUESS (medium)
     bool active = segment->unk04 != 0;  // src: GUESS (medium)
-    segment->unk08 = active;
+    segment->active = active;
     this->needsSegmentUpdate = 1;
     return active;  // src: GUESS (low)
 }

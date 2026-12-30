@@ -10,7 +10,7 @@ namespace {
 // Struct_141127720_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127720_v10 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -21,7 +21,7 @@ namespace {
 // Struct_141127720_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141127720_v5 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,7 +43,7 @@ namespace {
 // Struct_141127720_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127720_a2 {
     unsigned char _pad_0[0x70];
-    long long unk70;                    // 70
+    long long collidables;                    // 70  src: GUESS (low)
     void* unk78;                        // 78
     unsigned int unk80;                 // 80
     int unk84;                          // 84
@@ -55,7 +55,7 @@ namespace {
 // Struct_141127720_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141127720_v9 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -79,7 +79,7 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtCpuKdTreeBuildSetup;
         unsigned long long timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     // splitlocal_fix: retail stack record rsp+0x20..0x2c {v13 +0x0, v14 +0x8} as ONE object (were separate locals)
@@ -90,7 +90,7 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     using slf_v13_t1 = int;
     slf_v13_t1& unk84 = *reinterpret_cast<slf_v13_t1*>(slf_v13 + 0x0 + 0x8);
     static_assert(sizeof(slf_v13_t1) <= 0x4, "splitlocal_fix: v14 overruns its retail slot");
-    collidables = oldJob->unk70;
+    collidables = oldJob->collidables;
     unk84 = oldJob->unk84;
     int blockCapacity = unk84 | (int)0x80000000u;
     void* mediator[5];
@@ -105,12 +105,12 @@ extern "C" unsigned int sub_141127720(Opaque_141127720_self* self, Struct_141127
     collidables = 0;
     blockCapacity = 0x80000000u;
     Struct_141127720_v9* monitorStream = (Struct_141127720_v9*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_141127720_v10* timerCommand = (Struct_141127720_v10*)monitorStream->unk08;
+    Struct_141127720_v10* timerCommand = (Struct_141127720_v10*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long timeStamp = __rdtsc();
-        timerCommand->unk08 = timeStamp;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        timerCommand->timeStamp = timeStamp;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return result;
 }

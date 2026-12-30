@@ -17,7 +17,7 @@ struct Struct_140da0630_v6 {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x54];
-    void* unk68;  // 68
+    void* proxy;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140da0630_v6) == 0x70, "Struct_140da0630_v6 layout");
 }
@@ -47,7 +47,7 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
             colorObject->unk10 = (colorObject->unk10 + 1) & 0x8fffffff;
         if (target) {
             Struct_140d8e120* weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy(target);
-            unsigned* unk68 = (unsigned int*)colorObject->unk68;
+            unsigned* unk68 = (unsigned int*)colorObject->proxy;
             Struct_140d8e120* savedProxy = weakProxy;
             if (unk68) {
                 if ((*unk68)-- == 1) {
@@ -55,16 +55,16 @@ extern "C" void sub_140da0630(GASFnCall* fnCall) {
                     ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk68);
                 }
             }
-            colorObject->unk68 = savedProxy;
+            colorObject->proxy = savedProxy;
         } else {
-            unsigned* unk68 = (unsigned int*)colorObject->unk68;
+            unsigned* unk68 = (unsigned int*)colorObject->proxy;
             if (unk68) {
                 if ((*unk68)-- == 1) {
                     char* mm = (char*)GMemory_pGlobalHeap;
                     ((GMemoryHeap*)mm)->vtbl->Free((GMemoryHeap*)mm, unk68);
                 }
             }
-            colorObject->unk68 = 0;
+            colorObject->proxy = 0;
         }
     } else {
         GMemoryHeap* contextHeap = (GMemoryHeap*)(*(char**)&fnCall->Env->StringContext_pContext->pHeap);

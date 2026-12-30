@@ -16,14 +16,14 @@ namespace {
 // Struct_14153b640_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14153b640_self {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* backend;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14153b640_self) == 0x2A8, "Struct_14153b640_self layout");
 }
 extern "C" int sub_14153b640(Struct_14153b640_self* self /* src: GUESS (high) */, long long arg /* src: GUESS (low) */) {
     int submitKind;  // src: GUESS (low)
     // Backend object held at self+0x2a0; its submit count accumulates at +8.
-    Struct_14153b640_backend* backend = (Struct_14153b640_backend*)self->unk2A0;  // src: GUESS (medium)
+    Struct_14153b640_backend* backend = (Struct_14153b640_backend*)self->backend;  // src: GUESS (medium)
     submitKind = 4;
     int submitResult = (((int (*)(char*, long long, int, int*, int))backend->unk18))((char*)backend, arg, 4, &submitKind, 1);  // src: GUESS (medium)
     backend->unk08 += submitResult;

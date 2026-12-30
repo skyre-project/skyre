@@ -81,7 +81,7 @@ struct Struct_1413dca90_result {
     unsigned char _pad_0[0x90];
     long long unk90;                    // 90  // src: GUESS (confidence: medium) (library error)
     unsigned int unk98;                 // 98
-    unsigned int unk9C;                 // 9C
+    unsigned int code;                 // 9C  src: GUESS (medium)
     Struct_1413dca90_message unkA0;     // A0
     Struct_1413dca90_message unk2B0;    // 2B0
 };
@@ -237,7 +237,7 @@ extern "C" Struct_1413dca90_callback* sub_1413dca90(Struct_1413dca90_self* self 
 
     Struct_1413dca90_result* result = owned.ptr;
     result->unk98 = error.status;
-    result->unk9C = error.code;
+    result->code = error.code;
     ClearMessage(result->unkA0);
     FixedString_Append_8baf0(&result->unkA0, error.message.text, error.message.length);
     ClearMessage(error.message);

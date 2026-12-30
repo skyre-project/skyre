@@ -39,7 +39,7 @@ namespace {
 // Struct_1404042f0_rootNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404042f0_rootNode {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int rootFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404042f0_rootNode) == 0x30, "Struct_1404042f0_rootNode layout");
 }
@@ -96,7 +96,7 @@ long long SpecificItemCollector::addRayHit(char* body /* src: GUESS (medium) */,
     SKD_FN(1404042f0);
     Struct_1404042f0_rootNode* rootNode = (Struct_1404042f0_rootNode*)body;  // src: GUESS (medium)
     for (Struct_1404042f0_parentNode* parentNode = (Struct_1404042f0_parentNode*)((Struct_1404042f0_body*)body)->unk18; parentNode; parentNode = (Struct_1404042f0_parentNode*)parentNode->unk18) rootNode = (Struct_1404042f0_rootNode*)parentNode;
-    unsigned rootFlags = rootNode->unk2C;  // src: GUESS (medium)
+    unsigned rootFlags = rootNode->rootFlags;  // src: GUESS (medium)
     unsigned myFilter = this->filter.filter;  // src: GUESS (medium)
     unsigned flagDiff = rootFlags ^ myFilter;  // src: GUESS (low)
     if ((((unsigned char)flagDiff & 0x7F) != 0 || (flagDiff & 0xFFFF0000) == 0) &&

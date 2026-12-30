@@ -81,7 +81,7 @@ namespace {
 // Struct_140bdff30_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140bdff30_slot {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int index;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     long long unk10;  // 10
 };
@@ -95,7 +95,7 @@ namespace {
 // Struct_140bdff30_v10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdff30_v10 {
     unsigned char _pad_0[0x18];
-    Struct_140bdff30_v12* unk18;  // 18
+    Struct_140bdff30_v12* groups;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdff30_v10) == 0x20, "Struct_140bdff30_v10 layout");
 }
@@ -104,8 +104,8 @@ namespace {
 // Struct_140bdff30_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdff30_v12 {
     unsigned char _pad_0[0x28];
-    char* unk28;                        // 28
-    unsigned int unk30;                 // 30
+    char* groupArray;                        // 28  src: GUESS (low)
+    unsigned int nOuter;                 // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bdff30_v12) == 0x38, "Struct_140bdff30_v12 layout");
@@ -125,9 +125,9 @@ namespace {
 // Struct_140bdff30_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdff30_v9 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long matchedEntry;                    // 10  src: GUESS (low)
     Struct_140bdff30_unk18_el* unk18;   // 18
-    int unk20;                          // 20
+    int count;                          // 20  src: GUESS (low)
     int unk24;                          // 24
 };
 static_assert(sizeof(Struct_140bdff30_v9) == 0x28, "Struct_140bdff30_v9 layout");
@@ -193,14 +193,14 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
         }
     }
     if (!binding) return result;
-    binding->unk10 = (long long)matchedEntry;
+    binding->matchedEntry = (long long)matchedEntry;
     if (!flag || !matchedEntry) return result;
-    Struct_140bdff30_v12* groups = matchedEntry->unk18;
+    Struct_140bdff30_v12* groups = matchedEntry->groups;
     if (!groups) return result;
-    unsigned int nOuter = groups->unk30;
+    unsigned int nOuter = groups->nOuter;
     result = 0;
     for (int i = 0; (unsigned int)result < nOuter;) {
-        char* groupArray = groups->unk28;
+        char* groupArray = groups->groupArray;
         long long off = 3LL * (int)result;
         unsigned int nInner = ((Struct_140bdff30_v14_el*)groupArray)[(int)result].unk10;
         for (unsigned int j = 0; j < nInner; ++j) {
@@ -218,19 +218,19 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
             bool found = lookup(table, (unsigned long long)key42, h43, &idx);
             if (found) {
                 int w = nameEntry->unk00;
-                int cnt = binding->unk20;
+                int cnt = binding->count;
                 if (cnt == (binding->unk24 & 0x3FFFFFFF)) {
                     hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&binding->unk18, 0x18);
-                    cnt = binding->unk20;
+                    cnt = binding->count;
                 }
                 Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(binding->unk18)[cnt].unk00;
                 if (slot) {
                     *(int*)slot = w;
-                    *(unsigned*)&slot->unk08 = idx;
+                    *(unsigned*)&slot->index = idx;
                     slot->unk10 = 0;
-                    cnt = binding->unk20;
+                    cnt = binding->count;
                 }
-                binding->unk20 = cnt + 1;
+                binding->count = cnt + 1;
             } else {
                 const char* nm = (const char*)(nameEntry->unk08 & 0xFFFFFFFFFFFFFFFEull);
                 const char* dot = crt_strchr_a97e0(nm, 0x2E);
@@ -256,15 +256,15 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
                         if (payload) hkReferencedObject_AddReference(payload);
                         if (payload) hkReferencedObject_AddReference(payload);
                         if (payload) hkReferencedObject_RemoveReference(payload);
-                        int cnt = binding->unk20;
+                        int cnt = binding->count;
                         if (cnt == (binding->unk24 & 0x3FFFFFFF)) {
                             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, (char*)&binding->unk18, 0x18);
-                            cnt = binding->unk20;
+                            cnt = binding->count;
                         }
                         Struct_140bdff30_slot* slot = (Struct_140bdff30_slot*)(binding->unk18)[cnt].unk00;
                         if (slot) {
                             *(int*)slot = w;
-                            *(unsigned*)&slot->unk08 = idx;
+                            *(unsigned*)&slot->index = idx;
                             slot->unk10 = 0;
                             if (payload) {
                                 hkReferencedObject_AddReference(payload);
@@ -272,9 +272,9 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
                                 if (old) hkReferencedObject_RemoveReference(old);
                             }
                             *(char**)&slot->unk10 = (char*)payload;
-                            cnt = binding->unk20;
+                            cnt = binding->count;
                         }
-                        binding->unk20 = cnt + 1;
+                        binding->count = cnt + 1;
                         if (payload) hkReferencedObject_RemoveReference(payload);
                     }
                     BSFixedString_Release(&key47);
@@ -284,7 +284,7 @@ extern "C" long long sub_140bdff30(Opaque_140bdff30_a1* cont /* src: GUESS (low)
         }
         result = (unsigned int)(i + 1);
         i = (int)result;
-        groups = matchedEntry->unk18;
+        groups = matchedEntry->groups;
     }
     return result;
 }

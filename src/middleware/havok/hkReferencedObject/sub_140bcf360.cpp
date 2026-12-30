@@ -38,7 +38,7 @@ namespace {
 struct Struct_140bcf360_self {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x140];         // 68  src: SHAPE (embedded object: address only)
-    int unk1A8;                         // 1A8
+    int allocState;                         // 1A8  src: GUESS (low)
     unsigned char _pad_1AC[0x4];
     unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
     unsigned int unk1B8;                // 1B8
@@ -82,7 +82,7 @@ extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUE
         ((void (*)(void*))BSFixedString_Release)(&ev.payload);
         ((void (*)(void*))BSFixedString_Release)(&ev.tag);
     }
-    int allocState = self->unk1A8;
+    int allocState = self->allocState;
     void** slotPtr = (void**)&self->unk1B0;
     long long result = (long long)&self->unk1B0;
     if (allocState >= 0)
@@ -99,7 +99,7 @@ extern "C" long long sub_140bcf360(Struct_140bcf360_self* graphState /* src: GUE
                 --n;
             } while (n);
         }
-        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk1A8);
+        BSTSmallArrayHeapAllocatorCore_Deallocate(&self->allocState);
         self->unk1B8 = 0;
     }
     return result;

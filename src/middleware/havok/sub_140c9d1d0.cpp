@@ -170,7 +170,7 @@ struct Struct_140c9d1d0_a1 {
     Struct_140c9d1d0_a1_unk08* unk08;   // 08
     unsigned char _pad_10[0x8];
     Struct_140c9d1d0_a1_unk18* unk18;   // 18
-    void* unk20;                        // 20
+    void* mgr;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c9d1d0_a1) == 0x28, "Struct_140c9d1d0_a1 layout");
 }
@@ -181,7 +181,7 @@ struct Struct_140c9d1d0_q {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0xC];           // 10  src: SHAPE (embedded object: address only)
     float unk1C;                        // 1C
-    int unk20;                          // 20
+    int qid;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c9d1d0_q) == 0x28, "Struct_140c9d1d0_q layout");
@@ -259,10 +259,10 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
                         float s = a + rx;
                         if (slackVal > t)
                             goto next;
-                        if (cz > 0.9999f && q->unk20 == 0xffff)
+                        if (cz > 0.9999f && q->qid == 0xffff)
                             goto next;
                         {
-                            int qid = q->unk20;
+                            int qid = q->qid;
                             if (qid == 0xffff && !(cz >= 0.8f) && !(s + slackVal >= 0.1f) &&
                                 !(q->unk1C + p->unk1C >= t * -2.0f)) {
                                 found = true;
@@ -292,12 +292,12 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
                 rec.key = cdBody->unk08;
                 rec.a = pairCtx->unk08->unk10;
                 rec.b = pairCtx->unk08;
-                void* mgr = pairCtx->unk20;
+                void* mgr = pairCtx->mgr;
                 unsigned short id = ((unsigned short (*)(void*, void*, InfoRec*, void*, char*, void*, char*))
                                          VT(mgr)[0x18 / 8])(mgr, pairCtx->unk00, &rec, pairCtx->unk18, (char*)stateRec, 0, en.point);
                 slot[si] = id;
                 if (id != 0xffff)
-                    ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, -1);
+                    ((void (*)(void*, int))VT(pairCtx->mgr)[0x20 / 8])(pairCtx->mgr, -1);
             }
         skipEntry:
             ++idx;
@@ -374,9 +374,9 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
         unsigned short first = conflicts[0];
         unsigned short id = slot[first];
         if (id != 0xffff) {
-            ((void (*)(void*, unsigned, void*))VT(pairCtx->unk20)[0x28 / 8])(pairCtx->unk20, id, stateRec->unk08);
+            ((void (*)(void*, unsigned, void*))VT(pairCtx->mgr)[0x28 / 8])(pairCtx->mgr, id, stateRec->unk08);
             slot[first] = 0xffff;
-            ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, 1);
+            ((void (*)(void*, int))VT(pairCtx->mgr)[0x20 / 8])(pairCtx->mgr, 1);
         }
     }
 
@@ -390,7 +390,7 @@ extern "C" void sub_140c9d1d0(Struct_140c9d1d0_a1* pairCtx /* src: GUESS (low) *
             TypeFunc(table, it->cdBody, 0x1ce0)(it->cdBody, it->info, id);
             ((Struct_140c9d1d0_point*)it->point)->unk20 = id;
         } else {
-            ((void (*)(void*, int))VT(pairCtx->unk20)[0x20 / 8])(pairCtx->unk20, -1);
+            ((void (*)(void*, int))VT(pairCtx->mgr)[0x20 / 8])(pairCtx->mgr, -1);
             TypeFunc(table, it->cdBody, 0x1cd8)(it->cdBody, it->info, 0xffff);
             *(char**)&stateRec->unk00 -= 0x30;
             Struct_140c9d1d0_src* src = (Struct_140c9d1d0_src*)stateRec->unk00;

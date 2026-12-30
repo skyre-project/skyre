@@ -27,7 +27,7 @@ namespace {
 // Struct_1411b1550_addr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1550_addr {
     unsigned char _pad_0[0x40];
-    unsigned long long unk40;           // 40
+    unsigned long long ownerId;           // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
 };
 static_assert(sizeof(Struct_1411b1550_addr) == 0x50, "Struct_1411b1550_addr layout");
@@ -37,7 +37,7 @@ namespace {
 // Struct_1411b1840_lookupResult: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1411b1840_lookupResult {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* removedNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b1840_lookupResult) == 0x10, "Struct_1411b1840_lookupResult layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_1411b0af0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b0af0_slot {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;  // 30
+    unsigned long long blockEnd;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b0af0_slot) == 0x38, "Struct_1411b0af0_slot layout");
 }
@@ -60,7 +60,7 @@ namespace {
 // Struct_1411b0ed0_nextCandidate: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1411b0ed0_nextCandidate {
     unsigned char _pad_0[0x48];
-    unsigned long long unk48;  // 48
+    unsigned long long nextSize;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b0ed0_nextCandidate) == 0x50, "Struct_1411b0ed0_nextCandidate layout");
 }
@@ -85,7 +85,7 @@ namespace {
 // Struct_1411b0ed0_link: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b0ed0_link {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* freeBlock;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b0ed0_link) == 0x38, "Struct_1411b0ed0_link layout");
 }
@@ -113,7 +113,7 @@ namespace {
 // Struct_1411b18a0_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b18a0_link {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* next;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411b18a0_link) == 0x38, "Struct_1411b18a0_link layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_1411b1a00_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b1a00_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -173,7 +173,7 @@ namespace {
 // Struct_1411b1ab0_chainNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b1ab0_chainNode {
     unsigned char _pad_0[0x8];
-    Struct_1411b1ab0_chainNode* unk08;  // 08
+    Struct_1411b1ab0_chainNode* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     Struct_1411b1ab0_chainNode* unk18;  // 18
     Struct_1411b1ab0_chainNode* unk20;  // 20
@@ -290,7 +290,7 @@ char GHeapAllocLite::TrimAt(Struct_1411b0af0* ownerId /* src: GUESS (medium) */,
         }
     LABEL_13:
         this->FreeBlocks += (unsigned long long)newSize;
-        addr->unk40 = (unsigned long long)ownerId;
+        addr->ownerId = (unsigned long long)ownerId;
         addr->unk48 = remaining >> this->MinShift;
     }
     ownerId = ownerId;  // self-assignment kept from original; generates no code
@@ -304,7 +304,7 @@ long long GHeapAllocLite::pullBest(unsigned long long key /* src: GUESS (low) */
     SKD_FN(1411b1840);
     Struct_1411b1840_lookupResult* lookupResult = (Struct_1411b1840_lookupResult*)GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_FindGrEq(&this->SizeTree, key);  // src: GUESS (medium) lookup result
     if (lookupResult) {
-        long long* removedNode = (long long*)lookupResult->unk08;  // src: GUESS (medium) node taken from lookup result
+        long long* removedNode = (long long*)lookupResult->removedNode;  // src: GUESS (medium) node taken from lookup result
         ((void (*)(void* self, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)(&this->SizeTree, removedNode);
         if (removedNode) {
             ((void (*)(void* self, void* node))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)(&this->AddrTree, removedNode);
@@ -348,16 +348,16 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
                     unsigned long long prevKey = key;  // src: GUESS (low)
                     key *= 2;
                     slot = (Struct_1411b0af0_slot*)&cur[prevKey >> 0x3F];
-                    result = (BSFreeBlockTreeNode*)slot->unk30;
+                    result = (BSFreeBlockTreeNode*)slot->blockEnd;
                     if (!result)
                         break;
-                    cur = (unsigned long long*)slot->unk30;
+                    cur = (unsigned long long*)slot->blockEnd;
                     if (result == found) {
                         tree->FreeBlocks += newSize;
                         goto LABEL_20;
                     }
                 }
-                slot->unk30 = (unsigned long long)found;
+                slot->blockEnd = (unsigned long long)found;
                 found->blockKey = (unsigned long long)cur;
             }
             tree->FreeBlocks += newSize;
@@ -385,14 +385,14 @@ BSFreeBlockTreeNode* GHeapAllocLite::Extend(Struct_1411b0af0* block /* src: GUES
                     unsigned long long prevKey2 = key2;  // src: GUESS (low)
                     key2 *= 2;
                     slot2 = (Struct_1411b0af0_slot*)&cur2[prevKey2 >> 0x3F];
-                    result = (BSFreeBlockTreeNode*)slot2->unk30;
+                    result = (BSFreeBlockTreeNode*)slot2->blockEnd;
                     if (!result)
                         break;
-                    cur2 = (unsigned long long*)slot2->unk30;
+                    cur2 = (unsigned long long*)slot2->blockEnd;
                     if (result == blockEnd)
                         goto LABEL_19;
                 }
-                slot2->unk30 = (unsigned long long)blockEnd;
+                slot2->blockEnd = (unsigned long long)blockEnd;
                 blockEnd->blockKey = (unsigned long long)cur2;
             }
         } else {
@@ -447,7 +447,7 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
         ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_AddrAccessor_Remove)((uint64_t*)poolTree, (uint64_t*)prevNeighbor);
     }
     if (nextCandidate) {
-        nextSize = nextCandidate->unk48;
+        nextSize = nextCandidate->nextSize;
         pool->unk28 -= nextSize;
         total += nextSize;
         ((void (*)(uint64_t* a1, uint64_t* a2))GRadixTree_GHeapDualTNode_GHeapAllocLite_SizeAccessor_Remove)((uint64_t*)pool + 3, (uint64_t*)nextCandidate);
@@ -469,14 +469,14 @@ uint64_t* GHeapAllocLite::Free(uint64_t key /* src: GUESS (low) */, BSFreeBlockT
                 bitPrev = bit;
                 bit *= 2;
                 link = (Struct_1411b0ed0_link*)&((Struct_BSFreeBlockTreeNode_unk00_el*)root)[(bitPrev >> 0x3F)];
-                result = (uint64_t*)link->unk30;
+                result = (uint64_t*)link->freeBlock;
                 if (!result)
                     break;
                 root = (uint64_t)result;
                 if (result == (uint64_t*)freeBlock)
                     goto done;
             }
-            link->unk30 = freeBlock;
+            link->freeBlock = freeBlock;
             freeBlock->blockKey = root;
         }
     } else {
@@ -580,14 +580,14 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
                     bit = key;
                     key *= 2;
                     link = (Struct_1411b18a0_link*)&((Struct_1411b0950_unk20_el*)cur)[(bit >> 0x3F)];
-                    next = (char*)link->unk30;
+                    next = (char*)link->next;
                     if (!next)
                         break;
-                    cur = (char*)link->unk30;
+                    cur = (char*)link->next;
                     if (next == (char*)node)
                         goto LABEL_9;
                 }
-                link->unk30 = node;
+                link->next = node;
                 node->unk28 = cur;
             }
         } else {
@@ -622,14 +622,14 @@ void GHeapAllocLite::splitNode(Struct_1411b1340* node /* src: GUESS (medium) */,
                     bit2 = key2;
                     key2 *= 2;
                     link2 = (Struct_1411b18a0_link*)&((Struct_1411b0950_unk20_el*)cur2)[(bit2 >> 0x3F)];
-                    next2 = (char*)link2->unk30;
+                    next2 = (char*)link2->next;
                     if (!next2)
                         break;
-                    cur2 = (char*)link2->unk30;
+                    cur2 = (char*)link2->next;
                     if (next2 == (char*)tail)
                         goto LABEL_18;
                 }
-                link2->unk30 = tail;
+                link2->next = tail;
                 *(void**)&tail->addrParent = cur2;
             }
         } else {
@@ -663,7 +663,7 @@ long long GHeapAllocLite::TraverseSceneGraph(void* node__p, void* state__p, void
                     visitor, state, cur,
                     cur->unk48 << ctx->unk00,
                     flags);
-                cur = (Struct_1411b1a00_cur*)cur->unk08;
+                cur = (Struct_1411b1a00_cur*)cur->next;
             } while (cur != head);
             head = (Struct_1411b1a00_cur*)head->unk20;
         } while (head);
@@ -691,7 +691,7 @@ unsigned long long GHeapAllocLite::visitUnusedInTree(void* node__p, void* visito
                     visitResult = (*(unsigned long long (**)(void*, unsigned int, unsigned long long, unsigned long long, unsigned long long))(*(char**)visitor + 8))(
                         visitor, flags, 0, pageStart, pageEnd - pageStart);
                 }
-                ringNode = ringNode->unk08;
+                ringNode = ringNode->next;
             } while (ringNode != chainNode);
             chainNode = chainNode->unk20;
         } while (chainNode);

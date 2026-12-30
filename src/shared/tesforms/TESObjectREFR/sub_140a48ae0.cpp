@@ -25,12 +25,12 @@ namespace {
 struct Struct_140a48ae0_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int actionId;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
-    void* unk20;                        // 20
+    float rotXRad;                        // 14  src: GUESS (low)
+    float rotYRad;                        // 18  src: GUESS (low)
+    float rotZRad;                        // 1C  src: GUESS (low)
+    void* taskQueue;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a48ae0_functor) == 0x28, "Struct_140a48ae0_functor layout");
 }
@@ -83,13 +83,13 @@ extern "C" char sub_140a48ae0(BSScript__IVirtualMachine* taskQueue /* src: GUESS
     if (functor) {
         unsigned* refHandle = targetRef->GetHandle((unsigned*)&rotY);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = actionId;
+        functor->actionId = actionId;
         functor->unk00 = SkyrimScript_SetAngleFunctor_vftable;
         functor->unk10 = *refHandle;
-        functor->unk14 = rotXRad;
-        functor->unk18 = rotYRad;
-        functor->unk1C = rotZRad;
-        functor->unk20 = taskQueue;
+        functor->rotXRad = rotXRad;
+        functor->rotYRad = rotYRad;
+        functor->rotZRad = rotZRad;
+        functor->taskQueue = taskQueue;
         if (taskQueue)
             _InterlockedIncrement((volatile long*)&taskQueue->_refCount);
     } else {

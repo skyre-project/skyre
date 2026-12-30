@@ -25,7 +25,7 @@ static_assert(sizeof(Struct_14041e700_form) == 0x1B, "Struct_14041e700_form layo
 namespace {
 // Struct_14041e700_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041e700_rec {
-    void* unk00;  // 00
+    void* form;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041e700_rec) == 0x8, "Struct_14041e700_rec layout");
 }
@@ -46,7 +46,7 @@ extern "C" float DAT_1420a1570;
 extern "C" float DAT_1420a1588;
 
 extern "C" __int64 sub_14041e700(_A0x2dbbcb74__armthCalcFunc* self /* src: GUESS (medium) */, Struct_14041e700_rec* rec /* src: GUESS (medium) */) {
-    Struct_14041e700_form* form = (Struct_14041e700_form*)rec->unk00;  // src: GUESS (medium) record pointed to by *rec
+    Struct_14041e700_form* form = (Struct_14041e700_form*)rec->form;  // src: GUESS (medium) record pointed to by *rec
     if (form) {
         unsigned char kind = form->unk1A;  // src: GUESS (medium) type byte at +0x1a
         float sum = 0.0f;  // src: GUESS (medium) accumulated value

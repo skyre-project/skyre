@@ -13,11 +13,11 @@ struct Struct_141297da0_a1 {
     unsigned char _pad_30[0x8];
     char* unk38;  // 38
     unsigned char _pad_40[0x30];
-    unsigned int unk70;  // 70
+    unsigned int ordinal;  // 70  src: GUESS (low)
     unsigned char _pad_74[0xC];
     void* unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_141297da0_a1) == 0x98, "Struct_141297da0_a1 layout");
@@ -229,11 +229,11 @@ extern "C" void sub_141297da0(Struct_141297da0_a1* entry /* src: GUESS (medium) 
     FixedVec fv;
 
     uint32_t* it = nullptr;
-    if (entry->unk90 != 0)
+    if (entry->count != 0)
         it = (uint32_t*)entry->unk80;
 
     for (;;) {
-        uint32_t cnt = entry->unk90;
+        uint32_t cnt = entry->count;
         uint32_t* endIt = cnt ? ((uint32_t*)entry->unk80 + cnt) : nullptr;
         if (it == endIt)
             break;
@@ -344,10 +344,10 @@ extern "C" void sub_141297da0(Struct_141297da0_a1* entry /* src: GUESS (medium) 
 
     uint32_t* f3 = (uint32_t*)&target->unk1E0;
     if (*((uint8_t*)f3 + 4)) {
-        uint32_t ordinal = entry->unk70;
+        uint32_t ordinal = entry->ordinal;
         *(uint32_t*)bnet_Optional_Get_Checked4(f3) = ordinal;
     } else {
-        *f3 = entry->unk70;
+        *f3 = entry->ordinal;
         *((uint8_t*)f3 + 4) = 1;
     }
 }

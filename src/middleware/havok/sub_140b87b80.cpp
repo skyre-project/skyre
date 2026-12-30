@@ -19,7 +19,7 @@ namespace {
 // Struct_140b87b80_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b87b80_blk {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short size;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b87b80_blk) == 0xA, "Struct_140b87b80_blk layout");
 }
@@ -34,7 +34,7 @@ extern "C" void* sub_140b87b80(Struct_140b87b80_a1* src /* src: GUESS (high) */)
     hkMemoryAllocator* obj = value->heap;
     unsigned int sz = 0xE0;
     Struct_140b87b80_blk* blk = (Struct_140b87b80_blk*)obj->blockAlloc(sz);
-    blk->unk08 = sz;
+    blk->size = sz;
     hkpHingeConstraintData* r = (hkpHingeConstraintData*)hkpHingeConstraintData_ctor(blk);
     hkString_memCpy((char*)&r->atoms, (char*)&src->unk20, (char*)(uintptr_t)0xB4);
     return r;

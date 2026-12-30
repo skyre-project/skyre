@@ -25,9 +25,9 @@ struct Struct_1408cb8f0_table {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (low)
     char* unk30;                        // 30
     unsigned char _pad_38[0x18];
     unsigned int unk50;  // 50
@@ -64,11 +64,11 @@ extern "C" unsigned int sub_1408cb8f0(CombatNavmeshSearchT* self, CombatNavmeshS
     unsigned hash;
     BSCRC32_CRC_4Bytes(&hash, key);
 
-    ScatterEntry* entries = (ScatterEntry*)table->unk28;
+    ScatterEntry* entries = (ScatterEntry*)table->entries;
     if (entries) {
         ScatterEntry* cur = &entries[hash & (table->unk0C - 1)];
         if (cur->next) {
-            ScatterEntry* sentinel = (ScatterEntry*)table->unk18;
+            ScatterEntry* sentinel = (ScatterEntry*)table->sentinel;
             while (cur->key != key) {
                 cur = cur->next;
                 if (cur == sentinel)

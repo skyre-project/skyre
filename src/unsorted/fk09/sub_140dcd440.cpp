@@ -20,8 +20,8 @@ static_assert(sizeof(Struct_140dcd440_a1) == 0x8, "Struct_140dcd440_a1 layout");
 namespace {
 // Struct_140dcd440_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dcd440_p {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 00  src: GUESS (low)
+    unsigned long long mask;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dcd440_p) == 0x10, "Struct_140dcd440_p layout");
 }
@@ -32,8 +32,8 @@ extern "C" uint64_t sub_140dcd440(Struct_140dcd440_a1* table /* src: GUESS (medi
     Struct_140dcd440_p* p = table->unk00;
     if (!p)
         return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, heapOwner, 8);
-    uint64_t mask = p->unk08;
-    uint64_t count = p->unk00;
+    uint64_t mask = p->mask;
+    uint64_t count = p->count;
     if (5 * count <= 4 * mask + 4)
         return count;
     return GHashSetBase_GHashNode_GAllocatorGH_GHashsetNodeEntry_setRawCapacity(table, heapOwner, 2 * mask + 2);

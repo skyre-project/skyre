@@ -193,7 +193,7 @@ struct Struct_140aca440_v84 {
     unsigned char _pad_0[0x18];
     void* unk18;  // 18
     unsigned char _pad_20[0x10];
-    int unk30;  // 30
+    int numTransforms;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     void* unk38;  // 38
 };
@@ -326,7 +326,7 @@ extern "C" void sub_140aca440(
         hkbLodUtils_computeFullPoseModelFromPartialPoseLocal_d8670((char**)object, animationSkeletonData, partialModel);
 
         Struct_140aca440_v84* unk40 = (Struct_140aca440_v84*)((Struct_140aca440_unk88*)self->unk88)->unk40;
-        int numTransforms = unk40->unk30;
+        int numTransforms = unk40->numTransforms;
         int32_t allocatedBytes = (0x30 * numTransforms + 0x7F) & ~0x7F;
         void* modelPose = lifoAlloc(hkMemoryRouter_s_memoryRouter, allocatedBytes, hkLifoAllocator_allocateFromNewSlab);
 

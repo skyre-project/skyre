@@ -22,7 +22,7 @@ namespace {
 // Struct_1402cdb80_mgr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cdb80_mgr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402cdb80_mgr) == 0x18, "Struct_1402cdb80_mgr layout");
@@ -94,7 +94,7 @@ extern "C" unsigned int sub_1402cdb80(clib::BSTScatterTableBody* self, char*** f
             Struct_1402cdb80_filterCtx* filterCtx = (Struct_1402cdb80_filterCtx*)*filter;  // src: GUESS (medium)
             if (ref && ref->parentCell == nullptr) {
                 Struct_1402cdb80_mgr* mgr = (Struct_1402cdb80_mgr*)*(char**)filterCtx->unk00;  // src: GUESS (medium)
-                unsigned int flags = mgr->unk10;  // src: GUESS (medium)
+                unsigned int flags = mgr->flags;  // src: GUESS (medium)
                 bool(__fastcall * fullLodCheck)(char*) = ((bool(__fastcall*)(char*))(*(const TESObjectREFR_vtbl**)ref)->GetFullLODRef);  // src: GUESS (medium); class: GUESS (confidence: medium) (read, not recorded)
                 // flags bit 13 selects the vfunc-gated path
                 if ((flags >> 13) & 1) {

@@ -18,7 +18,7 @@ namespace {
 // Struct_140c61600_v8: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c61600_v8 {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c61600_v8) == 0x10, "Struct_140c61600_v8 layout");
@@ -35,6 +35,6 @@ extern "C" int sub_140c61600(Struct_140c61600_a1* self, hkDataClassDict* dataCla
     int freeIndex = hkSerializeMultiMap_getFreeIndex_60b00(self);
     Struct_140c61600_v8* entry = &((Struct_140c61600_v8*)(*(unsigned long long*)self))[(long long)freeIndex];
     entry->unk00 = *keyVal;
-    entry->unk08 = oldIdx;
+    entry->index = oldIdx;
     return hkMapBase_insert_a6a60(&self->unk10, hkContainerHeapAllocator_s_alloc, (unsigned long long)dataClassDict, (unsigned long long)(long long)freeIndex);
 }

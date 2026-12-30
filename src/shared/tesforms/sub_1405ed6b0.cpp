@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_1405ed6b0_self_2) == 0x18, "Struct_1405ed6b0_self_2 
 namespace {
 // Struct_1405ed6b0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ed6b0_self {
-    char* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    char* buffer;                        // 00  src: GUESS (low)
+    unsigned short length;               // 08  src: GUESS (low)
+    unsigned short capacity;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0xC];
     void* unk18;                        // 18
     void* unk20;                        // 20
@@ -59,8 +59,8 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
         char* p;  // src: GUESS (medium) same buffer as buf, for terminator
 
         // Zero the string header fields.
-        self->unk00 = nullptr;
-        *(int*)&self->unk08 = 0;
+        self->buffer = nullptr;
+        *(int*)&self->length = 0;
         self->unk18 = 0;
         self->unk20 = 0;
         self->unk4A = 0;
@@ -69,8 +69,8 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
         self->unk50 = 0;
         self->unk30 = 0;
         len = 0;
-        oldBuf = *(char* volatile*)&self->unk00;
-        capacity = *(volatile unsigned short*)&self->unk0A;
+        oldBuf = *(char* volatile*)&self->buffer;
+        capacity = *(volatile unsigned short*)&self->capacity;
         buf = oldBuf;
         ok = 1;
         if (!capacity) {
@@ -78,9 +78,9 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             newBuf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 1, 0, false);
-            self->unk00 = newBuf;
+            self->buffer = newBuf;
             capacity = newBuf != 0;
-            self->unk0A = (unsigned char)capacity;
+            self->capacity = (unsigned char)capacity;
             if (!newBuf)
                 ok = 0;
             buf = newBuf;
@@ -89,7 +89,7 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
         }
         if (buf) {
             if (!capacity) {
-                self->unk08 = 0;
+                self->length = 0;
                 goto LABEL20;
             }
             sameAddr = buf == str_Empty_19;
@@ -109,16 +109,16 @@ extern "C" void* sub_1405ed6b0(Struct_1405ed6b0_self* self /* src: GUESS (medium
 
     LABEL16:
         // Terminate the copied string and store its length, clamped to 16 bits.
-        p = self->unk00;
+        p = self->buffer;
         p[len] = 0;
         clampedLen = 0xFFFF;
         if (len <= 0xFFFF)
             clampedLen = len;
-        self->unk08 = clampedLen;
+        self->length = clampedLen;
 
     LABEL20:
         // Release the previous buffer if it was replaced.
-        if (oldBuf != self->unk00 && oldBuf) {
+        if (oldBuf != self->buffer && oldBuf) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldBuf, false);

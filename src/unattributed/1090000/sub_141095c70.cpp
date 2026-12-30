@@ -11,7 +11,7 @@ struct Struct_141095c70_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0xC00];
-    void* unkC20;  // C20
+    void* bucketTable;  // C20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141095c70_self) == 0xC28, "Struct_141095c70_self layout");
 }
@@ -20,8 +20,8 @@ namespace {
 // Struct_141095c70_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141095c70_bucketNode {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ref;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141095c70_bucketNode) == 0x18, "Struct_141095c70_bucketNode layout");
 }
@@ -34,19 +34,19 @@ extern "C" void HavokThread_dtor(void* p);  // 1410a0ea0
 extern "C" bool sub_141095c70(Struct_141095c70_self* self /* src: GUESS (medium) */, Struct_141095c70* key /* src: GUESS (medium) */, volatile long** slot /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high)
     BSCRC32_CRC_8Bytes(&hash, key->unk00);
-    char* bucketTable = (char*)self->unkC20;  // src: GUESS (medium)
+    char* bucketTable = (char*)self->bucketTable;  // src: GUESS (medium)
     if (bucketTable) {
         unsigned long long bucketMask = (unsigned)(self->unk0C - 1);  // src: GUESS (medium)
         unsigned long long bucketIndex = (unsigned long long)hash & bucketMask;  // src: GUESS (medium)
         Struct_141095c70_bucketNode* bucketNode = &((Struct_141095c70_bucketNode*)bucketTable)[bucketIndex];  // src: GUESS (medium)
-        if (bucketNode->unk10 != 0) {
+        if (bucketNode->next != 0) {
             // Walk the chain until the node with a matching key; stop at the chain end.
             while (bucketNode->unk00 != key->unk00) {
-                bucketNode = (Struct_141095c70_bucketNode*)bucketNode->unk10;
+                bucketNode = (Struct_141095c70_bucketNode*)bucketNode->next;
                 if ((char*)bucketNode == (char*)self->unk18)
                     return false;
             }
-            volatile long* newRef = (volatile long*)bucketNode->unk08;  // src: GUESS (medium)
+            volatile long* newRef = (volatile long*)bucketNode->ref;  // src: GUESS (medium)
             volatile long* oldRef = *slot;  // src: GUESS (medium)
             if (newRef != oldRef) {
                 if (newRef)

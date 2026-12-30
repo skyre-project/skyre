@@ -881,7 +881,7 @@ namespace {
 struct Struct_1406db560_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406db560_node) == 0x18, "Struct_1406db560_node layout");
 }
@@ -1355,14 +1355,14 @@ unsigned long long BGSRefAlias::Find() {
     Struct_1406db560_node* table = (Struct_1406db560_node*)g_BGSRefAlias_ptr_2;  // 24-byte nodes
     if (table) {
         Struct_1406db560_node* node = &table[hash & ((unsigned int)g_BGSRefAlias_int_2 - 1)];
-        if (node->unk10) {
+        if (node->next) {
             bool found = false;
             do {
                 if (node->unk00 == (unsigned long long)key) {
                     result = node->unk08;
                     found = true;
                 } else {
-                    node = (Struct_1406db560_node*)node->unk10;
+                    node = (Struct_1406db560_node*)node->next;
                 }
             } while (!found && (void*)node != (void*)g_BGSRefAlias_pScatterEntry_2);
         }

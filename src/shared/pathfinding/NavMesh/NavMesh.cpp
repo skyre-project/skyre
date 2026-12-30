@@ -105,8 +105,8 @@ namespace {
 // Struct_1404bc2b0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404bc2b0_it {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long refVal;                    // 08  src: GUESS (low)
+    long long slotVal;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bc2b0_it) == 0x18, "Struct_1404bc2b0_it layout");
 }
@@ -162,7 +162,7 @@ namespace {
 // Struct_1404b9640_doorEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9640_doorEntry {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short triIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404b9640_doorEntry) == 0x10, "Struct_1404b9640_doorEntry layout");
@@ -172,7 +172,7 @@ namespace {
 // Struct_1404bc2b0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404bc2b0_src {
     unsigned char _pad_0[0x130];
-    void* unk130;                       // 130
+    void* cell;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc2b0_src) == 0x138, "Struct_1404bc2b0_src layout");
 }
@@ -181,7 +181,7 @@ namespace {
 // Struct_1404be350_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404be350_subObj {
     unsigned char _pad_0[0x18];
-    unsigned short unk18;               // 18
+    unsigned short minIndex;               // 18  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_1404be350_subObj) == 0x20, "Struct_1404be350_subObj layout");
@@ -193,7 +193,7 @@ struct Struct_1404bc2b0_obstacleMap {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;                 // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bc2b0_obstacleMap) == 0x30, "Struct_1404bc2b0_obstacleMap layout");
 }
@@ -495,7 +495,7 @@ namespace {
 // Struct_1404b9810_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404b9810_entry {
     void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    unsigned short boundId;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1404b9810_entry) == 0x10, "Struct_1404b9810_entry layout");
@@ -575,7 +575,7 @@ struct Struct_1404bb6a0_rec {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned char _pad_20[0x2];
-    unsigned short unk22;               // 22
+    unsigned short subCount;               // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1404bb6a0_rec) == 0x28, "Struct_1404bb6a0_rec layout");
@@ -855,7 +855,7 @@ struct Struct_1404bc4b0_self {
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     void* unk38;                        // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;                 // 48
+    unsigned int count;                 // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1404bc4b0_self) == 0x50, "Struct_1404bc4b0_self layout");
@@ -932,7 +932,7 @@ char* NavMesh::RemoveDoorPortal(unsigned short key /* src: GUESS (medium) */) {
             unsigned short triIdx = 0xFFFF;  // src: GUESS (medium)
             Struct_1404b9640_doorEntry* doorEntry = (Struct_1404b9640_doorEntry*)((char*)this->doorPortals.data + ((unsigned long long)idx << 4));  // src: GUESS (medium)
             if (doorEntry && doorEntry->unk00) {
-                triIdx = doorEntry->unk08;
+                triIdx = doorEntry->triIndex;
                 unsigned handleBuf[4];  // src: GUESS (low)
                 unsigned* handle = PathingDoor_QDoor((char*)doorEntry->unk00, handleBuf);  // src: GUESS (medium)
                 char* resolved = 0;  // src: GUESS (medium)
@@ -1005,12 +1005,12 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
     SKD_FN(1404bc2b0);
     Struct_1404bc2b0_src* src = (Struct_1404bc2b0_src*)*srcPtr;  // src: GUESS (high)
     BSPathingCell* newCell = this->parentCell;  // src: GUESS (medium)
-    Struct_1404bc2b0_oldCell* oldCell = (Struct_1404bc2b0_oldCell*)src->unk130;  // src: GUESS (medium)
+    Struct_1404bc2b0_oldCell* oldCell = (Struct_1404bc2b0_oldCell*)src->cell;  // src: GUESS (medium)
     __int64 ret = 0;  // src: GUESS (low)
     if ((char*)newCell != (char*)oldCell) {
         if (newCell)
             _InterlockedIncrement((volatile long*)&newCell->_refCount);
-        src->unk130 = newCell;
+        src->cell = newCell;
         if (oldCell && _InterlockedExchangeAdd((volatile long*)&oldCell->unk08, -1) == 1)
             ((PolymorphicObject*)oldCell)->DeletingDtor(1);
     }
@@ -1024,7 +1024,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
 
     // Rebuild the obstacle entry list: walk 0x18-byte entries, skipping empty slots.
     Struct_1404bc2b0_obstacleMap* obstacleMap = (Struct_1404bc2b0_obstacleMap*)this->triangleToObstacleMap;  // src: GUESS (medium)
-    char* entries = (char*)obstacleMap->unk28;  // src: GUESS (medium)
+    char* entries = (char*)obstacleMap->entries;  // src: GUESS (medium)
     char* entriesEnd;  // src: GUESS (medium)
     Struct_1404bc2b0_it* it;  // src: GUESS (medium)
     unsigned __int64 entriesLimit;  // src: GUESS (medium)
@@ -1044,7 +1044,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
         do {
             if ((unsigned __int64)it >= entriesLimit)
                 break;
-            __int64 slotVal = it->unk10;  // src: GUESS (low)
+            __int64 slotVal = it->slotVal;  // src: GUESS (low)
             if (slotVal)
                 found = 1;
             ret = (__int64)((Struct_1404bc2b0_it_2*)it)->unk18;
@@ -1059,9 +1059,9 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
         char outVal;  // src: GUESS (low)
         if (it) {
             keyId = *(__int16*)it;
-            __int64 refVal = it->unk08;  // src: GUESS (low)
+            __int64 refVal = it->refVal;  // src: GUESS (low)
             if (refVal) {
-                heldRef = (Struct_1404bc2b0_heldRef*)(*(char**)&it->unk08);
+                heldRef = (Struct_1404bc2b0_heldRef*)(*(char**)&it->refVal);
                 _InterlockedIncrement((volatile long*)&((Struct_1404bc2b0_unk08*)refVal)->unk08[0]);
                 keyVal = refVal;
             }
@@ -1074,7 +1074,7 @@ __int64 NavMesh::CopyFrom(char** srcPtr /* src: GUESS (high) */) {
         }
         do
             ++it;
-        while ((unsigned __int64)it < entriesLimit && !it->unk10);
+        while ((unsigned __int64)it < entriesLimit && !it->slotVal);
     }
     return ret;  // src: GUESS (low)
 }
@@ -1188,7 +1188,7 @@ bool NavMesh::CollapseEdge(unsigned short vA /* src: GUESS (low) */, unsigned sh
                         typedef char* (*Fn16fc10)(char*);
                         Struct_1404be350_subObj* subObj = (Struct_1404be350_subObj*)((Fn16fc10)BaseExtraList_GetExtraByType_0x57)((char*)&obj->unk70);  // src: GUESS (low)
                         if (subObj) {
-                            subObj->unk18 = minIdxCopy;
+                            subObj->minIndex = minIdxCopy;
                         }
                     }
                 }
@@ -1657,7 +1657,7 @@ void NavMesh::DeleteDoorPortalFromArray(unsigned slotIndex /* src: GUESS (medium
     if (slotIndex < this->doorPortals.size) {
         Struct_1404b9810_entry* entry = (Struct_1404b9810_entry*)((char*)this->doorPortals.data + entryOffset);  // src: GUESS (medium)
         if (entry && entry->unk00) {
-            boundId = entry->unk08;
+            boundId = entry->boundId;
             char* smartTarget = 0;  // src: GUESS (medium) out of GetSmartPointer
             char* outBuf[2];  // src: GUESS (low) scratch passed to sub_1404e1d00
             unsigned* resolved = ((unsigned int* (*)(void* self, void* out))PathingDoor_QDoor)(entry->unk00, outBuf);  // src: GUESS (low)
@@ -1755,7 +1755,7 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
             Struct_1404bb6a0_rec* recBase /* src: GUESS (low) */ = rec;
             unsigned short j /* src: GUESS (low) */ = 0;
             unsigned short savedJ /* src: GUESS (low) */ = 0;
-            unsigned short subCount /* src: GUESS (medium) */ = rec->unk22;
+            unsigned short subCount /* src: GUESS (medium) */ = rec->subCount;
             if (subCount) {
                 do {
                     unsigned int* arr /* src: GUESS (medium) */ = (unsigned int*)rec->unk18;  // src: GUESS (confidence: low) (read off the code: arr -> unsigned int*)
@@ -1791,7 +1791,7 @@ unsigned long long NavMesh::FixPortalsFromTriangleRemoval(void* owner__p, unsign
                         }
                     }
                     savedJ = ++j;
-                    subCount = rec->unk22;
+                    subCount = rec->subCount;
                 } while (j < subCount);
                 count = container[0];
                 idx = savedIdx;
@@ -2184,7 +2184,7 @@ void NavMesh::ExtractTriangleSubset(void* tri_list__p, Struct_1404b9ca0** target
 long long NavMesh::ScaleVerticesAndBuildGrid(float* ctx /* src: GUESS (low) */) {
     SKD_FN(1404bc4b0);
     Struct_1404bc4b0_self* self /* src: GUESS (medium) */ = (Struct_1404bc4b0_self*)this;  // src: GUESS (confidence: low) (read off the code: ctx -> float*)
-    unsigned int count = self->unk48;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     if (count) {
         float* entry = (float*)self->unk38;  // src: GUESS (medium)
         float* end = &entry[3 * count];  // src: GUESS (medium)

@@ -22,7 +22,7 @@ struct Struct_141409a10_src {
     char* unk10;  // 10
     unsigned char _pad_18[0x8];
     char* unk20;                        // 20
-    unsigned long long unk28;           // 28
+    unsigned long long length;           // 28  src: GUESS (low)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141409a10_src) == 0x38, "Struct_141409a10_src layout");
@@ -57,7 +57,7 @@ extern "C" void* sub_141409a10(void* a1, Struct_141409a10_src* src) {
     buffer->unk18 = 0;
     buffer->unk20 = 0;
     buffer->unk08 = buffer->unk00;
-    unsigned long long len = src->unk28;
+    unsigned long long len = src->length;
     char* data = src->unk10;
     if (src->unk20 == data)
         data = (char*)&src->unk30;

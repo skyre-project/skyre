@@ -437,7 +437,7 @@ extern "C" void GetWeaponDamageForDisplay(InventoryEntryData*, void*, void*);  /
 namespace {
 // Struct_140720f80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140720f80_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (medium)
     void* unk08;                        // 08
     long long unk10;                    // 10
     unsigned char _pad_18[0x8];
@@ -493,7 +493,7 @@ static_assert(sizeof(Struct_1407217e0_oldRef) == 0x10, "Struct_1407217e0_oldRef 
 namespace {
 // Struct_1407217e0_refSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407217e0_refSlot {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407217e0_refSlot) == 0x8, "Struct_1407217e0_refSlot layout");
 }
@@ -595,7 +595,7 @@ namespace {
 // Struct_140727550_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140727550_owner {
     unsigned char _pad_0[0x270];
-    void* unk270;                       // 270
+    void* ownerObj;                       // 270  src: GUESS (low)
     void* unk278;                       // 278
 };
 static_assert(sizeof(Struct_140727550_owner) == 0x280, "Struct_140727550_owner layout");
@@ -638,9 +638,9 @@ namespace {
 // Struct_1407276d0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407276d0_rec {
     int unk00;                          // 00
-    int unk04;                          // 04
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    int recordKind;                          // 04  src: GUESS (low)
+    void* refA;                        // 08  src: GUESS (low)
+    void* refB;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
@@ -858,7 +858,7 @@ namespace {
 // Struct_14072fee0_entryNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072fee0_entryNode {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072fee0_entryNode) == 0x10, "Struct_14072fee0_entryNode layout");
 }
@@ -1037,7 +1037,7 @@ namespace {
 // Struct_140732460_otherData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140732460_otherData {
     unsigned char _pad_0[0x20];
-    Struct_140732460_controller* unk20;  // 20
+    Struct_140732460_controller* controller;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140732460_otherData) == 0x28, "Struct_140732460_otherData layout");
 }
@@ -1453,7 +1453,7 @@ void AIProcess::AddQueuedItem(Actor* ctx /* src: GUESS (low) */, bool flag /* sr
             found = node->unk40 == flag && node->unk08 == ((void*)key) &&
                     (long long)id->extraList == node->unk10 && (long long)id->equipSlot == node->unk20;
             link = (char**)node;
-            node = (Struct_140720f80_node*)node->unk00;
+            node = (Struct_140720f80_node*)node->next;
             if (!node) {
                 if (found) break;
                 goto make;
@@ -1497,24 +1497,24 @@ bool AIProcess::GetAnimationGraphManager(void* refSlot__p) {
     SKD_FN(1407217e0);
     Struct_1407217e0_refSlot* refSlot /* src: GUESS (high) */ = (Struct_1407217e0_refSlot*)refSlot__p;
     MiddleHighProcessData* holder = this->middleHigh;  // src: GUESS (medium)
-    void* oldRef = refSlot->unk00;  // src: GUESS (medium)
+    void* oldRef = refSlot->ref;  // src: GUESS (medium)
     BSAnimationGraphManager* newRef;  // src: GUESS (medium)
     if (holder) {
         newRef = holder->animationGraphManager;
         if (newRef == oldRef)
-            return refSlot->unk00 != 0;
+            return refSlot->ref != 0;
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);  // addref new
-        refSlot->unk00 = newRef;
+        refSlot->ref = newRef;
     } else {
         if (!oldRef)
-            return refSlot->unk00 != 0;
-        refSlot->unk00 = 0;
+            return refSlot->ref != 0;
+        refSlot->ref = 0;
     }
     // release old ref; vtbl slot 0 is the destroy call
     if (oldRef && _InterlockedExchangeAdd((volatile long*)((Struct_1407217e0_oldRef*)oldRef)->unk08, -1) == 1)
         ((PolymorphicObject*)oldRef)->DeletingDtor(1);
-    return refSlot->unk00 != 0;
+    return refSlot->ref != 0;
 }
 
 // sub_140721850  name: AIProcess::SetAnimationGraphManager  // src: LE_MAP (?SetAnimationGraphManager@AIProcess@@QAE_NABV?$BSTSmartPointer@VBSAnimationGraphManager@@UBSTSmartPointerIntrusiveRefCount@@@@@Z, matched within its source file (tools: small pool), confidence: medium: score 18.0, gap 11.7)
@@ -1699,7 +1699,7 @@ void* AIProcess::TryReserveProjectileClones() {
     Struct_140727550_owner* owner = (Struct_140727550_owner*)this->middleHigh;  // src: GUESS (medium)
     if (!owner) return owner;
     if (owner->unk278) return owner;
-    QueuedFile* ownerObj = (QueuedFile*)(owner->unk270);  // src: GUESS (low)
+    QueuedFile* ownerObj = (QueuedFile*)(owner->ownerObj);  // src: GUESS (low)
     if (!ownerObj) return owner;
     owner = (Struct_140727550_owner*)(unsigned long long)(unsigned char)QueuedFile_GetAllChildrenFinished(ownerObj);  // src: GUESS (low)
     if (!(unsigned char)(unsigned long long)owner) return owner;
@@ -1749,29 +1749,29 @@ void AIProcess::DeferHideDismemberedLimb(int recordKind /* src: GUESS (low) */, 
         Struct_1407276d0_rec* rec = (Struct_1407276d0_rec*)rawMem;  // src: GUESS (medium)
         // record layout: +0 zero, +4 kind, +8 refA, +0x10 refB, +0x18 next, +0x20 flag
         if (rawMem) {
-            rec->unk08 = 0;
-            rec->unk10 = 0;
+            rec->refA = 0;
+            rec->refB = 0;
         } else {
             rec = 0;
         }
         rec->unk00 = 0;
-        rec->unk04 = recordKind;
+        rec->recordKind = recordKind;
         rec->unk20 = flag;
-        NiRefObject* oldA = (NiRefObject*)rec->unk08;  // src: GUESS (medium)
+        NiRefObject* oldA = (NiRefObject*)rec->refA;  // src: GUESS (medium)
         if (((char*)oldA) != (char*)refA) {
             // take a ref on the new pointer, then drop the old one (vtable slot 1 frees at zero)
             if (refA)
                 _InterlockedIncrement((volatile long*)&refA->unk08);
-            rec->unk08 = refA;
+            rec->refA = refA;
             if (oldA && _InterlockedExchangeAdd((volatile long*)&oldA->_refCount, -1) == 1)
                 oldA->DeleteThis();
         }
-        NiRefObject* oldB = (NiRefObject*)rec->unk10;  // src: GUESS (medium)
+        NiRefObject* oldB = (NiRefObject*)rec->refB;  // src: GUESS (medium)
         if (((char*)oldB) != (char*)refB) {
             // same ref swap as refA
             if (refB)
                 _InterlockedIncrement((volatile long*)&refB->unk08);
-            rec->unk10 = refB;
+            rec->refB = refB;
             if (oldB) {
                 if (_InterlockedExchangeAdd((volatile long*)&oldB->_refCount, -1) == 1)
                     oldB->DeleteThis();
@@ -2210,7 +2210,7 @@ int AIProcess::ProcessAlarm_MiddleHigh(Actor* actor /* src: GUESS (high) */) {
                         reacted = actor->IsHostileToActorWithThreshold(target, 0xFF) != 0;
                     }
                 }
-                entryNode = (Struct_14072fee0_entryNode*)entryNode->unk08;
+                entryNode = (Struct_14072fee0_entryNode*)entryNode->next;
                 if (ref) target = found;
             } while (entryNode);
             if (reacted) return AIProcess_EnterCombat(this, actor, target, 0);
@@ -2302,9 +2302,9 @@ void AIProcess::ProcessDialogue_MiddleHigh(Actor* actor /* src: GUESS (medium) *
                     if (otherData) {
                         Struct_140732460_controller* controller;  // src: GUESS (low)
                         if (targetRef.p == (long long)actor)
-                            controller = otherData->unk20;
+                            controller = otherData->controller;
                         else
-                            controller = targetData->unk20;
+                            controller = targetData->controller;
                         if (!controller || controller->unk24 == 0x1C) {
                             if (scene && scene->isPaused && !Actor_IsPathing(targetRef.p) &&
                                 ((float (*)(long long, TESObjectREFR*, int, int))TESObjectREFR_GetDistanceSqFromReference)(targetRef.p, actor, 0, 0) < range * range)

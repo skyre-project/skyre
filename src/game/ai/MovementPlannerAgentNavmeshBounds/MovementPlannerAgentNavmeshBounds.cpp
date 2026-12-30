@@ -143,7 +143,7 @@ namespace {
 struct Struct_14122d770_self {
     unsigned char _pad_0[0x48];
     unsigned char unk48[0x2A0];         // 48  src: SHAPE (embedded object: address only)
-    unsigned int unk2E8;                // 2E8
+    unsigned int count;                // 2E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122d770_self) == 0x2EC, "Struct_14122d770_self layout");
 }
@@ -153,7 +153,7 @@ namespace {
 struct Struct_14122d980_movementData {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x2B0];         // 08  src: SHAPE (embedded object: address only)
-    int unk2B8;                         // 2B8
+    int subState;                         // 2B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122d980_movementData) == 0x2BC, "Struct_14122d980_movementData layout");
 }
@@ -186,7 +186,7 @@ namespace {
 struct Struct_14122d770_scrap {
     unsigned char _pad_0[0x8];
     Struct_14122d770_dst* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int capacity;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
@@ -425,8 +425,8 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
     unsigned result = ((unsigned char (*)(char *))(*(const IMovementState_vtbl**)owner)->DoGetCollisionFilter)((char*)owner);
     if ((unsigned char)result) {
         Struct_14122d770_scrap* scrap = (Struct_14122d770_scrap*)output->unk40;  // src: GUESS (medium) scrap array object
-        unsigned needed = scrap->unk18 + self->unk2E8;  // src: GUESS (medium) required slots
-        unsigned capacity = scrap->unk10;  // src: GUESS (medium) current capacity
+        unsigned needed = scrap->unk18 + self->count;  // src: GUESS (medium) required slots
+        unsigned capacity = scrap->capacity;  // src: GUESS (medium) current capacity
         bool grown = true;  // src: GUESS (medium) reservation succeeded
         if (capacity < needed) {
             ScrapFunctor functor = { vtbl_1417efb40, (char*)scrap };  // src: GUESS (low)
@@ -435,7 +435,7 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
             grown = (unsigned char)result != 0;
         }
         if (grown) {
-            unsigned long long count = self->unk2E8;  // src: GUESS (medium) entry count
+            unsigned long long count = self->count;  // src: GUESS (medium) entry count
             if (count) {
                 char* begin = (char*)&self->unk48;  // src: GUESS (medium) inline or heap data start
                 Struct_14122d770_cur* cur = (Struct_14122d770_cur*)&self->unk48;  // src: GUESS (medium) iterator over source entries
@@ -447,7 +447,7 @@ char MovementPlannerAgentNavmeshBounds::UpdateSmallDelta(Opaque_14122d770_arg2* 
                 for (; (char*)cur != end; ++cur) {
                     ScrapFunctor functor = { vtbl_1417efb40, (char*)scrap };  // src: GUESS (low)
                     // BSTArrayBase::ReserveSlot (sub_140ce0a20)
-                    result = BSTArrayBase_AddUninitialized(&scrap->unk18, &functor, scrap->unk10, 0xa8);  // src: GUESS (low)
+                    result = BSTArrayBase_AddUninitialized(&scrap->unk18, &functor, scrap->capacity, 0xa8);  // src: GUESS (low)
                     functor.vt = vtbl_1417e1408;
                     if (result != 0xffffffffu) {
                         Struct_14122d770_dst* dst = &scrap->unk08[result];  // src: GUESS (medium) destination slot
@@ -521,7 +521,7 @@ void MovementPlannerAgentNavmeshBounds::PathManagerUpdate(float* dt /* src: GUES
         MovementPlannerAgentNavmeshBounds_RequestObstacleSet(((char*)this) - 0x20, &pos, dispLen);
     } else if (state == 0) {
         Struct_14122d980_movementData* movementData = (Struct_14122d980_movementData*)*(char**)&this->registerInterface;  // src: GUESS (low) movement data block
-        int subState = movementData->unk2B8;  // src: GUESS (low) sub-state
+        int subState = movementData->subState;  // src: GUESS (low) sub-state
         if (subState == 0) {
             Struct_14122d980_srcArray* srcArray = (Struct_14122d980_srcArray*)&movementData->unk08;  // src: GUESS (low) source small array
             int bufFlag = *(int*)&this->lock[0];  // src: GUESS (low) heap-buffer flag

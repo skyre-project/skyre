@@ -65,7 +65,7 @@ namespace {
 // Struct_140af8d30_st: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140af8d30_st {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int startStateId;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140af8d30_st) == 0x6C, "Struct_140af8d30_st layout");
 }
@@ -144,7 +144,7 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
     int sm = self_->nextStartStateIndexOverride;
     if (sm >= 0) {
         Struct_140af8d30_st* st = (Struct_140af8d30_st*)((char**)self_->states.data)[sm];
-        startStateId = st->unk68;
+        startStateId = st->startStateId;
         self_->nextStartStateIndexOverride = -1;
     } else {
         unsigned char mode = self_->startStateMode;
@@ -185,7 +185,7 @@ extern "C" int sub_140af8d30(char* node /* src: GUESS (low) */, hkbContext* ctx 
             } else {
                 st = (Struct_140af8d30_st*)*(char**)self_->states.data;
             }
-            startStateId = st->unk68;
+            startStateId = st->startStateId;
             hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             int r8 = (idsBytes + 0xF) & 0xFFFFFFF0;
             if (idsBytes > t->stack.slabSize || lifoBase + r8 != (char*)t->stack.cur || (char*)t->stack.firstNonLifoEnd == lifoBase)

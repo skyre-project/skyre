@@ -10,7 +10,7 @@ namespace {
 // Struct_140cc4c40_v14: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc4c40_v14 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -21,7 +21,7 @@ namespace {
 // Struct_140cc4c40_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cc4c40_v20 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int stampOut;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -43,7 +43,7 @@ namespace {
 // Struct_140cc4c40_v19: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc4c40_v19 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -91,7 +91,7 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtPenetration;
         timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (unsigned long long)&unk08->unk10;
     }
     rec.v23[0] = ((__m128*)transform)[0];
@@ -113,12 +113,12 @@ extern "C" unsigned int sub_140cc4c40(long long shapeA /* src: GUESS (medium) */
         result = 1;
     }
     monitorStream = (Struct_140cc4c40_v19*)TlsGetValue(hkMonitorStream_m_instance);
-    timerCommand = (Struct_140cc4c40_v20*)monitorStream->unk08;
+    timerCommand = (Struct_140cc4c40_v20*)monitorStream->timerCommand;
     if ((unsigned long long)timerCommand < monitorStream->unk18) {
         timerCommand->unk00 = str_Et;
         stampOut = __rdtsc();
-        timerCommand->unk08 = stampOut;
-        monitorStream->unk08 = (unsigned long long)&timerCommand->unk10;
+        timerCommand->stampOut = stampOut;
+        monitorStream->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     return result;
 }

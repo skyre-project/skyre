@@ -48,8 +48,8 @@ static_assert(sizeof(Struct_140d00080_a1) == 0x24B0, "Struct_140d00080_a1 layout
 namespace {
 // Struct_140d00080_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d00080_v10 {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* pbuff;                        // 00  src: GUESS (low)
+    unsigned int size;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140d00080_v10) == 0x10, "Struct_140d00080_v10 layout");
@@ -97,19 +97,19 @@ extern "C" long long sub_140d00080(Struct_140d00080_a1* self, long long ppathToV
         int length = GASString_GetLength(&textHandle);
         Struct_140d00080_v10* unk24A8 = (Struct_140d00080_v10*)self->unk24A8;
         unsigned paddedSize = 2 * (unsigned)length + 0x1001;
-        unsigned unk08 = unk24A8->unk08;
+        unsigned unk08 = unk24A8->size;
         unsigned clampedSize = paddedSize & 0xFFFFF000;
         if (unk08 < clampedSize || (unk08 > clampedSize && unk08 - clampedSize > 0x1000)) {
             GMemoryHeap* mm = GMemory_pGlobalHeap;
             void* r;
-            if (unk24A8->unk00)
-                r = ((void* (*)(void*, void*, unsigned))mm->vtbl->Realloc)(mm, unk24A8->unk00, clampedSize);
+            if (unk24A8->pbuff)
+                r = ((void* (*)(void*, void*, unsigned))mm->vtbl->Realloc)(mm, unk24A8->pbuff, clampedSize);
             else
                 r = mm->vtbl->Alloc_A(mm, clampedSize, 0);
-            unk24A8->unk00 = r;
-            unk24A8->unk08 = clampedSize;
+            unk24A8->pbuff = r;
+            unk24A8->size = clampedSize;
         }
-        pbuff = (long long)unk24A8->unk00;
+        pbuff = (long long)unk24A8->pbuff;
         GUTF8Util_DecodeString((void*)pbuff, *(void**)textHandle, 0xFFFFFFFFFFFFFFFFull);
         Struct_140d00080_v16* decodedNode = (Struct_140d00080_v16*)textHandle;
         if (--decodedNode->unk10 == 0)

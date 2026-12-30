@@ -412,7 +412,7 @@ namespace {
 // Struct_140761050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140761050_self {
     unsigned char _pad_0[0x8C8];
-    void* unk8C8;  // 8C8
+    void* extraRef;  // 8C8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140761050_self) == 0x8D0, "Struct_140761050_self layout");
 }
@@ -435,7 +435,7 @@ namespace {
 // Struct_140745200_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140745200_cur {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140745200_cur) == 0x10, "Struct_140745200_cur layout");
 }
@@ -518,7 +518,7 @@ static_assert(sizeof(Struct_1407553e0_entries) == 0x28, "Struct_1407553e0_entrie
 namespace {
 // Struct_14075bc40_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14075bc40_newEntry {
-    void* unk00;                        // 00
+    void* perk;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
 };
@@ -1222,7 +1222,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             NiAVObject* obj = ((TESObjectREFR*)item)->Get3D2();
             if (obj) {
                 if (((PlayerCharacter*)this)->IsConflictingObject(obj)) {
-                    cur = (Struct_140745200_cur*)cur->unk08;
+                    cur = (Struct_140745200_cur*)cur->next;
                     if (cur) {
                         continue;
                     }
@@ -1241,7 +1241,7 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
             bool found = true;
             while (scan->unk00 != item) {
                 prev = (long long*)scan;
-                scan = (Struct_140745200_cur*)scan->unk08;
+                scan = (Struct_140745200_cur*)scan->next;
                 if (!scan) {
                     found = false;
                     break;
@@ -1260,8 +1260,8 @@ void PlayerCharacter::Update(float deltaTime /* src: GUESS (medium) */) {
                     BSSimpleList_Clear_7f6b0((long long*)headNext, nullptr, nullptr);
                     toFree = headNext;
                 } else {
-                    ((Struct_140745200_prev*)prev)->unk08 = scan->unk08;
-                    scan->unk08 = 0;
+                    ((Struct_140745200_prev*)prev)->unk08 = scan->next;
+                    scan->next = 0;
                     BSSimpleList_Clear_7f6b0((long long*)scan, nullptr, nullptr);
                     toFree = (Struct_1407420f0*)scan;
                 }
@@ -2954,7 +2954,7 @@ void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (nam
         Struct_14075bc40_newEntry* refEntries = (Struct_14075bc40_newEntry*)&this->standingStonePerks;  // src: GUESS (medium) (array slot at +0x4F0)
         unsigned entryCount = (*(clib::BSTArray<uint32_t>*)(&this->standingStonePerks.capacity)).capacity;  // src: GUESS (medium) (capacity of +0x4F0 array)
         if (entryCount) {
-            Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->unk00;  // src: GUESS (medium) (scan cursor over refcounted entries)
+            Struct_140750450_cur* entry = (Struct_140750450_cur*)refEntries->perk;  // src: GUESS (medium) (scan cursor over refcounted entries)
             char* entryEnd = (char*)entry + 0x10 * (unsigned long long)entryCount;  // src: GUESS (high) (end of scan)
             while ((char*)entry != entryEnd) {
                 if (*(void**)entry == (void*)perk) {
@@ -2969,8 +2969,8 @@ void PlayerCharacter::ApplyTemporaryPerk(BGSPerk* perk /* src: GUESS (high) (nam
         allocator.p = refEntries;
         unsigned newIndex = BSTArrayBase_AddUninitialized((unsigned*)((void**)refEntries + 2), (IAllocatorFunctor*)&allocator, refEntries->unk08, 0x10);  // src: GUESS (medium) (index of appended slot)
         if (newIndex != 0xFFFFFFFFu) {
-            Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->unk00)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
-            newEntry->unk00 = perk;
+            Struct_14075bc40_newEntry* newEntry = &((Struct_14075bc40_newEntry*)refEntries->perk)[(unsigned long long)newIndex];  // src: GUESS (medium) (freshly appended entry)
+            newEntry->perk = perk;
             newEntry->unk08 = 1;  // initial refcount
         }
         unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (low) (index of perk in standing-stone list)
@@ -3111,7 +3111,7 @@ char PlayerCharacter::PopulateGraphNodesToTarget(Opaque_1402fd4f0_nodes__p* arNo
     allocDesc[1] = nodes;
     BSTArrayBase_SetAllocSize(&nodes->size, (void***)allocDesc, nodes->capacity, 2, 8);
     char baseResult = TESObjectREFR_PopulateGraphNodesToTarget((char*)self, (char*)nodes);  // src: GUESS (high) return value of base PopulateGraphNodesToTarget
-    volatile long* extraRef = (volatile long*)self->unk8C8;  // src: GUESS (medium) refcounted object held at +0x8C8
+    volatile long* extraRef = (volatile long*)self->extraRef;  // src: GUESS (medium) refcounted object held at +0x8C8
     if (!extraRef)
         return baseResult;  // src: GUESS (low)
     NiRefObject* savedRef = (NiRefObject*)extraRef;  // src: GUESS (medium) kept alive across the array append

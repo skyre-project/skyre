@@ -27,7 +27,7 @@ namespace {
 // Struct_14019dfa0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019dfa0_prevNode {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14019dfa0_prevNode) == 0x18, "Struct_14019dfa0_prevNode layout");
 }
@@ -71,7 +71,7 @@ extern "C" bool sub_14019dfa0(clib::BSTScatterTable* self, int* key /* src: GUES
         long long* nextNode = (long long*)*nextLink;  // src: GUESS (medium) following node
         removed = true;
         if (nextNode == (long long*)self->sentinel) {
-            if (prevNode != 0) prevNode->unk10 = self->sentinel;
+            if (prevNode != 0) prevNode->sentinel = self->sentinel;
             Ref* released = (Ref*)node->unk08;  // src: GUESS (medium) stored reference
             *nextLink = 0;
             Release(released);

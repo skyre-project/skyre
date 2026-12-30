@@ -37,8 +37,8 @@ namespace {
 // Struct_140514e60_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140514e60_self {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* table;                        // 40  src: GUESS (low)
+    int capacity;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -60,8 +60,8 @@ extern "C" void sub_140514e60(Struct_140514e60_self* self, Struct_140514060* nod
     state = 2;
     if (BGSBtrDB_DBTraits_IsReleasable(node, &node->unk28) &&
         _InterlockedCompareExchange((volatile long*)&node->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-        int cap = self->unk48;  // src: GUESS (medium) (probe budget)
-        char** tbl = (char**)self->unk40;  // src: GUESS (medium) (open-addressing slot array)
+        int cap = self->capacity;  // src: GUESS (medium) (probe budget)
+        char** tbl = (char**)self->table;  // src: GUESS (medium) (open-addressing slot array)
         int mask = cap - 1;  // src: GUESS (high) (power-of-two mask)
         unsigned idx = (unsigned)mask & node->unk00;  // src: GUESS (medium) (probe start index from node hash)
         state = 3;

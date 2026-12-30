@@ -26,7 +26,7 @@ namespace {
 // Struct_140d56450_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d56450_r {
     unsigned char _pad_0[0xF0];
-    long long unkF0;  // F0
+    long long characterHandle;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_r) == 0xF8, "Struct_140d56450_r layout");
 }
@@ -102,7 +102,7 @@ namespace {
 struct Struct_140d56450_v4 {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0xB8];          // 18  src: SHAPE (embedded object: address only)
-    long long unkD0;                    // D0
+    long long characterHandle;                    // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v4) == 0xD8, "Struct_140d56450_v4 layout");
 }
@@ -124,7 +124,7 @@ struct Struct_140d56450_v7 {
     unsigned char _pad_14[0xC];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x40];
-    unsigned long long unk68;  // 68
+    unsigned long long pimageResource;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d56450_v7) == 0x70, "Struct_140d56450_v7 layout");
 }
@@ -241,7 +241,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
     if (bitmapObject &&
         (bitmapObject->unk10 = (bitmapObject->unk10 + 1) & 0x8FFFFFFF,
          (*(unsigned int(__fastcall**)(char*))(bitmapObject->unk20 + 0x10))((char*)&bitmapObject->unk20) == 0x1A)) {
-        int64_t pimageResource = bitmapObject->unk68;
+        int64_t pimageResource = bitmapObject->pimageResource;
         if (pimageResource) {
             Val* depthArgument = (Val*)GASFnCall_Arg(object, 1);
             double depthNumber = GASValue_ToNumber(depthArgument, (char*)(Struct_140d56450_v22*)object->Env);
@@ -263,7 +263,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
             desc1.f48 = g_MapMenu_GetVisibleRect_float;
 
             if (childDepth > 0x7EFFFFFDu) {
-                Struct_140d56450_v25* characterHandle = (Struct_140d56450_v25*)parent->unkD0;
+                Struct_140d56450_v25* characterHandle = (Struct_140d56450_v25*)parent->characterHandle;
                 if (!characterHandle) {
                     characterHandle = (Struct_140d56450_v25*)GFxASCharacter_CreateCharacterHandle((long long*)parent);
                     childDepth = desc1.f54;
@@ -339,12 +339,12 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
             void* gHeap = GMemory_pGlobalHeap;
             ((GMemoryHeap*)gHeap)->vtbl->Free((GMemoryHeap*)gHeap, (void*)(*(uint64_t*)&desc1.f00));
         } else {
-            Struct_140d56450_v9* characterHandle = (Struct_140d56450_v9*)parent->unkD0;
+            Struct_140d56450_v9* characterHandle = (Struct_140d56450_v9*)parent->characterHandle;
             if (!characterHandle) {
                 characterHandle = (Struct_140d56450_v9*)GFxASCharacter_CreateCharacterHandle((long long*)parent);
                 if (!characterHandle) {
                     Struct_140d56450_r* r = (Struct_140d56450_r*)(*(int64_t(__fastcall**)(char*))(*(uint64_t*)parent + 0xD8))((char*)parent);
-                    characterHandle = (Struct_140d56450_v9*)r->unkF0;
+                    characterHandle = (Struct_140d56450_v9*)r->characterHandle;
                 }
             }
             GFxLogBase_GFxCharacter_LogScriptWarning(
@@ -353,7 +353,7 @@ extern "C" void sub_140d56450(GASFnCall* object /* src: GUESS (low) */) {
                 (const char*)characterHandle->unk10);
         }
     } else {
-        Struct_140d56450_v26* characterHandle = (Struct_140d56450_v26*)parent->unkD0;
+        Struct_140d56450_v26* characterHandle = (Struct_140d56450_v26*)parent->characterHandle;
         if (!characterHandle)
             characterHandle = (Struct_140d56450_v26*)GFxASCharacter_CreateCharacterHandle((long long*)parent);
         GFxLogBase_GFxCharacter_LogScriptWarning(

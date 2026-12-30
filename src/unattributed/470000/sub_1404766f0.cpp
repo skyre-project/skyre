@@ -12,8 +12,8 @@ namespace {
 // Struct_1404766f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404766f0_entry {
     unsigned long long unk00;           // 00
-    long long unk08;                    // 08
-    Struct_1404766f0_entry* unk10;      // 10
+    long long valueObj;                    // 08  src: GUESS (low)
+    Struct_1404766f0_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404766f0_entry) == 0x18, "Struct_1404766f0_entry layout");
 }
@@ -37,11 +37,11 @@ extern "C" long long sub_1404766f0(void) {
             do {
                 if (entry->unk00 == (unsigned long long)vfuncResult)
                     goto found;
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((char*)entry != (char*)self->unk18);
             return vfuncResult;  // src: GUESS (low)
         found: {
-            long long valueObj = entry->unk08;  // src: GUESS (medium) object whose vtable is called
+            long long valueObj = entry->valueObj;  // src: GUESS (medium) object whose vtable is called
             if (valueObj) {
                 vfuncResult = (*(long long (**)(long long))(*(long long*)valueObj + 8))(valueObj);
                 if (vfuncResult)

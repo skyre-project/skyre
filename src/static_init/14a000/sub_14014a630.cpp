@@ -23,7 +23,7 @@ namespace {
 // Struct_14014a630_lVar9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014a630_lVar9 {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int formReference;                          // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014a630_lVar9) == 0xC, "Struct_14014a630_lVar9 layout");
 }
@@ -96,11 +96,11 @@ extern "C" void sub_14014a630(EffectSetting* self) {
             do {
                 copy = (int)uVar8;
                 Struct_14014a630_lVar9* dstEntry = (Struct_14014a630_lVar9*)&((Struct_14014a630_effectSounds_data_el*)self->effectSounds.data)[uVar8];
-                int local = dstEntry->unk08;
+                int local = dstEntry->formReference;
                 if (local != 0) {
                     TESForm_AddCompileIndex(&local, TESForm_GetFile((char*)self, -1));
                     long long formReference = (long long)BGSAudio_GetSoundDescriptor_59a10(local);
-                    *(long long*)&dstEntry->unk08 = formReference;
+                    *(long long*)&dstEntry->formReference = formReference;
                     arraySize = *size;
                     if (formReference == 0) {
                         if (arraySize == 1) {

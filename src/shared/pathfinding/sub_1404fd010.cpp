@@ -176,7 +176,7 @@ namespace {
 // Struct_1404fd010_v121: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404fd010_v121 {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float baseZ;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x28];
     float unk44;  // 44
 };
@@ -494,7 +494,7 @@ extern "C" unsigned char sub_1404fd010(Struct_1404fd010_a1* object /* src: GUESS
             }
             pathRecord = (clib::BSPathingGoal*)copy;
             float unk44 = copy->unk44;
-            float baseZ = copy->unk18;
+            float baseZ = copy->baseZ;
             if (resolvedZ < (baseZ - unk44) || resolvedZ > (baseZ + unk44)) {
                 startIndex = savedStartIndex + 1;
                 startCount = startLimit;

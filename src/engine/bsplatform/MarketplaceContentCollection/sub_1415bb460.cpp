@@ -17,9 +17,9 @@ namespace {
 struct Struct_1415bb460_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x3C];
-    void* unk40;  // 40
+    void* sink;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* fwd;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415bb460_entry) == 0x60, "Struct_1415bb460_entry layout");
 }
@@ -38,7 +38,7 @@ extern "C" void sub_1415bb460(unsigned code /* src: GUESS (medium) */, Opaque_14
     for (unsigned i = 0; i < g_TESFileContainer_KillAll_BSTArrayBase; ++i) {  // src: GUESS (high)
         Struct_1415bb460_entry* entry = (Struct_1415bb460_entry*)g_pEntry_3[i];  // src: GUESS (medium)
         if (code == entry->unk00) {
-            Sink* sink = (Sink*)entry->unk40;  // src: GUESS (medium)
+            Sink* sink = (Sink*)entry->sink;  // src: GUESS (medium)
             if (sink) {
                 unsigned detailCopy = detail;  // src: GUESS (low)
                 unsigned* detailRef = &detailCopy;  // src: GUESS (low)
@@ -49,7 +49,7 @@ extern "C" void sub_1415bb460(unsigned code /* src: GUESS (medium) */, Opaque_14
                 Opaque_1415bb460_fn* fn = (Opaque_1415bb460_fn*)(sink->vtbl[0x10 / 8]);  // src: GUESS (medium)
                 ((Fn)fn)(sink, pc, payload, detailRef);
             }
-            Opaque_1415bb460_fwd* fwd = (Opaque_1415bb460_fwd*)entry->unk58;  // src: GUESS (medium)
+            Opaque_1415bb460_fwd* fwd = (Opaque_1415bb460_fwd*)entry->fwd;  // src: GUESS (medium)
             if (fwd) BSPlatform_DispatchEventToHandlers(fwd, code, payload, detail);
         }
     }

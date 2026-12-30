@@ -70,7 +70,7 @@ namespace {
 struct Struct_1404b5b30_node {
     void* unk00;                        // 00
     Struct_1404b5b30_v* unk08;          // 08
-    Struct_1404b5b30_node* unk10;       // 10
+    Struct_1404b5b30_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b5b30_node) == 0x18, "Struct_1404b5b30_node layout");
 }
@@ -135,7 +135,7 @@ BSTempEffectWeaponBlood* BSTempEffectWeaponBlood::GetEffectForWeapon(BSFadeNode*
         ((Struct_1404b5b30_unk00*)(((Struct_1404b5b30_unk20_el*)tbl->unk20)[(hash & (tbl->unk04 - 1))].unk00))->unk10) {
         Struct_1404b5b30_node* node = &((Struct_1404b5b30_node*)tbl->unk20)[(hash & (tbl->unk04 - 1))];  // src: GUESS (medium)
         while (node->unk00 != (void*)self) {
-            node = node->unk10;
+            node = node->next;
             if ((char*)node == (char*)tbl->unk10) goto miss;
         }
         {

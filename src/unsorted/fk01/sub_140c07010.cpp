@@ -25,8 +25,8 @@ namespace {
 // Struct_140c07010_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07010_src {
     unsigned char _pad_0[0x70];
-    void* unk70;                        // 70
-    int unk78;                          // 78
+    void* entries;                        // 70  src: GUESS (low)
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140c07010_src) == 0x80, "Struct_140c07010_src layout");
@@ -49,10 +49,10 @@ extern "C" void* sub_140c07010(Struct_140c07010_a1* ownerA /* src: GUESS (medium
         target = (char*)ownerA;
     }
 
-    int count = src->unk78;
+    int count = src->count;
     int i = 0;
     if (count > 0) {
-        PairEntry* entries = (PairEntry*)src->unk70;
+        PairEntry* entries = (PairEntry*)src->entries;
         for (s64 idx = 0; idx < count; ++i, ++idx) {
             if (entries[idx].other == target) {
                 return entries[i].value;

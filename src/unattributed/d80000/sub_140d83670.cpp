@@ -36,7 +36,7 @@ namespace {
 struct Struct_140d83670_entry {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int hash;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -126,9 +126,9 @@ extern "C" void* sub_140d83670(Struct_140d83670_table* table /* src: GUESS (medi
                 char* entries = (char*)table->unk00;  // src: GUESS (medium)
                 Struct_140d83670_entry* entry = (Struct_140d83670_entry*)(entries + offset);  // src: GUESS (medium)
                 if (entry->unk10 != ~1ULL) {
-                    unsigned int hash = entry->unk18;  // src: GUESS (medium)
+                    unsigned int hash = entry->hash;  // src: GUESS (medium)
                     // Insert takes the key hash folded as h ^ (h >> 8).
-                    BSTScatterTable_Insert_7a0d0((void**)&newTable, ctx, &entry->unk18,
+                    BSTScatterTable_Insert_7a0d0((void**)&newTable, ctx, &entry->hash,
                                                  (unsigned long long)hash ^ ((unsigned long long)hash >> 8));
                     if (entry->unk20 == 0) {
                         void* payload = entry->unk28;  // src: GUESS (medium)

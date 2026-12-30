@@ -53,7 +53,7 @@ namespace {
 // Struct_140e2d540_pFont: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e2d540_pFont {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* pPackData;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2d540_pFont) == 0x28, "Struct_140e2d540_pFont layout");
 }
@@ -66,7 +66,7 @@ struct Struct_140e2d540_pTexGlyph {
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
+    void* pImgRes;                        // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     float unk30;                        // 30
@@ -390,7 +390,7 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                         *(void**)pTexGlyph = vtbl_141a3cca8;
                         pTexGlyph->unk08 = 1;
                         pTexGlyph->unk10 = 0;
-                        pTexGlyph->unk18 = 0;
+                        pTexGlyph->pImgRes = 0;
                         pTexGlyph->unk20 = 0;
                         pTexGlyph->unk28 = 0;
                     } else {
@@ -400,12 +400,12 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                     if (pImgRes)
                         GFxResource_AddRef_077d0((char*)pImgRes);
                     if (pTexGlyph->unk10 == 0) {
-                        void** oldRes = (void**)pTexGlyph->unk18;
+                        void** oldRes = (void**)pTexGlyph->pImgRes;
                         if (oldRes)
                             GFxResource_Release_07fb0(oldRes);
                     }
                     pTexGlyph->unk10 = 0;
-                    pTexGlyph->unk18 = pImgRes;
+                    pTexGlyph->pImgRes = pImgRes;
 
                     ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk20 = left * invW;
                     ((Struct_140e2d540_pTexGlyph_2*)pTexGlyph)->unk24 = top * invH;
@@ -414,16 +414,16 @@ extern "C" void sub_140e2d540(GlyphTextureCache* cache /* src: GUESS (medium) */
                     pTexGlyph->unk30 = ox * invW;
                     pTexGlyph->unk34 = oy * invH;
 
-                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->unk20;
+                    Opaque_140e2d540_pPackData* pPackData = (Opaque_140e2d540_pPackData*)pFont->pPackData;
                     if (pImgRes)
                         GFxResource_AddRef_077d0((char*)pImgRes);
                     if (pTexGlyph->unk10 == 0) {
-                        void** oldRes2 = (void**)pTexGlyph->unk18;
+                        void** oldRes2 = (void**)pTexGlyph->pImgRes;
                         if (oldRes2)
                             GFxResource_Release_07fb0(oldRes2);
                     }
                     pTexGlyph->unk10 = 0;
-                    pTexGlyph->unk18 = pImgRes;
+                    pTexGlyph->pImgRes = pImgRes;
 
                     ArrayData_SetElement(pPackData, gIdx, pTexGlyph);
                     entry.texId = texId;

@@ -22,7 +22,7 @@ struct Struct_1404bc1c0_dst {
     unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
     unsigned char unkC8[0x30];          // C8  src: SHAPE (embedded object: address only)
     unsigned char unkF8[0x38];          // F8  src: SHAPE (embedded object: address only)
-    void* unk130;                       // 130
+    void* shared;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404bc1c0_dst) == 0x138, "Struct_1404bc1c0_dst layout");
 }
@@ -59,7 +59,7 @@ struct Struct_1404bc1c0_srcObj {
     unsigned char unkB0[0x18];          // B0  src: SHAPE (embedded object: address only)
     unsigned char unkC8[0x30];          // C8  src: SHAPE (embedded object: address only)
     unsigned char unkF8[0x38];          // F8  src: SHAPE (embedded object: address only)
-    void* unk130;                       // 130
+    void* shared;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404bc1c0_srcObj) == 0x138, "Struct_1404bc1c0_srcObj layout");
 }
@@ -73,14 +73,14 @@ extern "C" bool BSTArray_AssignFrom(const void* a, void* b);  // 1404bf410
 extern "C" bool BSTArray_NavMeshVertex_Assign(const void* a, void* b);  // 1404bf7c0
 
 extern "C" long long sub_1404bc1c0(Struct_1404bc1c0_dst* dst /* src: GUESS (medium) */, Struct_1404bc1c0_src* src /* src: GUESS (medium) */) {
-    Struct_1404bc1c0_dstShared* dstShared = (Struct_1404bc1c0_dstShared*)dst->unk130;  // src: GUESS (medium)
+    Struct_1404bc1c0_dstShared* dstShared = (Struct_1404bc1c0_dstShared*)dst->shared;  // src: GUESS (medium)
     Struct_1404bc1c0_srcObj* srcObj = src->unk00;  // src: GUESS (medium)
-    void* srcShared = srcObj->unk130;  // src: GUESS (medium)
+    void* srcShared = srcObj->shared;  // src: GUESS (medium)
     if (dstShared != srcShared) {
         // retain the new shared object before releasing the old one
         if (dstShared)
             _InterlockedIncrement((volatile long*)&dstShared->unk08);
-        srcObj->unk130 = dstShared;
+        srcObj->shared = dstShared;
         // drop the old shared object's refcount; destroy it when the last reference goes
         if (srcShared && _InterlockedExchangeAdd((volatile long*)((Struct_1404bc1c0_srcShared*)srcShared)->unk08, -1) == 1)
             ((PolymorphicObject*)srcShared)->DeletingDtor(1);

@@ -16,7 +16,7 @@ namespace {
 // Struct_1414c5310_homeTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5310_homeTail {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5310_homeTail) == 0x18, "Struct_1414c5310_homeTail layout");
 }
@@ -51,8 +51,8 @@ namespace {
 struct Struct_1414c5310_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    Struct_1414c5310_node* unk10;       // 10
+    void* ref;                        // 08  src: GUESS (medium)
+    Struct_1414c5310_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c5310_node) == 0x18, "Struct_1414c5310_node layout");
 }
@@ -93,11 +93,11 @@ extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (med
         do {
             if (node->unk00 == *key) {
                 volatile long* newRef = *value;  // src: GUESS (medium)
-                volatile long* oldRef = (volatile long*)node->unk08;  // src: GUESS (medium)
+                volatile long* oldRef = (volatile long*)node->ref;  // src: GUESS (medium)
                 if (*value != oldRef) {
                     if (newRef)
                         _InterlockedIncrement(newRef);
-                    *(volatile long**)&node->unk08 = newRef;
+                    *(volatile long**)&node->ref = newRef;
                     if (oldRef && !_InterlockedDecrement(oldRef)) {
                         BSScript_Stack_Dtor((BSScript__Stack*)oldRef);
                         operator_delete_sized((char*)oldRef, 0xa0);
@@ -105,7 +105,7 @@ extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (med
                 }
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->sentinel);
         freeCount = self->free;
         freeSlot = 0;
@@ -132,11 +132,11 @@ extern "C" char sub_1414c5310(clib::BSTScatterTableBody* self /* src: GUESS (med
             *(char**)&freeSlot->unk10 = nextNode;
             bucket->unk10 = freeSlot;
         } else {
-            for (walk = (Struct_1414c5310_walk*)homeTail->unk10; (char*)walk != (char*)bucket; walk = (Struct_1414c5310_walk*)walk->unk10)
+            for (walk = (Struct_1414c5310_walk*)homeTail->freeSlot; (char*)walk != (char*)bucket; walk = (Struct_1414c5310_walk*)walk->unk10)
                 homeTail = (Struct_1414c5310_homeTail*)walk;
             *(__m128i*)freeSlot = *(__m128i*)bucket;
             freeSlot->unk10 = bucket->unk10;
-            homeTail->unk10 = (char*)freeSlot;
+            homeTail->freeSlot = (char*)freeSlot;
             char* head = (char*)self->sentinel;  // src: GUESS (medium)
             bucket->unk00 = *key;
             *(volatile long**)&bucket->unk08 = *value;

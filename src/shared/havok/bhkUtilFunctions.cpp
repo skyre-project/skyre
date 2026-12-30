@@ -82,21 +82,21 @@ namespace {
 // Struct_1410527f0_bodyA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_bodyA {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bodyA;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410527f0_bodyB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_bodyB {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bodyB;  // 10  src: GUESS (medium)
 };
 }
 namespace {
 // Struct_1410527f0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410527f0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1410527f0_rtti* unk08;  // 08
+    Struct_1410527f0_rtti* next;  // 08  src: GUESS (medium)
 };
 }
 // Opaque_1410527f0_v45: an object the code only passes on; src: SHAPE (class not known)
@@ -383,7 +383,7 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
                                 match = true;
                                 break;
                             }
-                            rtti = rtti->unk08;
+                            rtti = rtti->next;
                         }
 
                         bhkConstraint* constraint = (bhkConstraint*)(match ? (char*)child : nullptr);  // src: GUESS (medium) constraint of matching RTTI
@@ -453,8 +453,8 @@ unsigned int bhkUtilFunctions::ReplaceConstraints(NiAVObject* self, int kind /* 
 
                         if (bodyA && bodyB) {
                             StiffSpringCinfo cinfo;
-                            cinfo.bodyA = bodyA->unk10;
-                            cinfo.bodyB = bodyB->unk10;
+                            cinfo.bodyA = bodyA->bodyA;
+                            cinfo.bodyB = bodyB->bodyB;
                             if (cinfo.data) {
                                 _mm_storeu_ps((float*)(cinfo.data + 0x30), pivotA);
                                 if (cinfo.data) {

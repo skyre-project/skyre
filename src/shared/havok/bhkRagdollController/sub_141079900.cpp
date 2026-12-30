@@ -19,7 +19,7 @@ struct Struct_141079900_table {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141079900_table) == 0x18, "Struct_141079900_table layout");
 }
@@ -46,7 +46,7 @@ extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (me
             while (node->key != key->unk00) {
                 prev = node;
                 node = node->next;
-                if (node == (Node*)table->unk10)
+                if (node == (Node*)table->sentinel)
                     return found;  // src: GUESS (low)
             }
             volatile long** outSlot = *outPtr;  // src: GUESS (medium)
@@ -61,7 +61,7 @@ extern "C" __int64 sub_141079900(Struct_141079900_table* table /* src: GUESS (me
             }
             found = 1;
             Node* nextNode = node->next;  // src: GUESS (medium)
-            Node* sentinel = (Node*)table->unk10;  // src: GUESS (medium)
+            Node* sentinel = (Node*)table->sentinel;  // src: GUESS (medium)
             if (nextNode == sentinel) {
                 if (prev)
                     prev->next = sentinel;

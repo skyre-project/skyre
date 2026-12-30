@@ -25,7 +25,7 @@ namespace {
 // Struct_140d114d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d114d0_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* frame;                        // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
@@ -42,7 +42,7 @@ extern "C" GASObject__Watchpoint* sub_140d114d0(GASObject__Watchpoint* self, Str
     if (unk00)
         unk00->unk10 = (unk00->unk10 + 1) & 0x8FFFFFFF;
     self->Callback_LocalFrame = 0;
-    char* localFrame = (char*)object->unk08;
+    char* localFrame = (char*)object->frame;
     if (localFrame)
         GASFunctionRefBase_SetLocalFrame((char*)self, localFrame, object->unk10 & 1);
     GASValue_ctor_0b700((char*)((Struct_140d114d0_a1*)self)->unk18, (char*)&object->unk18);

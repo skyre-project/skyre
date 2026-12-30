@@ -66,7 +66,7 @@ namespace {
 // Struct_140aea1b0_sub: the part of an object this function uses; src: SHAPE (a view, used as hkaDefaultAnimationControl by the code it comes from or goes to, field names from there)
 struct Struct_140aea1b0_sub {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float endTimeOut;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x24];
     char* unk38;  // 38
     unsigned char _pad_40[0x1C];
@@ -92,7 +92,7 @@ namespace {
 // Struct_140ae7820_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ae7820_v8 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int time;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ae7820_v8) == 0x14, "Struct_140ae7820_v8 layout");
 }
@@ -133,11 +133,11 @@ namespace {
 struct Struct_140ae9f10_entry {
     float unk00;  // 00
     unsigned char _pad_4[0x4];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
     unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    unsigned char isOff;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140ae9f10_entry) == 0x20, "Struct_140ae9f10_entry layout");
@@ -258,7 +258,7 @@ char* hkbClipGenerator::ctor(hkbClipGenerator* clipGenerator) {
             hkReferencedObject_RemoveReference((RefObj*)animationControl);
         *(long long*)&this->animationControl = (long long)defaultAnimationControl;
         *(long long*)&this->binding = *(long long*)&clipGenerator->animationControl->binding;
-        *(unsigned int*)&this->localTime = defaultAnimationControl->unk10;
+        *(unsigned int*)&this->localTime = defaultAnimationControl->time;
     }
     long long triggerArray = (long long)clipGenerator->triggers;
     if (triggerArray)
@@ -414,7 +414,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
     do {
         char* arr = (char*)this->triggers->triggers.data;
         Struct_140ae9f10_entry* entry = (Struct_140ae9f10_entry*)(arr + byteOff);
-        int64_t idx = entry->unk08;
+        int64_t idx = entry->index;
 
         bool skip;
         if (filter) {
@@ -429,7 +429,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
         }
 
         if (!skip) {
-            uint8_t isOff = entry->unk19;
+            uint8_t isOff = entry->isOff;
             float t;
             if (isOff) {
                 t = entry->unk00;
@@ -449,7 +449,7 @@ void hkbClipGenerator::processCyclicTriggersNoLoop(float startTime /* src: GUESS
                     char* ctx = hkbBehaviorGraph_getNodeClone_ce660(((Struct_140ae9f10_a6_b*)contextPair[0])->unk58, (char*)this);
                     Struct_140ae9f10_map* map = (Struct_140ae9f10_map*)queue->map;
                     void* payload = entry->unk10;
-                    int64_t id = entry->unk08;
+                    int64_t id = entry->index;
 
                     QueueElem elem;
                     elem.payload = payload;
@@ -512,7 +512,7 @@ void hkbClipGenerator::computeBeginAndEndLocalTime(float value /* src: GUESS (lo
         if (unk38 && unk38->unk18) {
             ((hkaAnimationControl*)sub)->getFutureTime(value, endTimeOut, flagsOut);
         } else {
-            *endTimeOut = sub->unk10;
+            *endTimeOut = sub->endTimeOut;
             *flagsOut = 0;
         }
 

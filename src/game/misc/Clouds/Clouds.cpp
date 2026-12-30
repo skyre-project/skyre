@@ -166,7 +166,7 @@ namespace {
 // Struct_14040c220_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040c220_node {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* prop;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040c220_node) == 0x130, "Struct_14040c220_node layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_14040c220_strEntry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14040c220_strEntry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* suffix;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040c220_strEntry) == 0x10, "Struct_14040c220_strEntry layout");
 }
@@ -197,7 +197,7 @@ struct Struct_14040c220_lastWeather {
     unsigned char _pad_0[0x660];
     unsigned int unk660;  // 660
     unsigned char _pad_664[0x16C];
-    int unk7D0;  // 7D0
+    int lastLayerCount;  // 7D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14040c220_lastWeather) == 0x7D4, "Struct_14040c220_lastWeather layout");
 }
@@ -223,7 +223,7 @@ struct Struct_14040bfd0_root {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x4];
-    unsigned short unk124;  // 124
+    unsigned short numChildren;  // 124  src: GUESS (low)
     unsigned char _pad_126[0x2];
 };
 static_assert(sizeof(Struct_14040bfd0_root) == 0x128, "Struct_14040bfd0_root layout");
@@ -481,7 +481,7 @@ void Clouds::Init(NiNode* parentNode /* src: GUESS (medium) */) {
         parentNode->AttachChild(this->root, true);
 
         int count = 0;  // src: GUESS (high) attached layer count, clamped to 32 below
-        uint16_t numChildren = root->unk124;  // src: GUESS (medium) child count of root
+        uint16_t numChildren = root->numChildren;  // src: GUESS (medium) child count of root
         if (numChildren != 0) {
             s64 added = 0;  // src: GUESS (medium) layers added so far
             ptrdiff_t i = 0;  // src: GUESS (high) loop index over root children
@@ -548,7 +548,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
             float step = frameTime * 0.1f;
             for (int i = 0; i < (int)count; ++i) {
                 Struct_14040c220_node* node = (Struct_14040c220_node*)((char**)(&this->clouds[0]))[(int64_t)i];
-                char* prop = node->unk128;
+                char* prop = node->prop;
                 if (prop) {
                     Opaque_14040c220_rtti* rtti = (Opaque_14040c220_rtti*)((NiProperty*)prop)->GetRTTI();
                     if (rtti == (void*)BSSkyShaderProperty_ms_RTTI) {
@@ -586,7 +586,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                     float minVal2 = -maxVal;
                     uint8_t lastLayerValueA = 0x33;
                     uint8_t lastLayerValueB = 0x33;
-                    int lastLayerCount = lastWeather->unk7D0;
+                    int lastLayerCount = lastWeather->lastLayerCount;
                     float weightedValueA = pct * val1;
                     float weightedValueB = pct * val2;
                     if (lastLayerCount > 0) {
@@ -622,10 +622,10 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
                 do {
                     if ((weather->cloudLayerDisabledBits & mask) == 0) {
                         ScopedBSStr path;
-                        if (strEntry && (unsigned int)BSFixedString_length((char* const*)&strEntry->unk08)) {
+                        if (strEntry && (unsigned int)BSFixedString_length((char* const*)&strEntry->suffix)) {
                             const char* prefix = ((const char* (*)(char*))(*(const TESTexture_vtbl**)((char*)strEntry))->GetDefaultPath)((char*)strEntry);
                             BSString_Set_0d710(&path, prefix, 0);
-                            const char* suffix = strEntry->unk08;
+                            const char* suffix = strEntry->suffix;
                             if (suffix) {
                                 size_t sfxLen = strlen(suffix);
                                 uint32_t curLen = (path.len == 0xFFFF) ? (uint32_t)strlen(path.data) : path.len;
@@ -688,7 +688,7 @@ void Clouds::Update(Sky* sky /* src: GUESS (high) */, float frameTime /* src: GU
         volatile signed __int32** slotPtr = (volatile signed __int32**)&this->transTexture[0];
         do {
             Struct_14040c220_node* node = (Struct_14040c220_node*)((Struct_14040c220_slotPtr*)slotPtr)[-1].unk00;
-            Struct_14040c220_prop* prop = (Struct_14040c220_prop*)node->unk128;
+            Struct_14040c220_prop* prop = (Struct_14040c220_prop*)node->prop;
             if (lastWeather) {
                 uint32_t currentDisabled = weather->cloudLayerDisabledBits & mask;  // src: GUESS (low)
                 uint32_t lastDisabled = lastWeather->unk660 & mask;

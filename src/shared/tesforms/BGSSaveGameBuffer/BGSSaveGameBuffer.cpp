@@ -84,7 +84,7 @@ struct Struct_14061dda0_entry {
     unsigned char _pad_0[0x10];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x20];
-    float unk34;  // 34
+    float entryValue;  // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061dda0_entry) == 0x38, "Struct_14061dda0_entry layout");
 }
@@ -367,7 +367,7 @@ void BGSSaveGameBuffer::WriteEntryTable() {
         // Skip entries whose flag 0x40 is set
         if (((unsigned char)(entry->unk10 >> 6) & 1) == 0) {
             this->WriteTag3((unsigned long long)entry);
-            float entryValue = entry->unk34;  // src: GUESS (low) per-entry float payload
+            float entryValue = entry->entryValue;  // src: GUESS (low) per-entry float payload
             this->SaveDataEndian(&entryValue, 4);
             ++count;
         }

@@ -48,7 +48,7 @@ namespace {
 struct Struct_140383150_table {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140383150_table) == 0x18, "Struct_140383150_table layout");
@@ -78,7 +78,7 @@ struct StrGuard {
 }
 
 extern "C" __int64 sub_140383150(Struct_140383150_table* table /* src: GUESS (medium) */) {
-    unsigned int count = table->unk10;  // src: GUESS (medium)
+    unsigned int count = table->count;  // src: GUESS (medium)
     if (!count)
         return 1;
     Struct_140383150_first* first = (Struct_140383150_first*)table->unk00;  // src: GUESS (medium)

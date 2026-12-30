@@ -5,7 +5,7 @@
 namespace {
 // Struct_141611a80_v1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611a80_v1 {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -21,14 +21,14 @@ extern "C" Struct_1415cfa00* sub_141611a80(char* a1) {
     Struct_141611a80_v1* unk00 = (Struct_141611a80_v1*)(a1 + 0x68);
     char* cursor = (char*)unk00;  // src: GUESS (confidence: low)
     if (!(unk00->unk18 < 0x10))
-        cursor = unk00->unk00;
+        cursor = unk00->next;
     Struct_1415cfa00* result = (Struct_1415cfa00*)FindMarketplaceCategory(cursor);
     if (result) {
         unk00->unk30 = 0;
         bool cf = unk00->unk18 < 0x10;
         unk00->unk10 = 0;
         if (!cf)
-            unk00 = (Struct_141611a80_v1*)unk00->unk00;
+            unk00 = (Struct_141611a80_v1*)unk00->next;
         *(char*)unk00 = 0;
         a1[0xA1] = 0;
     }

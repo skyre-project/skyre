@@ -27,7 +27,7 @@ namespace {
 // Struct_140c84390_v31: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84390_v31 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int stamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -38,7 +38,7 @@ namespace {
 // Struct_140c84390_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c84390_v9 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int stamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -49,7 +49,7 @@ namespace {
 // Struct_140c84390_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c84390_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long startRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -60,7 +60,7 @@ namespace {
 // Struct_140c84390_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c84390_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -85,12 +85,12 @@ __forceinline __m128 xform(__m128 x, __m128 m0, __m128 m1, __m128 m2, __m128 m3)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src: GUESS (medium) */, __m128** bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c84390_Value* Value = (Struct_140c84390_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84390_v9* startRec = (Struct_140c84390_v9*)Value->unk08;
+    Struct_140c84390_v9* startRec = (Struct_140c84390_v9*)Value->startRec;
     if ((unsigned long long)startRec < Value->unk18) {
         startRec->unk00 = str_TtCapsCaps;
         unsigned long long stamp = __rdtsc();
-        startRec->unk08 = stamp;
-        Value->unk08 = (unsigned long long)&startRec->unk10;
+        startRec->stamp = stamp;
+        Value->startRec = (unsigned long long)&startRec->unk10;
     }
 
     // splitlocal_fix: retail stack record rsp+0x70..0xa0 {contactA +0x0, contactB +0x10} as ONE object (were separate locals)
@@ -152,12 +152,12 @@ extern "C" void* sub_140c84390(hkpCapsuleCapsuleAgent* a1, __m128** bodyA /* src
     }
 
     Struct_140c84390_result* result = (Struct_140c84390_result*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c84390_v31* endRec = (Struct_140c84390_v31*)result->unk08;
+    Struct_140c84390_v31* endRec = (Struct_140c84390_v31*)result->endRec;
     if ((unsigned long long)endRec < result->unk18) {
         endRec->unk00 = str_Et;
         unsigned long long stamp = __rdtsc();
-        endRec->unk08 = stamp;
-        result->unk08 = (unsigned long long)&endRec->unk10;
+        endRec->stamp = stamp;
+        result->endRec = (unsigned long long)&endRec->unk10;
     }
     return result;
 }

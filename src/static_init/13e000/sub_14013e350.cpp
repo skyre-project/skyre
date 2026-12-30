@@ -5,7 +5,7 @@ namespace {
 // Struct_14013e350_vt: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14013e350_vt {
     unsigned char _pad_0[0x4];
-    int unk04;                          // 04
+    int off;                          // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14013e350_vt) == 0x8, "Struct_14013e350_vt layout");
 }
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_14013e350_vt) == 0x8, "Struct_14013e350_vt layout");
 namespace {
 // Struct_14013e350_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14013e350_a1 {
-    char* unk00;                        // 00
+    char* stream;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -24,12 +24,12 @@ typedef char (*sub_10000000000000136_fn)(void* stream, bool noskip);
 #define sub_10000000000000136 ((sub_10000000000000136_fn)*(void**)DAT_1417c8658)
 
 extern "C" char* sub_14013e350(Struct_14013e350_a1* self /* src: GUESS (medium) */, char* stream /* src: GUESS (medium) */) {
-    self->unk00 = stream;
+    self->stream = stream;
     Struct_14013e350_vt* vt = (Struct_14013e350_vt*)*(char**)stream;
-    int off = vt->unk04;
+    int off = vt->off;
     char* tie = *(char**)(stream + off + 0x48);
     if (tie)
         (*(void (**)(void*))(*(char**)tie + 8))(tie);
-    self->unk08 = sub_10000000000000136((void*)self->unk00, true);
+    self->unk08 = sub_10000000000000136((void*)self->stream, true);
     return (char*)self;
 }

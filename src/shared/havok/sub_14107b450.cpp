@@ -15,7 +15,7 @@ namespace {
 // Struct_14107b450_typeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107b450_typeInfo {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14107b450_typeInfo) == 0x10, "Struct_14107b450_typeInfo layout");
 }
@@ -79,7 +79,7 @@ extern "C" void sub_14107b450(char* ctx /* src: GUESS (low) */, bhkRigidBody* ri
                 char matched;  // src: GUESS (low)
                 if (typeInfo) {
                     while ((char*)typeInfo != g_strbhkConstraint) {
-                        typeInfo = (Struct_14107b450_typeInfo*)typeInfo->unk08;
+                        typeInfo = (Struct_14107b450_typeInfo*)typeInfo->next;
                         if (!typeInfo)
                             goto L22;
                     }

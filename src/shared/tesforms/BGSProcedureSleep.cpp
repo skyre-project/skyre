@@ -73,7 +73,7 @@ struct Opaque_1404865c0_fetched;
 namespace {
 // Struct_140486200_deref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140486200_deref {
-    void* unk00;  // 00
+    void* actor;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140486200_deref) == 0x8, "Struct_140486200_deref layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140486200_ctxPair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140486200_ctxPair {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resolver;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -210,14 +210,14 @@ bool BGSProcedureSleep::ValidateExecState(BGSProcedureSitSleepExecState* arState
 void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB */) {
     SKD_FN(140486200);
     Struct_140486200_ctxPair* ctxPair = (Struct_140486200_ctxPair*)arContext[1];  // src: GUESS (low)
-    Opaque_140486200_resolver* resolver = (Opaque_140486200_resolver*)ctxPair->unk08;  // src: GUESS (low)
+    Opaque_140486200_resolver* resolver = (Opaque_140486200_resolver*)ctxPair->resolver;  // src: GUESS (low)
     if (!resolver) {
         this->InitExecState();
-        resolver = (Opaque_140486200_resolver*)ctxPair->unk08;
+        resolver = (Opaque_140486200_resolver*)ctxPair->resolver;
     }
 
     Struct_140486200_deref* deref = (Struct_140486200_deref*)*arContext;
-    Actor* actor = (Actor*)(deref->unk00);  // src: GUESS (medium)
+    Actor* actor = (Actor*)(deref->actor);  // src: GUESS (medium)
     AIProcess* process = (AIProcess*)(*(char**)&actor->currentProcess);  // src: GUESS (medium)
     if (!resolver) {
         return;
@@ -231,7 +231,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
     ctx[1] = (*arContext)[1];
 
     unsigned int handle;
-    (*(void (**)(char*, unsigned int*, char**))(*(uintptr_t*)ctxPair->unk08 + 0x20))((char*)ctxPair->unk08, &handle, ctx);
+    (*(void (**)(char*, unsigned int*, char**))(*(uintptr_t*)ctxPair->resolver + 0x20))((char*)ctxPair->resolver, &handle, ctx);
 
     RefGuard ref;
     for (unsigned int i = handle;; handle = i) {
@@ -251,7 +251,7 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
             ref.clear();
         }
 
-        unsigned char hasNext = ((IAITarget*)ctxPair->unk08)->GetHasFurtherTargets();  // src: GUESS (low)
+        unsigned char hasNext = ((IAITarget*)ctxPair->resolver)->GetHasFurtherTargets();  // src: GUESS (low)
         TESObjectREFR* refr = (TESObjectREFR*)(ref.p);  // src: GUESS (medium)
         if (refr && TESObjectREFR_IsFurniture_ffa40((char*)refr) && refr->IsSameBaseObject((long long*)actor, 0)) {
             TESObjectCELL* cell = refr->parentCell;  // src: GUESS (medium)
@@ -294,10 +294,10 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
             return;
         }
 
-        (*(void (**)(char*))(*(uintptr_t*)ctxPair->unk08 + 0x48))((char*)ctxPair->unk08);
+        (*(void (**)(char*))(*(uintptr_t*)ctxPair->resolver + 0x48))((char*)ctxPair->resolver);
         unsigned int nextHandle;
-        i = *(*(unsigned int* (**)(char*, unsigned int*, char**))(*(uintptr_t*)ctxPair->unk08 + 0x20))(
-            (char*)ctxPair->unk08, &nextHandle, ctx);
+        i = *(*(unsigned int* (**)(char*, unsigned int*, char**))(*(uintptr_t*)ctxPair->resolver + 0x20))(
+            (char*)ctxPair->resolver, &nextHandle, ctx);
     }
 }
 
@@ -306,13 +306,13 @@ void BGSProcedureSleep::InitActorAnimPose(char*** arContext /* name src: FO4_PDB
 void BGSProcedureSleep::InitExecState(Struct_1404865c0* arContext /* name src: FO4_PDB */) {
     SKD_FN(1404865c0);
     Struct_140486200_ctxPair* state = (Struct_140486200_ctxPair*)arContext->execState;  // src: GUESS (medium) (inner object pointer taken from ctx[1])
-    if (state->unk08 == 0) {
+    if (state->resolver == 0) {
         Opaque_1404865c0_fetched* fetched = (Opaque_1404865c0_fetched*)BGSProcedureBase_ParameterArray_GetParam((char*)(&this->parameters), 0, (Struct_14044bcd0*)((Struct_1404865c0_unk00*)arContext->unk00)->unk10);  // src: GUESS (medium) (result of fetch call)
         if (fetched) {
             state->unk20 = 1;
-            state->unk08 = (char*)fetched - 0x8;
+            state->resolver = (char*)fetched - 0x8;
         } else {
-            state->unk08 = 0;
+            state->resolver = 0;
             state->unk20 = 1;
         }
     }

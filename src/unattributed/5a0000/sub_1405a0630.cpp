@@ -18,12 +18,12 @@ struct Opaque_1405a0630_ref;
 namespace {
 // Struct_1405a0630_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405a0630_base {
-    void* unk00;  // 00
+    void* nameSrc;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x2C];
     int unk34;                          // 34
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* ref;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405a0630_base) == 0x48, "Struct_1405a0630_base layout");
 }
@@ -33,14 +33,14 @@ extern "C" char sub_14059e320(const char* name, void* ref, int a, int b);
 
 extern "C" int sub_1405a0630(Struct_1405a0630_base* self) {
     Struct_1405a0630_base* base = self;  // src: GUESS (medium) (raw byte base for field offsets)
-    Opaque_1405a0630_ref* ref = (Opaque_1405a0630_ref*)base->unk40;  // src: GUESS (medium) (object at +0x40, ref-counted when set)
+    Opaque_1405a0630_ref* ref = (Opaque_1405a0630_ref*)base->ref;  // src: GUESS (medium) (object at +0x40, ref-counted when set)
     if (ref) {
         // bump the refcount at +8 so the callee holds its own reference
         _InterlockedExchangeAdd((volatile long*)((Struct_1405a0630_ref*)ref)->unk08, 1);
-        ref = (Opaque_1405a0630_ref*)base->unk40;
+        ref = (Opaque_1405a0630_ref*)base->ref;
     }
     const char* name = str_Empty_19;  // src: GUESS (low) (default name string)
-    const char* nameSrc = (const char*)base->unk00;  // src: GUESS (medium) (name pointer at +0)
+    const char* nameSrc = (const char*)base->nameSrc;  // src: GUESS (medium) (name pointer at +0)
     int b = base->unk38;  // src: GUESS (low) (int at +0x38)
     int a = base->unk34;  // src: GUESS (low) (int at +0x34)
     Opaque_1405a0630_ref* refHolder = ref;  // src: GUESS (medium) (local copy whose address is passed)

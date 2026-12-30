@@ -139,7 +139,7 @@ namespace {
 struct Struct_1409161c0_msgData {
     unsigned char _pad_0[0x10];
     Struct_1409161c0_q* unk10;          // 10
-    long long unk18;                    // 18
+    long long formType;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409161c0_msgData) == 0x20, "Struct_1409161c0_msgData layout");
 }
@@ -500,7 +500,7 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
     } else {
         Struct_1409161c0_msgData* msgData = (Struct_1409161c0_msgData*)*(char**)&msg->data;  // src: GUESS (medium)
         if (msgData) {
-            long long formType = msgData->unk18;  // src: GUESS (medium)
+            long long formType = msgData->formType;  // src: GUESS (medium)
             if (formType == g_strVirtualKeyboardCancelled || formType == g_strVirtualKeyboardDone) {
                 Struct_1409161c0_q* unk10 = msgData->unk10;
                 const char* itemName = nullptr;
@@ -510,7 +510,7 @@ __int64 CraftingMenu::ProcessMessage(UIMessage* msg /* src: GUESS (medium) */) {
                     itemName = unk00 ? unk00 : str_Empty_19;
                     isValid = BSScaleformManager_pInstance->IsValidName((char*)itemName) != 0;
                 }
-                bool isCancelled = (msgData->unk18 == g_strVirtualKeyboardCancelled);
+                bool isCancelled = (msgData->formType == g_strVirtualKeyboardCancelled);
                 bool isRenameAccepted = isValid && !isCancelled;
                 Struct_1409161c0_subMenu* subMenu = (Struct_1409161c0_subMenu*)this->subMenu;  // src: GUESS (medium)
                 const char* renameText = nullptr;

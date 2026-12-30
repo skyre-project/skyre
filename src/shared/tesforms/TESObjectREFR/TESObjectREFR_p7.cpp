@@ -243,7 +243,7 @@ struct Struct_1402edbb0_phantom {
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x38];
-    void* unk60;  // 60
+    void* bmem;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402edbb0_phantom) == 0x68, "Struct_1402edbb0_phantom layout");
 }
@@ -439,7 +439,7 @@ void TESObjectREFR::InitHavokForWaterfall() {
                         bodyRef = (bhkSimpleShapePhantom*)bmem;
                         bodyRaw = (bhkRigidBody*)bmem;
                     }
-                    phantom->unk60 = bmem;
+                    phantom->bmem = bmem;
                     core1_tlsAllocTag = oldTag33;
 
                     hkReferencedObject_RemoveReference(bvShape);

@@ -30,15 +30,15 @@ struct Struct_140e2c900_v13 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* ownerStorage;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
     int unk24;                          // 24
-    void* unk28;                        // 28
+    void* pageSizeLimit;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
-    void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* fontRef;                        // 38  src: GUESS (low)
+    void* glyphRef;                        // 40  src: GUESS (low)
     void* unk48;                        // 48
     int unk50;                          // 50
     int unk54;                          // 54
@@ -63,7 +63,7 @@ struct Struct_140e2c900_v13 {
     char unk210;                        // 210
     unsigned char _pad_211[0x7];
     long long unk218;                   // 218
-    char unk220;                        // 220
+    char useFlag;                        // 220  src: GUESS (low)
     unsigned char _pad_221[0x7];
 };
 static_assert(sizeof(Struct_140e2c900_v13) == 0x228, "Struct_140e2c900_v13 layout");
@@ -84,7 +84,7 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
     if (ownerStorage && object) {
         Struct_140e2c900_v13* packerObj = (Struct_140e2c900_v13*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x228, 0);
         if (packerObj) {
-            packerObj->unk10 = ownerStorage;
+            packerObj->ownerStorage = ownerStorage;
             packerObj->unk00 = GRefCountImplCore_vftable;
             packerObj->unk08 = 1;
             packerObj->unk00 = GFxFontGlyphPacker_vftable;
@@ -92,15 +92,15 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
             packerObj->unk1C = 3;
             packerObj->unk20 = 0x400;
             packerObj->unk24 = 0x400;
-            packerObj->unk28 = pageSizeLimit;
+            packerObj->pageSizeLimit = pageSizeLimit;
             RefCountImpl_AddRef(object);
             packerObj->unk30 = object;
             if (fontRef)
                 RefCountImpl_AddRef(fontRef);
-            packerObj->unk38 = fontRef;
+            packerObj->fontRef = fontRef;
             if (glyphRef)
                 RefCountImpl_AddRef(glyphRef);
-            packerObj->unk40 = glyphRef;
+            packerObj->glyphRef = glyphRef;
             packerObj->unk48 = packerFlags;
             GRectPacker_ctor(&packerObj->unk50);
             sub_140e853c0((char*)&packerObj->unk108);
@@ -122,8 +122,8 @@ extern "C" void sub_140e2c900(void* ownerStorage /* src: GUESS (low) */, void* o
             packerObj->unk200 = 0x3f800000;
             *(long long*)((Struct_140e2c900_v13_2*)packerObj)->unk204 = 0x3f800000LL;
             packerObj->unk218 = 0;
-            packerObj->unk220 = useFlag;
-            Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)packerObj->unk10;
+            packerObj->useFlag = useFlag;
+            Struct_140e2c900_v14* unk10 = (Struct_140e2c900_v14*)packerObj->ownerStorage;
             if (unk10)
                 *(__m128i*)&packerObj->unk18 = *(__m128i*)&unk10->unk18;
             packerObj->unk50 = packerObj->unk20;

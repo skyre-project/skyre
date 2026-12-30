@@ -35,7 +35,7 @@ struct Struct_140c621a0_a1 {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int headNode;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140c621a0_a1) == 0x28, "Struct_140c621a0_a1 layout");
@@ -56,9 +56,9 @@ extern "C" long long sub_140c621a0(Struct_140c621a0_a1* self, unsigned long long
             i = ((Struct_140c621a0_d*)((char*)d + nodeOffset))->unk08;
             nodeOffset = 0x10LL * i;
         }
-        result = self->unk20;
+        result = self->headNode;
         ((Struct_140c621a0_d_el*)d)[i].unk08 = result;
-        *(int*)&self->unk20 = (int)headNode;
+        *(int*)&self->headNode = (int)headNode;
     }
     return result;
 }

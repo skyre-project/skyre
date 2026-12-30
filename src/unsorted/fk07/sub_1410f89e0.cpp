@@ -9,7 +9,7 @@ namespace {
 struct Struct_1410f89e0_self {
     unsigned char _pad_0[0x28];
     void* unk28;                        // 28
-    int unk30;                          // 30
+    int count;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x5C];
     unsigned char unk90[0xC];           // 90  src: SHAPE (embedded object: address only)
     float unk9C;                        // 9C
@@ -47,7 +47,7 @@ extern "C" __m128* sub_1410f89e0(Struct_1410f89e0_self* self) {
             v = _mm_add_ps(v, *reinterpret_cast<const __m128*>((char*)&self->unk100));
             *result = _mm_add_ps(v, *result);
         }
-        int32_t count = self->unk30;
+        int32_t count = self->count;
         if (count != 0) {
             __m128 inv = _mm_div_ss(_mm_load_ss(&kFloat_1_copy10), _mm_cvtepi32_ps(_mm_cvtsi32_si128(count)));
             *result = _mm_mul_ps(_mm_shuffle_ps(inv, inv, 0), *result);

@@ -19,7 +19,7 @@ struct Struct_140537f20_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140537f20_arr) == 0x18, "Struct_140537f20_arr layout");
@@ -47,7 +47,7 @@ extern "C" void sub_140537f20(Struct_140537f20_self* self /* src: GUESS (low) */
         return;
     Struct_140537f20_arr* arr = (Struct_140537f20_arr*)&self->unk48;  // src: GUESS (medium) BSTArray at +0x48
     unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium) index of elem, or -1 if absent
-    unsigned count = arr->unk10;  // src: GUESS (medium)
+    unsigned count = arr->count;  // src: GUESS (medium)
     if (count) {
         unsigned idx = 0;  // src: GUESS (medium)
         do {

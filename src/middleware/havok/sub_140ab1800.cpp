@@ -16,7 +16,7 @@ namespace {
 // Struct_140ab1800_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab1800_v3 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x8];
     Struct_140ab1800_unk18_el* unk18;   // 18
     int unk20;                          // 20
@@ -36,7 +36,7 @@ extern "C" void* sub_140ab1800(Struct_140ab1800_v3* self, int idx /* src: GUESS 
         sum += unk08->unk20;
         if (sum >= 0)
             break;
-        unk08 = (Struct_140ab1800_v3*)unk08->unk08;
+        unk08 = (Struct_140ab1800_v3*)unk08->next;
         if (!unk08)
             return self->unk18;
     }

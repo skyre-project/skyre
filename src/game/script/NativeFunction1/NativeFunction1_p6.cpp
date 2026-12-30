@@ -39,7 +39,7 @@ namespace {
 struct Struct_140a15870_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    float unk08;  // 08
+    float resultValue;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140a15870_entry) == 0x10, "Struct_140a15870_entry layout");
@@ -176,7 +176,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSBaseAlias(int* lookup /* sr
     if (frame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)frame->parent, frame, 0, tableIndex);  // src: GUESS (low)
         if (entry->unk00 == 4)
-            value = entry->unk08;
+            value = entry->resultValue;
         else
             value = 0.0f;
     } else {
@@ -219,7 +219,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_BGSSoundCategory(int* arSelf /
     if (arStackFrame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, idx);  // src: GUESS (medium)
         if (entry->unk00 == 4)
-            value = entry->unk08;
+            value = entry->resultValue;
         else
             value = 0.0f;
     } else {
@@ -289,7 +289,7 @@ unsigned int NativeFunction1::ResolveAndDispatch(void* arSelf /* name src: FO4_P
         } else {
             slotKind = kind;
         }
-        if (slotKind == 4) x6 = rec->unk08;
+        if (slotKind == 4) x6 = rec->resultValue;
     }
     CbFn callback = (CbFn)this->stub;  // src: GUESS (medium)
     bool ok = true;
@@ -331,7 +331,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESImageSpaceModifier(int* arS
     if (arStackFrame->size) {
         Struct_140a15870_entry* var = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, slotIndex);  // src: GUESS (medium)
         if (var->unk00 == 4)
-            resultValue = var->unk08;
+            resultValue = var->resultValue;
         else
             resultValue = 0.0f;
     } else {
@@ -375,7 +375,7 @@ unsigned int NativeFunction1::MarshallAndDispatch_TESObjectCELL_Float(int* arSel
     if (arStackFrame->size) {
         Struct_140a15870_entry* entry = (Struct_140a15870_entry*)BSScript_Stack_GetStackFrameVariable((char*)arStackFrame->parent, arStackFrame, 0, slot);  // src: GUESS (low)
         if (entry->unk00 == 4)
-            value = entry->unk08;
+            value = entry->resultValue;
         else
             value = 0.0f;
     } else {

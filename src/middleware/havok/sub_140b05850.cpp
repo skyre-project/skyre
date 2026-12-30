@@ -21,9 +21,9 @@ struct Struct_140b05850_body {
     unsigned char _pad_0[0x4A];
     char unk4A;  // 4A
     unsigned char _pad_4B[0x1];
-    unsigned int unk4C;  // 4C
+    unsigned int filter;  // 4C  src: GUESS (low)
     unsigned char _pad_50[0x110];
-    char unk160;  // 160
+    char motionType;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x3];
 };
 static_assert(sizeof(Struct_140b05850_body) == 0x164, "Struct_140b05850_body layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_140b05850_chB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b05850_chB {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* driver;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05850_chB) == 0x38, "Struct_140b05850_chB layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_140b05850_data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b05850_data {
     unsigned char _pad_0[0x2C];
-    unsigned char unk2C;  // 2C
+    unsigned char type;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05850_data) == 0x2D, "Struct_140b05850_data layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140b05850_rbB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b05850_rbB {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long rbBInner;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b05850_rbB) == 0x18, "Struct_140b05850_rbB layout");
 }
@@ -163,7 +163,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
         return;
 
     Struct_140b05850_data* data = (Struct_140b05850_data*)modifier->attachmentSetup;
-    uint8_t type = data->unk2C;
+    uint8_t type = data->type;
     if ((uint8_t)(type - 1) <= 1u) {
         if (!hA->rigidBody || !hB->rigidBody)
             return;
@@ -176,7 +176,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
     Struct_140b05850_rbB* rbB = (Struct_140b05850_rbB*)hB->rigidBody;
     modifier->attacheeRB = rbB;
     if (rbB) {
-        __int64 rbBInner = rbB->unk10;
+        __int64 rbBInner = rbB->rbBInner;
         if (!rbBInner) {
             modifier->attacheeRB = nullptr;
             return;
@@ -189,7 +189,7 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
 
         if (((Struct_140b05850_unk90*)modifier->attachmentSetup)->unk2C == 0) {
             Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
-            char motionType = body->unk160;
+            char motionType = body->motionType;
             if (motionType != 4 || body->unk4A != 1) {
                 modifier->oldMotionType = motionType;
                 hkpRigidBody_setMotionType((char*)body, 4, 1, 0);
@@ -201,13 +201,13 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
         Struct_140b05850_body* body = (Struct_140b05850_body*)modifier->attacheeRB;
         Struct_140b05850_chB* chB = hB2->character;
         if (chB) {
-            char* driver = chB->unk30;
+            char* driver = chB->driver;
             if (driver)
                 hkbRagdollDriver_addAttachedRigidBody(driver, (unsigned long long)body);
         }
 
         uint32_t filterInfo = modifier->attacheeLayer;
-        uint32_t oldFilter = body->unk4C;
+        uint32_t oldFilter = body->filter;
         modifier->oldFilterInfo = oldFilter;
         if (filterInfo == 0xFFFFFFFF) {
             HkbHandle* hA2 = (HkbHandle*)modifier->attacherHandle;
@@ -215,11 +215,11 @@ extern "C" void sub_140b05850(Struct_140b05850_a1* modifier /* src: GUESS (mediu
             if (rbA2) {
                 uint32_t aFilter = rbA2->collidable.broadPhaseHandle.collisionFilterInfo;
                 uint32_t grp = (aFilter >> 5) & 0x1F;
-                body->unk4C =
+                body->filter =
                     (oldFilter & 0x1F) | ((grp | ((grp | ((aFilter >> 16) << 6)) << 5)) << 5);
             }
         } else {
-            body->unk4C =
+            body->filter =
                 filterInfo | ((((oldFilter >> 5) & 0x1F) | ((((oldFilter >> 10) & 0x1F) | ((oldFilter >> 16) << 6)) << 5)) << 5);
         }
 

@@ -42,7 +42,7 @@ namespace {
 struct Struct_1414a73c0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long nextLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a73c0_freeSlot) == 0x18, "Struct_1414a73c0_freeSlot layout");
 }
@@ -62,7 +62,7 @@ namespace {
 struct Struct_1414a73c0_probe {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414a73c0_probe) == 0x18, "Struct_1414a73c0_probe layout");
 }
@@ -83,7 +83,7 @@ retry:
         Struct_1414a73c0_probe* probe = (Struct_1414a73c0_probe*)&((Struct_Holder_cap_el*)entries)[(hashCopy & (tbl->capacity - 1))];  // src: GUESS (medium)
         do {
             if (probe->unk00 == *key) return false;
-            probe = (Struct_1414a73c0_probe*)probe->unk10;
+            probe = (Struct_1414a73c0_probe*)probe->next;
         } while ((unsigned long long*)probe != (unsigned long long*)tbl->sentinel);
         int freeCnt = tbl->free;  // src: GUESS (medium)
         Struct_1414a73c0_freeSlot* freeSlot = 0;  // src: GUESS (medium)
@@ -106,13 +106,13 @@ retry:
             unsigned long long nextLink = home->unk10;  // src: GUESS (low)
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *val;
-            freeSlot->unk10 = nextLink;
+            freeSlot->nextLink = nextLink;
             home->unk10 = (unsigned long long)freeSlot;
         } else {
             for (unsigned long long* scan = (unsigned long long*)((Struct_1414a73c0_prev*)prev)->unk10; scan != (unsigned long long*)home; scan = (unsigned long long*)((Struct_1414a73c0_scan*)scan)->unk10) prev = scan;  // src: GUESS (low)
             __m128i tmp = _mm_loadu_si128((const __m128i*)home);  // src: GUESS (low)
             _mm_storeu_si128((__m128i*)freeSlot, tmp);
-            freeSlot->unk10 = home->unk10;
+            freeSlot->nextLink = home->unk10;
             ((Struct_1414a73c0_prev*)prev)->unk10 = (unsigned long long)freeSlot;
             unsigned long long nextLink = (unsigned long long)tbl->sentinel;  // src: GUESS (low)
             BSFixedString_ctor_b1040(home, key);

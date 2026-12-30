@@ -159,10 +159,10 @@ namespace {
 // Struct_140832ed0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140832ed0_result {
     unsigned char _pad_0[0x38];
-    float unk38;                        // 38
+    float baseValue;                        // 38  src: GUESS (low)
     float unk3C;                        // 3C
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* bestEffect;  // 48  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140832ed0_result) == 0x50, "Struct_140832ed0_result layout");
 }
@@ -315,9 +315,9 @@ void* CombatMagicItemData::CreateMagicItem(unsigned int flags /* src: GUESS (low
         baseValue = 0.0f;
     else
         baseValue = (float)(int)(intptr_t)EffectItem_GetDuration(this->bestEffect);
-    result->unk48 = this->bestEffect;
+    result->bestEffect = this->bestEffect;
     float factor = EffectItem_GetMagnitude(this->bestEffect);  // src: GUESS (low)
-    result->unk38 = baseValue;
+    result->baseValue = baseValue;
     result->unk3C = factor * _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(baseValue), _mm_set_ss(kFloat_1_copy10)));
     return result;
 }

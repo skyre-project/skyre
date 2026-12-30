@@ -13,7 +13,7 @@ namespace {
 // Struct_140ec2f70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ec2f70_entry {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec2f70_entry) == 0x10, "Struct_140ec2f70_entry layout");
 }
@@ -89,7 +89,7 @@ extern "C" unsigned int sub_140ec2f70(Stream* stream /* src: GUESS (high) */, St
         BSSystemFileStorage_RefreshFileAttributes((BSSystemFileStorage*)storage.data, &fileSize);
     }
 
-    const char* name = (const char*)entry->unk08;  // src: GUESS (high) entry name string
+    const char* name = (const char*)entry->name;  // src: GUESS (high) entry name string
     u64 minusOne = ~0ull;  // src: GUESS (low) reused as scan index for name length
     unsigned int len;  // src: GUESS (high) name length in bytes
     if (name) {

@@ -78,7 +78,7 @@ namespace {
 // Struct_140bcab40_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bcab40_v9 {
     unsigned char _pad_0[0x14];
-    short unk14;  // 14
+    short off;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bcab40_v9) == 0x16, "Struct_140bcab40_v9 layout");
 }
@@ -172,7 +172,7 @@ extern "C" void sub_140bcab40(BShkbAnimationGraph* self /* src: GUESS (medium) *
             CopyRecordDataPlanes_Thunk(self->generatorOutputs[0], &stackPose);
         } else {
             __m128* src = (__m128*)self->characterInstance.unk88;
-            intptr_t off = poseBuf->unk14;
+            intptr_t off = poseBuf->off;
             _mm_storeu_ps((float*)((char*)poseBuf + off), _mm_loadu_ps((const float*)&src[0]));
             _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk10[0], _mm_loadu_ps((const float*)&src[1]));
             _mm_storeu_ps((float*)&((Struct_140bcab40_v9_b*)((char*)poseBuf + off))->unk20[0], _mm_loadu_ps((const float*)&src[2]));

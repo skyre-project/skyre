@@ -9,14 +9,14 @@ namespace {
 // Struct_1410abb30_dstRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410abb30_dstRec {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
-    int unk1C;                          // 1C
-    void* unk20;                        // 20
-    int unk28;                          // 28
-    int unk2C;                          // 2C
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* arrA;                        // 10  src: GUESS (low)
+    int countA;                          // 18  src: GUESS (low)
+    int capA;                          // 1C  src: GUESS (low)
+    void* arrB;                        // 20  src: GUESS (low)
+    int countB;                          // 28  src: GUESS (low)
+    int capacity;                          // 2C  src: GUESS (low)
+    void* arrC;                        // 30  src: GUESS (low)
+    int countC;                          // 38  src: GUESS (low)
     int unk3C;                          // 3C
     unsigned short unk40;               // 40
     unsigned short unk42;               // 42
@@ -30,13 +30,13 @@ namespace {
 struct Struct_1410abb30_srcRec {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
-    int unk18;                          // 18
+    int countA;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     long long unk20;                    // 20
-    int unk28;                          // 28
+    int countB;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     long long unk30;                    // 30
-    int unk38;                          // 38
+    int countC;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
     unsigned short unk40;               // 40
     unsigned short unk42;               // 42
@@ -60,21 +60,21 @@ extern "C" __int64 sub_1410abb30(__int64 dst /* src: GUESS (medium) */, Struct_1
     hkContainerHeapAllocator__Allocator* allocator = (hkContainerHeapAllocator__Allocator*)hkContainerHeapAllocator_s_alloc;  // src: GUESS (medium)
     int newCapacity;  // src: GUESS (medium)
     _mm_storeu_ps((float*)dstRec, _mm_loadu_ps((const float*)srcRec));
-    int capA = dstRec->unk1C;  // src: GUESS (medium)
-    int countA = srcRec->unk18;  // src: GUESS (medium)
+    int capA = dstRec->capA;  // src: GUESS (medium)
+    int countA = srcRec->countA;  // src: GUESS (medium)
     if ((capA & 0x3FFFFFFF) < countA) {
         if (capA >= 0) {
-            vfree_(allocator, dstRec->unk10, 2u * (unsigned)(capA & 0x3FFFFFFF));
-            countA = srcRec->unk18;
+            vfree_(allocator, dstRec->arrA, 2u * (unsigned)(capA & 0x3FFFFFFF));
+            countA = srcRec->countA;
         }
         newCapacity = 2 * countA;
-        dstRec->unk10 = valloc_(allocator, &newCapacity);
-        dstRec->unk1C = newCapacity / 2;
-        countA = srcRec->unk18;
+        dstRec->arrA = valloc_(allocator, &newCapacity);
+        dstRec->capA = newCapacity / 2;
+        countA = srcRec->countA;
     }
-    unsigned short* arrA = (unsigned short*)dstRec->unk10;  // src: GUESS (medium)
+    unsigned short* arrA = (unsigned short*)dstRec->arrA;  // src: GUESS (medium)
     s64 idxA = 0;  // src: GUESS (medium)
-    dstRec->unk18 = countA;
+    dstRec->countA = countA;
     s64 countA64 = countA;  // src: GUESS (medium)
     if (countA > 0) {
         s64 i = 0;  // src: GUESS (medium)
@@ -85,20 +85,20 @@ extern "C" __int64 sub_1410abb30(__int64 dst /* src: GUESS (medium) */, Struct_1
             ++arrA;
         } while (i < countA);
     }
-    int countB = srcRec->unk28;  // src: GUESS (medium)
-    unsigned capB = (unsigned int)dstRec->unk2C & 0x3FFFFFFF;  // src: GUESS (medium)
+    int countB = srcRec->countB;  // src: GUESS (medium)
+    unsigned capB = (unsigned int)dstRec->capacity & 0x3FFFFFFF;  // src: GUESS (medium)
     if ((int)capB < countB) {
-        if (dstRec->unk2C >= 0) {
-            vfree_(allocator, dstRec->unk20, capB);
-            countB = srcRec->unk28;
+        if (dstRec->capacity >= 0) {
+            vfree_(allocator, dstRec->arrB, capB);
+            countB = srcRec->countB;
         }
         newCapacity = countB;
-        dstRec->unk20 = valloc_(allocator, &newCapacity);
-        dstRec->unk2C = newCapacity;
-        countB = srcRec->unk28;
+        dstRec->arrB = valloc_(allocator, &newCapacity);
+        dstRec->capacity = newCapacity;
+        countB = srcRec->countB;
     }
-    unsigned char* arrB = (unsigned char*)dstRec->unk20;  // src: GUESS (medium)
-    dstRec->unk28 = countB;
+    unsigned char* arrB = (unsigned char*)dstRec->arrB;  // src: GUESS (medium)
+    dstRec->countB = countB;
     s64 countB64 = countB;  // src: GUESS (medium)
     if (countB > 0) {
         unsigned char* cursorB = arrB;  // src: GUESS (medium)
@@ -108,20 +108,20 @@ extern "C" __int64 sub_1410abb30(__int64 dst /* src: GUESS (medium) */, Struct_1
             ++cursorB;
         } while (cursorB - arrB < countB);
     }
-    int countC = srcRec->unk38;  // src: GUESS (medium)
+    int countC = srcRec->countC;  // src: GUESS (medium)
     unsigned capC = (unsigned int)dstRec->unk3C & 0x3FFFFFFF;  // src: GUESS (medium)
     if ((int)capC < countC) {
         if (dstRec->unk3C >= 0) {
-            vfree_(allocator, dstRec->unk30, 2u * capC);
-            countC = srcRec->unk38;
+            vfree_(allocator, dstRec->arrC, 2u * capC);
+            countC = srcRec->countC;
         }
         newCapacity = 2 * countC;
-        dstRec->unk30 = valloc_(allocator, &newCapacity);
+        dstRec->arrC = valloc_(allocator, &newCapacity);
         dstRec->unk3C = newCapacity / 2;
-        countC = srcRec->unk38;
+        countC = srcRec->countC;
     }
-    unsigned short* arrC = (unsigned short*)dstRec->unk30;  // src: GUESS (medium)
-    dstRec->unk38 = countC;
+    unsigned short* arrC = (unsigned short*)dstRec->arrC;  // src: GUESS (medium)
+    dstRec->countC = countC;
     if (countC > 0) {
         long long diffC = srcRec->unk30 - (long long)arrC;  // src: GUESS (medium)
         do {

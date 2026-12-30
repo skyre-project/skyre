@@ -6,8 +6,8 @@ namespace {
 // Struct_140482850_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140482850_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140482850_node) == 0x18, "Struct_140482850_node layout");
 }
@@ -26,14 +26,14 @@ extern "C" long long sub_140482850(void) {
         unsigned long long bucketIndex = (unsigned long long)(self->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium) (masked bucket index)
         result = 3 * bucketIndex;
         Struct_140482850_node* node = (Struct_140482850_node*)(table + 0x18 * bucketIndex);  // src: GUESS (medium) (bucket entry, 0x18 stride)
-        if (node->unk10) {
+        if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureSandboxParamTypes_ProcedureTypeName) {
-                node = (Struct_140482850_node*)node->unk10;
+                node = (Struct_140482850_node*)node->next;
                 if ((char*)node == (char*)self->unk18)
                     return result;
             }
-            void* handler = node->unk08;  // src: GUESS (low) (value stored in matched entry)
+            void* handler = node->handler;  // src: GUESS (low) (value stored in matched entry)
             if (handler) {
                 result = (*(long long (**)(void*))(*(char**)handler + 8))(handler);
                 if (result)

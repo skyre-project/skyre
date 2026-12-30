@@ -153,7 +153,7 @@ namespace {
 // Struct_140962f50_callArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140962f50_callArgs {
     unsigned char _pad_0[0x10];
-    double unk10;                       // 10
+    double index;                       // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140962f50_callArgs) == 0x18, "Struct_140962f50_callArgs layout");
 }
@@ -163,7 +163,7 @@ struct Struct_140962f50_message {
     unsigned char _pad_0[0x38];
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
+    void* callbackRef;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x4];
     unsigned char unk4C;                // 4C
     unsigned char _pad_4D[0x3];
@@ -503,14 +503,14 @@ void MessageBoxMenu::buttonPress(FxDelegateArgs* self /* src: GUESS (low) */) {
     if (count != 0) {
         Struct_140962f50_message* message = (Struct_140962f50_message*)g_MessageBoxMenu_BSTArrayHeapAllocator[count - 1];  // src: GUESS (medium)
         g_MessageBoxMenu_buttonPress_int = message->unk38;
-        RefObj* callbackRef = (RefObj*)message->unk40;  // src: GUESS (medium)
+        RefObj* callbackRef = (RefObj*)message->callbackRef;  // src: GUESS (medium)
         if (callbackRef != nullptr) {
             cb = callbackRef;
             _InterlockedIncrement(&callbackRef->refCount);
             guard.p = callbackRef;
         }
         Struct_140962f50_callArgs* callArgs = (Struct_140962f50_callArgs*)*(char**)&self->_args;  // src: GUESS (low)
-        int idx = callArgs->unk10;
+        int idx = callArgs->index;
         btnIdx = message->unk4C + (uint8_t)idx;
 
         UIUtils_PlayMenuSound_920a0(g_pInterfaceStrings->uiMenuOK.data);

@@ -205,7 +205,7 @@ __forceinline void queryHeight(char** ctx /* src: GUESS (medium) */, float* pos 
 namespace {
 // Struct_140501d90_builder: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140501d90_builder {
-    void* unk00;  // 00
+    void* builderObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140501d90_builder) == 0x8, "Struct_140501d90_builder layout");
 }
@@ -537,7 +537,7 @@ void PathBuilderFlight::SmoothPositions(void* builder__p, void* pts__p) {
     PointArray* pts /* src: GUESS (medium) */ = (PointArray*)pts__p;
     const unsigned count = pts->size;
     if (count <= 2) return;
-    Struct_140501d90* builderObj = (Struct_140501d90*)builder->unk00;  // src: GUESS (medium)
+    Struct_140501d90* builderObj = (Struct_140501d90*)builder->builderObj;  // src: GUESS (medium)
     // the destination is stored in the builder as one point (0x58..0x60)
     const Point_140501d90 goal = *(Point_140501d90*)&builderObj->unk58;
     // only smooth when the destination is below the start height (0x18)

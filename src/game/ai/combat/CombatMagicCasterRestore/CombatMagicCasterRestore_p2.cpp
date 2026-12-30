@@ -36,7 +36,7 @@ struct Struct_140834fe0_bucket {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140834fe0_bucket) == 0x18, "Struct_140834fe0_bucket layout");
 }
@@ -66,7 +66,7 @@ struct Struct_140834cb0_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140834cb0_node) == 0x18, "Struct_140834cb0_node layout");
 }
@@ -103,12 +103,12 @@ unsigned int CombatMagicCasterRestore::CheckStopCast_140834fe0(CombatController*
         float* cachedEntry;  // src: GUESS (medium)
         if (buckets) {
             Struct_140834fe0_bucket* bucket = (Struct_140834fe0_bucket*)(buckets + 0x18ULL * (hashValue & (cacheOwner->unk0C - 1)));  // src: GUESS (medium)
-            for (bool done = bucket->unk10 == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->unk18) {
+            for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)cacheOwner->unk18) {
                 if ((char*)bucket->unk00 == (char*)MagicRestoreRestrictionTimerKey) {
                     cachedEntry = (float*)((char*)cacheOwner->unk30 + bucket->unk08);
                     goto LABEL_9;
                 }
-                bucket = (Struct_140834fe0_bucket*)bucket->unk10;
+                bucket = (Struct_140834fe0_bucket*)bucket->next;
             }
         }
         fallbackEntry = 0;
@@ -167,13 +167,13 @@ bool CombatMagicCasterRestore::CheckShouldEquip(CombatController* apCombatContro
     bucketArray = (char*)table->unk28;
     if (bucketArray) {
         node = &((Struct_140834cb0_node*)bucketArray)[(hash & (unsigned)(table->unk0C - 1))];
-        atEnd = node->unk10 == nullptr;
+        atEnd = node->next == nullptr;
         while (!atEnd) {
             if (node->unk00 == (void*)MagicRestoreRestrictionTimerKey) {
                 entryValues = (float*)((char*)table->unk30 + node->unk08);
                 goto LABEL_8;
             }
-            node = (Struct_140834cb0_node*)node->unk10;
+            node = (Struct_140834cb0_node*)node->next;
             atEnd = ((char*)node == (char*)table->unk18);
         }
     }

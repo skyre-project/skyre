@@ -7,7 +7,7 @@ namespace {
 // Struct_140dddc00_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dddc00_a1 {
     unsigned char _pad_0[0x140];
-    void* unk140;  // 140
+    void* dataBlock;  // 140  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dddc00_a1) == 0x148, "Struct_140dddc00_a1 layout");
 }
@@ -24,10 +24,10 @@ extern "C" long long GASObject_Finalize_GC(char* p);  // 140d125c0
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140dddc00(Struct_140dddc00_a1* objectBase /* src: GUESS (medium) */) {
-    Struct_140dddc00_v1* dataBlock = (Struct_140dddc00_v1*)objectBase->unk140;
+    Struct_140dddc00_v1* dataBlock = (Struct_140dddc00_v1*)objectBase->dataBlock;
     if (dataBlock) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, dataBlock->unk00);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, objectBase->unk140);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, objectBase->dataBlock);
     }
     return GASObject_Finalize_GC((char*)objectBase);
 }

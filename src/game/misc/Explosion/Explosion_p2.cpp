@@ -190,7 +190,7 @@ namespace {
 // Struct_1407e65b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_cur {
     unsigned char _pad_0[0x8];
-    Struct_1407e65b0_cur* unk08;  // 08
+    Struct_1407e65b0_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e65b0_cur) == 0x10, "Struct_1407e65b0_cur layout");
 }
@@ -208,7 +208,7 @@ namespace {
 // Struct_1407e65b0_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_v12 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int formType;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e65b0_v12) == 0x30, "Struct_1407e65b0_v12 layout");
 }
@@ -238,7 +238,7 @@ namespace {
 // Struct_1407e65b0_refNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407e65b0_refNode {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* baseNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407e65b0_refNode) == 0x20, "Struct_1407e65b0_refNode layout");
 }
@@ -507,7 +507,7 @@ namespace {
 // Struct_1407e8ad0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407e8ad0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407e8ad0_node) == 0x10, "Struct_1407e8ad0_node layout");
 }
@@ -649,13 +649,13 @@ void Explosion::ApplyForces() {
                 if (entry->unk28 == 1) {
                     refNode = (Struct_1407e65b0_refNode*)((char*)entry + entry->unk20);
                     if (refNode) {
-                        baseNode = (bhkRefObject*)refNode->unk18;
+                        baseNode = (bhkRefObject*)refNode->baseNode;
                         if (baseNode) {
                             Struct_1407e65b0_v11* baseObject = (Struct_1407e65b0_v11*)baseNode->referencedObject;
                             Struct_1407e65b0_v12* subobject = (Struct_1407e65b0_v12*)(baseObject ? (char*)&baseObject->unk20 : nullptr);
                             unsigned rawFormType = 0;
                             if (baseObject && subobject) {
-                                rawFormType = subobject->unk2C;
+                                rawFormType = subobject->formType;
                             }
                             formType = rawFormType & 0x7F;
                         } else {
@@ -680,7 +680,7 @@ void Explosion::ApplyForces() {
                         bool match = false;
                         if (cur) {
                             while ((char*)cur != fBS2HkScaleSC) {
-                                cur = cur->unk08;
+                                cur = cur->next;
                                 if (!cur)
                                     goto no_match;
                             }
@@ -1024,11 +1024,11 @@ int* Explosion::GetAffectedLimbArray(TESObjectREFR* obj /* src: GUESS (medium) *
     }
     Struct_1407e8ad0_node* node = (Struct_1407e8ad0_node*)&this->targetList;  // src: GUESS (medium) list cursor, list at +0xc8
     while (node != 0) {
-        if (node->unk08 == 0 && node->unk00 == 0) break;  // end-of-list sentinel
+        if (node->next == 0 && node->unk00 == 0) break;  // end-of-list sentinel
         int* entry = (int*)node->unk00;  // src: GUESS (medium) current list entry
         if (entry != 0 && *entry == id)
             found = entry + 2;
-        node = (Struct_1407e8ad0_node*)node->unk08;
+        node = (Struct_1407e8ad0_node*)node->next;
         if (found != 0) return found;
     }
     return found;

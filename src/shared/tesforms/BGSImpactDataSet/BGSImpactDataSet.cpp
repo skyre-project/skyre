@@ -49,7 +49,7 @@ namespace {
 struct Struct_14031e710_v6 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14031e710_v6) == 0x18, "Struct_14031e710_v6 layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_14031e7a0_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14031e7a0_cursor {
     unsigned char _pad_0[0x8];
-    Struct_14031e7a0_entryRef* unk08;   // 08
+    Struct_14031e7a0_entryRef* entryRef;   // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_14031e7a0_cursor) == 0x18, "Struct_14031e7a0_cursor layout");
@@ -322,9 +322,9 @@ long long BGSImpactDataSet::GetImpactData(unsigned materialId /* src: GUESS (med
     char* table = (char*)this->impactMap.entries;
     if (table) {
         Struct_14031e710_v6* entry = (Struct_14031e710_v6*)(table + 0x18ULL * (hash & (unsigned)(this->impactMap.capacity - 1)));
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != materialType) {
-                entry = (Struct_14031e710_v6*)entry->unk10;
+                entry = (Struct_14031e710_v6*)entry->next;
                 if ((unsigned long long*)entry == (unsigned long long*)this->impactMap.sentinel)
                     return result;
             }
@@ -542,7 +542,7 @@ long long BGSImpactDataSet::TestHavokLayer() {
             break;
         Struct_14031e7a0_entryRef* entryRef = 0;  // src: GUESS (low) object owned by the live slot
         if (cursor)
-            entryRef = cursor->unk08;
+            entryRef = cursor->entryRef;
         do {
             ++cursor;
         } while ((uintptr_t)cursor < tableEnd && !cursor->unk10);

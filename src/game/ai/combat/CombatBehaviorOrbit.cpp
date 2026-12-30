@@ -46,7 +46,7 @@ namespace {
 // Struct_1408aa590_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa590_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408aa590_aiCtx* unk6A0;  // 6A0
+    Struct_1408aa590_aiCtx* aiContext;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa590_threadCtx) == 0x6A8, "Struct_1408aa590_threadCtx layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1408aa760_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408aa760_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408aa760_manager* unk6A0;  // 6A0
+    Struct_1408aa760_manager* manager;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408aa760_tls) == 0x6A8, "Struct_1408aa760_tls layout");
 }
@@ -223,7 +223,7 @@ void CombatBehaviorOrbit::Enter() {
 
     char* tlsBase = (char*)__readgsqword(0x58);  // src: GUESS (medium)
     Struct_1408aa590_threadCtx* threadCtx = (Struct_1408aa590_threadCtx*)*(char**)(tlsBase + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-    Struct_1408aa590_aiCtx* aiCtx = threadCtx->unk6A0;  // src: GUESS (low)
+    Struct_1408aa590_aiCtx* aiCtx = threadCtx->aiContext;  // src: GUESS (low)
     Struct_1408aa590_ctxData* ctxData = (Struct_1408aa590_ctxData*)aiCtx->unk158->unk20;  // src: GUESS (low)
     if (ctxData->unkC8) {
         handle1.b = ctxData->unkD0;
@@ -239,7 +239,7 @@ void CombatBehaviorOrbit::Enter() {
     // path) -- only a looked-up reference is released at the end (cover3, 2026-11-22: ours used the empty lookup slot
     // -> null target / sub_1402f0b70(null) read 0x60 in the dragon fight)
     Actor* target = (Actor*)(handle1.a ? ref17.p : (char*)handle1.b);  // src: GUESS (low)
-    aiCtx = threadCtx->unk6A0;
+    aiCtx = threadCtx->aiContext;
     Struct_1408aa590_ctxData* ctxData2 = (Struct_1408aa590_ctxData*)aiCtx->unk158->unk20;  // src: GUESS (low)
     if (ctxData2->unkC8) {
         handle2.b = ctxData2->unkD8;
@@ -284,7 +284,7 @@ int CombatBehaviorOrbit::Update() {
         // threshold test on entry[2]/entry[3] gates the release path
         if (AITimer_fTimer - entry[2] > entry[3]) {
             Struct_1408aa760_tls* tls = (Struct_1408aa760_tls*)tls_block();  // src: GUESS (medium)
-            Struct_1408aa760_manager* manager = tls->unk6A0;  // src: GUESS (medium)
+            Struct_1408aa760_manager* manager = tls->manager;  // src: GUESS (medium)
             Struct_1408aa760_ctx* ctx = (manager->unk158)->unk20;  // src: GUESS (low)
             RelGuard g;  // src: GUESS (low) (scope guard releasing ref at exit)
             g.p = 0;
@@ -306,7 +306,7 @@ int CombatBehaviorOrbit::Update() {
             }
             result = Actor_IsMidAction(target);
             if (!result)
-                CombatBehaviorThread_Ascend(tls->unk6A0);
+                CombatBehaviorThread_Ascend(tls->manager);
         }
     }
     return result;

@@ -18,7 +18,7 @@ namespace {
 struct Struct_1410f5730_i {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x30];  // +28
-    int unk58;  // 58
+    int planeSlot;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410f5730_i) == 0x5C, "Struct_1410f5730_i layout");
 }
@@ -117,7 +117,7 @@ extern "C" void sub_1410f5730(__m128* hull /* src: GUESS (low) */, float dotLimi
                     ++vertRef;
                 } while (vertIdx < 3);
 
-                intptr_t planeSlot = i->unk58;
+                intptr_t planeSlot = i->planeSlot;
                 if ((int)planeSlot != neighborFace->unk58) {
                     const __m128* planes = (const __m128*)hull[6].m128_u64[0];
                     __m128 pA = planes[planeSlot];

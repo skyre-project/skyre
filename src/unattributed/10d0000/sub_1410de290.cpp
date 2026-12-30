@@ -8,11 +8,11 @@ struct Struct_1410de290_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x8];           // 10
     unsigned char unk18[0x18];          // 18
-    void* unk30;                        // 30
-    int unk38;                          // 38
+    void* entries;                        // 30  src: GUESS (low)
+    int entryCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* items;                        // 40  src: GUESS (low)
+    int itemCount;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1410de290_self) == 0x50, "Struct_1410de290_self layout");
@@ -37,17 +37,17 @@ struct TagScope {
 extern "C" void sub_1410de290(Struct_1410de290_self* self /* src: GUESS (medium) */) {
     TagScope scope(0x36);
 
-    int entryCount = self->unk38;  // src: GUESS (medium)
+    int entryCount = self->entryCount;  // src: GUESS (medium)
     for (int i = 0; i < entryCount; ++i) {
-        char** entries = (char**)self->unk30;  // src: GUESS (medium)
+        char** entries = (char**)self->entries;  // src: GUESS (medium)
         hkpEntity_removeEntityListener(entries[i], &self->unk10);
     }
-    self->unk38 = 0;
+    self->entryCount = 0;
 
-    int itemCount = self->unk48;  // src: GUESS (medium)
+    int itemCount = self->itemCount;  // src: GUESS (medium)
     for (int i = 0; i < itemCount; ++i) {
-        void** items = (void**)self->unk40;  // src: GUESS (medium)
+        void** items = (void**)self->items;  // src: GUESS (medium)
         hkpPhantom_removePhantomListener(items[i], &self->unk18);
     }
-    self->unk48 = 0;
+    self->itemCount = 0;
 }

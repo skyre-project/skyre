@@ -7,7 +7,7 @@ struct Struct_14093fb20_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0xE0];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unkE8;                 // E8
+    unsigned int elemCount;                 // E8  src: GUESS (low)
     unsigned char _pad_EC[0x4];
 };
 static_assert(sizeof(Struct_14093fb20_self) == 0xF0, "Struct_14093fb20_self layout");
@@ -17,21 +17,21 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" void sub_14093fb20(Struct_14093fb20_self* self /* src: GUESS (medium) */, unsigned index /* src: GUESS (medium) */, unsigned count /* src: GUESS (medium) */) {
     void* dataBase = &self->unk08;  // src: GUESS (medium)
-    unsigned elemCount = self->unkE8;  // src: GUESS (medium)
+    unsigned elemCount = self->elemCount;  // src: GUESS (medium)
     if (count == elemCount) {
         // Removing the whole tail: release all entries and reset the count.
         if (self->unk00 >= 0)
             dataBase = *(void**)dataBase;
         if (dataBase) {
             BSTSmallArray_LoadedInventoryModel_7_DestroyItems(self, 0, elemCount);
-            self->unkE8 = 0;
+            self->elemCount = 0;
         }
     } else {
         BSTSmallArray_LoadedInventoryModel_7_DestroyItems(self, index, count);
-        int shiftCount = (int)self->unkE8 - (int)index - (int)count;  // src: GUESS (low)
+        int shiftCount = (int)self->elemCount - (int)index - (int)count;  // src: GUESS (low)
         if (self->unk00 >= 0)
             dataBase = *(void**)dataBase;
-        BSTArrayBase_MoveItems(&self->unkE8, dataBase, index, index + count, shiftCount, 0x20);
-        self->unkE8 -= count;
+        BSTArrayBase_MoveItems(&self->elemCount, dataBase, index, index + count, shiftCount, 0x20);
+        self->elemCount -= count;
     }
 }

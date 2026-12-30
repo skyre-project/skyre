@@ -8,7 +8,7 @@ struct Struct_141216660_queryObj;
 namespace {
 // Struct_141216660_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141216660_owner {
-    Struct_141216660_queryObj* unk00;  // 00
+    Struct_141216660_queryObj* queryObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141216660_owner) == 0x8, "Struct_141216660_owner layout");
 }
@@ -52,7 +52,7 @@ extern "C" char sub_141216660(Struct_141216660_container* container /* src: GUES
         char* base = (char*)&container->unk18;  // src: GUESS (medium)
         if (container->unk10 >= 0)  // src: GUESS (low)
             base = (char*)container->unk18;
-        Struct_141216660_queryObj* queryObj = owner->unk00;  // src: GUESS (medium)
+        Struct_141216660_queryObj* queryObj = owner->queryObj;  // src: GUESS (medium)
         char* queryVtbl = (char*)queryObj->unk00;  // src: GUESS (medium)
         void* entry = (void*)((*(unsigned long long*)(base + 8ULL * key)) & ~1ULL);  // src: GUESS (medium)
         Opaque_141216660_entryResult* entryResult = (Opaque_141216660_entryResult*)(*(void* (**)(void*))(*(char**)entry + 8))(entry);  // src: GUESS (low)

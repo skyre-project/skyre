@@ -68,7 +68,7 @@ namespace {
 // Struct_1402ca230_it: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402ca230_it {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long nxt;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ca230_it) == 0x10, "Struct_1402ca230_it layout");
 }
@@ -100,7 +100,7 @@ namespace {
 // Struct_1402ca230_pe: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ca230_pe {
     long long unk00;                    // 00
-    unsigned int unk08;                 // 08
+    unsigned int entryKey;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1402ca230_pe) == 0x10, "Struct_1402ca230_pe layout");
@@ -246,7 +246,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                             }
                             if (lastPortalRef != 0) RelRef((long long)lastPortalRef);
                         }
-                        long long nxt = it->unk08;
+                        long long nxt = it->nxt;
                         if (itemRef != 0) RelRef(itemRef);
                         it = (Struct_1402ca230_it*)nxt;
                     }
@@ -296,7 +296,7 @@ void TESObjectCELL::TestObjectAgainstMultibounds(TESObjectREFR* targetRef /* src
                     bool found = false;
                     for (Struct_1402ca230_pe* pe = (Struct_1402ca230_pe*)((long long**)(((Struct_1402ca230_local_c8*)gatherMap)->unk10))[(unsigned long long)hidx];
                          pe != 0; pe = (Struct_1402ca230_pe*)pe->unk00) {
-                        unsigned entryKey = pe->unk08;
+                        unsigned entryKey = pe->entryKey;
                         unsigned probeKey = boundHandle;
                         char cv = ((char (*)(char*, unsigned int*, unsigned int*))(*(const BSMapBase_vtbl**)gatherMap)->IsKeysEqual)(gatherMap, &probeKey, &entryKey);
                         if (cv != 0) {

@@ -45,7 +45,7 @@ namespace {
 // Struct_14031d180_tableEntry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14031d180_tableEntry {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int slotCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14031d180_tableEntry) == 0x18, "Struct_14031d180_tableEntry layout");
@@ -132,7 +132,7 @@ struct Struct_14031ccd0_bucket {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_14031ccd0_bucket) == 0x38, "Struct_14031ccd0_bucket layout");
@@ -290,7 +290,7 @@ long long BGSFootstepSet::InitItemImpl_14031d180() {
         Struct_14031d180_tableEntry* tableEntry = (Struct_14031d180_tableEntry*)&self->entries[0];  // src: GUESS (low)
         int tablesLeft = 5;  // src: GUESS (medium)
         do {
-            unsigned int slotCount = tableEntry->unk10;  // src: GUESS (medium)
+            unsigned int slotCount = tableEntry->slotCount;  // src: GUESS (medium)
             if (slotCount) {
                 s64 byteOffset = 0;  // src: GUESS (medium)
                 unsigned int slotsLeft = slotCount;  // src: GUESS (medium)
@@ -340,7 +340,7 @@ BGSFootstep* BGSFootstepSet::FindFootstep(unsigned bucketIndex /* src: GUESS (me
     Struct_14031ccd0_entry* found = 0;  // src: GUESS (medium)
     if (bucketIndex < 5) {
         Struct_14031ccd0_bucket* bucket = (Struct_14031ccd0_bucket*)&((Struct_14031ccd0_self_el*)self)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-        unsigned entryCount = bucket->unk30;  // src: GUESS (medium)
+        unsigned entryCount = bucket->entryCount;  // src: GUESS (medium)
         Struct_14031ccd0_entry** cursor = entryCount ? (Struct_14031ccd0_entry**)bucket->unk20 : 0;  // src: GUESS (medium)
         Struct_14031ccd0_entry** endPtr = entryCount ? (Struct_14031ccd0_entry**)(&((unsigned long long*)bucket->unk20)[(unsigned long long)entryCount]) : 0;  // src: GUESS (medium) [retyped endPtr -> Struct_14031ccd0_entry**: GUESS (confidence: low), read off the code]
         while (cursor != endPtr) {

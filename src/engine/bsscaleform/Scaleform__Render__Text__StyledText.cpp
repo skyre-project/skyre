@@ -23,7 +23,7 @@ namespace {
 // Struct_140e3c150_topRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c150_topRecord {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long recLength;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x28];
     long long unk38;  // 38
 };
@@ -52,10 +52,10 @@ namespace {
 // Struct_140e3c730_para: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e3c730_para {
     long long unk00;                    // 00
-    unsigned long long unk08;           // 08
+    unsigned long long insertPos;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    long long unk38;                    // 38
+    long long lastParaStart;                    // 38  src: GUESS (medium)
     unsigned char _pad_40[0x4];
     unsigned short unk44;  // 44
     unsigned char _pad_46[0x2];
@@ -136,7 +136,7 @@ ScaleformStyledTextRecord* Scaleform__Render__Text__StyledText::AppendNewParagra
     short* prevEnd = nullptr;  // src: GUESS (medium)
     if (self->Paragraphs_Size != nullptr) {
         Struct_140e3c150_topRecord* topRecord = (Struct_140e3c150_topRecord*)((long long**)self->Paragraphs)[(long long)self->Paragraphs_Size - 1];  // src: GUESS (medium)
-        unsigned long long recLen = topRecord->unk08;  // src: GUESS (medium)
+        unsigned long long recLen = topRecord->recLength;  // src: GUESS (medium)
         if (recLen != 0) {
             unsigned long long trimmedLen = recLen - 1;  // src: GUESS (medium)
             if (topRecord->unk00 != 0 && trimmedLen < recLen) prevEnd = &((short*)topRecord->unk00)[trimmedLen];
@@ -192,7 +192,7 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
         if (!para)
             lastParaStart = 0;
         else
-            lastParaStart = para->unk38;
+            lastParaStart = para->lastParaStart;
     }
     docPos = lastParaStart;
     ((void (*)(char*, long long, unsigned long long, unsigned short*))(*(const GFxTextDocView__DocumentText_vtbl**)curDoc)->OnTextInserting)((char*)curDoc, lastParaStart, remaining, cursor);
@@ -204,10 +204,10 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
         if (firstPass || !para) {
             para = (Struct_140e3c730_para*)Scaleform_Render_Text_StyledText_AppendNewParagraph(curDoc, (void*)paraFmt);
             insertPos = 0;
-            para->unk38 = lastParaStart;
+            para->lastParaStart = lastParaStart;
         } else {
             GFxTextParagraph_RemoveTermNull((IntervalRangeArray*)para);
-            insertPos = para->unk08;
+            insertPos = para->insertPos;
             if (insertPos) {
                 unsigned long long lastIdx = insertPos - 1;  // src: GUESS (medium)
                 unsigned short* lastCharPtr;  // src: GUESS (medium)
@@ -266,7 +266,7 @@ long long Scaleform__Render__Text__StyledText::AppendString(unsigned short* text
             if (docFlags & 2)
                 newlineChar = 0xD;
             if (lastChar != newlineChar) {
-                unsigned long long len2 = para->unk08;  // src: GUESS (medium)
+                unsigned long long len2 = para->insertPos;  // src: GUESS (medium)
                 if (len2) {
                     unsigned long long idx2 = len2 - 1;  // src: GUESS (medium)
                     unsigned short* ptr2;  // src: GUESS (medium)

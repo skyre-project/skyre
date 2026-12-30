@@ -63,10 +63,10 @@ namespace {
 // Struct_140540550_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140540550_rec {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int countA;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned long long memB;           // 10  src: GUESS (low)
+    unsigned int countB;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     float unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -105,14 +105,14 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
         do {
             *(unsigned long long*)rec = 0;
             unsigned countA = srcA->unk18;  // src: GUESS (medium)
-            rec->unk08 = countA;
+            rec->countA = countA;
             if (countA) {
                 u64 bytesA = 0xEULL * countA;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 unsigned long long memA = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytesA, 0, 0);  // src: GUESS (medium)
                 *(unsigned long long*)rec = memA;
-                unsigned countA2 = rec->unk08;  // src: GUESS (medium)
+                unsigned countA2 = rec->countA;  // src: GUESS (medium)
                 unsigned long long base = memA & 0xFFFFFFFFFFFFFFFEULL;  // src: GUESS (medium)
                 unsigned long long end = base + 12ULL * countA2;  // src: GUESS (medium)
                 unsigned i = 0;  // src: GUESS (medium)
@@ -125,21 +125,21 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
                         *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk04 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].unk08;
                         *(unsigned*)&((Struct_140540550_base_el*)base)[i].unk08 = *(unsigned*)&((Struct_140540550_x_el*)s)[i].unk0C;
                         i = i + 1;
-                    } while (i < rec->unk08);
+                    } while (i < rec->countA);
                 }
                 if ((*(unsigned char*)rec & 1) == 0)  // tag bit: pointer is untagged, bump it
                     ++*(unsigned long long*)rec;
             }
-            rec->unk10 = 0;
+            rec->memB = 0;
             unsigned countB = srcB->unk18;  // src: GUESS (medium)
-            rec->unk18 = countB;
+            rec->countB = countB;
             if (countB) {
                 u64 bytesB = 0x12ULL * countB;  // src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 unsigned long long memB = (unsigned long long)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, bytesB, 0, 0);  // src: GUESS (medium)
-                rec->unk10 = memB;
-                unsigned countB2 = rec->unk18;  // src: GUESS (medium)
+                rec->memB = memB;
+                unsigned countB2 = rec->countB;  // src: GUESS (medium)
                 unsigned long long base2 = memB & 0xFFFFFFFFFFFFFFFEULL;  // src: GUESS (medium)
                 unsigned short* end2 = (unsigned short*)&((Struct_140540550_base2_el*)base2)[countB2];  // src: GUESS (medium) [retyped end2 -> unsigned short*: GUESS (confidence: low), read off the code]
                 unsigned j = 0;  // src: GUESS (medium)
@@ -150,10 +150,10 @@ extern "C" void sub_140540550(Struct_140540550* recordsOut /* src: GUESS (medium
                         _mm_storeu_si128((__m128i*)&((Struct_140540550_base2_el*)base2)[j],
                                          _mm_loadu_si128((const __m128i*)((Struct_140540550_unk08_el_2*)srcB->unk08)[j].unk04));
                         j = j + 1;
-                    } while (j < rec->unk18);
+                    } while (j < rec->countB);
                 }
-                if ((*(unsigned char*)&rec->unk10 & 1) == 0)  // tag bit: pointer is untagged, bump it
-                    ++rec->unk10;
+                if ((*(unsigned char*)&rec->memB & 1) == 0)  // tag bit: pointer is untagged, bump it
+                    ++rec->memB;
             }
             rec->unk20 = value;
             ++rec;

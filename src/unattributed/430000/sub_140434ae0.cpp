@@ -29,7 +29,7 @@ struct Struct_140434ae0_arr {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x20];          // 08  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int count;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140434ae0_arr) == 0x30, "Struct_140434ae0_arr layout");
@@ -58,7 +58,7 @@ extern "C" long long sub_140434ae0(Struct_140434ae0_arr* arr /* src: GUESS (medi
     if (arr->unk00 >= 0)
         ret = *(long long*)entries;
     if (ret) {
-        unsigned int count = arr->unk28;  // src: GUESS (medium) element count at +0x28
+        unsigned int count = arr->count;  // src: GUESS (medium) element count at +0x28
         ret = count;
         if (arr->unk00 >= 0)
             entries = (Struct_140434ae0_entries_2*)*(long long*)entries;
@@ -92,7 +92,7 @@ extern "C" long long sub_140434ae0(Struct_140434ae0_arr* arr /* src: GUESS (medi
         }
         if (releaseItems)
             BSTSmallArrayHeapAllocatorCore_Deallocate(arr);
-        arr->unk28 = 0;
+        arr->count = 0;
     }
     return ret;  // src: GUESS (low)
 }

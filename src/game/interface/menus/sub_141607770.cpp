@@ -13,7 +13,7 @@ struct UI_element;
 namespace {
 // Struct_141607770_buttonListEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141607770_buttonListEnd {
-    char* unk00;                        // 00
+    char* button;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141607770_buttonListEnd) == 0x10, "Struct_141607770_buttonListEnd layout");
@@ -23,7 +23,7 @@ namespace {
 // Struct_141607770_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141607770_childList {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long childListEnd;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_141607770_childList) == 0x18, "Struct_141607770_childList layout");
@@ -128,12 +128,12 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
     (*(void (**)(char*, char*))(*(char**)button + 0x48))(button, (char*)menu);
 
     Struct_141607770_childList* childList = (Struct_141607770_childList*)&menu->childrenBegin;  // src: GUESS (medium) first child list
-    char* childListEnd = (char*)childList->unk08;  // src: GUESS (medium) end pointer of childList
+    char* childListEnd = (char*)childList->childListEnd;  // src: GUESS (medium) end pointer of childList
     if ((char*)childList->unk10 == childListEnd) {
         std_vector_void_Reallocate_insert_2cb60(childList, childListEnd, &buttonValue);
     } else {
         *(char**)childListEnd = button;
-        childList->unk08 += 8;
+        childList->childListEnd += 8;
     }
 
     Vec3* buttonList = (Vec3*)&menu->unk88;  // src: GUESS (medium) second button list
@@ -142,7 +142,7 @@ extern "C" int sub_141607770(UI_Dialog* menu /* src: GUESS (medium) */,
         std_vector_T_Emplace_reallocate_38a20(buttonList, buttonListEnd, &buttonSlot);
         button = (char*)buttonSlot;
     } else {
-        buttonListEnd->unk00 = button;
+        buttonListEnd->button = button;
         buttonList->last = (void**)&buttonListEnd->unk08;
     }
 

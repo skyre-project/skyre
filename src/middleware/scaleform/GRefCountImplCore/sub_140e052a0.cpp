@@ -20,7 +20,7 @@ namespace {
 // Struct_140e052a0_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e052a0_v9 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* imageInfo;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e052a0_v9) == 0x20, "Struct_140e052a0_v9 layout");
 }
@@ -33,7 +33,7 @@ struct Struct_140e052a0_a2 {
     float unk0C;                        // 0C
     float unk10;                        // 10
     float unk14;                        // 14
-    float unk18;                        // 18
+    float scaledShear;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
     int unk20;                          // 20
     int unk24;                          // 24
@@ -59,7 +59,7 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
         resource = (Struct_140e052a0_v9*)GFxResourceHandle_GetResource((void*)object->pResourceBinding, &self->pImage);
         if (!resource) return 0;
     }
-    void** imageInfo = (void**)resource->unk18;
+    void** imageInfo = (void**)resource->imageInfo;
     if (!imageInfo) return 0;
     void* unk00 = (*(void* (**)(void*, void*))((char*)*imageInfo + 0x18))(imageInfo, unk18);
     if (!unk00) return 0;
@@ -108,10 +108,10 @@ extern "C" char sub_140e052a0(GFxFillStyle* self, Struct_140e052a0_a2* ptexture,
     ptexture->unk08 = inv * ptexture->unk08;
     float unk14 = inverseHeight * ptexture->unk14;
     ptexture->unk0C = unk0C;
-    float scaledShear = inverseHeight * ptexture->unk18;
+    float scaledShear = inverseHeight * ptexture->scaledShear;
     ptexture->unk1C = inverseHeight * ptexture->unk1C;
     ptexture->unk14 = unk14;
-    ptexture->unk18 = scaledShear;
+    ptexture->scaledShear = scaledShear;
     ptexture->unk10 = unk10;
     ptexture->unk20 = unk20;
     ptexture->unk24 = unk24;

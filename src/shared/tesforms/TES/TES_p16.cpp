@@ -49,8 +49,8 @@ namespace {
 struct Struct_1401aa880_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    char* cell;                        // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401aa880_e) == 0x18, "Struct_1401aa880_e layout");
 }
@@ -228,13 +228,13 @@ bool TES::AllCellsInGridLoaded(TESWorldSpace* world, int cx, int cy) {
                                 BSCRC32_CRC_4Bytes(h, key);
                                 if ((u64)world->cellMap.entries != 0) {
                                     Struct_1401aa880_e* e = &((Struct_1401aa880_e*)world->cellMap.entries)[(u64)((world->cellMap.capacity - 1) & h[0])];
-                                    bool end = (u64)e->unk10 == 0;
+                                    bool end = (u64)e->next == 0;
                                     while (!end) {
                                         if (e->unk00 == key) {
-                                            cell = e->unk08;
+                                            cell = e->cell;
                                             break;
                                         }
-                                        e = (Struct_1401aa880_e*)e->unk10;
+                                        e = (Struct_1401aa880_e*)e->next;
                                         end = &e->unk00 == (unsigned*)world->cellMap.sentinel;
                                     }
                                 }

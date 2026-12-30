@@ -16,7 +16,7 @@ namespace {
 // Struct_1403db040_next: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403db040_next {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403db040_next) == 0x10, "Struct_1403db040_next layout");
 }
@@ -34,12 +34,12 @@ extern "C" void sub_1403db040(Struct_1403db040_self* self /* src: GUESS (high) *
                 Obj_dtor((void*)node);
                 operator_delete_sized((void*)node, 0x28);
             }
-            Struct_1403db040_next* next = (Struct_1403db040_next*)nodeList->unk08;  // src: GUESS (medium) successor node
+            Struct_1403db040_next* next = (Struct_1403db040_next*)nodeList->next;  // src: GUESS (medium) successor node
             if (next) {
                 // unlink the successor: copy its link into the head, then free it
-                nodeList->unk08 = next->unk08;
+                nodeList->next = next->next;
                 nodeList->unk00 = next->unk00;
-                next->unk08 = 0;
+                next->next = 0;
                 ClearIntrusiveList_e06b0(next, 0, 0);
                 operator_delete_sized(next, 0x10);
             } else {

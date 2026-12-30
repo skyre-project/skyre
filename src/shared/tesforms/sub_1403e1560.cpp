@@ -14,7 +14,7 @@ namespace {
 // Struct_1403e1560_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1560_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e1560_head) == 0x10, "Struct_1403e1560_head layout");
 }
@@ -33,11 +33,11 @@ extern "C" void* sub_1403e1560(Struct_1403e1560_self* self /* src: GUESS (medium
                 TESCondition_dtor((Node**)child);
                 operator_delete_sized((void*)child, 0x28);
             }
-            Struct_1403e1560_head* next = (Struct_1403e1560_head*)head->unk08;  // src: GUESS (medium) node after the head
+            Struct_1403e1560_head* next = (Struct_1403e1560_head*)head->next;  // src: GUESS (medium) node after the head
             if (next) {
-                head->unk08 = next->unk08;
+                head->next = next->next;
                 head->unk00 = next->unk00;
-                next->unk08 = 0;  // unlink before freeing
+                next->next = 0;  // unlink before freeing
                 BSSimpleList_TESQuestStageItem_dtor(next);
                 operator_delete_sized(next, 0x10);
             } else {

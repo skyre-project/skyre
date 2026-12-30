@@ -28,7 +28,7 @@ namespace {
 // Struct_140224230_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140224230_cur {
     unsigned char _pad_0[0x8];
-    Struct_140224230_cur* unk08;  // 08
+    Struct_140224230_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140224230_cur) == 0x10, "Struct_140224230_cur layout");
 }
@@ -50,7 +50,7 @@ extern "C" NiCamera* /* src: FO4_PDB */ sub_140224230(NiAVObject* node /* src: F
     cur = (Struct_140224230_cur*)node->GetRTTI();
     if (cur) {
         while (cur != (void*)NiCamera_ms_RTTI) {
-            cur = cur->unk08;
+            cur = cur->next;
             if (!cur)
                 goto LABEL_6;
         }

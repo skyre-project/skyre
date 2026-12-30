@@ -39,7 +39,7 @@ namespace {
 // Struct_1404f6f10_smartPtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404f6f10_smartPtr {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     Struct_1404f6f10_unk20* unk20;      // 20
     long unk28;                         // 28
@@ -128,7 +128,7 @@ __int64 PathingRequestFlyLand::Visit(BSPathingStreamWrite* visitor /* src: FO4_P
     BSPointerHandleManagerInterface_GetSmartPointer_7ed00((unsigned*)&this->landingRefHandle, (char**)&resolved);
     Struct_1404f6f10_smartPtr* smartPtr = (Struct_1404f6f10_smartPtr*)resolved;  // src: GUESS (medium) ref-counted holder of the resolved object
     if (smartPtr)
-        formId = smartPtr->unk14;
+        formId = smartPtr->formId;
     __int64 result = (*(__int64 (**)(void*, unsigned))((char*)*visObj + 0x58))(visObj, formId);
     if (smartPtr) {
         long* refCount = &smartPtr->unk28;  // src: GUESS (medium) intrusive refcount

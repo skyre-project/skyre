@@ -6,7 +6,7 @@ namespace {
 // Struct_141393fc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141393fc0_obj {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long callable;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
     unsigned char unk18[0x60];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
@@ -56,7 +56,7 @@ extern "C" long long* sub_141393fc0(long long* source /* src: GUESS (medium) */,
         cleanupFlags = 8;
         savedCallable = 0;
     }
-    obj->unk08 = savedCallable;
+    obj->callable = savedCallable;
     obj->unk10 = pairPointer[1];
     pairPointer[0] = 0;
     pairPointer[1] = 0;

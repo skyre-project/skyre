@@ -29,7 +29,7 @@ struct Struct_140e3dac0_obj {
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
     void* unk30;                        // 30
-    void* unk38;                        // 38
+    void* ref;                        // 38  src: GUESS (medium)
     char unk40;                         // 40
     unsigned char _pad_41[0x7];
 };
@@ -69,7 +69,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         obj->unk20 = 0;
         obj->unk28 = 0;
         obj->unk30 = 0;
-        obj->unk38 = 0;
+        obj->ref = 0;
         obj->unk40 = 0;
         KeyBlk key;  // src: GUESS (medium) stack key block passed to FindOrInternCacheEntry
         key.flags = 1;
@@ -88,7 +88,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
         *(unsigned long long*)&obj->unk30 = newKey;
         GFxTextParagraphFormat_FreeTabStops(&key);
         unsigned long long relRes = GFxTextAllocator_AllocateTextFormat((long long)parent, &((Struct_140e3dac0_parent*)parent)->unk38);  // src: GUESS (medium)
-        Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->unk38;  // src: GUESS (medium)
+        Struct_140d403b0* oldRef = (Struct_140d403b0*)obj->ref;  // src: GUESS (medium)
         u64 newRef = relRes;  // src: GUESS (medium)
         if (oldRef) {
             if ((oldRef->unk00)-- == 1) {
@@ -96,7 +96,7 @@ extern "C" char* sub_140e3dac0(char* self /* src: GUESS (low) */, long long star
                 ((GMemoryHeap*)GMemory_pGlobalHeap)->vtbl->Free((GMemoryHeap*)GMemory_pGlobalHeap, oldRef);
             }
         }
-        *(unsigned long long*)&obj->unk38 = newRef;
+        *(unsigned long long*)&obj->ref = newRef;
     } else {
         obj = 0;
     }

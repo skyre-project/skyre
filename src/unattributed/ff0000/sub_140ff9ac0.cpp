@@ -20,7 +20,7 @@ struct Struct_140ff9ac0_list {
     Struct_140ff9ac0** unk00;           // 00  entries
     unsigned int unk08;                 // 08  capacity
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10  count
+    unsigned int count;  // 10  count  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff9ac0_list) == 0x18, "Struct_140ff9ac0_list layout");
 // Struct_140ff9ac0_registry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -154,7 +154,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
             BSAutoLock_BSSpinLock_ctor(&hold.p, registry->unk54);
             Struct_140ff9ac0_list* list = &registry->unk60;  // src: GUESS (medium) registry entry array
             unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium) index of entry if already present
-            unsigned count = list->unk10;  // src: GUESS (medium) current entry count
+            unsigned count = list->count;  // src: GUESS (medium) current entry count
             unsigned idx = 0;  // src: GUESS (medium) scan index
             if (count) {
                 while (foundIdx == 0xFFFFFFFFu) {
@@ -172,7 +172,7 @@ extern "C" long long sub_140ff9ac0(Struct_140ff9ac0* entry /* src: GUESS (medium
                 Functor functor;  // src: GUESS (medium) allocator functor for the registry array
                 functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 functor.arr = list;
-                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->unk10, &functor, list->unk08, 8u);  // src: GUESS (medium) slot index from insert
+                unsigned newIdx = BSTArrayBase_AddUninitialized(&list->count, &functor, list->unk08, 8u);  // src: GUESS (medium) slot index from insert
                 if (newIdx != 0xFFFFFFFFu)
                     list->unk00[newIdx] = entry;
             }

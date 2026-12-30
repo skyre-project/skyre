@@ -68,7 +68,7 @@ namespace {
 // Struct_14092ed20_eventTarget: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092ed20_eventTarget {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long targetTag;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092ed20_eventTarget) == 0x20, "Struct_14092ed20_eventTarget layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_14092ed20_evtData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14092ed20_evtData {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long targetId;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092ed20_evtData) == 0x18, "Struct_14092ed20_evtData layout");
 }
@@ -242,7 +242,7 @@ namespace {
 // Struct_14092fb30_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092fb30_owner {
     unsigned char _pad_0[0x48];
-    Struct_14092fb30_ownerActor* unk48;  // 48
+    Struct_14092fb30_ownerActor* ownerActor;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x20];
     int unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -544,7 +544,7 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
     case 7: {
         Struct_14092ed20_eventTarget* eventTarget = (Struct_14092ed20_eventTarget*)*(char**)&message->data;  // src: GUESS (medium) event target
         if (eventTarget) {
-            uint64_t targetTag = eventTarget->unk18;  // src: GUESS (medium) target identifier
+            uint64_t targetTag = eventTarget->targetTag;  // src: GUESS (medium) target identifier
             if (targetTag == ((uint64_t)g_pUserEvents->itemZoom.data) ||
                 (targetTag == ((uint64_t)g_pUserEvents->cancel.data) &&
                  g_pInventory3DManager->zoomDistance == 0.0f &&
@@ -649,14 +649,14 @@ __int64 GiftMenu::ProcessMessage(UIMessage* message /* src: GUESS (medium) messa
         Struct_14092ed20_evtData* evtData = (Struct_14092ed20_evtData*)*(char**)&message->data;  // src: GUESS (medium) event payload
         if (!evtData)
             break;
-        double value = GetItemCategoryIndex(&evtData->unk10);  // src: GUESS (medium) numeric value
+        double value = GetItemCategoryIndex(&evtData->targetId);  // src: GUESS (medium) numeric value
         unsigned char flagResult = 1;  // src: GUESS (medium) result flag
         if (value != kDouble_Neg1) {
             flagResult = ItemMenu_InvokeSelectCategory((char*)&this->root, value - kDouble_11);
             Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->unk18, flagResult);
             break;
         }
-        uint64_t targetId = evtData->unk10;  // src: GUESS (medium) target identifier
+        uint64_t targetId = evtData->targetId;  // src: GUESS (medium) target identifier
         if (targetId == ((uint64_t)g_pInterfaceStrings->closeMenu.data)) {
             g_pUIMessageQueue->AddMessage(&g_pInterfaceStrings->giftMenu, 3, nullptr);
             Menu_SendUserEvent(((Struct_14092ed20_evtData_2*)evtData)->unk18, flagResult);
@@ -742,7 +742,7 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     Struct_14092fb30_owner* owner = (Struct_14092fb30_owner*)*(char**)&self->_handler;  // src: GUESS (medium) object at self+0x18
     if (!owner)
         return;
-    InventoryEntryData* cachePair = ItemList_GetSelectedEntry((ItemList*)owner->unk48);  // src: GUESS (medium) lookup result
+    InventoryEntryData* cachePair = ItemList_GetSelectedEntry((ItemList*)owner->ownerActor);  // src: GUESS (medium) lookup result
     if (!cachePair)
         return;
 
@@ -777,7 +777,7 @@ void GiftMenu::ItemSelect(FxDelegateArgs* self /* src: GUESS (medium) */) {
     owner->unk70 += count * (int)flags;
 
     {
-        Struct_14092fb30_ownerActor* ownerActor = owner->unk48;  // src: GUESS (low) actor owning the cache
+        Struct_14092fb30_ownerActor* ownerActor = owner->ownerActor;  // src: GUESS (low) actor owning the cache
         unsigned* tag = (unsigned*)((char*)((void**)__readgsqword(0x58))[g_tls_index] + 0x768);  // src: GUESS (low) TLS slot pointer
         TagScope_14092fb30 ts(tag, 0x46);  // src: GUESS (low) RAII guard; TLS tag 0x46 held across the call
         ownerActor->unk50 = 1;

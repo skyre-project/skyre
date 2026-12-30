@@ -17,7 +17,7 @@
 namespace {
 // Struct_140f81530_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f81530_target {
-    void* unk00;                        // 00
+    void* targetData;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f81530_target) == 0x10, "Struct_140f81530_target layout");
@@ -274,7 +274,7 @@ long long NiMorphData::SaveBinary_140f81530(NiStream* stream /* src: GUESS (high
             written = stream->SaveFixedString((long long*)&target->unk08);  // src: GUESS (low) (NiStream::SaveFixedString per entry)
             if (vertsPerTarget) {
                 NiBinaryStream* out = stream->oStr;  // src: GUESS (low) (output stream object)
-                Opaque_140f81530_targetData* targetData = (Opaque_140f81530_targetData*)target->unk00;  // src: GUESS (low) (per-target data pointer)
+                Opaque_140f81530_targetData* targetData = (Opaque_140f81530_targetData*)target->targetData;  // src: GUESS (low) (per-target data pointer)
                 writeSize = 4;
                 written = (((WriteFn)out->_writeFn))(out, targetData, 0xC * vertsPerTarget, &writeSize, 1);
                 *(int*)&out->_absoluteCurrentPos += (int)written;

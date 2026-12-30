@@ -9,7 +9,7 @@ namespace {
 // Struct_1415ff0a0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ff0a0_a2 {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* name;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ff0a0_a2) == 0x88, "Struct_1415ff0a0_a2 layout");
 }
@@ -18,7 +18,7 @@ namespace {
 // Struct_1415ff0a0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ff0a0_entry {
     unsigned char _pad_0[0xA0];
-    long long unkA0;                    // A0
+    long long subBegin;                    // A0  src: GUESS (low)
     long long unkA8;                    // A8
 };
 static_assert(sizeof(Struct_1415ff0a0_entry) == 0xB0, "Struct_1415ff0a0_entry layout");
@@ -62,12 +62,12 @@ extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) 
     for (unsigned entryIdx = 0 /* src: GUESS (medium) */; entryIdx < self->unkF0; ++entryIdx) {
         u64 subIdx = 0;  // src: GUESS (medium) index into sub-list
         Struct_1415ff0a0_entry* entry = (Struct_1415ff0a0_entry*)((char**)self->unkE0)[(unsigned long long)entryIdx];  // src: GUESS (medium)
-        long long subBegin = entry->unkA0;  // src: GUESS (medium) sub-list begin
+        long long subBegin = entry->subBegin;  // src: GUESS (medium) sub-list begin
         if (((entry->unkA8 - subBegin) >> 3) != 0) {
             do {
                 Struct_1415ff0a0_sub* sub = (Struct_1415ff0a0_sub*)*(long long**)(subBegin + 8 * subIdx);  // src: GUESS (medium)
                 if (sub->unk58) {
-                    const char* newName = (const char*)obj->unk80;  // src: GUESS (medium)
+                    const char* newName = (const char*)obj->name;  // src: GUESS (medium)
                     const char* nameSrc = str_Empty_19;  // src: GUESS (medium) default name when none
                     BSStr s;  // src: GUESS (medium) temporary name string
                     s.p = 0;
@@ -81,7 +81,7 @@ extern "C" void sub_1415ff0a0(Struct_1415ff0a0_self* mgr /* src: GUESS (medium) 
                         (*(void (**)(void*))(vtbl + 0x70))(sub);  // vfunc +0x70 rebind
                     }
                 }
-                subBegin = entry->unkA0;
+                subBegin = entry->subBegin;
                 ++subIdx;
             } while (subIdx < (unsigned long long)((entry->unkA8 - subBegin) >> 3));
         }

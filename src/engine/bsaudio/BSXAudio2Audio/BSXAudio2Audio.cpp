@@ -46,7 +46,7 @@ namespace {
 // Struct_140cd7470_cursor: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140cd7470_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* sound;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd7470_cursor) == 0x10, "Struct_140cd7470_cursor layout");
 }
@@ -335,7 +335,7 @@ void BSXAudio2Audio::Shutdown() {
         }
         char* tableEnd = (char*)&((Struct_g_pMonitorAPO_el*)tableBegin)[(uint64_t)(unsigned)g_BSXAudio2Audio_BSTArrayBase];  // src: GUESS (medium) end of 16-byte entries
         for (; (char*)cursor != tableEnd; ++cursor) {
-            char* sound = cursor->unk08;  // src: GUESS (medium) held sub-object
+            char* sound = cursor->sound;  // src: GUESS (medium) held sub-object
             if (sound)
                 ((void (*)(void*))(*(IXAudio2Voice_vtbl**)sound)->DestroyVoice)(sound);
             char* obj = *(char**)cursor;  // src: GUESS (medium) held object
@@ -354,7 +354,7 @@ void BSXAudio2Audio::Shutdown() {
         }
         char* tableEnd = (char*)&((Struct_g_pMonitorAPO_el*)tableBegin)[(uint64_t)(unsigned)g_BSXAudio2Audio_CreateMonitor_BSTArrayBase];  // src: GUESS (medium) end of 16-byte entries
         for (; (char*)cursor != tableEnd; ++cursor) {
-            char* sound = cursor->unk08;  // src: GUESS (medium) held sub-object
+            char* sound = cursor->sound;  // src: GUESS (medium) held sub-object
             if (sound)
                 ((void (*)(void*))(*(IXAudio2Voice_vtbl**)sound)->DestroyVoice)(sound);
             char* obj = *(char**)cursor;  // src: GUESS (medium) held object

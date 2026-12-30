@@ -37,7 +37,7 @@ struct Struct_1413e4560_a1 {
     unsigned char unk1A0[0x82D8];       // 1A0  src: SHAPE (embedded object: address only)
     unsigned int unk8478;               // 8478
     unsigned char _pad_847C[0x4];
-    long long unk8480;                  // 8480
+    long long errorCode;                  // 8480  src: GUESS (low)
     unsigned char unk8488[0x8];         // 8488  src: SHAPE (embedded object: address only)
     unsigned long long unk8490;         // 8490
     char unk8498;                       // 8498
@@ -133,7 +133,7 @@ extern "C" void sub_1413e4560(Struct_1413e4560_a1* self /* src: GUESS (medium) *
         }
 
         self->unk8478 = 5;
-        self->unk8480 = errorCode;
+        self->errorCode = errorCode;
         const char* finalStr = msg.c_str();
         self->unk8490 = 0;
         self->unk8498 = 0;

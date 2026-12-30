@@ -23,7 +23,7 @@ namespace {
 // Struct_1401d4760_runtimeType: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d4760_runtimeType {
     unsigned char _pad_0[0x8];
-    Struct_1401d4760_runtimeType* unk08;  // 08
+    Struct_1401d4760_runtimeType* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d4760_runtimeType) == 0x10, "Struct_1401d4760_runtimeType layout");
 }
@@ -32,7 +32,7 @@ namespace {
 // Struct_1401d4760_childList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401d4760_childList {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     unsigned short unk122;  // 122
     unsigned char _pad_124[0x4];
@@ -57,7 +57,7 @@ extern "C" void sub_1401d4760(Opaque_1401d4760_owner* owner /* src: GUESS (low) 
         Struct_1401d4760_runtimeType* runtimeType /* src: GUESS (low) */ = (Struct_1401d4760_runtimeType*)(*(void* (**)(void*))(*(char**)node + 0x10))(node);
         if (runtimeType) {
             while (runtimeType != (void*)BSBlastNode_ms_RTTI) {
-                runtimeType = runtimeType->unk08;
+                runtimeType = runtimeType->next;
                 if (!runtimeType)
                     goto LABEL_10;
             }
@@ -77,7 +77,7 @@ extern "C" void sub_1401d4760(Opaque_1401d4760_owner* owner /* src: GUESS (low) 
             unsigned i /* src: GUESS (medium) */ = 0;
             if (childList->unk122) {
                 do {
-                    void** children /* src: GUESS (medium) */ = (void**)childList->unk118;
+                    void** children /* src: GUESS (medium) */ = (void**)childList->children;
                     sub_1401d4760(owner, (unsigned char*)children[i], index, table);
                     i = i + 1;
                 } while (i < childList->unk122);

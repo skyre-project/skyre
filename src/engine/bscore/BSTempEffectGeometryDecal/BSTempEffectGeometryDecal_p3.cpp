@@ -84,7 +84,7 @@ namespace {
 struct Struct_1404ab410_partitions {
     unsigned char _pad_0[0x3A];
     unsigned char unk3A[0xE];           // 3A  src: SHAPE (embedded object: address only)
-    char* unk48;                        // 48
+    char* vbHolder;                        // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ab410_partitions) == 0x50, "Struct_1404ab410_partitions layout");
 }
@@ -177,7 +177,7 @@ struct Struct_1404ab410_triShape {
     float unkAC;                        // AC
     unsigned char _pad_B0[0x78];
     void* unk128;                       // 128
-    void* unk130;                       // 130
+    void* skin;                       // 130  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404ab410_triShape) == 0x138, "Struct_1404ab410_triShape layout");
 }
@@ -392,7 +392,7 @@ void BSTempEffectGeometryDecal::DecalProjection() {
                 pPart += 5;
             }
 
-            Struct_1404ab410* vbHolder = (Struct_1404ab410*)partitions->unk48;
+            Struct_1404ab410* vbHolder = (Struct_1404ab410*)partitions->vbHolder;
             u64 vertexDesc = vbHolder->unk10;
             uint32_t vertStride = (vertexDesc * 4) & 0x3c;
             char* rawVerts = (char*)vbHolder->unk20;
@@ -676,11 +676,11 @@ void BSTempEffectGeometryDecal::DecalProjection() {
 
                     refNode = (Struct_1404ab410_refNode*)this->attachedGeometry;
                     volatile long* newSkin = (volatile long*)refNode->skinInstance;
-                    volatile long* curSkin = (volatile long*)triShape->unk130;
+                    volatile long* curSkin = (volatile long*)triShape->skin;
                     if (curSkin != newSkin) {
                         if (newSkin)
                             _InterlockedIncrement(newSkin + 2);
-                        *(volatile long**)&triShape->unk130 = newSkin;
+                        *(volatile long**)&triShape->skin = newSkin;
                         if (curSkin && _InterlockedExchangeAdd(curSkin + 2, -1) == 1)
                             ((void(__fastcall*)(volatile long*))(*(const NiRefObject_vtbl**)curSkin)->DeleteThis)(curSkin);  // class: GUESS (confidence: high) (read, not recorded)
                     }

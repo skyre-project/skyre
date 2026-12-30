@@ -33,7 +33,7 @@ namespace {
 struct Struct_140dfd540_src {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
-    long long unk10;                    // 10
+    long long lenA;                    // 10  src: GUESS (low)
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -51,9 +51,9 @@ extern "C" unsigned long long GStringDH_CopyConstructHelper(void*, void*, void*)
 extern "C" unsigned* sub_140dfd540(Struct_140dfd540_dst* dst /* src: GUESS (medium) */, Struct_140dfd540_src* src /* src: GUESS (medium) */, long long n /* src: GUESS (low) */) {
     *(unsigned*)dst = 1;  // tag
     long long lenA = n;  // src: GUESS (low)
-    if (!lenA) lenA = src->unk10;
+    if (!lenA) lenA = src->lenA;
     GStringDH_CopyConstructHelper((unsigned*)dst + 2, &src->unk08, (void*)lenA);  // src: GUESS (low)
-    if (!n) n = src->unk10;
+    if (!n) n = src->lenA;
     GStringDH_CopyConstructHelper((unsigned*)dst + 6, &src->unk18, (void*)n);  // src: GUESS (low)
     // addref the first ref-counted pointer (refcount lives at +8)
     int* refObj0 = (int*)src->unk28;  // src: GUESS (low)

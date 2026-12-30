@@ -19,7 +19,7 @@ namespace {
 // Struct_1410d5520_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d5520_v9 {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int createPredictiveAgents;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d5520_v9) == 0x14, "Struct_1410d5520_v9 layout");
 }
@@ -36,7 +36,7 @@ extern "C" void* sub_1410d5520(hkpContinuousSimulation* self, hkpAgentNnEntry* e
     *(long long*)&processOutput->potentialContacts = 0;
     Struct_1410d5520_v9* qualityInfo = (Struct_1410d5520_v9*)&((Struct_1410d5520_collisionQualityInfo_el*)processInput->dispatcher->collisionQualityInfo)[(long long)(signed char)(int8_t)entry->collisionQualityIndex];
     *(void**)&processInput->collisionQualityInfo = qualityInfo;
-    processInput->createPredictiveAgents = qualityInfo->unk10;
+    processInput->createPredictiveAgents = qualityInfo->createPredictiveAgents;
     void* result = hkAgentNnMachine_ProcessAgent(entry, processInput, processOutput, (void*)entry->contactMgr);
     if (hkOutOfMemoryState != 1) {
         if ((char*)(void*)processOutput->firstFreeContactPoint != unk10)

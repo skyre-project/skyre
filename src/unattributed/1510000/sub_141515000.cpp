@@ -9,7 +9,7 @@
 namespace {
 // Struct_141515000_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141515000_cur {
-    Struct_141515000_cur* unk00;  // 00
+    Struct_141515000_cur* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -29,7 +29,7 @@ namespace {
 // Struct_141515000_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141515000_ctx {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* ctxSub;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x1C];
     unsigned char unk3C[0x4];  // 3C  src: SHAPE (embedded object: address only)
 };
@@ -64,7 +64,7 @@ namespace {
 struct Struct_141515000_stateObj {
     Struct_141515000_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int index;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141515000_stateObj) == 0x18, "Struct_141515000_stateObj layout");
@@ -96,12 +96,12 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
     unsigned char isVisible = obj->WithinFrustum(fr);  // src: GUESS (medium)
     Struct_141515000_stateObj* stateObj = (Struct_141515000_stateObj*)state->unk18;  // src: GUESS (medium)
     X16 res;
-    if (stateObj->unk10 != 0) {
-        int idx = stateObj->unk10;
+    if (stateObj->index != 0) {
+        int idx = stateObj->index;
         res = *(X16*)(g_ShadowSceneNode_ResolveShadowVisibilityState_data + (long long)idx * 16);
     } else {
         unsigned char unresolved = 1;  // src: GUESS (low)
-        NiCamera* ctxSub = (NiCamera*)ctx->unk18;  // src: GUESS (low)
+        NiCamera* ctxSub = (NiCamera*)ctx->ctxSub;  // src: GUESS (low)
         ShadowSceneNode* P = g_pMainShadowSceneNode;
         long long rdx = (long long)P->portalGraph;
         char* node = *(char**)((char*)rdx + 0x10);
@@ -110,7 +110,7 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
             do {
                 if (!unresolved) break;
                 char** slot = (char**)&cur->unk10;
-                cur = cur->unk00;
+                cur = cur->next;
                 Struct_141515000_entry* entry = (Struct_141515000_entry*)*slot;  // src: GUESS (low)
                 if (entry) {
                     unsigned char entryVisible = (*(unsigned char (**)(char*, long long, long long))(*(char**)entry + 0x128))((char*)entry, rdx, isVisible);  // src: GUESS (low)
@@ -147,14 +147,14 @@ extern "C" X16* sub_141515000(X16* out /* src: GUESS (medium) */, Struct_1415150
         Struct_141515000_stateObj* stateData = (Struct_141515000_stateObj*)state->unk18;  // src: GUESS (medium)
         if (isVisible) {
             if (unresolved) {
-                stateData->unk10 = 1;
+                stateData->index = 1;
                 res = *(X16*)g_ShadowSceneNode_ResolveShadowVisibilityState_vector;
             } else {
-                stateData->unk10 = 3;
+                stateData->index = 3;
                 res = *(X16*)g_ShadowSceneNode_ResolveShadowVisibilityState_vector_3;
             }
         } else {
-            stateData->unk10 = 2;
+            stateData->index = 2;
             res = *(X16*)g_ShadowSceneNode_ResolveShadowVisibilityState_vector_2;
         }
     }

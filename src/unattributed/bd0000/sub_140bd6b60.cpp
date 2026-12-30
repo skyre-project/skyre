@@ -23,7 +23,7 @@ struct Struct_140bd6b60_table {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd6b60_table) == 0xA0, "Struct_140bd6b60_table layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_140bd6b60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd6b60_node {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int index;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6b60_node) == 0x18, "Struct_140bd6b60_node layout");
 }
@@ -49,18 +49,18 @@ extern "C" char sub_140bd6b60(Struct_140bd6b60_self* self /* src: GUESS (medium)
     Struct_140bd6b60_table* table = (Struct_140bd6b60_table*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)table->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)table->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     Struct_140bd6b60_node* node = (Struct_140bd6b60_node*)(buckets + 0x18 * (unsigned long long)(hash & (table->unk7C - 1)));  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != *key) {
-        node = (Struct_140bd6b60_node*)node->unk10;
+        node = (Struct_140bd6b60_node*)node->next;
         if ((char*)node == (char*)table->unk88)
             return 0;
     }
-    long long index = node->unk08;  // src: GUESS (medium)
+    long long index = node->index;  // src: GUESS (medium)
     if ((int)index < 0 || (int)index >= resolved->count)
         return 0;
     float valueF = value;  // src: GUESS (low)

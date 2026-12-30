@@ -15,7 +15,7 @@ namespace {
 // Struct_140d6e370_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d6e370_node {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d6e370_node) == 0x18, "Struct_140d6e370_node layout");
 }
@@ -29,7 +29,7 @@ extern "C" void sub_140d6e370(GRenderer* renderer /* src: GUESS (medium) */, uns
         end = 0;
     while ((char*)node != end) {
         char* cur = (char*)node;
-        node = (Struct_140d6e370_node*)node->unk10;
+        node = (Struct_140d6e370_node*)node->next;
         (*(void (**)(void*, void*, unsigned int))(*(char**)cur + 0x8))(cur, self, visitArg);
     }
 }

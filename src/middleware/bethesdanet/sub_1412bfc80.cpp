@@ -27,7 +27,7 @@ namespace {
 // Struct_1412bfc80_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bfc80_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bfc80_a3) == 0x40, "Struct_1412bfc80_a3 layout");
 }
@@ -49,7 +49,7 @@ extern "C" long long sub_1412bfc80(Struct_1412bfc80_a1* self /* src: GUESS (medi
             typedef void* v14_ff_t;
             v14_ff_t& copy = *reinterpret_cast<v14_ff_t*>(v13_ff + 0x38);
             copy = 0;
-            void*** unk38 = (void***)callback->unk38;
+            void*** unk38 = (void***)callback->function;
             if (unk38)
                 copy = ((void* (*)(void*, void*))(**unk38))(unk38, v13);
             Rec* r = BSPlatform_ContentId_ContentId_Copy((Rec*)buffer, (const Rec*)object);
@@ -57,10 +57,10 @@ extern "C" long long sub_1412bfc80(Struct_1412bfc80_a1* self /* src: GUESS (medi
         }
     }
     BSPlatform_ContentId_dtor(object);
-    char* function = (char*)callback->unk38;
+    char* function = (char*)callback->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, function != (char*)callback);
-        callback->unk38 = 0;
+        callback->function = 0;
     }
     return result;
 }

@@ -22,7 +22,7 @@ struct Struct_140378e80_msg {
     unsigned char _pad_0[0x18];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* stream;                        // 20  src: GUESS (low)
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
 };
@@ -162,7 +162,7 @@ found_stream:
         }
 
     after_lookup:
-        msg->unk20 = stream;
+        msg->stream = stream;
         unsigned int handle;  // src: GUESS (medium)
         if (apRefObject && (apRefObject->_refCount & 0x3ff) == 0) {
             handle = BSUntypedPointerHandle_16_10_hNull;

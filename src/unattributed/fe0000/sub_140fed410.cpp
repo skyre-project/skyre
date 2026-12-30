@@ -7,7 +7,7 @@ struct Struct_140fed410_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long slots;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -27,10 +27,10 @@ extern "C" long long sub_140fed410(Struct_140fed410_self* self /* src: GUESS (me
     long long head;  // src: GUESS (medium)
     if (self->unk08) {
         do {
-            for (head = self->unk10;
+            for (head = self->slots;
                  *(long long*)(head + (size_t)slot * 8);
-                 head = self->unk10) {
-                char* slots = (char*)self->unk10;  // src: GUESS (medium)
+                 head = self->slots) {
+                char* slots = (char*)self->slots;  // src: GUESS (medium)
                 Struct_140fed410_node* node = (Struct_140fed410_node*)*(void**)(slots + (size_t)slot * 8);  // src: GUESS (medium)
                 // unlink the first node of this slot's list
                 *(void**)(slots + (size_t)slot * 8) = node->unk00;

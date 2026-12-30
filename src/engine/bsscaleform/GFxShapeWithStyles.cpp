@@ -9,7 +9,7 @@ struct Struct_140e282e0_dst {
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned char _pad_18[0x3C];
-    unsigned int unk54;                 // 54
+    unsigned int count;                 // 54  src: GUESS (low)
     unsigned int unk58;                 // 58
     unsigned char _pad_5C[0x4];
 };
@@ -35,7 +35,7 @@ void GFxShapeWithStyles::GetFillAndLineStyles_140e282e0(void* dst__p) {
     GVClass_141a3e7f0* src /* src: GUESS (high) */ = (GVClass_141a3e7f0*)this;
     Struct_140e282e0_dst* dst /* src: GUESS (high) */ = (Struct_140e282e0_dst*)dst__p;
     unsigned count = src->unk90;  // src: GUESS (medium)
-    dst->unk54 = count;
+    dst->count = count;
     unsigned flag = src->unkA8;  // src: GUESS (low)
     dst->unk58 = flag;
     // Copy the first 8-byte pointer only when count is non-zero.

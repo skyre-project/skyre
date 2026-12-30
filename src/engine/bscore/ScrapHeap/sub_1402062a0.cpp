@@ -72,7 +72,7 @@ namespace {
 // Struct_1402062a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402062a0_prev {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long freeNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402062a0_prev) == 0x10, "Struct_1402062a0_prev layout");
 }
@@ -173,7 +173,7 @@ extern "C" void sub_1402062a0(clib::BSTScatterTableBody* table /* src: GUESS (me
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            prev->unk08 = (unsigned long long)freeNode;
+                            prev->freeNode = (unsigned long long)freeNode;
                             *(Ent*)dstBucket = *(Ent*)i;
                             dstBucket->unk08 = (unsigned long long)table->sentinel;
                         }

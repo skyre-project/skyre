@@ -66,7 +66,7 @@ namespace {
 // Struct_140b81280_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b81280_result {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -161,12 +161,12 @@ extern "C" void* sub_140b81280(Struct_140b81280_a1* self) {
     self->unk08 = 0;
     Struct_140b81280_result* result = (Struct_140b81280_result*)TlsGetValue(hkMonitorStream_m_instance);
     void* ret = result;
-    Struct_140b81280_v23* monitorEntry = (Struct_140b81280_v23*)result->unk08;
+    Struct_140b81280_v23* monitorEntry = (Struct_140b81280_v23*)result->monitorEntry;
     if ((char*)monitorEntry < (char*)result->unk18) {
         monitorEntry->unk00 = str_Et;
         unsigned long long t2 = __rdtsc();
         monitorEntry->unk08 = t2;
-        result->unk08 = &monitorEntry->unk10;
+        result->monitorEntry = &monitorEntry->unk10;
         ret = (void*)t2;
     }
     return ret;

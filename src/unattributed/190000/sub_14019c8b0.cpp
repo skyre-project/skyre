@@ -18,7 +18,7 @@ namespace {
 // Struct_14019c8b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14019c8b0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019c8b0_node) == 0x10, "Struct_14019c8b0_node layout");
 }
@@ -27,13 +27,13 @@ extern "C" void PrunePendingNodeList(long long* self);  // 14019eaa0
 
 extern "C" void sub_14019c8b0(PendingNodeList* list /* src: GUESS (medium) */, Struct_14019c8b0_node* node /* src: GUESS (medium) */) {
     Struct_14019c8b0* const self_ = (Struct_14019c8b0*)list;
-    Struct_14019c8b0_node* oldRef = (Struct_14019c8b0_node*)node->unk08;  // src: GUESS (medium) previous refcounted pointer held by node
+    Struct_14019c8b0_node* oldRef = (Struct_14019c8b0_node*)node->ref;  // src: GUESS (medium) previous refcounted pointer held by node
     if (oldRef) {
-        node->unk08 = 0;
-        if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
+        node->ref = 0;
+        if (_InterlockedExchangeAdd((volatile long*)&oldRef->ref, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);
     }
-    node->unk08 = self_->unk20;
+    node->ref = self_->unk20;
     ++*(int*)&self_->unk18;
     Struct_14019c8b0_owner* owner = (Struct_14019c8b0_owner*)list->head;  // src: GUESS (medium) object that owns the list
     int count = self_->unk18;  // src: GUESS (medium) element count after insert

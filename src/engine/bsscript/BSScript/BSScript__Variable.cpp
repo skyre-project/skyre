@@ -111,7 +111,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 namespace {
 // Struct_141490a30_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141490a30_dst {
-    unsigned int unk00;  // 00
+    unsigned int typeTag;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* value;  // 08  // src: FO4_PDB (confidence: medium) (BSScript::Variable::uiValue)
 };
@@ -395,7 +395,7 @@ long long* BSScript__Variable::AsArrayReference() {
 void* BSScript__Variable::FromArray(ScriptBoundObjectRef** src /* src: GUESS (medium) */) {
     SKD_FN(141490a30);
     Struct_141490a30_dst* dst /* src: GUESS (medium) */ = (Struct_141490a30_dst*)this;
-    unsigned typeTag = dst->unk00;  // src: GUESS (medium) variant type tag at offset 0
+    unsigned typeTag = dst->typeTag;  // src: GUESS (medium) variant type tag at offset 0
     void* copied = (void*)(uintptr_t)(unsigned)(typeTag - 0xB);  // src: GUESS (low)
     // Only tag ranges 0xB..0xF and odd tags >= 0x10 take the guarded assign path.
     if ((unsigned)(typeTag - 0xB) <= 4 || (typeTag >= 0x10 && (typeTag & 1) != 0)) {

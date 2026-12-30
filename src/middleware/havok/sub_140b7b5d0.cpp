@@ -6,7 +6,7 @@
 namespace {
 // Struct_140b7b5d0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b7b5d0_a2 {
-    long long unk00;                    // 00
+    long long headA;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140b7b5d0_a2) == 0x10, "Struct_140b7b5d0_a2 layout");
@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140b7b5d0_v3) == 0x8, "Struct_140b7b5d0_v3 layout");
 }
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_140b7b5d0(hkpBroadPhaseBorderListener* a1 /* src: LE_MAP */, Struct_140b7b5d0_a2* pairIn /* src: GUESS (medium) */) {
-    Struct_140b7b5d0_v3* headA = (Struct_140b7b5d0_v3*)pairIn->unk00;
+    Struct_140b7b5d0_v3* headA = (Struct_140b7b5d0_v3*)pairIn->headA;
     __int64 result;
     if (headA->unk04 == 3) {
         Struct_140b7b5d0_p* p = (Struct_140b7b5d0_p*)pairIn->unk08;
@@ -51,7 +51,7 @@ extern "C" __int64 sub_140b7b5d0(hkpBroadPhaseBorderListener* a1 /* src: LE_MAP 
     if (q->unk04 == 3) {
         char* rootB = (char*)q + (signed char)q->unk05;
         char* obj2 = rootB + (signed char)rootB[0x20];
-        char* targetArg = (char*)pairIn->unk00;
+        char* targetArg = (char*)pairIn->headA;
         targetArg = targetArg + (signed char)targetArg[5];
         return (*(__int64 (**)(void*, void*))(*(char**)obj2 + 0x40))(obj2, targetArg);
     }

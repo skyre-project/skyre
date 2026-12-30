@@ -37,7 +37,7 @@ struct Struct_1410b2030_shape {
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -267,14 +267,14 @@ __int64 bhkTriangleShape::Init(uint32_t* srcData /* src: GUESS (low) */) {
     *(uint32_t*)&shape->unk08 = 0x1FFFF;
     shape->unk10 = 0;
     shape->unk18 = 3;
-    shape->unk20 = radius;
+    shape->radius = radius;
     shape->unk00 = vtbl_1419ea130;
     _mm_storeu_ps((float*)&shape->unk30, rowA);
     _mm_storeu_ps((float*)&shape->unk40, rowB);
     _mm_storeu_ps((float*)&shape->unk50, rowC);
     shape->unk28 = 0x60000;
     _mm_storeu_ps((float*)&shape->unk60, _mm_setzero_ps());
-    *(uint32_t*)&shape->unk20 = srcData[1];
+    *(uint32_t*)&shape->radius = srcData[1];
 
     this->SetReferencedObject((hkReferencedObject*)shape);
     hkReferencedObject_RemoveReference((RefObj*)shape);

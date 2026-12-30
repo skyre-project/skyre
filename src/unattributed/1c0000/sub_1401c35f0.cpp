@@ -9,22 +9,22 @@ namespace {
 // Struct_1401c35f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401c35f0_self {
     unsigned char _pad_0[0xD70];
-    void* unkD70;  // D70
+    void* entries;  // D70  src: GUESS (low)
     unsigned char _pad_D78[0x8];
-    unsigned int unkD80;  // D80
+    unsigned int index;  // D80  src: GUESS (low)
     unsigned char _pad_D84[0x4];
 };
 static_assert(sizeof(Struct_1401c35f0_self) == 0xD88, "Struct_1401c35f0_self layout");
 }
 extern "C" bool TESFile_GetMaster(TESFile*);  // 1401ce3e0
 extern "C" void* sub_1401c35f0(Struct_1401c35f0_self* self /* src: GUESS (medium) */) {
-    unsigned int index = self->unkD80;  // src: GUESS (medium) (loop index, starts at count)
+    unsigned int index = self->index;  // src: GUESS (medium) (loop index, starts at count)
     Opaque_1401c35f0_entry* result = 0;  // src: GUESS (medium) (first matching entry found so far)
     if ((int)index < 0) return 0;
     do {
         if (result != 0) return result;
-        if (index < self->unkD80) {
-            void** entries = (void**)self->unkD70;  // src: GUESS (medium) (array base pointer)
+        if (index < self->index) {
+            void** entries = (void**)self->entries;  // src: GUESS (medium) (array base pointer)
             Opaque_1401c35f0_entry* entry = (Opaque_1401c35f0_entry*)entries[index];  // src: GUESS (medium) (element at index)
             if (entry != 0 && TESFile_GetMaster((TESFile*)entry) != 0) result = entry;
         }

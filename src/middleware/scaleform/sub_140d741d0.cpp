@@ -11,7 +11,7 @@ namespace {
 struct Struct_140d741d0_a {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long capacity;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d741d0_a) == 0x18, "Struct_140d741d0_a layout");
 }
@@ -23,7 +23,7 @@ extern "C" void sub_140d741d0(Struct_140d741d0_a* a, Opaque_140d741d0_unused* un
         if (cur != 0) {
             ((void (*)(void*, long long))VT(GMemory_pGlobalHeap, 0x60))(GMemory_pGlobalHeap, cur);
             a->unk00 = 0;
-            a->unk10 = 0;
+            a->capacity = 0;
             return;
         }
     } else {
@@ -31,12 +31,12 @@ extern "C" void sub_140d741d0(Struct_140d741d0_a* a, Opaque_140d741d0_unused* un
         if (cur != 0) {
             cur = ((long long (*)(void*, long long, unsigned long long))VT(GMemory_pGlobalHeap, 0x58))(GMemory_pGlobalHeap, cur, cap * 0x18);
             a->unk00 = cur;
-            a->unk10 = cap;
+            a->capacity = cap;
             return;
         }
         int tag = 2;
         cur = ((long long (*)(void*, unsigned long long, void*))VT(GMemory_pGlobalHeap, 0x50))(GMemory_pGlobalHeap, cap * 0x18, &tag);
         a->unk00 = cur;
     }
-    a->unk10 = cap;
+    a->capacity = cap;
 }

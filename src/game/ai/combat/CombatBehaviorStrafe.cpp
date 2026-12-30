@@ -77,12 +77,12 @@ namespace {
 // Struct_1408c40a0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408c40a0_ctx {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int firstId;                 // 28  src: GUESS (low)
+    unsigned int secondId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
+    void* actor;                        // D0  src: GUESS (low)
     Struct_1408c40a0_target* unkD8;     // D8
 };
 static_assert(sizeof(Struct_1408c40a0_ctx) == 0xE0, "Struct_1408c40a0_ctx layout");
@@ -190,10 +190,10 @@ void CombatBehaviorStrafe::Enter() {
     Actor* actor;
     unsigned firstId;
     if (ctx->unkC8) {
-        actor = (Actor*)ctx->unkD0;
+        actor = (Actor*)ctx->actor;
         firstId = 0;
     } else {
-        firstId = ctx->unk28;
+        firstId = ctx->firstId;
         actor = nullptr;
     }
 
@@ -216,7 +216,7 @@ void CombatBehaviorStrafe::Enter() {
         target = ctx2->unkD8;
         secondId = 0;
     } else {
-        secondId = ctx2->unk2C;
+        secondId = ctx2->secondId;
         target = nullptr;
     }
 

@@ -19,10 +19,10 @@ struct Struct_1410ab060_container {
     unsigned char unk08[0x8];           // 08
     Struct_1410ab060_unk10_el* unk10;   // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int auxCapacityBits;                          // 1C  src: GUESS (low)
     void* unk20;                        // 20
     int unk28;                          // 28
-    int unk2C;                          // 2C
+    int capacityBits;                          // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410ab060_container) == 0x30, "Struct_1410ab060_container layout");
 }
@@ -34,7 +34,7 @@ extern "C" void sub_1410ab060(Struct_1410ab060_container* container /* src: GUES
     try {
         // Clear the first array's count before freeing its storage.
         container->unk28 = 0;
-        int capacityBits = container->unk2C;  // src: GUESS (medium)
+        int capacityBits = container->capacityBits;  // src: GUESS (medium)
         if (capacityBits >= 0) {
             // Top bit flags an external buffer; only owned buffers are released here.
             unsigned count = (unsigned)capacityBits & 0x3fffffffu;  // src: GUESS (medium)
@@ -42,7 +42,7 @@ extern "C" void sub_1410ab060(Struct_1410ab060_container* container /* src: GUES
                 hkContainerHeapAllocator_s_alloc, container->unk20, count * 8);
         }
         container->unk20 = 0;
-        container->unk2C = 0x80000000;
+        container->capacityBits = 0x80000000;
         // Destroy elements from last to first.
         int elemIndex = container->unk18 - 1;  // src: GUESS (medium)
         if (elemIndex >= 0) {
@@ -55,14 +55,14 @@ extern "C" void sub_1410ab060(Struct_1410ab060_container* container /* src: GUES
         }
         container->unk18 = 0;
         // Second owned array, same capacity-bit scheme with 0x20-byte elements.
-        int auxCapacityBits = container->unk1C;  // src: GUESS (medium)
+        int auxCapacityBits = container->auxCapacityBits;  // src: GUESS (medium)
         if (auxCapacityBits >= 0) {
             unsigned count = (unsigned)auxCapacityBits & 0x3fffffffu;  // src: GUESS (medium)
             ((void (*)(void*, void*, unsigned))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 hkContainerHeapAllocator_s_alloc, container->unk10, count * 0x20);
         }
         container->unk10 = 0;
-        container->unk1C = 0x80000000;
+        container->auxCapacityBits = 0x80000000;
     } catch (...) {
         throw;
     }

@@ -58,7 +58,7 @@ namespace {
 struct Struct_140dc35e0_v10 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* focusedCharacter;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc35e0_v10) == 0x10, "Struct_140dc35e0_v10 layout");
 }
@@ -104,7 +104,7 @@ extern "C" long long sub_140dc35e0(Struct_140dc35e0_a1* fnCall /* src: GUESS (me
         char** focusedSlot = (char**)&((Struct_140dc35e0_base_el*)base)[((unsigned long long)*(unsigned char*)(base + (unsigned long long)controllerIndex + 0x2b4c) + 0x7b)];
         Struct_140dc35e0_v10* focusedProxy = (Struct_140dc35e0_v10*)*focusedSlot;
         if (focusedProxy) {
-            Struct_140dc35e0_v11* focusedCharacter = (Struct_140dc35e0_v11*)focusedProxy->unk08;
+            Struct_140dc35e0_v11* focusedCharacter = (Struct_140dc35e0_v11*)focusedProxy->focusedCharacter;
             if (focusedCharacter) {
                 ++focusedCharacter->unk08;
                 ++focusedCharacter->unk08;

@@ -56,7 +56,7 @@ namespace {
 // Struct_1408ab900_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ab900_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408ab900_mgr* unk6A0;  // 6A0
+    Struct_1408ab900_mgr* mgr;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ab900_tls) == 0x6A8, "Struct_1408ab900_tls layout");
 }
@@ -64,11 +64,11 @@ namespace {
 // Struct_1408ab900_threadState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ab900_threadState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int targetHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* targetRef;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ab900_threadState) == 0xD8, "Struct_1408ab900_threadState layout");
 }
@@ -216,16 +216,16 @@ void CombatBehaviorLandNearby::Enter() {
     SKD_FN(1408ab900);
     volatile long** pathRef /* src: GUESS (medium) */ = (volatile long**)this;
     Struct_1408ab900_tls* tls = (Struct_1408ab900_tls*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408ab900_mgr* mgr = tls->unk6A0;
+    Struct_1408ab900_mgr* mgr = tls->mgr;
     Struct_1408ab900_threadState* threadState = (mgr->unk158)->unk20;  // src: GUESS (medium) thread state block
 
     char* targetRef = nullptr;  // src: GUESS (medium) current target object
     unsigned int targetHandle = 0;  // src: GUESS (medium) handle to the target
     if (threadState->unkC8 != 0) {
-        targetRef = (char*)threadState->unkD0;
+        targetRef = (char*)threadState->targetRef;
         targetHandle = 0;
     } else {
-        targetHandle = threadState->unk28;
+        targetHandle = threadState->targetHandle;
         targetRef = nullptr;
     }
 
@@ -319,7 +319,7 @@ void CombatBehaviorLandNearby::Enter() {
         }
         CombatPath_Start((long long*)*pathRef);
     } else {
-        Struct_1408ab900_mgr* mgr2 = tls->unk6A0;
+        Struct_1408ab900_mgr* mgr2 = tls->mgr;
         CombatBehaviorThread_SetStatus((char*)mgr2, (char*)1);
         CombatBehaviorThread_Ascend((char*)mgr2);
     }

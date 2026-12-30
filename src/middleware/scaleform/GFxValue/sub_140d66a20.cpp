@@ -46,7 +46,7 @@ namespace {
 // Struct_140d66a20_r: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d66a20_r {
     unsigned char _pad_0[0x68];
-    unsigned int unk68;  // 68
+    unsigned int floatCount;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140d66a20_r) == 0x70, "Struct_140d66a20_r layout");
@@ -78,7 +78,7 @@ static_assert(sizeof(Struct_140d66a20_self) == 0x348, "Struct_140d66a20_self lay
 namespace {
 // Struct_140d66a20_v3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d66a20_v3 {
-    void* unk00;                        // 00
+    void* stringNode;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x44];
     void* unk50;                        // 50
@@ -102,7 +102,7 @@ extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medi
         unk340 = (Struct_140d66a20_v3*)(*(void* (**)(void*, unsigned int, unsigned int))(*(char**)obj + 0x50))(obj, 0x70, 0);
         if (unk340) {
             Struct_140d66a20_v7* stringNode = (Struct_140d66a20_v7*)GASStringManager_CreateStringNode_09c80(self->unk258->unk4F8, 0);
-            unk340->unk00 = stringNode;
+            unk340->stringNode = stringNode;
             ++stringNode->unk10;
             unk340->unk08 = 0;
             unk340->unk50 = 0;
@@ -120,6 +120,6 @@ extern "C" void* sub_140d66a20(Struct_140d66a20_self* sprite /* src: GUESS (medi
     Struct_140d66a20_rcx* rcx = (Struct_140d66a20_rcx*)self->unk340;
     rcx->unk60 = (char*)&rcx->unk0C;
     Struct_140d66a20_r* r = (Struct_140d66a20_r*)self->unk340;
-    r->unk68 = floatCount;
+    r->floatCount = floatCount;
     return r;
 }

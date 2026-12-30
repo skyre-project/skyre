@@ -31,7 +31,7 @@ namespace {
 struct Struct_1411f3580_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3580_node) == 0x18, "Struct_1411f3580_node layout");
 }
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
     char* table = (char*)owner->unk10C0;  // src: GUESS (medium) bucket array
     if (table) {
         Struct_1411f3580_node* node = &((Struct_1411f3580_node*)table)[((unsigned long long)keyHash & (unsigned long long)(owner->unk10A4 - 1))];  // src: GUESS (medium) current chain node
-        bool done = node->unk10 == 0;  // src: GUESS (low)
+        bool done = node->next == 0;  // src: GUESS (low)
         for (; !done; done = ((unsigned long long*)node == (unsigned long long*)owner->unk10B0)) {
             if (node->unk00 == keyValue) {
                 Struct_1411f3580_entry* entry = (Struct_1411f3580_entry*)node->unk08;  // src: GUESS (medium)
@@ -97,7 +97,7 @@ extern "C" unsigned int sub_1411f3580(long long* ownerPtr /* src: GUESS (medium)
                 result = PathingTaskData_GetRayCastPath(entryRef.p, (void*)rayOrigin, (void*)rayDirection, rayResult);
                 break;
             }
-            node = (Struct_1411f3580_node*)node->unk10;
+            node = (Struct_1411f3580_node*)node->next;
         }
     }
     return result;

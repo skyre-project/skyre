@@ -62,7 +62,7 @@ namespace {
 // Struct_140c96900_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c96900_Value {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -82,12 +82,12 @@ struct V16 {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" bool* sub_140c96900(long long gskCtx /* src: GUESS (low) */, bool* out /* src: GUESS (medium) */, hkpShapeRayCastInput* shapeRayCastInput, hkpShapeRayCastOutput* shapeRayCastOutput, V16* flagIn /* src: GUESS (low) */) {
     Struct_140c96900_Value* Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c96900_v10* unk08 = (Struct_140c96900_v10*)Value->unk08;
+    Struct_140c96900_v10* unk08 = (Struct_140c96900_v10*)Value->timerCommand;
     if ((unsigned long long)unk08 < Value->unk18) {
         unk08->unk00 = str_TtGJKRayCast;
         unsigned long long t = __rdtsc();
         unk08->unk08 = t;
-        Value->unk08 = (unsigned long long)&unk08->unk10;
+        Value->timerCommand = (unsigned long long)&unk08->unk10;
     }
     Struct_140c96900_v12* copy = (Struct_140c96900_v12*)flagIn;
     // (fix 2026-10-27 split-local: retail unitCol|v24|v25 @rsp+0x40..0x6f as ONE object; sub_140c96ab0 reads all three)
@@ -113,12 +113,12 @@ extern "C" bool* sub_140c96900(long long gskCtx /* src: GUESS (low) */, bool* ou
     rotationColumnC.w[2] = 0x3f800000;
     hkpGsk_linearCast(gskCtx, &flagIn, (long long)shapeRayCastInput, 0, &unitCol, (long long)shapeRayCastOutput, &recA);
     Value = (Struct_140c96900_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c96900_v17* timerCommand = (Struct_140c96900_v17*)Value->unk08;
+    Struct_140c96900_v17* timerCommand = (Struct_140c96900_v17*)Value->timerCommand;
     if ((unsigned long long)timerCommand < Value->unk18) {
         timerCommand->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         timerCommand->unk08 = t;
-        Value->unk08 = (unsigned long long)&timerCommand->unk10;
+        Value->timerCommand = (unsigned long long)&timerCommand->unk10;
     }
     if (!*(unsigned char*)&flagIn || *(float*)&recB.w[0] == 0.0f) {
         *out = 0;

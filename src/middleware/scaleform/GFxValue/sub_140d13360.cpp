@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_140d13360_holder) == 0x14, "Struct_140d13360_holder 
 namespace {
 // Struct_140d13360_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d13360_cur {
-    void* unk00;                        // 00
+    void* name;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140d13360_cur) == 0x10, "Struct_140d13360_cur layout");
@@ -112,7 +112,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
             unsigned char val[48];
             GASValue_ctor_0baa0(val, (long long*)&wrap);
 
-            const char* name = (const char*)cur->unk00;
+            const char* name = (const char*)cur->name;
             size_t len = -1;
             do {
                 ++len;
@@ -141,7 +141,7 @@ extern "C" void sub_140d13360(GASPrototypeBase* a1, GASObject* owner /* src: GUE
 
             ++idx;
             cur = &((Struct_140d13360_cur*)tbl)[idx];
-        } while (cur->unk00);
+        } while (cur->name);
     }
 
     release_ref((char*)holder);

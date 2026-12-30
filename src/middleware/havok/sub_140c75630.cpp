@@ -19,7 +19,7 @@ namespace {
 // Struct_140c75630_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c75630_a2 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* stream;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x20];
     unsigned char unk50;  // 50
     unsigned char _pad_51[0x27];
@@ -62,19 +62,19 @@ extern "C" __int64 sub_140c75630(hkBinaryPackfileWriter* a1, Struct_140c75630_a2
         signature = tmp;
     }
 
-    hkStreamWriter* /* src: FO4_PDB */ stream = (hkStreamWriter*)writerState->unk28;
+    hkStreamWriter* /* src: FO4_PDB */ stream = (hkStreamWriter*)writerState->stream;
     Buf5 buf;
     buf.tag = 9;
     buf.val = signature;
     stream->write(&buf, 5);
 
     const char* str = (const char*)hkClass_getName((char*)klass);
-    void* stream2 = writerState->unk28;
+    void* stream2 = writerState->stream;
     int pos = (*(int (**)(void*))(*(uint64_t*)stream2 + 0x40))(stream2);
     hkCachedHashMap_insert_b5b10((Tab140ab5b10*)(&writerState->unk50), str, (void*)(intptr_t)(pos - dataStart));
 
-    void* stream3 = writerState->unk28;
+    void* stream3 = writerState->stream;
     uint64_t vtbl = *(uint64_t*)stream3;
     unsigned int len = hkString_strLen(str);
-    return (*(__int64 (**)(void*, const char*, unsigned int))(vtbl + 0x20))(writerState->unk28, str, len + 1);
+    return (*(__int64 (**)(void*, const char*, unsigned int))(vtbl + 0x20))(writerState->stream, str, len + 1);
 }

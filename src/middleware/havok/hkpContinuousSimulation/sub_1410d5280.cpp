@@ -29,11 +29,11 @@ namespace {
 // Struct_1410d5280_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410d5280_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* agent;                        // 08  src: GUESS (low)
     signed char unk10;                  // 10
     unsigned char _pad_11[0x7];
-    long long unk18;                    // 18
-    long long unk20;                    // 20
+    long long bodyA;                    // 18  src: GUESS (low)
+    long long bodyB;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410d5280_entry) == 0x28, "Struct_1410d5280_entry layout");
 }
@@ -42,7 +42,7 @@ namespace {
 // Struct_1410d5280_inputSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d5280_inputSlot {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int createPredictiveAgents;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410d5280_inputSlot) == 0x14, "Struct_1410d5280_inputSlot layout");
 }
@@ -51,7 +51,7 @@ namespace {
 // Struct_1410d5280_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d5280_cursor {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -62,7 +62,7 @@ namespace {
 // Struct_1410d5280_cursorEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d5280_cursorEnd {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -96,7 +96,7 @@ namespace {
 // Struct_1410d5280_tlsEnd: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410d5280_tlsEnd {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long cursorEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -139,7 +139,7 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium
     if ((uint64_t)cursor < tls->unk18) {
         cursor->unk00 = "TtNarrowPhase";
         uint64_t tsc = __rdtsc();
-        cursor->unk08 = tsc;
+        cursor->tsc = tsc;
         tls->unk08 = (uint64_t)&cursor->unk10;
     }
 
@@ -169,14 +169,14 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium
                                    : ((uint8_t*)entry + 0x3c0);
                 if ((uint8_t*)entry < end) {
                     do {
-                        __int64 bodyA = entry->unk18;
-                        __int64 bodyB = entry->unk20;
-                        _mm_prefetch(entry->unk08, _MM_HINT_T0);
+                        __int64 bodyA = entry->bodyA;
+                        __int64 bodyB = entry->bodyB;
+                        _mm_prefetch(entry->agent, _MM_HINT_T0);
                         _mm_prefetch((const char*)&((Struct_1410d5280_entry_b*)entry)->unk80[0], _MM_HINT_T0);
 
                         Struct_1410d5280_inputSlot* inputSlot = (Struct_1410d5280_inputSlot*)&((Struct_1410d5280_dispatcher_el*)&input->dispatcher->collisionQualityInfo[0].keepContact)[(__int64)(entry->unk10)];
                         *(long long*)&input->collisionQualityInfo = (__int64)inputSlot;
-                        input->createPredictiveAgents = inputSlot->unk10;
+                        input->createPredictiveAgents = inputSlot->createPredictiveAgents;
 
                         collector.cur = collector.buf;
                         collector.earlyOutDistance = *(float*)&initBits;
@@ -187,7 +187,7 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium
                             goto done;
                         }
                         if (collector.cur != collector.buf) {
-                            hkpContactMgr* agent = (hkpContactMgr*)entry->unk08;
+                            hkpContactMgr* agent = (hkpContactMgr*)entry->agent;
                             agent->processContactImpl((void*)bodyA, (void*)bodyB, input, &collector);
                         }
                         if (collector.earlyOutDistance != maxDist) {
@@ -203,11 +203,11 @@ extern "C" void sub_1410d5280(hkpContinuousSimulation* sim /* src: GUESS (medium
 
 done:
     Struct_1410d5280_tlsEnd* tlsEnd = (Struct_1410d5280_tlsEnd*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_1410d5280_cursorEnd* cursorEnd = (Struct_1410d5280_cursorEnd*)tlsEnd->unk08;
+    Struct_1410d5280_cursorEnd* cursorEnd = (Struct_1410d5280_cursorEnd*)tlsEnd->cursorEnd;
     if ((uint64_t)cursorEnd < tlsEnd->unk18) {
         cursorEnd->unk00 = str_Et;
         uint64_t tsc = __rdtsc();
-        cursorEnd->unk08 = tsc;
-        tlsEnd->unk08 = (uint64_t)&cursorEnd->unk10;
+        cursorEnd->tsc = tsc;
+        tlsEnd->cursorEnd = (uint64_t)&cursorEnd->unk10;
     }
 }

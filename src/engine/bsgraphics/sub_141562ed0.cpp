@@ -17,7 +17,7 @@ struct Opaque_141562ed0_table;
 namespace {
 // Struct_141562ed0_outResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141562ed0_outResult {
-    void** unk00;  // 00
+    void** listHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141562ed0_outResult) == 0x8, "Struct_141562ed0_outResult layout");
 }
@@ -64,5 +64,5 @@ extern "C" void sub_141562ed0(Struct_141562ed0_owner* owner /* src: GUESS (low) 
         if (!BSTScatterTable_InsertUnique_KeyAtValue(table, &key, &keyNode, &found))
             BSGraphics_Renderer_DestroyPixelShader(BSGraphics_gRenderer, node);
     }
-    *(void**)&outResult->unk00 = listHead;
+    *(void**)&outResult->listHead = listHead;
 }

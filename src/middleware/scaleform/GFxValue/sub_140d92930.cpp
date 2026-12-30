@@ -258,7 +258,7 @@ namespace {
 // Struct_140d92930_v70: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d92930_v70 {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* pool;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x58];
     unsigned char unk558;  // 558
     unsigned char _pad_559[0x7];
@@ -724,7 +724,7 @@ extern "C" char sub_140d92930(char* self /* src: GUESS (medium) */, char* a2, lo
             int m = (((Struct_140d92930_x80*)(((Struct_140d92930_a1*)self)->unk80))->unk1C4 >> 4) & 3;
             const char* s;
             size_t n;
-            char* pool = (char*)thirdContext->unk4F8;
+            char* pool = (char*)thirdContext->pool;
             if (m == 1) {
                 s = "shrink";
                 n = 6;

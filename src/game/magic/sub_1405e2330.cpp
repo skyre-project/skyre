@@ -9,8 +9,8 @@ namespace {
 struct Struct_1405e2330_self {
     unsigned char _pad_0[0xA0];
     unsigned char unkA0[0x50];          // A0  src: SHAPE (embedded object: address only)
-    unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
+    unsigned int weight;                 // F0  src: GUESS (low)
+    unsigned int count;                 // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405e2330_self) == 0xF8, "Struct_1405e2330_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" void crt_Init_thread_header(void* guard);  // 1415a7d0c
 extern "C" void AtExit_SharedRandomGenerator(void);  // 14173f640
 
 extern "C" unsigned long long* sub_1405e2330(Struct_1405e2330_self* self /* src: GUESS (high) */, unsigned long long* result /* src: GUESS (medium) */) {
-    unsigned weight = self->unkF0;  // src: GUESS (medium)
+    unsigned weight = self->weight;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
     try {
         if (ImageSpaceEffectTemporalAA_Render_guard > tlsBlock->initThreadEpoch) {
@@ -45,7 +45,7 @@ extern "C" unsigned long long* sub_1405e2330(Struct_1405e2330_self* self /* src:
     }
     unsigned roll = BSRandom_UnsignedInt(g_MersenneTwister, weight);  // src: GUESS (medium)
     unsigned index = 0;  // src: GUESS (medium)
-    unsigned count = self->unkF4;  // src: GUESS (medium)
+    unsigned count = self->count;  // src: GUESS (medium)
     if (count) {
         unsigned* entry = (unsigned*)&self->unkA0;  // src: GUESS (medium)
         while (roll >= *entry) {

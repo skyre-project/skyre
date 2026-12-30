@@ -112,9 +112,9 @@ struct Opaque_141535650_rtti2;
 namespace {
 // Struct_141535650_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141535650_dst {
-    void* unk00;  // 00
+    void* firstRef;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* secondRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141535650_dst) == 0x18, "Struct_141535650_dst layout");
 }
@@ -458,11 +458,11 @@ void BSParticleShaderGeometryEmitter::CollectObjects(NiObject* sceneObj /* src: 
                 if (subIdx != 0xFFFFFFFFu) {
                     Struct_141535650_dst* dst = (Struct_141535650_dst*)&((Struct_141535650_partitionArr_el*)(*(char**)partitionArr))[(size_t)subIdx];  // src: GUESS (low)
                     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)&entry1));
-                    Opaque_141535650_p0* firstRef = (Opaque_141535650_p0*)dst->unk00;
+                    Opaque_141535650_p0* firstRef = (Opaque_141535650_p0*)dst->firstRef;
                     if (firstRef)
                         _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)firstRef)->unk08);
-                    _mm_storeu_si128((__m128i*)&dst->unk10, entryCopy);
-                    Opaque_141535650_p1* secondRef = (Opaque_141535650_p1*)dst->unk10;
+                    _mm_storeu_si128((__m128i*)&dst->secondRef, entryCopy);
+                    Opaque_141535650_p1* secondRef = (Opaque_141535650_p1*)dst->secondRef;
                     if (secondRef)
                         _InterlockedIncrement((volatile long*)((Struct_141535650_p0*)secondRef)->unk08);
                 }

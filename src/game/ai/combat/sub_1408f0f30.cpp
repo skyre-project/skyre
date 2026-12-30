@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_1408f0f30_ownerRef) == 0x10, "Struct_1408f0f30_owner
 namespace {
 // Struct_1408f0f30_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408f0f30_owner {
-    void* unk00;  // 00
+    void* ownerRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408f0f30_owner) == 0x8, "Struct_1408f0f30_owner layout");
 }
@@ -48,7 +48,7 @@ extern "C" unsigned char sub_1408f0f30(Struct_1408f0f30_owner* owner /* src: GUE
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleId, &handle);
     Actor* ref = handle;  // src: GUESS (medium)
     if (ref) {
-        ownerRef = (Struct_1408f0f30_ownerRef*)owner->unk00;
+        ownerRef = (Struct_1408f0f30_ownerRef*)owner->ownerRef;
         // take a reference on the owner before the call
         if (ownerRef)
             _InterlockedIncrement((volatile long*)&ownerRef->unk08);

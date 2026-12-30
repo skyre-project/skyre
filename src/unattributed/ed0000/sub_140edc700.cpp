@@ -5,7 +5,7 @@ namespace {
 // Struct_140edc700_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140edc700_owner {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* subObject;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140edc700_owner) == 0x2A8, "Struct_140edc700_owner layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140edc700_subObject {
 static_assert(sizeof(Struct_140edc700_subObject) == 0x20, "Struct_140edc700_subObject layout");
 }
 extern "C" int sub_140edc700(Struct_140edc700_owner* owner /* src: GUESS (low) */, long long arg2 /* src: GUESS (low) */) {
-    Struct_140edc700_subObject* subObject = (Struct_140edc700_subObject*)owner->unk2A0;  // sub-object stored at +0x2a0  // src: GUESS (medium)
+    Struct_140edc700_subObject* subObject = (Struct_140edc700_subObject*)owner->subObject;  // sub-object stored at +0x2a0  // src: GUESS (medium)
     int count = 4;  // passed by pointer; callee may update it (src: GUESS (low))
     int result = (((int (*)(void*, long long, int, int*, int))subObject->unk18))(subObject, arg2, 4, &count, 1);  // src: GUESS (low)
     subObject->unk08 += result;  // accumulate returned value into sub-object +0x8

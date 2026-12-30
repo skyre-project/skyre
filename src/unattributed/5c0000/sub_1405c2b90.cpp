@@ -7,7 +7,7 @@
 namespace {
 // Struct_1405c2b90_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c2b90_slot {
-    void* unk00;  // 00
+    void* mem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c2b90_slot) == 0x8, "Struct_1405c2b90_slot layout");
 }
@@ -16,8 +16,8 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 // MemoryManager::Deallocate is sub_140cde6a0 (comment only)
 extern "C" void sub_1405c2b90(Struct_1405c2b90_slot* slot /* src: GUESS (medium) */) {
-    void* mem = slot->unk00;  // src: GUESS (medium)
+    void* mem = slot->mem;  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     TRYC(MemoryManager_Instance_cbuffer.Deallocate(mem, 0));
-    slot->unk00 = 0;
+    slot->mem = 0;
 }

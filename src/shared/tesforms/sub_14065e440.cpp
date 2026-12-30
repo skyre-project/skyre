@@ -14,7 +14,7 @@ namespace {
 // Struct_14065e440_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e440_ref {
     unsigned char _pad_0[0x40];
-    unsigned char unk40;  // 40
+    unsigned char flags;  // 40  src: GUESS (low)
     unsigned char _pad_41[0xE7];
     void* unk128;  // 128
 };
@@ -24,7 +24,7 @@ static_assert(sizeof(Struct_14065e440_ref) == 0x130, "Struct_14065e440_ref layou
 namespace {
 // Struct_14065e440_cellPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14065e440_cellPtr {
-    void* unk00;  // 00
+    void* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14065e440_cellPtr) == 0x8, "Struct_14065e440_cellPtr layout");
 }
@@ -95,7 +95,7 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
                 tes->gridCells,
                 (char*)(uintptr_t)halfGrid,
                 (char*)(uintptr_t)halfGrid);
-            ref = (Struct_14065e440_ref*)cellPtr->unk00;
+            ref = (Struct_14065e440_ref*)cellPtr->ref;
             if (!ref)
                 goto fallback;
         }
@@ -109,7 +109,7 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
             goto done;
     } else if ((char*)ref != (char*)BGSDefaultObjectManager_GetDefaultObject(0xac)) {
         unsigned int h = BSUntypedPointerHandle_16_10_hNull;  // src: GUESS (low) default form id
-        unsigned char flags = ref->unk40;
+        unsigned char flags = ref->flags;
         data.rot.x = rot.x;
         data.rot.y = rot.y;
         data.rot.z = rot.z;
@@ -130,7 +130,7 @@ extern "C" void sub_14065e440(char* target /* src: GUESS (medium) */) {
         goto done;
     }
 
-    if ((ref->unk40 & 1) != 0) {
+    if ((ref->flags & 1) != 0) {
         g_tes->LoadInterior((TESObjectCELL*)ref, (float*)&pos);
         ((TESObjectCELL*)ref)->AddReference((TESObjectREFR*)g_pPlayer, 0);
         pIOManager->LoadQueuedPriority(5);

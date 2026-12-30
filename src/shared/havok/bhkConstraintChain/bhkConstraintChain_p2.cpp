@@ -40,7 +40,7 @@ namespace {
 struct Struct_1410ed080_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410ed080_node) == 0x18, "Struct_1410ed080_node layout");
 }
@@ -134,13 +134,13 @@ void bhkConstraintChain::CloneWithPointerMap(bhkConstraint* cloning /* src: GUES
         if (table) {
             unsigned mask = cloneMap->capacity - 1;  // src: GUESS (low) bucket mask
             Struct_1410ed080_node* node = (Struct_1410ed080_node*)(table + 0x18ULL * (hash & mask));  // src: GUESS (low) bucket node
-            if (node->unk10 != nullptr) {
+            if (node->next != nullptr) {
                 for (;;) {
                     if (node->unk00 == key) {
                         found = (Struct_1410ed080_found*)node->unk08;
                         break;
                     }
-                    node = (Struct_1410ed080_node*)node->unk10;
+                    node = (Struct_1410ed080_node*)node->next;
                     if ((char*)node == (char*)cloneMap->sentinel)
                         break;
                 }

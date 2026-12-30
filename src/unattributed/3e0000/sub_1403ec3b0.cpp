@@ -10,7 +10,7 @@ namespace {
 struct Struct_1403ec3b0_self {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x28];          // 10  src: SHAPE (embedded object: address only)
-    void* unk38;                        // 38
+    void* entries;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
@@ -32,7 +32,7 @@ extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) *
     // Refcount dropped to zero: release owned entries, then free the object.
     if (self && _InterlockedExchangeAdd((volatile long*)self, -1) == 1) {
         BSTArray_BSFixedString_dtor(&self->unk50);  // BSTArray::~BSTArray
-        uint64_t* entries = (uint64_t*)self->unk38;  // src: GUESS (medium)
+        uint64_t* entries = (uint64_t*)self->entries;  // src: GUESS (medium)
         unsigned* entryCount = (unsigned*)&self->unk48;  // src: GUESS (medium)
         if (entries) {
             if (*entryCount) {
@@ -51,11 +51,11 @@ extern "C" void sub_1403ec3b0(Struct_1403ec3b0_self* self /* src: GUESS (high) *
                     --remaining;
                 } while (remaining);
             }
-            BSTArrayHeapAllocator_Deallocate(&self->unk38);  // BSTArrayBase::FreeBuffer
+            BSTArrayHeapAllocator_Deallocate(&self->entries);  // BSTArrayBase::FreeBuffer
             *entryCount = 0;
         }
         BSTArrayBase_dtor_e0ca0(&self->unk48);
-        BSTArrayHeapAllocator_dtor(&self->unk38);
+        BSTArrayHeapAllocator_dtor(&self->entries);
         BSTArrayBase_Destroy_eb420(&self->unk10);  // BSTArrayBase::Destroy
         operator_delete_sized(self, 0x68);
     }

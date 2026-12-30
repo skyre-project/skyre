@@ -72,7 +72,7 @@ namespace {
 // Struct_14016e5c0_holder: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14016e5c0_holder {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* seenValue;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14016e5c0_holder) == 0x18, "Struct_14016e5c0_holder layout");
 }
@@ -216,7 +216,7 @@ namespace {
 // Struct_14017e840_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017e840_cache {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int cacheGen;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     long long unk18;  // 18
 };
@@ -235,7 +235,7 @@ namespace {
 // Struct_14017f8b0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14017f8b0_cur {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017f8b0_cur) == 0x10, "Struct_14017f8b0_cur layout");
 }
@@ -381,7 +381,7 @@ namespace {
 // Struct_140168f60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140168f60_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140168f60_node) == 0x10, "Struct_140168f60_node layout");
 }
@@ -424,13 +424,13 @@ void BaseExtraList::SetSeenData(SeenData* seenValue /* src: GUESS (low) */) {
             seenData->f10 = (long long)seenValue;
             ExtraDataList_Add(this, (BSExtraData*)seenData);
         } else {
-            Struct_14016e5c0_old* old = (Struct_14016e5c0_old*)*(void***)&holder->unk10;  // src: GUESS (medium)
+            Struct_14016e5c0_old* old = (Struct_14016e5c0_old*)*(void***)&holder->seenValue;  // src: GUESS (medium)
             if (old != 0) {
                 void** vt = (void**)old->unk00;  // src: GUESS (medium)
                 // virtual deleting destructor of the previous object
                 ((PolymorphicObject*)old)->DeletingDtor(1);
             }
-            holder->unk10 = seenValue;
+            holder->seenValue = seenValue;
         }
     }
 }
@@ -454,10 +454,10 @@ BSExtraData* BaseExtraList::GetExtraByType(unsigned long long typeId /* src: GUE
             found = 0;
             Struct_14017e840_cache* cache = (Struct_14017e840_cache*)*(long long*)(__readgsqword(0x58) + (unsigned long long)_tls_index * 8);  // src: GUESS (medium) per-thread cache block
             if (((long long)this) == cache->unk18) {
-                if (cache->unk10 != GlobalStateCounter) {
+                if (cache->cacheGen != GlobalStateCounter) {
                     cache->unk18 = 0;
                     memset((void*)&((Struct_14017e840_cache_b*)cache)->unk20[0], 0, 0x5b0);
-                    cache->unk10 = cacheGen;
+                    cache->cacheGen = cacheGen;
                 }
                 if (typeIndex < 0xb6)
                     found = (BSExtraData*)((long long**)((Struct_14017e840_cache_h*)cache)->unk20)[(long long)(int)typeIndex];
@@ -506,9 +506,9 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
                 unsigned t = ((unsigned int (*)(long long*))(*(const BSExtraData_vtbl**)cur)->GetType)((long long*)cur);  // src: GUESS (medium)
                 if (t == id) {
                     if (prev == 0)
-                        *(long long*)&this->data = cur->unk08;
+                        *(long long*)&this->data = cur->next;
                     else
-                        prev->unk08 = cur->unk08;
+                        prev->next = cur->next;
                     GlobalStateCounter = GlobalStateCounter + 1;
                     tls->unk10 = tls->unk10 + 1;  // cache generation  // src: GUESS (medium)
                     if (((long long)this) == tls->unk18 && id < 0xb6)  // src: GUESS (low)
@@ -517,7 +517,7 @@ void BaseExtraList::RemoveExtraByType(unsigned long long type /* src: GUESS (med
                     break;
                 }
                 prev = cur;
-                cur = (Struct_14017f8b0_cur*)cur->unk08;
+                cur = (Struct_14017f8b0_cur*)cur->next;
             }
 
             if ((unsigned)bi < 0x17 && this->presence != nullptr) {
@@ -650,7 +650,7 @@ void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (me
         for (;;) {
             node = next;
             if (node == 0) break;
-            next = (Struct_140168f60_node*)node->unk08;
+            next = (Struct_140168f60_node*)node->next;
             if (next == 0 && node->unk00 == 0) break;
             rec = (int*)node->unk00;
             if (*rec == key[0]) {
@@ -663,9 +663,9 @@ void BaseExtraList::RemoveChildActivateRef(TESObjectREFR* refr /* src: GUESS (me
                 node->unk00 = 0;
             } else {
                 // copy the next node into this slot, then free the moved node
-                node->unk08 = next->unk08;
+                node->next = next->next;
                 node->unk00 = next->unk00;
-                next->unk08 = 0;
+                next->next = 0;
                 SinglyLinkedList_Clear(next, 0, 0, freeArg);
                 operator_delete_sized(next, 0x10);
             }

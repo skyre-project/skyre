@@ -25,7 +25,7 @@ struct Struct_14115bd20_a2 {
     unsigned int unk24;  // 24
     unsigned char _pad_28[0x8];
     void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned int capacity;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     char unk40;  // 40
     unsigned char _pad_41[0x7];
@@ -97,7 +97,7 @@ extern "C" void sub_14115bd20(void* object /* src: GUESS (low) */, Struct_14115b
 
     if (start->unk40) {
         if (rayHitCollector) {
-            rayHitCollector->capacity = start->unk38;
+            rayHitCollector->capacity = start->capacity;
             *(uint32_t*)&rayHitCollector->earlyOutHitFraction = 0x3F800000;
             (*(void**)rayHitCollector) = vtbl_141a987e8;
             *(void**)&rayHitCollector->rayCastOutputBase = unk30;

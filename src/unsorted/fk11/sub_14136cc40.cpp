@@ -63,7 +63,7 @@ namespace {
 // Struct_14136cc40_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14136cc40_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* control;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14136cc40_a2) == 0x10, "Struct_14136cc40_a2 layout");
 }
@@ -147,9 +147,9 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
         JsonWriter_ctor_ffec0((char*)self->unk21FB8);
 
         (((Struct_14136cc40_a1_3*)self)->unk23028) = body->unk00;
-        (((Struct_14136cc40_a1_3*)self)->unk23030) = body->unk08;
+        (((Struct_14136cc40_a1_3*)self)->unk23030) = body->control;
         body->unk00 = nullptr;
-        body->unk08 = nullptr;
+        body->control = nullptr;
         (((Struct_14136cc40_a1_3*)self)->unk23038) = nullptr;
 
         bnet_Request_AddAgentHeader_4e500((char*)self);
@@ -162,10 +162,10 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
     bnet_Request_AddStandardHeaders(self);
 
     SP sp = {nullptr, nullptr};
-    Struct_14136cc40_v10* unk08 = (Struct_14136cc40_v10*)object->unk08;
+    Struct_14136cc40_v10* unk08 = (Struct_14136cc40_v10*)object->control;
     if (unk08) {
         _InterlockedIncrement((volatile long*)&unk08->unk08);
-        unk08 = (Struct_14136cc40_v10*)object->unk08;
+        unk08 = (Struct_14136cc40_v10*)object->control;
     }
     sp.ptr = object->unk00;
     sp.ctrl = unk08;
@@ -174,7 +174,7 @@ extern "C" void* sub_14136cc40(Struct_14136cc40_a1_2* self, Struct_14136cc40_a2*
     bnet_Request_AddHeader_d4050(self, "application/json");
     ContentMetadata_WriteManifest(self, metadata);
 
-    Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->unk08;
+    Struct_14136cc40_v11* control = (Struct_14136cc40_v11*)object->control;
     if (control) {
         if (_InterlockedExchangeAdd((volatile long*)&control->unk08, -1) == 1) {
             (**(void (***)(void*))control)(control);  // FIX vcall0: retail `mov rax,[p]; call [rax]` = vtable slot 0, was calling the vtable pointer

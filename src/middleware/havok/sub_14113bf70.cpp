@@ -9,7 +9,7 @@ namespace {
 // Struct_14113bf70_v6: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14113bf70_v6 {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long leafData;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14113bf70_v6) == 0x18, "Struct_14113bf70_v6 layout");
 }
@@ -64,7 +64,7 @@ extern "C" int sub_14113bf70(Struct_14113bf70_a1* self /* src: GUESS (medium) */
                             return index;
                         ++index;
                     } else {
-                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->unk10);
+                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->leafData);
                         continue;
                     }
                 }
@@ -82,12 +82,12 @@ extern "C" int sub_14113bf70(Struct_14113bf70_a1* self /* src: GUESS (medium) */
                 unsigned short* nxt = idx == 0x7FFF ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, idx);
                 if (overlaps((unsigned short*)unk10, aabb)) {
                     if ((((unsigned short*)unk10)[0xC] & 0x8000) != 0) {
-                        *(*hitsOut)++ = unk10->unk10;
+                        *(*hitsOut)++ = unk10->leafData;
                         if (index >= maxHits)
                             return index;
                         ++index;
                     } else {
-                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->unk10);
+                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->leafData);
                         continue;
                     }
                 }
@@ -105,7 +105,7 @@ extern "C" int sub_14113bf70(Struct_14113bf70_a1* self /* src: GUESS (medium) */
                 unsigned short* nxt = idx == 0x7FFF ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, idx);
                 if (overlaps((unsigned short*)unk10, aabb)) {
                     if ((((unsigned short*)unk10)[0xC] & 0x8000) != 0) {
-                        long long leafData = unk10->unk10;
+                        long long leafData = unk10->leafData;
                         if (object->unk08 == (object->unk0C & 0x3FFFFFFF))
                             hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, object, 8);
                         int n = object->unk08;
@@ -113,7 +113,7 @@ extern "C" int sub_14113bf70(Struct_14113bf70_a1* self /* src: GUESS (medium) */
                         ((long long*)(*(long long*)object))[n] = leafData;
                         ++index;
                     } else {
-                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->unk10);
+                        unk10 = (Struct_14113bf70_v6*)hkAabbTreeNodeManager_getNode_Aabb16_35e30(&self->unk20, *(unsigned short*)&unk10->leafData);
                         continue;
                     }
                 }

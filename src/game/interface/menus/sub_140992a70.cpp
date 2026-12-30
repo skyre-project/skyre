@@ -14,7 +14,7 @@ namespace {
 // Struct_140992a70_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140992a70_next {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140992a70_next) == 0x10, "Struct_140992a70_next layout");
 }
@@ -22,8 +22,8 @@ static_assert(sizeof(Struct_140992a70_next) == 0x10, "Struct_140992a70_next layo
 namespace {
 // Struct_140992a70_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140992a70_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (low)
+    void* prev;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140992a70_node) == 0x18, "Struct_140992a70_node layout");
@@ -64,12 +64,12 @@ extern "C" UIMessageQueueNode* sub_140992a70(Struct_140992a70* messageQueue /* s
     } else {
         Struct_140992a70_node* node = (Struct_140992a70_node*)head->unk00;  // src: GUESS (medium)
         payload = (UIMessageQueueNode*)node->unk10;
-        char* prev = (char*)node->unk08;  // src: GUESS (medium)
-        Struct_140992a70_next* next = (Struct_140992a70_next*)node->unk00;  // src: GUESS (medium)
+        char* prev = (char*)node->prev;  // src: GUESS (medium)
+        Struct_140992a70_next* next = (Struct_140992a70_next*)node->next;  // src: GUESS (medium)
         *(char**)prev = (char*)next;
-        next->unk08 = prev;
-        node->unk08 = 0;
-        node->unk00 = 0;
+        next->prev = prev;
+        node->prev = 0;
+        node->next = 0;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(node, false);

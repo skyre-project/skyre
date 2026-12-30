@@ -15,7 +15,7 @@ namespace {
 // Struct_14100cfb0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100cfb0_ctx {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* dispatchObj;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100cfb0_ctx) == 0x50, "Struct_14100cfb0_ctx layout");
 }
@@ -55,7 +55,7 @@ extern "C" BSGraphicsBufferPairRecord* sub_14100cfb0(Struct_14100cfb0_ctx* ctx /
     descA.c = 1;
     descA.d = 0;
     long long srcA = keyA;  // src: GUESS (medium)
-    char* dispatchObj = (char*)ctx->unk48;  // src: GUESS (medium)
+    char* dispatchObj = (char*)ctx->dispatchObj;  // src: GUESS (medium)
     (*(void (**)(void*, Rec*, long long*, void*))(*(char**)dispatchObj + 0x18))(dispatchObj, &descA, &srcA, rec);
     Rec descB;  // src: GUESS (medium)
     descB.a = countB * 2;
@@ -63,7 +63,7 @@ extern "C" BSGraphicsBufferPairRecord* sub_14100cfb0(Struct_14100cfb0_ctx* ctx /
     descB.c = 2;
     descB.d = 0;
     long long srcB = keyB;  // src: GUESS (medium)
-    dispatchObj = (char*)ctx->unk48;
+    dispatchObj = (char*)ctx->dispatchObj;
     (*(void (**)(void*, Rec*, long long*, void*))(*(char**)dispatchObj + 0x18))(dispatchObj, &descB, &srcB, &rec->vertexBuffer);
     return rec;  // src: GUESS (low)
 }

@@ -45,11 +45,11 @@ namespace {
 // Struct_1405f9bc0_desc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9bc0_desc {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* text;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9bc0_desc) == 0x28, "Struct_1405f9bc0_desc layout");
 }
@@ -58,7 +58,7 @@ namespace {
 // Struct_1405f9bc0_firstVararg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405f9bc0_firstVararg {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* extRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f9bc0_firstVararg) == 0x10, "Struct_1405f9bc0_firstVararg layout");
 }
@@ -95,15 +95,15 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
     Opaque_1405f9bc0_vaList* vaList = (Opaque_1405f9bc0_vaList*)((char*)&firstVararg + 8);  // src: GUESS (medium)
     const char* name = str_Empty_19;  // src: GUESS (medium)
     const char* text = str_Empty_19;  // src: GUESS (medium)
-    if (desc->unk08)
-        name = (const char*)desc->unk08;
+    if (desc->name)
+        name = (const char*)desc->name;
     namePtr = name;
     BNETRequester_CreateImageRequestResponse(&pairOut, desc, &namePtr, &idx, firstVararg, vaList);
     Struct_1405f9bc0_obj* obj = (Struct_1405f9bc0_obj*)pairOut.obj;  // src: GUESS (medium)
     obj->unk20 = desc->unk18;
     obj->unk24 = desc->unk1C;
-    if (desc->unk20)
-        text = (const char*)desc->unk20;
+    if (desc->text)
+        text = (const char*)desc->text;
     BSString_Set_0d710(&obj->unk28, text, 0);
     copy.obj = 0;
     copy.rc = 0;
@@ -122,7 +122,7 @@ extern "C" void sub_1405f9bc0(Opaque_1405f9bc0_dst* dst /* src: GUESS (low) */, 
         }
     }
     // Same release pattern for the vararg-supplied reference.
-    NiRefObject* extRef = (NiRefObject*)firstVararg->unk08;  // src: GUESS (medium)
+    NiRefObject* extRef = (NiRefObject*)firstVararg->extRef;  // src: GUESS (medium)
     if (extRef && _InterlockedExchangeAdd((volatile long*)&extRef->_refCount, -1) == 1) {
         ((void (*)(void*))(*(NiRefObject_vtbl**)extRef)->__vecDelDtor)(extRef);
         if (_InterlockedExchangeAdd((volatile long*)&extRef->unk0C, -1) == 1)

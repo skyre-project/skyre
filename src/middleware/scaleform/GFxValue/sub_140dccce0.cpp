@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_140dccce0_v5) == 0x14, "Struct_140dccce0_v5 layout")
 namespace {
 // Struct_140dccce0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dccce0_a1 {
-    long long unk00;  // 00
+    long long name;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -44,7 +44,7 @@ namespace {
 // Struct_140dccce0_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dccce0_v7 {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int refCountBits;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140dccce0_v7) == 0x18, "Struct_140dccce0_v7 layout");
@@ -57,18 +57,18 @@ extern "C" void GASStringNode_ReleaseNode(Obj* o);  // 140d0a7e0
 extern "C" long long* sub_140dccce0(Struct_140dccce0_a1* self /* src: GUESS (medium) */, Struct_140dccce0_a2* object /* src: GUESS (low) */) {
     Struct_140dccce0_v2* unk00 = (Struct_140dccce0_v2*)object->unk00;
     ++unk00->unk10;
-    Struct_140dccce0_v5* previousName = (Struct_140dccce0_v5*)self->unk00;
+    Struct_140dccce0_v5* previousName = (Struct_140dccce0_v5*)self->name;
     if (--previousName->unk10 == 0)
         GASStringNode_ReleaseNode((Obj*)previousName);
-    self->unk00 = (long long)unk00;
+    self->name = (long long)unk00;
     Struct_140dccce0_v7* unk10 = (Struct_140dccce0_v7*)object->unk10;
     if (unk10)
-        unk10->unk10 = ((unsigned int)unk10->unk10 + 1) & 0x8FFFFFFF;
+        unk10->refCountBits = ((unsigned int)unk10->refCountBits + 1) & 0x8FFFFFFF;
     Struct_140dccce0_v7* oldObject = (Struct_140dccce0_v7*)self->unk10;
     if (oldObject) {
-        int refCountBits = oldObject->unk10;
+        int refCountBits = oldObject->refCountBits;
         if ((refCountBits & 0x3FFFFFF) != 0) {
-            oldObject->unk10 = refCountBits - 1;
+            oldObject->refCountBits = refCountBits - 1;
             GRefCountBaseGC_323_ReleaseInternal((char*)oldObject);
         }
     }

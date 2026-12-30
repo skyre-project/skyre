@@ -141,8 +141,8 @@ namespace {
 // Struct_1410edb40_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410edb40_entry {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long headLink;           // 08  src: GUESS (low)
+    unsigned long long tailLink;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410edb40_entry) == 0x18, "Struct_1410edb40_entry layout");
 }
@@ -161,7 +161,7 @@ namespace {
 struct Struct_1410edb40_node {
     unsigned long long unk00;            // 00
     Struct_1410edb40_node_unk08* unk08;  // 08
-    void* unk10;                         // 10
+    void* next;                         // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410edb40_node) == 0x18, "Struct_1410edb40_node layout");
 }
@@ -327,32 +327,32 @@ long long bhkBinaryAction::CopyMembers(bhkSerializable* ctx /* src: GUESS (low) 
     unsigned hashB;  // src: GUESS (low) hash of headKey
     // Entry comes from the vtable getter; its head/tail links are read, then cleared.
     Struct_1410edb40_entry* entry = (Struct_1410edb40_entry*)this->CreateCinfo((bool*)&hashA);  // src: GUESS (medium) entry returned by Unk_2F
-    Struct_1410edb40_headLink* headLink = (Struct_1410edb40_headLink*)entry->unk08;  // src: GUESS (medium) link stored at +0x8
+    Struct_1410edb40_headLink* headLink = (Struct_1410edb40_headLink*)entry->headLink;  // src: GUESS (medium) link stored at +0x8
     unsigned long long headKey;  // src: GUESS (medium) key of headLink node
     if (headLink)
         headKey = headLink->unk18;
     else
         headKey = 0;
-    Struct_1410edb40_headLink* tailLink = (Struct_1410edb40_headLink*)entry->unk10;  // src: GUESS (medium) link stored at +0x10
+    Struct_1410edb40_headLink* tailLink = (Struct_1410edb40_headLink*)entry->tailLink;  // src: GUESS (medium) link stored at +0x10
     unsigned long long tailKey;  // src: GUESS (medium) key of tailLink node
     if (tailLink)
         tailKey = tailLink->unk18;
     else
         tailKey = 0;
-    entry->unk08 = 0;
-    entry->unk10 = 0;
+    entry->headLink = 0;
+    entry->tailLink = 0;
     BSCRC32_CRC_8Bytes(&hashB, headKey);
     // Look up headKey in the map's hash buckets; on a hit, relink entry+0x8 to the found node's target.
     unsigned long long buckets = (unsigned long long)map->entries;  // src: GUESS (medium) hash bucket array
     if (buckets) {
         Struct_1410edb40_node* node = (Struct_1410edb40_node*)(buckets + 0x18ULL * (hashB & (unsigned)(map->capacity - 1)));  // src: GUESS (medium) bucket node
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != headKey) {
-                node = (Struct_1410edb40_node*)node->unk10;
+                node = (Struct_1410edb40_node*)node->next;
                 if ((char*)node == (char*)map->sentinel)
                     goto LABEL_13;
             }
-            entry->unk08 = node->unk08->unk10;
+            entry->headLink = node->unk08->unk10;
         }
     }
 LABEL_13:
@@ -363,9 +363,9 @@ LABEL_13:
         Struct_1410edb40_value* value;  // src: GUESS (low) resolved link target
         Struct_1410edb40_node* node2;  // src: GUESS (medium) bucket node for tailKey
         if (buckets2 && (node2 = (Struct_1410edb40_node*)(buckets2 + 0x18ULL * (hashA & (unsigned)(map->capacity - 1))),
-                         *(unsigned long long*)&node2->unk10)) {
+                         *(unsigned long long*)&node2->next)) {
             while (node2->unk00 != tailKey) {
-                node2 = (Struct_1410edb40_node*)node2->unk10;
+                node2 = (Struct_1410edb40_node*)node2->next;
                 if ((char*)node2 == (char*)map->sentinel)
                     goto LABEL_18;
             }
@@ -374,7 +374,7 @@ LABEL_13:
         LABEL_18:
             value = (Struct_1410edb40_value*)(*(char* (**)(void*, void*))(*(char**)tailKey + 0xB8))((void*)tailKey, map);
         }
-        entry->unk10 = value->unk10;
+        entry->tailLink = value->unk10;
     }
     // Tail-call the base-class copy step with the same arguments.
     return bhkSerializable_CopyMembers(this, ctx, map);

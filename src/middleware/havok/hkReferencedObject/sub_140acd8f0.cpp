@@ -53,11 +53,11 @@ struct Struct_140acd8f0_a2 {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x18];
-    Struct_140acd8f0_a2_unk40* unk40;   // 40
+    Struct_140acd8f0_a2_unk40* cloneState;   // 40  src: GUESS (low)
     void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* pOut;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x8];
-    void* unk60;  // 60
+    void* buffer;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x8];
     float unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -147,7 +147,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
     if (attrInfo) {
         int count = attrInfo->attributeDefaults.size;
         if (count > 0) {
-            char** pOut = (char**)context->unk50;
+            char** pOut = (char**)context->pOut;
             Struct_140acd8f0_outObj* outObj = (Struct_140acd8f0_outObj*)*pOut;
             if (outObj->unk04 > 10) {
                 hkString_memCpy(
@@ -162,23 +162,23 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
     TimerSplit("Stanalyze recycling at root", hkMonitorStream_m_instance);
 
     if (flag) {
-        Struct_140acd8f0_p40* cloneState = (Struct_140acd8f0_p40*)context->unk40;
+        Struct_140acd8f0_p40* cloneState = (Struct_140acd8f0_p40*)context->cloneState;
         Struct_140acd8f0_arr* arr = (Struct_140acd8f0_arr*)cloneState->unk98;
         int64_t idx = arr->unk08 - 1;
         if (idx >= 0) {
             for (; idx >= 0; --idx) {
                 TimerBeginList("Ltfor each node", "Stcompute isGen", hkMonitorStream_m_instance);
 
-                NodeCloneEntry* entries = *(NodeCloneEntry**)(context->unk40->unk98);
+                NodeCloneEntry* entries = *(NodeCloneEntry**)(context->cloneState->unk98);
                 if (entries[idx].isGen) {
                     TimerSplit("StgenNodeClone", hkMonitorStream_m_instance);
 
-                    NodeCloneEntry* entries2 = *(NodeCloneEntry**)(context->unk40->unk98);
+                    NodeCloneEntry* entries2 = *(NodeCloneEntry**)(context->cloneState->unk98);
                     void* node = entries2[idx].node;
 
                     TimerSplit("Stinsert into map", hkMonitorStream_m_instance);
 
-                    ((void**)context->unk20)[idx] = context->unk50;
+                    ((void**)context->unk20)[idx] = context->pOut;
 
                     TimerSplit("StcanRecycleOutput", hkMonitorStream_m_instance);
 
@@ -201,7 +201,7 @@ extern "C" void sub_140acd8f0(hkbBehaviorGraph* self, Struct_140acd8f0_a2* conte
         int count = nodeSet->unk08;
         hkMemoryRouter* tlsMem = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
         void* buf = hkMemoryRouter_easyAlloc((void**)tlsMem->heap, count * 4);
-        context->unk60 = buf;
+        context->buffer = buf;
         hkbBehaviorGraph_computeTimestepForActiveNodes(self, context->unk70, buf);
     }
 

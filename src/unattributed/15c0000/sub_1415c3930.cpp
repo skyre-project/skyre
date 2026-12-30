@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1415c3930_self) == 0x80, "Struct_1415c3930_self layo
 namespace {
 // Struct_1415c3930_strPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c3930_strPtr {
-    void* unk00;  // 00
+    void* heap;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c3930_strPtr) == 0x8, "Struct_1415c3930_strPtr layout");
 }
@@ -31,15 +31,15 @@ extern "C" int DAT_14369ac98;
 
 // Copies the string at *strPtr into self+0x78, falling back to the default string when it is null.
 extern "C" void sub_1415c3930(Struct_1415c3930_self* self /* src: GUESS (medium) */, Struct_1415c3930_strPtr* strPtr /* src: GUESS (medium) */) {
-    char* str = (char*)strPtr->unk00;  // src: GUESS (medium)
+    char* str = (char*)strPtr->heap;  // src: GUESS (medium)
     char* text = str ? str : str_Empty_19;  // src: GUESS (medium)
     BSString_Set_0d710(&self->unk78, text, 0);
-    char* heap = (char*)strPtr->unk00;  // src: GUESS (medium)
+    char* heap = (char*)strPtr->heap;  // src: GUESS (medium)
     if (heap) {
         // Lazily initialise the allocator once before freeing the pointer.
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(heap, false);  // MemoryManager::Deallocate
-        strPtr->unk00 = nullptr;
+        strPtr->heap = nullptr;
     }
 }

@@ -30,7 +30,7 @@ namespace {
 struct Struct_1401de0b0_src {
     Struct_1401de0b0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401de0b0_src) == 0x18, "Struct_1401de0b0_src layout");
@@ -53,7 +53,7 @@ struct HeapFunctor {
 }
 
 extern "C" char sub_1401de0b0(Struct_1401de0b0_src* src /* src: GUESS (medium) */, clib::BSTArray<void>* dst /* src: GUESS (medium) */) {
-    unsigned srcCount = src->unk10;  // src: GUESS (high) (size field at +0x10)
+    unsigned srcCount = src->count;  // src: GUESS (high) (size field at +0x10)
     if (dst->size >= srcCount) {
         unsigned i = 0;  // src: GUESS (medium) (loop index for copy)
         if (srcCount) {
@@ -65,7 +65,7 @@ extern "C" char sub_1401de0b0(Struct_1401de0b0_src* src /* src: GUESS (medium) *
                     i++;
                     srcPtr += 0x10;
                 } while (srcPtr != srcEnd);
-                srcCount = src->unk10;
+                srcCount = src->count;
             }
             if (srcCount) {
                 unsigned dstSize = dst->size;  // src: GUESS (medium) (current dst size)
@@ -123,7 +123,7 @@ extern "C" char sub_1401de0b0(Struct_1401de0b0_src* src /* src: GUESS (medium) *
     {
         unsigned dstCount = dst->size;  // src: GUESS (medium) (dst size for append loop)
         unsigned j = 0;  // src: GUESS (medium) (loop index for copy)
-        unsigned srcCount2 = src->unk10;  // src: GUESS (medium) (source count)
+        unsigned srcCount2 = src->count;  // src: GUESS (medium) (source count)
         if (srcCount2) {
             char* srcPtr2 = (char*)src->unk00;  // src: GUESS (medium) (source element cursor)
             char* srcEnd2 = (char*)(src->unk00)[(size_t)srcCount2].unk00;  // src: GUESS (medium) (source end)

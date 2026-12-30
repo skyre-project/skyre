@@ -103,7 +103,7 @@ namespace {
 // Struct_140b41e20_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b41e20_a3 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* parentTransform;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b41e20_a3) == 0x18, "Struct_140b41e20_a3 layout");
 }
@@ -299,7 +299,7 @@ void hkpConvexTransformShape::castRayWithCollectorImpl_140b41e20(void* a2__p, vo
     __m128 lo0 = _mm_unpacklo_ps(c0, t[1]);
     __m128 hi0 = _mm_unpackhi_ps(c0, t[1]);
     __m128 d0 = _mm_sub_ps(rayIn[0], t[3]);
-    const Opaque_140b41e20_parentTransform* parentTransform = (Opaque_140b41e20_parentTransform*)castCtx->unk10;
+    const Opaque_140b41e20_parentTransform* parentTransform = (Opaque_140b41e20_parentTransform*)castCtx->parentTransform;
     localRay[2] = r2;
 
     __m128 row2_a = _mm_shuffle_ps(hi0, c2, 0xE4);

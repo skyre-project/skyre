@@ -61,7 +61,7 @@ namespace {
 struct Struct_141564400_freeSlot {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int next;                 // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
     unsigned long long unk10;           // 10
 };
@@ -151,7 +151,7 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
                                 unsigned word1 = oldEntry[1], word2 = oldEntry[2], word3 = oldEntry[3];  // src: GUESS (low)
                                 freeSlot->unk00 = *oldEntry;
                                 freeSlot->unk04 = word1;
-                                freeSlot->unk08 = word2;
+                                freeSlot->next = word2;
                                 freeSlot->unk0C = word3;
                                 freeSlot->unk10 = slot->unk10;
                                 slot->unk10 = (unsigned long long)freeSlot;
@@ -166,7 +166,7 @@ extern "C" void sub_141564400(clib::BSTScatterTableBody* self) {
                             } else {
                                 u64 savedNext = *(unsigned long long*)&slot->unk08;  // src: GUESS (low)
                                 *(unsigned long long*)freeSlot = *(unsigned long long*)slot;
-                                *(unsigned long long*)&freeSlot->unk08 = savedNext;
+                                *(unsigned long long*)&freeSlot->next = savedNext;
                                 freeSlot->unk10 = slot->unk10;
                             }
                             ((Struct_141564400_home*)home)->unk10 = (unsigned long long)freeSlot;

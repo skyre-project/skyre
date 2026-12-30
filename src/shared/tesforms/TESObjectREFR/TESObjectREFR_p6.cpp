@@ -66,7 +66,7 @@ struct Struct_1402eee20_out {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
-    float unk30;                        // 30
+    float radius;                        // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1402eee20_out) == 0x38, "Struct_1402eee20_out layout");
@@ -189,7 +189,7 @@ void TESObjectREFR::GetTransform(void* out__p) {
     float radius = (float)this->refScale * 0.01f;  // src: GUESS (high) -- scale from +0x98
     TESBoundObject* owner = this->data.objectReference;  // src: GUESS (high) -- object reference at +0x40
     if (owner && (owner->formType) == FormType::kNPC) radius = radius * TESNPC_GetScaledHeight(owner);
-    out->unk30 = radius;
+    out->radius = radius;
 }
 
 // sub_1402f0e20  name: TESObjectREFR::SetAngleOnReferenceZ  // src: FO4_PDB (order: between 1402f0da0 and 1402f10d0; bytes partly alike, no other candidate close, callees or strings agree, 1 direct neighbour paired; FO4 size 187, here 193)

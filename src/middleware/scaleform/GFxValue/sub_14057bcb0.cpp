@@ -22,9 +22,9 @@ static_assert(sizeof(Struct_14057bcb0_old) == 0xC, "Struct_14057bcb0_old layout"
 namespace {
 // Struct_14057bcb0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14057bcb0_elem {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    void* tbuf;                        // 00  src: GUESS (low)
+    unsigned short buttonLength;               // 08  src: GUESS (low)
+    unsigned short capb;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14057bcb0_elem) == 0x10, "Struct_14057bcb0_elem layout");
@@ -178,28 +178,28 @@ extern "C" void sub_14057bcb0(unsigned error /* src: GUESS (medium) */) {
         f.vt = BSTArrayBase_IAllocatorFunctor_vftable;
         if (idx != 0xFFFFFFFF) {
             Struct_14057bcb0_elem* elem = (Struct_14057bcb0_elem*)&((clib::BSString*)box->buttonText.data)[idx];
-            elem->unk00 = 0;
-            *(unsigned*)&elem->unk08 = 0;
+            elem->tbuf = 0;
+            *(unsigned*)&elem->buttonLength = 0;
             void* tb = MMAlloc(0xA);
-            elem->unk00 = tb;
+            elem->tbuf = tb;
             unsigned long long capb = tb ? 0xA : 0;
-            elem->unk0A = capb;
+            elem->capb = capb;
             unsigned buttonCapacity = 0xA;
             if ((unsigned)capb < 0xA)
                 buttonCapacity = capb;
-            char* tbuf = (char*)elem->unk00;
+            char* tbuf = (char*)elem->tbuf;
             unsigned buttonCopyLength = 9;
             if (buttonCapacity <= 9)
                 buttonCopyLength = buttonCapacity - 1;
             if (tbuf) {
                 if (!(unsigned)capb) {
-                    elem->unk08 = 0;
+                    elem->buttonLength = 0;
                 } else {
                     CopyLit(tbuf, capb, str_CONTINUE, buttonCopyLength);
-                    *(char*)(buttonCopyLength + (char*)elem->unk00) = 0;
+                    *(char*)(buttonCopyLength + (char*)elem->tbuf) = 0;
                     if (buttonCopyLength <= 0xFFFF)
                         buttonLength = buttonCopyLength;
-                    elem->unk08 = buttonLength;
+                    elem->buttonLength = buttonLength;
                 }
             }
         }

@@ -27,7 +27,7 @@ namespace {
 // Struct_1411b6fc0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411b6fc0_out {
     long long unk00;                    // 00
-    unsigned short unk08;               // 08
+    unsigned short triangle;               // 08  src: GUESS (medium)
     unsigned char _pad_A[0x6];
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
@@ -81,7 +81,7 @@ namespace {
 // Struct_1411b84b0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b84b0_entry {
     unsigned char _pad_0[0x22];
-    unsigned short unk22;  // 22
+    unsigned short entryIdCount;  // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1411b84b0_entry) == 0x28, "Struct_1411b84b0_entry layout");
@@ -197,7 +197,7 @@ bool BSPathingLocation::GetFastNavMeshTriLocation(void* out__p) {
         success = BSNavmeshInfo_GetNavMesh(self->navMesh, &holder.p) != 0;  // src: GUESS (low)
         if (success) {
             out->unk00 = (long long)holder.p;
-            out->unk08 = self->triangle;
+            out->triangle = self->triangle;
             out->unk10 = (*(unsigned int*)&self->location.x);
             out->unk14 = (*(unsigned int*)&self->location.y);
             out->unk18 = (*(unsigned int*)&self->location.z);
@@ -253,7 +253,7 @@ bool BSPathingLocation::AreAllMeshesReachable() {
                 changed = false;
                 for (uint32_t j = 1; j < closure.base.size; ++j) {  // src: GUESS (high) expansion index
                     Struct_1411b84b0_entry* entry = (Struct_1411b84b0_entry*)closure.base.data[j];  // src: GUESS (medium) scrap entry being expanded
-                    uint16_t entryIdCount = entry->unk22;  // src: GUESS (medium) id count of entry
+                    uint16_t entryIdCount = entry->entryIdCount;  // src: GUESS (medium) id count of entry
                     for (uint16_t k = 0; k < entryIdCount; ++k) {  // src: GUESS (high) id loop index
                         uint64_t resolved = Resolve((Struct_1411b84b0_Resolve_e*)entry, k);  // src: GUESS (medium)
                         if (Contains((Owner*)self->navMeshes, resolved) && !ScrapContains(closure, resolved)) {

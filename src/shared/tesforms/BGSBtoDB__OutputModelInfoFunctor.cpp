@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140506370_ctx) == 0x190, "Struct_140506370_ctx layou
 namespace {
 // Struct_140506370_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140506370_ctxPtr {
-    Struct_140506370_ctx* unk00;  // 00
+    Struct_140506370_ctx* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140506370_ctxPtr) == 0x8, "Struct_140506370_ctxPtr layout");
 }
@@ -153,7 +153,7 @@ void BGSBtoDB__OutputModelInfoFunctor::sub_140506370(void* ctxPtr__p) {
         }
 
         EntryGuard eg(entries[index]);  // src: GUESS (low)
-        Struct_140506370_ctx* ctx = ctxPtr->unk00;  // src: GUESS (medium)
+        Struct_140506370_ctx* ctx = ctxPtr->context;  // src: GUESS (medium)
         Struct_140506370_sub* sub = ((Struct_140506370_p*)eg.p)->unk28;  // src: GUESS (low)
         NodeGuard ng((char*)sub->unk08);  // src: GUESS (low)
 

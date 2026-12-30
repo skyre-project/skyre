@@ -34,9 +34,9 @@ namespace {
 // Struct_140226630_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140226630_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140226630_node) == 0x128, "Struct_140226630_node layout");
@@ -115,12 +115,12 @@ recurse:
         return 0;
 
     uint32_t i = 0;
-    uint32_t count = node->unk122;
+    uint32_t count = node->count;
     if (count) {
         do {
             if (res == 1)
                 break;
-            NiObject** children = (NiObject**)node->unk118;
+            NiObject** children = (NiObject**)node->children;
             res = sub_140226630(children[i], param);
             ++i;
         } while (i < count);

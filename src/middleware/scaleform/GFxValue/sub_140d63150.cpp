@@ -44,7 +44,7 @@ namespace {
 struct Struct_140d63150_v9 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* focusedCharacter;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d63150_v9) == 0x10, "Struct_140d63150_v9 layout");
 }
@@ -57,9 +57,9 @@ extern "C" bool sub_140d63150(char* movieRoot /* src: GUESS (medium) */, GFxButt
     unsigned long long groupOffset = 0xA * groupIndex;
     Struct_140d63150_v9* weakProxy = (Struct_140d63150_v9*)((void**)movieRoot)[groupOffset];
     if (weakProxy) {
-        Struct_140d63150_v10* focusedCharacter = (Struct_140d63150_v10*)weakProxy->unk08;
+        Struct_140d63150_v10* focusedCharacter = (Struct_140d63150_v10*)weakProxy->focusedCharacter;
         if (focusedCharacter) {
-            unk08 = weakProxy->unk08;
+            unk08 = weakProxy->focusedCharacter;
             ((Struct_140d63150_v5*)unk08)->unk08 = ++focusedCharacter->unk08 + 1;
             GRefCountNTSImpl_Release(unk08);
             GRefCountNTSImpl_Release(unk08);

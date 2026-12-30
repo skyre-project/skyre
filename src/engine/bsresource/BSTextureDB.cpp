@@ -97,8 +97,8 @@ namespace {
 // Struct_140fd3e10_tab: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd3e10_tab {
     unsigned char _pad_0[0x110];
-    void* unk110;                       // 110
-    unsigned int unk118;                // 118
+    void* buckets;                       // 110  src: GUESS (low)
+    unsigned int count;                // 118  src: GUESS (low)
     unsigned char _pad_11C[0x10];
     unsigned char unk12C[0x4];  // 12C  src: SHAPE (embedded object: address only)
 };
@@ -132,7 +132,7 @@ namespace {
 // Struct_140fd42f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd42f0_node {
     unsigned char _pad_0[0x400];
-    char* unk400;  // 400
+    char* nextNode;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd42f0_node) == 0x408, "Struct_140fd42f0_node layout");
 }
@@ -148,11 +148,11 @@ namespace {
 struct Struct_140fd42f0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* tailNode;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* nextNode;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -589,10 +589,10 @@ char BSTextureDB::GetDBID(const char* Source /* src: GUESS (high) */, unsigned* 
         observed = _InterlockedCompareExchange(rc, expected + 1, expected);
     } while (expected != observed);
     unsigned long long** slot = 0;  // src: GUESS (medium)
-    unsigned cnt = tab->unk118;  // src: GUESS (medium)
+    unsigned cnt = tab->count;  // src: GUESS (medium)
     unsigned mask = cnt - 1;  // src: GUESS (medium)
     unsigned long long idx = key[0] & mask;  // src: GUESS (medium)
-    unsigned long long** buckets = (unsigned long long**)tab->unk110;  // src: GUESS (medium)
+    unsigned long long** buckets = (unsigned long long**)tab->buckets;  // src: GUESS (medium)
     do {
         unsigned long long** prev = slot;  // src: GUESS (low)
         unsigned* ent = (unsigned*)buckets[idx];  // src: GUESS (medium)
@@ -691,19 +691,19 @@ long long BSTextureDB::SetTexture(void* self__p) {
     RelFn releaseNode = (RelFn)DeallocateFromScrapHeap;  // src: GUESS (medium) per-node release callback
     if (self->unk38) {
         do {
-            *(unsigned long long*)&self->unk30 += 8;
+            *(unsigned long long*)&self->nextNode += 8;
             Struct_140fd42f0_limit* limit = (Struct_140fd42f0_limit*)((char*)*listHead + 0x400);  // src: GUESS (low) bound for the cursor
-            if ((unsigned long long)self->unk30 < (unsigned long long)limit) {
+            if ((unsigned long long)self->nextNode < (unsigned long long)limit) {
                 node = (Struct_140fd42f0_node*)*listHead;
             } else {
                 node = (Struct_140fd42f0_node*)limit->unk00;
                 if ((char*)*listHead == (char*)self->unk18) {
                     self->unk28 = 0;
-                    *(unsigned long long*)&self->unk30 = 0;
-                    self->unk10 = listHead;
+                    *(unsigned long long*)&self->nextNode = 0;
+                    self->listHead = listHead;
                     self->unk18 = nullptr;
                 } else {
-                    self->unk30 = node;
+                    self->nextNode = node;
                 }
                 releaseNode((char*)self, (char*)*listHead);
                 *listHead = node;
@@ -714,29 +714,29 @@ long long BSTextureDB::SetTexture(void* self__p) {
     }
     if (node) {
         do {
-            nextNode = node->unk400;
+            nextNode = node->nextNode;
             if ((char*)node == (char*)self->unk18) {
                 self->unk28 = 0;
-                *(unsigned long long*)&self->unk30 = 0;
-                self->unk10 = listHead;
+                *(unsigned long long*)&self->nextNode = 0;
+                self->listHead = listHead;
                 self->unk18 = nullptr;
             } else {
-                self->unk30 = nextNode;
+                self->nextNode = nextNode;
             }
             releaseNode((char*)self, (char*)node);
             *listHead = nextNode;
             node = (Struct_140fd42f0_node*)nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = nullptr;
     self->unk28 = 0;
-    self->unk30 = nullptr;
-    if (self->unk20) {
+    self->nextNode = nullptr;
+    if (self->tailNode) {
         do {
-            tailNode = *(char**)((char*)self->unk20 + 0x400);
-            releaseNode((char*)self, (char*)self->unk20);
-            self->unk20 = tailNode;
+            tailNode = *(char**)((char*)self->tailNode + 0x400);
+            releaseNode((char*)self, (char*)self->tailNode);
+            self->tailNode = tailNode;
         } while (tailNode);
     }
     return ((TailFn)ScrapHeapAllocator_Dtor)((char*)self);

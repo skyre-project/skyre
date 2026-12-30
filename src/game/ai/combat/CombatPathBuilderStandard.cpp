@@ -234,9 +234,9 @@ struct Struct_1408e0290_arr {
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
     unsigned char _pad_18[0x68];
-    unsigned int unk80;  // 80
+    unsigned int count;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x8];
-    int unk8C;  // 8C
+    int index;  // 8C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408e0290_arr) == 0x90, "Struct_1408e0290_arr layout");
 }
@@ -658,7 +658,7 @@ namespace {
 // Struct_1408e0f50_cfgObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408e0f50_cfgObj {
     unsigned char _pad_0[0x8C];
-    float unk8C;  // 8C
+    float tol;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x34];
     float unkC4;  // C4
 };
@@ -708,7 +708,7 @@ namespace {
 struct Struct_1408e0f50_self {
     Struct_1408e0f50_unk00* unk00;      // 00
     void* unk08;                        // 08
-    Struct_1408e0f50_outObj* unk10;     // 10
+    Struct_1408e0f50_outObj* outObj;     // 10  src: GUESS (low)
     unsigned unk18;                     // 18
     unsigned char _pad_1C[0x2C];
     unsigned int unk48;  // 48
@@ -716,15 +716,15 @@ struct Struct_1408e0f50_self {
     unsigned int unk80;                 // 80
     unsigned int unk84;                 // 84
     unsigned int unk88;                 // 88
-    float unk8C;                        // 8C
+    float tol;                        // 8C  src: GUESS (low)
     unsigned char _pad_90[0x70];
     Struct_1408e0f50_unk100_el* unk100;  // 100
     unsigned char _pad_108[0x8];
-    int unk110;  // 110
+    int nodeCount;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x74];
-    Struct_1408e0f50_unk100_el* unk188;  // 188
+    Struct_1408e0f50_unk100_el* waypoints;  // 188  src: GUESS (low)
     unsigned char _pad_190[0x8];
-    unsigned int unk198;  // 198
+    unsigned int waypointCount;  // 198  src: GUESS (low)
     unsigned char _pad_19C[0x4];
 };
 static_assert(sizeof(Struct_1408e0f50_self) == 0x1A0, "Struct_1408e0f50_self layout");
@@ -943,7 +943,7 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
     BSPathingCell* obj = (BSPathingCell*)cellHolder->unk00;
     if (obj && obj->QAttached()) {
         Struct_1408e0290_arr* arr = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array of the route)
-        uint32_t count = arr->unk80;  // src: GUESS (medium) (element count)
+        uint32_t count = arr->count;  // src: GUESS (medium) (element count)
         uint32_t lastIdx = count - 1;  // src: GUESS (low) (index of last usable element)
         if (count > 1) {
             while (true) {
@@ -961,14 +961,14 @@ void CombatPathBuilderStandard::BuildHighLevelPath() {
                 }
                 ++candIdx;
                 arr = (Struct_1408e0290_arr*)self->solution;
-                if (candIdx >= arr->unk80) {
+                if (candIdx >= arr->count) {
                     break;
                 }
             }
         }
         BSPathingSolution_SetLoadedVirtualNodeIndices((char*)self->solution, nullptr, (char*)(uintptr_t)lastIdx);
         Struct_1408e0290_arr* arr2 = (Struct_1408e0290_arr*)self->solution;  // src: GUESS (medium) (element array after re-sort)
-        int32_t idx = arr2->unk8C;  // src: GUESS (low) (chosen element index)
+        int32_t idx = arr2->index;  // src: GUESS (low) (chosen element index)
         if (idx >= 0) {
             char* base2 = (char*)&arr2->unk10;
             if (arr2->unk08 >= 0) {
@@ -1195,10 +1195,10 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                 if (!success) {
                     uint32_t cnt = solver->nodeArraySize;
                     if (cnt != 0) {
-                        float tol = self->unk8C;  // src: GUESS (medium) — tolerance
+                        float tol = self->tol;  // src: GUESS (medium) — tolerance
                         Struct_1408e0f50_cfgObj* cfgObj = (Struct_1408e0f50_cfgObj*)self->unk08;  // src: GUESS (medium)
                         if (tol <= 0.0f) {
-                            tol = cfgObj->unk8C;
+                            tol = cfgObj->tol;
                         }
                         float* lastPt = (float*)&((Struct_CombatNavmeshSearchT_nodeArrayData_el*)solver->nodeArrayData)[(size_t)(cnt - 1)].unk10[0];
                         bool ok = ((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->unk80, lastPt, cfgObj->unkC4, tol);
@@ -1219,9 +1219,9 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                         if (ok) {
                             solver->state = 1;
                             success = true;
-                            char* waypoints = (char*)self->unk188;  // src: GUESS (medium) — 0x30-byte elements
+                            char* waypoints = (char*)self->waypoints;  // src: GUESS (medium) — 0x30-byte elements
                             if (waypoints) {
-                                uint32_t waypointCount = self->unk198;  // src: GUESS (medium)
+                                uint32_t waypointCount = self->waypointCount;  // src: GUESS (medium)
                                 if (waypointCount) {
                                     char* elem = waypoints;  // src: GUESS (low)
                                     size_t remaining = waypointCount;  // src: GUESS (low)
@@ -1231,13 +1231,13 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                                         --remaining;
                                     } while (remaining);
                                 }
-                                BSTArrayHeapAllocator_Deallocate((void**)&self->unk188);
-                                self->unk198 = 0;
+                                BSTArrayHeapAllocator_Deallocate((void**)&self->waypoints);
+                                self->waypointCount = 0;
                             }
                         }
                     }
                 } else {
-                    Struct_1408e0f50_outObj* outObj = self->unk10;
+                    Struct_1408e0f50_outObj* outObj = self->outObj;
                     if (outObj->unkA9 != 0) {
                         char* pts = (char*)solver->nodeArrayData;
                         size_t lastOff = (size_t)((uint32_t)solver->nodeArraySize - 1) << 5;
@@ -1250,9 +1250,9 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                 CombatPathingRequest_FinishedSearch();
 
                 if (success) {
-                    int nodeCount = self->unk110;  // src: GUESS (medium)
+                    int nodeCount = self->nodeCount;  // src: GUESS (medium)
                     for (int i = 0; i < nodeCount - 1; ++i) {
-                        Struct_1408e0f50_outObj* outObj = self->unk10;
+                        Struct_1408e0f50_outObj* outObj = self->outObj;
                         TempObj tmp1;
                         void* nodeLoc = BSPathingLocation_ctor_b6600(&tmp1, (self->unk100)[(size_t)(uint32_t)i].unk00);  // src: GUESS (low)
                         float vecX = NiPoint3_ZERO;
@@ -1275,17 +1275,17 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             BSPathingLocation_dtor_b6ab0(nodeLocCopy);
                         }
                         BSPathingLocation_dtor_b6ab0(nodeLoc);
-                        nodeCount = self->unk110;
+                        nodeCount = self->nodeCount;
                     }
 
                     success = CombatPathBuilder_ConstructPath((char*)self, (char*)solver) != 0;
                     if (success) {
-                        int j = (int)self->unk198 - 2;
+                        int j = (int)self->waypointCount - 2;
                         if (j >= 0) {
                             do {
-                                Struct_1408e0f50_outObj* outObj = self->unk10;
+                                Struct_1408e0f50_outObj* outObj = self->outObj;
                                 TempObj tmp1;
-                                void* nodeLoc = BSPathingLocation_ctor_b6600(&tmp1, (self->unk188)[(intptr_t)j].unk00);  // src: GUESS (low)
+                                void* nodeLoc = BSPathingLocation_ctor_b6600(&tmp1, (self->waypoints)[(intptr_t)j].unk00);  // src: GUESS (low)
                                 float vecX = NiPoint3_ZERO;
                                 float vecY = g_HighProcessData_ctor_float;
                                 float vecZ = g_HighProcessData_ctor_float_2;
@@ -1310,14 +1310,14 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                             } while (j >= 0);
                         }
                     } else {
-                        Struct_1408e0f50_outObj* outObj = self->unk10;
+                        Struct_1408e0f50_outObj* outObj = self->outObj;
                         uint32_t cntA0 = outObj->unkA0;
                         if (cntA0 != 0) {
                             float* lastElem = (float*)(outObj->unk90 + (size_t)(cntA0 - 1) * 0x48);
-                            float tol = self->unk8C;  // src: GUESS (medium) — tolerance
+                            float tol = self->tol;  // src: GUESS (medium) — tolerance
                             Struct_1408e0f50_cfgObj* cfgObj = (Struct_1408e0f50_cfgObj*)self->unk08;  // src: GUESS (medium)
                             if (tol <= 0.0f) {
-                                tol = cfgObj->unk8C;
+                                tol = cfgObj->tol;
                             }
                             if (((bool (*)(float* a1, float* a2, float a3, float a4))CombatUtils_IsWithinCylinder)((float*)&self->unk80, lastElem, cfgObj->unkC4, tol)) {
                                 success = true;
@@ -1331,7 +1331,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
                     goto done;
                 }
                 if (scrap.state != prevState) {
-                    Struct_1408e0f50_outObj* outObj = self->unk10;
+                    Struct_1408e0f50_outObj* outObj = self->outObj;
                     char* arr90 = outObj->unk90;
                     if (arr90) {
                         uint32_t cntA0 = outObj->unkA0;
@@ -1356,7 +1356,7 @@ void CombatPathBuilderStandard::BuildDetailedPath() {
         }
 
         {
-            Struct_1408e0f50_outObj* outObj = self->unk10;
+            Struct_1408e0f50_outObj* outObj = self->outObj;
             uint32_t cntA0 = outObj->unkA0;
             if (cntA0 != 0) {
                 Struct_1408df400* c = (Struct_1408df400*)self->unk08;  // src: GUESS (medium)

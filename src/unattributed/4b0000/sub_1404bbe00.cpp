@@ -26,7 +26,7 @@ struct Struct_1404bbe00_navData {
     unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
     char* unk68;                        // 68
     unsigned char _pad_70[0x8];
-    unsigned int unk78;  // 78
+    unsigned int triCount;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_1404bbe00_navData) == 0x80, "Struct_1404bbe00_navData layout");
@@ -71,9 +71,9 @@ namespace {
 // Struct_1404bbe00_navInfo: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bbe00_navInfo {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* idList;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
-    unsigned short unk22;  // 22
+    unsigned short count;  // 22  src: GUESS (low)
     unsigned char _pad_24[0x4];
     void* unk28;  // 28
 };
@@ -175,17 +175,17 @@ extern "C" void sub_1404bbe00(Struct_1404bbe00_srcRef* srcRef /* src: GUESS (low
     for (uint32_t i = 0; i < arr.sz.size; ++i) {  // src: GUESS (medium) index over found infos
         Struct_1404bbe00_navInfo* navInfo = (Struct_1404bbe00_navInfo*)((char**)arr.data)[i];  // src: GUESS (medium) navmesh info entry
         uint16_t entryIdx = 0;  // src: GUESS (low) per-entry loop index
-        uint16_t count = navInfo->unk22;  // src: GUESS (medium) entry count
+        uint16_t count = navInfo->count;  // src: GUESS (medium) entry count
         if (count) {
             do {
-                Opaque_1404bbe00_idList* idList = (Opaque_1404bbe00_idList*)navInfo->unk18;  // src: GUESS (low) id list
+                Opaque_1404bbe00_idList* idList = (Opaque_1404bbe00_idList*)navInfo->idList;  // src: GUESS (low) id list
                 uint32_t lookupId = (idList && entryIdx < count) ? ((uint32_t*)idList)[entryIdx] : 0;  // src: GUESS (low) id
                 char* lookupObj = BSNavmeshInfoMap_pInstance;  // src: GUESS (low) lookup object
                 Opaque_1404bbe00_lookupRes* lookupRes = (Opaque_1404bbe00_lookupRes*)((BSNavmeshInfoMap*)lookupObj)->GetNavmeshInfo(lookupId);  // src: GUESS (low) lookup result
                 if ((unsigned long long)lookupRes == BSNavmesh_QNavmeshInfo((char*)&srcRef->unk00->unk28)) {
                     NavPtr nav((char*)navInfo->unk28);
                     Struct_1404bbe00_navData* navData = (Struct_1404bbe00_navData*)nav.p;  // src: GUESS (medium) navmesh data
-                    uint32_t triCount = navData->unk78;  // src: GUESS (medium) triangle count
+                    uint32_t triCount = navData->triCount;  // src: GUESS (medium) triangle count
                     for (uint32_t triIdx = 0; triIdx < triCount; ++triIdx) {  // src: GUESS (medium) triangle index
                         Struct_1404bbe00_triElem* triElem = (Struct_1404bbe00_triElem*)(navData->unk68 + 0xC * (uint16_t)triIdx);  // src: GUESS (medium) triangle record
                         char* srcForm = (char*)&srcRef->unk00->unk28;  // src: GUESS (low) source form handle
@@ -198,7 +198,7 @@ extern "C" void sub_1404bbe00(Struct_1404bbe00_srcRef* srcRef /* src: GUESS (low
                                 triElem->unk08 = dstIdx->data[foundIdx];
                             }
                         }
-                        triCount = navData->unk78;
+                        triCount = navData->triCount;
                     }
                     if (_InterlockedExchangeAdd((volatile long*)&navData->unk30, -1) == 1) {
                         ((PolymorphicObject*)navData)->DeletingDtor(1);
@@ -206,7 +206,7 @@ extern "C" void sub_1404bbe00(Struct_1404bbe00_srcRef* srcRef /* src: GUESS (low
                     nav.p = nullptr;
                 }
                 ++entryIdx;
-                count = navInfo->unk22;
+                count = navInfo->count;
             } while (entryIdx < count);
         }
 

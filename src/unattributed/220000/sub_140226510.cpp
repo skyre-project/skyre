@@ -8,7 +8,7 @@ namespace {
 struct Struct_140226510_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* name;  // 10  src: GUESS (low)
     unsigned char _pad_18[0xDC];
     unsigned int unkF4;  // F4
 };
@@ -21,7 +21,7 @@ struct Struct_140226510_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140226510_node) == 0x128, "Struct_140226510_node layout");
@@ -38,7 +38,7 @@ extern "C" unsigned long long sub_140226510(Struct_140226510_obj* obj /* src: GU
     if (obj == nullptr) {
         return 0;
     }
-    char* name = (char*)obj->unk10;  // src: GUESS (medium) object name string at +0x10
+    char* name = (char*)obj->name;  // src: GUESS (medium) object name string at +0x10
     if (name != nullptr && *name != 0 &&
         (BSstristr(name, str_EditorMarker) != nullptr ||
          BSstristr(name, str_LRTMarker) != nullptr ||
@@ -54,7 +54,7 @@ extern "C" unsigned long long sub_140226510(Struct_140226510_obj* obj /* src: GU
     }
     Struct_140226510_node* node = (Struct_140226510_node*)((void* (*)(void*))(((void**)obj->unk00))[3])(obj);  // src: GUESS (low) child container from vtable slot 3
     if (node != nullptr) {
-        unsigned short cnt = node->unk122;  // src: GUESS (medium) child count
+        unsigned short cnt = node->count;  // src: GUESS (medium) child count
         if (cnt != 0) {
             unsigned int i = 0;  // src: GUESS (high) loop index
             do {

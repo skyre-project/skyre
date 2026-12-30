@@ -16,8 +16,8 @@ namespace {
 // Struct_14078b870_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14078b870_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* refObject;                        // 08  src: GUESS (low)
+    void* ctrlBlock;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14078b870_self) == 0x18, "Struct_14078b870_self layout");
 }
@@ -26,7 +26,7 @@ extern "C" void ReleaseRefCountedArrayElements(void* self);  // 14071c030
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" long long sub_14078b870(Struct_14078b870_self* self /* src: GUESS (high) */) {
-    volatile Struct_14078b870_ctrlBlock* ctrlBlock = (Struct_14078b870_ctrlBlock*)self->unk10;  // src: GUESS (medium) refcount control block at +0x10
+    volatile Struct_14078b870_ctrlBlock* ctrlBlock = (Struct_14078b870_ctrlBlock*)self->ctrlBlock;  // src: GUESS (medium) refcount control block at +0x10
     long long result = 0;  // src: GUESS (low) value returned by the control block free path
     if (ctrlBlock) {
         result = (unsigned int)_InterlockedExchangeAdd(&ctrlBlock->unk00, -1);
@@ -35,7 +35,7 @@ extern "C" long long sub_14078b870(Struct_14078b870_self* self /* src: GUESS (hi
             result = ((long long (*)(void*, int))operator_delete_sized)((void*)ctrlBlock, 0x30);
         }
     }
-    PathingRequestClosePoint* refObject = (PathingRequestClosePoint*)self->unk08;  // src: GUESS (medium) refcounted object at +0x8 [retyped refObject -> PathingRequestClosePoint: GUESS (confidence: medium), read off the code]
+    PathingRequestClosePoint* refObject = (PathingRequestClosePoint*)self->refObject;  // src: GUESS (medium) refcounted object at +0x8 [retyped refObject -> PathingRequestClosePoint: GUESS (confidence: medium), read off the code]
     if (refObject) {
         if (_InterlockedExchangeAdd((volatile long*)&refObject->_refCount, -1) == 1)
             return ((long long (*)(void*, int))(*(PathingRequestClosePoint_vtbl**)refObject)->__vecDelDtor)(refObject, 1);

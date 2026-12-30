@@ -23,9 +23,9 @@ namespace {
 // Struct_140bcf690_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bcf690_e {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int eventIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bcf690_e) == 0x18, "Struct_140bcf690_e layout");
 }
@@ -59,13 +59,13 @@ extern "C" bool sub_140bcf690(BShkbAnimationGraph* self, unsigned long long* eve
             Struct_140bcf690_bucket* bucket = (Struct_140bcf690_bucket*)d->eventIdMapEntries;
             if (bucket) {
                 Struct_140bcf690_e* e = &((Struct_140bcf690_e*)bucket)[(keyHash & (unsigned)(d->eventIdMapCapacity - 1))];
-                if (e->unk10) {
+                if (e->next) {
                     while (e->unk00 != *eventKey) {
-                        e = (Struct_140bcf690_e*)e->unk10;
+                        e = (Struct_140bcf690_e*)e->next;
                         if ((unsigned long long)e == (unsigned long long)d->eventIdMapSentinel)
                             return handled;
                     }
-                    unsigned eventIndex = e->unk08;
+                    unsigned eventIndex = e->eventIndex;
                     ahkpWorld* world;
                     bhkSerializable* r12 = (bhkSerializable*)self->physicsWorld;
                     if (r12)

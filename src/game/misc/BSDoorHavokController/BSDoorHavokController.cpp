@@ -19,7 +19,7 @@ namespace {
 // Struct_140737b60_root: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140737b60_root {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* mgr;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140737b60_root) == 0x20, "Struct_140737b60_root layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140737b60_cur_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140737b60_cur_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140737b60_cur_2) == 0x10, "Struct_140737b60_cur_2 layout");
 }
@@ -159,7 +159,7 @@ void BSDoorHavokController::Update(void* data) {
         }
     }
     if (root) {
-        char* mgr = root->unk18;  // src: GUESS (low)
+        char* mgr = root->mgr;  // src: GUESS (low)
         if (mgr) {
             Struct_140737b60_cur* head = (Struct_140737b60_cur*)(*(void* (**)(void*))(*(char**)mgr + 0x10))(mgr);  // src: GUESS (low)
             Struct_140737b60_cur_2* cur = (Struct_140737b60_cur_2*)head;  // src: GUESS (low)
@@ -169,7 +169,7 @@ void BSDoorHavokController::Update(void* data) {
                     found = true;
                     break;
                 }
-                cur = (Struct_140737b60_cur_2*)cur->unk08;
+                cur = (Struct_140737b60_cur_2*)cur->next;
             }
             NiControllerManager* ownerObj = (NiControllerManager*)(found ? mgr : nullptr);  // src: GUESS (low)
             if (ownerObj) {

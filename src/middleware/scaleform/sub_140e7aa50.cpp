@@ -5,7 +5,7 @@ namespace {
 // Struct_140e7aa50_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e7aa50_a1 {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140e7aa50_a1) == 0x18, "Struct_140e7aa50_a1 layout");
@@ -13,7 +13,7 @@ static_assert(sizeof(Struct_140e7aa50_a1) == 0x18, "Struct_140e7aa50_a1 layout")
 extern "C" void GArrayDataBase_GFxLineStyle_Reserve_07180(void* self, __int64 heapAddr, unsigned __int64 n);  // 140e07180
 
 extern "C" void sub_140e7aa50(Struct_140e7aa50_a1* self, __int64 pheapAddr /* src: GUESS (medium) */, unsigned __int64 newSize /* src: GUESS (medium) */) {
-    unsigned __int64 size = self->unk08;
+    unsigned __int64 size = self->size;
     if (newSize >= size) {
         if (newSize >= self->unk10) {
             GArrayDataBase_GFxLineStyle_Reserve_07180(self, pheapAddr, newSize + (newSize >> 2));
@@ -32,5 +32,5 @@ extern "C" void sub_140e7aa50(Struct_140e7aa50_a1* self, __int64 pheapAddr /* sr
             GArrayDataBase_GFxLineStyle_Reserve_07180(self, pheapAddr, newSize);
         }
     }
-    self->unk08 = newSize;
+    self->size = newSize;
 }

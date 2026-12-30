@@ -11,10 +11,10 @@ struct Struct_141555750_record {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned int unk18;                 // 18
+    unsigned int flags;                 // 18  src: GUESS (low)
     unsigned short unk1C;               // 1C
     unsigned char unk1E;                // 1E
-    unsigned char unk1F;                // 1F
+    unsigned char count;                // 1F  src: GUESS (low)
     unsigned char unk20;                // 20
     unsigned char _pad_21[0x7];
     unsigned long long unk28;           // 28
@@ -30,14 +30,14 @@ extern "C" void* sub_141555750(Struct_141555750_record* self /* src: GUESS (high
     record->unk10 = word2;
     record->unk00 = word0;
     record->unk08 = word1;
-    record->unk18 = flags;
+    record->flags = flags;
     record->unk1C = 0;
     record->unk1E = 3;
     record->unk20 = 0;
     record->unk28 = 0;
     record->unk30 = 0;
     record->unk40 = 0;
-    record->unk1F = count;
+    record->count = count;
     if (count) {
         u64 off = 0;  // src: GUESS (medium)
         u64 remaining = count;  // src: GUESS (medium)

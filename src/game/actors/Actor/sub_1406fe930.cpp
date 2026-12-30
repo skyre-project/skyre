@@ -11,8 +11,8 @@ struct Struct_1406fe930_p {
     float unk164;                       // 164
     float unk168;                       // 168
     float unk16C;                       // 16C
-    float unk170;                       // 170
-    float unk174;                       // 174
+    float offsetTimer;                       // 170  src: GUESS (low)
+    float holdTimer;                       // 174  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406fe930_p) == 0x178, "Struct_1406fe930_p layout");
 }
@@ -130,14 +130,14 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
         p->unk16C = newPos[2];
     } else {
         Struct_1406fe930_p* p = (Struct_1406fe930_p*)self->unk10;
-        float holdTimer = p->unk174;
+        float holdTimer = p->holdTimer;
         if (holdTimer >= thresh_high) {
             p->unk164 = newPos[0];
             p->unk168 = newPos[1];
             p->unk16C = newPos[2];
             self->unk10->unk174 = 0;
         } else {
-            float offsetTimer = p->unk170;
+            float offsetTimer = p->offsetTimer;
             if (offsetTimer >= t_max && holdTimer >= thresh_low) {
                 // Jitter the tracked position around newPos and reroll the timer
                 float neg_spread = -spread;
@@ -153,9 +153,9 @@ extern "C" float* sub_1406fe930(Struct_1406fe930_self* self /* src: GUESS (mediu
                 *(float*)((char*)self->unk10 + 0x170) = nt;
                 self->unk10->unk174 = 0;
             } else if (offsetTimer < t_max) {
-                p->unk170 = offsetTimer + appTimer_2;
+                p->offsetTimer = offsetTimer + appTimer_2;
             } else {
-                p->unk174 = holdTimer + appTimer_2;
+                p->holdTimer = holdTimer + appTimer_2;
             }
         }
     }

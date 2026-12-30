@@ -5,7 +5,7 @@ namespace {
 struct Struct_14014c910_self {
     char* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14014c910_self) == 0x18, "Struct_14014c910_self layout");
@@ -14,14 +14,14 @@ extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int s
 
 // Remove a_count elements at index dstIdx from a 16-byte-element array (helper at +0x10).
 extern "C" long long sub_14014c910(Struct_14014c910_self* self, int dstIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-  unsigned int cnt = (unsigned int)self->unk10;
+  unsigned int cnt = (unsigned int)self->count;
   char* base = self->unk00;
   if (removeCount == (int)cnt) {
     if (base)
-      self->unk10 = 0;
+      self->count = 0;
     return cnt;
   }
-  BSTArrayBase_MoveItems((char*)&self->unk10, base, dstIdx, dstIdx + removeCount, (int)cnt - dstIdx - removeCount, 0x10);
-  self->unk10 -= removeCount;
+  BSTArrayBase_MoveItems((char*)&self->count, base, dstIdx, dstIdx + removeCount, (int)cnt - dstIdx - removeCount, 0x10);
+  self->count -= removeCount;
   return cnt;
 }

@@ -101,11 +101,11 @@ struct Struct_140589ed0_src {
     unsigned char unkDB;  // DB
     unsigned char _pad_DC[0x24];
     void* unk100;                       // 100
-    void* unk108;                       // 108
+    void* controlBlock;                       // 108  src: GUESS (low)
     void* unk110;                       // 110
-    void* unk118;                       // 118
+    void* secondControlBlock;                       // 118  src: GUESS (low)
     unsigned char _pad_120[0x10];
-    unsigned int unk130;  // 130
+    unsigned int count;  // 130  src: GUESS (low)
     unsigned char _pad_134[0x4];
 };
 static_assert(sizeof(Struct_140589ed0_src) == 0x138, "Struct_140589ed0_src layout");
@@ -362,10 +362,10 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         BSString_Set_0d710((BSStr*)&this->unk58, def, 0);
     }
 
-    RefCtrl* controlBlock = (RefCtrl*)src->unk108;
+    RefCtrl* controlBlock = (RefCtrl*)src->controlBlock;
     if (controlBlock) {
         _InterlockedIncrement(&controlBlock->uses);
-        controlBlock = (RefCtrl*)src->unk108;
+        controlBlock = (RefCtrl*)src->controlBlock;
     }
     SharedPair firstPair;
     firstPair.ptr = src->unk100;
@@ -381,10 +381,10 @@ void MarketplaceContent::CopyFrom(void* src__p) {
         }
     }
 
-    RefCtrl* secondControlBlock = (RefCtrl*)src->unk118;
+    RefCtrl* secondControlBlock = (RefCtrl*)src->secondControlBlock;
     if (secondControlBlock) {
         _InterlockedIncrement(&secondControlBlock->uses);
-        secondControlBlock = (RefCtrl*)src->unk118;
+        secondControlBlock = (RefCtrl*)src->secondControlBlock;
     }
     SharedPair secondPair;
     secondPair.ptr = src->unk110;
@@ -404,7 +404,7 @@ void MarketplaceContent::CopyFrom(void* src__p) {
     Struct_140589ed0_arr* arr = (Struct_140589ed0_arr*)&this->unkC8;
     BSTArray_ReleaseRefEntries(arr, true);
 
-    unsigned int count = src->unk130;
+    unsigned int count = src->count;
     for (unsigned int i = 0; i < count; ++i) {
         unsigned long long elemBuf[2];
         unsigned long long* srcElem = (unsigned long long*)BSPlatform_BSContentDetails_GetImage120((char*)src, elemBuf, i);

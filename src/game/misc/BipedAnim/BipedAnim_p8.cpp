@@ -47,7 +47,7 @@ namespace {
 struct Struct_14021ce30_parentObj {
     void* unk00;                        // 00
     unsigned char unk08[0x28];          // 08  src: SHAPE (embedded object: address only)
-    char* unk30;                        // 30
+    char* link;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021ce30_parentObj) == 0x38, "Struct_14021ce30_parentObj layout");
 }
@@ -56,7 +56,7 @@ namespace {
 // Struct_14021ce30_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021ce30_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021ce30_rtti) == 0x10, "Struct_14021ce30_rtti layout");
 }
@@ -135,7 +135,7 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
                 found = 1;
                 break;
             }
-            rtti = (Struct_14021ce30_rtti*)rtti->unk08;
+            rtti = (Struct_14021ce30_rtti*)rtti->next;
         }
         if (found)
             nodeScene = (Struct_14021ce30_nodeScene*)result;
@@ -163,7 +163,7 @@ NiNode* BipedAnim::ApplySkinnedObjects(NiNode* scene /* src: GUESS (high) */, in
                     _InterlockedIncrement((volatile long*)&parentObj->unk08);
                     attachParent = owned = (char*)parentObj;
                     if (!(long long)((NiObject*)parentObj)->AsFadeNode()) {
-                        Struct_14021ce30_link* link = (Struct_14021ce30_link*)parentObj->unk30;  // src: GUESS (low)
+                        Struct_14021ce30_link* link = (Struct_14021ce30_link*)parentObj->link;  // src: GUESS (low)
                         if ((char*)parentObj != (char*)link) {
                             if (link)
                                 _InterlockedIncrement((volatile long*)&link->unk08);

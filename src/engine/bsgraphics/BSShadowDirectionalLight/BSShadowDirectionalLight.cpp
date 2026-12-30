@@ -228,7 +228,7 @@ namespace {
 struct Struct_14157ead0_shadowMapEntry {
     unsigned char _pad_0[0x160];
     unsigned int unk160;                // 160
-    unsigned int unk164;                // 164
+    unsigned int maskBit;                // 164  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14157ead0_shadowMapEntry) == 0x168, "Struct_14157ead0_shadowMapEntry layout");
 }
@@ -527,7 +527,7 @@ void BSShadowDirectionalLight::Accumulate(unsigned* globalShadowLightCount /* sr
             maskBit = 0;
         else
             maskBit = 1u << count;
-        shadowMapEntry->unk164 = maskBit;
+        shadowMapEntry->maskBit = maskBit;
         ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->unk48))->unk168 = entryIndex;
         ((Struct_14157ead0_x48*)(((Struct_14157ead0_data_b*)((char*)this->shadowMapDataList.data + entryOffset))->unk48))->unk12E = 1;
         ((BSShadowLight*)this)->ProcessCullingPasses((char*)this->shadowMapDataList.data + entryOffset, globalShadowLightCount, &this->fullFrustumCullingProcessArray, entryIndex + 0xB);

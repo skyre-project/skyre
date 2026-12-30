@@ -9,7 +9,7 @@ namespace {
 // Struct_1405e1a20_innerItems: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_1405e1a20_innerItems {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* refHi;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
 };
 static_assert(sizeof(Struct_1405e1a20_innerItems) == 0x20, "Struct_1405e1a20_innerItems layout");
@@ -56,11 +56,11 @@ extern "C" void sub_1405e1a20(Opaque_1405e1a20_self* self /* src: GUESS (medium)
                             unsigned innerRemain = *(unsigned*)innerCountAddr;  // src: GUESS (medium)
                             do {
                                 // each inner entry holds two refcounted pointers (+0x10 and +0)
-                                Opaque_1405e1a20_refHi* refHi = (Opaque_1405e1a20_refHi*)innerItems->unk10;  // src: GUESS (medium)
+                                Opaque_1405e1a20_refHi* refHi = (Opaque_1405e1a20_refHi*)innerItems->refHi;  // src: GUESS (medium)
                                 if (refHi) {
                                     rel_ref((char*)refHi);
                                 }
-                                innerItems->unk10 = nullptr;
+                                innerItems->refHi = nullptr;
                                 Opaque_1405e1a20_refLo* refLo = (Opaque_1405e1a20_refLo*)*(char**)innerItems;  // src: GUESS (medium)
                                 if (refLo) {
                                     rel_ref((char*)refLo);

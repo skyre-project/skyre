@@ -7,7 +7,7 @@ namespace {
 // Struct_140738cd0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140738cd0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* entries;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140738cd0_self) == 0x38, "Struct_140738cd0_self layout");
 }
@@ -23,7 +23,7 @@ struct Entry {
 }
 
 extern "C" bool sub_140738cd0(Struct_140738cd0_self* self /* src: GUESS (medium) */, int tableIndex /* src: GUESS (medium) */, uint32_t* outVal /* src: GUESS (high) */) {
-    Entry* entries = (Entry*)self->unk30;  // src: GUESS (medium)
+    Entry* entries = (Entry*)self->entries;  // src: GUESS (medium)
     uint32_t entryIndex = g_ActorValueStorage_TryGetValue_data[tableIndex];  // src: GUESS (medium)
     *outVal = entries[entryIndex].val;
     return entries[entryIndex].flag == 0;

@@ -73,7 +73,7 @@ namespace {
 // Struct_14104a570_collisionObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104a570_collisionObject {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (low)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_14104a570_collisionObject) == 0x28, "Struct_14104a570_collisionObject layout");
@@ -82,7 +82,7 @@ static_assert(sizeof(Struct_14104a570_collisionObject) == 0x28, "Struct_14104a57
 namespace {
 // Struct_14104ee70_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14104ee70_slot {
-    void* unk00;  // 00
+    void* ent;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14104ee70_slot) == 0x8, "Struct_14104ee70_slot layout");
 }
@@ -523,7 +523,7 @@ char bhkWorld::Remove(hkpWorldObject* worldObject /* src: GUESS (medium) */) {
     Struct_14104a570_collisionObject* collisionObject = (Struct_14104a570_collisionObject*)worldObject->userData;  // src: GUESS (confidence: medium) (flags at +0x20)
     if (!collisionObject)
         return true;
-    uint16_t& flags = collisionObject->unk20;
+    uint16_t& flags = collisionObject->flags;
     if (flags & kAnyChangePending)
         return true;
 
@@ -586,7 +586,7 @@ void bhkWorld::AddBatchedActions() {
     unsigned i;  // src: GUESS (high) loop index
     for (i = 0; i < count; ++i) {
         Struct_14104ee70_slot* slot = (Struct_14104ee70_slot*)((char**)&this->pendingActions[0] + i);  // src: GUESS (medium) entry slot
-        Struct_14104ee70_ent* ent = (Struct_14104ee70_ent*)slot->unk00;  // src: GUESS (medium) physics entity
+        Struct_14104ee70_ent* ent = (Struct_14104ee70_ent*)slot->ent;  // src: GUESS (medium) physics entity
         if (ent && !ent->unk10) {
             HkPtrArray list;  // src: GUESS (high) hkArray of partners
             list.data = 0;
@@ -599,14 +599,14 @@ void bhkWorld::AddBatchedActions() {
                 if (!all) break;
                 all = ((Struct_14104ee70_14104ee70*)(*p))->unk10 == (char*)world;
             }
-            if (all) hkpWorld_addAction(world, slot->unk00);
+            if (all) hkpWorld_addAction(world, slot->ent);
             list.size = 0;
             if (list.capFlags >= 0)
                 ((void (*)(void*, void*, int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                     hkContainerHeapAllocator_s_alloc, list.data, (list.capFlags & 0x3fffffff) * 8);
             list.data = 0;
             list.capFlags = 0x80000000;
-            ent = (Struct_14104ee70_ent*)slot->unk00;
+            ent = (Struct_14104ee70_ent*)slot->ent;
         }
         if (ent) hkReferencedObject_RemoveReference(ent);
     }

@@ -23,7 +23,7 @@ namespace {
 // Struct_140551e40_subRecord: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140551e40_subRecord {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flagWord;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140551e40_subRecord) == 0x30, "Struct_140551e40_subRecord layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_140551e40(Actor* self) {
                     Struct_140551e40_referenced* referenced = (Struct_140551e40_referenced*)refObj->referencedObject;  // src: GUESS (medium)
                     unsigned flagWord = 0;  // src: GUESS (medium)
                     Struct_140551e40_subRecord* subRecord = (Struct_140551e40_subRecord*)(referenced ? (char*)&referenced->unk20 : 0);  // src: GUESS (low)
-                    if (referenced != 0 && subRecord != 0) flagWord = subRecord->unk2C;
+                    if (referenced != 0 && subRecord != 0) flagWord = subRecord->flagWord;
                     unsigned flagWord2 = flagWord | 0x8000;  // src: GUESS (medium)
                     if ((flagWord & 0x7f) != 0x1e) flagWord2 = flagWord;
                     if (TaskQueueInterface_ShouldUseTaskQueue() != 0) {

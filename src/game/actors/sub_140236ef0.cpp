@@ -23,7 +23,7 @@ namespace {
 // Struct_140236ef0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236ef0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236ef0_node) == 0x10, "Struct_140236ef0_node layout");
 }
@@ -83,7 +83,7 @@ extern "C" long long sub_140236ef0(InventoryChanges* listHead /* src: GUESS (low
             }
         }
         if (chainHead) break;
-        node = (Struct_140236ef0_node*)node->unk08;
+        node = (Struct_140236ef0_node*)node->next;
     }
     do {
         if (!chainHead->unk00) break;

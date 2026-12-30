@@ -30,7 +30,7 @@ namespace {
 // Struct_140e73df0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e73df0_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeSlot;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140e73df0_node) == 0x40, "Struct_140e73df0_node layo
 namespace {
 // Struct_140e73df0_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e73df0_table {
-    Struct_140e73df0_nodeBase* unk00;  // 00
+    Struct_140e73df0_nodeBase* nodeBase;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e73df0_table) == 0x8, "Struct_140e73df0_table layout");
 }
@@ -57,14 +57,14 @@ extern "C" unsigned long long GStringLH_CopyConstructHelper(void* out, void* src
 
 extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src: GUESS (medium) */, Struct_140e743f0* key /* src: GUESS (low) */, Struct_140e73df0_unk00* entry /* src: GUESS (medium) */, unsigned long long hash /* src: GUESS (medium) */) {
     GHashSetBase_CheckExpand_743f0(table, key, entry, hash);
-    unsigned long long bucket = hash & ((Struct_140e73df0_unk00*)table->unk00)->unk08;  // src: GUESS (medium)
-    ++*(unsigned long long*)table->unk00;
-    char* nodeBase = (char*)table->unk00;  // src: GUESS (medium)
+    unsigned long long bucket = hash & ((Struct_140e73df0_unk00*)table->nodeBase)->unk08;  // src: GUESS (medium)
+    ++*(unsigned long long*)table->nodeBase;
+    char* nodeBase = (char*)table->nodeBase;  // src: GUESS (medium)
     Struct_140e73df0_node* node = (Struct_140e73df0_node*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[bucket];  // src: GUESS (medium)
     unsigned long long returnWord;  // src: GUESS (low)
-    if (node->unk10 == 0xFFFFFFFFFFFFFFFEull) {
+    if (node->freeSlot == 0xFFFFFFFFFFFFFFFEull) {
         // empty home slot: write the entry directly
-        node->unk10 = 0xFFFFFFFFFFFFFFFFull;
+        node->freeSlot = 0xFFFFFFFFFFFFFFFFull;
         GStringLH_CopyConstructHelper(&node->unk20, entry);
         GString_ctor_fc640((GString*)&node->unk28, &entry->unk08);
         node->unk30 = ((unsigned int*)entry)[4];
@@ -80,7 +80,7 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
         unsigned long long homeBucket = node->unk18;  // src: GUESS (medium)
         if (homeBucket == bucket) {
             // occupant belongs to its own chain: move it to the free slot, take this one
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->unk10);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->freeSlot);
             GString_assign_fd1f0(&node->unk20, entry);
             GString_assign_fd1f0(&node->unk28, &entry->unk08);
             node->unk30 = ((unsigned int*)entry)[4];
@@ -88,7 +88,7 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
             node->unk34 = ((unsigned int*)entry)[5];
             returnWord = (unsigned int)((unsigned int*)entry)[6];
             node->unk38 = returnWord;
-            node->unk10 = freeSlot;
+            node->freeSlot = freeSlot;
         } else {
             // occupant is foreign: walk its chain to relink the predecessor
             u64* link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[homeBucket].unk10;  // src: GUESS (medium)
@@ -97,7 +97,7 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
                 link = (u64*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[next].unk10;
                 next = *link;
             }
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->unk10);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e73df0_nodeBase_el*)nodeBase)[freeSlot].unk10, &node->freeSlot);
             *link = freeSlot;
             GString_assign_fd1f0(&node->unk20, entry);
             GString_assign_fd1f0(&node->unk28, &entry->unk08);
@@ -106,7 +106,7 @@ extern "C" unsigned long long sub_140e73df0(Struct_140e73df0_table* table /* src
             node->unk34 = ((unsigned int*)entry)[5];
             returnWord = (unsigned int)((unsigned int*)entry)[6];
             node->unk38 = returnWord;
-            node->unk10 = 0xFFFFFFFFFFFFFFFFull;
+            node->freeSlot = 0xFFFFFFFFFFFFFFFFull;
         }
     }
     node->unk18 = bucket;

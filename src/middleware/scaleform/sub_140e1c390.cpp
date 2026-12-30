@@ -27,11 +27,11 @@ struct Struct_140e1c390_a1 {
     float Leading;                        // 18
     unsigned int Flags;                 // 1C
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* fontBuffer;                        // 28  src: GUESS (low)
     long long unk30;                    // 30
-    unsigned long long unk38;           // 38
+    unsigned long long dataSize;           // 38  src: GUESS (low)
     unsigned char unk40[0x40];          // 40  src: SHAPE (embedded object: address only)
-    unsigned int unk80;                 // 80
+    unsigned int flags;                 // 80  src: GUESS (medium)
     unsigned int unk84;                 // 84
     float unk88;                        // 88
     float unk8C;                        // 8C
@@ -61,17 +61,17 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, 0);
     int allocInfo = 2;
     char* pdestBuf = (char*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x1000, &allocInfo);
-    if ((unsigned long long)(long long)dataSize > self->unk38) {
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->unk28);
-        self->unk38 = (long long)dataSize;
+    if ((unsigned long long)(long long)dataSize > self->dataSize) {
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, self->fontBuffer);
+        self->dataSize = (long long)dataSize;
         void* fontBuffer;
         if (dataSize) {
             int statId = 0x105;
-            fontBuffer = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->unk28, dataSize, &statId);
+            fontBuffer = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, &self->fontBuffer, dataSize, &statId);
         } else {
             fontBuffer = 0;
         }
-        self->unk28 = fontBuffer;
+        self->fontBuffer = fontBuffer;
     }
     self->unk30 = 0;
     int sum = 0;
@@ -86,7 +86,7 @@ extern "C" long long sub_140e1c390(Struct_140e1c390_a1* self, GFxLoadProcess* pr
             long long index = 0;
             do {
                 long long unk30 = self->unk30;
-                char* unk28 = (char*)self->unk28;
+                char* unk28 = (char*)self->fontBuffer;
                 self->unk30 = unk30 + 1;
                 char ch = pdestBuf[index++];
                 unk28[unk30] = ch;
@@ -112,7 +112,7 @@ LABEL_18:
         self->Descent = descent;
         void* s = function(self);
         GFxLogBase_LogParse_634c0(unk3E8, str_readFont, s);
-        self->Flags = self->unk80;
+        self->Flags = self->flags;
     } else {
         void* s = function(self);
         GFxLogBase_GFxStream_LogError(unk3E8, str_InvalidNominalSizeForDefineCompactedFont, s);

@@ -34,7 +34,7 @@ namespace {
 // Struct_140882270_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882270_subObj {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* context;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882270_subObj) == 0x28, "Struct_140882270_subObj layout");
 }
@@ -43,7 +43,7 @@ namespace {
 // Struct_140882270_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140882270_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_140882270_mgr* unk6A0;  // 6A0
+    Struct_140882270_mgr* mgr;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140882270_tlsBlock) == 0x6A8, "Struct_140882270_tlsBlock layout");
 }
@@ -166,9 +166,9 @@ void* CombatBehaviorContextCloseMovement::Enter() {
     if (obj) {
         // Walk TLS -> per-thread block -> sub-objects to fetch the context for init.
         Struct_140882270_tlsBlock* tlsBlock = (Struct_140882270_tlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
-        Struct_140882270_mgr* mgr = tlsBlock->unk6A0;  // src: GUESS (low)
+        Struct_140882270_mgr* mgr = tlsBlock->mgr;  // src: GUESS (low)
         Struct_140882270_subObj* subObj = mgr->unk158;  // src: GUESS (low)
-        Opaque_140882270_ctx* ctx = (Opaque_140882270_ctx*)subObj->unk20;  // src: GUESS (low)
+        Opaque_140882270_ctx* ctx = (Opaque_140882270_ctx*)subObj->context;  // src: GUESS (low)
         unsigned fbits = 0x7F7FFFFF;  // src: GUESS (medium) FLT_MAX bit pattern
         float maxVal = *(float*)&fbits;  // src: GUESS (medium)
         obj = obj->Construct((CombatController*)ctx, 2, maxVal, true);

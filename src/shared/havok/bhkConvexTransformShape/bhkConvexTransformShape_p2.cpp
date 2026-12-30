@@ -39,7 +39,7 @@ namespace {
 // Struct_1410ad080_shapeData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ad080_shapeData {
     unsigned char _pad_0[0x20];
-    unsigned int unk20;  // 20
+    unsigned int materialID;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_1410ad080_shapeData) == 0x28, "Struct_1410ad080_shapeData layout");
@@ -97,7 +97,7 @@ void bhkConvexTransformShape::CreateHavokShape(char* initData /* src: GUESS (low
         if (refShape) {
             Struct_1410ad080_shapeData* shapeData = (Struct_1410ad080_shapeData*)refShape->userData;  // src: GUESS (low)
             if (shapeData) {
-                this->materialID = shapeData->unk20;
+                this->materialID = shapeData->materialID;
             }
         }
     }

@@ -13,7 +13,7 @@ struct Opaque_140602b80_dynData;
 namespace {
 // Struct_140602b80_indexList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140602b80_indexList {
-    long long unk00;  // 00
+    long long indexBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -58,7 +58,7 @@ extern "C" long long sub_140602b80(volatile int** refHolder /* src: GUESS (mediu
             BSGraphics_CopyVec4ArrayToVec3Array(dynData, scratch, vertexCount);
             for (unsigned i = 0; i < indexList->unk10; ++i) {
                 long long offset = 0x1CLL * i;  // src: GUESS (medium)
-                long long indexBase = indexList->unk00;  // src: GUESS (medium)
+                long long indexBase = indexList->indexBase;  // src: GUESS (medium)
                 unsigned vertIdx = *(unsigned*)(offset + indexBase);  // src: GUESS (medium)
                 float* vert = (float*)(scratch + 0xC * vertIdx);  // src: GUESS (medium)
                 float outZ = (geom->world.scale  // src: GUESS (low)

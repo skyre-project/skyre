@@ -14,7 +14,7 @@ namespace {
 // Struct_141250870_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141250870_head {
     unsigned char _pad_0[0x5000];
-    unsigned long long unk5000;  // 5000
+    unsigned long long next;  // 5000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141250870_head) == 0x5008, "Struct_141250870_head layout");
 }
@@ -24,7 +24,7 @@ extern "C" void DeallocateFromScrapHeap(void* a, void* block);  // 140ce3f90
 extern "C" void sub_141250870(Struct_141250680* list /* src: GUESS (low) */, char releaseBlock /* src: GUESS (medium) */) {
     Struct_141250870_head* head = (Struct_141250870_head*)list->unk08;  // src: GUESS (medium)
     unsigned long long* slot = (unsigned long long*)&list->unk08;  // src: GUESS (medium)
-    unsigned long long next = head->unk5000;  // src: GUESS (medium)
+    unsigned long long next = head->next;  // src: GUESS (medium)
     long long newHead;  // src: GUESS (low)
     if ((long long)head == (long long)list->unk18) {
         newHead = 0;

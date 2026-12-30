@@ -10,9 +10,9 @@
 namespace {
 // Struct_140e75590_rgb: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e75590_rgb {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char red;                // 00  src: GUESS (low)
+    unsigned char green;                // 01  src: GUESS (low)
+    unsigned char blue;                // 02  src: GUESS (low)
     unsigned char _pad_3[0x5];
 };
 static_assert(sizeof(Struct_140e75590_rgb) == 0x8, "Struct_140e75590_rgb layout");
@@ -46,9 +46,9 @@ extern "C" float DAT_141b5bf6c;
 long long GColor::GetHSV(unsigned int* hue /* src: GUESS (medium) */, unsigned int* saturation /* src: GUESS (medium) */, unsigned int* value /* src: GUESS (medium) */) {
     SKD_FN(140e75590);
     Struct_140e75590_rgb* rgb /* src: GUESS (medium) */ = (Struct_140e75590_rgb*)this;
-    unsigned int blue = rgb->unk02;  // src: GUESS (medium)
-    unsigned int green = rgb->unk01;  // src: GUESS (medium)
-    unsigned int red = rgb->unk00;  // src: GUESS (medium)
+    unsigned int blue = rgb->blue;  // src: GUESS (medium)
+    unsigned int green = rgb->green;  // src: GUESS (medium)
+    unsigned int red = rgb->red;  // src: GUESS (medium)
     unsigned int maxChannel = blue;  // src: GUESS (medium)
     if (green > blue)
         maxChannel = green;

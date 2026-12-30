@@ -40,7 +40,7 @@ namespace {
 // Struct_14041e000_pivotRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14041e000_pivotRec {
     unsigned char _pad_0[0xC];
-    float unk0C;  // 0C
+    float pivotKey;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14041e000_pivotRec) == 0x10, "Struct_14041e000_pivotRec layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_14041e000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14041e000_self {
     unsigned char _pad_0[0x8];
-    Struct_14041e000_unk08_el* unk08;  // 08
+    Struct_14041e000_unk08_el* records;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -64,7 +64,7 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
     unsigned int split = lo;  // src: GUESS (medium) (partition boundary index)
     do {
         u64 left = split;  // src: GUESS (medium) (range start for this pass)
-        char* records = (char*)self->unk08;  // src: GUESS (medium) (record array base)
+        char* records = (char*)self->records;  // src: GUESS (medium) (record array base)
         u64 rightScan = hi;  // src: GUESS (medium) (downward scan index)
         u64 lowScan = 0;  // src: GUESS (medium) (upward scan index)
         Struct_14041e000_pivotRec* pivotRec = 0;  // src: GUESS (medium) (pivot record)
@@ -82,8 +82,8 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
             pivotTie = (Struct_14041e000_hiRec*)&((Struct_14041e000_records_el*)records)[left];
             lowScan = left;
             do {
-                records = (char*)self->unk08;
-                pivotKey = pivotRec->unk0C;
+                records = (char*)self->records;
+                pivotKey = pivotRec->pivotKey;
                 for (;;) {
                     curKey = ((Struct_14041e000_records_el*)records)[rightScan].unk0C;
                     hiRec = (Struct_14041e000_hiRec*)&((Struct_14041e000_records_el*)records)[rightScan];
@@ -113,7 +113,7 @@ extern "C" void sub_14041e000(Struct_14041e000_self* self, Opaque_14041e000_p2* 
         }
     LAB_14041e0b2:
         split = rightScan;
-        MemSwapViaTemp((self->unk08)[left].unk00, (self->unk08)[rightScan].unk00, swapTmpB, 0x18);
+        MemSwapViaTemp((self->records)[left].unk00, (self->records)[rightScan].unk00, swapTmpB, 0x18);
         if (split != 0) sub_14041e000(self, sortContext, left, split - 1);
     } while (split < (unsigned int)(self->unk18 - 1) && (split = split + 1, split < hi));
 }

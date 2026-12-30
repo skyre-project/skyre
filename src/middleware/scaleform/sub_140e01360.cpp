@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_140e01360_obj) == 0x20, "Struct_140e01360_obj layout
 namespace {
 // Struct_140e01360_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e01360_a1 {
-    long long unk00;  // 00
+    long long buffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
     unsigned int unk18;                 // 18
@@ -107,7 +107,7 @@ extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS 
     if (object->unk18)
         ++object->unk10;
     long long unk10 = object->unk10;
-    const char* buf = (const char*)object->unk00;
+    const char* buf = (const char*)object->buffer;
     object->unk18 = 0;
     char ch = buf[unk10];
     object->unk10 = unk10 + 1;
@@ -132,7 +132,7 @@ extern "C" unsigned int sub_140e01360(Struct_140e01360_a1* object /* src: GUESS 
         char filtersLeft = ch - 1;
         if (object->unk18)
             object->unk10 = ++position;
-        buf = (const char*)object->unk00;
+        buf = (const char*)object->buffer;
         long long dataPosition = position + 1;
         object->unk18 = 0;
         int remaining = 0;

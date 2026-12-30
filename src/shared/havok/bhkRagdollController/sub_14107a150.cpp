@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_14107a150_node) == 0x48, "Struct_14107a150_node layo
 namespace {
 // Struct_14107a150_query: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14107a150_query {
-    void* unk00;                        // 00
+    void* ids;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -28,7 +28,7 @@ struct Struct_14107a150_nodeData {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14107a150_nodeData) == 0x128, "Struct_14107a150_nodeData layout");
@@ -39,10 +39,10 @@ namespace {
 struct Struct_14107a150_ids {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int idCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x14];
     void* unk30;                        // 30
-    int unk38;                          // 38
+    int subCount;                          // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14107a150_ids) == 0x40, "Struct_14107a150_ids layout");
@@ -58,14 +58,14 @@ extern "C" unsigned int sub_14107a150(Struct_14107a150_node* node /* src: GUESS 
     bhkCollisionObject* target = (bhkCollisionObject*)node->unk40;  // src: GUESS (medium)
     unsigned long long key = 0;  // src: GUESS (medium)
     unsigned int idx = 0;  // src: GUESS (medium)
-    if (!target || !query->unk00) goto tail;
+    if (!target || !query->ids) goto tail;
     {
         bhkRefObject* obj = (bhkRefObject*)bhkCollisionObject_func(target);  // src: GUESS (medium)
         if (!obj) goto tail;
-        Struct_14107a150_ids* ids = (Struct_14107a150_ids*)query->unk00;  // src: GUESS (medium)
+        Struct_14107a150_ids* ids = (Struct_14107a150_ids*)query->ids;  // src: GUESS (medium)
         idx = 0;
         key = (unsigned long long)obj->referencedObject;
-        int idCount = ids->unk18;  // src: GUESS (medium)
+        int idCount = ids->idCount;  // src: GUESS (medium)
         if (idCount <= 0) goto L17;
         {
             int i = 0;  // src: GUESS (low)
@@ -79,7 +79,7 @@ extern "C" unsigned int sub_14107a150(Struct_14107a150_node* node /* src: GUESS 
         }
         if (idx == 0xFFFFFFFFu) goto L17;
         key = 0;
-        int subCount = ids->unk38;  // src: GUESS (medium)
+        int subCount = ids->subCount;  // src: GUESS (medium)
         if (subCount <= 0) goto L17;
         {
             int i = 0;  // src: GUESS (low)
@@ -102,7 +102,7 @@ extern "C" unsigned int sub_14107a150(Struct_14107a150_node* node /* src: GUESS 
 tail: {
     Struct_14107a150_nodeData* nodeData = (Struct_14107a150_nodeData*)(*(void* (**)(char*))(*(char**)node + 0x18))((char*)node);  // src: GUESS (low)
     if (!nodeData) return found;
-    unsigned int childCount = nodeData->unk122;  // src: GUESS (medium)
+    unsigned int childCount = nodeData->childCount;  // src: GUESS (medium)
     if (!childCount) return found;
     size_t childOffset = 0;  // src: GUESS (medium)
     unsigned int result = 0;

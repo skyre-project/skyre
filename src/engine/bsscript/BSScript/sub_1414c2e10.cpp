@@ -34,7 +34,7 @@ struct Struct_1414c2e10_container {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c2e10_container) == 0x30, "Struct_1414c2e10_container layout");
 }
@@ -48,7 +48,7 @@ extern "C" long long sub_1414c2e10(Struct_1414c2e10_container* container /* src:
     if ((char*)container != (char*)other) {
         char* subobj = (char*)&other->unk08;  // src: GUESS (low) (other + 8 passed to registration)
         BSTScatterTableBase_KillTable_void_cdecl(subobj, (void (*)(char*, char*))EmptyFunction_ca8f0, true);
-        char* entries = (char*)container->unk28;  // src: GUESS (medium) (entry array base)
+        char* entries = (char*)container->entries;  // src: GUESS (medium) (entry array base)
         char* entriesEnd = 0;  // src: GUESS (medium) (end of walk)
         Struct_1414c2e10_entry* entry = 0;  // src: GUESS (medium) (current 24-byte entry)
         char* arrayEnd = 0;  // src: GUESS (medium) (base + count * 24)

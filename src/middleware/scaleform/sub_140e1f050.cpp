@@ -8,7 +8,7 @@ namespace {
 // Struct_140e1f050_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e1f050_a1 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140e1f050_a1) == 0x18, "Struct_140e1f050_a1 layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140e1f050_a1) == 0x18, "Struct_140e1f050_a1 layout")
 extern "C" GMemoryHeap* DAT_143275ae0;
 extern "C" void sub_140e1f050(Struct_140e1f050_a1* self, unsigned long long capacity, unsigned long long extraTail) {
     if (capacity <= self->unk10) {
-        self->unk08 = capacity;
+        self->capacity = capacity;
         return;
     }
     GMemoryHeap* mgr = GMemory_pGlobalHeap;
@@ -26,9 +26,9 @@ extern "C" void sub_140e1f050(Struct_140e1f050_a1* self, unsigned long long capa
         int allocInfo = 2;
         mgr = GMemory_pGlobalHeap;
         self->unk00 = (unsigned long long)mgr->vtbl->Alloc_A(mgr, capacity + extraTail, &allocInfo);
-        self->unk08 = capacity;
+        self->capacity = capacity;
     } else {
-        self->unk08 = capacity;
+        self->capacity = capacity;
         self->unk00 = 0;
     }
 }

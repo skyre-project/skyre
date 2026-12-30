@@ -9,7 +9,7 @@ namespace {
 // Struct_140c879e0_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c879e0_shapeA {
     unsigned char _pad_0[0x20];
-    int unk20;  // 20
+    int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0xC];
     unsigned char unk30[0xC];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk3C[0x4];           // 3C  src: SHAPE (embedded object: address only)
@@ -78,7 +78,7 @@ extern "C" void sub_140c879e0(hkpCdBody* bodyA /* src: GUESS (low) */, hkpCdBody
     }
 
     __m128* xfA = (__m128*)bodyA->motion;
-    int64_t count = shapeA->unk20;
+    int64_t count = shapeA->count;
     __m128 a0 = xfA[0];
     __m128 a1_m = xfA[1];
     __m128 a2_m = xfA[2];

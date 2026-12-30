@@ -30,7 +30,7 @@ struct Struct_141110b30_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     void* unk18;                        // 18
     int unk20;                          // 20
@@ -77,15 +77,15 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
     long long index = 0;
     edge->unk14 = 0x80000000;
     edge->unk08 = 0;
-    edge->unk10 = 0;
+    edge->count = 0;
     edge->unk18 = 0;
     edge->unk20 = 0;
     edge->unk24 = 0x80000000;
     edge->unk00 = copy->unk00;
     int unk10 = copy->unk10;
     int copiedCount = unk10;
-    if (unk10 > edge->unk10)
-        copiedCount = edge->unk10;
+    if (unk10 > edge->count)
+        copiedCount = edge->count;
     int capacity = edge->unk14 & 0x3FFFFFFF;
     if (capacity < unk10) {
         int doubledCapacity = 2 * capacity;
@@ -119,7 +119,7 @@ extern "C" void* sub_141110b30(Struct_141110b30_a1* self, Struct_141110b30_a2* s
             --remaining;
         } while (remaining);
     }
-    edge->unk10 = unk10;
+    edge->count = unk10;
     unsigned eax = edge->unk24;
     if ((int)(eax & 0x3FFFFFFF) < copy->unk20) {
         if ((int)eax >= 0)

@@ -55,7 +55,7 @@ namespace {
 // Struct_14051b180_refObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14051b180_refObj {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14051b180_refObj) == 0x10, "Struct_14051b180_refObj layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_14051b040_quad: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14051b040_quad {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* ref;  // 10  src: GUESS (medium)
     unsigned char _pad_18[0x28];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -222,10 +222,10 @@ char* BGSQueuedObjectUpgrade::Apply() {
             Struct_14051b040_quad* quad = (Struct_14051b040_quad*)(base ? ((char*)&((Struct_14051b040_base_el*)base)[index]) : nullptr);  // src: GUESS (medium)
             BGSDistantObjectBlock_Attach(((Struct_14051b040_slot*)(*slot))->unk28);
             Struct_14051b040_entry* newRef = (Struct_14051b040_entry*)*slot;  // src: GUESS (medium)
-            Struct_14051b040_entry* oldRef = (Struct_14051b040_entry*)quad->unk10;  // src: GUESS (medium)
+            Struct_14051b040_entry* oldRef = (Struct_14051b040_entry*)quad->ref;  // src: GUESS (medium)
             if (newRef != oldRef) {
                 *slot = nullptr;
-                quad->unk10 = newRef;
+                quad->ref = newRef;
                 if (oldRef) {
                     Struct_14051b040_manager* manager = (Struct_14051b040_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (low)
                     uint32_t observed = oldRef->unk0C;  // src: GUESS (medium)  // refcount/state word, CAS loop
@@ -268,17 +268,17 @@ void BGSQueuedObjectUpgrade::ReleaseReferences() {
         if (refObj) {
             *slot = 0;
             Struct_14051b180_manager* manager = (Struct_14051b180_manager*)BSResource_EntryDB_BGSBtoDB_DB_pInstance;  // src: GUESS (medium)
-            long refCount = refObj->unk0C;  // src: GUESS (medium)
+            long refCount = refObj->refCount;  // src: GUESS (medium)
             do {
                 for (;;) {
                     long expected = refCount;  // src: GUESS (medium)
                     if (refCount == 0x30000001)
                         break;
-                    refCount = _InterlockedCompareExchange((long volatile*)&refObj->unk0C, refCount - 1, refCount);
+                    refCount = _InterlockedCompareExchange((long volatile*)&refObj->refCount, refCount - 1, refCount);
                     if (refCount == expected)
                         goto label7;
                 }
-                refCount = _InterlockedCompareExchange((long volatile*)&refObj->unk0C, 0x40000000, 0x30000001);
+                refCount = _InterlockedCompareExchange((long volatile*)&refObj->refCount, 0x40000000, 0x30000001);
             } while (refCount != 0x30000001);
             BSResource_EntryQueue_Push((char*)&manager->unk1F8, (char*)refObj, manager->unk228 + 1);
         }

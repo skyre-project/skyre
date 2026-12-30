@@ -24,7 +24,7 @@ namespace {
 struct Struct_1411d54e0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_1411d54e0_node* unk10;       // 10
+    Struct_1411d54e0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411d54e0_node) == 0x18, "Struct_1411d54e0_node layout");
 }
@@ -68,7 +68,7 @@ retry:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self->unk10);
         freeCount = self->unk08;
         freeSlot = 0;

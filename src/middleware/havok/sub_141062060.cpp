@@ -49,7 +49,7 @@ namespace {
 // Struct_141062060_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141062060_owner {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int info;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141062060_owner) == 0x50, "Struct_141062060_owner layout");
 }
@@ -162,7 +162,7 @@ extern "C" unsigned char sub_141062060(hkpWorldObject* self, __m128* input /* sr
             if ((const unsigned char)coll->unk28 == 1) {
                 const Struct_141062060_owner* owner = (Struct_141062060_owner*)((const char*)coll + (const signed char)coll->unk20);
                 if (owner) {
-                    unsigned int info = owner->unk4C;
+                    unsigned int info = owner->info;
                     unsigned int high = info >> 16;
                     unsigned int layer = info & 0x7F;
                     if (layer != 8 && (layer - 0x20) > 1 && high != 5 && high != 2) {

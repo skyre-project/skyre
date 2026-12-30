@@ -34,7 +34,7 @@ namespace {
 // Struct_1407fc670_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407fc670_shape {
     unsigned char _pad_0[0x10];
-    Struct_1407fc670_shapeContainer* unk10;  // 10
+    Struct_1407fc670_shapeContainer* shapeContainer;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407fc670_shape) == 0x18, "Struct_1407fc670_shape layout");
 }
@@ -175,7 +175,7 @@ extern "C" bool sub_1407fc670(Struct_1407fc670_owner* owner /* src: GUESS (low) 
                                 const __m128* rayEndPos = sub_140805140((char*)owner);  // src: GUESS (medium)
                                 hkVector4_setTransformedInversePos(&rayInput.to, transform.col, rayEndPos);
 
-                                void*** shapeContainer = (void***)shape->unk10;
+                                void*** shapeContainer = (void***)shape->shapeContainer;
                                 reinterpret_cast<void (*)(void***, char**, HkRayCastInput*, HkRayCastOutput*)>(
                                     (*shapeContainer)[8])(shapeContainer, (char**)&shape, &rayInput, &rayOutput);
 

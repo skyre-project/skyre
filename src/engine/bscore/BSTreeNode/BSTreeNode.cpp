@@ -61,8 +61,8 @@ namespace {
 // Struct_1414e9670_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9670_entry {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long clone;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414e9670_entry) == 0x18, "Struct_1414e9670_entry layout");
 }
@@ -140,7 +140,7 @@ namespace {
 // Struct_1414e9450_resolved: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e9450_resolved {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* nodeArray;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x4];
     unsigned short unk124;  // 124
     unsigned char _pad_126[0x2];
@@ -490,14 +490,14 @@ bool FindClone_1414e9670(NiCloningProcess* arCloneData, const unsigned long long
     if (!table)
         return false;
     Struct_1414e9670_entry* entry = &table[hash & (arCloneData->cloneMap.capacity - 1)];  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return false;
     do {
         if (entry->unk00 == key) {
-            clone = entry->unk08;
+            clone = entry->clone;
             return true;
         }
-        entry = (Struct_1414e9670_entry*)entry->unk10;
+        entry = (Struct_1414e9670_entry*)entry->next;
     } while (entry != (Struct_1414e9670_entry*)arCloneData->cloneMap.sentinel);
     return false;
 }
@@ -615,7 +615,7 @@ void BSTreeNode::KillSkinnedTreeData() {
             Struct_1414e9450_resolved* resolved = (Struct_1414e9450_resolved*)(*(char* (**)(char*))(*(char**)firstChild + 0x18))(firstChild);  // src: GUESS (medium) vfunc 0x18 result
             if (resolved) {
                 if (resolved->unk124 != 0) {
-                    Struct_1414e9450_nodeArray* nodeArray = (Struct_1414e9450_nodeArray*)resolved->unk118;  // src: GUESS (medium) array of nodes
+                    Struct_1414e9450_nodeArray* nodeArray = (Struct_1414e9450_nodeArray*)resolved->nodeArray;  // src: GUESS (medium) array of nodes
                     Struct_1414e9450_target* target = (Struct_1414e9450_target*)nodeArray->unk00;  // src: GUESS (medium) first node in array
                     *(char**)&this->switchNode = (char*)target;
                     if (target) {

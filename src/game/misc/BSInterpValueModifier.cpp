@@ -57,7 +57,7 @@ struct Struct_140bb8370_self {
     unsigned char _pad_8[0x28];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x10];
-    char unk48;  // 48
+    char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     int unk50;                          // 50
     int unk54;                          // 54
@@ -167,7 +167,7 @@ void* BSInterpValueModifier::Construct_140bb8370(BSInterpValueModifier* mod /* n
     hkbNode_ctor((hkbNode*)self, (const hkbNode*)mod);
     // Vtable pointer is written twice; the second store is the one that stays.
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->enable;
+    self->enable = mod->enable;
     self->unk00 = BSInterpValueModifier_vftable;
     self->unk50 = *(int*)&mod->source;
     self->unk54 = *(int*)&mod->target;

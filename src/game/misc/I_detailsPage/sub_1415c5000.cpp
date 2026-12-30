@@ -34,9 +34,9 @@ struct Struct_1415c5000_focusTween {
     unsigned char _pad_0[0x70];
     float unk70;                        // 70
     float unk74;                        // 74
-    float unk78;                        // 78
+    float targetAlpha;                        // 78  src: GUESS (low)
     int unk7C;                          // 7C
-    float unk80;                        // 80
+    float tweenTime;                        // 80  src: GUESS (low)
     unsigned char unk84[0x4];           // 84
 };
 static_assert(sizeof(Struct_1415c5000_focusTween) == 0x88, "Struct_1415c5000_focusTween layout");
@@ -85,7 +85,7 @@ extern "C" long long sub_1415c5000(DetailsPageEntry* menuObj /* src: GUESS (low)
     *(char*)&self->unk9C = focused;
     float targetAlpha = focused ? 1.0f : 0.25f;  // src: GUESS (medium) (focused -> full, unfocused -> dimmed)
     unsigned char focusByte = focused;  // src: GUESS (medium) (copy of focus flag, may be refreshed below)
-    if (targetAlpha != focusTween->unk78) {
+    if (targetAlpha != focusTween->targetAlpha) {
         float curValue = focusTween->unk70;  // src: GUESS (medium) (current tween value)
         float tweenTime = 0.25f;  // src: GUESS (low) (duration written to +0x80)
         float newStart;  // src: GUESS (low) (start value written to +0x70)
@@ -95,10 +95,10 @@ extern "C" long long sub_1415c5000(DetailsPageEntry* menuObj /* src: GUESS (low)
         } else {
             newStart = curValue;
         }
-        focusTween->unk80 = tweenTime;
+        focusTween->tweenTime = tweenTime;
         focusTween->unk70 = newStart;
         focusTween->unk74 = curValue;
-        focusTween->unk78 = targetAlpha;
+        focusTween->targetAlpha = targetAlpha;
         focusTween->unk7C = 1;
         *(unsigned long long*)&focusTween->unk84 = 0;
         focusByte = self_->unk9C;

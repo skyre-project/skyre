@@ -47,7 +47,7 @@ namespace {
 // Struct_140f5f520_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f5f520_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f5f520_rtti* unk08;  // 08
+    Struct_140f5f520_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f5f520_rtti) == 0x10, "Struct_140f5f520_rtti layout");
 }
@@ -416,7 +416,7 @@ bool BSMultiTargetTreadTransfController::TargetIsRequiredType() {
     if (!rtti)
         return 0;
     while ((char*)rtti != NiAVObject_ms_RTTI) {
-        rtti = rtti->unk08;  // parent RTTI pointer
+        rtti = rtti->next;  // parent RTTI pointer
         if (!rtti)
             return 0;
     }

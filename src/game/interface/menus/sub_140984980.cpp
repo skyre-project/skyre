@@ -6,7 +6,7 @@ namespace {
 // Struct_140984980_hiRec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140984980_hiRec {
     unsigned char _pad_0[0x18];
-    float unk18;                        // 18
+    float loKey;                        // 18  src: GUESS (low)
     unsigned char unk1C;                // 1C
     unsigned char _pad_1D[0x3];
 };
@@ -48,7 +48,7 @@ extern "C" unsigned int sub_140984980(s64* base /* src: GUESS (medium) */, __int
         if (!pivotFlag)
             goto L_5;
     L_9:
-        if (hiRec->unk18 > *(float*)(records + pivotOff + 0x18))
+        if (hiRec->loKey > *(float*)(records + pivotOff + 0x18))
             goto L_10;
     L_5:
         loRec = (Struct_140984980_hiRec*)(recordsReload + ((unsigned long long)loIdx << 5));
@@ -58,7 +58,7 @@ extern "C" unsigned int sub_140984980(s64* base /* src: GUESS (medium) */, __int
         } else if (pivotFlag) {
             goto L_18;
         }
-        loKey = loRec->unk18;
+        loKey = loRec->loKey;
         if (loKey >= *(float*)(records + pivotOff + 0x18) && loKey > *(float*)(records + pivotOff + 0x18))
             goto L_18;
     L_16:

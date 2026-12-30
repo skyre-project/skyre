@@ -7,13 +7,13 @@ struct Struct_140737040_self {
     unsigned char _pad_0[0x60];
     void* unk60;  // 60
     unsigned char _pad_68[0x8];
-    unsigned int unk70;  // 70
+    unsigned int count;  // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140737040_self) == 0x78, "Struct_140737040_self layout");
 }
 extern "C" bool sub_140737040(Struct_140737040_self* self /* src: GUESS (medium) */, BSAnimationGraphEvent* key /* src: GUESS (medium) */) {
-    unsigned long long count = self->unk70;  // src: GUESS (medium)
+    unsigned long long count = self->count;  // src: GUESS (medium)
     int flags = 0;  // src: GUESS (low)
     bool found = false;  // src: GUESS (medium)
     unsigned long long* cur = (unsigned)count ? (unsigned long long*)self->unk60 : 0;  // src: GUESS (medium)

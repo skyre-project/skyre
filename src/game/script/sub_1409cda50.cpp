@@ -36,9 +36,9 @@ struct Struct_1409cda50_self {
     unsigned int unk24;                 // 24
     unsigned int unk28;                 // 28
     unsigned char _pad_2C[0x4];
-    void* unk30;  // 30
+    void* sentinel;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
-    void* unk40;  // 40
+    void* table;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cda50_self) == 0x48, "Struct_1409cda50_self layout");
 }
@@ -213,12 +213,12 @@ extern "C" void sub_1409cda50(Struct_1409cda50_self* self /* src: GUESS (medium)
 
         unsigned hash;
         BSCRC32_CRC_4Bytes(&hash, key);
-        TableEntry* table = (TableEntry*)self->unk40;
+        TableEntry* table = (TableEntry*)self->table;
         if (table) {
             TableEntry* cur = &table[hash & (self->unk24 - 1)];
             if (cur->next) {
                 TableEntry* prev = nullptr;
-                TableEntry* sentinel = (TableEntry*)self->unk30;
+                TableEntry* sentinel = (TableEntry*)self->sentinel;
                 while (cur->key != key) {
                     prev = cur;
                     cur = cur->next;

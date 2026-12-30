@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1402dc620_unk08) == 0xC, "Struct_1402dc620_unk08 lay
 namespace {
 // Struct_1402dc620_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402dc620_slot {
-    unsigned int unk00;  // 00
+    unsigned int slotWord;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     Struct_1402dc620_unk08* unk08;  // 08
 };
@@ -77,9 +77,9 @@ static __forceinline void FreeHandle(const unsigned int& handle) {
     unsigned slotIndex = handle & 0xFFFFF;  // src: GUESS (medium)
     unsigned ownerBits = handle & 0x3F00000;  // src: GUESS (low)
     Struct_1402dc620_slot* slot = (Struct_1402dc620_slot*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(size_t)slotIndex];  // src: GUESS (medium)
-    unsigned slotWord = slot->unk00;  // src: GUESS (medium)
+    unsigned slotWord = slot->slotWord;  // src: GUESS (medium)
     if ((slotWord & 0x4000000) != 0 && (slotWord & 0x3F00000) == ownerBits) {
-        slot->unk00 = slotWord & 0xFBFFFFFF;
+        slot->slotWord = slotWord & 0xFBFFFFFF;
         slot->unk08->unk08 &= 0x3FF;
         NiRefObject* refCounted = (NiRefObject*)slot->unk08;  // src: GUESS (medium)
         if (refCounted) {
@@ -94,7 +94,7 @@ static __forceinline void FreeHandle(const unsigned int& handle) {
             unsigned* prevSlot = (unsigned*)&((Struct_BSPointerHandleManager_5_HandleEntries_el*)BSPointerHandleManager_5_HandleEntries)[(size_t)*(const volatile unsigned*)&g_BSPointerHandleManager_GetHandle_int_2];  // src: GUESS (medium)
             SetNextFree(*prevSlot, slotIndex);
         }
-        SetNextFree(slot->unk00, slotIndex);
+        SetNextFree(slot->slotWord, slotIndex);
         g_BSPointerHandleManager_GetHandle_int_2 = slotIndex;
     }
 }

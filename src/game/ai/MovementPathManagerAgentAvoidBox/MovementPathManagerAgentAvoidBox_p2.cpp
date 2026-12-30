@@ -18,9 +18,9 @@
 namespace {
 // Struct_14122fb60_follow: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14122fb60_follow {
-    float unk00;                        // 00
-    float unk04;                        // 04
-    float unk08;                        // 08
+    float targetX;                        // 00  src: GUESS (low)
+    float targetY;                        // 04  src: GUESS (low)
+    float targetZ;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14122fb60_follow) == 0xC, "Struct_14122fb60_follow layout");
 }
@@ -163,9 +163,9 @@ unsigned MovementPathManagerAgentAvoidBox::Update() {
                 sj.pt = direction;
                 sj.flag = 0;
                 ((void (*)(void*, void*))(*(const IMovementQueryPathFollowing_vtbl**)pathIface)->IterateOverNextNodes)(pathIface, &sj);
-                float targetX = follow->unk00;
-                float targetY = follow->unk04;
-                float targetZ = follow->unk08;
+                float targetX = follow->targetX;
+                float targetY = follow->targetY;
+                float targetZ = follow->targetZ;
                 BSPathing_GetNavMeshZForLocation(*(void**)BSPathing_pInstance, (float*)follow, &targetZ);
                 float adjustedPoint[4];
                 adjustedPoint[0] = targetX;

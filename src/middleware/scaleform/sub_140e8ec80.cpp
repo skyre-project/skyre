@@ -7,7 +7,7 @@ namespace {
 struct Struct_140e8ec80_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140e8ec80_self) == 0x20, "Struct_140e8ec80_self layout");
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140e8ec80_self) == 0x20, "Struct_140e8ec80_self layo
 extern "C" GMemoryHeap* DAT_143275ae0;
 
 extern "C" long long sub_140e8ec80(Struct_140e8ec80_self* self, unsigned long long idx) {
-    unsigned long long cap = self->unk10;
+    unsigned long long cap = self->capacity;
     long long result;
     if (idx >= cap) {
         void* data = self->unk18;
@@ -28,7 +28,7 @@ extern "C" long long sub_140e8ec80(Struct_140e8ec80_self* self, unsigned long lo
             r = (long long)mm->vtbl->AllocAutoHeap_E(mm, self, 0x80, &tag);
         }
         *(long long*)&self->unk18 = r;
-        self->unk10 += 0x10;
+        self->capacity += 0x10;
     }
     int tag = 0x85;
     GMemoryHeap* mm2 = GMemory_pGlobalHeap;

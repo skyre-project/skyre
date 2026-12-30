@@ -87,7 +87,7 @@ static_assert(sizeof(Struct_14019ef60_base) == 0x48, "Struct_14019ef60_base layo
 namespace {
 // Struct_1401a9df0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9df0_node {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -107,7 +107,7 @@ namespace {
 // Struct_1401a9df0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1401a9df0_entry {
     unsigned char _pad_0[0x150];
-    char* unk150;  // 150
+    char* accumNode;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a9df0_entry) == 0x158, "Struct_1401a9df0_entry layout");
 }
@@ -119,7 +119,7 @@ struct Struct_1401a6130_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401a6130_e) == 0x18, "Struct_1401a6130_e layout");
 }
@@ -147,7 +147,7 @@ struct Opaque_1401a6130_world;
 namespace {
 // Struct_14019ef60_old78: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14019ef60_old78 {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019ef60_old78) == 0x8, "Struct_14019ef60_old78 layout");
 }
@@ -155,7 +155,7 @@ static_assert(sizeof(Struct_14019ef60_old78) == 0x8, "Struct_14019ef60_old78 lay
 namespace {
 // Struct_1401a9df0_accumNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a9df0_accumNode {
-    Struct_1401a9df0_accumNode* unk00;  // 00
+    Struct_1401a9df0_accumNode* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_1401a9df0_owner* unk10;  // 10
 };
@@ -608,7 +608,7 @@ unsigned long long TES::ClearOldestBufferedCell() {
             (*(i64**)((char*)self + 0xd0))[i] = 0;
             if (g_pTESDataHandler != 0) {
                 Struct_14019ef60_old78* manager = (Struct_14019ef60_old78*)(*(void***)((char*)self + 0x78));  // src: GUESS (medium)
-                ((void (*)(void*))((void**)manager->unk00)[1])(manager);
+                ((void (*)(void*))((void**)manager->cell)[1])(manager);
             }
         afterPick:
             if (evictCell == 0) return 0;
@@ -751,13 +751,13 @@ probe:
                             BSCRC32_CRC_4Bytes(h, key);
                             if (*(u64*)&((TESWorldSpace*)world)->cellMap.entries != 0) {
                                 Struct_1401a6130_e* e = &((Struct_1401a6130_e*)(((TESWorldSpace*)world)->cellMap.entries))[(u64)(((unsigned)((TESWorldSpace*)world)->cellMap.capacity - 1) & h[0])];
-                                bool end = (u64)e->unk10 == 0;
+                                bool end = (u64)e->next == 0;
                                 while (!end) {
                                     if (e->unk00 == key) {
                                         found = (TESObjectCELL*)e->unk08;
                                         break;
                                     }
-                                    e = (Struct_1401a6130_e*)e->unk10;
+                                    e = (Struct_1401a6130_e*)e->next;
                                     end = &e->unk00 == ((TESWorldSpace*)world)->cellMap.sentinel;
                                 }
                             }
@@ -787,7 +787,7 @@ void* TES::Pick(void* arg /* src: GUESS (low) */) {
         // Fall back to the centre slot of the exterior grid.
         unsigned centre = uGridsToLoad_General >> 1;  // src: GUESS (medium) (grid centre index)
         Struct_14019ef60_old78* slot = (Struct_14019ef60_old78*)GridCellArray_Get(this->gridCells, centre, centre);  // src: GUESS (medium)
-        cell = (TESObjectCELL*)slot->unk00;
+        cell = (TESObjectCELL*)slot->cell;
         if (!cell) return 0;
     }
     return TESObjectCELL_Pick(cell, arg);
@@ -805,7 +805,7 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
         if (node) {
             do {
                 char** slot = (char**)&node->unk10;  // src: GUESS (medium)
-                node = (Struct_1401a9df0_node*)node->unk00;
+                node = (Struct_1401a9df0_node*)node->next;
                 if (*slot)
                     *(int*)(*slot + 0x40) = 0;
             } while (node);
@@ -819,10 +819,10 @@ void TES::ResetAllMultiBoundNodes(BSCullingProcess* cullProcess /* src: GUESS (m
                 _InterlockedIncrement((volatile long*)((Struct_1401a9df0_entry_2*)entry)->unk08);
                 RefGuard_1401a9df0 guard{(char*)entry};  // src: GUESS (medium)
                 ((NiAVObject*)entry)->UpdateWorldBound();
-                Struct_1401a9df0_accumNode* accumNode = (Struct_1401a9df0_accumNode*)entry->unk150;  // src: GUESS (medium)
+                Struct_1401a9df0_accumNode* accumNode = (Struct_1401a9df0_accumNode*)entry->accumNode;  // src: GUESS (medium)
                 while (accumNode) {
                     Struct_1401a9df0_owner* owner = accumNode->unk10;  // src: GUESS (medium)
-                    accumNode = accumNode->unk00;
+                    accumNode = accumNode->next;
                     if (owner)
                         owner->unk40 = 0;
                 }

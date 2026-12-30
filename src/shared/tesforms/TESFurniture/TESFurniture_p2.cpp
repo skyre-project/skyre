@@ -173,7 +173,7 @@ struct Struct_14026f900_entry {
     float unk04;                        // 04
     float unk08;                        // 08
     float unk0C;                        // 0C
-    unsigned short unk10;               // 10
+    unsigned short flagBits;               // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
 };
 static_assert(sizeof(Struct_14026f900_entry) == 0x18, "Struct_14026f900_entry layout");
@@ -415,7 +415,7 @@ void TESFurniture::Visualize(NiObjectNET* modelRoot /* src: GUESS (medium) */) {
     do {
         if (entryIdx < 0x19 && ((1u << entryIdx) & this->furnFlags)) {
             Struct_14026f900_entry* entry = (Struct_14026f900_entry*)BSFurnitureMarkerNode_GetMarker(entryList, entryIdx);  // src: GUESS (medium)
-            unsigned flagBits = entry->unk10;  // src: GUESS (medium)
+            unsigned flagBits = entry->flagBits;  // src: GUESS (medium)
             if (flagBits) {
                 int bitIndex = 0;  // src: GUESS (medium)
                 for (; flagBits > 1; flagBits >>= 1)

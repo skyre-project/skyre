@@ -17,7 +17,7 @@ namespace {
 // Struct_1406ba5a0_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406ba5a0_arr {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -29,7 +29,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void* sub_1406ba5a0(Struct_1406ba5a0_arr* arr /* src: GUESS (medium) */) {
     try {
-        char** entries = (char**)arr->unk08;  // src: GUESS (medium) array of element pointers at +0x8
+        char** entries = (char**)arr->entries;  // src: GUESS (medium) array of element pointers at +0x8
         unsigned* countPtr = (unsigned*)&arr->unk18;  // src: GUESS (medium) element count at +0x18
         if (entries) {
             if (*countPtr) {

@@ -54,7 +54,7 @@ namespace {
 struct Struct_14116e1b0_objArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14116e1b0_objArray) == 0x18, "Struct_14116e1b0_objArray layout");
@@ -64,8 +64,8 @@ namespace {
 // Struct_14116e1b0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116e1b0_bucket {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* objArray;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116e1b0_bucket) == 0x18, "Struct_14116e1b0_bucket layout");
 }
@@ -237,7 +237,7 @@ struct Struct_14116e0d0_queue {
     unsigned char unk10[0x328];         // 10  src: SHAPE (embedded object: address only)
     int unk338;                         // 338
     unsigned char _pad_33C[0x4];
-    unsigned int unk340;  // 340
+    unsigned int index;  // 340  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116e0d0_queue) == 0x344, "Struct_14116e0d0_queue layout");
 }
@@ -336,22 +336,22 @@ HUDData* UIMessageQueue::CreateUIMessageData(void** key /* src: GUESS (medium) *
     char* bucketTable = (char*)this->messageDataPools.entries;  // src: GUESS (medium)
     if (bucketTable) {
         bucket = &((Struct_14116e1b0_bucket*)bucketTable)[(unsigned long long)(((int)this->messageDataPools.capacity - 1U) & hash)];
-        if (bucket->unk10 != 0) {
+        if (bucket->next != 0) {
             void* keyValue = *key;  // src: GUESS (medium)
             do {
                 if (bucket->unk00 == keyValue) goto found;
-                bucket = (Struct_14116e1b0_bucket*)bucket->unk10;
+                bucket = (Struct_14116e1b0_bucket*)bucket->next;
             } while (bucket != this->messageDataPools.sentinel);
         }
     }
     return nullptr;
 found:
-    objArray = (Struct_14116e1b0_objArray*)bucket->unk08;
+    objArray = (Struct_14116e1b0_objArray*)bucket->objArray;
     if (!objArray) return nullptr;
     // count of 0 means empty array: start cursor at null
-    cursor = (objArray->unk10 == 0) ? 0 : (void**)objArray->unk00;
+    cursor = (objArray->count == 0) ? 0 : (void**)objArray->unk00;
     while (claimed == 0) {
-        unsigned count = objArray->unk10;  // src: GUESS (medium)
+        unsigned count = objArray->count;  // src: GUESS (medium)
         void** arrEnd = (count == 0) ? 0 : (void**)(&((unsigned long long*)objArray->unk00)[(unsigned long long)count]);  // src: GUESS (medium)
         if (cursor == arrEnd) return claimed;
         HUDData* obj = (HUDData*)*cursor;  // src: GUESS (medium)
@@ -455,7 +455,7 @@ long long UIMessageQueue::HasMessage(clib::BSFixedString* key /* src: GUESS (med
     while (_InterlockedCompareExchange((volatile long*)&queue->unk10, 1, 0));
     _mm_mfence();
     int remaining = queue->unk338;  // src: GUESS (medium)
-    unsigned index = queue->unk340;  // src: GUESS (medium)
+    unsigned index = queue->index;  // src: GUESS (medium)
     if (remaining) {
         for (;;) {
             --remaining;

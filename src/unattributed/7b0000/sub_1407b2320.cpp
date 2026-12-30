@@ -25,7 +25,7 @@ struct Struct_1407b2320_state {
     unsigned char _pad_60[0x8];
     unsigned long long unk68;  // 68
     unsigned char _pad_70[0x10];
-    unsigned int unk80;  // 80
+    unsigned int acceleration;  // 80  src: GUESS (medium)
     unsigned char _pad_84[0x4];
     void* unk88;                        // 88
     unsigned int unk90;                 // 90
@@ -59,12 +59,12 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
         cur = (*(void* (**)(void*))(*(char**)record + 0x10))(record);
         if (*(char**)cur != (char*)state->unk88 || record->unk30)
             goto L18;
-        savedValue = state->unk80;
+        savedValue = state->acceleration;
         state->unk68 = 0;
         state->unk58 = 0;
         out->acceleration = savedValue;
         *(unsigned char*)&out->isPressed = 1;
-        state->unk80 = 0;
+        state->acceleration = 0;
         state->unk94 = 0xFFFFFFFF;
         goto L16;
     }
@@ -93,9 +93,9 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
     L18:
         if (state->unk58 != 0) {
             BSFixedString_assign_b11e0(&out->userEvent, &g_pUserEvents->dualAttack);
-            out->acceleration = state->unk80;
+            out->acceleration = state->acceleration;
             *(unsigned char*)&out->isPressed = 1;
-            state->unk80 = 0;
+            state->acceleration = 0;
             state->unk58 = 0;
         }
         return;
@@ -104,7 +104,7 @@ extern "C" void sub_1407b2320(Struct_1407b2320_state* state /* src: GUESS (mediu
     state->unk68 = GetTickCount();
     cur = (*(void* (**)(void*))(*(char**)record + 0x10))(record);
     BSFixedString_assign_b11e0(&state->unk88, cur);
-    state->unk80 = record->unk34;
+    state->acceleration = record->unk34;
     state->unk94 = record->unk28;
     state->unk90 = record->unk2C;
     state->unk98 = 0xFFFFFFFF;

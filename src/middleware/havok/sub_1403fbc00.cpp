@@ -8,7 +8,7 @@ namespace {
 // Struct_1403fbc00_v2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403fbc00_v2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* actorCause;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403fbc00_v2) == 0x18, "Struct_1403fbc00_v2 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void** sub_1403fbc00(Struct_1403fbc00_a1* self) {
         if (unk20) {
             unsigned long long remaining = unk20;
             do {
-                char* actorCause = unk10->unk10;
+                char* actorCause = unk10->actorCause;
                 if (actorCause)
                     ActorCause_DecRefCount(actorCause);
                 volatile Struct_1403fbc00_v6* object = (Struct_1403fbc00_v6*)*(volatile long**)unk10;

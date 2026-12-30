@@ -55,7 +55,7 @@ namespace {
 // Struct_1404aa630_container: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404aa630_container {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     short unk122;  // 122
     unsigned char _pad_124[0x4];
@@ -282,7 +282,7 @@ void BSTempEffectDebris::InitHavok(Actor* tagStr /* src: GUESS (low) */) {
         Struct_1404aa630_container* container = (Struct_1404aa630_container*)vcall1(target, 0x18);  // src: GUESS (low)
         childRef = (BSFadeNode*)target;
         if (((target->unk40 == 0 || vcall1(target->unk40, 0x90) == 0) && container) && container->unk122 != 0) {
-            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->unk118;  // src: GUESS (low)
+            Struct_1404aa630_children* children = (Struct_1404aa630_children*)container->children;  // src: GUESS (low)
             BSFadeNode* first = (BSFadeNode*)children->unk00;  // src: GUESS (low)
             if (first) {
                 childRef = first;

@@ -26,7 +26,7 @@ namespace {
 // Struct_140be2760_home: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be2760_home {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be2760_home) == 0x18, "Struct_140be2760_home layout");
 }
@@ -54,7 +54,7 @@ struct Struct_140be2760_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    Struct_140be2760_freeSlot* unk10;  // 10
+    Struct_140be2760_freeSlot* next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be2760_freeSlot) == 0x18, "Struct_140be2760_freeSlot layout");
 }
@@ -65,7 +65,7 @@ struct Struct_140be2760_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_140be2760_node* unk10;  // 10
+    Struct_140be2760_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140be2760_node) == 0x18, "Struct_140be2760_node layout");
 }
@@ -123,7 +123,7 @@ top:
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         freeCount = map->free;
         freeSlot = 0;
@@ -147,14 +147,14 @@ top:
             savedNext = (char*)bucket->unk10;
             BSFixedString_ctor_b1040((void**)freeSlot, (void* const*)key);
             freeSlot->unk08 = *value;
-            *(char**)&freeSlot->unk10 = savedNext;
+            *(char**)&freeSlot->next = savedNext;
             bucket->unk10 = freeSlot;
         } else {
-            for (iter = (Struct_140be2760_iter*)home->unk10; (char*)iter != (char*)bucket; iter = (Struct_140be2760_iter*)iter->unk10)
+            for (iter = (Struct_140be2760_iter*)home->freeSlot; (char*)iter != (char*)bucket; iter = (Struct_140be2760_iter*)iter->unk10)
                 home = (Struct_140be2760_home*)iter;
             _mm_storeu_si128((__m128i*)freeSlot, _mm_loadu_si128((__m128i*)bucket));
-            *(char**)&freeSlot->unk10 = (char*)bucket->unk10;
-            home->unk10 = (char*)freeSlot;
+            *(char**)&freeSlot->next = (char*)bucket->unk10;
+            home->freeSlot = (char*)freeSlot;
             savedHead = (Struct_140be2760_freeSlot*)*(char**)&map->sentinel;
             BSFixedString_ctor_b1040((void**)bucket, (void* const*)key);
             bucket->unk08 = *value;

@@ -26,7 +26,7 @@ namespace {
 struct Struct_14038d710_entry {
     Struct_14038d710_unk00* unk00;      // 00
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float scale;                        // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14038d710_entry) == 0x10, "Struct_14038d710_entry layout");
 }
@@ -50,7 +50,7 @@ extern "C" void sub_14038d710(Struct_14038d710_target* target /* src: GUESS (med
     if (target && target->unk1A == 0x3E)
         actor = (char*)target;
 
-    float scale = entry->unk0C;  // src: GUESS (medium)
+    float scale = entry->scale;  // src: GUESS (medium)
     if (actor) {
         char* avObject = actor + 0xB8;  // src: GUESS (medium)
         int64_t avIndex = entry->unk08;  // src: GUESS (medium)

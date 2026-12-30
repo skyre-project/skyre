@@ -8,7 +8,7 @@ namespace {
 // Struct_140504a10_object: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140504a10_object {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* refPtrReload;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140504a10_object) == 0x10, "Struct_140504a10_object layout");
 }
@@ -18,14 +18,14 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" long long sub_140504a10(s64* slot /* src: GUESS (medium) */) {
     Struct_140504a10_object* object = (Struct_140504a10_object*)(*slot);  // src: GUESS (medium)
     if (object) {
-        NiRefObject* refPtr = (NiRefObject*)object->unk08;  // src: GUESS (medium)
+        NiRefObject* refPtr = (NiRefObject*)object->refPtrReload;  // src: GUESS (medium)
         if (refPtr) {
-            object->unk08 = 0;
+            object->refPtrReload = 0;
             if (_InterlockedExchangeAdd((long*)&refPtr->_refCount, -1) == 1)
                 refPtr->DeleteThis();
         }
         // the field was cleared above, so this reload is normally null
-        NiRefObject* refPtrReload = (NiRefObject*)object->unk08;  // src: GUESS (low)
+        NiRefObject* refPtrReload = (NiRefObject*)object->refPtrReload;  // src: GUESS (low)
         if (refPtrReload) {
             if (_InterlockedExchangeAdd((long*)&refPtrReload->_refCount, -1) == 1)
                 refPtrReload->DeleteThis();

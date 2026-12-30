@@ -14,8 +14,8 @@ struct SkinPartitionIndexBuffer;
 namespace {
 // Struct_140fea340_tmpB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fea340_tmpB {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long verts;           // 00  src: GUESS (low)
+    unsigned long long indexData;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fea340_tmpB) == 0x10, "Struct_140fea340_tmpB layout");
 }
@@ -67,8 +67,8 @@ extern "C" bool sub_140fea340(NiObject* streamA /* src: GUESS (low) */, BSTriSha
         }
         Struct_140fea340_tmpB* tmpB = (Struct_140fea340_tmpB*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, false);  // src: GUESS (low)
         uint64_t sourceVerts = (uint64_t)vertsB->rawVertexData;
-        tmpB->unk00 = sourceVerts;
-        tmpB->unk08 = (uint64_t)vertsB->rawIndexData;
+        tmpB->verts = sourceVerts;
+        tmpB->indexData = (uint64_t)vertsB->rawIndexData;
 
         uint64_t srcPtrA = tmpA[0];  // src: GUESS (low)
         uint64_t vertexDesc = *(uint64_t*)&geomA->vertexDesc;  // src: GUESS (low)

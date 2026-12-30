@@ -59,7 +59,7 @@ namespace {
 // Struct_140961190_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140961190_refData {
     unsigned char _pad_0[0x40];
-    Struct_140961190_refInner* unk40;  // 40
+    Struct_140961190_refInner* refInner;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140961190_refData) == 0x48, "Struct_140961190_refData layout");
 }
@@ -198,7 +198,7 @@ bool FavoritesHandler::TryProcessActivation(ButtonEvent* request__p /* src: GUES
 
     bool hasActiveRef = false;  // src: GUESS (medium)
     if (refData) {
-        Struct_140961190_refInner* refInner = refData->unk40;  // src: GUESS (low)
+        Struct_140961190_refInner* refInner = refData->refInner;  // src: GUESS (low)
         if (refInner && refInner->unkE0 != 0) {
             hasActiveRef = true;
         }

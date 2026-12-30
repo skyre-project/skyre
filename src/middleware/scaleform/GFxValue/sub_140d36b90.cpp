@@ -9,7 +9,7 @@ namespace {
 // Struct_140d36b90_v5: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d36b90_v5 {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* pPlayNext;  // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d36b90_v5) == 0xB8, "Struct_140d36b90_v5 layout");
 }
@@ -28,7 +28,7 @@ extern "C" long long sub_140d36b90(GFxASCharacter* self, GFxMovieRoot* proot) {
         unkB0->unkB8 = self->pPlayPrev;
     Struct_140d36b90_v5* unkB8 = (Struct_140d36b90_v5*)self->pPlayPrev;
     if (unkB8) {
-        unkB8->unkB0 = self->pPlayNext;
+        unkB8->pPlayNext = self->pPlayNext;
     } else if ((char*)proot->pPlayListHead == (char*)self) {
         *(void**)&proot->pPlayListHead = self->pPlayNext;
     }

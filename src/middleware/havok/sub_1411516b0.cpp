@@ -10,7 +10,7 @@ namespace {
 struct Struct_1411516b0_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capWord;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411516b0_a1) == 0x10, "Struct_1411516b0_a1 layout");
 }
@@ -21,13 +21,13 @@ extern "C" DWORD DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_1411516b0(Struct_1411516b0_a1* self /* src: GUESS (medium) */, char flags /* src: GUESS (medium) */) {
-    int capWord = self->unk0C;
+    int capWord = self->capWord;
     self->unk08 = 0;
     if (capWord >= 0) {
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk00, (unsigned)((capWord & 0x3fffffff) << 6));
     }
     self->unk00 = 0;
-    self->unk0C = 0x80000000u;
+    self->capWord = 0x80000000u;
     if ((flags & 1) != 0) {
         if ((flags & 4) == 0) {
             hkMemoryRouter* v = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

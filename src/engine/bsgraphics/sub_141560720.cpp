@@ -15,7 +15,7 @@ namespace {
 struct Struct_141560720_listEntry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141560720_listEntry) == 0x10, "Struct_141560720_listEntry layout");
 }
@@ -25,8 +25,8 @@ namespace {
 // Struct_141560720_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141560720_bucket {
     int unk00;                          // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int recordIndex;                 // 04  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141560720_bucket) == 0x10, "Struct_141560720_bucket layout");
 }
@@ -41,7 +41,7 @@ struct Struct_141560720_self {
     unsigned char _pad_30[0x8];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    void* unk48;  // 48
+    void* buckets;  // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
     int unk58;  // 58
     unsigned char _pad_5C[0x4];
@@ -55,18 +55,18 @@ extern "C" void sub_141560720(Struct_141560720_self* self /* src: GUESS (medium)
     Struct_141560720_listEntry* listEntry = (Struct_141560720_listEntry*)&self->unk58;  // src: GUESS (medium)
     if (self->unk60 != 0 || listEntry->unk00 != 0) {
         do {
-            char* buckets = (char*)self->unk48;  // src: GUESS (medium)
+            char* buckets = (char*)self->buckets;  // src: GUESS (medium)
             unsigned recordIndex = 0;  // src: GUESS (medium)
             int key = listEntry->unk00;  // src: GUESS (medium)
             if (buckets) {
                 Struct_141560720_bucket* bucket = (Struct_141560720_bucket*)(buckets + 0x10 * (unsigned)(key & (unsigned)(self->unk2C - 1)));  // src: GUESS (medium)
-                if (bucket->unk08 != nullptr) {
+                if (bucket->next != nullptr) {
                     while (bucket->unk00 != key) {
-                        bucket = (Struct_141560720_bucket*)bucket->unk08;
+                        bucket = (Struct_141560720_bucket*)bucket->next;
                         if ((char*)bucket == (char*)self->unk38)
                             goto LABEL_10;
                     }
-                    recordIndex = bucket->unk04;
+                    recordIndex = bucket->recordIndex;
                 }
             }
         LABEL_10: {
@@ -81,7 +81,7 @@ extern "C" void sub_141560720(Struct_141560720_self* self /* src: GUESS (medium)
                 }
             }
         }
-            listEntry = (Struct_141560720_listEntry*)listEntry->unk08;
+            listEntry = (Struct_141560720_listEntry*)listEntry->next;
         } while (listEntry);
     }
 }

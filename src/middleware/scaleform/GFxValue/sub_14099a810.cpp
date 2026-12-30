@@ -94,10 +94,10 @@ struct Struct_14099a810_a2 {
     Struct_14099a810_arr0* unk00;       // 00
     void* unk08;                        // 08
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int map;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* pStr;                        // 20  src: GUESS (low)
+    void* ids;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14099a810_a2) == 0x30, "Struct_14099a810_a2 layout");
 }
@@ -173,13 +173,13 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
                 } while (j < count0);
 
                 if (idx != 0xFFFFFFFF) {
-                    const char** pStr = (const char**)ctx->unk20;
+                    const char** pStr = (const char**)ctx->pStr;
                     const char* str = str_Empty_19;
                     if (*pStr)
                         str = *pStr;
 
                     char* pathField = (char*)&questTarget->teleportPath;
-                    int map = ctx->unk18;
+                    int map = ctx->map;
                     unsigned int tempOut;
                     unsigned int* targetRef = TESQuestTarget_GetTargetRef((char*)questTarget, &tempOut, 1, ctx->unk10);
                     __int64 destRef = (long long)ctx->unk08;
@@ -203,7 +203,7 @@ extern "C" __int64 sub_14099a810(Struct_14099a810_a1* targetList /* src: GUESS (
                             *(uintptr_t*)&((Struct_14099a810_unk08_el*)(*(uintptr_t*)ctx->unk08))[dstIdx].unk28 = (uintptr_t)ctx->unk10;
                             Struct_14099a810_v19* destList = (Struct_14099a810_v19*)ctx->unk08;
                             unsigned int destId = ((Struct_Container_data_el_3*)destList->unk00)[dstIdx].unk08;
-                            ScrapArray* destIds = (ScrapArray*)ctx->unk28;
+                            ScrapArray* destIds = (ScrapArray*)ctx->ids;
 
                             unsigned int idx2 = 0xFFFFFFFF;
                             unsigned int count2 = destIds->size;

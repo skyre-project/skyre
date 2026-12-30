@@ -19,7 +19,7 @@ namespace {
 // Struct_140c466a0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c466a0_a1 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int size;                          // 08  src: GUESS (low)
     int unk0C;                          // 0C
 };
 static_assert(sizeof(Struct_140c466a0_a1) == 0x10, "Struct_140c466a0_a1 layout");
@@ -29,7 +29,7 @@ extern "C" unsigned int DAT_14325a844;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140c466a0(Struct_140c466a0_a1* vec /* src: GUESS (medium) */, int size /* src: GUESS (medium) */) {
-    vec->unk08 = size;
+    vec->size = size;
     vec->unk0C = 0;
     if (size > 0) {
         int quadCount = (size + 3) >> 2;

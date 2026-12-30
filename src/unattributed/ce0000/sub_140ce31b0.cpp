@@ -4,19 +4,19 @@
 namespace {
 // Struct_140ce31b0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ce31b0_list {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
-    int unk18;                          // 18
+    int size;                          // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce31b0_list) == 0x1C, "Struct_140ce31b0_list layout");
 }
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140ce31b0(Struct_140ce31b0_list* list /* src: GUESS (low) */, int index /* src: GUESS (low) */, int count /* src: GUESS (low) */) {
-    int size = list->unk18;  // src: GUESS (medium) element count stored at +0x18
-    int* sizeSlot = &list->unk18;  // src: GUESS (medium) pointer to the count field
-    int flags = list->unk00;  // src: GUESS (low) sign bit selects inline vs heap storage
+    int size = list->size;  // src: GUESS (medium) element count stored at +0x18
+    int* sizeSlot = &list->size;  // src: GUESS (medium) pointer to the count field
+    int flags = list->flags;  // src: GUESS (low) sign bit selects inline vs heap storage
     char* buffer = (char*)&list->unk08;  // src: GUESS (medium) inline data or heap pointer
     if (count == size) {
         // removing the whole array: free heap storage if present, then reset count

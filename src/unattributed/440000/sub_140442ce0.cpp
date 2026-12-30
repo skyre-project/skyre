@@ -10,30 +10,30 @@ namespace {
 // Struct_140442ce0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140442ce0_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140442ce0_list) == 0x10, "Struct_140442ce0_list layout");
 }
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void* sub_140442ce0(Struct_140442ce0_list* list /* src: GUESS (medium) */, void* (*perNodeFn)(void*, void*)/* src: GUESS (medium) */, Opaque_140442ce0_context* context /* src: GUESS (low) */) {
-    Struct_140442ce0_list* node = (Struct_140442ce0_list*)list->unk08;  // src: GUESS (medium)
+    Struct_140442ce0_list* node = (Struct_140442ce0_list*)list->next;  // src: GUESS (medium)
     Opaque_140442ce0_ret* ret;  // src: GUESS (medium)
     if (node) {
         do {
-            ret = (Opaque_140442ce0_ret*)(&node->unk08);
-            node = (Struct_140442ce0_list*)node->unk08;
+            ret = (Opaque_140442ce0_ret*)(&node->next);
+            node = (Struct_140442ce0_list*)node->next;
             *(void**)ret = 0;  // unlink the current node before handling it
             if (perNodeFn) {
-                ret = (Opaque_140442ce0_ret*)(perNodeFn(list->unk08, context));
+                ret = (Opaque_140442ce0_ret*)(perNodeFn(list->next, context));
             } else {
-                Struct_140441930* child = (Struct_140441930*)list->unk08;  // src: GUESS (medium)
+                Struct_140441930* child = (Struct_140441930*)list->next;  // src: GUESS (medium)
                 if (child) {
                     sub_140442ce0((Struct_140442ce0_list*)child, 0, 0);
                     ret = (Opaque_140442ce0_ret*)(((void* (*)(void*, unsigned))operator_delete_sized)(child, 0x10));
                 }
             }
-            list->unk08 = node;
+            list->next = node;
         } while (node);
         list->unk00 = 0;
     } else {

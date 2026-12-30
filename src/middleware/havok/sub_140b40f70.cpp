@@ -16,7 +16,7 @@ namespace {
 // Struct_140b40f70_v2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b40f70_v2 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b40f70_v2) == 0xC, "Struct_140b40f70_v2 layout");
 }
@@ -30,10 +30,10 @@ extern "C" unsigned int sub_140b40f70(Struct_140b40f70_self* self, int tagBits /
     Struct_140b40f70_v2* arr = (Struct_140b40f70_v2*)&self->unk08;
     if (self->unk10 == (self->unk14 & 0x3fffffff))
         hkArrayUtil_reserveMore((void***)hkContainerHeapAllocator_s_alloc, (ArrData*)arr, 4);
-    int idx = arr->unk08;
+    int idx = arr->index;
     unsigned int* p = &((unsigned int*)(*(char**)arr))[(long long)idx];
     unsigned int r = idx + 1;
-    arr->unk08 = r;
+    arr->index = r;
     *(unsigned char*)p = 0;
     *p &= 0xff;
     *p |= (unsigned int)tagBits << 8;

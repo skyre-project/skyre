@@ -86,10 +86,10 @@ struct Struct_14088e140_r8 {
     unsigned char _pad_0[0x10];
     Struct_14088e140_r8_unk10* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int firstId;                 // 28  src: GUESS (low)
+    unsigned int secondId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x40];
-    void* unk70;  // 70
+    void* factory;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x50];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -227,7 +227,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
         obj1_ptr = (char*)combatCtx->unkD0;
         firstId = 0;
     } else {
-        firstId = combatCtx->unk28;
+        firstId = combatCtx->firstId;
         obj1_ptr = nullptr;
     }
 
@@ -250,7 +250,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
         obj2_ptr = (char*)rcx_ctx->unkD8;
         secondId = 0;
     } else {
-        secondId = rcx_ctx->unk2C;
+        secondId = rcx_ctx->secondId;
         obj2_ptr = nullptr;
     }
 
@@ -269,7 +269,7 @@ void CombatBehaviorFindAttackLocation::Enter() {
     }
 
     Struct_14088e140_r8* threadCtx = (ctx->unk158)->unk20;
-    char* factory = (char*)threadCtx->unk70;
+    char* factory = (char*)threadCtx->factory;
     if (factory) {
         char* rbx = ((char* (*)(char*))(*(const CombatAimController_vtbl**)factory)->Clone)(factory);  // class: GUESS (confidence: medium) (read, not recorded)
         NiPtrGuard g_rbx(rbx);

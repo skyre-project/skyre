@@ -61,7 +61,7 @@ namespace {
 // Struct_1409b5670_void_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1409b5670_void_p {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sent;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b5670_void_p) == 0x18, "Struct_1409b5670_void_p layout");
 }
@@ -190,7 +190,7 @@ inline void EraseNode(char* a1 /* src: GUESS (medium) */, unsigned key /* src: G
     Struct_1409b5670_void_nx* nx = (Struct_1409b5670_void_nx*)*(char**)&((Struct_1409b5670_void_n*)n)->unk10;  // src: GUESS (medium)
     char* sent = *(char**)(a1 + sentOff);  // src: GUESS (medium)
     if ((char*)nx == sent) {
-        if (p) p->unk10 = sent;
+        if (p) p->sent = sent;
         ((Struct_1409b5670_void_n*)n)->unk10 = 0;
         Rel(n);
     } else {

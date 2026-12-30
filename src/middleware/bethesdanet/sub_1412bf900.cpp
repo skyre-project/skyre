@@ -15,7 +15,7 @@ namespace {
 // Struct_1412bf900_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412bf900_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412bf900_a3) == 0x40, "Struct_1412bf900_a3 layout");
 }
@@ -47,7 +47,7 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
         out.obj = 0;
         out.rc = 0;
         copy = 0;
-        void* unk38 = callback->unk38;
+        void* unk38 = callback->function;
         if (unk38)
             copy = (*(long long (**)(void*, void*))(*(char**)unk38))(unk38, buffer);
         UserContentManager_StartSearch(object, &out, searchText, buffer, 0xFFFFFFFFFFFFFFFELL);
@@ -61,11 +61,11 @@ extern "C" unsigned long long sub_1412bf900(void* object /* src: GUESS (low) */,
             }
         }
     }
-    void* function = callback->unk38;
+    void* function = callback->function;
     if (function) {
         bool b = (function != callback);
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, b);
-        callback->unk38 = 0;
+        callback->function = 0;
     }
     return unk58;
 }

@@ -9,13 +9,13 @@ namespace {
 // Struct_140222340_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140222340_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int idxA;  // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int idxB;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x14];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_140222340_entry) == 0x48, "Struct_140222340_entry layout");
@@ -71,35 +71,35 @@ void BSClonePools::KillClones(BSFadeNode* key /* src: GUESS (medium) */, unsigne
             break;
         }
     }
-    unsigned oldCount = entry->unk40;  // src: GUESS (low)
+    unsigned oldCount = entry->count;  // src: GUESS (low)
     if (oldCount < count)
-        count = entry->unk40;
-    entry->unk40 = oldCount - count;
-    int idxA = entry->unk10;  // src: GUESS (low)
+        count = entry->count;
+    entry->count = oldCount - count;
+    int idxA = entry->idxA;  // src: GUESS (low)
     unsigned remaining;  // src: GUESS (low)
-    for (remaining = idxA + (unsigned int)entry->unk28; idxA; --remaining) {
-        if (remaining <= entry->unk40)
+    for (remaining = idxA + (unsigned int)entry->idxB; idxA; --remaining) {
+        if (remaining <= entry->count)
             break;
         volatile long* refA = *(volatile long**)(*(long long*)entry + 8LL * (unsigned)(idxA - 1));  // src: GUESS (low)
         if (refA && _InterlockedExchangeAdd(refA + 2, -1) == 1)
             ((Rel)(*(const NiRefObject_vtbl**)refA)->DeleteThis)(refA);
-        idxA = entry->unk10 - 1;
-        entry->unk10 = idxA;
+        idxA = entry->idxA - 1;
+        entry->idxA = idxA;
     }
-    if (entry->unk28) {
+    if (entry->idxB) {
         int idxB;  // src: GUESS (low)
         do {
-            if (remaining <= entry->unk40)
+            if (remaining <= entry->count)
                 break;
-            volatile long* refB = *(volatile long**)(entry->unk18 + 8LL * (unsigned)(entry->unk28 - 1));  // src: GUESS (low)
+            volatile long* refB = *(volatile long**)(entry->unk18 + 8LL * (unsigned)(entry->idxB - 1));  // src: GUESS (low)
             if (refB && _InterlockedExchangeAdd(refB + 2, -1) == 1)
                 ((Rel)(*(const NiRefObject_vtbl**)refB)->DeleteThis)(refB);
-            idxB = entry->unk28 - 1;
-            entry->unk28 = idxB;
+            idxB = entry->idxB - 1;
+            entry->idxB = idxB;
             --remaining;
         } while (idxB);
     }
-    if (entry->unk40)
+    if (entry->count)
         return;
     ClonedObjectCacheNode* nextHead = list->next;  // src: GUESS (low)
     if (nextHead || list->item) {

@@ -22,7 +22,7 @@ struct Struct_140bd6860_entry {
     unsigned long long unk00;           // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd6860_entry) == 0x18, "Struct_140bd6860_entry layout");
 }
@@ -45,10 +45,10 @@ char BShkbAnimationGraph::SetLazyVariableValue(unsigned long long* key /* src: G
         return 0;
     unsigned long long bucketIndex = (unsigned long long)hash & (unsigned)(projectDB->entryCount - 1);  // src: GUESS (medium)
     Struct_140bd6860_entry* entry = (Struct_140bd6860_entry*)(buckets + 0x18ULL * bucketIndex);  // src: GUESS (medium)
-    if (!entry->unk10)
+    if (!entry->next)
         return 0;
     while (entry->unk00 != *key) {
-        entry = (Struct_140bd6860_entry*)entry->unk10;
+        entry = (Struct_140bd6860_entry*)entry->next;
         if ((char*)entry == (char*)projectDB->entries)
             return 0;
     }

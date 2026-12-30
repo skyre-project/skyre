@@ -6,7 +6,7 @@ namespace {
 // Struct_140c65520_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c65520_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* classNode;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
 };
 static_assert(sizeof(Struct_140c65520_a1) == 0x28, "Struct_140c65520_a1 layout");
@@ -15,7 +15,7 @@ extern "C" unsigned long long hkClass_getName(char* a);  // 140ab16c0
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" hkDataClassImpl* /* src: LE_MAP */ sub_140c65520(Struct_140c65520_a1* lookupCtx /* src: GUESS (low) */) {
-    char* classNode = (char*)lookupCtx->unk18;
+    char* classNode = (char*)lookupCtx->classNode;
     if (!classNode)
         return nullptr;
     char* vt = *(char**)lookupCtx->unk20;

@@ -17,7 +17,7 @@ namespace {
 // Struct_140de8510_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140de8510_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long slotCount;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140de8510_table) == 0x18, "Struct_140de8510_table layout");
@@ -38,7 +38,7 @@ void GFxAmpViewStats::ClearAmpInstructionStats() {
     unsigned long long slotIndex = 0;  // src: GUESS (medium) index within the table
     Struct_140de8510_table* table = (Struct_140de8510_table*)self->InstructionTimingsMap;  // src: GUESS (medium) first table
     if (table) {
-        unsigned long long slotCount = table->unk08;  // src: GUESS (medium) bound
+        unsigned long long slotCount = table->slotCount;  // src: GUESS (medium) bound
         unsigned long long* slotFlag = (unsigned long long*)&table->unk10;  // src: GUESS (medium) entry flag
         do {
             // -2 marks a free slot; stop at the first used one

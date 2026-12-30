@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140f94a20_records) == 0x18, "Struct_140f94a20_record
 namespace {
 // Struct_140f94a20_allocPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94a20_allocPtr {
-    unsigned long long unk00;           // 00
+    unsigned long long count;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f94a20_allocPtr) == 0x10, "Struct_140f94a20_allocPtr layout");
@@ -61,7 +61,7 @@ static_assert(sizeof(Struct_140f94d60_stream) == 0x20, "Struct_140f94d60_stream 
 namespace {
 // Struct_140f94ea0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f94ea0_block {
-    unsigned long long unk00;           // 00
+    unsigned long long elementCount;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f94ea0_block) == 0x10, "Struct_140f94ea0_block layout");
@@ -127,7 +127,7 @@ void* NiTCBPosKey::CreateFromStream(NiStream* self /* src: GUESS (low) */, unsig
     Struct_140f94a20_allocPtr* allocPtr = (Struct_140f94a20_allocPtr*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
     Struct_140f94a20_records* records;  // src: GUESS (medium)
     if (allocPtr) {
-        allocPtr->unk00 = countCopy;
+        allocPtr->count = countCopy;
         records = (Struct_140f94a20_records*)&allocPtr->unk08;
         EHVectorConstructorIterator(records, 0x4C, countCopy, EmptyFunction_95b00, sub_140f95ad0);
     } else {
@@ -258,7 +258,7 @@ void* NiTCBPosKey::CreateArray(unsigned int count /* src: GUESS (medium) */) {
     Struct_140f94ea0_block* block = (Struct_140f94ea0_block*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, 0);  // src: GUESS (medium)
     if (!block)
         return 0;
-    block->unk00 = elementCount;
+    block->elementCount = elementCount;
     char* payload = (char*)&block->unk08;  // src: GUESS (medium)
     EHVectorConstructorIterator(payload, 0x4C, elementCount, sub_140f95ad0, EmptyFunction_95b00);  // src: GUESS (low)
     return payload;  // src: GUESS (low)

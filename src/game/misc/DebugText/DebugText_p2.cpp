@@ -63,7 +63,7 @@ namespace {
 // Struct_1411795a0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411795a0_entry {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* refCtrl;                        // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1411795a0_entry) == 0x20, "Struct_1411795a0_entry layout");
@@ -83,8 +83,8 @@ static_assert(sizeof(Struct_1411782c0_inner) == 0x38, "Struct_1411782c0_inner la
 namespace {
 // Struct_1411782c0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411782c0_next {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 00  src: GUESS (medium)
+    unsigned long long prev;           // 08  src: GUESS (medium)
     Struct_1411782c0_child* unk10;      // 10
 };
 static_assert(sizeof(Struct_1411782c0_next) == 0x18, "Struct_1411782c0_next layout");
@@ -101,7 +101,7 @@ namespace {
 // Struct_1411782c0_removed: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411782c0_removed {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* succ;                        // 08  src: GUESS (low)
     Struct_1411782c0_child* unk10;      // 10
 };
 static_assert(sizeof(Struct_1411782c0_removed) == 0x18, "Struct_1411782c0_removed layout");
@@ -473,7 +473,7 @@ namespace {
 // Struct_1411798b0_element: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411798b0_element {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* elementChild;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411798b0_element) == 0x48, "Struct_1411798b0_element layout");
 }
@@ -586,7 +586,7 @@ namespace {
 // Struct_141179dc0_vfResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141179dc0_vfResult {
     unsigned char _pad_0[0x8];
-    Struct_141179dc0_vfResult* unk08;  // 08
+    Struct_141179dc0_vfResult* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141179dc0_vfResult) == 0x10, "Struct_141179dc0_vfResult layout");
 }
@@ -613,7 +613,7 @@ void** DebugText::Destruct() {
     Struct_1411782c0_next* node = (Struct_1411782c0_next*)*(uint64_t**)&this->floatingTextList;  // src: GUESS (medium)
     while (node) {
         uint64_t* entry = (uint64_t*)&node->unk10;  // src: GUESS (low)
-        node = (Struct_1411782c0_next*)node->unk00;
+        node = (Struct_1411782c0_next*)node->next;
         Struct_1411782c0_child* child = (Struct_1411782c0_child*)*entry;  // src: GUESS (medium)
         Struct_1411782c0_inner* inner = child->unk10;  // src: GUESS (low)
         if (inner->unk08 > 2u) {
@@ -635,7 +635,7 @@ void** DebugText::Destruct() {
             while (true) {
                 found = cur;
                 uint64_t* key = (uint64_t*)&cur->unk10;  // src: GUESS (low)
-                cur = (Struct_1411782c0_next*)cur->unk00;
+                cur = (Struct_1411782c0_next*)cur->next;
                 if ((uint64_t)child == *key)
                     break;
                 if (!cur)
@@ -644,7 +644,7 @@ void** DebugText::Destruct() {
             if (found) {
                 Struct_1411782c0_removed* removed;  // src: GUESS (low)
                 if (found == head) {
-                    Struct_1411782c0_next_2* next = (Struct_1411782c0_next_2*)head->unk00;  // src: GUESS (low)
+                    Struct_1411782c0_next_2* next = (Struct_1411782c0_next_2*)head->next;  // src: GUESS (low)
                     this->floatingTextList = (uint64_t)next;
                     if (next)
                         next->unk08 = 0;
@@ -656,7 +656,7 @@ void** DebugText::Destruct() {
                 } else {
                     removed = (Struct_1411782c0_removed*)this->nodeTextTail;
                     if ((uint64_t*)found == (uint64_t*)removed) {
-                        uint64_t* succ = (uint64_t*)removed->unk08;  // src: GUESS (low)
+                        uint64_t* succ = (uint64_t*)removed->succ;  // src: GUESS (low)
                         *(uint64_t**)&this->nodeTextTail = succ;
                         if (succ)
                             *succ = 0;
@@ -665,11 +665,11 @@ void** DebugText::Destruct() {
                         child = removed->unk10;
                         removed->unk10 = 0;
                     } else {
-                        u64* prev = (u64*)found->unk08;  // src: GUESS (low)
+                        u64* prev = (u64*)found->prev;  // src: GUESS (low)
                         if (prev)
                             *prev = (uint64_t)cur;
                         if (cur)
-                            cur->unk08 = (uint64_t)prev;
+                            cur->prev = (uint64_t)prev;
                         child = found->unk10;
                         found->unk10 = 0;
                         removed = (Struct_1411782c0_removed*)found;
@@ -702,7 +702,7 @@ void** DebugText::Destruct() {
     Struct_1411782c0_next* rest = (Struct_1411782c0_next*)*(uint64_t**)&this->floatingTextList;  // src: GUESS (medium)
     while (rest) {
         Struct_1411782c0_next* dead = rest;  // src: GUESS (low)
-        rest = (Struct_1411782c0_next*)rest->unk00;
+        rest = (Struct_1411782c0_next*)rest->next;
         dead->unk10 = 0;
         reinterpret_cast<void (*)(__int64, uint32_t)>(operator_delete_sized)((__int64)dead, 0x18);
     }
@@ -840,7 +840,7 @@ void DebugText::DeleteAllDebugText() {
         if (entry) {
             BSString_Set_0d710((BSStr*)&entry->unk18, nullptr, 0);
             FreeBlockAndNull((void**)&entry->unk18);
-            volatile signed __int32* refCtrl = (volatile int*)entry->unk10;  // src: GUESS (medium)
+            volatile signed __int32* refCtrl = (volatile int*)entry->refCtrl;  // src: GUESS (medium)
             if (refCtrl && _InterlockedExchangeAdd((long volatile*)(refCtrl + 2), -1) == 1)
                 ((NiRefObject*)refCtrl)->DeleteThis();
             ((void (*)(...))operator_delete_sized)((char*)entry, 0x48u);
@@ -1068,7 +1068,7 @@ int DebugText::Render() {
         for (i = 0; i < debugText->unk30; ++i) {
             Struct_1411798b0_elem* elem = (Struct_1411798b0_elem*)((void**)debugText->printData + i);  // src: GUESS (medium) (list entry)
             Struct_1411798b0_element* element = (Struct_1411798b0_element*)*(void**)elem->unk00;  // src: GUESS (low) (object stored in list entry)
-            void* elementChild = element->unk40;  // src: GUESS (low) (child object at +0x40)
+            void* elementChild = element->elementChild;  // src: GUESS (low) (child object at +0x40)
             (*(void (**)(void*))(*(char**)elementChild + 0x110))(elementChild);
         }
         result = GFxDrawTextManager_EndDisplay((GFxDrawTextManager*)textManager);
@@ -1130,7 +1130,7 @@ void* DebugText::GetFloatingText(void* container__p, void* unused /* src: GUESS 
             if (vfResult) {
                 // walk the +8 link chain until it reaches the sentinel DAT_14333c580 or runs out
                 while (vfResult != (void*)g_DebugText_ClearFloatingText_data) {
-                    vfResult = vfResult->unk08;
+                    vfResult = vfResult->next;
                     if (!vfResult) goto next;
                 }
                 *outValue = entry->unk34;

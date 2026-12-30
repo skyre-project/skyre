@@ -19,11 +19,11 @@ struct Struct_140c65ba0_v9 {
     long long unk18;                    // 18
     int unk20;                          // 20
     int unk24;                          // 24
-    unsigned int unk28;                 // 28
+    unsigned int typeCode;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
-    unsigned long long unk30;           // 30
+    unsigned long long itemClass;           // 30  src: GUESS (low)
     int unk38;                          // 38
-    int unk3C;                          // 3C
+    int tupleSize;                          // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c65ba0_v9) == 0x40, "Struct_140c65ba0_v9 layout");
 }
@@ -58,9 +58,9 @@ extern "C" hkDataArrayImpl* /* src: LE_MAP */ sub_140c65ba0(hkDataArrayNative* s
     result->unk24 = unk24;
     result->unk08 = 0xFFFF;
     result->unk18 = unk18;
-    result->unk28 = typeCode;
-    result->unk30 = itemClass;
-    result->unk3C = tupleSize;
+    result->typeCode = typeCode;
+    result->itemClass = itemClass;
+    result->tupleSize = tupleSize;
     int dataObjectType = GetDataObjectType(0x16, typeCode, itemClass, tupleSize);
     if (dataObjectType <= 0x10)
         result->unk38 = 0x10;

@@ -58,7 +58,7 @@ static_assert(sizeof(Struct_14061a250_avOwner) == 0x8, "Struct_14061a250_avOwner
 namespace {
 // Struct_14061a250_refHandle: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14061a250_refHandle {
-    Struct_14061a250_curRef* unk00;  // 00
+    Struct_14061a250_curRef* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14061a250_refHandle) == 0x8, "Struct_14061a250_refHandle layout");
 }
@@ -86,7 +86,7 @@ __forceinline const char* CallGetName(char* ref) {
 }
 
 extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* src: GUESS (low) */, Struct_14061a250_refHandle* refHandle /* src: GUESS (medium) */, unsigned changeFlags /* src: GUESS (medium) */, bool allowReport /* src: GUESS (medium) */) {
-    char* curRef = (char*)refHandle->unk00;  // src: GUESS (medium)
+    char* curRef = (char*)refHandle->ref;  // src: GUESS (medium)
     if (curRef == (char*)g_pPlayer) {
         return true;
     }
@@ -94,7 +94,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
     typedef char* (*GetRefFn)(void*);
     TESObjectREFR* ref = (TESObjectREFR*)((*(GetRefFn*)(*(char**)curRef + 0x160))(curRef));  // src: GUESS (medium)
     if (ref && (changeFlags & 0xE) != 0) {
-        unsigned formId = ((Struct_14061a250_unk00*)refHandle->unk00)->unk14;  // src: GUESS (medium)
+        unsigned formId = ((Struct_14061a250_unk00*)refHandle->ref)->unk14;  // src: GUESS (medium)
         if (TESDataHandler_IsFormIDCreated(g_pTESDataHandler, (char*)(uintptr_t)formId) ||
             (unsigned char)TESObjectREFR_MoveToEditorLocation((long long*)ref, nullptr, 0)) {
             TESObjectREFR* actor = nullptr;  // src: GUESS (medium)
@@ -146,7 +146,7 @@ extern "C" bool sub_14061a250(Struct_14061a250_changeTracker* changeTracker /* s
                 changeFlags);
         } else {
             BGSSaveLoadGame_DeleteForm((long long)changeTracker, ref);
-            refHandle->unk00 = nullptr;
+            refHandle->ref = nullptr;
         }
     }
 

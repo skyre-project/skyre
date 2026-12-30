@@ -15,7 +15,7 @@ namespace {
 // Struct_140d07f30_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140d07f30_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d07f30_a1) == 0x18, "Struct_140d07f30_a1 layout");
 }
@@ -30,7 +30,7 @@ extern "C" void sub_140d07f30(Struct_140d07f30_a1* self, GFxResource* pres) {
     unsigned long long resKey = (unsigned long long)pres;
     char* cs = (char*)((Struct_140d07f30_a1_2*)self)->unk18;
     EnterCriticalSection(cs);
-    self = (Struct_140d07f30_a1*)self->unk10;
+    self = (Struct_140d07f30_a1*)self->next;
     if (self) {
         ++self;
         if (!GHashSet_GFxResource_Get((long long*)self, &resKey)) {

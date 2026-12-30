@@ -8,7 +8,7 @@ namespace {
 // Struct_140e05f90_arr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e05f90_arr {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int color;  // 04  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e05f90_arr) == 0x8, "Struct_140e05f90_arr layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140e05f90_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e05f90_v8 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* heap;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e05f90_v8) == 0x40, "Struct_140e05f90_v8 layout");
 }
@@ -72,7 +72,7 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* sr
         Struct_140e05f90_v8* unk38 = (Struct_140e05f90_v8*)object->unk38;
         stackObj.flags = 0x200;
         stackObj.ref = nullptr;
-        void* heap = unk38->unk38;
+        void* heap = unk38->heap;
         TempObj* unk10 = (*(TempObj * (**)(void*, unsigned long long, unsigned long long))(*(char**)heap + 0x50))(heap, 0x38, 0);
         if (unk10) {
             unk10->v15 = 0;
@@ -96,7 +96,7 @@ extern "C" void sub_140e05f90(GFxLineStyle* self, Struct_140e05a40* object /* sr
             Struct_140e05f90_p* p = (Struct_140e05f90_p*)fillStyle->ref;
             if (p && p->unk12 > 0) {
                 Struct_140e05f90_arr* arr = (Struct_140e05f90_arr*)p->unk18;
-                *(unsigned int*)&self->Color = arr->unk04;
+                *(unsigned int*)&self->Color = arr->color;
             }
         }
         if ((stackObj.flags & 0x10) != 0 && stackObj.ref) {

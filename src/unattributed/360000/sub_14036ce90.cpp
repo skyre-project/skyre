@@ -17,7 +17,7 @@ struct Struct_14036ce90_entry {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned int unk20;  // 20
+    unsigned int count;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_14036ce90_entry) == 0x28, "Struct_14036ce90_entry layout");
@@ -62,10 +62,10 @@ struct RefGuard {
 
 extern "C" void sub_14036ce90(char* owner /* src: GUESS (low) */, unsigned char index /* src: GUESS (low) */, ScrapArray* scratch /* src: GUESS (low) */) {
     Struct_14036ce90_entry* entry = (Struct_14036ce90_entry*)(owner + (size_t)index * 0x18);  // src: GUESS (low)
-    char** elemIt = entry->unk20 ? (char**)entry->unk10 : nullptr;  // src: GUESS (low)
+    char** elemIt = entry->count ? (char**)entry->unk10 : nullptr;  // src: GUESS (low)
 
     while (true) {
-        unsigned count = entry->unk20;  // src: GUESS (low)
+        unsigned count = entry->count;  // src: GUESS (low)
         char** elemEnd = count ? ((char**)entry->unk10 + count) : nullptr;  // src: GUESS (low)
         if (elemIt == elemEnd)
             break;

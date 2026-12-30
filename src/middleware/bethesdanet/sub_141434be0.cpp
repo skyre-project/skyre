@@ -40,14 +40,14 @@ struct Struct_141434be0_ids {
 // Struct_141434be0_info: AccountQuickCreationInfo as this function reads it; src: SHAPE
 struct Struct_141434be0_info {
     Struct_141434be0_string<0x100> email;  // 000  // src: GUESS (confidence: high) (written as "email_address")
-    bool unk120;                           // 120  last flag of the body
+    bool lastFlag;                           // 120  last flag of the body  src: GUESS (low)
     bool marketingOptIn;                   // 121  // src: GUESS (confidence: high) (written as "marketing_opt_in")
     bool hasMarketingOptIn;                // 122  // src: GUESS (confidence: high) (guards the write of 0x121)
     unsigned char _pad_123[0x5];
     Struct_141434be0_string<0x40> username;  // 128  // src: GUESS (confidence: high) (written as "username")
     Struct_141434be0_ids legalDocumentIds;   // 188  // src: GUESS (confidence: high) (written as "legal_document_ids")
 };
-static_assert(offsetof(Struct_141434be0_info, unk120) == 0x120, "info 120");
+static_assert(offsetof(Struct_141434be0_info, lastFlag) == 0x120, "info 120");
 static_assert(offsetof(Struct_141434be0_info, hasMarketingOptIn) == 0x122, "info 122");
 static_assert(offsetof(Struct_141434be0_info, username) == 0x128, "info 128");
 static_assert(offsetof(Struct_141434be0_info, legalDocumentIds) == 0x188, "info 188");
@@ -172,7 +172,7 @@ extern "C" Struct_141434be0_request* sub_141434be0(Struct_141434be0_request* sel
         JsonWriter_EndArray(writer);
     }
 
-    bool lastFlag = info->unk120;
+    bool lastFlag = info->lastFlag;
     JsonWriter_BeginMember(writer);
     JsonWriter_WriteKey(writer, str_verifyEmailFirst);
     {

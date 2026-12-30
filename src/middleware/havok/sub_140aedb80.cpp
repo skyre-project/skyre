@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140aedb80_a1_unk08) == 0x8, "Struct_140aedb80_a1_unk
 namespace {
 // Struct_140aedb80_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_a1 {
-    void* unk00;                        // 00
+    void* hdr;                        // 00  src: GUESS (low)
     Struct_140aedb80_a1_unk08* unk08;   // 08
 };
 static_assert(sizeof(Struct_140aedb80_a1) == 0x10, "Struct_140aedb80_a1 layout");
@@ -42,7 +42,7 @@ namespace {
 // Struct_140aedb80_h3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_h3 {
     short unk00;                        // 00
-    short unk02;                        // 02
+    short count;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0x2];
     short unk06;  // 06
 };
@@ -52,10 +52,10 @@ static_assert(sizeof(Struct_140aedb80_h3) == 0x8, "Struct_140aedb80_h3 layout");
 namespace {
 // Struct_140aedb80_hdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aedb80_hdr {
-    short unk00;                        // 00
-    short unk02;                        // 02
+    short rowCount;                        // 00  src: GUESS (low)
+    short count;                        // 02  src: GUESS (low)
     unsigned char _pad_4[0x2];
-    short unk06;  // 06
+    short rowWidth;  // 06  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140aedb80_hdr) == 0x8, "Struct_140aedb80_hdr layout");
 }
@@ -93,20 +93,20 @@ inline void* lifoFree(char* p, int rounded) {
 // Blend a sparse weighted pose (pairA: header + data) scaled by w into dstPose / buf (index map + row data + weights)
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140aedb80(Struct_140aedb80_a1* pairA /* src: GUESS (low) */, float w, Struct_140aedb80_a3* dstPose /* src: GUESS (medium) */, float* buf /* src: GUESS (medium) */, char flag /* src: GUESS (medium) */) {
-    Struct_140aedb80_hdr* hdr = (Struct_140aedb80_hdr*)pairA->unk00;
-    int srcCount = hdr->unk02;
-    if (!(hdr->unk02) || !(w < 0.0f || w > 0.0f))
+    Struct_140aedb80_hdr* hdr = (Struct_140aedb80_hdr*)pairA->hdr;
+    int srcCount = hdr->count;
+    if (!(hdr->count) || !(w < 0.0f || w > 0.0f))
         return;
     Struct_140aedb80_h3* h3 = (Struct_140aedb80_h3*)dstPose->unk00;
-    int dstCount = h3->unk02;
-    int rowCount = hdr->unk00;
-    int rowWidth = hdr->unk06;
+    int dstCount = h3->count;
+    int rowCount = hdr->rowCount;
+    int rowWidth = hdr->rowWidth;
     int totalCells = rowCount * rowWidth;
     int quadCount = rowWidth >> 2;
     char* srcMap = (char*)pairA->unk08 + ((long long)(totalCells + 0xf) & ~0xfLL);
     char* dstMap = (char*)dstPose->unk08 + ((long long)((int)h3->unk00 * (int)h3->unk06 + 0xf) & ~0xfLL);
     int mapBytes = rowCount;
-    if (h3->unk02 && (srcCount != dstCount || hkString_memCmp(srcMap, dstMap, rowCount))) {
+    if (h3->count && (srcCount != dstCount || hkString_memCmp(srcMap, dstMap, rowCount))) {
         int dstCells = dstCount * quadCount;
         int r90, r89, r88;
         char* A = lifoAlloc(rowCount, r90);

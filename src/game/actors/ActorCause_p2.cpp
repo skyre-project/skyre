@@ -26,7 +26,7 @@ namespace {
 // Struct_140441af0_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140441af0_cur {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140441af0_cur) == 0x10, "Struct_140441af0_cur layout");
 }
@@ -99,7 +99,7 @@ long ActorCause::Destruct_140441af0() noexcept {
             unsigned long long* prev = &g_pRecord;  // src: GUESS (medium)
             while ((char*)cur->unk00 != (char*)node) {
                 prev = (unsigned long long*)cur;
-                cur = (Struct_140441af0_cur*)cur->unk08;
+                cur = (Struct_140441af0_cur*)cur->next;
                 if (!cur) goto L27;
             }
             void* freed;  // src: GUESS (medium)
@@ -114,8 +114,8 @@ long ActorCause::Destruct_140441af0() noexcept {
                 BSSimpleList_Clear_42c60(tailNode);
                 freed = tailNode;
             } else {
-                ((Struct_140441af0_prev*)prev)->unk08 = cur->unk08;
-                cur->unk08 = 0;
+                ((Struct_140441af0_prev*)prev)->unk08 = cur->next;
+                cur->next = 0;
                 BSSimpleList_Clear_42c60(cur);
                 freed = cur;
             }

@@ -65,7 +65,7 @@ static_assert(sizeof(Struct_140f1fd10_self) == 0x20, "Struct_140f1fd10_self layo
 namespace {
 // Struct_140f22f60_newEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f22f60_newEntry {
-    void* unk00;                        // 00
+    void* ref;                        // 00  src: GUESS (low)
     float unk08;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
@@ -304,7 +304,7 @@ void* NiPick__Results::AddNew(BSTriShape* ref /* src: GUESS (medium) */) {
             newEntry = (Struct_140f22f60_newEntry*)((long long (*)(unsigned int))NiBSScrapAdapter_AllocateFromBSScrap)(0x28);
         } catch (...) { throw; }
         entry = (char*)newEntry;
-        newEntry->unk00 = 0;
+        newEntry->ref = 0;
         newEntry->unk08 = NiPoint3_ZERO;
         newEntry->unk0C = g_HighProcessData_ctor_float;
         newEntry->unk10 = g_HighProcessData_ctor_float_2;
@@ -314,7 +314,7 @@ void* NiPick__Results::AddNew(BSTriShape* ref /* src: GUESS (medium) */) {
         newEntry->unk20 = 0;
         if (ref) {
             _InterlockedIncrement((volatile long*)&ref->_refCount);
-            newEntry->unk00 = ref;
+            newEntry->ref = ref;
         }
         // insert into the array at the cursor; the entry pointer is passed by address
         try {

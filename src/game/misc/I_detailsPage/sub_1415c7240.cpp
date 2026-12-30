@@ -12,12 +12,12 @@ namespace {
 // Struct_1415c7240_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c7240_self {
     unsigned char _pad_0[0x70];
-    void* unk70;  // 70
+    void* items;  // 70  src: GUESS (low)
     unsigned char _pad_78[0x10];
     unsigned int unk88;  // 88
     unsigned char _pad_8C[0x44];
     int unkD0;                          // D0
-    int unkD4;                          // D4
+    int count;                          // D4  src: GUESS (low)
     unsigned char _pad_D8[0x8];
     void* unkE0;  // E0
     unsigned char _pad_E8[0x18];
@@ -45,7 +45,7 @@ extern "C" void sub_1415c7240(Struct_1415c7240_self* self /* src: GUESS (medium)
         int prev = cur - 1;  // src: GUESS (medium)
         if (prev < 0) {
             // wrapped past the first item: deselect current, select last-row entry
-            char** items = (char**)self->unk70;  // src: GUESS (medium)
+            char** items = (char**)self->items;  // src: GUESS (medium)
             UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)cur], 0);
             UI_Button3_SetHighlighted((UI_Button3*)self->unkE0, 1);
             self->unk88 = 3;
@@ -53,11 +53,11 @@ extern "C" void sub_1415c7240(Struct_1415c7240_self* self /* src: GUESS (medium)
         } else if (prev != cur) {
             SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, nullptr, nullptr);
             int curNow = self->unkD0;  // src: GUESS (medium)
-            int count = self->unkD4;  // src: GUESS (medium)
-            char** items = (char**)self->unk70;  // src: GUESS (medium)
+            int count = self->count;  // src: GUESS (medium)
+            char** items = (char**)self->items;  // src: GUESS (medium)
             if (curNow < count) {
                 UI_Button3_SetHighlighted((UI_Button3*)items[(uint32_t)curNow], 0);
-                char** itemsAfter = (char**)self->unk70;  // src: GUESS (medium)
+                char** itemsAfter = (char**)self->items;  // src: GUESS (medium)
                 self->unkD0 = prev;
                 UI_Button3_SetHighlighted((UI_Button3*)itemsAfter[(uint32_t)prev], 1);
             } else {

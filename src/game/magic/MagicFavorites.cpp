@@ -24,7 +24,7 @@ struct Struct_140951050_arr {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140951050_arr) == 0x18, "Struct_140951050_arr layout");
@@ -139,9 +139,9 @@ namespace {
 struct Struct_1408b5770_item0 {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x20];
-    void* unk28;  // 28
+    void* spell;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    float unk38;  // 38
+    float baseCost;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_1408b5770_item0) == 0x40, "Struct_1408b5770_item0 layout");
@@ -266,7 +266,7 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
     unsigned char formType = ((SpellItem*)form)->formType;  // src: GUESS (medium) form type byte [retyped member SpellItem: GUESS (confidence: medium), read off the code]
     if (formType != 0x16 && formType != 0x77) return;
     int insertIdx = -1;  // src: GUESS (medium) binary search result
-    int count = arr->unk10;  // src: GUESS (high) array size
+    int count = arr->count;  // src: GUESS (high) array size
     int searchLo = 0;  // src: GUESS (low)
     if (count == 0) {
         insertIdx = 0;
@@ -294,7 +294,7 @@ void MagicFavorites::SortedFormSet_AddSpellOrScroll(char* form /* src: GUESS (me
     Functor functor;  // src: GUESS (low) grow functor for the array
     functor.vtbl = vtbl_1417e16e8;
     functor.array = arr;
-    if (BSTArrayBase_InsertUninitialized(&arr->unk10, &functor, arr->unk00, arr->unk08, insertIdx, 8))
+    if (BSTArrayBase_InsertUninitialized(&arr->count, &functor, arr->unk00, arr->unk08, insertIdx, 8))
         (((char**)arr->unk00))[(unsigned)insertIdx] = form;
 }
 
@@ -353,10 +353,10 @@ void MagicFavorites::ValidateFavoriteEntry() {
             Struct_1408b5770_actor* actor = (Struct_1408b5770_actor*)guard1.ptr;
 
             Struct_1408b5770_item0* item0 = (Struct_1408b5770_item0*)(*(void**)entry);
-            MagicItem* spell = (MagicItem*)item0->unk28;
+            MagicItem* spell = (MagicItem*)item0->spell;
             float baseCost;
             if (spell) {
-                baseCost = item0->unk38;
+                baseCost = item0->baseCost;
                 if (baseCost == 1.0f) {
                     Opaque_1408b5770_caster* caster = (Opaque_1408b5770_caster*)((void* (*)(char*))(*(const MagicCaster_vtbl**)item0)->GetCasterAsActor)((char*)item0);  // class: GUESS (confidence: medium) (read, not recorded)
                     baseCost = MagicItem_CalculateTotalGoldValue(spell, (Actor*)caster);

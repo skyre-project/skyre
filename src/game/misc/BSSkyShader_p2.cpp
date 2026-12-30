@@ -42,7 +42,7 @@ namespace {
 // Struct_1415525b0_sub: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1415525b0_sub {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nullRes;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415525b0_sub) == 0x18, "Struct_1415525b0_sub layout");
 }
@@ -61,7 +61,7 @@ namespace {
 // Struct_1415525b0_sub2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415525b0_sub2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;  // 10
+    unsigned long long nullRes;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415525b0_sub2) == 0x18, "Struct_1415525b0_sub2 layout");
 }
@@ -96,7 +96,7 @@ struct Struct_1415525b0_prop {
     void* unkA0;                        // A0
     unsigned char _pad_A8[0x10];
     float unkB8;                        // B8
-    unsigned short unkBC;               // BC
+    unsigned short index;               // BC  src: GUESS (low)
     unsigned char unkBE;                // BE
     unsigned char _pad_BF[0x1];
     int unkC0;  // C0
@@ -275,7 +275,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         if (passMode == 6 && prop->unkBE == 0) {
             psData[psOff40] = kFloat_1_copy10 - val;
         }
-        uint16_t idx = prop->unkBC;
+        uint16_t idx = prop->index;
         *(double*)(vsData + off55) = g_Clouds_Update_data[idx];
         psVal = g_SetFramebufferRange_Execute_float * ImageSpaceManager_pInstance->data.baseData.hdr.skyScale;
     } else if (mode == 6 || mode == 1) {
@@ -344,11 +344,11 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
             tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_8;
             Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
             if (sub)
-                nullRes = sub->unk10;
+                nullRes = sub->nullRes;
         } else {
             Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
             if (sub)
-                nullRes = sub->unk10;
+                nullRes = sub->nullRes;
         }
         if (g_BSGraphics_Renderer_Init_07b70_ptr != nullRes) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
@@ -376,7 +376,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
         if (!tex)
             tex = g_pNiSourceTexture_12;
         Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&((NiSourceTexture*)tex)->rendererTexture;
-        uint64_t srv = sub ? sub->unk10 : nullRes;
+        uint64_t srv = sub ? sub->nullRes : nullRes;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != srv) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
             g_BSGraphics_Renderer_Init_07b70_ptr = srv;
@@ -401,7 +401,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
             }
             Struct_1415525b0_sub2* sub2 = (Struct_1415525b0_sub2*)tex2->unk48;
             if (sub2)
-                nullRes = sub2->unk10;
+                nullRes = sub2->nullRes;
             if (g_BSGraphics_Renderer_Init_07b70_ptr_2 != nullRes) {
                 g_BSGraphics_Renderer_Init_07b70_index |= 2;
                 g_BSGraphics_Renderer_Init_07b70_ptr_2 = nullRes;
@@ -427,7 +427,7 @@ void BSSkyShader::SetupGeometry(BSRenderPass* a2__p) {
             tex = (Struct_1415525b0_tex*)g_pNiSourceTexture_12;
         Struct_1415525b0_sub* sub = (Struct_1415525b0_sub*)*(uint8_t**)&tex->unk48;
         if (sub)
-            nullRes = sub->unk10;
+            nullRes = sub->nullRes;
         if (g_BSGraphics_Renderer_Init_07b70_ptr != nullRes) {
             g_BSGraphics_Renderer_Init_07b70_index |= 1;
             g_BSGraphics_Renderer_Init_07b70_ptr = nullRes;

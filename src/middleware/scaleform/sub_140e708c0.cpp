@@ -64,7 +64,7 @@ namespace {
 // Struct_140e708c0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e708c0_a1 {
     unsigned char _pad_0[0xB60];
-    void* unkB60;  // B60
+    void* freeNode;  // B60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e708c0_a1) == 0xB68, "Struct_140e708c0_a1 layout");
 }
@@ -80,7 +80,7 @@ struct Struct_140e708c0_v13 {
     char unk0D;                         // 0D
     char unk0E;                         // 0E
     char unk0F;                         // 0F
-    void* unk10;                        // 10
+    void* freeNode;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e708c0_v13) == 0x18, "Struct_140e708c0_v13 layout");
 }
@@ -105,7 +105,7 @@ struct Struct_140e708c0_v9 {
     char unk0D;                         // 0D
     char unk0E;                         // 0E
     char unk0F;                         // 0F
-    Struct_140e708c0_unk10* unk10;      // 10
+    Struct_140e708c0_unk10* glyphNode;      // 10  src: GUESS (low)
     unsigned short unk18;               // 18
     unsigned char _pad_1A[0x6];
 };
@@ -129,26 +129,26 @@ extern "C" char sub_140e708c0(Struct_140e708c0_a1* self, Struct_140e708c0* objec
         return 1;
     do {
         Struct_140e708c0_v9* unk00 = (Struct_140e708c0_v9*)((Struct_140e708c0_unk20_el*)unk10->unk20)[(size_t)index].unk00;
-        if (nz && unk00->unk10 && unk00->unk0A) {
+        if (nz && unk00->glyphNode && unk00->unk0A) {
             float scaledSize = (float)unk00->unk18 * heightRatio + 0.5f;
             unsigned int paddedSize = ((unsigned int)((int)scaledSize + 3) >> 2) + (unsigned int)scaledSize;
             int slotHeight = paddedSize > 0xFF ? 0xFF : (int)GFxFontCacheManagerImpl_FontSizeRamp[((Struct_140e708c0_self*)((char*)self + paddedSize))->unkC20];
             if (slotHeight != (unsigned char)unk00->unk0A)
                 return 0;
         }
-        Struct_140e708c0_v13* glyphNode = (Struct_140e708c0_v13*)unk00->unk10;
+        Struct_140e708c0_v13* glyphNode = (Struct_140e708c0_v13*)unk00->glyphNode;
         if (glyphNode) {
             if (unk00->unk00 != glyphNode->unk00 || unk00->unk08 != glyphNode->unk08 || unk00->unk0A != glyphNode->unk0A || unk00->unk0B != glyphNode->unk0B || unk00->unk0C != glyphNode->unk0C || unk00->unk0D != glyphNode->unk0D || unk00->unk0E != glyphNode->unk0E || unk00->unk0F != glyphNode->unk0F)
                 return 0;
-            Struct_140e708c0_v14* freeNode = (Struct_140e708c0_v14*)glyphNode->unk10;
+            Struct_140e708c0_v14* freeNode = (Struct_140e708c0_v14*)glyphNode->freeNode;
             ((Struct_140e708c0_unk00*)freeNode->unk00)->unk08 = freeNode->unk08;
             *(void**)freeNode->unk08 = freeNode->unk00;
-            freeNode->unk00 = self->unkB60;
-            freeNode->unk08 = &self->unkB60;
-            ((Struct_140e708c0_unk00*)self->unkB60)->unk08 = freeNode;
-            self->unkB60 = freeNode;
+            freeNode->unk00 = self->freeNode;
+            freeNode->unk08 = &self->freeNode;
+            ((Struct_140e708c0_unk00*)self->freeNode)->unk08 = freeNode;
+            self->freeNode = freeNode;
             if (((char*)self)[0x48])
-                ((Struct_140e708c0_unk10_2*)unk00->unk10->unk10)->unk40 |= 0x8000u;
+                ((Struct_140e708c0_unk10_2*)unk00->glyphNode->unk10)->unk40 |= 0x8000u;
         }
         index++;
     } while ((unsigned long long)index < unk10->unk28);

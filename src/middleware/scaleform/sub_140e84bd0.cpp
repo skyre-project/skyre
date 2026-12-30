@@ -8,7 +8,7 @@ namespace {
 struct Struct_140e84bd0_a1 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140e84bd0_a1) == 0x20, "Struct_140e84bd0_a1 layout");
@@ -17,7 +17,7 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e84bd0(Struct_140e84bd0_a1* container /* src: GUESS (medium) */, unsigned long long page /* src: GUESS (medium) */) {
-    unsigned long long cap = container->unk10;
+    unsigned long long cap = container->capacity;
     void* v;
     void* result;
     int statId;
@@ -30,7 +30,7 @@ extern "C" void* sub_140e84bd0(Struct_140e84bd0_a1* container /* src: GUESS (med
             v = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x80, &statId);
         }
         container->unk18 = v;
-        container->unk10 += 0x10;
+        container->capacity += 0x10;
     }
     statId = 2;
     result = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, container, 0x80, &statId);

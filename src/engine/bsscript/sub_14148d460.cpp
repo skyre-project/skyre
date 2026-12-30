@@ -10,7 +10,7 @@ namespace {
 struct Struct_14148d460_out {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14148d460_out) == 0x10, "Struct_14148d460_out layout");
 }
@@ -46,23 +46,23 @@ extern "C" unsigned char sub_14148d460(clib::BSTScatterTable* self /* src: GUESS
             if (node->unk08 == 1) {
                 volatile long* newRef = (volatile long*)node->unk10;  // src: GUESS (medium) refcounted object
                 if (out->unk00 == 1) {
-                    volatile long* oldRef = (volatile long*)out->unk08;  // src: GUESS (medium) previous object in out
+                    volatile long* oldRef = (volatile long*)out->ref;  // src: GUESS (medium) previous object in out
                     if (newRef != oldRef) {
                         if (newRef)
                             _InterlockedIncrement(newRef);
-                        *(volatile long**)&out->unk08 = newRef;
+                        *(volatile long**)&out->ref = newRef;
                         BSScript_BoundScript_DecRef((int*)oldRef);
                     }
                 } else {
-                    *(volatile long**)&out->unk08 = newRef;
+                    *(volatile long**)&out->ref = newRef;
                     volatile long* retainRef = (volatile long*)node->unk10;  // src: GUESS (medium) refcounted object
                     if (retainRef)
                         _InterlockedIncrement(retainRef);
                 }
             } else {
                 if (out->unk00 == 1)
-                    BSScript_BoundScript_DecRef(out->unk08);
-                out->unk08 = node->unk10;
+                    BSScript_BoundScript_DecRef(out->ref);
+                out->ref = node->unk10;
             }
             out->unk00 = node->unk08;
             found = 1;

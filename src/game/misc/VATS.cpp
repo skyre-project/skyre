@@ -333,8 +333,8 @@ namespace {
 // Struct_140809100_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140809100_self {
     unsigned char _pad_0[0x80];
-    float unk80;                        // 80
-    int unk84;                          // 84
+    float scale;                        // 80  src: GUESS (low)
+    int flags;                          // 84  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140809100_self) == 0x88, "Struct_140809100_self layout");
 }
@@ -378,7 +378,7 @@ namespace {
 struct Struct_140806d20_self {
     unsigned char _pad_0[0x28];
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* subobject;                        // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
 };
 static_assert(sizeof(Struct_140806d20_self) == 0x40, "Struct_140806d20_self layout");
@@ -877,12 +877,12 @@ void* VATS::LoadGame(BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     int flags = (int)flagBits;  // src: GUESS (low) second value stored as int
     if (scale > 0.0f) {
         ((unsigned char (*)(char* self, float scale, bool force))BSTimer_SetGlobalTimeMultiplier)(g_appTimer, scale, false);
-    } else if (self->unk80 > 0.0f) {
+    } else if (self->scale > 0.0f) {
         // Fall back to the global value when the new scale is not positive.
         ((unsigned char (*)(char* self, float scale, bool force))BSTimer_SetGlobalTimeMultiplier)(g_appTimer, kFloat_1_copy10, false);
     }
-    self->unk80 = scale;
-    self->unk84 = flags;
+    self->scale = scale;
+    self->flags = flags;
     return 0;
 }
 
@@ -928,12 +928,12 @@ void VATS::UpdateMeleeAttack(void* request__p) {
 unsigned long long VATS::ResetRuntimeData() {
     SKD_FN(140806d20);
     Struct_140806d20_self* self = (Struct_140806d20_self*)this;
-    BGSCameraShot* subobject = (BGSCameraShot*)self->unk30;  // src: GUESS (low)
+    BGSCameraShot* subobject = (BGSCameraShot*)self->subobject;  // src: GUESS (low)
     if (subobject)
         ((void (*)(BGSCameraShot* self))BGSCameraShot_FreeCamera)(subobject);
     eVATSCameraAction = 0;
     self->unk28 = 0;
-    self->unk30 = 0;
+    self->subobject = 0;
     self->unk38 = 0;
     unsigned long long value = GetGlobal_18010();  // src: GUESS (low)
     pForceDefaultCameraPath = value;

@@ -22,7 +22,7 @@ struct Struct_1408db850_obj {
     unsigned char unk58[0x2B];          // 58
     unsigned char unk83;                // 83
     unsigned char _pad_84[0x8];
-    float unk8C;  // 8C
+    float clamped;  // 8C  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408db850_obj) == 0x90, "Struct_1408db850_obj layout");
 }
@@ -66,12 +66,12 @@ long long CombatPathDestinationLocation::SetupRequest(CombatPathT* owner /* src:
         long long result = BSPathingLocation_dtor_b6ab0(record);  // src: GUESS (medium) return value of the record release
         float clamped = src[6];  // src: GUESS (medium)
         if (!(clamped >= 0.0f))
-            clamped = obj->unk8C;
+            clamped = obj->clamped;
         if (clamped > 0.0f) {
-            obj->unk8C = clamped;
+            obj->clamped = clamped;
         } else {
             unsigned flt_max_bits = 0x7F7FFFFF;  // src: GUESS (high) FLT_MAX bit pattern
-            obj->unk8C = *(float*)&flt_max_bits;
+            obj->clamped = *(float*)&flt_max_bits;
         }
         return result;
     } catch (...) {

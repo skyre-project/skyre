@@ -21,7 +21,7 @@ namespace {
 // Struct_140552120_page: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552120_page {
     unsigned char _pad_0[0x300];
-    long long unk300;  // 300
+    long long nextPage;  // 300  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140552120_page) == 0x308, "Struct_140552120_page layout");
 }
@@ -30,7 +30,7 @@ namespace {
 // Struct_140552120_scrap: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552120_scrap {
     unsigned char _pad_0[0x300];
-    long long unk300;  // 300
+    long long next;  // 300  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140552120_scrap) == 0x308, "Struct_140552120_scrap layout");
 }
@@ -49,7 +49,7 @@ namespace {
 // Struct_140552120_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140552120_owner {
     unsigned char _pad_0[0x98];
-    Struct_140552120_entries* unk98;  // 98
+    Struct_140552120_entries* entries;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140552120_owner) == 0xA0, "Struct_140552120_owner layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_140552120_entries: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140552120_entries {
     Struct_140552120_unk00_el* unk00;   // 00
-    unsigned int unk08;                 // 08
+    unsigned int count;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140552120_entries) == 0x10, "Struct_140552120_entries layout");
@@ -101,8 +101,8 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
     if (!owner) return 1;
     unsigned flags = ctx->traversalFlags;  // src: GUESS (medium)
     if (flags & 1) {
-        Struct_140552120_entries* entries = owner->unk98;  // src: GUESS (medium)
-        unsigned count = entries->unk08;  // src: GUESS (medium)
+        Struct_140552120_entries* entries = owner->entries;  // src: GUESS (medium)
+        unsigned count = entries->count;  // src: GUESS (medium)
         for (unsigned i = 0; i < count; ++i) {  // src: GUESS (medium)
             if (ctx->clonedClip) break;
             Opaque_140552120_entry* entry = (Opaque_140552120_entry*)(entries->unk00)[(int)i].unk50;  // src: GUESS (medium)
@@ -124,15 +124,15 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
         do {
             cursor += 0x18;
             iter[6] = cursor;
-            if (cursor >= (unsigned long long)&page->unk300) {
-                long long nextPage = page->unk300;  // src: GUESS (low)
+            if (cursor >= (unsigned long long)&page->nextPage) {
+                long long nextPage = page->nextPage;  // src: GUESS (low)
                 if ((long long)page == iter[3]) {
                     iter[5] = 0;
                     iter[6] = 0;
                     iter[2] = (long long)&iter[1];
                     iter[3] = 0;
                 } else {
-                    iter[6] = page->unk300;
+                    iter[6] = page->nextPage;
                 }
                 DeallocateFromScrapHeap(iter, page);
                 page = (Struct_140552120_page*)nextPage;
@@ -150,14 +150,14 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
         long long pageCur = (long long)page;  // src: GUESS (low)
         long long nextPage2;  // src: GUESS (low)
         do {
-            nextPage2 = page->unk300;
+            nextPage2 = page->nextPage;
             if (pageCur == iter[3]) {
                 iter[5] = 0;
                 iter[6] = 0;
                 iter[2] = (long long)&iter[1];
                 iter[3] = 0;
             } else {
-                iter[6] = page->unk300;
+                iter[6] = page->nextPage;
             }
             DeallocateFromScrapHeap(iter, page);
             page = (Struct_140552120_page*)nextPage2;
@@ -173,7 +173,7 @@ extern "C" int sub_140552120(_A0x6a635d9d__SynchronizedClipGenVisitor* ctx /* sr
     if (scrap) {
         long long next;  // src: GUESS (low)
         do {
-            next = scrap->unk300;
+            next = scrap->next;
             DeallocateFromScrapHeap(iter, scrap);
             scrap = (Struct_140552120_scrap*)next;
             iter[4] = next;

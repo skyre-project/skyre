@@ -105,7 +105,7 @@ namespace {
 // Struct_140f59250_extra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f59250_extra {
     unsigned char _pad_0[0x8];
-    Struct_140f59250_extra* unk08;  // 08
+    Struct_140f59250_extra* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f59250_extra) == 0x10, "Struct_140f59250_extra layout");
 }
@@ -114,7 +114,7 @@ namespace {
 // Struct_140f59250_priorityRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f59250_priorityRec {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* textDesc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f59250_priorityRec) == 0x20, "Struct_140f59250_priorityRec layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140f55450_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f55450_item {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* itemObj;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
     unsigned char _pad_19[0x7];
 };
@@ -163,7 +163,7 @@ extern "C" void operator_delete_array_sized(void* block, unsigned long long size
 namespace {
 // Struct_140f55f10_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f55f10_entry {
-    void* unk00;                        // 00
+    void* firstSlotRef;                        // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08
     void* unk10;                        // 10
     unsigned char unk18;                // 18
@@ -214,8 +214,8 @@ struct Unwind {
 namespace {
 // Struct_140f56e50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f56e50_entry {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 00  src: GUESS (low)
+    void* suffix;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f56e50_entry) == 0x10, "Struct_140f56e50_entry layout");
 }
@@ -233,11 +233,11 @@ extern "C" char DAT_14331dda8[];
 namespace {
 // Struct_140f57fc0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f57fc0_entry {
-    void* unk00;  // 00
+    void* interp;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* subController;                        // 10  src: GUESS (low)
     char unk18;                         // 18
-    unsigned char unk19;                // 19
+    unsigned char index;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140f57fc0_entry) == 0x20, "Struct_140f57fc0_entry layout");
@@ -255,7 +255,7 @@ namespace {
 // Struct_140f58510_dstEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f58510_dstEntry {
     unsigned char _pad_0[0x8];
-    Struct_140f58510_newRef* unk08;     // 08
+    Struct_140f58510_newRef* ref;     // 08  src: GUESS (low)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     unsigned char unk19;  // 19
@@ -267,7 +267,7 @@ namespace {
 // Struct_140f58510_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f58510_e {
     void* unk00;                        // 00
-    Struct_140f58510_newRef* unk08;     // 08
+    Struct_140f58510_newRef* ref;     // 08  src: GUESS (low)
     void* unk10;                        // 10
     unsigned char _pad_18[0x1];
     unsigned char unk19;  // 19
@@ -315,9 +315,9 @@ namespace {
 struct Struct_140f59b40_item {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* interpolator;                        // 10  src: GUESS (low)
     unsigned char unk18;                // 18
-    unsigned char unk19;                // 19
+    unsigned char priority;                // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140f59b40_item) == 0x20, "Struct_140f59b40_item layout");
@@ -364,7 +364,7 @@ namespace {
 // Struct_140f55750_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f55750_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f55750_rtti) == 0x10, "Struct_140f55750_rtti layout");
 }
@@ -700,7 +700,7 @@ namespace {
 // Struct_140f56f10_cursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f56f10_cursor {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f56f10_cursor) == 0x10, "Struct_140f56f10_cursor layout");
 }
@@ -711,7 +711,7 @@ struct Struct_140f58370_entry {
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
     char unk18;                         // 18
-    char unk19;                         // 19
+    char entryMode;                         // 19  src: GUESS (low)
     unsigned char _pad_1A[0x6];
 };
 static_assert(sizeof(Struct_140f58370_entry) == 0x20, "Struct_140f58370_entry layout");
@@ -724,7 +724,7 @@ struct Struct_140f58370_seq {
     unsigned char _pad_1C[0x4];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    float unk30;  // 30
+    float frameOffset;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x1C];
     unsigned int unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -733,7 +733,7 @@ struct Struct_140f58370_seq {
     unsigned int unk68;                 // 68
     unsigned int unk6C;                 // 6C
     unsigned int unk70;                 // 70
-    float unk74;                        // 74
+    float endTime;                        // 74  src: GUESS (low)
     unsigned char _pad_78[0x8];
     void* unk80;  // 80
 };
@@ -833,7 +833,7 @@ void** NiControllerSequence::ReleaseResources() {
         *(unsigned int*)&this->destFrame = 0xff7fffff;
         for (; i < this->arraySize; ++i) {
             Struct_140f55450_item* item = &((Struct_140f55450_item*)this->interpArray.unk00)[(size_t)i];  // src: GUESS (medium)
-            NiBlendInterpolator* itemObj = (NiBlendInterpolator*)item->unk10;  // src: GUESS (low)
+            NiBlendInterpolator* itemObj = (NiBlendInterpolator*)item->itemObj;  // src: GUESS (low)
             if (itemObj)
                 itemObj->RemoveInterpInfo(item->unk18);
         }
@@ -881,9 +881,9 @@ void NiControllerSequence::ResetInterpEntry(unsigned int index /* src: GUESS (me
         _InterlockedIncrement((volatile long*)&firstRef->_refCount);
     }
     Struct_140f55f10_entry* entry = (Struct_140f55f10_entry*)((char*)this->interpArray.unk00 + byteOffset);  // src: GUESS (medium)
-    NiRefObject* firstSlotRef = (NiRefObject*)entry->unk00;  // src: GUESS (medium)
+    NiRefObject* firstSlotRef = (NiRefObject*)entry->firstSlotRef;  // src: GUESS (medium)
     if (firstSlotRef) {
-        entry->unk00 = 0;
+        entry->firstSlotRef = 0;
         if (_InterlockedExchangeAdd((volatile long*)&firstSlotRef->_refCount, -1) == 1)
             firstSlotRef->DeleteThis();
     }
@@ -1134,12 +1134,12 @@ void NiControllerSequence::GetObjectNameAt(unsigned int index /* src: GUESS (med
             return;
         }
         Struct_140f56e50_entry* entry = (Struct_140f56e50_entry*)((Struct_140f55f10_unk00_el*)this->idTagArray.unk00)[(unsigned long long)index].unk00;  // src: GUESS (low)
-        const char* name = (const char*)entry->unk00;  // src: GUESS (medium)
+        const char* name = (const char*)entry->name;  // src: GUESS (medium)
         u64 nameLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
         do
             ++nameLen;
         while (name[nameLen]);
-        char* suffix = (char*)entry->unk08;  // src: GUESS (medium)
+        char* suffix = (char*)entry->suffix;  // src: GUESS (medium)
         u64 nameLenWithNul = nameLen + 1;  // src: GUESS (medium)
         if (suffix) {
             u64 suffixLen = 0xFFFFFFFFFFFFFFFFull;  // src: GUESS (medium)
@@ -1375,11 +1375,11 @@ bool NiControllerSequence::StartBlend(NiControllerSequence* target /* src: GUESS
         float weight = kFloat_1_copy10;  // src: GUESS (low)
         do {
             Struct_140f57fc0_entry* entry = (Struct_140f57fc0_entry*)((char*)this->interpArray.unk00 + ((uint64_t)i << 5));  // src: GUESS (medium) (32-byte interp array item)
-            Opaque_140f57fc0_interp* interp = (Opaque_140f57fc0_interp*)entry->unk00;  // src: GUESS (low)
+            Opaque_140f57fc0_interp* interp = (Opaque_140f57fc0_interp*)entry->interp;  // src: GUESS (low)
             if (interp) {
-                char* subController = (char*)entry->unk10;  // src: GUESS (low)
+                char* subController = (char*)entry->subController;  // src: GUESS (low)
                 if (subController) {
-                    unsigned char idx = entry->unk19;  // src: GUESS (low) (0xFF means use default)
+                    unsigned char idx = entry->index;  // src: GUESS (low) (0xFF means use default)
                     if (idx == 0xFF) {
                         idx = defaultIdx;
                     }
@@ -1429,7 +1429,7 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* dst /* src
     dst->endKeyTime = this->endKeyTime;
     for (unsigned int entryIdx = 0; entryIdx < this->arraySize; ++entryIdx) {  // this: GUESS (medium)
         Struct_140f58510_e* e = (Struct_140f58510_e*)(*(char**)(&this->interpArray) + ((unsigned long long)entryIdx << 5));  // this: GUESS (medium)
-        void* obj = e->unk08;  // this: GUESS (medium)
+        void* obj = e->ref;  // this: GUESS (medium)
         if (e->unk00 && obj) {
             unsigned short result = (*(unsigned short (**)(void*, void*))(*(char**)obj + 0x190))(
                 obj, *(char**)(&this->idTagArray) + 0x28 * (unsigned long long)entryIdx);  // this: GUESS (medium)
@@ -1455,12 +1455,12 @@ void NiControllerSequence::PopulatePoseSequence(NiControllerSequence* dst /* src
                 reinterpret_cast<void (*)(void*)>(BSFixedString_Release)(&tmpRefs[0]);
                 Struct_140f58510_dstEntry* dstEntry = (Struct_140f58510_dstEntry*)(*(char**)(&dst->interpArray) + ((unsigned long long)dstIdx << 5));  // this: GUESS (medium)
                 dstEntry->unk10 = e->unk10;
-                volatile Struct_140f58510_newRef* oldRef = dstEntry->unk08;  // this: GUESS (medium)
-                volatile Struct_140f58510_newRef* newRef = e->unk08;  // this: GUESS (medium)
+                volatile Struct_140f58510_newRef* oldRef = dstEntry->ref;  // this: GUESS (medium)
+                volatile Struct_140f58510_newRef* newRef = e->ref;  // this: GUESS (medium)
                 if (&oldRef->unk00 != &newRef->unk00) {
                     if (newRef)
                         _InterlockedIncrement((volatile long*)&newRef->unk08);
-                    *(volatile long**)&dstEntry->unk08 = &newRef->unk00;
+                    *(volatile long**)&dstEntry->ref = &newRef->unk00;
                     if (oldRef) {
                         if (_InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
                             ((NiRefObject*)oldRef)->DeleteThis();
@@ -1709,7 +1709,7 @@ void NiControllerSequence::SetPriority(unsigned int slotIndex /* src: GUESS (hig
         extra = (Struct_140f59250_extra*)record->GetRTTI();
         if (extra) {
             while ((char*)extra != BSGeometry_ms_RTTI) {
-                extra = extra->unk08;
+                extra = extra->next;
                 if (!extra) goto L10;
             }
         } else {
@@ -1724,7 +1724,7 @@ void NiControllerSequence::SetPriority(unsigned int slotIndex /* src: GUESS (hig
             if (!priorityRec) goto L16;
         }
     L13:
-        textDesc = priorityRec->unk18;
+        textDesc = priorityRec->textDesc;
         if (textDesc) {
             prioTag = crt_strstr_a97e6(textDesc, "BSPriority#");
             if (prioTag) priority = strtol(prioTag + 0xB, nullptr, 10);
@@ -1744,12 +1744,12 @@ void NiControllerSequence::AttachInterpolators(unsigned char defaultPriority /* 
         // interp array items are 0x20 bytes each
         Struct_140f59b40_item* item = (Struct_140f59b40_item*)((char*)this->interpArray.unk00 + 0x20 * i);  // src: GUESS (medium)
         if (item->unk00) {
-            char* interpolator = (char*)item->unk10;  // src: GUESS (medium)
+            char* interpolator = (char*)item->interpolator;  // src: GUESS (medium)
             if (interpolator) {
                 unsigned int priority = defaultPriority;  // src: GUESS (medium)
                 // per-item priority overrides the sequence default unless 0xFF
-                if (item->unk19 != 0xFF)
-                    priority = item->unk19;
+                if (item->priority != 0xFF)
+                    priority = item->priority;
                 item->unk18 =
                     (*(unsigned char (**)(void*, void*, void*, unsigned int, float))(*(char**)interpolator + 0x1c8))(
                         interpolator, item->unk00, updateData, priority, 1.0f);
@@ -1956,7 +1956,7 @@ __int64 NiControllerSequence::CreateSequenceFromFile_140f55750(NiStream* self /*
                     found = 1;
                     break;
                 }
-                rtti = (Struct_140f55750_rtti*)rtti->unk08;
+                rtti = (Struct_140f55750_rtti*)rtti->next;
             }
             value = 0;
             if (found) value = elem;
@@ -2258,7 +2258,7 @@ char NiControllerSequence::AddNameControllerPair(void* pcObjectName /* name src:
     if (!cursor)
         return 0;
     while ((char*)cursor != NiInterpController_ms_RTTI) {
-        cursor = (Struct_140f56f10_cursor*)cursor->unk08;
+        cursor = (Struct_140f56f10_cursor*)cursor->next;
         if (!cursor)
             return 0;
     }
@@ -2281,7 +2281,7 @@ char NiControllerSequence::StartMorph(void* seq__p, float endTime /* src: GUESS 
     char activated = this->Activate(defaultMode, 0, easeIn, endTime, (NiControllerSequence*)seq, 1);  // src: GUESS (medium)
     if (!activated || seq->unk68)
         return 0;
-    seq->unk30 = frameOffset;
+    seq->frameOffset = frameOffset;
     seq->unk80 = 0;
     unsigned entryIndex = 0;  // src: GUESS (high)
 
@@ -2291,17 +2291,17 @@ char NiControllerSequence::StartMorph(void* seq__p, float endTime /* src: GUESS 
             char* obj = (char*)entry->unk10;  // src: GUESS (medium)
             if (obj) {
                 unsigned int mode = defaultMode;  // src: GUESS (low)
-                unsigned char entryMode = entry->unk19;  // src: GUESS (low)
+                unsigned char entryMode = entry->entryMode;  // src: GUESS (low)
                 if (entryMode != 0xFF)
                     mode = entryMode;
                 entry->unk18 = (*(char (**)(char*, void*, float, unsigned int, float))(*(char**)obj + 0x1c8))(  // slot 3 = a2+0x30 in xmm2 (was an uninitialised pointer)
-                    obj, entry->unk00, seq->unk30, mode, 1.0f);
+                    obj, entry->unk00, seq->frameOffset, mode, 1.0f);
             }
         }
     }
     if (endTime > 0.0f) {
         ((NiControllerSequence*)seq)->SetState(5);
-        seq->unk74 = endTime;
+        seq->endTime = endTime;
         seq->unk70 = 0xFF7FFFFF;
     } else {
         ((NiControllerSequence*)seq)->SetState(1);

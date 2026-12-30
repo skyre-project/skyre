@@ -26,8 +26,8 @@ namespace {
 // Struct_1405452a0_head: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405452a0_head {
     unsigned long long unk00;           // 00
-    Struct_1405452a0_group* unk08;      // 08
-    Struct_1405452a0_head* unk10;       // 10
+    Struct_1405452a0_group* group;      // 08  src: GUESS (low)
+    Struct_1405452a0_head* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405452a0_head) == 0x18, "Struct_1405452a0_head layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_1405452a0_group {
     Struct_1405452a0_unk00_el* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int groupField;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405452a0_group) == 0x18, "Struct_1405452a0_group layout");
@@ -56,18 +56,18 @@ extern "C" void* sub_1405452a0(unsigned long long* keyPtr /* src: GUESS (medium)
     // Bucket index = hash masked by (bucket count - 1); bucket count is a power of two.
     unsigned long long bucketIdx = hash & (unsigned)(table->capacity - 1);  // src: GUESS (medium)
     Struct_1405452a0_head* head = &((Struct_1405452a0_head*)buckets)[bucketIdx];  // src: GUESS (medium)
-    if (head->unk10 == nullptr)
+    if (head->next == nullptr)
         return 0;
     Struct_1405452a0_head* node = head;  // src: GUESS (medium)
     while (node->unk00 != *keyPtr) {
-        node = node->unk10;
+        node = node->next;
         if ((char*)node == (char*)table->sentinel)
             return 0;
     }
-    Struct_1405452a0_group* group = node->unk08;  // src: GUESS (medium)
+    Struct_1405452a0_group* group = node->group;  // src: GUESS (medium)
     if (!group)
         return 0;
-    unsigned groupField = group->unk10;  // src: GUESS (low)
+    unsigned groupField = group->groupField;  // src: GUESS (low)
     void* args[2];  // src: GUESS (medium)
     args[1] = ctx1;
     *outValue = groupField;

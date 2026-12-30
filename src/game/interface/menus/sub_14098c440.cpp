@@ -6,7 +6,7 @@ namespace {
 // Struct_14098c440_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14098c440_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -19,7 +19,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 // Releases the refcounted entry array at self+8 (count at self+0x18), resets count, tail-calls sub_140ce0ca0.
 extern "C" __int64 sub_14098c440(Struct_14098c440_self* self /* src: GUESS (high) */) {
     try {
-        volatile long** entries = (volatile long**)self->unk08;  // src: GUESS (high)
+        volatile long** entries = (volatile long**)self->entries;  // src: GUESS (high)
         unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (high)
         if (entries) {
             if (*countPtr) {

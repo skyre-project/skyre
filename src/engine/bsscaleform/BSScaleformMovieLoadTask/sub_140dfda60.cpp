@@ -18,24 +18,24 @@ namespace {
 // Struct_140dfda60_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dfda60_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* pascalStr;                        // 08  src: GUESS (low)
     unsigned short unk10;               // 10
     short unk12;                        // 12
     short unk14;                        // 14
     unsigned short unk16;               // 16
     unsigned short unk18;               // 18
-    unsigned short unk1A;               // 1A
+    unsigned short flags;               // 1A  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140dfda60_rec) == 0x20, "Struct_140dfda60_rec layout");
 }
 extern "C" unsigned long long sub_140dfda60(Opaque_140dfda60_unused* unused, Struct_140dfda60_key* key /* src: GUESS (medium) */) {
     Struct_140dfda60_rec* rec = (Struct_140dfda60_rec*)key->unk00;  // src: GUESS (medium)
-    unsigned short flags = rec->unk1A;  // src: GUESS (medium)
+    unsigned short flags = rec->flags;  // src: GUESS (medium)
     unsigned char lowFlags = flags;  // src: GUESS (medium)
     unsigned long long hash = 0;  // src: GUESS (high)
     if (((lowFlags >> 6) & 1) != 0) {
-        int* pascalStr = (int*)rec->unk08;  // src: GUESS (medium)
+        int* pascalStr = (int*)rec->pascalStr;  // src: GUESS (medium)
         hash = 0;
         if (pascalStr != 0) {
             hash = 0x1505;

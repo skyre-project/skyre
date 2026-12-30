@@ -121,7 +121,7 @@ struct Struct_140ee2680_child {
     unsigned int unkE8;                 // E8
     unsigned int unkEC;                 // EC
     unsigned int unkF0;                 // F0
-    unsigned int unkF4;                 // F4
+    unsigned int childBits;                 // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee2680_child) == 0xF8, "Struct_140ee2680_child layout");
 }
@@ -165,7 +165,7 @@ namespace {
 // Struct_14021fc10_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021fc10_child {
     unsigned char _pad_0[0x38];
-    int unk38;  // 38
+    int index;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_14021fc10_child) == 0x40, "Struct_14021fc10_child layout");
@@ -198,7 +198,7 @@ namespace {
 struct Struct_140ee2f60_e {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140ee2f60_e* unk10;  // 10
+    Struct_140ee2f60_e* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ee2f60_e) == 0x18, "Struct_140ee2f60_e layout");
 }
@@ -208,7 +208,7 @@ namespace {
 struct Struct_1402237f0_child {
     Struct_1402237f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    long long unk10;  // 10
+    long long name;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402237f0_child) == 0x18, "Struct_1402237f0_child layout");
 }
@@ -221,7 +221,7 @@ struct Struct_140ee2f60_ctx {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee2f60_ctx) == 0x30, "Struct_140ee2f60_ctx layout");
 }
@@ -444,7 +444,7 @@ void NiNode::CompactChildren() noexcept {
         do {
             Struct_14021fc10_child* child = (Struct_14021fc10_child*)((long long*)this->children.data)[idx];  // src: GUESS (medium) (child object pointer)
             // write back the child's index field so it matches its slot
-            if (child != 0) child->unk38 = idx;
+            if (child != 0) child->index = idx;
             nextIdx = (int)idx + 1;
             idx = nextIdx;
         } while (nextIdx < this->children.freeIdx);
@@ -465,7 +465,7 @@ bool NiNode::RemoveScabbard() {
             if (node->children.freeIdx <= i) return false;
             Struct_1402237f0_child* child = (Struct_1402237f0_child*)((long long**)node->children.data)[(unsigned long long)i];  // src: GUESS (medium)
             if (child) {
-                const char* name = (const char*)child->unk10;  // src: GUESS (medium)
+                const char* name = (const char*)child->name;  // src: GUESS (medium)
                 if (name) {
                     if (_stricmp(name, "Scb") == 0) {
                         ((void (*)(void*, unsigned))(*(const NiNode_vtbl**)node)->DetachChildAt2)(node, i);
@@ -809,7 +809,7 @@ void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, uns
         for (;;) {
             child = ((Struct_140ee2680_child*)this->children.data[idx]);
             if (child) {
-                unsigned childBits = child->unkF4;  // src: GUESS (medium)
+                unsigned childBits = child->childBits;  // src: GUESS (medium)
                 if ((childBits >> 1) & 1) {
                     if ((childBits >> 4) & 1)
                         ((void (*)(char*, char*, unsigned int))(*(const NiAVObject_vtbl**)child)->UpdateRigidDownwardPass)((char*)child, ctx, passFlags);
@@ -834,7 +834,7 @@ void NiNode::UpdateSelectedDownwardPass(char* ctx /* src: GUESS (medium) */, uns
         do {
             Struct_140ee2680_child* child = (Struct_140ee2680_child*)*(char**)((char*)this->children.data + byteOff);  // src: GUESS (medium)
             if (child) {
-                unsigned childBits = child->unkF4;  // src: GUESS (low)
+                unsigned childBits = child->childBits;  // src: GUESS (low)
                 if ((childBits >> 1) & 1) {
                     if ((childBits >> 4) & 1)
                         ((void (*)(char*, char*, unsigned int))(*(const NiAVObject_vtbl**)child)->UpdateRigidDownwardPass)((char*)child, ctx, passFlags);
@@ -1079,15 +1079,15 @@ void NiNode::ProcessClone(long long ctx__p /* src: GUESS (medium) */) {
     this->NiAVObject::ProcessClone((long long)ctx);
     unsigned hash;  // src: GUESS (medium) -- hash of this, computed by CRC32Calculator::SizeOf64
     BSCRC32_CRC_8Bytes(&hash, this);
-    char* table = (char*)ctx->unk28;  // src: GUESS (medium) -- hash bucket array
+    char* table = (char*)ctx->table;  // src: GUESS (medium) -- hash bucket array
     if (table) {
         unsigned long long idx = (ctx->unk0C - 1) & hash;  // src: GUESS (medium) -- bucket index
         Struct_140ee2f60_e* e = &((Struct_140ee2f60_e*)table)[idx];  // src: GUESS (medium) -- bucket entry being searched
-        if (e->unk10) {
+        if (e->next) {
             do {
                 if ((char*)e->unk00 == (char*)this)
                     break;
-                e = e->unk10;
+                e = e->next;
             } while ((char*)e != (char*)ctx->unk18);
         }
     }

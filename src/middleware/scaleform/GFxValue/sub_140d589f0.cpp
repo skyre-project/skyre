@@ -15,7 +15,7 @@ struct Struct_140d589f0_v5 {
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xC];
     unsigned char unk20[0x48];          // 20  src: SHAPE (embedded object: address only)
-    void* unk68;                        // 68
+    void* pimageRes;                        // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d589f0_v5) == 0x70, "Struct_140d589f0_v5 layout");
 }
@@ -53,7 +53,7 @@ extern "C" void sub_140d589f0(GASFnCall* object /* src: GUESS (low) */) {
     char* sub_obj = (char*)&bitmapObject->unk20;
     unsigned int type_id = (*(unsigned int (**)(void*))(*(char**)sub_obj + 0x10))(sub_obj);
     if (type_id == 0x1A) {
-        void* pimageRes = bitmapObject->unk68;
+        void* pimageRes = bitmapObject->pimageRes;
         if (pimageRes) {
             Mat2x3 mat;
             float tmp[6];

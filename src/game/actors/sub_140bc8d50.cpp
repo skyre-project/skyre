@@ -34,7 +34,7 @@ namespace {
 // Struct_140bc8d50_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc8d50_n {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc8d50_n) == 0x20, "Struct_140bc8d50_n layout");
 }
@@ -176,8 +176,8 @@ extern "C" unsigned sub_140bc8d50(Struct_140bc8d50_mgr* mgr /* src: GUESS (mediu
             char tmp[8];  // src: GUESS (low) (scratch for sub_140bc5af0)
             SortLinkedListByKey_c5af0((void*)&q->lock, &taken, tmp);
             for (Struct_140bc8d50_n* n = (Struct_140bc8d50_n*)taken; n;) {  // src: GUESS (medium) (current request)
-                char* next = n->unk18;  // src: GUESS (medium) (next request link)
-                n->unk18 = 0;
+                char* next = n->next;  // src: GUESS (medium) (next request link)
+                n->next = 0;
                 ReleaseCacheEntry(mgr, n);
                 n = (Struct_140bc8d50_n*)next;
             }

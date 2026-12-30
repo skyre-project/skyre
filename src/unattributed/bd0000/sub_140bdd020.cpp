@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140bdd020_record) == 0x18, "Struct_140bdd020_record 
 namespace {
 // Struct_140bdd020_keyStr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bdd020_keyStr {
-    void* unk00;  // 00
+    void* targetKey;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bdd020_keyStr) == 0x8, "Struct_140bdd020_keyStr layout");
 }
@@ -80,12 +80,12 @@ extern "C" void* sub_140bdd020(Struct_140bdd020_record* record /* src: GUESS (me
     }
 
     unsigned int keyHash /* src: GUESS (medium) */;
-    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr->unk00);
+    BSCRC32_CRC_8Bytes(&keyHash, (unsigned long long)keyStr->targetKey);
     Entry* bucketTable /* src: GUESS (medium) */ = (Entry*)CreateFactoryInstanceFromRecord_static_pScatterEntry_2;
     if (bucketTable) {
         Entry* bucket /* src: GUESS (medium) */ = &bucketTable[keyHash & ((unsigned int)CreateFactoryInstanceFromRecord_static_qword - 1)];
         if (bucket->next != nullptr) {
-            char* targetKey /* src: GUESS (medium) */ = (char*)keyStr->unk00;
+            char* targetKey /* src: GUESS (medium) */ = (char*)keyStr->targetKey;
             Entry* sentinel /* src: GUESS (medium) */ = (Entry*)CreateFactoryInstanceFromRecord_static_pScatterEntry;
             while (bucket->key != targetKey) {
                 bucket = bucket->next;

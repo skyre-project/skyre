@@ -18,7 +18,7 @@ struct NiPoint3;
 namespace {
 // Struct_141514ce0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141514ce0_entry {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -65,7 +65,7 @@ extern "C" unsigned char sub_141514ce0(float* eye /* src: GUESS (medium) */, NiC
         if (!allPassed)
             break;
         char** objSlot = (char**)&entry->unk10;  // src: GUESS (medium)
-        entry = (Struct_141514ce0_entry*)entry->unk00;
+        entry = (Struct_141514ce0_entry*)entry->next;
         BSOcclusionShape* obj = (BSOcclusionShape*)*objSlot;  // src: GUESS (medium)
         if (obj) {
             if (obj->IsOcclusionPlane()) {

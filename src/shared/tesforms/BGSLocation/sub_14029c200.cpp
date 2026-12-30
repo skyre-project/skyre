@@ -36,7 +36,7 @@ struct Struct_14029c200_freeNode {
     int unk04;                          // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    char* unk10;  // 10
+    char* nextNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14029c200_freeNode) == 0x18, "Struct_14029c200_freeNode layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14029c200_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14029c200_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14029c200_homeBucket) == 0x18, "Struct_14029c200_homeBucket layout");
 }
@@ -70,7 +70,7 @@ struct Struct_14029c200_node {
     int unk04;                          // 04
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    Struct_14029c200_node* unk10;  // 10
+    Struct_14029c200_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14029c200_node) == 0x18, "Struct_14029c200_node layout");
 }
@@ -124,7 +124,7 @@ restart:
                 node->unk08 = value->unk04;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)map->sentinel);
         freeCount = map->free;
         freeNode = 0;
@@ -150,15 +150,15 @@ restart:
             freeNode->unk00 = *key;
             freeNode->unk04 = value->unk00;
             freeNode->unk08 = value->unk04;
-            freeNode->unk10 = nextNode;
+            freeNode->nextNode = nextNode;
             bucket->unk10 = (char*)freeNode;
         } else {
-            for (it = (Struct_14029c200_it*)homeBucket->unk10; (char*)it != (char*)bucket; it = (Struct_14029c200_it*)it->unk10)
+            for (it = (Struct_14029c200_it*)homeBucket->freeNode; (char*)it != (char*)bucket; it = (Struct_14029c200_it*)it->unk10)
                 homeBucket = (Struct_14029c200_homeBucket*)it;
             *(unsigned long long*)freeNode = *(unsigned long long*)bucket;
             *(unsigned long long*)&freeNode->unk08 = *(unsigned long long*)&bucket->unk08;
-            freeNode->unk10 = bucket->unk10;
-            homeBucket->unk10 = (char*)freeNode;
+            freeNode->nextNode = bucket->unk10;
+            homeBucket->freeNode = (char*)freeNode;
             head = (char*)map->sentinel;
             bucket->unk00 = *key;
             bucket->unk04 = value->unk00;

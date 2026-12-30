@@ -37,7 +37,7 @@ namespace {
 // Struct_1402474c0_job: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402474c0_job {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long expected;                    // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1402474c0_job) == 0x20, "Struct_1402474c0_job layout");
@@ -47,7 +47,7 @@ namespace {
 // Struct_1402474c0_pending: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402474c0_pending {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long nextJob;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402474c0_pending) == 0x20, "Struct_1402474c0_pending layout");
 }
@@ -130,7 +130,7 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
             }
             got = true;
             _mm_mfence();
-            job->unk10 = expected;
+            job->expected = expected;
             BSFixedString_ctor_b1040((void**)(expected + 8), nameCopy);
         }
         BSFixedString_Release(&nameBuf);
@@ -183,8 +183,8 @@ extern "C" unsigned sub_1402474c0(Struct_140245e00* mgr /* src: GUESS (medium) *
             Struct_1402474c0_pending* pending = (Struct_1402474c0_pending*)head;
             if (pending) {
                 do {
-                    long long nextJob = pending->unk18;
-                    pending->unk18 = 0;
+                    long long nextJob = pending->nextJob;
+                    pending->nextJob = 0;
                     BSTaskPool_ReleaseJob(mgr, (BSResourceEntry*)pending);
                     pending = (Struct_1402474c0_pending*)nextJob;
                 } while (pending);

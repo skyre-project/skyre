@@ -8,7 +8,7 @@ namespace {
 // Struct_140ee8870_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee8870_self {
     unsigned char _pad_0[0x2A0];
-    void* unk2A0;  // 2A0
+    void* subsystem;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8870_self) == 0x2A8, "Struct_140ee8870_self layout");
 }
@@ -24,7 +24,7 @@ struct Struct_140ee8870_subsystem {
 static_assert(sizeof(Struct_140ee8870_subsystem) == 0x20, "Struct_140ee8870_subsystem layout");
 }
 extern "C" int sub_140ee8870(Struct_140ee8870_self* self /* src: GUESS (high) */, Opaque_140ee8870_request* request /* src: GUESS (low) */) {
-    Struct_140ee8870_subsystem* subsystem = (Struct_140ee8870_subsystem*)self->unk2A0;  // src: GUESS (medium)
+    Struct_140ee8870_subsystem* subsystem = (Struct_140ee8870_subsystem*)self->subsystem;  // src: GUESS (medium)
     int flags = 2;  // src: GUESS (low)
     int ret = (((int (*)(void*, void*, int, int*, int))subsystem->unk18))(subsystem, request, 2, &flags, 1);  // src: GUESS (medium)
     subsystem->unk08 += ret;  // accumulate callee result into subsystem+8

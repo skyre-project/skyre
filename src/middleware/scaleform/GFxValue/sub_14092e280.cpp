@@ -16,8 +16,8 @@ static_assert(sizeof(Struct_14092e280_a1) == 0x14, "Struct_14092e280_a1 layout")
 namespace {
 // Struct_14092e280_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14092e280_p {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* form;                        // 00  src: GUESS (low)
+    void* extraList;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14092e280_p) == 0x10, "Struct_14092e280_p layout");
 }
@@ -33,8 +33,8 @@ extern "C" unsigned sub_14092e280(Struct_14092e280_a1* entries /* src: GUESS (me
                                                         entries->unk08, 0x10);
         if (result != 0xFFFFFFFFu) {
             Struct_14092e280_p* p = &((Struct_14092e280_p*)(*(char**)entries))[(size_t)result];
-            p->unk00 = form;
-            p->unk08 = extraList;
+            p->form = form;
+            p->extraList = extraList;
         }
         return result;
     } catch (...) {

@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140995be0_head_2) == 0x10, "Struct_140995be0_head_2 
 namespace {
 // Struct_140995be0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140995be0_entry {
-    char* unk00;  // 00
+    char* nextEntry;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     char* unk10;  // 10
 };
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140995be0_head) == 0x10, "Struct_140995be0_head layo
 namespace {
 // Struct_140995be0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140995be0_slot {
-    Struct_140995be0_head* unk00;  // 00
+    Struct_140995be0_head* leftover;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140995be0_slot) == 0x8, "Struct_140995be0_slot layout");
 }
@@ -70,13 +70,13 @@ struct ListGuard {
 
 extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium) list head slot */) {
     ListGuard g{(char**)slot};
-    Struct_140995be0_head_2* head = (Struct_140995be0_head_2*)slot->unk00;  // src: GUESS (medium) list head / current node
+    Struct_140995be0_head_2* head = (Struct_140995be0_head_2*)slot->leftover;  // src: GUESS (medium) list head / current node
     if (head) {
         Struct_140995be0_entry* entry = (Struct_140995be0_entry*)*(char**)head;  // src: GUESS (medium) node->next, first entry
         if ((char*)entry != (char*)head) {
             char* nextEntry;  // src: GUESS (medium) saved next before freeing
             do {
-                nextEntry = entry->unk00;
+                nextEntry = entry->nextEntry;
                 Struct_140995be0_object* object = (Struct_140995be0_object*)entry->unk10;  // src: GUESS (medium) refcounted object
                 if (object) {
                     NiRefObject* refBlock = (NiRefObject*)&object->unk20;  // src: GUESS (low) embedded refcount block
@@ -90,18 +90,18 @@ extern "C" void sub_140995be0(Struct_140995be0_slot* slot /* src: GUESS (medium)
                 ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) global heap
                 heap->Deallocate((unsigned long long)entry);
                 entry = (Struct_140995be0_entry*)nextEntry;
-                head = (Struct_140995be0_head_2*)slot->unk00;
-            } while (nextEntry != (char*)slot->unk00);
+                head = (Struct_140995be0_head_2*)slot->leftover;
+            } while (nextEntry != (char*)slot->leftover);
         }
         head->unk08 = (char*)head;
-        *(char**)slot->unk00 = (char*)slot->unk00;
-        Struct_140995be0_head* leftover = slot->unk00;  // src: GUESS (medium) head still allocated
+        *(char**)slot->leftover = (char*)slot->leftover;
+        Struct_140995be0_head* leftover = slot->leftover;  // src: GUESS (medium) head still allocated
         if (leftover) {
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, 0);  // src: GUESS (medium) global heap
             heap->Deallocate((unsigned long long)leftover);
-            slot->unk00 = nullptr;
+            slot->leftover = nullptr;
         }
     }
 }

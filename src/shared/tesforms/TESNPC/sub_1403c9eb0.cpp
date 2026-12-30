@@ -10,7 +10,7 @@ namespace {
 struct Struct_1403c9eb0_list {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c9eb0_list) == 0x18, "Struct_1403c9eb0_list layout");
@@ -32,7 +32,7 @@ extern "C" unsigned int BGSRelationship_GetRelationshipValue(void* a);  // 1403a
 
 // out-struct: +0x0 max entry, +0x8 min entry, +0x10 max score, +0x14 min score
 extern "C" long long sub_1403c9eb0(Struct_1403c9eb0_list* list /* src: GUESS (medium) */, Struct_1403c9eb0_minMaxOut* minMaxOut /* src: GUESS (medium) */) {
-    unsigned int count = list->unk10;  // src: GUESS (medium)
+    unsigned int count = list->count;  // src: GUESS (medium)
     if (!count)
         return 1;
     char** cursor = (char**)list->unk00;  // src: GUESS (medium)

@@ -15,7 +15,7 @@ namespace {
 // Struct_1410cee40_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410cee40_a1 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* parents;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410cee40_a1) == 0x20, "Struct_1410cee40_a1 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_1410cee40(Struct_1410cee40_a1* skeleton /* src: GUESS (low) 
             *offset = _mm_add_ps(rot2, bone[0]);
 
             __m128 t = bone[0];
-            int16_t* parents = (int16_t*)skeleton->unk18;
+            int16_t* parents = (int16_t*)skeleton->parents;
             __m128 sq = _mm_mul_ps(t, t);
             __m128 lenSq_y = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0x55), sq);
             __m128 lenSq_z = _mm_add_ss(_mm_shuffle_ps(sq, sq, 0xAA), lenSq_y);

@@ -153,7 +153,7 @@ namespace {
 // Struct_140ac8590_body: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ac8590_body {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char type;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ac8590_body) == 0x161, "Struct_140ac8590_body layout");
 }
@@ -373,7 +373,7 @@ extern "C" long long sub_140ac8590(Struct_140ac8590_a1_2* self /* src: GUESS (me
         long long off = 0;
         do {
             Struct_140ac8590_body* body = (Struct_140ac8590_body*)*(char**)(off + *(char**)&((Struct_140ac8590_a0*)(((Struct_140ac8590_a1_3*)self)->unk88))->unk10);
-            unsigned type = body->unk160;
+            unsigned type = body->type;
             sub_140acb120(context);
             unsigned r = hkMapBase_unsigned_long_long_unsigned_long_long_getWithDefault(self->unk70, (unsigned long long)body, 0);
             if (r == 0 && type == 4) hkpRigidBody_setMotionType((char*)body, 1, 1, 0);

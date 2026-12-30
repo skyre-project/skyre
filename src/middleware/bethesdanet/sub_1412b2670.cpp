@@ -41,9 +41,9 @@ struct Struct_1412b2670_s {
     void* unk90;                        // 90
     void* unk98;                        // 98
     void* unkA0;                        // A0
-    void* unkA8;                        // A8
+    void* nameText;                        // A8  src: GUESS (low)
     unsigned char _pad_B0[0x8];
-    void* unkB8;  // B8
+    void* tagText;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412b2670_s) == 0xC0, "Struct_1412b2670_s layout");
 }
@@ -80,14 +80,14 @@ extern "C" void* sub_1412b2670(void* self, Struct_1412b2670_s* s) {
     d->unkA8 = 0;
     d->unkB0 = 0;
     char* nameText = str_Empty_19;
-    if (s->unkA8)
-        nameText = (char*)s->unkA8;
+    if (s->nameText)
+        nameText = (char*)s->nameText;
     BSString_Set_0d710((BSStr*)&d->unkA8, nameText, 0);
     d->unkB8 = 0;
     d->unkC0 = 0;
     char* tagText = str_Empty_19;
-    if (s->unkB8)
-        tagText = (char*)s->unkB8;
+    if (s->tagText)
+        tagText = (char*)s->tagText;
     BSString_Set_0d710((BSStr*)&d->unkB8, tagText, 0);
     s->unk90 = 0;
     s->unk98 = 0;

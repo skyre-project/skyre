@@ -37,7 +37,7 @@ namespace {
 // Struct_140dfc9d0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dfc9d0_entry {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* ref;  // 20  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140dfc9d0_entry) == 0x28, "Struct_140dfc9d0_entry layout");
 }
@@ -92,7 +92,7 @@ extern "C" void sub_140dfc9d0(u64** table /* src: GUESS (medium) */, Opaque_140d
     if (newRef) ++*newRef;
     Struct_140dfc9d0_entry* entry = (Struct_140dfc9d0_entry*)&((Struct_140dfc9d0_table_el*)(*table))[index];  // src: GUESS (medium)
     if (newRef) ++*newRef;
-    unsigned* oldRef = (unsigned int*)entry->unk20;  // src: GUESS (medium)
+    unsigned* oldRef = (unsigned int*)entry->ref;  // src: GUESS (medium)
     // Release the previous value in the slot, then store the new one.
     if (oldRef) {
         bool z = (*oldRef)-- == 1;
@@ -102,7 +102,7 @@ extern "C" void sub_140dfc9d0(u64** table /* src: GUESS (medium) */, Opaque_140d
             ((GMemoryHeap*)obj)->vtbl->Free((GMemoryHeap*)obj, oldRef);
         }
     }
-    entry->unk20 = newRef;
+    entry->ref = newRef;
     if (newRef) {
         bool z = (*newRef)-- == 1;
         if (z) {

@@ -31,7 +31,7 @@ namespace {
 struct Struct_1409143f0_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409143f0_a1) == 0x18, "Struct_1409143f0_a1 layout");
@@ -82,7 +82,7 @@ struct Rel {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_1409143f0(Struct_1409143f0_a1* itemArray /* src: GUESS (medium) */, Struct_1409143f0_a2* handle /* src: GUESS (medium) */) {
-    unsigned cnt = itemArray->unk10;
+    unsigned cnt = itemArray->count;
     if (cnt) {
         char** unk00 = (char**)itemArray->unk00;
         char** entriesEnd = unk00 + cnt;

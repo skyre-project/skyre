@@ -195,7 +195,7 @@ struct Opaque_140726250_cellData;
 namespace {
 // Struct_140726250_ptrSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140726250_ptrSlot {
-    void* unk00;  // 00
+    void* ptrValue;  // 00  src: GUESS (low)
 };
 }
 // Opaque_140726250_ptrCopy: an object the code only passes on; src: SHAPE (class not known)
@@ -234,7 +234,7 @@ namespace {
 // Struct_140727b20_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140727b20_p {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (medium)
 };
 }
 extern "C" unsigned char ExtraDataList_GetGhost(void* self);  // 140164790
@@ -325,7 +325,7 @@ static_assert(sizeof(Struct_140721c50_itemData) == 0x28, "Struct_140721c50_itemD
 namespace {
 // Struct_140721c50_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721c50_ref {
-    void* unk00;  // 00
+    void* refTarget;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140721c50_ref) == 0x8, "Struct_140721c50_ref layout");
 }
@@ -356,7 +356,7 @@ struct Struct_140728ae0_physics {
     long long unk118;                   // 118
     unsigned char _pad_120[0x60];
     unsigned char unk180[0x80];         // 180
-    unsigned int unk200;                // 200
+    unsigned int stateByte;                // 200  src: GUESS (low)
     unsigned char _pad_204[0x14];
     unsigned int flags;                // 218
     unsigned int wantState;                // 21C
@@ -396,7 +396,7 @@ namespace {
 // Struct_14072ef10_head: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14072ef10_head {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14072ef10_head) == 0x10, "Struct_14072ef10_head layout");
 }
@@ -523,7 +523,7 @@ void AIProcess::CalculateLightValue(TESObjectREFR* actor /* src: GUESS (high) */
             typedef void** (*GetPtrFn)(char*);
             Struct_140726250_ptrSlot* ptrSlot = (Struct_140726250_ptrSlot*)((GetPtrFn)&sub_1402e7560)((char*)actor);  // src: GUESS (low)
             if (ptrSlot) {
-                ptrValue = (Opaque_140726250_ptrCopy*)ptrSlot->unk00;
+                ptrValue = (Opaque_140726250_ptrCopy*)ptrSlot->ptrValue;
                 ptrCopy = ptrValue;
             }
         }
@@ -621,22 +621,22 @@ void AIProcess::CheckCachedValueFlags(Actor* actor /* src: GUESS (medium) */) {
         float lower = (&static_cast<ActorValueOwner&>(*o))->GetPermanentActorValue(0x18);  // src: GUESS (low)
         Struct_140727b20_p* p = (Struct_140727b20_p*)*(char**)&refr->data.angle.z;  // src: GUESS (low)
         if (p) {
-            unsigned flags = p->unk2C;  // src: GUESS (low)
+            unsigned flags = p->flags;  // src: GUESS (low)
             if (lower <= upper)
                 flags &= 0xFFDFFFFF;
             else
                 flags |= 0x200000;
-            p->unk2C = flags;
+            p->flags = flags;
         }
         unsigned char r = ExtraDataList_GetGhost(&o->extraList);  // src: GUESS (low)
         p = (Struct_140727b20_p*)*(char**)&refr->data.angle.z;
         if (p) {
-            unsigned flags = p->unk2C;  // src: GUESS (low)
+            unsigned flags = p->flags;  // src: GUESS (low)
             if (r)
                 flags |= 0x100000;
             else
                 flags &= 0xFFEFFFFF;
-            p->unk2C = flags;
+            p->flags = flags;
         }
     }
 }
@@ -770,13 +770,13 @@ void AIProcess::ForceWeaponDrawnSheathed(char flag, void* ref__p, Actor* actor, 
     if (this->middleHigh == nullptr) return;
     NiNode* component;  // src: GUESS (medium)
     long long refTarget;  // src: GUESS (low)
-    if (ref->unk00 == nullptr) {
+    if (ref->refTarget == nullptr) {
         component = (NiNode*)(*(char**)&this->middleHigh->weaponNode);
         refTarget = 0;
     } else {
         component = (NiNode*)((char* (*)())FixedStrings_GetSingleton)();
-        component = (NiNode*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)(((Struct_140721c50_a3*)ref->unk00)->unk08, &component->previousWorld, 1);
-        refTarget = (long long)ref->unk00;
+        component = (NiNode*)((char* (*)(void*, void*, int))BSUtilities_GetObjectByName)(((Struct_140721c50_a3*)ref->refTarget)->unk08, &component->previousWorld, 1);
+        refTarget = (long long)ref->refTarget;
     }
     if (refTarget == 0 || (refTarget = (long long)((BipedAnim*)refTarget)->root, refTarget == 0))
         refTarget = (long long)actor->Get3D2();
@@ -869,7 +869,7 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     if (physics == 0) return;
     unsigned char stateByte = 0;  // src: GUESS (low) (first widened byte)
     stream->LoadDataEndian(&stateByte, 1);
-    physics->unk200 = stateByte;
+    physics->stateByte = stateByte;
     unsigned char modeByte = 0;  // src: GUESS (low) (second widened byte)
     stream->LoadDataEndian(&modeByte, 1);
     physics->wantState = modeByte;
@@ -919,7 +919,7 @@ void AIProcess::LoadCharController(BGSLoadGameBuffer* stream /* src: GUESS (high
     stream->LoadDataEndian(&last, 1);
     bhkCharacterController_SetBumperEnabled((bhkCharacterController*)physics, last);
     if (refObj != 0 && ((refObj->actorState1.lifeState & 0x3c000) == 0xc000 || (refObj->actorState1.lifeState & 0x3c000) == 0x1c000)) {
-        physics->unk200 = 0;
+        physics->stateByte = 0;
         VF_(void (*)(void*, void*), physics, 0x38)(physics, kVec4_Zero_copy2);
         physics->unk110 = 0;
         physics->unk118 = 0x3f800000;
@@ -987,14 +987,14 @@ bool AIProcess::CheckforNewPackage_MiddleHigh(Actor* obj, char flag) {
                                     BSSimpleList_delete_35990(nextEntry, 1);
                                 }
                             } else {
-                                prev->unk08 = cur->unk08;
-                                cur->unk08 = 0;
+                                prev->next = cur->next;
+                                cur->next = 0;
                                 BSSimpleList_delete_35990(cur, 1);
                             }
                             break;
                         }
                         prev = cur;
-                        cur = (Struct_14072ef10_head*)cur->unk08;
+                        cur = (Struct_14072ef10_head*)cur->next;
                     }
                 }
             }

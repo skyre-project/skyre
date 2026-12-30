@@ -35,7 +35,7 @@ struct Elem {
 namespace {
 // Struct_140f932b0_raw: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f932b0_raw {
-    unsigned long long unk00;           // 00
+    unsigned long long countQ;           // 00  src: GUESS (low)
     unsigned char unk08[0x8];           // 08  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f932b0_raw) == 0x10, "Struct_140f932b0_raw layout");
@@ -102,7 +102,7 @@ char NiStepPosKey::Insert(float head /* src: GUESS (medium) */, s64* arrayRef /*
     Struct_140f932b0_raw* raw = (Struct_140f932b0_raw*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, allocSize, 0, false);  // src: GUESS (medium)
     char* newData;  // src: GUESS (medium)
     if (raw) {
-        raw->unk00 = newCountQ;
+        raw->countQ = newCountQ;
         newData = (char*)&raw->unk08;
         EHVectorConstructorIterator(newData, 0x10, newCountQ, sub_140f93560, EmptyFunction_93570);
     } else {

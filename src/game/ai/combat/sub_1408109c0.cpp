@@ -14,7 +14,7 @@ namespace {
 // Struct_1408109c0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408109c0_record {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int recordId;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1408109c0_record) == 0x10, "Struct_1408109c0_record layout");
@@ -23,7 +23,7 @@ extern "C" __int64 BSTScatterTable_Insert_109f0(void* a, int* b, __int64* c, cha
 
 extern "C" __int64 sub_1408109c0(Struct_1408109c0_self* self /* src: GUESS (medium) */, Struct_1408109c0_record* record /* src: GUESS (low) */) {
     Struct_1408109c0_record* recordCopy = record;  // src: GUESS (medium) copy of the pointer-sized argument, passed by address
-    int recordId = record->unk08;  // src: GUESS (low) 32-bit field at +8 of the record
+    int recordId = record->recordId;  // src: GUESS (low) 32-bit field at +8 of the record
     char scratch;  // src: GUESS (medium) unused out-slot passed to the callee
     return BSTScatterTable_Insert_109f0(&self->unk38, &recordId, (__int64*)&recordCopy, &scratch);
 }

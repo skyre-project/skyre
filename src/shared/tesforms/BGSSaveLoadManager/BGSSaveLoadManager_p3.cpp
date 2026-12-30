@@ -172,7 +172,7 @@ struct Struct_140627de0_cb {
     int unk08;  // 08
     unsigned char _pad_C[0x4];
     char* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    unsigned int callbackTag;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140627de0_cb) == 0x20, "Struct_140627de0_cb layout");
@@ -242,7 +242,7 @@ namespace {
 struct Struct_140625b90_oldRef {
     void* unk00;  // 00
     unsigned char _pad_8[0xBA8];
-    void* unkBB0;  // BB0
+    void* fileName;  // BB0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140625b90_oldRef) == 0xBB8, "Struct_140625b90_oldRef layout");
 }
@@ -250,7 +250,7 @@ static_assert(sizeof(Struct_140625b90_oldRef) == 0xBB8, "Struct_140625b90_oldRef
 namespace {
 // Struct_140625b90_reqData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140625b90_reqData {
-    void* unk00;  // 00
+    void* name;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140625b90_reqData) == 0x8, "Struct_140625b90_reqData layout");
 }
@@ -396,17 +396,17 @@ struct Struct_140624ff0_v15 {
     unsigned char unk180[0x110];        // 180
     unsigned char unk290[0x90];         // 290
     unsigned char unk320[0x648];        // 320
-    unsigned int unk968;                // 968
-    unsigned int unk96C;                // 96C
-    unsigned int unk970;                // 970
+    unsigned int saveDataIconEncodedImageSize;                // 968  src: GUESS (medium)
+    unsigned int saveDataIconEncodedImageWidth;                // 96C  src: GUESS (medium)
+    unsigned int saveDataIconEncodedImageHeight;                // 970  src: GUESS (medium)
     unsigned char _pad_974[0x4];
-    unsigned long long unk978;  // 978
+    unsigned long long saveDataIconEncodedImageBuffer;  // 978  src: GUESS (medium)
     unsigned char _pad_980[0x110];
-    unsigned int unkA90;                // A90
-    unsigned int unkA94;                // A94
-    unsigned int unkA98;                // A98
+    unsigned int saveDataBackgroundImageSize;                // A90  src: GUESS (medium)
+    unsigned int saveDataBackgroundImageWidth;                // A94  src: GUESS (medium)
+    unsigned int saveDataBackgroundImageHeight;                // A98  src: GUESS (medium)
     unsigned char _pad_A9C[0x4];
-    unsigned long long unkAA0;  // AA0
+    unsigned long long saveDataBackgroundImageBuffer;  // AA0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140624ff0_v15) == 0xAA8, "Struct_140624ff0_v15 layout");
 }
@@ -795,7 +795,7 @@ namespace {
 struct Struct_140629600_cacheNode {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140629600_cacheNode* unk10;  // 10
+    Struct_140629600_cacheNode* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140629600_cacheNode) == 0x18, "Struct_140629600_cacheNode layout");
 }
@@ -817,7 +817,7 @@ struct Struct_140629e70_entry {
     unsigned int unk24;                 // 24
     void* unk28;                        // 28
     unsigned char _pad_30[0x8];
-    void* unk38;                        // 38
+    void* buffer;                        // 38  src: GUESS (low)
     unsigned long long unk40;           // 40
 };
 static_assert(sizeof(Struct_140629e70_entry) == 0x48, "Struct_140629e70_entry layout");
@@ -1528,14 +1528,14 @@ void BGSSaveLoadManager::CopySaveGames() {
                             BSString_Format_c9390(infoBuf.buf, str_SSDSSS, playerNameText, sLevelAbbrev, hdr.v53, locationText, playTimeDefault, playTimeText);
                             BSStringT_char_1024_FixedLengthMemoryManagementPolicy_Set(&saveRecord->unk320, infoBuf.data ? infoBuf.data : str_Empty_19, 0);
 
-                            saveRecord->unk968 = this->saveDataIconEncodedImageSize;
-                            saveRecord->unk96C = this->saveDataIconEncodedImageWidth;
-                            saveRecord->unk970 = this->saveDataIconEncodedImageHeight;
-                            saveRecord->unk978 = this->saveDataIconEncodedImageBuffer;
-                            saveRecord->unkA90 = this->saveDataBackgroundImageSize;
-                            saveRecord->unkA94 = this->saveDataBackgroundImageWidth;
-                            saveRecord->unkA98 = this->saveDataBackgroundImageHeight;
-                            saveRecord->unkAA0 = this->saveDataBackgroundImageBuffer;
+                            saveRecord->saveDataIconEncodedImageSize = this->saveDataIconEncodedImageSize;
+                            saveRecord->saveDataIconEncodedImageWidth = this->saveDataIconEncodedImageWidth;
+                            saveRecord->saveDataIconEncodedImageHeight = this->saveDataIconEncodedImageHeight;
+                            saveRecord->saveDataIconEncodedImageBuffer = this->saveDataIconEncodedImageBuffer;
+                            saveRecord->saveDataBackgroundImageSize = this->saveDataBackgroundImageSize;
+                            saveRecord->saveDataBackgroundImageWidth = this->saveDataBackgroundImageWidth;
+                            saveRecord->saveDataBackgroundImageHeight = this->saveDataBackgroundImageHeight;
+                            saveRecord->saveDataBackgroundImageBuffer = this->saveDataBackgroundImageBuffer;
 
                             char requestBuffer[24];
                             BSSaveDataRequest_Ctor(requestBuffer, (char*)1, (char*)1, nullptr);
@@ -1762,8 +1762,8 @@ long long BGSSaveLoadManager::ProcessPendingRequests() {
                     this->sysUtilLoadDataComplete = 0;
                     const char* fileName = str_Empty_19;  // src: GUESS (medium)
                     Struct_140625b90_oldRef* saveCtx = (Struct_140625b90_oldRef*)*(char**)&this->saveLoadFile;  // src: GUESS (low)
-                    if (saveCtx->unkBB0)
-                        fileName = (const char*)saveCtx->unkBB0;
+                    if (saveCtx->fileName)
+                        fileName = (const char*)saveCtx->fileName;
                     unsigned short slot = 2;  // src: GUESS (low)
                     ((int (*)(char* self, void* a2))BSTEventSource_BGSSaveLoadManagerEvent_Notify)((char*)&this->sinks, &slot);
                     BSWin32SaveDataSystemUtility* utility = BSWin32SaveDataSystemUtility::GetSingleton();  // src: GUESS (high)
@@ -2097,7 +2097,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
             char* p = (char*)*saveHandle;
             *saveHandle = nullptr;
             cb->unk10 = p;
-            cb->unk18 = callbackTag;
+            cb->callbackTag = callbackTag;
         } else {
             cb = nullptr;
         }
@@ -2181,7 +2181,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
                         cb->unk10 = p;
-                        cb->unk18 = callbackTag;
+                        cb->callbackTag = callbackTag;
                         _InterlockedIncrement((volatile long*)&cb->unk08);
                     } else {
                         cb = nullptr;
@@ -2206,7 +2206,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
                         cb->unk10 = p;
-                        cb->unk18 = callbackTag;
+                        cb->callbackTag = callbackTag;
                         ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
@@ -2234,7 +2234,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
                         cb->unk10 = p;
-                        cb->unk18 = callbackTag;
+                        cb->callbackTag = callbackTag;
                         ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
@@ -2262,7 +2262,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
                         cb->unk10 = p;
-                        cb->unk18 = callbackTag;
+                        cb->callbackTag = callbackTag;
                         ConstructMissingContentLists((char*)((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a1, ((Struct_140627de0_cb_2*)cb)->unk20);
                         BSTArray_BSTTuple_BSFixedString_BSFixedString_Assign(&lists.a2, ((Struct_140627de0_cb_2*)cb)->unk38);
@@ -2298,7 +2298,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                         char* p = (char*)*saveHandle;
                         *saveHandle = nullptr;
                         cb->unk10 = p;
-                        cb->unk18 = callbackTag;
+                        cb->callbackTag = callbackTag;
                         _InterlockedIncrement((volatile long*)&cb->unk08);
                     } else {
                         cb = nullptr;
@@ -2356,7 +2356,7 @@ char BGSSaveLoadManager::LoadGame(void** saveHandle /* src: GUESS (low) */, unsi
                     char* p = (char*)*saveHandle;
                     *saveHandle = nullptr;
                     cb->unk10 = p;
-                    cb->unk18 = callbackTag;
+                    cb->callbackTag = callbackTag;
                     _InterlockedIncrement((volatile long*)&cb->unk08);
                 } else {
                     cb = nullptr;
@@ -2421,8 +2421,8 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
 
     entry = (Struct_140625b90_reqData*)BSSaveDataSystemUtility_Entry_GetLocationNameAddress((char*)key);
     name = str_Empty_19;
-    if (entry->unk00)
-        name = (char*)entry->unk00;
+    if (entry->name)
+        name = (char*)entry->name;
     BSFixedString_ctor_b0f90(&fileName, name);
     form = TESForm_GetFormByEditorID(fileName);
     fullName = 0;
@@ -2438,9 +2438,9 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
         BSCRC32_CRC_8Bytes(&scratchHash, (unsigned long long)fileName);  // src: GUESS (low)
         hashTable = (char*)this->locationNameMapEntries;
         if (hashTable && (idx = scratchHash & (unsigned)((int)this->locationNameMapCapacity - 1),
-                          cacheNode = &((Struct_140629600_cacheNode*)hashTable)[idx], cacheNode->unk10)) {
+                          cacheNode = &((Struct_140629600_cacheNode*)hashTable)[idx], cacheNode->next)) {
             while (cacheNode->unk00 != (unsigned long long)fileName) {
-                cacheNode = cacheNode->unk10;
+                cacheNode = cacheNode->next;
                 if ((char*)cacheNode == (char*)this->locationNameMapSentinel)
                     goto LABEL_10;
             }
@@ -2451,9 +2451,9 @@ long long BGSSaveLoadManager::ResolveFileEntryName(BSSaveDataSystemUtility__Entr
             if (hashTable2) {
                 idx = scratchHash & (unsigned)((int)this->locationNameMapCapacity - 1);
                 cacheNode2 = &((Struct_140629600_cacheNode*)hashTable2)[idx];
-                if (cacheNode2->unk10) {
+                if (cacheNode2->next) {
                     while (cacheNode2->unk00 != (unsigned long long)fileName) {
-                        cacheNode2 = cacheNode2->unk10;
+                        cacheNode2 = cacheNode2->next;
                         if ((char*)cacheNode2 == (char*)this->locationNameMapSentinel)
                             goto LABEL_23;
                     }
@@ -2521,7 +2521,7 @@ BGSSaveLoadManagerEntry* BGSSaveLoadManager::FindOrAllocateEntry(char* key /* sr
             } else {
                 buffer = 0;
             }
-            entry->unk38 = buffer;
+            entry->buffer = buffer;
             if (count) {
                 if (buffer) {
                     unsigned remaining = entry->unk1C;  // src: GUESS (low)

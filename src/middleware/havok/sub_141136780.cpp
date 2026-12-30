@@ -37,7 +37,7 @@ namespace {
 // Struct_141136780_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141136780_node {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* firstPtr;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -148,7 +148,7 @@ extern "C" void sub_141136780(Struct_141136780_a1* tree /* src: GUESS (low) */) 
             void* firstPtr = *(void**)arr1.data;
             Struct_141136780_node* node = (Struct_141136780_node*)tree->unk10;
             node->unk18 |= 0x80000000;
-            node->unk10 = firstPtr;
+            node->firstPtr = firstPtr;
             tree->unk10->unk1C = 0x7FFFFFFF;
         } else {
             hkAabbTree_hkAabbTreeData_hkAabbTreeAabb16_u32_buildBranch((char*)tree, arr2.data, arr1.data, finalCount, tree->unk10, &arr4, 1);

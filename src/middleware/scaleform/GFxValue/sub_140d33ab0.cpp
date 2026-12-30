@@ -26,9 +26,9 @@ namespace {
 struct Struct_140d33ab0_v4 {
     int unk00;                          // 00
     int unk04;                          // 04
-    long long unk08;                    // 08
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long xScale;                    // 08  src: GUESS (medium)
+    long long yScale;                    // 10  src: GUESS (medium)
+    long long rotation;                    // 18  src: GUESS (medium)
     int unk20;                          // 20
     int unk24;                          // 24
     int unk28;                          // 28
@@ -36,9 +36,9 @@ struct Struct_140d33ab0_v4 {
     int unk30;                          // 30
     int unk34;                          // 34
     long long unk38;                    // 38
-    long long unk40;                    // 40
-    long long unk48;                    // 48
-    long long unk50;                    // 50
+    long long zScale;                    // 40  src: GUESS (medium)
+    long long xRotation;                    // 48  src: GUESS (medium)
+    long long yRotation;                    // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140d33ab0_v4) == 0x58, "Struct_140d33ab0_v4 layout");
 }
@@ -69,9 +69,9 @@ extern "C" void* sub_140d33ab0(Struct_140d33ab0_a1* self, GFxASCharacter__GeomDa
     if (unkD8) {
         object->X = unkD8->unk00;
         object->Y = unkD8->unk04;
-        object->XScale = unkD8->unk08;
-        object->YScale = unkD8->unk10;
-        object->Rotation = unkD8->unk18;
+        object->XScale = unkD8->xScale;
+        object->YScale = unkD8->yScale;
+        object->Rotation = unkD8->rotation;
         object->OrigMatrix_M_ = unkD8->unk20;
         object->unk24 = unkD8->unk24;
         object->unk28 = unkD8->unk28;
@@ -79,9 +79,9 @@ extern "C" void* sub_140d33ab0(Struct_140d33ab0_a1* self, GFxASCharacter__GeomDa
         object->unk30 = unkD8->unk30;
         object->unk34 = unkD8->unk34;
         object->Z = unkD8->unk38;
-        object->ZScale = unkD8->unk40;
-        object->XRotation = unkD8->unk48;
-        object->YRotation = unkD8->unk50;
+        object->ZScale = unkD8->zScale;
+        object->XRotation = unkD8->xRotation;
+        object->YRotation = unkD8->yRotation;
         return object;
     }
     object->X = sub_140d03900((char*)&self->unk58);

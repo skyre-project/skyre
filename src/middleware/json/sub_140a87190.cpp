@@ -5,7 +5,7 @@ namespace {
 struct Struct_140a87190_a2 {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140a87190_a2) == 0x20, "Struct_140a87190_a2 layout");
@@ -15,6 +15,6 @@ extern "C" bool sub_140a87190(void* object /* src: GUESS (low) */, Struct_140a87
     const char* p = (key->unk18 >= 0x10)
                         ? (const char*)key->unk00
                         : (const char*)key;
-    unsigned long long len = key->unk10;
+    unsigned long long len = key->length;
     return Json_Value_find(object, p, p + len) != 0;
 }

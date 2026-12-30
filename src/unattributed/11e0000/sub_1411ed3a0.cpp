@@ -13,7 +13,7 @@ struct Struct_1411ed3a0_self {
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0xC];
-    void* unk28;  // 28
+    void* slots;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -71,7 +71,7 @@ extern "C" void sub_1411ed3a0(Struct_1411ed3a0_self* self /* src: GUESS (medium)
     }
     // second loop: free each raw pointer in the second array
     for (uint32_t j = 0; j < self->unk38; ++j) {  // src: GUESS (medium)
-        u64* rawSlots = (u64*)self->unk28;  // src: GUESS (low)
+        u64* rawSlots = (u64*)self->slots;  // src: GUESS (low)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         ScrapHeap* heap = MemoryManager_GetThreadScrapHeap_dd7e0(&MemoryManager_Instance_cbuffer, nullptr);  // src: GUESS (medium)

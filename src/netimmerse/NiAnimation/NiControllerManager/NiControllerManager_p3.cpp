@@ -110,7 +110,7 @@ namespace {
 // Struct_140f51570_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f51570_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140f51570_rtti* unk08;  // 08
+    Struct_140f51570_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f51570_rtti) == 0x10, "Struct_140f51570_rtti layout");
 }
@@ -173,7 +173,7 @@ namespace {
 struct Struct_140f50310_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f50310_node) == 0x18, "Struct_140f50310_node layout");
 }
@@ -198,8 +198,8 @@ namespace {
 // Struct_140f51900_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f51900_bucket {
     unsigned long long unk00;           // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long seqPtr;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f51900_bucket) == 0x18, "Struct_140f51900_bucket layout");
 }
@@ -220,7 +220,7 @@ namespace {
 struct Struct_140f51ce0_node {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f51ce0_node) == 0x18, "Struct_140f51ce0_node layout");
 }
@@ -402,7 +402,7 @@ namespace {
 struct Struct_140f511b0_bucketA {
     void* unk00;                        // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f511b0_bucketA) == 0x18, "Struct_140f511b0_bucketA layout");
 }
@@ -417,7 +417,7 @@ namespace {
 // Struct_140f516f0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f516f0_chain {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f516f0_chain) == 0x10, "Struct_140f516f0_chain layout");
 }
@@ -435,7 +435,7 @@ namespace {
 // Struct_140f52020_seq1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f52020_seq1 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float weight;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f52020_seq1) == 0x34, "Struct_140f52020_seq1 layout");
 }
@@ -443,7 +443,7 @@ namespace {
 // Struct_140f52020_seq2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f52020_seq2 {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float inv;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f52020_seq2) == 0x34, "Struct_140f52020_seq2 layout");
 }
@@ -541,11 +541,11 @@ namespace {
 // Struct_140f517e0_targetRec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140f517e0_targetRec {
     unsigned char _pad_0[0x48];
-    float unk48;                        // 48
+    float startValue;                        // 48  src: GUESS (low)
     unsigned int unk4C;                 // 4C
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x10];
-    float unk64;  // 64
+    float weightValue;  // 64  src: GUESS (low)
     unsigned char _pad_68[0x8];
     char unk70;  // 70
     unsigned char _pad_71[0x3];
@@ -556,20 +556,20 @@ namespace {
 // Struct_140f517e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f517e0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f517e0_rtti) == 0x10, "Struct_140f517e0_rtti layout");
 }
 namespace {
 // Struct_140f517e0_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f517e0_record {
-    float unk00;                        // 00
+    float startValue;                        // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
     unsigned int unk08;                 // 08
     unsigned char unk0C[0x4];           // 0C  src: SHAPE (embedded object: address only)
     float unk10;                        // 10
     unsigned char _pad_14[0x8];
-    float unk1C;  // 1C
+    float weightValue;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f517e0_record) == 0x20, "Struct_140f517e0_record layout");
 }
@@ -743,9 +743,9 @@ long long NiControllerManager::RemoveSequence(void* const* keySrc /* src: GUESS 
         char* entries = (char*)this->stringMap.entries;  // src: GUESS (medium) bucket array base
         if (entries) {
             Struct_140f50310_node* node = (Struct_140f50310_node*)(entries + 0x18ULL * (hash & (unsigned)(this->stringMap.capacity - 1)));  // src: GUESS (medium) current bucket node
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != key) {
-                    node = (Struct_140f50310_node*)node->unk10;
+                    node = (Struct_140f50310_node*)node->next;
                     if ((char*)node == (char*)this->stringMap.sentinel)
                         goto LABEL_7;
                 }
@@ -851,10 +851,10 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
     if (!bucketA)
         goto L5;
     nodeA = (Struct_140f50310_node*)(bucketA + 0x18ULL * ((unsigned)hashA & (unsigned)((int)this->stringMap.capacity - 1)));
-    if (!nodeA->unk10)
+    if (!nodeA->next)
         goto L5;
     while (nodeA->unk00 != keyA) {
-        nodeA = (Struct_140f50310_node*)nodeA->unk10;
+        nodeA = (Struct_140f50310_node*)nodeA->next;
         if ((char*)nodeA == (char*)this->stringMap.sentinel)
             goto L5;
     }
@@ -865,9 +865,9 @@ char NiControllerManager::StopBlendFromSequence(void* const* nameA /* src: GUESS
     bucketB = (char*)this->stringMap.entries;
     if (bucketB) {
         nodeB = (Struct_140f50310_node*)(bucketB + 0x18ULL * ((unsigned)hashB & (unsigned)((int)this->stringMap.capacity - 1)));
-        if (nodeB->unk10) {
+        if (nodeB->next) {
             while (nodeB->unk00 != keyB) {
-                nodeB = (Struct_140f50310_node*)nodeB->unk10;
+                nodeB = (Struct_140f50310_node*)nodeB->next;
                 if ((char*)nodeB == (char*)this->stringMap.sentinel)
                     goto L5;
             }
@@ -912,10 +912,10 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
     if (!firstEntries)
         goto NotFound;  // src: GUESS (low)
     node = (Struct_140f50310_node*)(firstEntries + 0x18ULL * ((unsigned)firstHash & (unsigned)((int)this->stringMap.capacity - 1)));
-    if (!node->unk10)
+    if (!node->next)
         goto NotFound;  // src: GUESS (low)
     while (node->unk00 != firstKey) {
-        node = (Struct_140f50310_node*)node->unk10;
+        node = (Struct_140f50310_node*)node->next;
         if ((char*)node == (char*)this->stringMap.sentinel)
             goto NotFound;  // src: GUESS (low)
     }
@@ -926,9 +926,9 @@ char NiControllerManager::StopMorph(void* const* firstName /* src: GUESS (medium
     secondEntries = (char*)this->stringMap.entries;
     if (secondEntries) {
         secondNode = (Struct_140f50310_node*)(secondEntries + 0x18ULL * ((unsigned)secondHash & (unsigned)((int)this->stringMap.capacity - 1)));
-        if (secondNode->unk10) {
+        if (secondNode->next) {
             while (secondNode->unk00 != secondKey) {
-                secondNode = (Struct_140f50310_node*)secondNode->unk10;
+                secondNode = (Struct_140f50310_node*)secondNode->next;
                 if ((char*)secondNode == (char*)this->stringMap.sentinel)
                     goto NotFound;  // src: GUESS (low)
             }
@@ -978,7 +978,7 @@ void NiControllerManager::ClearCumulativeAnimations() {
                         bool matched;  // src: GUESS (medium)
                         if (rtti) {
                             while (rtti != (void*)NiBlendAccumTransformInterpolator_ms_RTTI) {
-                                rtti = rtti->unk08;
+                                rtti = rtti->next;
                                 if (!rtti)
                                     goto LABEL_13;
                             }
@@ -1035,13 +1035,13 @@ char NiControllerManager::ActivateSequenceByName(void* const* keySrc /* src: GUE
         found = 0;
         if (entries) {
             bucket = (Struct_140f51900_bucket*)(entries + 0x18LL * (hash & (unsigned)((int)this->stringMap.capacity - 1)));
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while (bucket->unk00 != handle) {
-                    bucket = (Struct_140f51900_bucket*)bucket->unk10;
+                    bucket = (Struct_140f51900_bucket*)bucket->next;
                     if ((long long*)bucket == (long long*)this->stringMap.sentinel)
                         goto LABEL_7;
                 }
-                seqPtr = (NiControllerSequence*)bucket->unk08;
+                seqPtr = (NiControllerSequence*)bucket->seqPtr;
                 found = 1;
             }
         }
@@ -1080,9 +1080,9 @@ char NiControllerManager::ActivateSequence(void** key /* src: GUESS (medium) */,
     if (entryArray) {
         unsigned long long bucketIdx = hash32 & (unsigned)((int)this->stringMap.capacity - 1);
         Struct_140f50310_node* node = (Struct_140f50310_node*)(entryArray + bucketIdx * 0x18);  // src: GUESS (low)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != key64) {
-                node = (Struct_140f50310_node*)node->unk10;
+                node = (Struct_140f50310_node*)node->next;
                 if ((char*)node == (char*)this->stringMap.sentinel)
                     goto LABEL_7;
             }
@@ -1133,12 +1133,12 @@ char NiControllerManager::HasSequence(void* const* nameKey /* src: GUESS (medium
         // bucket index = hash & (capacity - 1), buckets are 24 bytes
         unsigned long long bucketIdx = (unsigned long long)(this->stringMap.capacity - 1) & (unsigned long long)bucketHash;  // src: GUESS (high)
         Struct_140f51ce0_node* node = (Struct_140f51ce0_node*)(entryTable + bucketIdx * 24);  // src: GUESS (medium)
-        if (node->unk10) {
+        if (node->next) {
             // walk the collision chain until the key matches or we reach the sentinel
             do {
                 if (node->unk00 == hashedKey)
                     break;
-                node = (Struct_140f51ce0_node*)node->unk10;
+                node = (Struct_140f51ce0_node*)node->next;
             } while ((unsigned long long)node != (unsigned long long)this->stringMap.sentinel);
         }
     }
@@ -1398,10 +1398,10 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
     if (!entriesA)
         goto L5;
     bucketA = &((Struct_140f511b0_bucketA*)entriesA)[hashA & (this->stringMap.capacity - 1)];
-    if (!bucketA->unk10)
+    if (!bucketA->next)
         goto L5;
     while (bucketA->unk00 != nameHandleA) {
-        bucketA = (Struct_140f511b0_bucketA*)bucketA->unk10;
+        bucketA = (Struct_140f511b0_bucketA*)bucketA->next;
         if ((char*)bucketA == (char*)this->stringMap.sentinel)
             goto L5;
     }
@@ -1410,9 +1410,9 @@ char NiControllerManager::Morph(void* const* nameA /* src: GUESS (low) */, void*
     state = 3;
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(&hashB, (unsigned long long)nameHandleB);  // src: GUESS (low)
     entriesB = (Struct_140f507a0*)*(unsigned long long*)&this->stringMap.entries;
-    if (entriesB && (bucketB = &((Struct_140f511b0_bucketA*)entriesB)[hashB & (this->stringMap.capacity - 1)], *(unsigned long long*)&bucketB->unk10)) {
+    if (entriesB && (bucketB = &((Struct_140f511b0_bucketA*)entriesB)[hashB & (this->stringMap.capacity - 1)], *(unsigned long long*)&bucketB->next)) {
         while (bucketB->unk00 != nameHandleB) {
-            bucketB = (Struct_140f511b0_bucketA*)bucketB->unk10;
+            bucketB = (Struct_140f511b0_bucketA*)bucketB->next;
             if ((char*)bucketB == (char*)this->stringMap.sentinel)
                 goto L5;
         }
@@ -1475,7 +1475,7 @@ char NiControllerManager::GetAccumulatedTransform(void* data__p) {
     // walk the chain looking for the DAT_14331ec68 sentinel
     if (chain) {
         while ((char*)chain != (char*)NiBlendAccumTransformInterpolator_ms_RTTI) {
-            chain = (Struct_140f516f0_chain*)chain->unk08;
+            chain = (Struct_140f516f0_chain*)chain->next;
             if (!chain)
                 goto LABEL_13;
         }
@@ -1550,14 +1550,14 @@ char NiControllerManager::SetSumWeight(void* const* key1 /* src: GUESS (medium) 
     if (!found)
         return 0;
 
-    seq1->unk30 = weight;
+    seq1->weight = weight;
     if (weight < 0.0f)
-        *(uint32_t*)&seq1->unk30 = 0;
+        *(uint32_t*)&seq1->weight = 0;
 
     float inv = flt_141B5BE28 - weight;  // src: GUESS (medium) (complementary weight, 1.0 - weight)
-    seq2->unk30 = inv;
+    seq2->inv = inv;
     if (inv < 0.0f)
-        *(uint32_t*)&seq2->unk30 = 0;
+        *(uint32_t*)&seq2->inv = 0;
 
     return 1;
 }
@@ -1743,24 +1743,24 @@ void NiControllerManager::UpdateCumulativeInterpolator(void* record__p) {
                                     ok = true;
                                     break;
                                 }
-                                rtti = (Struct_140f517e0_rtti*)rtti->unk08;
+                                rtti = (Struct_140f517e0_rtti*)rtti->next;
                                 if (!rtti) break;
                             }
                         }
                         if (ok) targetRec = (Struct_140f517e0_targetRec*)interp;
                         if (targetRec) {
                             // DAT_1417f4248 is the "unset" sentinel; sentinel fields in the record are not copied.
-                            float startValue = record->unk00;  // src: GUESS (low)
+                            float startValue = record->startValue;  // src: GUESS (low)
                             if (startValue != kFloat_NegMax) {
-                                targetRec->unk48 = startValue;
+                                targetRec->startValue = startValue;
                                 targetRec->unk4C = record->unk04;
                                 targetRec->unk50 = record->unk08;
                             }
                             if (record->unk10 != kFloat_NegMax)
                                 _mm_storeu_ps(&((Struct_140f517e0_targetRec_2*)targetRec)->unk54, _mm_loadu_ps((float*)&record->unk0C));
-                            float weightValue = record->unk1C;  // src: GUESS (low)
+                            float weightValue = record->weightValue;  // src: GUESS (low)
                             if (weightValue != kFloat_NegMax)
-                                targetRec->unk64 = weightValue;
+                                targetRec->weightValue = weightValue;
                             targetRec->unk70 = 1;
                         }
                     }

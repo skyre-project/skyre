@@ -26,8 +26,8 @@ extern "C" void* BSFixedString_ctor_b0f90(void*, const char*);
 namespace {
 // Struct_1406e2d40_keyIndex: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e2d40_keyIndex {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* keys;                        // 00  src: GUESS (low)
+    void* values;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e2d40_keyIndex) == 0x10, "Struct_1406e2d40_keyIndex layout");
 }
@@ -44,8 +44,8 @@ struct LockGuard {
 namespace {
 // Struct_1406e2de0_keyTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406e2de0_keyTable {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* keyCursor;                        // 00  src: GUESS (low)
+    void* valueBase;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406e2de0_keyTable) == 0x10, "Struct_1406e2de0_keyTable layout");
 }
@@ -144,7 +144,7 @@ float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
     float result = 0.0f;
     {
         LockGuard guard;  // src: GUESS (low)
-        unsigned char* keys = (unsigned char*)keyIndex->unk00;  // src: GUESS (medium)
+        unsigned char* keys = (unsigned char*)keyIndex->keys;  // src: GUESS (medium)
         unsigned char* cursor = keys;     // src: GUESS (medium)
         unsigned char cur = *cursor;      // src: GUESS (medium)
         bool found = cur == target;       // src: GUESS (medium)
@@ -157,7 +157,7 @@ float ActorValueStorage::GetBaseActorValue(char key /* src: GUESS (medium) */) {
             found = cur == target;
         }
         if (found) {
-            char* values = (char*)keyIndex->unk08;  // src: GUESS (medium)
+            char* values = (char*)keyIndex->values;  // src: GUESS (medium)
             if (values != nullptr)
                 result = *(float*)(values + 4 * (cursor - keys));
             else
@@ -178,7 +178,7 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
     UnlockGuard g;
     unsigned char searchKey = index + 1;  // src: GUESS (medium)
     BSReadWriteLock_LockForRead(AVLock);
-    unsigned char* keyCursor = (unsigned char*)keyTable->unk00;  // src: GUESS (medium)
+    unsigned char* keyCursor = (unsigned char*)keyTable->keyCursor;  // src: GUESS (medium)
     unsigned char curKey = *keyCursor;  // src: GUESS (medium)
     if (curKey < searchKey) {
         do {
@@ -187,12 +187,12 @@ bool ActorValueStorage::GetBaseValueAt(char index /* src: GUESS (medium) */, flo
             curKey = *++keyCursor;
         } while (*keyCursor < searchKey);
     }
-    char* valueBase = (char*)keyTable->unk08;  // src: GUESS (medium)
+    char* valueBase = (char*)keyTable->valueBase;  // src: GUESS (medium)
     bool found;  // src: GUESS (medium)
     float value;  // src: GUESS (medium)
     if (valueBase && curKey == searchKey) {
         found = true;
-        value = ((float*)valueBase)[(keyCursor - (unsigned char*)keyTable->unk00)];
+        value = ((float*)valueBase)[(keyCursor - (unsigned char*)keyTable->keyCursor)];
     } else {
         found = false;
         value = 0.0f;

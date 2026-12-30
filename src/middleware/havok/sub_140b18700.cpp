@@ -40,7 +40,7 @@ namespace {
 struct Struct_140b18700_arr {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b18700_arr) == 0x20, "Struct_140b18700_arr layout");
@@ -86,8 +86,8 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* 
                 arr = (Struct_140b18700_arr*)hkbRagdollDriver_getRagdoll(list);
             else
                 arr = 0;
-            if (arr->unk18 > 0) {
-                cnt = arr->unk18;
+            if (arr->count > 0) {
+                cnt = arr->count;
                 long long off = 0;
                 do {
                     Struct_140b18700_v* v = (Struct_140b18700_v*)*(char**)(off + (char*)arr->unk10);
@@ -99,7 +99,7 @@ extern "C" unsigned long long sub_140b18700(hkbSenseHandleModifier* modifier /* 
                     }
                     ++i;
                     off += 8;
-                } while (i < arr->unk18);
+                } while (i < arr->count);
             }
         } else {
             hkVector4_setTransformedInversePos(localPos, (const __m128*)&rbx->motion.motionState.transform.rotation.col0.x, target);

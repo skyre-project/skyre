@@ -28,7 +28,7 @@ namespace {
 // Struct_140fa43c0_chainRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fa43c0_chainRoot {
     unsigned char _pad_0[0x8];
-    Struct_140fa43c0_chainRoot* unk08;  // 08
+    Struct_140fa43c0_chainRoot* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fa43c0_chainRoot) == 0x10, "Struct_140fa43c0_chainRoot layout");
 }
@@ -48,7 +48,7 @@ static_assert(sizeof(Struct_140fa43c0_owner) == 0x170, "Struct_140fa43c0_owner l
 namespace {
 // Struct_140fa43c0_candidate: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fa43c0_candidate {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     Struct_140fa43c0_candidate* unk10;  // 10
 };
@@ -156,7 +156,7 @@ bool NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType(NiObjectNET* owner
     Struct_140fa43c0_candidate* candidate;  // src: GUESS (low)
     for (;;) {
         candidate = cursor->unk10;
-        cursor = (Struct_140fa43c0_candidate*)cursor->unk00;
+        cursor = (Struct_140fa43c0_candidate*)cursor->next;
         if (candidate) {
             if ((char*)candidate->unk10 == (char*)(*(void**)&this->modifierName))
                 break;
@@ -164,10 +164,10 @@ bool NiPSysAirFieldAirFrictionCtlr::InterpTargetIsCorrectType(NiObjectNET* owner
         if (!cursor)
             return 0;
     }
-    Struct_140fa43c0_chainRoot* chainRoot = (Struct_140fa43c0_chainRoot*)(*(void* (**)(void*))((Struct_140fa43c0_unk00*)candidate->unk00)->unk10)(candidate);  // vcall slot 2 (src: GUESS (low))
+    Struct_140fa43c0_chainRoot* chainRoot = (Struct_140fa43c0_chainRoot*)(*(void* (**)(void*))((Struct_140fa43c0_unk00*)candidate->next)->unk10)(candidate);  // vcall slot 2 (src: GUESS (low))
     if (chainRoot) {
         while ((char*)chainRoot != NiPSysAirFieldModifier_ms_RTTI) {
-            chainRoot = chainRoot->unk08;
+            chainRoot = chainRoot->next;
             if (!chainRoot)
                 return 0;
         }

@@ -11,7 +11,7 @@ namespace {
 // Struct_1410dee50_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410dee50_request {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short index;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410dee50_request) == 0x10, "Struct_1410dee50_request layout");
@@ -32,7 +32,7 @@ extern "C" __int64 sub_1410dee50(Struct_1410dee50_request* request /* src: GUESS
     unsigned short storedIndex;  // src: GUESS (medium)
     unsigned int index;  // src: GUESS (medium)
     try {
-        storedIndex = request->unk08;
+        storedIndex = request->index;
         hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
         char* target = (char*)tls->heap;  // src: GUESS (low)
         index = (storedIndex != 0xFFFF) ? (unsigned int)storedIndex : fallbackIndex;

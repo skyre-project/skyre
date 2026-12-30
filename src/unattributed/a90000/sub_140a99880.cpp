@@ -5,7 +5,7 @@ namespace {
 // Struct_140a99880_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a99880_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* buffer;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a99880_self) == 0x30, "Struct_140a99880_self layout");
 }
@@ -20,7 +20,7 @@ struct Struct_140a99880_buf {
     unsigned char _pad_1700[0x10];
     unsigned short unk1710;  // 1710
     unsigned char _pad_1712[0x2];
-    int unk1714;  // 1714
+    int bitPos;  // 1714  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a99880_buf) == 0x1718, "Struct_140a99880_buf layout");
 }
@@ -30,18 +30,18 @@ extern "C" int sub_140a99880(Struct_140a99880_self* self /* src: GUESS (medium) 
     Struct_140a99880_buf* buf;  // src: GUESS (medium)
     if (!self)
         return -2;
-    buf = (Struct_140a99880_buf*)self->unk28;
+    buf = (Struct_140a99880_buf*)self->buffer;
     if (!buf)
         return -2;
     if (buf->unk16F8 < (unsigned long long)(buf->unk20 + 2))
         return -5;
     do {
-        int bitPos = buf->unk1714;  // src: GUESS (medium)
+        int bitPos = buf->bitPos;  // src: GUESS (medium)
         int chunkBits = bitCount;  // src: GUESS (medium)
         if (16 - bitPos <= bitCount)
             chunkBits = 16 - bitPos;
         buf->unk1710 |= (unsigned short)(((unsigned short)value & (unsigned short)((1 << chunkBits) - 1)) << bitPos);
-        buf->unk1714 = chunkBits + bitPos;
+        buf->bitPos = chunkBits + bitPos;
         bi_flush_Thunk(buf);
         value >>= chunkBits;
         bitCount -= chunkBits;

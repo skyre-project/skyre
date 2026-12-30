@@ -61,8 +61,8 @@ struct Opaque_140f7ddb0_value;
 namespace {
 // Struct_140ee8ce0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee8ce0_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (medium)
+    void* entryValue;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8ce0_node) == 0x10, "Struct_140ee8ce0_node layout");
 }
@@ -123,8 +123,8 @@ void NiTStringTemplateMap::Destruct_140ee8ce0() {
         for (unsigned long long bucketIdx = 0; (unsigned)bucketIdx < this->hashSize; bucketIdx = (unsigned)(bucketIdx + 1)) {  // src: GUESS (medium)
             Struct_140ee8ce0_node* node = (Struct_140ee8ce0_node*)((void***)this->ppkHashTable)[bucketIdx];  // src: GUESS (medium)
             while (node) {
-                Opaque_140ee8ce0_entryValue* entryValue = (Opaque_140ee8ce0_entryValue*)node->unk08;  // src: GUESS (medium)
-                node = (Struct_140ee8ce0_node*)node->unk00;
+                Opaque_140ee8ce0_entryValue* entryValue = (Opaque_140ee8ce0_entryValue*)node->entryValue;  // src: GUESS (medium)
+                node = (Struct_140ee8ce0_node*)node->next;
                 crt_NiFree(entryValue);
             }
         }
@@ -183,8 +183,8 @@ void NiTStringTemplateMap::Destruct_140f7ddb0() {
         for (unsigned bucketIndex = 0; bucketIndex < this->hashSize; bucketIndex++) {  // src: GUESS (high)
             Struct_140ee8ce0_node* node = (Struct_140ee8ce0_node*)*(char***)((char*)this->ppkHashTable + 8 * bucketIndex);  // src: GUESS (medium)
             while (node) {
-                Opaque_140f7ddb0_value* value = (Opaque_140f7ddb0_value*)node->unk08;  // src: GUESS (medium)
-                node = (Struct_140ee8ce0_node*)node->unk00;
+                Opaque_140f7ddb0_value* value = (Opaque_140f7ddb0_value*)node->entryValue;  // src: GUESS (medium)
+                node = (Struct_140ee8ce0_node*)node->next;
                 crt_NiFree(value);
             }
         }

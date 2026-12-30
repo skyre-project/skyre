@@ -14,7 +14,7 @@ namespace {
 // Struct_1404e59e0_chunk2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e59e0_chunk2 {
     unsigned char _pad_0[0xB000];
-    long long unkB000;  // B000
+    long long nextChunk;  // B000  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e59e0_chunk2) == 0xB008, "Struct_1404e59e0_chunk2 layout");
 }
@@ -74,7 +74,7 @@ extern "C" void sub_1404e59e0(long long* self /* src: GUESS (medium) */) {
     if (self[3]) {
         do {
             chunk2 = (Struct_1404e59e0_chunk2*)self[3];
-            nextChunk = chunk2->unkB000;
+            nextChunk = chunk2->nextChunk;
             Free_e3eb0(self, chunk2);
             self[3] = nextChunk;
         } while (nextChunk);

@@ -37,7 +37,7 @@ struct Struct_141232870_src {
     unsigned char unk10[0x10];          // 10
     unsigned int unk20;                 // 20
     unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int translationY;                 // 28  src: GUESS (medium)
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
@@ -82,7 +82,7 @@ long long MovementTweenerArbiter::SetInitialAgentXForms(Struct_141232870* record
     _mm_storeu_si128((__m128i*)&this->unk90[16], _mm_loadu_si128((const __m128i*)&src->unk10));  // src: GUESS (confidence: low) (read off the code: member none)
     this->unkB0 = src->unk20;
     this->unkB4 = src->unk24;
-    this->initialTranslationY = src->unk28;
+    this->initialTranslationY = src->translationY;
     this->unkBC = src->unk2C;
     unsigned int tail = src->unk30;  // src: GUESS (medium) trailing field of the record
     this->initialScale = tail;

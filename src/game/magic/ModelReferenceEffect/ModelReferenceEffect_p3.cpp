@@ -86,7 +86,7 @@ namespace {
 struct Struct_1405d78f0_obj3D {
     Struct_1405d78f0_unk00* unk00;  // 00
     unsigned char _pad_8[0x28];
-    void* unk30;  // 30
+    void* bound;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405d78f0_obj3D) == 0x38, "Struct_1405d78f0_obj3D layout");
 }
@@ -201,7 +201,7 @@ char ModelReferenceEffect::AttachHitEffectArt() {
     }
     NiNode* bound = (NiNode*)(char*)((NiObject*)obj3D)->AsNode();  // src: GUESS (low) bounds/extra data pointer; class: RECORDED (receiver seen in the original game)
     if (!bound)
-        bound = (NiNode*)obj3D->unk30;
+        bound = (NiNode*)obj3D->bound;
     BSAttachTechniques_AttachTechniqueInput_SetRoot((char*)&this->hitEffectArtData, (long long*)bound);
     if (actor) {
         TESObjectCELL* cellPtr = (TESObjectCELL*)(*(long long*)&actor->parentCell);  // src: GUESS (medium) actor's parent cell

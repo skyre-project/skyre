@@ -62,7 +62,7 @@ static_assert(sizeof(Struct_14088e5b0_candidateList) == 0x38, "Struct_14088e5b0_
 namespace {
 // Struct_14088e5b0_ctxChain: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14088e5b0_ctxChain {
-    Struct_14088e5b0_candidateList* unk00;  // 00
+    Struct_14088e5b0_candidateList* list;  // 00  src: GUESS (low)
     void* unk08;                            // 08
     Struct_14088e5b0_unk10* unk10;          // 10
 };
@@ -79,8 +79,8 @@ struct Struct_14088e5b0_ctx {
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* primaryRef;                        // D0  src: GUESS (low)
+    void* secondaryRef;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14088e5b0_ctx) == 0xE0, "Struct_14088e5b0_ctx layout");
 }
@@ -230,7 +230,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     unsigned int h1_val;  // src: GUESS (medium)
     Actor* primaryRef;  // src: GUESS (medium) [retyped primaryRef -> Actor: GUESS (confidence: medium), read off the code]
     if (ctx->unkC8 != 0) {
-        primaryRef = (Actor*)ctx->unkD0;
+        primaryRef = (Actor*)ctx->primaryRef;
         h1_val = 0;
     } else {
         h1_val = ctx->unk28;
@@ -257,7 +257,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
     unsigned int h2_val;  // src: GUESS (medium)
     char* secondaryRef;  // src: GUESS (medium)
     if (ctx2->unkC8 != 0) {
-        secondaryRef = (char*)ctx2->unkD8;
+        secondaryRef = (char*)ctx2->secondaryRef;
         h2_val = 0;
     } else {
         h2_val = ctx2->unk2C;
@@ -283,7 +283,7 @@ void CombatBehaviorFindAllyAttackLocation::Enter() {
 
     Struct_14088e5b0_ctxChain* ctxChain = (Struct_14088e5b0_ctxChain*)*(char***)(((Struct_14088e5b0_unk6A0*)tls_base->unk6A0)->unk158 + 0x20);  // src: GUESS (medium)
     Struct_14088e5b0_ctxChain* ctxChainSaved = ctxChain;  // src: GUESS (medium)
-    Struct_14088e5b0_candidateList* candidateList = ctxChain->unk00;  // src: GUESS (medium)
+    Struct_14088e5b0_candidateList* candidateList = ctxChain->list;  // src: GUESS (medium)
 
     if (((char*)ctxChain->unk08)[9] == 0 && candidateList->unk30 > 1u) {
         float max_dist = ctxChain->unk10->unk19C;  // src: GUESS (medium)

@@ -22,7 +22,7 @@ namespace {
 struct Struct_1405acb00_source {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405acb00_source) == 0x18, "Struct_1405acb00_source layout");
@@ -44,8 +44,8 @@ extern "C" char* sub_1405acb00(clib::BSTArray<void>* array /* src: GUESS (medium
     void* allocInit[2];  // src: GUESS (medium)
     allocInit[0] = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
     allocInit[1] = array;
-    BSTArrayBase_InitialReserve(&array->size, allocInit, source->unk10, 0x10);
-    unsigned entryCount = source->unk10;  // src: GUESS (high)
+    BSTArrayBase_InitialReserve(&array->size, allocInit, source->entryCount, 0x10);
+    unsigned entryCount = source->entryCount;  // src: GUESS (high)
     if (entryCount) {
         void** entry = (void**)source->unk00;  // src: GUESS (medium)
         void** end = entry + 2 * entryCount;  // src: GUESS (medium)

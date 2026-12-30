@@ -16,7 +16,7 @@ namespace {
 // Struct_140ab19d0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab19d0_p {
     unsigned char _pad_0[0x8];
-    Struct_140ab19d0_p* unk08;  // 08
+    Struct_140ab19d0_p* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     Struct_140ab19d0_unk28_el* unk28;   // 28
     int unk30;                          // 30
@@ -32,7 +32,7 @@ extern "C" void* sub_140ab19d0(Struct_140ab19d0_p* self, int idx) {
         do {
             idx += p->unk30;
             if (idx >= 0) return (p->unk28)[(long long)idx].unk00;
-            p = p->unk08;
+            p = p->next;
         } while (p);
     }
     return self->unk28;

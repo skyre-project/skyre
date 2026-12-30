@@ -62,7 +62,7 @@ namespace {
 // Struct_14106c040_v25: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106c040_v25 {
     unsigned char _pad_0[0x900];
-    unsigned long long unk900;  // 900
+    unsigned long long poolLeftNext;  // 900  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14106c040_v25) == 0x908, "Struct_14106c040_v25 layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_14106c040_info: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14106c040_info {
     unsigned char _pad_0[0x160];
-    unsigned char unk160;  // 160
+    unsigned char motionIndex;  // 160  src: GUESS (low)
     unsigned char _pad_161[0x7];
 };
 static_assert(sizeof(Struct_14106c040_info) == 0x168, "Struct_14106c040_info layout");
@@ -677,7 +677,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
             Node1402fa190* wrapper /* src: GUESS (low) */ = bhkCollisionObject_func((char*)node);
             Struct_14106c040_info* info /* src: GUESS (low) */ = (Struct_14106c040_info*)wrapper->p10;
             if (info) {
-                motionIndex = info->unk160;
+                motionIndex = info->motionIndex;
                 if (motionIndex == 4)
                     goto label_29;
             } else {
@@ -756,7 +756,7 @@ bhkRagdollController* bhkRagdollController::Construct_14106c040(NiNode* source /
     if (poolLeftover) {
         uint64_t poolLeftNext;
         do {
-            poolLeftNext = poolLeftover->unk900;
+            poolLeftNext = poolLeftover->poolLeftNext;
             ScrapHeap_Deallocate(sh.heap, (uint64_t)poolLeftover);
             poolLeftover = (Struct_14106c040_v25*)poolLeftNext;
             sh.v34_lo = poolLeftNext;

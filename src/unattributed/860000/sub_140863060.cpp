@@ -37,7 +37,7 @@ struct Struct_140beb790_unk00_el {
 namespace {
 // Struct_140863060_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140863060_array {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x3F8];
@@ -55,7 +55,7 @@ extern "C" void sub_140863060(Struct_140863060_array* array /* src: GUESS (mediu
     if (first < last) {
         unsigned int loBound = first;  // src: GUESS (medium)
         do {
-            int flags = array->unk00;  // src: GUESS (medium)
+            int flags = array->flags;  // src: GUESS (medium)
             // flags < 0 means the elements are stored inline at array+8
             char* base = flags < 0 ? (char*)&array->unk08 : (char*)array->unk08;  // src: GUESS (medium)
             unsigned int lo = loBound;  // src: GUESS (medium)
@@ -63,7 +63,7 @@ extern "C" void sub_140863060(Struct_140863060_array* array /* src: GUESS (mediu
             uint64_t pivotIdx2 = 2ULL * loBound;  // src: GUESS (medium)
             if (loBound < last) {
                 while (true) {
-                    flags = array->unk00;
+                    flags = array->flags;
                     float pivot = ((Struct_140863060_base_el*)((Struct_140863060_base_h*)base)->unk08)[pivotIdx2].unk00;  // src: GUESS (medium)
                     while (true) {
                         char* arr = flags < 0 ? (char*)&array->unk08 : (char*)array->unk08;  // src: GUESS (medium)

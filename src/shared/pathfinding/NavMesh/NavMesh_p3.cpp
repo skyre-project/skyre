@@ -14,7 +14,7 @@ namespace {
 struct Struct_1404bb920_nav {
     unsigned char _pad_0[0x28];
     unsigned char unk28[0x40];          // 28  src: SHAPE (embedded object: address only)
-    void* unk68;                        // 68
+    void* entries;                        // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
     unsigned int unk78;  // 78
     unsigned char _pad_7C[0x4];
@@ -155,7 +155,7 @@ void NavMesh::FixPortalsFromNavMeshDeletion_1404bb920(uint32_t* targetFormId /* 
                             uint16_t k = 0;  // src: GUESS (medium) index into the nav entry table
                             if (nav->unk78 > 0) {
                                 do {
-                                    uint32_t* entries = (uint32_t*)nav->unk68;  // src: GUESS (medium) entry table, stride 3
+                                    uint32_t* entries = (uint32_t*)nav->entries;  // src: GUESS (medium) entry table, stride 3
                                     if (entries[(uintptr_t)k * 3 + 1] == *targetFormId) {
                                         BSNavmesh_DeleteExtraEdgeInfo((char*)&nav->unk28, k);
                                         --k;

@@ -18,14 +18,14 @@ namespace {
 // Struct_1403476d0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403476d0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403476d0_node) == 0x10, "Struct_1403476d0_node layout");
 }
 namespace {
 // Struct_1403476d0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403476d0_entry {
-    void* unk00;  // 00
+    void* entryName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;                    // 10
     int unk18;                          // 18
@@ -179,12 +179,12 @@ char ScriptCompileData::VerifyReferencedObjectList() {
         entry = (Struct_1403476d0_entry*)node->unk00;
         if (!entry)
             return 1;
-        node = (Struct_1403476d0_node*)node->unk08;
+        node = (Struct_1403476d0_node*)node->next;
     } while (entry->unk10 || entry->unk18);
     // entry is unresolved: fall back to a default name if it has none
     const char* entryName = str_Empty_19;  // src: GUESS (low) default name string
-    if (entry->unk00)
-        entryName = (const char*)entry->unk00;
+    if (entry->entryName)
+        entryName = (const char*)entry->entryName;
     ScriptCompiler::ScriptError((ScriptCompileContext*)self, str_UnknownReferencedObjectS, entryName);
     return 0;
 }

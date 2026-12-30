@@ -11,7 +11,7 @@ struct BSScript__ObjectTypeInfo;
 namespace {
 // Struct_1414c3130_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c3130_list {
-    unsigned int unk00;  // 00
+    unsigned int itemCount;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -24,7 +24,7 @@ struct Struct_1414c3130_target {
     void* unk00;                        // 00
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
-    void* unk10;  // 10
+    void* resolvedEntry;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c3130_target) == 0x18, "Struct_1414c3130_target layout");
 }
@@ -66,11 +66,11 @@ struct NodePtr {
 }  // namespace
 
 extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) */, Struct_1414c3130_target* target /* src: GUESS (medium) */) {
-    unsigned int itemCount = list->unk00;  // src: GUESS (medium)
+    unsigned int itemCount = list->itemCount;  // src: GUESS (medium)
     uint64_t* itemSlots = (itemCount <= 1u) ? (uint64_t*)&list->unk08 : (uint64_t*)list->unk08;  // src: GUESS (medium)
     int keepScanning = 1;  // src: GUESS (medium)
 
-    for (unsigned int i = 0; i < list->unk00 && keepScanning == 1; ++i) {  // src: GUESS (high)
+    for (unsigned int i = 0; i < list->itemCount && keepScanning == 1; ++i) {  // src: GUESS (high)
         BSScript__Object* item = (BSScript__Object*)(itemSlots[i] & ~1ULL);  // src: GUESS (medium) [retyped item -> BSScript__Object: GUESS (confidence: medium), read off the code]
         NodePtr guard;
         Node* chainNode = (Node*)item->type;  // src: GUESS (medium)
@@ -79,7 +79,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
             guard.p = chainNode;
         }
 
-        char* resolvedEntry = (char*)target->unk10;  // src: GUESS (medium)
+        char* resolvedEntry = (char*)target->resolvedEntry;  // src: GUESS (medium)
         if (!resolvedEntry) {
             char* prevEntry = nullptr;  // src: GUESS (medium)
             do {
@@ -91,7 +91,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                     if ((char*)item != prevEntry) {
                         if (item)
                             item->IncRef();
-                        target->unk10 = item;
+                        target->resolvedEntry = item;
                         if (prevEntry && !BSScript_Object_DecRef((BSScript__Object*)prevEntry)) {
                             BSScript_Object_Dtor(prevEntry);
                             if (MemoryManager_Instance_uiinitFence != 2)
@@ -119,7 +119,7 @@ extern "C" int sub_1414c3130(Struct_1414c3130_list* list /* src: GUESS (medium) 
                     ReleaseNode(oldNode);
                 }
 
-                resolvedEntry = (char*)target->unk10;
+                resolvedEntry = (char*)target->resolvedEntry;
                 prevEntry = resolvedEntry;
             } while (!resolvedEntry);
         }

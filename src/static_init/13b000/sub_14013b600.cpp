@@ -10,13 +10,13 @@ struct Struct_14013b600_self {
     void* unk20;                        // 20
     unsigned char _pad_28[0x10];
     void* unk38;                        // 38
-    void* unk40;                        // 40
+    void* tailEnd;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
     void* unk50;                        // 50
     void* unk58;                        // 58
     unsigned char _pad_60[0x8];
-    char* unk68;                        // 68
-    int unk70;                          // 70
+    char* bufEnd;                        // 68  src: GUESS (low)
+    int modeFlags;                          // 70  src: GUESS (low)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_14013b600_self) == 0x78, "Struct_14013b600_self layout");
@@ -34,24 +34,24 @@ extern "C" void sub_14013b600(Struct_14013b600_self* self, const void* src, size
         sub_10000000000000144();
     }
     if (!n || (flags & 6) == 6) {
-        self->unk68 = 0;
+        self->bufEnd = 0;
     } else {
         char* newBuf = (char*)MemoryManager_AllocAligned_0ec50(n);
         crt_memcpy(newBuf, src, n);
         char* end = newBuf + n;
-        self->unk68 = end;
+        self->bufEnd = end;
         if ((modeFlags & 4) == 0) {
             *(char**)self->unk18 = newBuf;
             *(char**)self->unk38 = newBuf;
             *(unsigned int*)self->unk50 = (unsigned)((uintptr_t)end - (uintptr_t)newBuf);
         }
         if ((modeFlags & 2) == 0) {
-            char* bufEnd = self->unk68;
+            char* bufEnd = self->bufEnd;
             char* tailEnd = bufEnd;
             if ((modeFlags & 0x18) == 0)
                 tailEnd = newBuf;
             *(char**)self->unk20 = newBuf;
-            *(char**)self->unk40 = tailEnd;
+            *(char**)self->tailEnd = tailEnd;
             *(unsigned int*)self->unk58 = (unsigned)((uintptr_t)bufEnd - (uintptr_t)tailEnd);
             if ((modeFlags & 4) != 0) {
                 *(char**)self->unk18 = newBuf;
@@ -61,5 +61,5 @@ extern "C" void sub_14013b600(Struct_14013b600_self* self, const void* src, size
         }
         modeFlags |= 1;
     }
-    self->unk70 = modeFlags;
+    self->modeFlags = modeFlags;
 }

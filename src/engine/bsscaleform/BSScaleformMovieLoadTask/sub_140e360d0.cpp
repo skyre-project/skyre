@@ -16,7 +16,7 @@ namespace {
 // Struct_140e360d0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e360d0_obj {
     unsigned char _pad_0[0x60];
-    short unk60;                        // 60
+    short flagValue;                        // 60  src: GUESS (low)
     unsigned short unk62;               // 62
     unsigned char _pad_64[0x4];
 };
@@ -51,7 +51,7 @@ extern "C" __int64 sub_140e360d0(__int64 ctx /* src: GUESS (low) */, Struct_140e
                         ret = objList->unk00;
                         Struct_140e360d0_obj* obj = (Struct_140e360d0_obj*)*(__int64*)(objList->unk00 + 8 * index++);  // src: GUESS (medium) object pointer from list
                         obj->unk62 |= 0x20;  // set flag bit on object
-                        obj->unk60 = flagValue;  // store value on object
+                        obj->flagValue = flagValue;  // store value on object
                     } while (index < (unsigned __int64)objList->unk08);
                 }
             }

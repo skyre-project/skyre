@@ -20,8 +20,8 @@ struct Struct_141417b90_p {
     void* unk08;                        // 08
     long long unk10;                    // 10
     unsigned short unk18;               // 18
-    short unk1A;                        // 1A
-    short unk1C;                        // 1C
+    short system;                        // 1A  src: GUESS (low)
+    short message;                        // 1C  src: GUESS (low)
     unsigned char _pad_1E[0x2];
 };
 static_assert(sizeof(Struct_141417b90_p) == 0x20, "Struct_141417b90_p layout");
@@ -38,8 +38,8 @@ extern "C" void* sub_141417b90(void* self, void** subscriptionPtr /* src: GUESS 
     p->unk08 = subscriptionPtr[1];
     p->unk10 = _InterlockedExchangeAdd64((volatile long long*)((char*)*counterPtr + 8), 1);
     p->unk18 = 0xFFFF;
-    p->unk1C = message;
-    p->unk1A = system;
+    p->message = message;
+    p->system = system;
     volatile long* controlBlock = (volatile long*)subscriptionPtr[1];
     if (!controlBlock)
         return self;

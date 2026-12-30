@@ -5,7 +5,7 @@ namespace {
 struct Struct_1406497b0_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x38];          // 08
-    void* unk40;                        // 40
+    void* orig;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x80];
     long long unkC8;  // C8
 };
@@ -23,17 +23,17 @@ struct StateGuard {
 
 extern "C" void sub_1406497b0(Struct_1406497b0_self* self /* src: GUESS (low) */, int code /* src: GUESS (low) */, unsigned char flags /* src: GUESS (low) */) {
     StateGuard g{(char*)self};
-    void** obj = (void**)self->unk40;
+    void** obj = (void**)self->orig;
     if (obj) {
         self->unkC8 = -1;
         char buffer[56];  // src: GUESS (medium) (stack buffer for the cloned functor)
         void* clone = 0;  // src: GUESS (medium) (copy made by the virtual clone call)
         void* invoker = (*(void* (**)(void*, void*))(*(char**)obj + 0))(obj, buffer);  // src: GUESS (medium) (result of clone call)
         clone = invoker;
-        void** orig = (void**)self->unk40;  // src: GUESS (medium) (original functor still stored in self)
+        void** orig = (void**)self->orig;  // src: GUESS (medium) (original functor still stored in self)
         if (orig) {
             (*(void (**)(void*, bool))(*(char**)orig + 0x20))(orig, orig != (void**)(&self->unk08));
-            self->unk40 = 0;
+            self->orig = 0;
             invoker = clone;
         }
         int arg3Copy = flags;  // src: GUESS (low) (copy of flags passed by address)

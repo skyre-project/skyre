@@ -22,11 +22,11 @@ struct Struct_14161bd20_self {
     unsigned char unk98;                // 98
     char unk99;                         // 99
     unsigned char _pad_9A[0x6];
-    void* unkA0;                        // A0
+    void* items;                        // A0  src: GUESS (low)
     long long unkA8;                    // A8
     unsigned char _pad_B0[0x20];
-    void* unkD0;                        // D0
-    float unkD8;                        // D8
+    void* sizer;                        // D0  src: GUESS (low)
+    float spacing;                        // D8  src: GUESS (low)
     float unkDC;                        // DC
 };
 static_assert(sizeof(Struct_14161bd20_self) == 0xE0, "Struct_14161bd20_self layout");
@@ -39,7 +39,7 @@ struct Struct_14161bd20_sizer {
     unsigned char _pad_8[0x4];
     float unk0C;                        // 0C
     float unk10;                        // 10
-    float unk14;                        // 14
+    float avail;                        // 14  src: GUESS (low)
     float unk18;                        // 18
     unsigned char _pad_1C[0x3C];
     long long unk58;                    // 58
@@ -71,9 +71,9 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
     float rect[4];  // src: GUESS (medium)
     result = (unsigned long long)(long long)self->unk80;
     if ((int)result != -1) {
-        items = (char*)self->unkA0;
+        items = (char*)self->items;
         index = result;
-        result = (self->unkA8 - (long long)self->unkA0) >> 3;
+        result = (self->unkA8 - (long long)self->items) >> 3;
         if (index < result) {
             result = self->unk98;
             if (!(unsigned char)result)
@@ -85,9 +85,9 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
             }
             if (!(unsigned char)result) {
             LABEL_7:
-                spacing = self->unkD8;
-                itemRect = ((float**)self->unkA0)[(long long)self->unk80];
-                sizer = (Struct_14161bd20_sizer*)self->unkD0;
+                spacing = self->spacing;
+                itemRect = ((float**)self->items)[(long long)self->unk80];
+                sizer = (Struct_14161bd20_sizer*)self->sizer;
                 avail = (itemRect[5] - itemRect[3]) - spacing;
                 count = (float)(unsigned int)((sizer->unk60 - sizer->unk58) >> 3);
                 rect[2] = avail;
@@ -104,14 +104,14 @@ extern "C" unsigned long long sub_14161bd20(Struct_14161bd20_self* self /* src: 
                 if ((char*)sizer->unk00 == Sizing_mpBoxSizer_vftable) {
                     sizer->unk0C = left;
                     sizer->unk10 = right;
-                    sizer->unk14 = avail;
+                    sizer->avail = avail;
                     sizer->unk18 = bottom;
                     (*(void (**)(void*, void*))(sizer->unk00)->unkB0)(sizer, Sizing_mpBoxSizer_vftable);
                 } else {
                     (*(void (**)(void*, void*))(sizer->unk00)->unk40)(sizer, rect);
                 }
-                (*(void (**)(void*, float))(*(char**)(self->unkD0) + 0x18))(self->unkD0, 0.01f);
-                return (*(unsigned long long (**)(void*))(*(char**)(self->unkD0) + 0x10))(self->unkD0);
+                (*(void (**)(void*, float))(*(char**)(self->sizer) + 0x18))(self->sizer, 0.01f);
+                return (*(unsigned long long (**)(void*))(*(char**)(self->sizer) + 0x10))(self->sizer);
             }
         }
     }

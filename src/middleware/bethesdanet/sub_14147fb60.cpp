@@ -22,9 +22,9 @@ struct Struct_14147fb60_v {
     void* unk18;                        // 18
     void* unk20;                        // 20
     unsigned char _pad_28[0x18];
-    void* unk40;                        // 40
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* socket;                        // 40  src: GUESS (low)
+    void* session;                        // 48  src: GUESS (low)
+    void* scope;                        // 50  src: GUESS (low)
     void* unk58;                        // 58
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
     void* unk68;                        // 68
@@ -60,9 +60,9 @@ extern "C" void* sub_14147fb60(void* socket /* src: GUESS (low) */, void* sessio
     bnet_Subscription_ctor(&v->unk18);
     v->unk00 = bnet_SecureSocket_SendOp_vftable;
     v->unk18 = bnet_SecureSocket_SendOp_vftable_for_Observable;
-    v->unk40 = socket;
-    v->unk48 = session;
-    v->unk50 = scope;
+    v->socket = socket;
+    v->session = session;
+    v->scope = scope;
     v->unk58 = flags;
     _mm_storeu_si128((__m128i*)&v->unk60, bufferCopy);
     v->unk70 = 0;

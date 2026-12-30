@@ -53,7 +53,7 @@ struct Struct_140926900_menu {
     unsigned char _pad_0[0x110];
     unsigned int unk110;  // 110
     unsigned char _pad_114[0x34];
-    unsigned int unk148;  // 148
+    unsigned int clamped;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140926900_menu) == 0x150, "Struct_140926900_menu layout");
@@ -125,7 +125,7 @@ void CraftingSubMenus__ConstructibleObjectMenu::SetSelectedItem() {
         // Out-of-range indices are clamped to 0.
         if (index < menu->unk110)
             clamped = index;
-        menu->unk148 = clamped;
+        menu->clamped = clamped;
         CraftingSubMenus_CraftingSubMenu_UpdateItemInfo(menu);
         UIUtils_PlayMenuSound_920a0(str_UIMenuFocus);  // PlaySound
     }

@@ -12,7 +12,7 @@ namespace {
 struct Struct_1409b7520_node {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     Struct_1409b7520_node* unk20;       // 20
@@ -39,7 +39,7 @@ extern "C" char sub_1409b7520(clib::BSTScatterTable* self /* src: GUESS (medium)
             if ((char*)node == (char*)self->sentinel)
                 return found;  // src: GUESS (low)
         }
-        volatile long* newRef = (volatile long*)node->unk08;  // src: GUESS (medium) refcounted object from node
+        volatile long* newRef = (volatile long*)node->ref;  // src: GUESS (medium) refcounted object from node
         volatile long* oldRef = *dst;  // src: GUESS (medium) object previously held by dst
         if (newRef != oldRef) {
             if (newRef)

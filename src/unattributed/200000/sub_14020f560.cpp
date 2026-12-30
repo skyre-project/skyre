@@ -49,7 +49,7 @@ struct Struct_14020f560_path {
     long long unk00;                    // 00
     long long unk08;                    // 08
     unsigned char _pad_10[0x40];
-    unsigned int unk50;  // 50
+    unsigned int lvl;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14020f560_path) == 0x58, "Struct_14020f560_path layout");
@@ -129,6 +129,6 @@ extern "C" bool sub_14020f560(Struct_14020e020* self /* src: GUESS (high) */, St
             ++lvl;
         }
     } while (lvl < self->unk1C);
-    path->unk50 = lvl;
+    path->lvl = lvl;
     return found;
 }

@@ -10,7 +10,7 @@ struct Struct_140f21040_self {
     unsigned char _pad_0[0x118];
     long long unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f21040_self) == 0x128, "Struct_140f21040_self layout");
@@ -42,9 +42,9 @@ struct Rec {
 }
 
 extern "C" int sub_140f21040(Struct_140f21040_self* self, float radius /* src: GUESS (low) */, Struct_140f20b20* ctx /* src: GUESS (low) */, Struct_140f21040_src* src /* src: GUESS (low) */, Struct_140f20b20* out /* src: GUESS (low) */) {
-    unsigned int count = self->unk122;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     int index = 0;  // src: GUESS (medium)
-    if (!self->unk122)
+    if (!self->count)
         return 0;
     for (long long offset = 0;; offset += 8) {
         long long entry = *(long long*)(offset + self->unk118);  // src: GUESS (medium)

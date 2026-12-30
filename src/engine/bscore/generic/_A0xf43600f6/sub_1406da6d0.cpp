@@ -12,7 +12,7 @@ namespace {
 struct Struct_1406da6d0_listData {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1406da6d0_listData) == 0x18, "Struct_1406da6d0_listData layout");
@@ -23,7 +23,7 @@ extern "C" long long sub_1406da6d0(_A0xf43600f6__CastAliasSpellVisitor* self /* 
         return 1;
     Opaque_1406da6d0_magicFunctor* magicFunctor = (Opaque_1406da6d0_magicFunctor*)*(long long**)&self->unk08;  // src: GUESS (medium) (passed to PermanentMagicFunctor::func)
     Struct_1406da6d0_listData* listData = (Struct_1406da6d0_listData*)arg->Find();  // src: GUESS (medium) (array header: data ptr at +0, count at +0x10)
-    unsigned count = listData->unk10;  // src: GUESS (medium)
+    unsigned count = listData->count;  // src: GUESS (medium)
     if (!count)
         return 1;
     long long* begin = (long long*)listData->unk00;  // src: GUESS (medium)

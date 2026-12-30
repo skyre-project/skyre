@@ -21,7 +21,7 @@ namespace {
 // Struct_140a1cf60_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140a1cf60_entry {
     unsigned char _pad_0[0x8];
-    float unk08;  // 08
+    float floatVal;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a1cf60_entry) == 0xC, "Struct_140a1cf60_entry layout");
 }
@@ -60,7 +60,7 @@ static_assert(sizeof(Struct_140a374a0_slot1) == 0x10, "Struct_140a374a0_slot1 la
 namespace {
 // Struct_140a5b290_arg1Var: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a5b290_arg1Var {
-    int unk00;  // 00
+    int typeTag;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;  // 08
 };
@@ -290,7 +290,7 @@ unsigned int NativeFunction3::MarshallAndDispatch(void* ctx /* src: GUESS (low) 
                 entryType = 0xB;
         }
         if (entryType == 4)
-            floatVal = entry->unk08;
+            floatVal = entry->floatVal;
     }
     unsigned long long keyB = BSScript_TypeTraits_TESObjectREFR_GetFromStackFrame(query, 2u, tag, vm);  // src: GUESS (low)
     void (*hook)(void*, unsigned int, void*, unsigned long long, float, unsigned long long) =  // src: GUESS (medium)
@@ -926,7 +926,7 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_StringBoolFloat_ToBool(i
         arg1Bool = 0;
     } else {
         Struct_140a5b290_arg1Var* arg1Var = (Struct_140a5b290_arg1Var*)((BSScript__Stack*)argList->parent)->GetStackFrameVariable(argList, (void*)1, frameIdx);  // src: GUESS (low)
-        int typeTag = arg1Var->unk00;  // src: GUESS (low)
+        int typeTag = arg1Var->typeTag;  // src: GUESS (low)
         // Tags >= 0x10 are folded to a small range before the type test.
         if ((unsigned)typeTag >= 0x10) {
             bool isSpecial = (unsigned)(typeTag - 0xB) <= 4 || (typeTag & 1) != 0;  // src: GUESS (low)
@@ -949,7 +949,7 @@ char NativeFunction3::MarshallAndDispatch_TESObjectREFR_StringBoolFloat_ToBool(i
             if (isSpecial) arg2Type = 0xB;
         }
         if (arg2Type == 4)
-            arg2Float = arg2Var->unk08;
+            arg2Float = arg2Var->floatVal;
         else
             arg2Float = 0.0f;
     }

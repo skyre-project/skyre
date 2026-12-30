@@ -12,7 +12,7 @@ struct Struct_140804430_obj {
     unsigned char _pad_0[0x40];
     void* unk40;  // 40
     unsigned char _pad_48[0xE0];
-    unsigned int unk128;  // 128
+    unsigned int ownerHandle;  // 128  src: GUESS (low)
     unsigned char _pad_12C[0x3C];
     int unk168;  // 168
     unsigned char _pad_16C[0x4];
@@ -59,7 +59,7 @@ extern "C" unsigned sub_140804430(clib::BSTArray<void>* handles /* src: GUESS (m
                 Ref objRef((char*)&((unsigned int*)handles->data)[(unsigned long long)index]);  // src: GUESS (medium)
                 Struct_140804430_obj* obj = (Struct_140804430_obj*)objRef.p;  // src: GUESS (medium)
                 if (obj) {
-                    unsigned ownerHandle = obj->unk128;  // src: GUESS (low)
+                    unsigned ownerHandle = obj->ownerHandle;  // src: GUESS (low)
                     Ref2 ownerRef2(&ownerHandle);  // src: GUESS (low)
                     if (obj->unk40 == (void*)query->projectileBase && ownerRef2.p == (char*)query->shooter) {
                         int queryKind = query->castingSource;  // src: GUESS (medium)

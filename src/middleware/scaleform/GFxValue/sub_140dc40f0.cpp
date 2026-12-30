@@ -29,7 +29,7 @@ namespace {
 // Struct_140dc40f0_top: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140dc40f0_top {
     unsigned char _pad_0[0x8];
-    double unk08;  // 08
+    double controllerIndex;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dc40f0_top) == 0x10, "Struct_140dc40f0_top layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_140dc40f0(GASEnvironment* environment, const GFxASCharacter*
                 int count = 2;
                 if (((Struct_140dc40f0_unkF0*)(*(int64_t*)&environment->StringContext_pContext))->unk558 == 1) {
                     Struct_140dc40f0_top* top = (Struct_140dc40f0_top*)pushSlot((char*)environment);
-                    top->unk08 = (double)(long long)(unsigned)controllerIdx;
+                    top->controllerIndex = (double)(long long)(unsigned)controllerIdx;
                     count = 3;
                     *(char*)top = 3;
                 }

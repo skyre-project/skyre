@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_140a896f0_b) == 0x10, "Struct_140a896f0_b layout");
 namespace {
 // Struct_140a896f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a896f0_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -38,7 +38,7 @@ extern "C" void* sub_140a896f0(Json__BuiltStyledStreamWriter* self /* src: GUESS
     } else {
         unsigned long long n = object->unk10;
         if (object->unk18 >= 0x10u)
-            object = (Struct_140a896f0_a2*)object->unk00;
+            object = (Struct_140a896f0_a2*)object->next;
         return std_Insert_string(self->sout, object, n);
     }
 }

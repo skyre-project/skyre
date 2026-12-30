@@ -36,7 +36,7 @@ namespace {
 // Struct_140d86680_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d86680_e {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long link;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;  // 28
@@ -112,9 +112,9 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
                     ++newTable->unk00;
                     Struct_140d854c0* base = newTable;
                     Struct_140d86680_e* e = (Struct_140d86680_e*)E((unsigned long long*)base, b);
-                    unsigned long long link = e->unk10;
+                    unsigned long long link = e->link;
                     if (link == 0xFFFFFFFFFFFFFFFEULL) {
-                        e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+                        e->link = 0xFFFFFFFFFFFFFFFFULL;
                         GStringLH_CopyConstructHelper((unsigned long long*)e + 4, (unsigned long long*)slot);
                         e->unk28 = slot->unk08;
                     } else {
@@ -124,25 +124,25 @@ extern "C" long long sub_140d86680(unsigned long long* tableRef /* src: GUESS (m
                         } while (E((unsigned long long*)base, f)[2] != 0xFFFFFFFFFFFFFFFEULL);
                         Struct_140d86680_e* fe = (Struct_140d86680_e*)E((unsigned long long*)base, f);
                         if (e->unk18 == b) {
-                            fe->unk10 = link;
+                            fe->link = link;
                             fe->unk18 = e->unk18;
                             GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
                             fe->unk28 = e->unk28;
                             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
                             e->unk28 = slot->unk08;
-                            e->unk10 = f;
+                            e->link = f;
                         } else {
                             unsigned long long* pl = &E((unsigned long long*)base, e->unk18)[2];
                             while (*pl != b)
                                 pl = &E((unsigned long long*)base, *pl)[2];
-                            fe->unk10 = link;
+                            fe->link = link;
                             fe->unk18 = e->unk18;
                             GStringLH_CopyConstructHelper((unsigned long long*)fe + 4, (unsigned long long*)e + 4);
                             fe->unk28 = e->unk28;
                             *pl = f;
                             GString_assign_fd1f0((unsigned long long*)e + 4, (unsigned long long*)slot);
                             e->unk28 = slot->unk08;
-                            e->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+                            e->link = 0xFFFFFFFFFFFFFFFFULL;
                         }
                     }
                     e->unk18 = b;

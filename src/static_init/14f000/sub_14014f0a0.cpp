@@ -24,7 +24,7 @@ namespace {
 // Struct_14014f0a0_e: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14014f0a0_e {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long next;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14014f0a0_e) == 0x10, "Struct_14014f0a0_e layout");
 }
@@ -45,10 +45,10 @@ extern "C" bool sub_14014f0a0(Struct_14014f0a0_a1* formA /* src: GUESS (medium) 
     if (tbl) {
         unsigned idx = out & (DAT_1420766cc - 1);
         Struct_14014f0a0_e* e = (Struct_14014f0a0_e*)(tbl + (size_t)idx * 16);
-        if (e->unk08) {
+        if (e->next) {
             for (;;) {
                 if (e->unk00 == key) { r = true; break; }
-                e = (Struct_14014f0a0_e*)(char*)e->unk08;
+                e = (Struct_14014f0a0_e*)(char*)e->next;
                 if ((void*)e == DAT_1420766d8) break;
             }
         }

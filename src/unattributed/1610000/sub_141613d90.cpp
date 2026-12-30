@@ -26,7 +26,7 @@ namespace {
 // Struct_141613d90_childObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613d90_childObj {
     unsigned char _pad_0[0x74];
-    int unk74;                          // 74
+    int arrBase;                          // 74  src: GUESS (low)
     int unk78;                          // 78
     float unk7C;                        // 7C
 };
@@ -37,7 +37,7 @@ namespace {
 // Struct_141613d90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613d90_self {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* childObj;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x1];
     unsigned char unk71;  // 71
     unsigned char _pad_72[0xE];
@@ -65,7 +65,7 @@ extern "C" void** sub_141613d90(Struct_141613d90_self* self /* src: GUESS (high)
     } else {
         (*(void (**)(void*, bool))(stateObjE0->unk00)->unk28)(stateObjE0, true);
     }
-    Struct_141613d90_childObj* childObj = (Struct_141613d90_childObj*)self->unk68;  // src: GUESS (medium) (object at +0x68)
+    Struct_141613d90_childObj* childObj = (Struct_141613d90_childObj*)self->childObj;  // src: GUESS (medium) (object at +0x68)
     float* valueSlot = &self->unk80;  // src: GUESS (medium) (float slot at +0x80)
     int elementCount = childObj->unk78;  // src: GUESS (medium) (element count)
     int nextIndex = elementCount - 1;  // src: GUESS (medium) (decremented count)
@@ -89,7 +89,7 @@ extern "C" void** sub_141613d90(Struct_141613d90_self* self /* src: GUESS (high)
         goto L11;
     }
     if (nextIndex != elementCount) {
-        int arrBase = childObj->unk74;  // src: GUESS (medium) (array base)
+        int arrBase = childObj->arrBase;  // src: GUESS (medium) (array base)
         childObj->unk78 = nextIndex;
         SearchResultsPage_SetFocusIndex(childObj, valueSlot, arrBase + 4 * nextIndex);
         elementCount = childObj->unk78;

@@ -10,7 +10,7 @@ struct Struct_14117c4b0_s {
     void* unk140;  // 140
     unsigned char _pad_148[0x8];
     unsigned long long unk150;          // 150
-    unsigned long long unk158;          // 158
+    unsigned long long align;          // 158  src: GUESS (low)
     unsigned long long unk160;          // 160
     unsigned char _pad_168[0x720];
     unsigned char unk888[0x8];  // 888  src: SHAPE (embedded object: address only)
@@ -24,7 +24,7 @@ extern "C" __int64 sub_14117c4b0(__int64 a1, unsigned __int64 requested /* src: 
     Struct_14117c4b0_s* s = (Struct_14117c4b0_s*)Scaleform_HeapPT_GlobalRoot;
     EnterCriticalSection((LPCRITICAL_SECTION)&s->unk888);
     unsigned __int64 n = s->unk150;
-    unsigned __int64 align = s->unk158;
+    unsigned __int64 align = s->align;
     unsigned __int64 v = n + requested - 1;
     unsigned __int64 r = v % n;
     void* h = s->unk140;

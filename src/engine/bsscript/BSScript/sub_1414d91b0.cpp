@@ -15,7 +15,7 @@ struct Struct_1414d91b0_value_el {
 namespace {
 // Struct_1414d91b0_pendingArgs: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d91b0_pendingArgs {
-    char* unk00;                        // 00
+    char* entries;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
@@ -47,7 +47,7 @@ extern "C" void sub_1414d91b0(Struct_1414d8fc0* cursor /* src: GUESS (medium) */
             slot = BSTArrayBase_AddUninitialized(&pendingArgs->unk10, &functor, pendingArgs->unk08, 0xC);  // src: GUESS (low)
         }
         if (slot != 0xFFFFFFFFu) {
-            char* entries = pendingArgs->unk00;  // src: GUESS (medium) array data pointer
+            char* entries = pendingArgs->entries;  // src: GUESS (medium) array data pointer
             unsigned* entry = (unsigned*)&((Struct_1414d91b0_value_el*)entries)[slot];  // src: GUESS (medium) 12-byte element
             *entry = *value;
             unsigned long long* payload = (unsigned long long*)&((Struct_1414d91b0_value_el*)entries)[slot].unk04[0];  // src: GUESS (low) element payload

@@ -81,7 +81,7 @@ namespace {
 // Struct_1404cf2c0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404cf2c0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1404cf2c0_rtti* unk08;  // 08
+    Struct_1404cf2c0_rtti* next;  // 08  src: GUESS (medium)
 };
 }
 namespace {
@@ -132,7 +132,7 @@ namespace {
 struct Struct_1404cb130_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404cb130_node) == 0x18, "Struct_1404cb130_node layout");
 }
@@ -178,7 +178,7 @@ char NavMeshObstacleManager::AddObstaclesFor3DRecursive(NiAVObject* self, Struct
         char isBhk;  // src: GUESS (low)
         if (rtti) {
             while ((char*)rtti != fBS2HkScaleSC) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto L5;
             }
@@ -255,11 +255,11 @@ unsigned long NavMeshObstacleManager::ProcessActivatedObstacles() {
             char* table = (char*)this->colObjToObstacleMap.entries;  // src: GUESS (medium)
             if (table) {
                 Struct_1404cb130_node* node = &((Struct_1404cb130_node*)table)[((unsigned long long)(this->colObjToObstacleMap.capacity - 1) & hash)];  // src: GUESS (medium)
-                if (node->unk10) {
+                if (node->next) {
                     unsigned long long key = *(unsigned long long*)(keys + off);  // src: GUESS (medium)
                     bool found = true;  // src: GUESS (medium)
                     while (node->unk00 != key) {
-                        node = (Struct_1404cb130_node*)node->unk10;
+                        node = (Struct_1404cb130_node*)node->next;
                         if ((char*)node == (char*)this->colObjToObstacleMap.sentinel) {
                             found = false;
                             break;

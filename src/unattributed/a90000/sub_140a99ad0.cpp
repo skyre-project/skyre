@@ -11,7 +11,7 @@ struct Struct_140a99ad0_inner {
     unsigned char _pad_18[0x8];
     unsigned long long unk20;           // 20
     unsigned int unk28;                 // 28
-    int unk2C;                          // 2C
+    int wrapMode;                          // 2C  src: GUESS (medium)
     unsigned char _pad_30[0x10];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -32,7 +32,7 @@ struct Struct_140a99ad0_state {
     void* unk38;                        // 38
     unsigned char _pad_40[0x8];
     unsigned int unk48;                 // 48
-    unsigned int unk4C;                 // 4C
+    unsigned int checksum;                 // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a99ad0_state) == 0x50, "Struct_140a99ad0_state layout");
 }
@@ -50,12 +50,12 @@ extern "C" long long sub_140a99ad0(Struct_140a99ad0_state* state /* src: GUESS (
     state->unk1C = 0;
     state->unk0C = 0;
     state->unk20 = 0;
-    int wrapMode = inner->unk2C;  // src: GUESS (medium) negative means raw mode
+    int wrapMode = inner->wrapMode;  // src: GUESS (medium) negative means raw mode
     inner->unk20 = inner->unk10;
     inner->unk28 = 0;
     if (wrapMode < 0) {
         wrapMode = -wrapMode;
-        inner->unk2C = wrapMode;
+        inner->wrapMode = wrapMode;
     }
     unsigned status = 0x71;  // src: GUESS (low) state code, 0x2a when wrapped
     if (wrapMode)
@@ -66,7 +66,7 @@ extern "C" long long sub_140a99ad0(Struct_140a99ad0_state* state /* src: GUESS (
         checksum = crc32(0, nullptr, 0);
     else
         checksum = adler32(0, nullptr, 0);
-    state->unk4C = checksum;
+    state->checksum = checksum;
     inner->unk40 = 0;
     sub_140a9c300(inner);
     return 0;

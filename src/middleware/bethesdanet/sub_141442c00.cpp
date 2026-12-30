@@ -6,7 +6,7 @@ namespace {
 // Struct_141442c00_e: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141442c00_e {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     unsigned char _pad_20[0x40];
@@ -22,11 +22,11 @@ extern "C" void sub_141442c00(void* unused, char* first, char* last) {
         Struct_141442c00_e* e = (Struct_141442c00_e*)first;
         do {
             if (e) {
-                void* buf = e->unk08;
+                void* buf = e->buffer;
                 if (buf) {
                     if (g_bnet_ModDetails_dtor_pItem && g_bnet_ModDetails_dtor_ptr)
                         g_bnet_ModDetails_dtor_ptr(buf);
-                    e->unk08 = 0;
+                    e->buffer = 0;
                     e->unk10 = 0;
                     e->unk18 = 0;
                 }

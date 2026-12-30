@@ -23,9 +23,9 @@ namespace {
 // Struct_140a848d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a848d0_a1 {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* proxy;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x10];
-    unsigned long long unk40;           // 40
+    unsigned long long index;           // 40  src: GUESS (low)
     unsigned long long unk48;           // 48
 };
 static_assert(sizeof(Struct_140a848d0_a1) == 0x50, "Struct_140a848d0_a1 layout");
@@ -73,10 +73,10 @@ extern "C" u64* sub_140a848d0(Struct_140a848d0_a1* self /* src: GUESS (medium) *
     message[2] = 0;
     message[3] = 0xF;
     *(char*)message = 0;
-    u64 idx = self->unk40;
-    u64** proxy = (u64**)self->unk28;
+    u64 idx = self->index;
+    u64** proxy = (u64**)self->proxy;
     for (;;) {
-        if (idx == (u64)self->unk40 + (u64)self->unk48) break;
+        if (idx == (u64)self->index + (u64)self->unk48) break;
         Struct_140a848d0_cont* cont = 0;
         if (proxy) cont = (Struct_140a848d0_cont*)*proxy;
         u64* err = *(u64**)((u64)cont->unk08 + 8 * (idx & ((u64)cont->unk10 - 1)));

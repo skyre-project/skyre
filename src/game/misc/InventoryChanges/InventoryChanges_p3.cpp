@@ -88,7 +88,7 @@ namespace {
 // Struct_14023f770_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023f770_list {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023f770_list) == 0x10, "Struct_14023f770_list layout");
 }
@@ -267,7 +267,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
     for (unsigned i = 0; i < 2; ++i) {
         if (*outFlag)
             break;
-        Struct_14023f770_list* node = (Struct_14023f770_list*)list->unk08;  // src: GUESS (medium) (second list slot is the head)
+        Struct_14023f770_list* node = (Struct_14023f770_list*)list->next;  // src: GUESS (medium) (second list slot is the head)
         bool secondPass = i != 0;  // src: GUESS (high) (pass index 1 is the second pass)
         if (node) {
             Opaque_14023f770_entry* entry;  // src: GUESS (medium)
@@ -277,7 +277,7 @@ void InventoryChanges::CompletelyRemoveWornItem(void* list__p, Actor* wearer /* 
                     if (((bool (*)(void* self, char a, char b))ExtraDataList_IsWorn)(entry, 0, secondPass))
                         break;
                 }
-                node = (Struct_14023f770_list*)node->unk08;
+                node = (Struct_14023f770_list*)node->next;
                 if (!node)
                     goto LABEL_16;
             }

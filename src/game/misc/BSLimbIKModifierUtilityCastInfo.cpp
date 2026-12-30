@@ -69,7 +69,7 @@ namespace {
 // Struct_1405526a0_chainA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405526a0_chainA {
     unsigned char _pad_0[0x30];
-    Struct_1405526a0_chainB* unk30;  // 30
+    Struct_1405526a0_chainB* chainB;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405526a0_chainA) == 0x38, "Struct_1405526a0_chainA layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_1405526a0_chainB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405526a0_chainB {
     unsigned char _pad_0[0x210];
-    void* unk210;  // 210
+    void* chainC;  // 210  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405526a0_chainB) == 0x218, "Struct_1405526a0_chainB layout");
 }
@@ -174,10 +174,10 @@ bool BSLimbIKModifierUtilityCastInfo::SetCastInfo(void* refHandle__p) {
     Struct_1405526a0_chainA* chainA = (refHandle->unk00)->unk58;  // src: GUESS (low)
     if (!chainA)
         return false;
-    Struct_1405526a0_chainB* chainB = chainA->unk30;  // src: GUESS (low)
+    Struct_1405526a0_chainB* chainB = chainA->chainB;  // src: GUESS (low)
     if (!chainB)
         return false;
-    char* chainC = (char*)chainB->unk210;  // src: GUESS (low)
+    char* chainC = (char*)chainB->chainC;  // src: GUESS (low)
     if (!chainC)
         return false;
     // Form type 0x3E marks the target reference

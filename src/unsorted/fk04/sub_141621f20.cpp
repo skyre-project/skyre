@@ -19,22 +19,22 @@ struct Struct_141621f20_self {
     float unkCC;                        // CC
     float unkD0;                        // D0
     int unkD4;                          // D4
-    float unkD8;                        // D8
+    float dur;                        // D8  src: GUESS (low)
     unsigned char _pad_DC[0x18];
-    int unkF4;                          // F4
+    int next;                          // F4  src: GUESS (low)
     float unkF8;                        // F8
 };
 static_assert(sizeof(Struct_141621f20_self) == 0xFC, "Struct_141621f20_self layout");
 }
 
 extern "C" void sub_141621f20(Struct_141621f20_self* self) {
-    int cur = self->unkF4;
+    int cur = self->next;
     int next = 0;
     if (cur - 1 >= 0)
         next = cur - 1;
     if (next != cur) {
         float dur = 0.35f;
-        self->unkF4 = next;
+        self->next = next;
         float start = self->unkC8;
         float target = (float)next * self->unkF8;
         float val;
@@ -47,7 +47,7 @@ extern "C" void sub_141621f20(Struct_141621f20_self* self) {
         self->unkC8 = val;
         self->unkCC = start;
         self->unkD0 = target;
-        self->unkD8 = dur;
+        self->dur = dur;
         self->unkD4 = 1;
         *(uint64_t*)((Struct_141621f20_self_2*)self)->unkDC = 0;
     }

@@ -18,7 +18,7 @@ namespace {
 // Struct_140205bc0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140205bc0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* elements;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -30,7 +30,7 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void BSScrapArrayAllocator_Deallocate(void* arr /* src: GUESS (high) */);  // 140ce11f0
 
 extern "C" void* sub_140205bc0(Struct_140205bc0_self* self /* src: GUESS (medium) */) {
-    char** elements = (char**)self->unk08;  // src: GUESS (medium)
+    char** elements = (char**)self->elements;  // src: GUESS (medium)
     unsigned* countPtr = (unsigned*)&self->unk18;  // src: GUESS (medium)
     if (elements) {
         if (*countPtr) {

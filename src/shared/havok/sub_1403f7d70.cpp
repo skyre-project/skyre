@@ -30,7 +30,7 @@ namespace {
 // Struct_1403f7d70_dstRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f7d70_dstRef {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* ptrReload;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f7d70_dstRef) == 0x30, "Struct_1403f7d70_dstRef layout");
 }
@@ -40,7 +40,7 @@ namespace {
 struct Struct_1403f7d70_node {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    Struct_1403f7d70_node* unk10;       // 10
+    Struct_1403f7d70_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403f7d70_node) == 0x18, "Struct_1403f7d70_node layout");
 }
@@ -61,7 +61,7 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
     void* oldPtr;  // src: GUESS (medium) (previous dstRef+0x28 value)
 
     bhkNiCollisionObject_CloneBodyReference_Thunk_5cd50(srcRef, dstRef, table);
-    srcPtr = (char*)srcRef->unk28;
+    srcPtr = (char*)srcRef->ptrReload;
     if (srcPtr) {
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)srcPtr);
         bucketBase = (char*)table->entries;
@@ -70,23 +70,23 @@ extern "C" long long sub_1403f7d70(Struct_1403f7d70_dstRef* srcRef /* src: GUESS
             unsigned long long bucketIdx = hash & (table->capacity - 1);  // src: GUESS (medium) (power-of-two mask)
             node = (Struct_1403f7d70_node*)(bucketBase + 0x18ULL * bucketIdx);
             result = (long long)node;
-            if (node->unk10) {
+            if (node->next) {
                 while ((char*)node->unk00 != srcPtr) {
-                    node = node->unk10;
+                    node = node->next;
                     result = (long long)node;
                     if ((char*)node == (char*)table->sentinel)
                         return result;
                 }
-                srcPtrReload = (char*)srcRef->unk28;
+                srcPtrReload = (char*)srcRef->ptrReload;
                 candidate = (Struct_1403f7d70_candidate*)node->unk08;
                 candidateValue = (*(long long (**)(void*))(*(char**)candidate + 0x10))(candidate);
                 result = (*(long long (**)(void*))(*(char**)srcPtrReload + 0x10))(srcPtrReload);
                 if (result == candidateValue) {
-                    oldPtr = dstRef->unk28;
+                    oldPtr = dstRef->ptrReload;
                     if (oldPtr != candidate) {
                         // Take a new reference on the candidate before publishing it into dstRef.
                         _InterlockedIncrement((volatile long*)&candidate->unk08);
-                        dstRef->unk28 = candidate;
+                        dstRef->ptrReload = candidate;
                         if (oldPtr) {
                             // Release the old ref; destroy it when the count hits zero.
                             result = (unsigned int)_InterlockedExchangeAdd((volatile long*)((Struct_1403f7d70_oldPtr*)oldPtr)->unk08, 0xFFFFFFFF);

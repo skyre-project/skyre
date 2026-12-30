@@ -17,8 +17,8 @@ namespace {
 // Struct_140369370_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140369370_obj {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* eff;                        // 20  src: GUESS (low)
+    void* imod;                        // 28  src: GUESS (low)
     unsigned char unk30;                // 30
     unsigned char _pad_31[0x7];
 };
@@ -76,8 +76,8 @@ extern "C" bool sub_140369370(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
                     outRef = ref;
                 }
 
-                BGSArtObject* eff = (BGSArtObject*)obj->unk20;  // src: GUESS (medium) (art object)
-                TESEffectShader* imod = (TESEffectShader*)obj->unk28;  // src: GUESS (medium) (image space modifier / shader)
+                BGSArtObject* eff = (BGSArtObject*)obj->eff;  // src: GUESS (medium) (art object)
+                TESEffectShader* imod = (TESEffectShader*)obj->imod;  // src: GUESS (medium) (image space modifier / shader)
                 if (eff) {
                     unsigned int flags = *(unsigned int*)&obj->unk30;  // src: GUESS (low) (flag word)
                     bool isFlagTwo = (flags >> 2) & 1;

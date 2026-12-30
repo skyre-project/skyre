@@ -18,7 +18,7 @@ namespace {
 // Struct_140ab2150_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ab2150_e {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long subClass;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     char unk18;                         // 18
     char unk19;                         // 19
@@ -58,7 +58,7 @@ extern "C" unsigned long long sub_140ab2150(hkClass* klass /* src: GUESS (medium
             char* base = (char*)klass->declaredMembers.data;
             Struct_140ab2150_e* e = (Struct_140ab2150_e*)(base + off);
             unsigned long long p0 = e->unk00;
-            unsigned long long subClass = e->unk08;
+            unsigned long long subClass = e->subClass;
             unsigned long long q0 = e->unk10;
             unsigned char t8 = e->unk18;
             unsigned char t9 = e->unk19;

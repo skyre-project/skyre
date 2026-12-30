@@ -8,7 +8,7 @@ namespace {
 // Struct_140648f30_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140648f30_other {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* otherHolder;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140648f30_other) == 0x40, "Struct_140648f30_other layout");
 }
@@ -50,10 +50,10 @@ extern "C" unsigned int sub_140648f30(Struct_140648d70* self /* src: GUESS (medi
             initStatus = 0;
         }
     }
-    char* otherHolder = (char*)other->unk38;  // src: GUESS (medium)
+    char* otherHolder = (char*)other->otherHolder;  // src: GUESS (medium)
     if (otherHolder) {
         (*(void (**)(void*, bool))(*(char**)otherHolder + 0x20))(otherHolder, otherHolder != (char*)other);
-        other->unk38 = 0;
+        other->otherHolder = 0;
     }
     return initStatus;  // src: GUESS (low)
 }

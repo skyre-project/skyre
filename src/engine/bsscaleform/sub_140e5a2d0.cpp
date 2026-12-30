@@ -11,8 +11,8 @@ namespace {
 struct Struct_140e5a2d0_self {
     unsigned char _pad_0[0x10];
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
-    unsigned long long unk20;           // 20
+    void* buffer;                        // 18  src: GUESS (low)
+    unsigned long long count;           // 20  src: GUESS (low)
     unsigned char _pad_28[0x8];
     unsigned char unk30[0x8];  // 30  src: SHAPE (embedded object: address only)
 };
@@ -28,8 +28,8 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 // Destroy array-owned entries, release the mm-owned buffer, drop refcount, optionally free self.
 extern "C" char* sub_140e5a2d0(Struct_140e5a2d0_self* self /* src: GUESS (high) */, unsigned char flags /* src: GUESS (medium) */) {
     GHashSetBase_Clear_e73c0(&self->unk30);  // src: GUESS (low)
-    unsigned long long count = self->unk20;  // src: GUESS (medium)
-    char* buffer = (char*)self->unk18;  // src: GUESS (medium)
+    unsigned long long count = self->count;  // src: GUESS (medium)
+    char* buffer = (char*)self->buffer;  // src: GUESS (medium)
     void** entry = (void**)(buffer + 8 * (count - 1));  // src: GUESS (medium)
     if (count) {
         do {
@@ -38,7 +38,7 @@ extern "C" char* sub_140e5a2d0(Struct_140e5a2d0_self* self /* src: GUESS (high) 
             entry = entry - 1;
             count--;
         } while (count);
-        buffer = (char*)self->unk18;
+        buffer = (char*)self->buffer;
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, buffer);
     // Low 2 bits of the handle are tag bits; the refcount lives 8 bytes into the block.

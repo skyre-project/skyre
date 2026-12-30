@@ -28,7 +28,7 @@ namespace {
 // Struct_1408ce3b0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ce3b0_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* manager;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ce3b0_tlsBlock) == 0x6A8, "Struct_1408ce3b0_tlsBlock layout");
 }
@@ -59,7 +59,7 @@ extern "C" void* sub_1408ce3b0(Struct_1408ce3b0_outStruct* outStruct /* src: GUE
     try {
         char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)  // TEB ThreadLocalStoragePointer
         Struct_1408ce3b0_tlsBlock* tlsBlock = (Struct_1408ce3b0_tlsBlock*)((char**)tlsArray)[(unsigned long long)g_tls_index];  // src: GUESS (medium)
-        Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->unk6A0;  // src: GUESS (low)
+        Struct_1408ce3b0_manager* manager = (Struct_1408ce3b0_manager*)tlsBlock->manager;  // src: GUESS (low)
         __m128i slotPair = *(__m128i*)manager->unk128;  // src: GUESS (low)
         u64* heapBase = (u64*)_mm_cvtsi128_si64(slotPair);  // src: GUESS (low)
         unsigned offset = _mm_extract_epi32(slotPair, 2);  // src: GUESS (low)

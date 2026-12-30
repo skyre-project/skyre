@@ -9,7 +9,7 @@ namespace {
 // Struct_1415f90c0_msgList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f90c0_msgList {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* msgListEnd;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1415f90c0_msgList) == 0x18, "Struct_1415f90c0_msgList layout");
@@ -50,12 +50,12 @@ extern "C" UI_DialogMessage* sub_1415f90c0(void* first /* src: GUESS (low) */, v
     UI_DialogMessage* dialogRef = (UI_DialogMessage*)g_UI_DialogMessage_dtor_pUI_DialogMessage;  // src: GUESS (medium)
     outSlot = dialogRef;
     Struct_1415f90c0_msgList* msgList = (Struct_1415f90c0_msgList*)(g_MemoryManager_Shutdown_bb9b0_pGlobalMgr + 0x90);  // src: GUESS (low)
-    char* msgListEnd = (char*)msgList->unk08;  // src: GUESS (medium)
+    char* msgListEnd = (char*)msgList->msgListEnd;  // src: GUESS (medium)
     if ((char*)msgList->unk10 == msgListEnd) {
         std_vector_EmplaceReallocate_2f9c0(msgList, msgListEnd, &outSlot);
         return (UI_DialogMessage*)g_UI_DialogMessage_dtor_pUI_DialogMessage;
     }
     *(void**)msgListEnd = dialogRef;
-    *(unsigned long long*)&msgList->unk08 += 8;
+    *(unsigned long long*)&msgList->msgListEnd += 8;
     return dialogRef;  // src: GUESS (low)
 }

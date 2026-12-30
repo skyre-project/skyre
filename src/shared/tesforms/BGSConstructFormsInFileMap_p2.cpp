@@ -16,7 +16,7 @@ struct Struct_1401fa670_node {
     unsigned char _pad_10[0x8];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    long long unk28;  // 28
+    long long buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fa670_node) == 0x30, "Struct_1401fa670_node layout");
 }
@@ -26,7 +26,7 @@ struct Struct_1401fa670_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401fa670_entry) == 0x18, "Struct_1401fa670_entry layout");
 }
@@ -100,12 +100,12 @@ long long BGSConstructFormsInFileMap::AddCellForm_fa670(TESForm* form /* src: GU
     unsigned hashKey = key;  // src: GUESS (low)
     char* bucketBase = (char*)&node->unk08;  // src: GUESS (low)
     BSCRC32_CRC_4Bytes(&slot, key);
-    long long buckets = node->unk28;  // src: GUESS (medium) bucket array
+    long long buckets = node->buckets;  // src: GUESS (medium) bucket array
     Struct_1401fa670_entry* entry;  // src: GUESS (medium) chain walk cursor
     if (buckets && (entry = (Struct_1401fa670_entry*)(buckets + 0x18LL * ((unsigned)slot & (node->unk0C - 1))),
-                    entry->unk10)) {
+                    entry->next)) {
         while (entry->unk00 != hashKey) {
-            entry = (Struct_1401fa670_entry*)entry->unk10;
+            entry = (Struct_1401fa670_entry*)entry->next;
             if ((long long)entry == node->unk18)
                 goto miss;
         }

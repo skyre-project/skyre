@@ -191,7 +191,7 @@ namespace {
 // Struct_140692100_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140692100_entryData {
     unsigned char _pad_0[0xF4];
-    unsigned int unkF4;  // F4
+    unsigned int flagBits;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140692100_entryData) == 0xF8, "Struct_140692100_entryData layout");
 }
@@ -615,7 +615,7 @@ namespace {
 // Struct_140697b20_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140697b20_owner {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     unsigned short unk122;  // 122
     unsigned char _pad_124[0x4];
@@ -748,9 +748,9 @@ namespace {
 // Struct_140698490_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140698490_rec {
     unsigned char _pad_0[0x88];
-    unsigned int unk88;  // 88
+    unsigned int entriesLeft;  // 88  src: GUESS (low)
     unsigned char _pad_8C[0x4];
-    Struct_140698490_rec_unk90* unk90;  // 90
+    Struct_140698490_rec_unk90* entries;  // 90  src: GUESS (low)
     unsigned char unk98;                // 98
     unsigned char _pad_99[0x7F];
     void* unk118;  // 118
@@ -769,7 +769,7 @@ struct Struct_140698650_extraData {
     unsigned char _pad_0[0x20];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140698650_extraData) == 0x38, "Struct_140698650_extraData layout");
@@ -794,7 +794,7 @@ struct Struct_140698ca0_stateTable {
     unsigned char _pad_12[0xE];
     unsigned long long unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int entryCount;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140698ca0_stateTable) == 0x38, "Struct_140698ca0_stateTable layout");
@@ -1036,7 +1036,7 @@ namespace {
 // Struct_14069fa60_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14069fa60_defaultObjMgr {
     unsigned char _pad_0[0x268];
-    void* unk268;  // 268
+    void* managerPtr;  // 268  src: GUESS (low)
     unsigned char _pad_270[0x999];
     char unkC09;  // C09
     unsigned char _pad_C0A[0x6];
@@ -1252,7 +1252,7 @@ struct Struct_1406a1020_target {
     Struct_1406a1020_unk20* unk20;      // 20
     long unk28;                         // 28
     unsigned char _pad_2C[0x14];
-    void* unk40;  // 40
+    void* subData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a1020_target) == 0x48, "Struct_1406a1020_target layout");
 }
@@ -1345,10 +1345,10 @@ void Actor::HideShieldHelper(void* listRef__p, char enable /* src: GUESS (medium
                 if (entryData) {
                     unsigned flagBits;  // src: GUESS (medium) (bit 0 of +0xf4 flag word)
                     if (enable)
-                        flagBits = entryData->unkF4 | 1;
+                        flagBits = entryData->flagBits | 1;
                     else
-                        flagBits = entryData->unkF4 & 0xfffffffe;  // src: GUESS (low)
-                    entryData->unkF4 = flagBits;
+                        flagBits = entryData->flagBits & 0xfffffffe;  // src: GUESS (low)
+                    entryData->flagBits = flagBits;
                 }
             }
         }
@@ -2118,7 +2118,7 @@ body:
     // Walk the child array; the count is a 16-bit field at owner+0x122.
     if (owner->unk122) {
         do {
-            childArray = (Opaque_140697b20_childArray*)owner->unk118;
+            childArray = (Opaque_140697b20_childArray*)owner->childArray;
             childRef = (NiAVObject*)((char**)childArray)[childIndex];
             if (childRef && NiAVObject_HasSkinInstanceRecursive((long long*)childRef) && Actor_IsSkinnedToLimb(this, (char*)childRef, outList)) {
                 if (!mode)
@@ -2312,9 +2312,9 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
         if (rec != 0 && subObj != 0 && subObj->skinPartition != nullptr) {
             rec = (Struct_140698490_rec*)NiDynamicCast(BSDismemberSkinInstance_ms_RTTI, (char*)subObj);
             if (rec != 0) {
-                if (rec->unk88 != 0) {
-                    unsigned short* entry = (unsigned short*)&rec->unk90->unk02;  // src: GUESS (medium)
-                    unsigned long long entriesLeft = rec->unk88;  // src: GUESS (medium)
+                if (rec->entriesLeft != 0) {
+                    unsigned short* entry = (unsigned short*)&rec->entries->unk02;  // src: GUESS (medium)
+                    unsigned long long entriesLeft = rec->entriesLeft;  // src: GUESS (medium)
                     do {
                         unsigned short key = *entry;  // src: GUESS (medium)
                         char inBand = 0;  // src: GUESS (low)
@@ -2328,18 +2328,18 @@ void Actor::HideDecapitateParts(NiAVObject* obj /* src: GUESS (medium) */, char 
                         if (skipInBand == 0 || inBand == 0) {
                             u64 entryIdx = 0;  // src: GUESS (medium)
                             rec->unk98 = 0;
-                            if ((int)rec->unk88 != 0) {
-                                char* entries = (char*)rec->unk90;  // src: GUESS (medium)
+                            if ((int)rec->entriesLeft != 0) {
+                                char* entries = (char*)rec->entries;  // src: GUESS (medium)
                                 do {
                                     unsigned long long off = entryIdx * 4;  // src: GUESS (medium)
                                     if (*(unsigned short*)(off + 2 + entries) == key) {
                                         *(char*)(off + entries) = inBand;
-                                        entries = (char*)rec->unk90;
+                                        entries = (char*)rec->entries;
                                     }
                                     unsigned int next = (unsigned int)entryIdx + 1;  // src: GUESS (low)
                                     entryIdx = next;
                                     rec->unk98 = rec->unk98 | *(unsigned char*)(off + entries);
-                                } while (entryIdx < rec->unk88);
+                                } while (entryIdx < rec->entriesLeft);
                             }
                         }
                         entry += 2;
@@ -2372,7 +2372,7 @@ void Actor::UpdateDismemberedLimbVel() {
     if (!self->Get3D2()) return;
     NiAVObject* root3D = self->Get3D2();  // src: GUESS (medium)
     NiNode* rootNode = root3D->AsNode();  // src: GUESS (medium)
-    unsigned count = extraData->unk30;  // src: GUESS (medium)
+    unsigned count = extraData->count;  // src: GUESS (medium)
     if (!rootNode) return;
     if (!count) return;
     bhkWorld_Activate(rootNode, 1, 1, 0);
@@ -2447,7 +2447,7 @@ void Actor::CreateDismemberedLimbs() {
 
     TESNPC* objectRef = (TESNPC*)(this->data.objectReference);  // src: GUESS (medium)
     bool comparedOnce = false;  // src: GUESS (low)
-    uint32_t entryCount = stateTable->unk30;  // src: GUESS (medium)
+    uint32_t entryCount = stateTable->entryCount;  // src: GUESS (medium)
     if (!entryCount) {
         return;
     }
@@ -2957,7 +2957,7 @@ void Actor::BlockHit() {
     Opaque_14069fa60_managerPtr* managerPtr;  // src: GUESS (low)
     // Pointer at +0x268 is only read when the flag byte at +0xc09 is set.
     if (defaultObjMgr->unkC09)
-        managerPtr = (Opaque_14069fa60_managerPtr*)defaultObjMgr->unk268;
+        managerPtr = (Opaque_14069fa60_managerPtr*)defaultObjMgr->managerPtr;
     else
         managerPtr = 0;  // src: GUESS (low)
     AD ad(this, (void*)managerPtr);  // src: GUESS (low)
@@ -3139,7 +3139,7 @@ unsigned Actor::GetCurrentProcessEntryValue() {
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(handlePtr, (char**)&smartPtr);  // src: GUESS (low)
         Struct_1406a1020_target* target = (Struct_1406a1020_target*)smartPtr;  // src: GUESS (medium)
         if (target) {
-            TESFurniture* subData = (TESFurniture*)target->unk40;  // src: GUESS (low)
+            TESFurniture* subData = (TESFurniture*)target->subData;  // src: GUESS (low)
             if (subData) {
                 unsigned index = this->currentProcess->GetCurrentFurnitureMarkerID();  // src: GUESS (medium)
                 BSFadeNode* lookup = (BSFadeNode*)((TESObjectREFR*)target)->Get3D2();  // src: GUESS (low)

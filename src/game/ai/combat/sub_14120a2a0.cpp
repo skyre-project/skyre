@@ -22,7 +22,7 @@ struct NiPoint3;
 namespace {
 // Struct_14120a2a0_objPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120a2a0_objPtr {
-    void* unk00;  // 00
+    void* hold;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120a2a0_objPtr) == 0x8, "Struct_14120a2a0_objPtr layout");
 }
@@ -57,7 +57,7 @@ __forceinline void relRef(NiRefObject* obj /* src: GUESS (high) */) {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned sub_14120a2a0(Struct_141204a20* self /* src: GUESS (medium) */, Struct_1411b6b80* ctorArg /* src: GUESS (low) */, float* pos /* src: GUESS (medium) */, Struct_14120a2a0_objPtr* objPtr /* src: GUESS (medium) */) {
-    Opaque_14120a2a0_h2* hold = (Opaque_14120a2a0_h2*)objPtr->unk00;  // src: GUESS (medium)
+    Opaque_14120a2a0_h2* hold = (Opaque_14120a2a0_h2*)objPtr->hold;  // src: GUESS (medium)
     if (hold) _InterlockedIncrement((volatile long*)&((BSPathingDoor*)hold)->_refCount);
     float x = pos[0], y = pos[1], z = pos[2];  // src: GUESS (medium)
     Struct_14120a2a0_arr* arr = (Struct_14120a2a0_arr*)&self->unk08;  // src: GUESS (medium)

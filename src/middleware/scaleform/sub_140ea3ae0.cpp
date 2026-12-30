@@ -57,7 +57,7 @@ struct Struct_140ea3ae0_v5 {
     int unk13C;                         // 13C
     int unk140;                         // 140
     unsigned char _pad_144[0x4];
-    char* unk148;  // 148
+    char* dataOut;  // 148  src: GUESS (low)
     unsigned char _pad_150[0x2268];
 };
 static_assert(sizeof(Struct_140ea3ae0_v5) == 0x23B8, "Struct_140ea3ae0_v5 layout");
@@ -124,7 +124,7 @@ extern "C" long long sub_140ea3ae0(int handle /* src: GUESS (medium) */, Struct_
         cursor->unk140 = nextWriteIndex % 0x40;
         ++cursor->unk138;
     }
-    cursor->unk148 = (char*)dataOut;
+    cursor->dataOut = (char*)dataOut;
     libpadGiantUnlock();
     return 0;
 }

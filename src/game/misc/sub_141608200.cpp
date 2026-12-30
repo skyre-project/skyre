@@ -9,7 +9,7 @@ struct DebugText;
 namespace {
 // Struct_141608200_nameObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141608200_nameObj {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -43,7 +43,7 @@ extern "C" void sub_141608200(UI_Text2* self) {
         pos[3] = posW;
         Struct_141608200_nameObj* nameObj = (Struct_141608200_nameObj*)((((char*)self)[0xE0] != 0) ? ((char*)&self->unk78) : ((char*)&self->unk58));  // src: GUESS (low) picks one of two name holders
         if (nameObj->unk18 >= 0x10u)  // long strings are stored behind a pointer
-            nameObj = (Struct_141608200_nameObj*)nameObj->unk00;
+            nameObj = (Struct_141608200_nameObj*)nameObj->next;
         DebugText* result = CreateTextField_815b0((*(char**)g_pGFxDrawTextManager), nameObj, pos, &self->unk98);  // src: GUESS (low) lookup result
         DebugText* oldObj = self->debugText;  // src: GUESS (medium) previously held object
         DebugText* newObj = result;  // src: GUESS (medium) new object to store

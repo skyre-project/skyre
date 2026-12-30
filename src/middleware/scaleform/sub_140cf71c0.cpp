@@ -8,10 +8,10 @@
 namespace {
 // Struct_140cf71c0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf71c0_a1 {
-    unsigned long long unk00;           // 00
+    unsigned long long size;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long page;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf71c0_a1) == 0x20, "Struct_140cf71c0_a1 layout");
 }
@@ -20,14 +20,14 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140cf71c0(Struct_140cf71c0_a1* self, uint64_t newSize /* src: GUESS (medium) */) {
-    if (newSize <= self->unk00) {
-        if (newSize >= self->unk00) return;
+    if (newSize <= self->size) {
+        if (newSize >= self->size) return;
     } else {
         uint64_t unk08 = self->unk08;
         for (uint64_t i = (newSize + 0x3FF) >> 10; unk08 < i; ++self->unk08) {
             uint64_t unk10 = self->unk10;
             if (unk08 >= unk10) {
-                uint64_t unk18 = self->unk18;
+                uint64_t unk18 = self->page;
                 void* newPage;
                 if (unk18) {
                     newPage = GMemory_pGlobalHeap->vtbl->Realloc(GMemory_pGlobalHeap, (void*)unk18, 8 * unk10 + 0x28);
@@ -35,13 +35,13 @@ extern "C" void sub_140cf71c0(Struct_140cf71c0_a1* self, uint64_t newSize /* src
                     int allocInfo = 2;
                     newPage = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x28, &allocInfo);
                 }
-                self->unk18 = (uint64_t)newPage;
+                self->page = (uint64_t)newPage;
                 self->unk10 += 5;
             }
             int statId = 2;
             void* r = GMemory_pGlobalHeap->vtbl->AllocAutoHeap_E(GMemory_pGlobalHeap, (uint64_t*)self, 0x2000, &statId);
-            ((uint64_t*)self->unk18)[unk08++] = (uint64_t)r;
+            ((uint64_t*)self->page)[unk08++] = (uint64_t)r;
         }
     }
-    self->unk00 = newSize;
+    self->size = newSize;
 }

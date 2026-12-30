@@ -7,7 +7,7 @@ namespace {
 // Struct_141253fc0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141253fc0_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141253fc0_a3) == 0x40, "Struct_141253fc0_a3 layout");
 }
@@ -48,7 +48,7 @@ extern "C" long long sub_141253fc0(Struct_141253fc0_a1* self /* src: GUESS (medi
             typedef void* v12_ff_t;
             v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
             copy = 0;
-            void* function = callbackHolder->unk38;
+            void* function = callbackHolder->function;
             if (function) {
                 copy = (void*)(*(long long (**)(void*, void*))(*(char**)function))(function, buffer);
                 unk38 = self->unk38;

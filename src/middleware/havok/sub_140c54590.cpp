@@ -67,14 +67,14 @@ struct Struct_140c54590_setup {
     unsigned char unk0C[0x14];          // 0C  passed by address
     const uint32_t* unk20;              // 20  count + 1 words
     void* unk28;                        // 28
-    const unsigned char* unk30;         // 30  count records of 0x40 bytes
+    const unsigned char* records;         // 30  count records of 0x40 bytes  src: GUESS (low)
     uint32_t unk38;                     // 38
     uint64_t unk40;                     // 40
 };
 static_assert(sizeof(Struct_140c54590_setup) == 0x48, "Struct_140c54590_setup layout");
 static_assert(offsetof(Struct_140c54590_setup, unk0C) == 0x0C, "unk0C");
 static_assert(offsetof(Struct_140c54590_setup, unk20) == 0x20, "unk20");
-static_assert(offsetof(Struct_140c54590_setup, unk30) == 0x30, "unk30");
+static_assert(offsetof(Struct_140c54590_setup, records) == 0x30, "unk30");
 static_assert(offsetof(Struct_140c54590_setup, unk38) == 0x38, "unk38");
 static_assert(offsetof(Struct_140c54590_setup, unk40) == 0x40, "unk40");
 
@@ -84,7 +84,7 @@ struct Struct_140c54590_header {
         float unk00;                    // 00
         unsigned char unk00Byte;        // 00  overwritten with 0x20 after the float
     };
-    uint16_t unk04;  // 04  link count
+    uint16_t count;  // 04  link count  src: GUESS (low)
     unsigned char _pad_6[0x2];
     uint64_t unk08;                     // 08
     uint32_t unk10;                     // 10  src: GUESS (confidence: high) (block size; added to the buffer pointer)
@@ -111,7 +111,7 @@ extern "C" void sub_140c54590(const Struct_140c54590_setup* setup /* src: GUESS 
     Struct_140c54590_header* header = (Struct_140c54590_header*)*out;
     const int count = setup->count;
     const uint64_t value40 = setup->unk40;
-    const unsigned char* records = setup->unk30;
+    const unsigned char* records = setup->records;
     const float value08 = setup->unk08;
     const float value04 = setup->unk04;
     const uint32_t* words = setup->unk20;
@@ -124,14 +124,14 @@ extern "C" void sub_140c54590(const Struct_140c54590_setup* setup /* src: GUESS 
     header->unk1C = value08;
     header->unk00Byte = 0x20;
     header->unk10 = (links * 0x534 + 0x53) & 0xFFFFFFF0u;
-    header->unk04 = count;
+    header->count = count;
 
     uint32_t* wordDst = (uint32_t*)&((Struct_140c54590_header_el*)header)[(size_t)links].unk40[0];
 #pragma loop(no_vector)
     for (int i = 0; i < count + 1; ++i)
         wordDst[i] = words[i];
 
-    unsigned char* recordDst = (unsigned char*)&((Struct_140c54590_header_el_2*)header)[(size_t)header->unk04].unk44[0];
+    unsigned char* recordDst = (unsigned char*)&((Struct_140c54590_header_el_2*)header)[(size_t)header->count].unk44[0];
     for (int i = 0; i < count; ++i) {
         _mm_storeu_ps((float*)(recordDst + 0x00), _mm_loadu_ps((const float*)(records + 0x00)));
         _mm_storeu_ps((float*)&((Struct_140c54590_recordDst*)recordDst)->unk10[0], _mm_loadu_ps((const float*)&((Struct_140c54590_a2*)records)->unk10[0]));
@@ -143,9 +143,9 @@ extern "C" void sub_140c54590(const Struct_140c54590_setup* setup /* src: GUESS 
 
     header->unk14 = setup->unk38;
     header->unk08 = setup->unk40;
-    const size_t stored = header->unk04;
+    const size_t stored = header->count;
     char* base = *out;
-    sub_140c54760(setup->count, setup->unk0C, setup->unk30, base + 0x20,
+    sub_140c54760(setup->count, setup->unk0C, setup->records, base + 0x20,
                   (char*)&((Struct_140c54590_base_el*)base)[(ptrdiff_t)(3 * count)].unk20[0],
                   (char*)&((Struct_140c54590_header_el*)header)[stored].unk40[0], setup->unk28,
                   (char*)&((Struct_140c54590_header_el_3*)header)[stored].unk20[0], count * 0x3C0);

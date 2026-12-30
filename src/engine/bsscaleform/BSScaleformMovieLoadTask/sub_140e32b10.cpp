@@ -7,7 +7,7 @@ namespace {
 struct Struct_140e32b10_rec {
     unsigned char _pad_0[0xC];
     int unk0C;                          // 0C
-    int unk10;                          // 10
+    int recStart;                          // 10  src: GUESS (low)
     unsigned short unk14;               // 14
     unsigned short unk16;               // 16
     int unk18;                          // 18
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140e32b10_out {
     char* unk00;                        // 00
     long long unk08;                    // 08
-    int unk10;                          // 10
+    int hitIndex;                          // 10  src: GUESS (low)
     int unk14;                          // 14
 };
 static_assert(sizeof(Struct_140e32b10_out) == 0x18, "Struct_140e32b10_out layout");
@@ -35,7 +35,7 @@ namespace {
 // Struct_140e32b10_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e32b10_self {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long recordCount;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x78];
     unsigned char unk88;  // 88
     unsigned char _pad_89[0x7];
@@ -48,7 +48,7 @@ extern "C" void* sub_140e32b10(Struct_140e32b10_self* self /* src: GUESS (high) 
                                void* outRecord /* src: GUESS (medium) */,
                                float* query /* src: GUESS (medium) */) {
     Struct_140e32b10_out* out = (Struct_140e32b10_out*)outRecord;  // src: GUESS (medium)
-    long long recordCount = self->unk08;  // src: GUESS (medium)
+    long long recordCount = self->recordCount;  // src: GUESS (medium)
     s64 lo = 0;  // src: GUESS (medium)
     long long hitIndex = 0;  // src: GUESS (medium)
     if (recordCount) {
@@ -58,7 +58,7 @@ extern "C" void* sub_140e32b10(Struct_140e32b10_self* self /* src: GUESS (high) 
             do {
                 s64 mid = (span >> 1) + lo;  // src: GUESS (medium)
                 Struct_140e32b10_rec* rec = (Struct_140e32b10_rec*)((char**)self->unk00)[mid];  // src: GUESS (medium)
-                float recStart = rec->unk10;  // src: GUESS (medium)
+                float recStart = rec->recStart;  // src: GUESS (medium)
                 int lenA, lenB;
                 if (qy >= recStart && (*(int*)rec >= 0
                                            ? (lenA = rec->unk18, lenB = rec->unk28)
@@ -78,7 +78,7 @@ extern "C" void* sub_140e32b10(Struct_140e32b10_self* self /* src: GUESS (high) 
             hitIndex = lo;
         char** arr = (char**)self->unk00;
         Struct_140e32b10_rec* rec = (Struct_140e32b10_rec*)arr[(unsigned int)hitIndex];  // src: GUESS (low)
-        int recStart = rec->unk10;  // src: GUESS (medium)
+        int recStart = rec->recStart;  // src: GUESS (medium)
         int startFirst = recStart;  // src: GUESS (medium)
         unsigned int flags = *(unsigned int*)rec;  // src: GUESS (medium)
         for (;;) {
@@ -101,14 +101,14 @@ extern "C" void* sub_140e32b10(Struct_140e32b10_self* self /* src: GUESS (high) 
                     bool r = (self->unk88 & 4) != 0;  // src: GUESS (low)
                     out->unk00 = (char*)self;
                     ((char*)out)[0x18] = r;
-                    out->unk10 = hitIndex;
+                    out->hitIndex = hitIndex;
                     out->unk14 = 0;
                     goto done;
                 }
             }
             if (++hitIndex != recordCount) {
                 rec = (Struct_140e32b10_rec*)arr[(unsigned int)hitIndex];
-                recStart = rec->unk10;
+                recStart = rec->recStart;
                 flags = *(unsigned int*)rec;
                 if (recStart == startFirst)
                     continue;
@@ -117,7 +117,7 @@ extern "C" void* sub_140e32b10(Struct_140e32b10_self* self /* src: GUESS (high) 
         }
     }
     out->unk00 = 0;
-    *(long long*)&out->unk10 = 0;
+    *(long long*)&out->hitIndex = 0;
     ((char*)out)[0x18] = 0;
 done:
     out->unk08 = 0;

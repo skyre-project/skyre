@@ -55,7 +55,7 @@ struct Struct_141366b00_a3 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long comment;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_141366b00_a3) == 0x28, "Struct_141366b00_a3 layout");
@@ -201,7 +201,7 @@ extern "C" void* sub_141366b00(Struct_141366b00_a1_2* request /* src: GUESS (med
     JsonWriter_WriteTextMember(json, "source", srcStr);
     void* rsnStr = GetReportReasonString(reportInfo->unk10);
     JsonWriter_WriteTextMember(json, "reason", rsnStr);
-    Opaque_141366b00_comment* comment = (Opaque_141366b00_comment*)reportInfo->unk18;
+    Opaque_141366b00_comment* comment = (Opaque_141366b00_comment*)reportInfo->comment;
     if (comment) {
         JsonWriter_WriteTextMember(json, "comment", comment);
     }

@@ -47,7 +47,7 @@ struct Struct_14032c680_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_14032c680_node* unk10;       // 10
+    Struct_14032c680_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14032c680_node) == 0x18, "Struct_14032c680_node layout");
 }
@@ -119,7 +119,7 @@ extern "C" char sub_14032c680(Opaque_14032c680_table* table /* src: GUESS (mediu
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != (char*)self_->unk10);
         freeCount = self_->unk08;
         freeNode = 0;

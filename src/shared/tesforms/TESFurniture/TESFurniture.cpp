@@ -284,7 +284,7 @@ namespace {
 struct Struct_14026eca0_furniture {
     void* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* linked;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14026eca0_furniture) == 0x48, "Struct_14026eca0_furniture layout");
 }
@@ -950,7 +950,7 @@ bool TESFurniture::fk03_HasFlag10000000() {
 void TESFurniture::UpdateMarkerNodes(char takeKeyPath /* src: GUESS (low) */) {
     SKD_FN(14026eca0);
     Struct_14026eca0_furniture* furniture /* src: GUESS (low) */ = (Struct_14026eca0_furniture*)this;
-    void* linked = furniture->unk40;  // src: GUESS (low) (field at +0x40, null-checked first)
+    void* linked = furniture->linked;  // src: GUESS (low) (field at +0x40, null-checked first)
     if (linked == nullptr) {
         return;
     }

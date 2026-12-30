@@ -17,7 +17,7 @@ namespace {
 // Struct_14079a000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14079a000_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -28,7 +28,7 @@ extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void* sub_14079a000(Struct_14079a000_self* self /* src: GUESS (medium) */) {
     try {
-        Struct_14079a000_entries* entries = (Struct_14079a000_entries*)self->unk08;  // src: GUESS (medium)
+        Struct_14079a000_entries* entries = (Struct_14079a000_entries*)self->entries;  // src: GUESS (medium)
         int* count = (int*)&self->unk18;  // src: GUESS (medium)
         if (entries) {
             if (*count) {

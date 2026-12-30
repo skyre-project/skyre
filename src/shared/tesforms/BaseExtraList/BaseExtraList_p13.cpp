@@ -20,9 +20,9 @@ struct Struct_140167f30_children {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* dataBase;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140167f30_children) == 0x30, "Struct_140167f30_children layout");
@@ -43,18 +43,18 @@ void BaseExtraList::RemoveLinkedRefChild(int* value /* src: GUESS (medium) */) {
     Struct_140167f30_children* children = (Struct_140167f30_children*)this->GetExtraByType(0x51);  // src: GUESS (medium)
     if (children != 0) {
         unsigned long long index = 0;  // src: GUESS (medium)
-        unsigned count = children->unk28;  // src: GUESS (medium)
+        unsigned count = children->count;  // src: GUESS (medium)
         if (count != 0) {
             do {
-                long long* entries = (long long*)&children->unk18;  // src: GUESS (low)
+                long long* entries = (long long*)&children->dataBase;  // src: GUESS (low)
                 if (children->unk10 >= 0) entries = *(long long**)entries;
                 if (((Struct_140167f30_entries_el*)entries)[index].unk08 == *value) {
                     unsigned shift = (count - (unsigned)index != 1);  // src: GUESS (low)
-                    long long* dataBase = (long long*)&children->unk18;  // src: GUESS (low)
-                    if (children->unk10 >= 0) dataBase = (long long*)children->unk18;
-                    BSTArrayBase_MoveItems(&children->unk28, dataBase, index, count - shift, shift, 0x10);
-                    children->unk28 = (int)children->unk28 - 1;
-                    count = children->unk28;
+                    long long* dataBase = (long long*)&children->dataBase;  // src: GUESS (low)
+                    if (children->unk10 >= 0) dataBase = (long long*)children->dataBase;
+                    BSTArrayBase_MoveItems(&children->count, dataBase, index, count - shift, shift, 0x10);
+                    children->count = (int)children->count - 1;
+                    count = children->count;
                 } else {
                     index = (unsigned)index + 1;
                 }

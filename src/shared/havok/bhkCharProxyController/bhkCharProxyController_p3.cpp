@@ -37,9 +37,9 @@ namespace {
 // Struct_141098210_slotOwner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141098210_slotOwner {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* slotArray;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int slotCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141098210_slotOwner) == 0x20, "Struct_141098210_slotOwner layout");
@@ -101,9 +101,9 @@ unsigned long bhkCharProxyController::GetProxies(void* slotOwner__p) {
     }
 
     // Release every held reference in the slot array, then clear the count.
-    slotArray = (char*)slotOwner->unk08;
+    slotArray = (char*)slotOwner->slotArray;
     if (slotArray) {
-        slotCount = slotOwner->unk18;
+        slotCount = slotOwner->slotCount;
         if (slotCount) {
             remaining = slotCount;
             do {
@@ -116,7 +116,7 @@ unsigned long bhkCharProxyController::GetProxies(void* slotOwner__p) {
                 --remaining;
             } while (remaining);
         }
-        slotOwner->unk18 = 0;
+        slotOwner->slotCount = 0;
     }
 
     BSScrapArray_SetSize_99760(slotOwner, g_bhkCharProxyController_BSTArrayBase);
@@ -127,7 +127,7 @@ unsigned long bhkCharProxyController::GetProxies(void* slotOwner__p) {
         if (g_bhkCharProxyController_data >= 0)
             globalList = (long long*)*(long long*)g_bhkCharProxyController_data_2;
         newEntry = globalList[j];
-        slotPtr = (s64*)ARRAY_ELEMENT(void*, slotOwner->unk08, j);
+        slotPtr = (s64*)ARRAY_ELEMENT(void*, slotOwner->slotArray, j);
         oldEntry = *slotPtr;
         if (oldEntry != newEntry) {
             if (newEntry)

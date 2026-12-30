@@ -33,7 +33,7 @@ namespace {
 // Struct_14062b390_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14062b390_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14062b390_homeBucket) == 0x18, "Struct_14062b390_homeBucket layout");
 }
@@ -124,11 +124,11 @@ restart:
             *(char**)&bucket->unk10 = (char*)freeNode;
         } else {
             Struct_14062b390_chain_2* chain;  // src: GUESS (medium)
-            for (chain = (Struct_14062b390_chain_2*)homeBucket->unk10; (char*)chain != (char*)bucket; chain = (Struct_14062b390_chain_2*)chain->unk10)
+            for (chain = (Struct_14062b390_chain_2*)homeBucket->freeNode; (char*)chain != (char*)bucket; chain = (Struct_14062b390_chain_2*)chain->unk10)
                 homeBucket = (Struct_14062b390_homeBucket*)chain;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((__m128i*)bucket));
             *(void**)&freeNode->unk10 = bucket->unk10;
-            homeBucket->unk10 = (char*)freeNode;
+            homeBucket->freeNode = (char*)freeNode;
             void* oldHead = table->sentinel;  // src: GUESS (medium)
             bucket->unk00 = *key;
             BSFixedString_ctor_b1040(&bucket->unk08, value);

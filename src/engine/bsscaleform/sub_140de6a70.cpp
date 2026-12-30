@@ -25,7 +25,7 @@ namespace {
 // Struct_140de6a70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de6a70_entry {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* valueRef;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de6a70_entry) == 0x10, "Struct_140de6a70_entry layout");
 }
@@ -74,7 +74,7 @@ LABEL_6:
         // bucket is free: claim it directly
         node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
         node->unk20 = *(unsigned long long*)entry->unk00;
-        unsigned long long* valueRef = (unsigned long long*)entry->unk08;  // src: GUESS (medium)
+        unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
         result = *valueRef;
         if (result) {
             RefCountImpl_AddRef((void*)result);
@@ -93,7 +93,7 @@ LABEL_6:
             // occupant belongs to this bucket: chain the new node after it
             sub_140de7040(&freeNode->unk10, &node->unk10);  // src: GUESS (low)
             node->unk20 = *(unsigned long long*)entry->unk00;
-            unsigned long long* valueRef = (unsigned long long*)entry->unk08;  // src: GUESS (medium)
+            unsigned long long* valueRef = (unsigned long long*)entry->valueRef;  // src: GUESS (medium)
             if (*valueRef)
                 RefCountImpl_AddRef((void*)*valueRef);
             unsigned long long oldValue = node->unk28;  // src: GUESS (low)
@@ -121,7 +121,7 @@ LABEL_6:
             freeNode->unk28 = oldVal;
             *link = freeIdx;
             node->unk20 = *(unsigned long long*)entry->unk00;
-            u64* valueRef2 = (u64*)entry->unk08;  // src: GUESS (medium)
+            u64* valueRef2 = (u64*)entry->valueRef;  // src: GUESS (medium)
             if (*valueRef2)
                 RefCountImpl_AddRef((void*)(*valueRef2));
             unsigned long long oldValue2 = node->unk28;  // src: GUESS (low)

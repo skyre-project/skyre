@@ -8,7 +8,7 @@ namespace {
 struct Struct_140129f50_o {
     void* unk00;                        // 00
     unsigned char unk08[0x38];          // 08  src: SHAPE (embedded object: address only)
-    char* unk40;                        // 40
+    char* pendingFn;                        // 40  src: GUESS (low)
     unsigned char _pad_48[0x10];
     void* unk58;                        // 58
 };
@@ -52,8 +52,8 @@ extern "C" void sub_140129f50(void) {
             Struct_140129f50_o* o = (Struct_140129f50_o*)((char**)g_pEntry_3)[i];
             if (o) {
                 if (o->unk58) FunctorHolder_dtor(o->unk58);  // retail passes it (Hex-Rays dropped the argument, 2026-11-11)
-                char* pendingFn = o->unk40;
-                if (pendingFn) { vdel(pendingFn, pendingFn != (char*)&o->unk08); o->unk40 = 0; }
+                char* pendingFn = o->pendingFn;
+                if (pendingFn) { vdel(pendingFn, pendingFn != (char*)&o->unk08); o->pendingFn = 0; }
                 operator_delete_sized(o, 0x60);
                 cnt = g_TESFileContainer_KillAll_BSTArrayBase;
             }

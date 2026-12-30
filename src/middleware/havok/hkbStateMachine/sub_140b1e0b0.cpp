@@ -44,13 +44,13 @@ struct Struct_140b1e0b0_internalStateIn {
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
     int unk48;                          // 48
     unsigned char _pad_4C[0x4];
-    unsigned int unk50;                 // 50
-    unsigned int unk54;                 // 54
+    unsigned int timeInState;                 // 50  src: GUESS (medium)
+    unsigned int lastLocalTime;                 // 54  src: GUESS (medium)
     unsigned int unk58;                 // 58
-    unsigned int unk5C;                 // 5C
-    unsigned int unk60;                 // 60
-    unsigned char unk64;                // 64
-    unsigned char unk65;                // 65
+    unsigned int stateID;                 // 5C  src: GUESS (medium)
+    unsigned int nextStartStateIndexOverride;                 // 60  src: GUESS (medium)
+    unsigned char stateOrTransitionChanged;                // 64  src: GUESS (medium)
+    unsigned char echoNextUpdate;                // 65  src: GUESS (medium)
     unsigned char _pad_66[0x2];
 };
 static_assert(sizeof(Struct_140b1e0b0_internalStateIn) == 0x68, "Struct_140b1e0b0_internalStateIn layout");
@@ -139,11 +139,11 @@ extern "C" void sub_140b1e0b0(hkbStateMachine* self, Struct_140b1e0b0_internalSt
     AssignBytes((char*)&self->transitionFlags, (char*)&internalStateIn->unk20);
     AssignBytes((char*)&self->wildcardTransitionFlags, (char*)&internalStateIn->unk30);
     AssignRecords((char*)&self->delayedTransitions, (char* const*)&internalStateIn->unk40, internalStateIn->unk48, 0x18, false);
-    *(unsigned int*)&self->timeInState = internalStateIn->unk50;
-    *(unsigned int*)&self->lastLocalTime = internalStateIn->unk54;
+    *(unsigned int*)&self->timeInState = internalStateIn->timeInState;
+    *(unsigned int*)&self->lastLocalTime = internalStateIn->lastLocalTime;
     hkbStateMachine_setCurrentStateID(self, internalStateIn->unk58);
-    self->previousStateID = internalStateIn->unk5C;
-    self->nextStartStateIndexOverride = internalStateIn->unk60;
-    *(unsigned char*)&self->stateOrTransitionChanged = internalStateIn->unk64;
-    *(unsigned char*)&self->echoNextUpdate = internalStateIn->unk65;
+    self->previousStateID = internalStateIn->stateID;
+    self->nextStartStateIndexOverride = internalStateIn->nextStartStateIndexOverride;
+    *(unsigned char*)&self->stateOrTransitionChanged = internalStateIn->stateOrTransitionChanged;
+    *(unsigned char*)&self->echoNextUpdate = internalStateIn->echoNextUpdate;
 }

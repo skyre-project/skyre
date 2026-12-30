@@ -105,7 +105,7 @@ struct Struct_14045f920_t {
     float unk54;                        // 54
     float unk58;                        // 58
     float unk5C;                        // 5C
-    char* unk60;                        // 60
+    char* targetCell;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045f920_t) == 0x68, "Struct_14045f920_t layout");
 }
@@ -153,7 +153,7 @@ struct Struct_14045f920_t2 {
     float unk54;                        // 54
     float unk58;                        // 58
     float unk5C;                        // 5C
-    char* unk60;                        // 60
+    char* targetCell;                        // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045f920_t2) == 0x68, "Struct_14045f920_t2 layout");
 }
@@ -208,9 +208,9 @@ struct Struct_14045f6c0_factoryMgr {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x180];
-    void* unk1A0;  // 1A0
+    void* table;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045f6c0_factoryMgr) == 0x1A8, "Struct_14045f6c0_factoryMgr layout");
 }
@@ -435,7 +435,7 @@ namespace {
 struct Struct_1404612e0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    long long unk08;  // 08
+    long long entryPtr;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404612e0_entry) == 0x10, "Struct_1404612e0_entry layout");
 }
@@ -584,12 +584,12 @@ void BGSProcedureActivateExecState::LoadGame(BGSLoadGameBuffer* stream /* src: G
         Struct_14045f6c0_factoryMgr* factoryMgr = (Struct_14045f6c0_factoryMgr*)BSTSingletonImplicit_QInstance();  // src: GUESS (medium) factory manager singleton
         unsigned hash;  // src: GUESS (low) hash of key string
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyStr.data);  // CRC32Calculator::SizeOf64
-        FactoryEntry* table = (FactoryEntry*)factoryMgr->unk1A0;
+        FactoryEntry* table = (FactoryEntry*)factoryMgr->table;
         if (table) {
             unsigned mask = factoryMgr->unk0C - 1;
             FactoryEntry* entry = &table[hash & mask];
             if (entry->next != nullptr) {
-                FactoryEntry* sentinel = (FactoryEntry*)factoryMgr->unk18;
+                FactoryEntry* sentinel = (FactoryEntry*)factoryMgr->sentinel;
                 while (entry->key != keyStr.data) {
                     entry = entry->next;
                     if (entry == sentinel)
@@ -761,7 +761,7 @@ void BGSProcedureActivateExecState::ProcessHigh(char** ctx) {
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
                 Struct_14045f920_t* t = (Struct_14045f920_t*)f.target;
-                char* targetCell = t->unk60;
+                char* targetCell = t->targetCell;
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)t);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
@@ -905,7 +905,7 @@ L_8ab:
                 unsigned m = actor->actorState1.lifeState & 0x1c0000;
                 float rad = (m == 0 || m == 0x140000) ? gf(fAIMarkerDestinationRadius) : gf(fAIMarkerDestinationRadius) * radiusScale;
                 Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-                char* targetCell = targetData->unk60;
+                char* targetCell = targetData->targetCell;
                 float s = AIProcess_GetFurnitureEntryAngle((char*)proc);
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
                 *(char**)&this->location = BGSAIWorldLocationPointRadius_Create_48ee0(AIProcess_GetFurnitureEntryPosition((char*)proc), targetCell, loc, rad, s);
@@ -984,7 +984,7 @@ L_8ab:
             }
             {
                 Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-                char* targetCell = targetData->unk60;
+                char* targetCell = targetData->targetCell;
                 char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
                 if (!Actor_SetPathfindingGoal_a57e0((char*)actor, &targetData->unk54, targetCell, loc, speed, 0)) goto L_13e3;
                 Actor_GetCurrentPathingRequest(actor, (char*)&this->request);
@@ -1015,7 +1015,7 @@ L_8ab:
             f.pos[1] = ry;
             rz += targetData->unk5C;
             f.pos[2] = rz;
-            char* targetCell = targetData->unk60;
+            char* targetCell = targetData->targetCell;
             float angleTolerance = gf(fIdleMarkerAngleTolerance) * kDeg;
             char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
             if (!Actor_SetPathfindingGoalAndAngle_a5960((char*)actor, f.pos, targetCell, loc, extraRadius, speed, angleTolerance, 0)) goto L_13e3;
@@ -1031,7 +1031,7 @@ L_8ab:
             char* slot = (char*)&this->request;
             BSTSmartPointer_assign_sub(slot, req);
             Struct_14045f920_t2* targetData = (Struct_14045f920_t2*)f.target;
-            char* targetCell = targetData->unk60;
+            char* targetCell = targetData->targetCell;
             char* loc = TESObjectREFR_GetWorldSpace((char*)targetData);
             actor->BuildRequest(slot, &targetData->unk54, (TESObjectCELL*)targetCell, (TESForm*)loc, speed, 0);
             BSPathingGoal_SetPointToFace(*(char**)slot + 0x48, &((TESObjectREFR*)f.target)->data.location, gf(fDefaultAngleTolerance) * kDeg);
@@ -1419,7 +1419,7 @@ void BGSProcedureActivateExecState::SetLocationFromTarget(Struct_14045c070* keyR
                 int index = foundId & 0xFFFFF;  // src: GUESS (medium)
                 int flagsMask = foundId & 0x3F00000;  // src: GUESS (medium)
                 Struct_1404612e0_entry* entry = (Struct_1404612e0_entry*)&BSPointerHandleManager_5_HandleEntries[4 * index];  // src: GUESS (medium)
-                long long entryPtr = entry->unk08;  // src: GUESS (medium)
+                long long entryPtr = entry->entryPtr;  // src: GUESS (medium)
                 TESObjectREFR* candidate = (TESObjectREFR*)(entryPtr - 0x20);  // src: GUESS (medium)
                 if (!entryPtr)
                     candidate = 0;

@@ -23,9 +23,9 @@ namespace {
 // Struct_140212400_rightNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140212400_rightNode {
     unsigned char _pad_0[0x1F0];
-    long long unk1F0;                   // 1F0
+    long long childSave;                   // 1F0  src: GUESS (low)
     unsigned char unk1F8[0x204];        // 1F8  src: SHAPE (embedded object: address only)
-    unsigned int unk3FC;                // 3FC
+    unsigned int keyCount;                // 3FC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140212400_rightNode) == 0x400, "Struct_140212400_rightNode layout");
 }
@@ -42,7 +42,7 @@ extern "C" void ShiftSlotRunUpByOne(char* node, unsigned idx, unsigned count);  
 extern "C" long long BTreeNode_CopyKeysAndChildren(char* dst, unsigned dstStart, char* src, unsigned srcStart, unsigned count);  // 140210be0
 
 extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUESS (medium) */, char* leftNode /* src: GUESS (medium) */, s64* key /* src: GUESS (medium) */, long long pendingChild /* src: GUESS (medium) */, unsigned insertIdx /* src: GUESS (medium) */, char* parentNode /* src: GUESS (medium) */, unsigned sepIdx /* src: GUESS (medium) */) {
-    unsigned keyCount = rightNode->unk3FC;  // src: GUESS (medium)
+    unsigned keyCount = rightNode->keyCount;  // src: GUESS (medium)
     long long childSave = pendingChild;  // src: GUESS (low)
     unsigned origCount = keyCount;  // src: GUESS (medium)
     if (keyCount < 0x3e) {
@@ -57,7 +57,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
             crt_memmove_s_0c1d0(&shifted->unk1F8, (unsigned)copyBytes, &rightNode->unk1F8, (unsigned)copyBytes);
             childSave = pendingChild;
         }
-        *(long long*)((char*)rightNode + 8 * shiftCount + 0x1f0) = rightNode->unk1F0;
+        *(long long*)((char*)rightNode + 8 * shiftCount + 0x1f0) = rightNode->childSave;
         s64* sepSlot = (s64*)(parentNode + 8ll * sepIdx);  // src: GUESS (medium)
         s64* rightSlot = (s64*)((char*)rightNode - 8 + 8 * shiftCount);  // src: GUESS (low)
         if (rightSlot) {
@@ -75,13 +75,13 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
             if ((int)leftKeep == (int)insertIdx) {
                 *sepSlot = *key;
                 BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
-                rightNode->unk1F0 = childSave;
+                rightNode->childSave = childSave;
             } else {
                 long long idxRight = insertIdx - (unsigned)leftKeep;  // src: GUESS (low)
                 long long idxPrev = insertIdx - (unsigned)leftKeep - 1;  // src: GUESS (low)
                 crt_memcpy_s_0c240(parentNode + 8ll * sepIdx, 8, leftNode + 8 * leftKeep, 8);
                 long long upperIdx = (unsigned)(mid + 2);  // src: GUESS (low)
-                rightNode->unk1F0 = *(long long*)(leftNode + 8 * upperIdx + 0x1f0);
+                rightNode->childSave = *(long long*)(leftNode + 8 * upperIdx + 0x1f0);
                 BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, upperIdx, idxPrev);
                 ((long long*)rightNode)[idxPrev] = *key;
                 *(long long*)((char*)rightNode + 8 * idxRight + 0x1f0) = pendingChild;
@@ -90,7 +90,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
             goto l20;
         }
         BTreeNode_CopyKeysAndChildren((char*)rightNode, 0, leftNode, leftKeep, shiftCount - 1);
-        rightNode->unk1F0 = *(long long*)(leftNode + 8 * leftKeep + 0x1f0);
+        rightNode->childSave = *(long long*)(leftNode + 8 * leftKeep + 0x1f0);
         s64* midKey = (s64*)(leftNode + 8 * mid);  // src: GUESS (medium)
         if (sepSlot) {
             if (midKey) {
@@ -101,7 +101,7 @@ extern "C" char sub_140212400(Struct_140212400_rightNode* rightNode /* src: GUES
                 *(long long*)(leftNode + 8ll * (insertIdx + 1) + 0x1f0) = childSave;
             l20:
                 ((Struct_140212400_leftNode*)leftNode)->unk3FC = leftKeep;
-                rightNode->unk3FC = (unsigned)shiftCount + origCount;
+                rightNode->keyCount = (unsigned)shiftCount + origCount;
                 return 1;
             }
             *sepSlot = 0;

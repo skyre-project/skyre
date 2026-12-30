@@ -51,12 +51,12 @@ static_assert(sizeof(Struct_14021e5e0_seqCurrent) == 0x88, "Struct_14021e5e0_seq
 namespace {
 // Struct_14021e5e0_seq: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14021e5e0_seq {
-    Struct_14021e5e0_nextNode* unk00;  // 00
+    Struct_14021e5e0_nextNode* nextNode;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    Struct_14021e5e0_seqCurrent* unk10;  // 10
+    Struct_14021e5e0_seqCurrent* seqCurrent;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* headNode;                        // 20  src: GUESS (low)
+    void* rangeBegin;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14021e5e0_seq) == 0x30, "Struct_14021e5e0_seq layout");
 }
@@ -114,18 +114,18 @@ extern "C" void sub_14021e5e0(Struct_14021e5e0_seq* seq /* src: GUESS (low) */, 
     containerBytes->unk10 = nullptr;
     containerBytes->unk20 = nullptr;
     containerBytes->unk28 = nullptr;
-    headNode = (void**)seq->unk20;
-    Struct_14021e5e0_seqCurrent* seqCurrent = seq->unk10;  // src: GUESS (low)
-    if (seq->unk28 == (void*)headNode) {
+    headNode = (void**)seq->headNode;
+    Struct_14021e5e0_seqCurrent* seqCurrent = seq->seqCurrent;  // src: GUESS (low)
+    if (seq->rangeBegin == (void*)headNode) {
         nextNode = (Struct_14021e5e0_nextNode*)rangeBegin;
         rangeBegin = headNode;
         if (seqCurrent != nullptr && (char*)&seqCurrent->unk80 <= (char*)headNode && (cursorNode = (void**)seqCurrent->unk80) != nullptr) {
             rangeBegin = cursorNode;
         }
     } else {
-        nextNode = seq->unk00;
+        nextNode = seq->nextNode;
         if (nextNode != nullptr) {
-            rangeBegin = (void**)seq->unk28;
+            rangeBegin = (void**)seq->rangeBegin;
         }
     }
     if (seqCurrent != nullptr && (char*)&seqCurrent->unk80 <= (char*)headNode && (cursorNode = (void**)seqCurrent->unk80) != nullptr) {

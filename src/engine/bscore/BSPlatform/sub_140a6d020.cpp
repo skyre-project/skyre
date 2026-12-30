@@ -9,7 +9,7 @@ namespace {
 struct Struct_140a6d020_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* entryName;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6d020_entry) == 0x10, "Struct_140a6d020_entry layout");
 }
@@ -31,9 +31,9 @@ namespace {
 struct Struct_140a6d020_keyRecord {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* keyNameSrc;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* keyTagSrc;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a6d020_keyRecord) == 0x20, "Struct_140a6d020_keyRecord layout");
 }
@@ -68,17 +68,17 @@ extern "C" void sub_140a6d020(Struct_140a6eb30* recordList /* src: GUESS (low) *
             BSStr& keyName = rec.s1;  // src: GUESS (low)
             keyName.data = nullptr;
             keyName.len = 0;
-            const char* keyNameSrc = (const char*)keyRecord->unk08;  // src: GUESS (low)
+            const char* keyNameSrc = (const char*)keyRecord->keyNameSrc;  // src: GUESS (low)
             if (!keyNameSrc) keyNameSrc = str_Empty_19;
             BSString_Set_0d710(&keyName, keyNameSrc, 0);
             BSStr& keyTag = rec.s2;  // src: GUESS (low)
             keyTag.data = nullptr;
             keyTag.len = 0;
-            const char* keyTagSrc = (const char*)keyRecord->unk18;  // src: GUESS (low)
+            const char* keyTagSrc = (const char*)keyRecord->keyTagSrc;  // src: GUESS (low)
             if (!keyTagSrc) keyTagSrc = str_Empty_19;
             BSString_Set_0d710(&keyTag, keyTagSrc, 0);
             const char* entryName = str_Empty_19;  // src: GUESS (low)
-            if (entry->unk08) entryName = (const char*)entry->unk08;
+            if (entry->entryName) entryName = (const char*)entry->entryName;
             const char* keyStr = str_Empty_19;  // src: GUESS (low)
             if (keyName.data) keyStr = keyName.data;
             bool namesMatch;  // src: GUESS (low)

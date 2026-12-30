@@ -44,7 +44,7 @@ namespace {
 // Struct_14042d4a0_base: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14042d4a0_base {
     unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
+    unsigned int bucketIndex;  // 228  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042d4a0_base) == 0x22C, "Struct_14042d4a0_base layout");
 }
@@ -53,7 +53,7 @@ namespace {
 // Struct_14042d4a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14042d4a0_node {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long headPtr;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14042d4a0_node) == 0x20, "Struct_14042d4a0_node layout");
 }
@@ -73,8 +73,8 @@ extern "C" void sub_14042d4a0(Struct_14042d4a0_base* base /* src: GUESS (medium)
         unsigned int bucketIdx;  // src: GUESS (high) (CAS-flipped index selects bucket)
         bool casOk;  // src: GUESS (high) (CAS success flag)
         do {
-            bucketIdx = base->unk228;
-            long old = _InterlockedCompareExchange((volatile long*)&base->unk228,  // src: GUESS (medium) (CAS result)
+            bucketIdx = base->bucketIndex;
+            long old = _InterlockedCompareExchange((volatile long*)&base->bucketIndex,  // src: GUESS (medium) (CAS result)
                                                    (bucketIdx - 1) & 1, bucketIdx);
             casOk = (unsigned int)old == bucketIdx;
         } while (!casOk);
@@ -96,8 +96,8 @@ extern "C" void sub_14042d4a0(Struct_14042d4a0_base* base /* src: GUESS (medium)
             if (node == 0) {
                 popOk = false;
             } else {
-                *headPtr = node->unk18;
-                node->unk18 = 0;
+                *headPtr = node->headPtr;
+                node->headPtr = 0;
                 popped = node;
                 popOk = true;
                 if (*headPtr == 0)

@@ -39,7 +39,7 @@ struct Struct_141399990_a1 {
     char* unk00;  // 00
     unsigned char _pad_8[0x18];
     char* unk20;                        // 20
-    void* unk28;                        // 28
+    void* ctrl;                        // 28  src: GUESS (low)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
 };
@@ -158,10 +158,10 @@ extern "C" void sub_141399990(
         sub_141399800((char*)found, user);
         if (found->unk28 == 0) {
             crt_Lock_shared_ptr_spin_lock();
-            RefBlock* ctrl = (RefBlock*)notifications->unk28;
+            RefBlock* ctrl = (RefBlock*)notifications->ctrl;
             if (ctrl) {
                 _InterlockedIncrement(&ctrl->uses);
-                ctrl = (RefBlock*)notifications->unk28;
+                ctrl = (RefBlock*)notifications->ctrl;
             }
             Struct_141399990_target* target = (Struct_141399990_target*)notifications->unk20;
             crt_Unlock_shared_ptr_spin_lock();

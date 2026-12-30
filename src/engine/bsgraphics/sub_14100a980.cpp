@@ -21,7 +21,7 @@ namespace {
 // Struct_14100a980_recordArray: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100a980_recordArray {
     unsigned char _pad_0[0x48];
-    long long unk48;  // 48
+    long long device;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100a980_recordArray) == 0x50, "Struct_14100a980_recordArray layout");
 }
@@ -32,9 +32,9 @@ namespace {
 struct Struct_14100a980_texDesc {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
+    unsigned int arrayCount;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x1];
-    unsigned char unk0D;                // 0D
+    unsigned char arrayFlag;                // 0D  src: GUESS (low)
     unsigned char unk0E;                // 0E
     unsigned char _pad_F[0x1];
 };
@@ -45,7 +45,7 @@ namespace {
 // Struct_14100a980_recordEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14100a980_recordEntry {
     unsigned char _pad_0[0x2018];
-    long long unk2018;  // 2018
+    long long context;  // 2018  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100a980_recordEntry) == 0x2020, "Struct_14100a980_recordEntry layout");
 }
@@ -59,7 +59,7 @@ struct Fr {
 }
 
 extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* src: GUESS (low) */, unsigned int recordIndex /* src: GUESS (medium) */, __int64 unusedArg /* src: GUESS (low) */, Struct_14100a980_texDesc* texDesc /* src: GUESS (medium) */) {
-    unsigned char arrayFlag = texDesc->unk0D;  // src: GUESS (medium)
+    unsigned char arrayFlag = texDesc->arrayFlag;  // src: GUESS (medium)
     int typelessFmt;  // src: GUESS (low)
     unsigned int viewFmtA;  // src: GUESS (low)
     int viewFmtB;  // src: GUESS (low)
@@ -80,8 +80,8 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
     if (arrayFlag) typelessFmt = 0x2C;
     f.d19 = texDesc->unk04;
     if (arrayFlag) viewFmtB = 0x2E;
-    __int64 device = recordArray->unk48;  // src: GUESS (medium)
-    f.d21 = texDesc->unk08;
+    __int64 device = recordArray->device;  // src: GUESS (medium)
+    f.d21 = texDesc->arrayCount;
     f.d22 = typelessFmt;
     f.d20 = 1;
     f.d23 = 1;
@@ -91,9 +91,9 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
     f.d27 = 0;
     f.d28 = 0;
     Struct_14100a980_recordEntry* recordEntry = (Struct_14100a980_recordEntry*)&((Struct_14100a980_recordArray_el*)recordArray)[recordIndex];  // src: GUESS (medium)
-    ((void (*)(void*, unsigned int*, long long, long long))(*(ID3D11Device_vtbl**)device)->CreateTexture2D)((void*)device, &f.d18, 0, (long long)&recordEntry->unk2018);
+    ((void (*)(void*, unsigned int*, long long, long long))(*(ID3D11Device_vtbl**)device)->CreateTexture2D)((void*)device, &f.d18, 0, (long long)&recordEntry->context);
     f.d12 = viewFmtA;
-    bool notArray = texDesc->unk0D == 0;  // src: GUESS (medium)
+    bool notArray = texDesc->arrayFlag == 0;  // src: GUESS (medium)
     f.d14 = 0;
     f.d15 = 0;
     int arraySize = 1;  // src: GUESS (low)
@@ -105,7 +105,7 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
     f.d11 = 0;
     f.d4 = 0;
     f.d5 = 0;
-    unsigned int arrayCount = texDesc->unk08;  // src: GUESS (medium)
+    unsigned int arrayCount = texDesc->arrayCount;  // src: GUESS (medium)
     f.d6 = viewFmtA;
     f.d7 = 3;
     unsigned int i = 0;  // src: GUESS (high)
@@ -128,10 +128,10 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
             }
             __int64 slotPtr = (unsigned long long)&((Struct_14100a980_recordArray_el_2*)recordArray)[(baseOffset + i)];  // src: GUESS (low)
             ((void (*)(void*, __int64, unsigned int*, __int64))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateDepthStencilView)(
-                BSGraphics_pDevice, recordEntry->unk2018, &f.d12, slotPtr + 0x2020);
+                BSGraphics_pDevice, recordEntry->context, &f.d12, slotPtr + 0x2020);
             ((void (*)(void*, __int64, unsigned int*, __int64))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateDepthStencilView)(
-                BSGraphics_pDevice, recordEntry->unk2018, &f.d6, slotPtr + 0x2060);
-            arrayCount = texDesc->unk08;
+                BSGraphics_pDevice, recordEntry->context, &f.d6, slotPtr + 0x2060);
+            arrayCount = texDesc->arrayCount;
             ++i;
         } while (i < arrayCount);
     }
@@ -142,9 +142,9 @@ extern "C" __int64 sub_14100a980(Struct_14100a980_recordArray* recordArray /* sr
         f.d5 = arrayCount;
     }
     __int64 hresult = ((__int64 (*)(void*, __int64, unsigned int*, __int64))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(  // src: GUESS (low)
-        BSGraphics_pDevice, recordEntry->unk2018, &f.d0, (__int64)recordEntry + 0x20A0);  // src: GUESS (low)
-    if (texDesc->unk0D) {
-        __int64 ctx = recordEntry->unk2018;  // src: GUESS (low)
+        BSGraphics_pDevice, recordEntry->context, &f.d0, (__int64)recordEntry + 0x20A0);  // src: GUESS (low)
+    if (texDesc->arrayFlag) {
+        __int64 ctx = recordEntry->context;  // src: GUESS (low)
         f.d0 = 0x2F;
         return ((__int64 (*)(void*, __int64, unsigned int*, __int64))(*(ID3D11Device_vtbl**)BSGraphics_pDevice)->CreateShaderResourceView)(
             BSGraphics_pDevice, ctx, &f.d0, (__int64)recordEntry + 0x20A8);

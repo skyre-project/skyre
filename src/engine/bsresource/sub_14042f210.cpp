@@ -44,8 +44,8 @@ namespace {
 // Struct_14042f210_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14042f210_table {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* slots;                        // 40  src: GUESS (low)
+    int probeLeft;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -103,11 +103,11 @@ extern "C" void sub_14042f210(Struct_14042f210_table* table /* src: GUESS (mediu
     status = 2;
     if (BSFaceGenDB_TRI_DBTraits_IsReleasable(entry, &entry->unk28) &&
         _InterlockedCompareExchange((volatile long*)&entry->unk0C, 0x70000000, 0x40000000) == 0x40000000) {
-        probeLeft = table->unk48;
+        probeLeft = table->probeLeft;
         mask = probeLeft - 1;
         slot = (unsigned)(probeLeft - 1) & entry->unk00;
         status = 3;
-        slots = (unsigned long long*)table->unk40;
+        slots = (unsigned long long*)table->slots;
         while (slots[slot] != (unsigned long long)entry) {
             slot = (unsigned)mask & (unsigned)(5 * slot + 1);
             if (!--probeLeft) goto L9;

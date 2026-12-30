@@ -45,11 +45,11 @@ namespace {
 // Struct_1408b5a10_dialogueState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b5a10_dialogueState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int speakerHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* speakerRef;  // D0  src: GUESS (low)
 };
 }
 extern "C" char sub_1406cbc60(Actor* self, int a2);
@@ -123,10 +123,10 @@ void CombatBehaviorPrepareDualCast::Update() {
     Actor* speakerRef;  // src: GUESS (medium) [retyped speakerRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned speakerHandle;  // src: GUESS (medium)
     if (dialogueState->unkC8 != 0) {
-        speakerRef = (Actor*)dialogueState->unkD0;
+        speakerRef = (Actor*)dialogueState->speakerRef;
         speakerHandle = 0;
     } else {
-        speakerHandle = dialogueState->unk28;
+        speakerHandle = dialogueState->speakerHandle;
         speakerRef = nullptr;
     }
 

@@ -32,7 +32,7 @@ namespace {
 // Struct_140d1be50_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d1be50_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long mask;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d1be50_table) == 0x10, "Struct_140d1be50_table layout");
 }
@@ -40,7 +40,7 @@ static_assert(sizeof(Struct_140d1be50_table) == 0x10, "Struct_140d1be50_table la
 namespace {
 // Struct_140d1be50_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d1be50_entry {
-    long long unk00;                    // 00
+    long long index;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140d1be50_entry) == 0x10, "Struct_140d1be50_entry layout");
@@ -62,17 +62,17 @@ extern "C" long long sub_140d1be50(void* self, void* key) {
     Struct_140d1be50_table* table = (Struct_140d1be50_table*)*(char**)self;
     if (!table)
         return -1;
-    unsigned long long mask = table->unk08;
+    unsigned long long mask = table->mask;
     unsigned long long home = (unsigned long long)*(unsigned*)&((Struct_140d1be50_key*)(**(char***)key))->unk14 & mask;
     long long index = home;
     Struct_140d1be50_entry* entry = (Struct_140d1be50_entry*)(&((unsigned long long*)table)[5 * home + 2]);
-    if (entry->unk00 == -2)
+    if (entry->index == -2)
         return -1;
     if (((unsigned long long)((Struct_140d1be50_unk08*)entry->unk08)->unk14 & mask) != home)
         return -1;
     for (;;) {
         Struct_140d1be50_node* node = (Struct_140d1be50_node*)entry->unk08;
-        if (((unsigned long long)node->unk14 & table->unk08) == home) {
+        if (((unsigned long long)node->unk14 & table->mask) == home) {
             char** k = *(char***)key;
             if (node->unk08 == 0) {
                 GASString_ResolveLowercase_Impl((unsigned long long*)node);
@@ -81,7 +81,7 @@ extern "C" long long sub_140d1be50(void* self, void* key) {
             if (((Struct_140d1be50_140d1be50*)(*k))->unk08 == node->unk08)
                 return index;
         }
-        index = entry->unk00;
+        index = entry->index;
         if (index == -1)
             return -1;
         table = (Struct_140d1be50_table*)*(char**)self;

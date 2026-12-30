@@ -7,7 +7,7 @@ namespace {
 // Struct_1413f14f0_tbl: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413f14f0_tbl {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     long long unk38;                    // 38
 };
 static_assert(sizeof(Struct_1413f14f0_tbl) == 0x40, "Struct_1413f14f0_tbl layout");
@@ -37,13 +37,13 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
 
     unsigned long long base = members[0];
     long long cur = tbl->unk38;
-    unsigned long long count = tbl->unk30;
+    unsigned long long count = tbl->count;
     unsigned long long have = (base == members[1]) ? 8 : (members[2] - base) >> 3;
     if (count > have && count > (members[2] - base) >> 3) {
         if (count > 0x1FFFFFFFFFFFFFFFull)
             std_vector_Xlen_a0400();
         std_vector_Reallocate_a0260((long long*)members, count);
-        count = tbl->unk30;
+        count = tbl->count;
     }
     long long end = tbl->unk38 + 0x48 * (long long)count;
     if (cur == end)
@@ -112,6 +112,6 @@ extern "C" unsigned sub_1413f14f0(char* root /* src: GUESS (medium) */, char* pa
         }
     next:
         cur += 0x48;
-    } while (cur != tbl->unk38 + 0x48 * (long long)tbl->unk30);
+    } while (cur != tbl->unk38 + 0x48 * (long long)tbl->count);
     return status;
 }

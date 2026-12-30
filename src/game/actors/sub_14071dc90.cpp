@@ -4,7 +4,7 @@
 namespace {
 // Struct_14071dc90_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071dc90_listHead {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071dc90_listHead) == 0x8, "Struct_14071dc90_listHead layout");
 }
@@ -13,7 +13,7 @@ namespace {
 // Struct_14071dc90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14071dc90_node {
     unsigned char _pad_0[0x30];
-    Struct_14071dc90_node* unk30;  // 30  next node
+    Struct_14071dc90_node* next;  // 30  next node  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14071dc90_node) == 0x38, "Struct_14071dc90_node layout");
 }
@@ -21,15 +21,15 @@ static_assert(sizeof(Struct_14071dc90_node) == 0x38, "Struct_14071dc90_node layo
 extern "C" void operator_delete_sized(void* block, unsigned long long size);  // 1415a743c
 
 extern "C" void sub_14071dc90(Struct_14071dc90_listHead* listHead /* src: GUESS (medium) */) {
-    Struct_14071dc90_node* next = (Struct_14071dc90_node*)listHead->unk00;  // src: GUESS (high)
+    Struct_14071dc90_node* next = (Struct_14071dc90_node*)listHead->next;  // src: GUESS (high)
     if (next) {
         do {
             Struct_14071dc90_node* node = next;  // src: GUESS (high)
-            next = node->unk30;
+            next = node->next;
             operator_delete_sized(node, 0x38);
         } while (next);
-        listHead->unk00 = 0;
+        listHead->next = 0;
     } else {
-        listHead->unk00 = 0;
+        listHead->next = 0;
     }
 }

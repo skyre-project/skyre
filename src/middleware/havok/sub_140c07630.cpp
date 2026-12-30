@@ -7,7 +7,7 @@
 namespace {
 // Struct_140c07630_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c07630_self {
-    unsigned short unk00;  // 00
+    unsigned short off;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
     void* unk08;                        // 08
     int unk10;                          // 10
@@ -21,10 +21,10 @@ extern "C" unsigned long DAT_14325a844;
 extern "C" char DAT_1420bce08[];
 
 extern "C" char* sub_140c07630(Struct_140c07630_self* self) {
-    unsigned short off = self->unk00;
+    unsigned short off = self->off;
     if (off < 0x3c0) {
         char* base = ((char**)self->unk08)[(long long)(self->unk10 - 1)];
-        self->unk00 = (unsigned short)(unsigned char)((char*)self)[2] * 0x50 + off;
+        self->off = (unsigned short)(unsigned char)((char*)self)[2] * 0x50 + off;
         return base + off;
     }
     hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
@@ -34,6 +34,6 @@ extern "C" char* sub_140c07630(Struct_140c07630_self* self) {
         hkArrayUtil_reserveMore(hkContainerHeapAllocator_s_alloc, &self->unk08, 8);
     ((char**)self->unk08)[(long long)self->unk10] = blk;
     self->unk10 += 1;
-    self->unk00 = (unsigned short)(unsigned char)((char*)self)[2] * 0x50;
+    self->off = (unsigned short)(unsigned char)((char*)self)[2] * 0x50;
     return blk;
 }

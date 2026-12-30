@@ -58,7 +58,7 @@ namespace {
 // Struct_1414e7a80_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414e7a80_node {
     unsigned char _pad_0[0x28];
-    long long unk28;  // 28
+    long long listHead;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414e7a80_node) == 0x30, "Struct_1414e7a80_node layout");
 }
@@ -157,7 +157,7 @@ long long BSShaderProperty__RenderPassArray::MoveHeadToOtherArray(u64* outValue 
     SKD_FN(1414e7a80);
     s64* listHead /* src: GUESS (medium) */ = (s64*)this;
     Struct_1414e7a80_node* node = (Struct_1414e7a80_node*)*listHead;  // src: GUESS (medium) detached node
-    *listHead = node->unk28;  // advance head to next link at +0x28
+    *listHead = node->listHead;  // advance head to next link at +0x28
     ((void (*)(BSRenderPass* a, BSRenderPass* b))BSRenderPass_SetNext)((BSRenderPass*)node, (BSRenderPass*)*outValue);  // src: GUESS (low)
     *outValue = (long long)node;
     return (long long)node;  // src: GUESS (low)

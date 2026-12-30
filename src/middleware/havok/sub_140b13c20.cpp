@@ -71,7 +71,7 @@ namespace {
 // Struct_140b13c20_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -93,7 +93,7 @@ namespace {
 // Struct_140b13c20_skel: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b13c20_skel {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int skelBones;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b13c20_skel) == 0x34, "Struct_140b13c20_skel layout");
 }
@@ -106,7 +106,7 @@ struct Struct_140b13c20_r12_0 {
     unsigned char _pad_8[0xC];
     short unk14;  // 14
     unsigned char _pad_16[0x1C];
-    short unk32;                        // 32
+    short numBones;                        // 32  src: GUESS (low)
     short unk34;                        // 34
     unsigned char _pad_36[0x2];
 };
@@ -205,7 +205,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtLookAtModifier;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -213,7 +213,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
     if (r12_0->unk04 <= 2)
         return;
 
-    int numBones = r12_0->unk32;
+    int numBones = r12_0->numBones;
     if (numBones == 0)
         return;
 
@@ -250,7 +250,7 @@ extern "C" void sub_140b13c20(hkbLookAtModifier* modifier /* src: GUESS (medium)
     pose.floatSlotValues.size = 0;
     pose.floatSlotValues.capAndFlags = 0x80000000;
 
-    int skelBones = skel->unk30;
+    int skelBones = skel->skelBones;
     int alignedBones = (skelBones + 3) & ~3;
     if (alignedBones > 0)
         hkArrayUtil_reserve(&hkContainerHeapAllocator_s_alloc, &pose.modelPose, alignedBones, 0x30);

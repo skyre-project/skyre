@@ -26,8 +26,8 @@ namespace {
 // Struct_14089c4b0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089c4b0_dst {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* refA;                        // 10  src: GUESS (low)
+    void* refB;                        // 18  src: GUESS (low)
     unsigned char unk20[0x8];           // 20
     unsigned char unk28[0x28];          // 28
     void* unk50;                        // 50
@@ -39,8 +39,8 @@ namespace {
 // Struct_14089c4b0_other: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14089c4b0_other {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* refA;                        // 10  src: GUESS (low)
+    void* refB;                        // 18  src: GUESS (low)
     unsigned char unk20[0xC];           // 20
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
@@ -59,7 +59,7 @@ struct Struct_14089c4b0_table {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089c4b0_table) == 0x28, "Struct_14089c4b0_table layout");
 }
@@ -77,16 +77,16 @@ extern "C" long long BSTHashMapBase_ForEach(void* self, void* arg);  // 14089c09
 
 extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) */, Struct_14089c4b0_other* other /* src: GUESS (medium) */) {
     _mm_storeu_si128((__m128i*)dst, _mm_loadu_si128((const __m128i*)other));
-    dst->unk10 = other->unk10;
-    Struct_14089c4b0_refA* refA = (Struct_14089c4b0_refA*)other->unk10;  // src: GUESS (medium) (first refcounted ptr)
+    dst->refA = other->refA;
+    Struct_14089c4b0_refA* refA = (Struct_14089c4b0_refA*)other->refA;  // src: GUESS (medium) (first refcounted ptr)
     if (refA)
         _InterlockedIncrement((volatile long*)&refA->unk08);
-    dst->unk10 = refA;
-    dst->unk18 = other->unk18;
-    Struct_14089c4b0_refB* refB = (Struct_14089c4b0_refB*)other->unk18;  // src: GUESS (medium) (second refcounted ptr)
+    dst->refA = refA;
+    dst->refB = other->refB;
+    Struct_14089c4b0_refB* refB = (Struct_14089c4b0_refB*)other->refB;  // src: GUESS (medium) (second refcounted ptr)
     if (refB)
         _InterlockedIncrement((volatile long*)&refB->unk08);
-    dst->unk18 = refB;
+    dst->refB = refB;
     char* tableBase = (char*)&dst->unk20;  // src: GUESS (low) (base of inline table block)
     __int64 iterState = (__int64)(&dst->unk28);  // src: GUESS (low) (iterator/key state)
     unsigned int count = other->unk2C - other->unk30;  // src: GUESS (low) (element count)
@@ -114,7 +114,7 @@ extern "C" char* sub_14089c4b0(Struct_14089c4b0_dst* dst /* src: GUESS (medium) 
     } else {
         buffer = 0;
     }
-    table->unk20 = buffer;
+    table->buffer = buffer;
     if (count) {
         if (buffer) {
             int remaining = table->unk04;  // src: GUESS (medium) (slots to zero)

@@ -30,7 +30,7 @@ namespace {
 struct Struct_140ff52b0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff52b0_node) == 0x18, "Struct_140ff52b0_node layout");
 }
@@ -278,9 +278,9 @@ long long BSPSysMultiTargetEmitterCtlr::ProcessClone(NiCloningProcess* kCloning 
     unsigned long long* buckets = *(unsigned long long**)((unsigned long long)kCloning + 0x28);  // src: GUESS (medium) bucket array
     if (buckets) {
         node = (Struct_140ff52b0_node*)(buckets + 3ULL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140ff52b0_node*)node->unk10;
+                node = (Struct_140ff52b0_node*)node->next;
                 if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18))
                     goto LABEL_7;
             }
@@ -293,9 +293,9 @@ LABEL_7: {
     unsigned long long* buckets2 = *(unsigned long long**)((unsigned long long)kCloning + 0x28);  // src: GUESS (medium) bucket array
     if (buckets2 && (slotOffset = 3LL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1)),
                      node = (Struct_140ff52b0_node*)(buckets2 + 3ULL * (hash & (unsigned)(*(unsigned*)((unsigned long long)kCloning + 0xc) - 1))),
-                     node->unk10)) {
+                     node->next)) {
         while (node->unk00 != unk90Key) {
-            node = (Struct_140ff52b0_node*)node->unk10;
+            node = (Struct_140ff52b0_node*)node->next;
             if ((unsigned long long*)node == *(unsigned long long**)((unsigned long long)kCloning + 0x18)) {
                 found->unk90 = (unsigned long long)found;
                 return slotOffset;  // src: GUESS (low)

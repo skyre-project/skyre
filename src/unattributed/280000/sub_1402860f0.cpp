@@ -7,7 +7,7 @@ namespace {
 struct Struct_1402860f0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402860f0_self) == 0x18, "Struct_1402860f0_self layout");
@@ -15,11 +15,11 @@ static_assert(sizeof(Struct_1402860f0_self) == 0x18, "Struct_1402860f0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self /* src: GUESS (low) */, void* base /* src: GUESS (low) */, int dstIdx /* src: GUESS (low) */, int srcIdx /* src: GUESS (low) */, int count /* src: GUESS (low) */, int elemSize /* src: GUESS (low) */);  // 140ce0980
 
 extern "C" long long* sub_1402860f0(Struct_1402860f0_self* self /* src: GUESS (high) */, s64* out /* src: GUESS (medium) */, s64* iter /* src: GUESS (medium) */) {
-    int refCount = self->unk10;  // src: GUESS (medium)
+    int refCount = self->refCount;  // src: GUESS (medium)
     s64 index = (*iter - (long long)self->unk00) >> 3;  // element index of iterator; src: GUESS (medium) [retyped index -> s64: GUESS (confidence: low), read off the code]
     int hasTail = (refCount - (int)index != 1);  // src: GUESS (low)
-    BSTArrayBase_MoveItems(&self->unk10, self->unk00, index, refCount - hasTail, hasTail, 8);
-    if ((self->unk10)-- == 1)
+    BSTArrayBase_MoveItems(&self->refCount, self->unk00, index, refCount - hasTail, hasTail, 8);
+    if ((self->refCount)-- == 1)
         *out = 0;
     else
         *out = (long long)self->unk00 + 8LL * (unsigned int)index;

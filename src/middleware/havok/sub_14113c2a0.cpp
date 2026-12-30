@@ -34,7 +34,7 @@ struct Struct_14113c2a0_v6 {
     int unk10;  // 10
     unsigned char _pad_14[0x4];
     unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    int link;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14113c2a0_v6) == 0x20, "Struct_14113c2a0_v6 layout");
 }
@@ -54,7 +54,7 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
     if (callbackObject) {
         for (;;) {
             for (;;) {
-                int link = unk10->unk1C;
+                int link = unk10->link;
                 char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);
@@ -81,7 +81,7 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
     if (hitsOut) {
         for (;;) {
             for (;;) {
-                int link = unk10->unk1C;
+                int link = unk10->link;
                 char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);
@@ -109,7 +109,7 @@ extern "C" int sub_14113c2a0(Struct_14113c2a0_a1* self /* src: GUESS (medium) */
     if (object) {
         for (;;) {
             for (;;) {
-                int link = unk10->unk1C;
+                int link = unk10->link;
                 char* next = link == 0x7fffffff ? 0 : hkAabbTreeNodeManager_getNode_Aabb16_35e50(&self->unk20, link);
                 bool x = node_w((char*)unk10, 3) <= aabb[0] && aabb[3] <= node_w((char*)unk10, 0);
                 bool y = node_w((char*)unk10, 4) <= aabb[1] && aabb[4] <= node_w((char*)unk10, 1);

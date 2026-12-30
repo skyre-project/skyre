@@ -12,7 +12,7 @@ struct Struct_140202480_self {
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
     unsigned int unk18;                 // 18
-    int unk1C;                          // 1C
+    int capacity;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140202480_self) == 0x20, "Struct_140202480_self layout");
 }
@@ -22,7 +22,7 @@ extern "C" char vtbl_1417fde30[];
 extern "C" void sub_140202480(Struct_140202480_self* self) {
     self->unk00 = vtbl_1417fde48;
     self->unk18 = 0;
-    int cap = self->unk1C;
+    int cap = self->capacity;
     if (cap >= 0) {
         try {
             (*(void (**)(void*, void*, unsigned))(hkContainerTempAllocator_s_alloc + 0x20))(&hkContainerTempAllocator_s_alloc, self->unk10,
@@ -30,6 +30,6 @@ extern "C" void sub_140202480(Struct_140202480_self* self) {
         } catch (...) { throw; }
     }
     self->unk10 = 0;
-    self->unk1C = 0x80000000;
+    self->capacity = 0x80000000;
     self->unk00 = vtbl_1417fde30;
 }

@@ -37,7 +37,7 @@ namespace {
 // Struct_14149b2d0_occupantHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149b2d0_occupantHead {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14149b2d0_occupantHead) == 0x18, "Struct_14149b2d0_occupantHead layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_14149b2d0_walk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14149b2d0_walk {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14149b2d0_walk) == 0x18, "Struct_14149b2d0_walk layout");
 }
@@ -140,14 +140,14 @@ extern "C" bool sub_14149b2d0(clib::BSTScatterTableBody* table /* src: GUESS (me
             *(char**)&freeNode->unk10 = nextNode;
             homeBucket->unk10 = freeNode;
         } else {
-            Struct_14149b2d0_walk* walk = (Struct_14149b2d0_walk*)occupantHead->unk10;  // src: GUESS (medium) walk to predecessor of home
+            Struct_14149b2d0_walk* walk = (Struct_14149b2d0_walk*)occupantHead->freeNode;  // src: GUESS (medium) walk to predecessor of home
             while ((char*)walk != (char*)homeBucket) {
                 occupantHead = (Struct_14149b2d0_occupantHead*)walk;
-                walk = (Struct_14149b2d0_walk*)walk->unk10;
+                walk = (Struct_14149b2d0_walk*)walk->next;
             }
             *(__m128i*)freeNode = *(__m128i*)homeBucket;  // move occupant out to free node
             *(unsigned long long*)&freeNode->unk10 = (unsigned long long)homeBucket->unk10;
-            occupantHead->unk10 = (char*)freeNode;
+            occupantHead->freeNode = (char*)freeNode;
             char* endSentinel = (char*)table->sentinel;  // src: GUESS (high) end sentinel
             homeBucket->unk00 = *key;
             (*(unsigned long long*)&homeBucket->unk04) = val->unk00;

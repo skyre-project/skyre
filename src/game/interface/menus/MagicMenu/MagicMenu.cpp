@@ -115,7 +115,7 @@ static_assert(sizeof(Struct_140952080_cb) == 0x18, "Struct_140952080_cb layout")
 namespace {
 // Struct_140952080_v33: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140952080_v33 {
-    void* unk00;                        // 00
+    void* movie;                        // 00  src: GUESS (low)
     unsigned char unk08[0x18];          // 08
     void* unk20;                        // 20
     unsigned int unk28;                 // 28
@@ -623,7 +623,7 @@ __int64 MagicMenu::ProcessMessage(UIMessage* message /* src: GUESS (high) */) {
                 RefCountImpl_AddRef((char*)movie);
                 movie = (GRefCountImplCore*)this->uiMovie;
             }
-            newItemList->unk00 = movie;
+            newItemList->movie = movie;
             GFxVal_140952080* unk08 = (GFxVal_140952080*)&newItemList->unk08;
             unk08->p0 = nullptr;
             unk08->type = 0;

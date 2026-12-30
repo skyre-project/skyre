@@ -6,7 +6,7 @@ namespace {
 struct Struct_140ce3020_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;  // 08
+    char* selected;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -18,9 +18,9 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 
 extern "C" void sub_140ce3020(Struct_140ce3020_self* self /* src: GUESS (low) */) {
     try {
-        char* selected = (char*)&self->unk08;  // src: GUESS (medium) (inline slot at +8 when flag >= 0)
+        char* selected = (char*)&self->selected;  // src: GUESS (medium) (inline slot at +8 when flag >= 0)
         if (self->unk00 >= 0)
-            selected = self->unk08;
+            selected = self->selected;
         if (selected) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
             self->unk18 = 0;  // clear the cached slot after releasing the buffer

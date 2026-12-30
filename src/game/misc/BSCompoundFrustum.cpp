@@ -107,7 +107,7 @@ namespace {
 struct Struct_140ff7790_stateEntry {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x58];          // 08  src: SHAPE (embedded object: address only)
-    int unk60;                          // 60
+    int activeMask;                          // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140ff7790_stateEntry) == 0x68, "Struct_140ff7790_stateEntry layout");
@@ -474,7 +474,7 @@ struct Struct_140ff8cf0_self {
     unsigned char _pad_0[0x18];
     void* functionOperators;  // 18
     unsigned char _pad_20[0x8];
-    int unk28;  // 28
+    int capacity;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x90];
     int freeOp;  // BC
 };
@@ -494,7 +494,7 @@ extern "C" void BSCompoundFrustum_RemoveEmptyGroups(void* self);  // 140ff9280
 namespace {
 // Struct_140ff91e0_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff91e0_src {
-    unsigned int unk00;  // 00
+    unsigned int planeState;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x6C];
     unsigned int unk70;  // 70
 };
@@ -601,19 +601,19 @@ bool BSCompoundFrustum::Process(NiNode* aBound /* name src: FO4_PDB */) {
             if (typeDelta) {
                 if (typeDelta != 1) goto LABEL_24;
                 stateEntry = (Struct_140ff7790_stateEntry*)&((clib::NiFrustumPlanes*)(*(char**)this))[((unsigned int(*)[3])opData)[(unsigned int)(opIndex + 1)][0]];
-                if (!stateEntry->unk60) goto LABEL_24;
+                if (!stateEntry->activeMask) goto LABEL_24;
                 planeIdx = 0;
                 planeParam = (float*)&stateEntry->unk08;
                 planeBit = 1;
                 for (;;) {
-                    activeMask = stateEntry->unk60;
+                    activeMask = stateEntry->activeMask;
                     if ((activeMask & planeBit) != 0) {
                         dist = ((planeParam[-1] * ctx->worldBound.center.y) + (planeParam[-2] * ctx->worldBound.center.x)) + (ctx->worldBound.center.z * planeParam[0]) - planeParam[1];
                         if (dist <= -ctx->worldBound.radius || dist < ctx->worldBound.radius) {
                             useBranchA = planeIdx != 6;
                             goto LABEL_24;
                         }
-                        stateEntry->unk60 = activeMask & ~planeBit;
+                        stateEntry->activeMask = activeMask & ~planeBit;
                     }
                     ++planeIdx;
                     planeBit = _rotl(planeBit, 1);
@@ -626,16 +626,16 @@ bool BSCompoundFrustum::Process(NiNode* aBound /* name src: FO4_PDB */) {
             }
             useBranchA = 1;
             stateEntry = (Struct_140ff7790_stateEntry*)&((clib::NiFrustumPlanes*)(*(char**)this))[((unsigned int(*)[3])opData)[(unsigned int)(opIndex + 1)][0]];
-            if (stateEntry->unk60) {
+            if (stateEntry->activeMask) {
                 planeIdx2 = 0;
                 planeParam2 = (float*)&stateEntry->unk08;
                 planeBit2 = 1;
                 do {
-                    activeMask2 = stateEntry->unk60;
+                    activeMask2 = stateEntry->activeMask;
                     if ((activeMask2 & planeBit2) != 0) {
                         dist2 = ((planeParam2[-1] * ctx->worldBound.center.y) + (planeParam2[-2] * ctx->worldBound.center.x)) + (ctx->worldBound.center.z * planeParam2[0]) - planeParam2[1];
                         if (dist2 <= -ctx->worldBound.radius) break;
-                        if (dist2 >= ctx->worldBound.radius) stateEntry->unk60 = activeMask2 & ~planeBit2;
+                        if (dist2 >= ctx->worldBound.radius) stateEntry->activeMask = activeMask2 & ~planeBit2;
                     }
                     ++planeIdx2;
                     planeBit2 = _rotl(planeBit2, 1);
@@ -1253,11 +1253,11 @@ unsigned long long BSCompoundFrustum::MakeIntoIntersection() {
     int count = self->freeOp;  // src: GUESS (medium)
     unsigned long long result;  // src: GUESS (medium)
     if (insertOk) {
-        int capacity = self->unk28;  // src: GUESS (medium)
+        int capacity = self->capacity;  // src: GUESS (medium)
         if (count + 1 >= capacity) {
             ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
             count = self->freeOp;
-            capacity = self->unk28;
+            capacity = self->capacity;
         }
         if (count + 1 >= capacity) {
             ((char (*)(void* self, unsigned int n))BSTArray_SetSize_f99b0)(&self->functionOperators, capacity + 0xA);
@@ -1351,7 +1351,7 @@ unsigned BSCompoundFrustum::GetActivePlaneState(unsigned* out /* src: GUESS (med
     if (dst != end) {
         Struct_140ff91e0_src* src = (Struct_140ff91e0_src*)(*(char**)this + 0x60);  // src: GUESS (medium)
         do {
-            planeState = src->unk00;
+            planeState = src->planeState;
             src = (Struct_140ff91e0_src*)&src->unk70;
             *++dst = planeState;
         } while (dst != end);

@@ -6,7 +6,7 @@ namespace {
 // Struct_141256530_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256530_a3 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* pendingCallback;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256530_a3) == 0x40, "Struct_141256530_a3 layout");
 }
@@ -50,7 +50,7 @@ extern "C" long long sub_141256530(Struct_141256530_a1* platform /* src: GUESS (
             slf_buf_t1& callbackResult = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: callbackResult overruns its retail slot");
             callbackResult = 0;
-            void*** pendingCallback = (void***)callback->unk38;
+            void*** pendingCallback = (void***)callback->pendingCallback;
             if (pendingCallback) {
                 callbackResult = (*(void* (**)(void*, void*))(*(char**)pendingCallback))(pendingCallback, buf);
             }

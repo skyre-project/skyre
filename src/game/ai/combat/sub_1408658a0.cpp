@@ -35,7 +35,7 @@ struct Struct_1408658a0_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408658a0_self) == 0x28, "Struct_1408658a0_self layout");
 }
@@ -45,7 +45,7 @@ extern "C" int DAT_14369ac98;
 
 // Clears each 0x18-byte entry in the array at self+0x20 (count at self+4); frees the array when freeArray is set.
 extern "C" void sub_1408658a0(Struct_1408658a0_self* self /* src: GUESS (medium) */, void (*releaseEntry)(void*, void*) /* src: GUESS (medium) */, bool freeArray /* src: GUESS (medium) */) {
-    Struct_1408658a0_entry* entry = (Struct_1408658a0_entry*)self->unk20;  // src: GUESS (medium) first entry of the array
+    Struct_1408658a0_entry* entry = (Struct_1408658a0_entry*)self->arrayBase;  // src: GUESS (medium) first entry of the array
     if (entry) {
         int count = self->unk04;  // src: GUESS (medium) entry count
         if (count) {
@@ -65,12 +65,12 @@ extern "C" void sub_1408658a0(Struct_1408658a0_self* self /* src: GUESS (medium)
         }
         count = self->unk04;
         if (freeArray) {
-            Struct_1408658a0_arrayBase* arrayBase = (Struct_1408658a0_arrayBase*)self->unk20;  // src: GUESS (medium) array to hand back to the allocator
+            Struct_1408658a0_arrayBase* arrayBase = (Struct_1408658a0_arrayBase*)self->arrayBase;  // src: GUESS (medium) array to hand back to the allocator
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayBase, false);  // MemoryManager::Deallocate
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayBase = 0;
             count = 0;
         }
         self->unk08 = count;

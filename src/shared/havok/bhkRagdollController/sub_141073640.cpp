@@ -46,7 +46,7 @@ namespace {
 // Struct_141073640_ragdoll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141073640_ragdoll {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* constraints;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141073640_ragdoll) == 0x58, "Struct_141073640_ragdoll layout");
 }
@@ -100,7 +100,7 @@ struct MotorObj {
 extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (medium) */) {
     bool result = true;  // src: GUESS (medium)
     int i = 0;  // src: GUESS (medium)
-    Struct_141073640_constraints* constraints = (Struct_141073640_constraints*)ragdoll->unk50;  // src: GUESS (medium)
+    Struct_141073640_constraints* constraints = (Struct_141073640_constraints*)ragdoll->constraints;  // src: GUESS (medium)
     if (constraints->unk28 > 0) {
         s64 byteOffset = 0;  // src: GUESS (medium)
         do {
@@ -164,7 +164,7 @@ extern "C" bool sub_141073640(Struct_141073640_ragdoll* ragdoll /* src: GUESS (m
             }
             ++i;
             byteOffset += 8;
-            constraints = (Struct_141073640_constraints*)ragdoll->unk50;
+            constraints = (Struct_141073640_constraints*)ragdoll->constraints;
         } while (i < constraints->unk28);
     }
     return result;

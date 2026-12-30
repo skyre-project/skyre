@@ -30,7 +30,7 @@ namespace {
 // Struct_1404e2a80_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e2a80_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e2a80_prevNode) == 0x18, "Struct_1404e2a80_prevNode layout");
 }
@@ -57,7 +57,7 @@ struct Struct_1404e2a80_chainNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
-    Struct_1404e2a80_chainNode* unk10;  // 10
+    Struct_1404e2a80_chainNode* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404e2a80_chainNode) == 0x18, "Struct_1404e2a80_chainNode layout");
 }
@@ -108,7 +108,7 @@ extern "C" char sub_1404e2a80(Struct_1404e2a80* self /* src: GUESS (medium) */, 
                 chainNode->unk08 = *value;
                 return 1;
             }
-            chainNode = chainNode->unk10;
+            chainNode = chainNode->next;
         } while ((char*)chainNode != (char*)self->unk10);
         // Key absent: take a node from the free list.
         freeSlots = self->unk08;
@@ -135,11 +135,11 @@ extern "C" char sub_1404e2a80(Struct_1404e2a80* self /* src: GUESS (medium) */, 
             bucket->unk10 = freeSlot;
         } else {
             // Occupant is not in its home bucket: move it out to the new slot.
-            for (curNode = (Struct_1404e2a80_curNode*)prevNode->unk10; (char*)curNode != (char*)bucket; curNode = (Struct_1404e2a80_curNode*)curNode->unk10)
+            for (curNode = (Struct_1404e2a80_curNode*)prevNode->freeSlot; (char*)curNode != (char*)bucket; curNode = (Struct_1404e2a80_curNode*)curNode->unk10)
                 prevNode = (Struct_1404e2a80_prevNode*)curNode;
             *(Pair16*)freeSlot = *(Pair16*)bucket;
             freeSlot->unk10 = bucket->unk10;
-            prevNode->unk10 = (char*)freeSlot;
+            prevNode->freeSlot = (char*)freeSlot;
             endNode = (char*)self->unk10;
             bucket->unk00 = *key;
             bucket->unk08 = *value;

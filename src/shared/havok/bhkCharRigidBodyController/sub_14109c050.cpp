@@ -6,7 +6,7 @@ namespace {
 // Struct_14109c050_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109c050_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long arrData;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -18,7 +18,7 @@ extern "C" void BSScrapArrayAllocator_Deallocate(void* arr);  // 140ce11f0
 
 extern "C" void sub_14109c050(Struct_14109c050_self* self /* src: GUESS (low) */) {
     try {
-        unsigned long long arrData = self->unk08;  // src: GUESS (medium) array data pointer
+        unsigned long long arrData = self->arrData;  // src: GUESS (medium) array data pointer
         unsigned int* countPtr = (unsigned int*)&self->unk18;  // src: GUESS (medium) element count
         if (arrData) {
             if (*countPtr) {

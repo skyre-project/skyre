@@ -32,7 +32,7 @@ struct Struct_140ecd910_job {
     Struct_140ecd910_unk00* unk00;      // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long bucketHead;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecd910_job) == 0x18, "Struct_140ecd910_job layout");
 }
@@ -78,8 +78,8 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
                 if (next == 0) {
                     acquired = false;
                 } else {
-                    *bucketHead = next->unk10;
-                    next->unk10 = 0;
+                    *bucketHead = next->bucketHead;
+                    next->bucketHead = 0;
                     acquired = true;
                     job = next;
                     if (*bucketHead == 0)
@@ -98,7 +98,7 @@ int BSResource__IEntryDB::ProcessDeferredJobs(long long context /* src: GUESS (m
                         lastBucket = bucket;
                     } else {
                         *requeueTail = (long long)job;
-                        requeueTail = &job->unk10;
+                        requeueTail = &job->bucketHead;
                         job->unk08 = 0;
                         requeuedCount = requeuedCount + 1;
                         lastBucket = bucket;

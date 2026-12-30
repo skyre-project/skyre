@@ -41,7 +41,7 @@ namespace {
 // Struct_140d50f80_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d50f80_v8 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long sizeMask;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
 };
@@ -114,7 +114,7 @@ extern "C" GFxMovieRoot__InvokeAliasInfo* sub_140d50f80(GFxMovieRoot* self, void
     aliasTable = (Struct_140d50f80_v8*)*(char**)self->pInvokeAliases;
     if (!aliasTable)
         goto L12;
-    sizeMask = aliasTable->unk08;
+    sizeMask = aliasTable->sizeMask;
     slotIndex = (unsigned long long)stringNode->unk14 & sizeMask;
     unk00 = slotIndex;
     entry = (Struct_140d50f80_v12*)&((Struct_140d50f80_unk10_el*)(&aliasTable->unk10))[slotIndex];

@@ -9,7 +9,7 @@ struct Struct_140edde50_dir {
     float unk08;                        // 08
     float unk0C;                        // 0C
     float unk10;                        // 10
-    float unk14;                        // 14
+    float axisZ;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0x8];
     float unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -20,7 +20,7 @@ extern "C" float FastATan2Approx(float x, float y);  // 140ef2d40
 extern "C" float asinf_a9900(float x);  // 1415a9900
 
 extern "C" char sub_140edde50(Struct_140edde50_dir* dir /* src: GUESS (low) */, float* outAngleA /* src: GUESS (low) */, float* outPitch /* src: GUESS (low) */, float* outAngleB /* src: GUESS (low) */) {
-    float axisZ = dir->unk14;  // src: GUESS (low)
+    float axisZ = dir->axisZ;  // src: GUESS (low)
     float pitch;  // src: GUESS (medium)
     if (axisZ <= -1.0f) {
         pitch = -1.5707964f;

@@ -20,7 +20,7 @@ namespace {
 struct Struct_1407ed530_owner {
     Struct_1407ed530_owner_unk00* unk00;  // 00
     unsigned char _pad_8[0x30];
-    void* unk38;  // 38
+    void* handleSrc;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ed530_owner) == 0x40, "Struct_1407ed530_owner layout");
 }
@@ -44,7 +44,7 @@ struct RefBlk {
 
 extern "C" void sub_1407ed530(Struct_1407ed000* self /* src: GUESS (medium) */, Struct_1407ed530_owner* owner /* src: GUESS (medium) */) {
     if (owner->unk00->unk80) {
-        int* handleSrc = (int*)owner->unk38;  // src: GUESS (medium)
+        int* handleSrc = (int*)owner->handleSrc;  // src: GUESS (medium)
         if (handleSrc) {
             int handleId = *handleSrc;  // src: GUESS (medium)
             char* handleRef = 0;  // src: GUESS (medium)

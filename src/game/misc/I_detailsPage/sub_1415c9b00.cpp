@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_1415c9b00_ui) == 0x48, "Struct_1415c9b00_ui layout")
 namespace {
 // Struct_1415c9b00_argStrPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c9b00_argStrPtr {
-    void* unk00;  // 00
+    void* argName;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c9b00_argStrPtr) == 0x8, "Struct_1415c9b00_argStrPtr layout");
 }
@@ -38,7 +38,7 @@ namespace {
 // Struct_1415c9b00_pageObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c9b00_pageObj {
     unsigned char _pad_0[0x8];
-    Struct_1415c9b00_slotObj* unk08;  // 08
+    Struct_1415c9b00_slotObj* slotObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c9b00_pageObj) == 0x10, "Struct_1415c9b00_pageObj layout");
 }
@@ -98,7 +98,7 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
     lookupText = str_Empty_19;
     if (!self->unk68)
         goto label14;
-    argName = (char*)argStrPtr->unk00;
+    argName = (char*)argStrPtr->argName;
     nameStr.p = nullptr;
     nameStr.n = 0;
     if (argName)
@@ -118,17 +118,17 @@ extern "C" void* sub_1415c9b00(Struct_1415c5d40* self /* src: GUESS (high) */,
             IDetailsPage_UpdateActionButtons((DetailsPageState*)self);
             Struct_1415c9b00_pageObj* pageObj = (Struct_1415c9b00_pageObj*)self->unk70;  // src: GUESS (low)
             self->unk20A = 1;
-            Struct_1415c9b00_slotObj* slotObj = pageObj->unk08;  // src: GUESS (low)
+            Struct_1415c9b00_slotObj* slotObj = pageObj->slotObj;  // src: GUESS (low)
             if (slotObj->unk94 != -1) {
                 slotObj->unk94 = -1;
                 pageObj = (Struct_1415c9b00_pageObj*)self->unk70;
             }
-            UI_Button3_SetState_f2190(pageObj->unk08, 0x89ffffff);
+            UI_Button3_SetState_f2190(pageObj->slotObj, 0x89ffffff);
         }
-        return ((void* (*)(char*, char))UI_Button3_SetHighlighted)((char*)((Struct_1415c9b00_pageObj*)self->unk70)->unk08, 1);
+        return ((void* (*)(char*, char))UI_Button3_SetHighlighted)((char*)((Struct_1415c9b00_pageObj*)self->unk70)->slotObj, 1);
     }
 label14:
-    argName2 = (char*)argStrPtr->unk00;
+    argName2 = (char*)argStrPtr->argName;
     nameStr.p = nullptr;
     nameStr.n = 0;
     lookupText = str_Empty_19;

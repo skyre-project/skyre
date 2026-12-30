@@ -46,7 +46,7 @@ namespace {
 // Struct_140ecb200_blockList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ecb200_blockList {
     unsigned char _pad_0[0xA0];
-    int unkA0;  // A0
+    int slotCount;  // A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ecb200_blockList) == 0xA4, "Struct_140ecb200_blockList layout");
 }
@@ -100,7 +100,7 @@ extern "C" unsigned long long sub_140ecb200(BTreeBlockNode* owner /* src: GUESS 
                                             void** value /* src: GUESS (medium) */,
                                             Struct_140ecb200_swapOut* swapOut /* src: GUESS (medium) */,
                                             unsigned char swapMode /* src: GUESS (medium) */) {
-    int slotCount = blockList->unkA0;  // src: GUESS (medium)
+    int slotCount = blockList->slotCount;  // src: GUESS (medium)
     if (slotCount != owner->flags) return ((unsigned long long)((unsigned int)slotCount >> 8)) << 8;
     unsigned int topIndex = (unsigned int)slotCount - 1;  // src: GUESS (medium)
     unsigned int insertPos = ((unsigned int*)(((Struct_140ecb200_blockList_2*)blockList)->unk80))[(unsigned long long)topIndex];  // src: GUESS (low)

@@ -14,7 +14,7 @@ namespace {
 // Struct_141555540_headNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555540_headNode {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nodeAData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     long long unk30;  // 30
 };
@@ -26,7 +26,7 @@ namespace {
 // Struct_141555540_lastNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141555540_lastNode {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* nodeBData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     long long unk30;  // 30
 };
@@ -77,8 +77,8 @@ extern "C" long long sub_141555540(s64* nodeList /* src: GUESS (medium) */, floa
             while (skipLeft) {
                 if (!remaining || !probeNode)
                     goto LABEL_21;
-                nodeAData = (float*)headNode->unk10;
-                nodeBData = (float*)probeNode->unk10;
+                nodeAData = (float*)headNode->nodeAData;
+                nodeBData = (float*)probeNode->nodeBData;
                 keyA = (float)((float)(dirY * nodeAData[0x3A]) + (float)(dirX * nodeAData[0x39])) + (float)(dirZ * nodeAData[0x3B]);
                 keyB = (float)((float)(dirY * nodeBData[0x3A]) + (float)(dirX * nodeBData[0x39])) + (float)(dirZ * nodeBData[0x3B]);
                 if (useOffset) {

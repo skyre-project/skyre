@@ -192,7 +192,7 @@ struct Struct_1403e7930_armorAddon {
     unsigned char _pad_0[0x208];
     void* unk208;  // 208
     unsigned char _pad_210[0x8];
-    unsigned int unk218;  // 218
+    unsigned int count;  // 218  src: GUESS (low)
     unsigned char _pad_21C[0x4];
 };
 static_assert(sizeof(Struct_1403e7930_armorAddon) == 0x220, "Struct_1403e7930_armorAddon layout");
@@ -223,7 +223,7 @@ namespace {
 struct Struct_1403e7bd0_target {
     Struct_1403e7bd0_unk00* unk00;  // 00
     unsigned char _pad_8[0x30];
-    unsigned long long unk38;  // 38
+    unsigned long long flags;  // 38  src: GUESS (low)
     unsigned char _pad_40[0x38];
     void* unk78;  // 78
 };
@@ -238,7 +238,7 @@ struct Struct_1403e8b50_table {
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
     unsigned char _pad_30[0x8];
-    void* unk38;  // 38
+    void* buckets;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e8b50_table) == 0x40, "Struct_1403e8b50_table layout");
 }
@@ -249,7 +249,7 @@ struct Struct_1403e8b50_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403e8b50_entry) == 0x18, "Struct_1403e8b50_entry layout");
 }
@@ -891,7 +891,7 @@ struct Struct_1403e6980_entryArray {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403e6980_entryArray) == 0x18, "Struct_1403e6980_entryArray layout");
@@ -1093,7 +1093,7 @@ namespace {
 struct Struct_1403e9510_dst {
     unsigned char _pad_0[0x4];
     unsigned char unk04[0x24];          // 04  src: SHAPE (embedded object: address only)
-    unsigned int unk28;                 // 28
+    unsigned int tailDword;                 // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9510_dst) == 0x2C, "Struct_1403e9510_dst layout");
 }
@@ -1101,7 +1101,7 @@ namespace {
 // Struct_1403e9510_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e9510_record {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int tailDword;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e9510_record) == 0x2C, "Struct_1403e9510_record layout");
 }
@@ -1109,7 +1109,7 @@ namespace {
 // Struct_1403e9510_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e9510_self {
     unsigned char _pad_0[0x448];
-    long long unk448;  // 448
+    long long recordsBase;  // 448  src: GUESS (low)
     unsigned char _pad_450[0x8];
     unsigned int unk458;  // 458
     unsigned char _pad_45C[0x4];
@@ -1154,7 +1154,7 @@ namespace {
 struct Struct_1403e6620_arr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403e6620_arr) == 0x18, "Struct_1403e6620_arr layout");
@@ -1163,7 +1163,7 @@ namespace {
 // Struct_1403e6b80_retval: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6b80_retval {
     unsigned char _pad_0[0xC0];
-    void* unkC0;  // C0
+    void* emptyList;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e6b80_retval) == 0xC8, "Struct_1403e6b80_retval layout");
 }
@@ -1173,7 +1173,7 @@ namespace {
 // Struct_1403e6b80_slotList: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403e6b80_slotList {
     unsigned char _pad_0[0xC0];
-    void* unkC0;  // C0
+    void* entries;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e6b80_slotList) == 0xC8, "Struct_1403e6b80_slotList layout");
 }
@@ -1832,7 +1832,7 @@ void TESRace::LoadArmorAddonMorphNodes(int slotIndex /* src: GUESS (medium) */) 
     if (*morph0Slot)
         return;
 
-    uint32_t count = armorAddon->unk218;  // src: GUESS (medium)
+    uint32_t count = armorAddon->count;  // src: GUESS (medium)
     for (uint32_t i = 0; i < count; ++i) {  // src: GUESS (high)
         TESObjectARMA* item = (TESObjectARMA*)((char**)armorAddon->unk208)[(uint64_t)i];  // src: GUESS (medium)
         if (!item->UseModel(this))
@@ -1912,7 +1912,7 @@ void TESRace::StripFacegenTextures(void* node /* src: GUESS (medium) */) {
         Struct_1403e7bd0_target* target = (Struct_1403e7bd0_target*)*(char**)((char*)(*(void* (**)(void*))(*(char**)node + 0x38))(node) + 0x128);  // src: GUESS (low)
         if (target) {
             if ((*(void* (**)(void*))(target->unk00)->unk10)(target) == (void*)BSLightingShaderProperty_ms_RTTI) {
-                unsigned long long flags = target->unk38;  // src: GUESS (medium)
+                unsigned long long flags = target->flags;  // src: GUESS (medium)
                 if ((flags & 0x200000) != 0 || (flags & 0x400) != 0) {
                     char* owner = (char*)target->unk78;  // src: GUESS (low)
                     (*(void (**)(void*))(*(char**)owner + 0x48))(owner);
@@ -1957,16 +1957,16 @@ long long TESRace::LookupSlotHashValue(int slot /* src: GUESS (medium) */, unsig
         unsigned int hash;  // src: GUESS (high)
         BSCRC32_CRC_4Bytes(&hash, key);
         // Bucket array at +0x38; bucket count at +0x1C is a power of two, so mask with count-1.
-        char* buckets = (char*)table->unk38;  // src: GUESS (medium)
+        char* buckets = (char*)table->buckets;  // src: GUESS (medium)
         if (buckets) {
             unsigned int idx = hash & (table->unk1C - 1);  // src: GUESS (high)
             Struct_1403e8b50_entry* entry = &((Struct_1403e8b50_entry*)buckets)[idx];  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->next) {
                 // Walk the collision chain until the sentinel at +0x28.
                 do {
                     if (entry->unk00 == key)
                         return entry->unk08;
-                    entry = (Struct_1403e8b50_entry*)entry->unk10;
+                    entry = (Struct_1403e8b50_entry*)entry->next;
                 } while ((char*)entry != (char*)table->unk28);
                 return 0;
             }
@@ -2131,14 +2131,14 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
         }
         owner->unkC0 = entryArray;
     }
-    unsigned count = entryArray->unk10;  // src: GUESS (medium)
+    unsigned count = entryArray->count;  // src: GUESS (medium)
     if (count > index) {
         ((void**)entryArray->unk00)[index] = value;
     } else {
         void** allocArgs[2];  // src: GUESS (low)
         allocArgs[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = (void**)entryArray;
-        BSTArrayBase_SetAllocSize(&entryArray->unk10, allocArgs, entryArray->unk08, index + 1, 8);
+        BSTArrayBase_SetAllocSize(&entryArray->count, allocArgs, entryArray->unk08, index + 1, 8);
         unsigned next = count + 1;  // src: GUESS (low)
         unsigned last = index - 1;  // src: GUESS (low)
         if (next < last) {
@@ -2148,7 +2148,7 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
                 Struct_1403e6980_entryArray* arr = (Struct_1403e6980_entryArray*)owner->unkC0;  // src: GUESS (low)
                 allocArgs[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                 allocArgs[1] = (void**)arr;
-                unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr->unk10, allocArgs, arr->unk08, 8);  // src: GUESS (low)
+                unsigned idx = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&arr->count, allocArgs, arr->unk08, 8);  // src: GUESS (low)
                 allocArgs[0] = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                 ((void**)arr->unk00)[idx] = 0;
                 --remaining;
@@ -2157,7 +2157,7 @@ void TESRace::SetDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, unsign
         Struct_1403e6980_entryArray* targetArray = (Struct_1403e6980_entryArray*)owner->unkC0;  // src: GUESS (low)
         allocArgs[0] = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocArgs[1] = (void**)targetArray;
-        unsigned idx2 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&targetArray->unk10, allocArgs, targetArray->unk08, 8);  // src: GUESS (low)
+        unsigned idx2 = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&targetArray->count, allocArgs, targetArray->unk08, 8);  // src: GUESS (low)
         if (idx2 != 0xFFFFFFFF)
             ((void**)targetArray->unk00)[idx2] = value;
     }
@@ -2347,7 +2347,7 @@ unsigned char TESRace::GetMovementTypeSpeedOverrides(__int64 key /* src: GUESS (
         if (matched)
             break;
         __int64 recordOffset = 0x38LL * index;  // src: GUESS (medium)
-        __int64 recordsBase = self->unk448;  // src: GUESS (medium)
+        __int64 recordsBase = self->recordsBase;  // src: GUESS (medium)
         if (*(__int64*)(recordOffset + recordsBase) == key) {
             __int64 copyCount = 5;  // src: GUESS (medium)
             Struct_1403e9510_record* record = (Struct_1403e9510_record*)(recordOffset + recordsBase + 8);  // src: GUESS (medium)
@@ -2360,9 +2360,9 @@ unsigned char TESRace::GetMovementTypeSpeedOverrides(__int64 key /* src: GUESS (
                 dstCursor += 2;
                 --copyCount;
             } while (copyCount);
-            unsigned int tailDword = record->unk28;  // src: GUESS (medium)
+            unsigned int tailDword = record->tailDword;  // src: GUESS (medium)
             matched = 1;
-            dst->unk28 = tailDword;
+            dst->tailDword = tailDword;
         }
     }
     return matched;  // src: GUESS (low)
@@ -2399,7 +2399,7 @@ char* TESRace::FindEntryByIdInSlot(int slotIndex /* src: GUESS (medium) */, int 
     if (!slot) return result;
     Struct_1403e6620_arr* arr = (Struct_1403e6620_arr*)slot->unkC0;  // src: GUESS (medium) (BSTArray at +0xc0)
     if (!arr) return result;
-    unsigned count = arr->unk10;  // src: GUESS (high) (array size at +0x10)
+    unsigned count = arr->count;  // src: GUESS (high) (array size at +0x10)
     unsigned i = 0;  // src: GUESS (high) (loop index)
     do {
         char* prev = result;  // src: GUESS (medium) (value kept when element does not match)
@@ -2421,7 +2421,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
     Struct_1403e6b80_slot* slot = (Struct_1403e6b80_slot*)(self + 8LL * slotIndex);  // src: GUESS (medium)
     Struct_1403e6b80_slotList* slotList = (Struct_1403e6b80_slotList*)slot->unk4A8;  // src: GUESS (medium)
     if (slotList) {
-        Struct_140391110* entries = (Struct_140391110*)slotList->unkC0;  // src: GUESS (medium)
+        Struct_140391110* entries = (Struct_140391110*)slotList->entries;  // src: GUESS (medium)
         if (entries) {
             int foundIdx = -1;  // src: GUESS (medium)
             unsigned int count = entries->unk10;  // src: GUESS (medium)
@@ -2437,7 +2437,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
                     BSTArray_BGSHeadPart_BSTArrayHeapAllocator_Remove(entries, foundIdx, 1);
             }
             retval = (Struct_1403e6b80_retval*)slot->unk4A8;
-            Struct_140391110* emptyList = (Struct_140391110*)retval->unkC0;  // src: GUESS (medium)
+            Struct_140391110* emptyList = (Struct_140391110*)retval->emptyList;  // src: GUESS (medium)
             if (!emptyList->unk10) {
                 if (emptyList) {
                     if (emptyList->unk00) {
@@ -2449,7 +2449,7 @@ __int64 TESRace::RemoveDefaultHeadPart(int slotIndex /* src: GUESS (medium) */, 
                     ((void (*)(void* block, unsigned long long size))operator_delete_sized)(emptyList, 0x18);
                 }
                 retval = (Struct_1403e6b80_retval*)slot->unk4A8;
-                retval->unkC0 = 0;
+                retval->emptyList = 0;
             }
         }
     }

@@ -23,7 +23,7 @@ struct Struct_140835fb0_entry {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140835fb0_entry) == 0x18, "Struct_140835fb0_entry layout");
 }
@@ -92,7 +92,7 @@ struct Struct_140835d50_node {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 }
 namespace {
@@ -103,7 +103,7 @@ struct Struct_140835d50_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* buckets;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 }
@@ -155,14 +155,14 @@ unsigned int CombatMagicCasterDisarm::CheckStartCast_140835fb0(CombatController*
     char* buckets = (char*)scatterTable->unk28;
     if (buckets) {
         Struct_140835fb0_entry* entry = (Struct_140835fb0_entry*)(buckets + 0x18ULL * (keyHash & (scatterTable->unk0C - 1)));
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             char* sentinel = (char*)scatterTable->unk18;
             do {
                 if ((char*)entry->unk00 == MagicDisarmRestrictionTimerKey) {
                     timerValues = (float*)((char*)scatterTable->unk30 + entry->unk08);
                     goto found;
                 }
-                entry = (Struct_140835fb0_entry*)entry->unk10;
+                entry = (Struct_140835fb0_entry*)entry->next;
             } while ((char*)entry != sentinel);
         }
     }
@@ -264,16 +264,16 @@ bool CombatMagicCasterDisarm::CheckShouldEquip(CombatInventoryItemMagicT* self, 
         unsigned hashKey;  // src: GUESS (medium)
         ((void (*)(unsigned* out, void* key))BSCRC32_CRC_8Bytes)(&hashKey, MagicDisarmRestrictionTimerKey);
         float* entry = 0;  // src: GUESS (medium)
-        char* buckets = (char*)table->unk28;  // src: GUESS (medium)
+        char* buckets = (char*)table->buckets;  // src: GUESS (medium)
         if (buckets) {
             Struct_140835d50_node* node = (Struct_140835d50_node*)(buckets + 0x18ull * (hashKey & (table->unk0C - 1)));  // src: GUESS (medium)
-            bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium)
+            bool atEnd = node->next == nullptr;  // src: GUESS (medium)
             while (!atEnd) {
                 if (node->unk00 == MagicDisarmRestrictionTimerKey) {
                     entry = (float*)((char*)table->unk30 + node->unk08);
                     break;
                 }
-                node = (Struct_140835d50_node*)node->unk10;
+                node = (Struct_140835d50_node*)node->next;
                 atEnd = (char*)node == (char*)table->unk18;
             }
         }

@@ -15,7 +15,7 @@ namespace {
 // Struct_1412558d0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412558d0_a2 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412558d0_a2) == 0x40, "Struct_1412558d0_a2 layout");
 }
@@ -35,7 +35,7 @@ extern "C" long long sub_1412558d0(Struct_1412558d0_a1* self /* src: GUESS (medi
             slf_buf_t1& copy = *reinterpret_cast<slf_buf_t1*>(slf_buf + 0x8 + 0x38);
             static_assert(sizeof(slf_buf_t1) <= 0x8, "splitlocal_fix: v10 overruns its retail slot");
             copy = 0;
-            void* unk38 = object->unk38;
+            void* unk38 = object->function;
             if (unk38) {
                 copy = (*(void* (**)(void*, char*))(*(char**)unk38))(unk38, buf);
                 unkC8 = self->unkC8;
@@ -43,10 +43,10 @@ extern "C" long long sub_1412558d0(Struct_1412558d0_a1* self /* src: GUESS (medi
             userContentManager = sub_1412bdc00(unkC8, buf);
         }
     }
-    void* function = object->unk38;
+    void* function = object->function;
     if (function) {
         (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, (void*)function != (void*)object);
-        object->unk38 = 0;
+        object->function = 0;
     }
     return userContentManager;
 }

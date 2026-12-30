@@ -49,7 +49,7 @@ struct Struct_1401f7340_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f7340_self) == 0x28, "Struct_1401f7340_self layout");
 }
@@ -62,7 +62,7 @@ extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (me
                                    long long (*onEntry)(long long, long long) /* src: GUESS (low) */,
                                    bool freeBuffer /* src: GUESS (medium) */) {
     long long retval = 0;  // src: GUESS (low)
-    Struct_1401f7340_entry* entry = (Struct_1401f7340_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_1401f7340_entry* entry = (Struct_1401f7340_entry*)self->buffer;  // src: GUESS (medium)
     if (entry) {
         int count = self->unk04;  // src: GUESS (medium)
         if (count) {
@@ -86,12 +86,12 @@ extern "C" long long sub_1401f7340(Struct_1401f7340_self* self /* src: GUESS (me
         }
         if (freeBuffer) {
             // Free the entry array itself and reset the header fields.
-            Struct_1401f7340_buffer* buffer = (Struct_1401f7340_buffer*)self->unk20;  // src: GUESS (medium)
+            Struct_1401f7340_buffer* buffer = (Struct_1401f7340_buffer*)self->buffer;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(buffer, false);
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->buffer = 0;
             count = 0;
         }
         self->unk08 = count;

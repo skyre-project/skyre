@@ -12,7 +12,7 @@
 namespace {
 // Struct_1411768e0_outEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411768e0_outEntry {
-    void* unk00;  // 00
+    void* published;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411768e0_outEntry) == 0x8, "Struct_1411768e0_outEntry layout");
 }
@@ -82,10 +82,10 @@ extern "C" unsigned sub_1411768e0(BSResourceLoadContext* ctx /* src: GUESS (low)
                 break;
         }
         if (published) {
-            char* prevOut = (char*)outEntry->unk00;  // src: GUESS (low)
+            char* prevOut = (char*)outEntry->published;  // src: GUESS (low)
             if (published != prevOut) {
                 AddRef((BSResource__StreamBase*)published);
-                outEntry->unk00 = published;
+                outEntry->published = published;
                 if (prevOut)
                     Release((BSResource__StreamBase*)prevOut);
             }
@@ -111,10 +111,10 @@ extern "C" unsigned sub_1411768e0(BSResourceLoadContext* ctx /* src: GUESS (low)
         }
     }
     {
-        char* prevOut = (char*)outEntry->unk00;  // src: GUESS (low)
+        char* prevOut = (char*)outEntry->published;  // src: GUESS (low)
         if (held != prevOut) {
             AddRef((BSResource__StreamBase*)held);
-            outEntry->unk00 = held;
+            outEntry->published = held;
             if (prevOut)
                 Release((BSResource__StreamBase*)prevOut);
         }

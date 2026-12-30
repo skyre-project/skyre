@@ -128,7 +128,7 @@ static_assert(sizeof(Struct_1405574f0_hitOut) == 0x40, "Struct_1405574f0_hitOut 
 namespace {
 // Struct_1405574f0_nearestOut: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405574f0_nearestOut {
-    void* unk00;  // 00
+    void* bestRef;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405574f0_nearestOut) == 0x8, "Struct_1405574f0_nearestOut layout");
 }
@@ -246,7 +246,7 @@ namespace {
 // Struct_140557ad0_agentRecord: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140557ad0_agentRecord {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float radius;  // 20  src: GUESS (medium)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140557ad0_agentRecord) == 0x28, "Struct_140557ad0_agentRecord layout");
@@ -491,16 +491,16 @@ bool CameraCaster::Pick(bhkSerializable* owner /* src: GUESS (medium) */, float*
             break;
         }
         if (!bestRef) {
-            nearestOut->unk00 = 0;
+            nearestOut->bestRef = 0;
         } else {
             if (bestObj) radius = radius + bestObj->worldBound.radius;
             float dx = bx - toPt[0];
             float dy = by - toPt[1];
             float dz = bz - toPt[2];
             if (dx * dx + dy * dy + dz * dz < radius * radius)
-                nearestOut->unk00 = bestRef;
+                nearestOut->bestRef = bestRef;
             else
-                nearestOut->unk00 = 0;
+                nearestOut->bestRef = 0;
         }
     }
     col.vtbl = vtbl_1418683e8;
@@ -606,13 +606,13 @@ bool CameraCaster::KeepOutOfCharacter(Actor* actor /* src: GUESS (medium) */, fl
                 Struct_140557ad0_agentRecord* agentRecord = (Struct_140557ad0_agentRecord*)(agentField ? *agentField : nullptr);  // src: GUESS (low)
 
                 // temporarily set the agent's radius for this query, restore afterwards
-                float oldRadius = agentRecord->unk20;
-                agentRecord->unk20 = radius;
+                float oldRadius = agentRecord->radius;
+                agentRecord->radius = radius;
 
                 fn(refBody, partnerRef, &input, &collector);
 
                 res = collector.size > 0;
-                agentRecord->unk20 = oldRadius;
+                agentRecord->radius = oldRadius;
             }
         }
     }

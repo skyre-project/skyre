@@ -16,7 +16,7 @@ namespace {
 struct Struct_141105000_self {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int count;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     void* unk30;                        // 30
     int unk38;                          // 38
@@ -30,7 +30,7 @@ extern "C" void hkReferencedObject_RemoveReference(RefObj* obj);  // 140aa2770
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141105000(Struct_141105000_self* listRoot /* src: GUESS (medium) */) {
     Struct_141105000_self* self = listRoot;
-    long long count = self->unk28;
+    long long count = self->count;
     for (long long i = 0; i < count; ++i) {
         Struct_141105000_v6* entryRec = (Struct_141105000_v6*)((char**)self->unk20)[i];
         int j = 0;
@@ -46,12 +46,12 @@ extern "C" void sub_141105000(Struct_141105000_self* listRoot /* src: GUESS (med
         }
     }
     void** arr = (void**)self->unk20;
-    long long k = self->unk28 - 1;
+    long long k = self->count - 1;
     for (; k >= 0; --k) {
         void* p = arr[k];
         if (p)
             hkReferencedObject_RemoveReference((RefObj*)p);
         arr[k] = 0;
     }
-    self->unk28 = 0;
+    self->count = 0;
 }

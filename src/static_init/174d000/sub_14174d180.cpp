@@ -6,7 +6,7 @@ namespace {
 // Struct_14174d180_v0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14174d180_v0 {
     unsigned char _pad_0[0x40];
-    char* unk40;                        // 40
+    char* nextNode;                        // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14174d180_v0) == 0x48, "Struct_14174d180_v0 layout");
 }
@@ -20,7 +20,7 @@ extern "C" void sub_14174d180() {
   if (responseNode) {
     char* nextNode;
     do {
-      nextNode = responseNode->unk40;
+      nextNode = responseNode->nextNode;
       BSFixedString_Release_AtOffset_0x28((char*)responseNode);
       operator_delete_sized(responseNode, 0x48);
       responseNode = (Struct_14174d180_v0*)nextNode;

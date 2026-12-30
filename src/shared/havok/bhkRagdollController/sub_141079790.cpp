@@ -27,7 +27,7 @@ struct Struct_141079790_table {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    Struct_141079790_nextNode* unk10;  // 10
+    Struct_141079790_nextNode* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141079790_table) == 0x18, "Struct_141079790_table layout");
 }
@@ -50,7 +50,7 @@ extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUE
                 prevNode = node;
                 node = (Struct_141079790_nextNode*)node->unk10;
                 // Chain ran back to the sentinel: key not present.
-                if ((unsigned __int64*)node == (unsigned long long*)table->unk10)
+                if ((unsigned __int64*)node == (unsigned long long*)table->sentinel)
                     return found;  // src: GUESS (low)
             }
             volatile signed __int32** outRef = *outValue;  // src: GUESS (medium)
@@ -67,7 +67,7 @@ extern "C" unsigned char sub_141079790(Struct_141079790_table* table /* src: GUE
             }
             found = 1;
             Struct_141079790_nextNode* nextNode = (Struct_141079790_nextNode*)node->unk10;  // src: GUESS (medium)
-            Struct_141079790_nextNode* sentinel = table->unk10;  // src: GUESS (medium)
+            Struct_141079790_nextNode* sentinel = table->sentinel;  // src: GUESS (medium)
             if (nextNode == sentinel) {
                 if (prevNode)
                     prevNode->unk10 = (unsigned __int64)sentinel;

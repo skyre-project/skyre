@@ -10,10 +10,10 @@
 namespace {
 // Struct_140b80270_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b80270_v10 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    int unk10;                          // 10
-    int unk14;                          // 14
+    void* breakingBody;                        // 00  src: GUESS (low)
+    void* operation;                        // 08  src: GUESS (low)
+    int priority;                          // 10  src: GUESS (low)
+    int hint;                          // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b80270_v10) == 0x18, "Struct_140b80270_v10 layout");
 }
@@ -32,10 +32,10 @@ extern "C" void sub_140b80270(hkpWorldOperationQueue* self, hkpEntity* breakingB
     long long size = self->pendingBodyOperations.size;
     Struct_140b80270_v10* newOperation = &((Struct_140b80270_v10*)self->pendingBodyOperations.data)[size];
     self->pendingBodyOperations.size = (int)size + 1;
-    newOperation->unk14 = hint;
-    newOperation->unk00 = breakingBody;
-    newOperation->unk08 = operation;
-    newOperation->unk10 = priority;
+    newOperation->hint = hint;
+    newOperation->breakingBody = breakingBody;
+    newOperation->operation = operation;
+    newOperation->priority = priority;
     breakingBody->AddReference();
     hkReferencedObject_AddReference((char*)operation);
     hkReferencedObject_unlockAll();

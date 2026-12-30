@@ -27,14 +27,14 @@ static_assert(sizeof(Struct_1406f4070_alloc) == 0x38, "Struct_1406f4070_alloc la
 namespace {
 // Struct_1406f4070_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406f4070_rec {
-    int unk00;                          // 00
+    int posX;                          // 00  src: GUESS (low)
     int unk04;                          // 04
-    int unk08;                          // 08
+    int posZ;                          // 08  src: GUESS (low)
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float valueA;                        // 18  src: GUESS (low)
     unsigned char unk1C[0x8];           // 1C
-    float unk24;                        // 24
+    float maxDist;                        // 24  src: GUESS (low)
     void* unk28;                        // 28
     long long unk30;                    // 30
 };
@@ -75,14 +75,14 @@ extern "C" void sub_1406f4070(AIProcess* holder /* src: GUESS (low) */, Actor* a
         int posZ = pos[2];  // src: GUESS (low)
         int posX = *pos;  // src: GUESS (low)
         rec->unk04 = pos[1];
-        rec->unk08 = posZ;
-        rec->unk00 = posX;
+        rec->posZ = posZ;
+        rec->posX = posX;
         rec->unk14 = 0;
         (*(long long*)&rec->unk0C) = 0;
-        rec->unk18 = valueA;
+        rec->valueA = valueA;
         // 0x42480000 is the bit pattern of 50.0f
         *(long long*)&rec->unk1C = 0x42480000LL;  // src: GUESS (confidence: medium) (read off the code: member none)
-        rec->unk24 = maxDist;
+        rec->maxDist = maxDist;
         rec->unk28 = target;
         TESObjectREFR_SetTargeted(target, true);
         // link the new record at the head of holder->0x10->0x208 list

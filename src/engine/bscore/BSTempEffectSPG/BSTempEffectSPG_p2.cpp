@@ -16,7 +16,7 @@ namespace {
 struct Struct_1404b4f20_entry {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404b4f20_entry) == 0x18, "Struct_1404b4f20_entry layout");
 }
@@ -78,12 +78,12 @@ void BSTempEffectSPG::FadeInSPG(const char* key /* src: GUESS (medium) */, float
         unsigned long long bucket = (unsigned long long)(g_BSTempEffectSPG_int - 1) & (unsigned)slot;  // src: GUESS (medium) bucket index
         entry = (Struct_1404b4f20_entry*)(table + 0x18 * bucket);
     }
-    if (entry->unk10 == nullptr)
+    if (entry->next == nullptr)
         goto alloc;
     for (;;) {
         if ((char*)entry->unk00 == key)
             break;
-        entry = (Struct_1404b4f20_entry*)entry->unk10;
+        entry = (Struct_1404b4f20_entry*)entry->next;
         if ((char*)entry == g_BSTempEffectSPG_ptr)
             goto alloc;
     }

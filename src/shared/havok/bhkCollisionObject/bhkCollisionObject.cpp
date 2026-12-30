@@ -110,7 +110,7 @@ namespace {
 // Struct_14105ce50_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105ce50_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105ce50_rtti* unk08;  // 08
+    Struct_14105ce50_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105ce50_rtti) == 0x10, "Struct_14105ce50_rtti layout");
 }
@@ -119,7 +119,7 @@ namespace {
 // Struct_14105d0e0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d0e0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105d0e0_rtti* unk08;  // 08
+    Struct_14105d0e0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d0e0_rtti) == 0x10, "Struct_14105d0e0_rtti layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_14105d300_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d300_node {
     unsigned char _pad_0[0x8];
-    Struct_14105d300_node* unk08;  // 08
+    Struct_14105d300_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d300_node) == 0x10, "Struct_14105d300_node layout");
 }
@@ -146,7 +146,7 @@ namespace {
 // Struct_14105d3a0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d3a0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105d3a0_rtti* unk08;  // 08
+    Struct_14105d3a0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d3a0_rtti) == 0x10, "Struct_14105d3a0_rtti layout");
 }
@@ -155,7 +155,7 @@ namespace {
 // Struct_14105d420_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d420_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105d420_rtti* unk08;  // 08
+    Struct_14105d420_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d420_rtti) == 0x10, "Struct_14105d420_rtti layout");
 }
@@ -164,7 +164,7 @@ namespace {
 // Struct_14105d530_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d530_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105d530_rtti* unk08;  // 08
+    Struct_14105d530_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d530_rtti) == 0x10, "Struct_14105d530_rtti layout");
 }
@@ -173,7 +173,7 @@ namespace {
 // Struct_14105d680_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14105d680_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14105d680_rtti* unk08;  // 08
+    Struct_14105d680_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14105d680_rtti) == 0x10, "Struct_14105d680_rtti layout");
 }
@@ -191,7 +191,7 @@ namespace {
 // Struct_1403f9650_bodyNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f9650_bodyNode {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* targetRef;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f9650_bodyNode) == 0x438, "Struct_1403f9650_bodyNode layout");
 }
@@ -347,7 +347,7 @@ namespace {
 // Struct_1402e2150_iter: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402e2150_iter {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402e2150_iter) == 0x10, "Struct_1402e2150_iter layout");
 }
@@ -355,7 +355,7 @@ namespace {
 // Struct_1402e2150_counters: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402e2150_counters {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* statsRec;                        // 10  src: GUESS (low)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
 };
@@ -456,7 +456,7 @@ void bhkCollisionObject::ConstrainCartToHorse(bhkCollisionObject* ownerB /* src:
     Struct_1403f9650_bodyNode* bodyNode = (Struct_1403f9650_bodyNode*)(*(char* (**)(Node1402fa190*))((Struct_1403f9650_vftable*)nodeA->vftable)->unk138)(nodeA);  // src: GUESS (low)
     bhkWorld* targetRef = nullptr;  // src: GUESS (low)
     if (bodyNode)
-        targetRef = (bhkWorld*)bodyNode->unk430;
+        targetRef = (bhkWorld*)bodyNode->targetRef;
 
     // only wire up when body A has valid body data
     if (targetRef) {
@@ -489,7 +489,7 @@ void bhkCollisionObject::hktoNiTransform() {
                 match = true;
                 break;
             }
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         } while (rtti);
     }
     bhkWorldObject* body_owner = (bhkWorldObject*)(match ? ((char*)obj) : (char*)0);  // src: GUESS (low) (matched owner)
@@ -555,7 +555,7 @@ void bhkCollisionObject::NitohkTransform() {
         unsigned char isTarget;  // src: GUESS (medium)
         if (rtti) {
             while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti) goto L6;
             }
             isTarget = 1;
@@ -637,7 +637,7 @@ void bhkCollisionObject::UpdateWorldData(long long worldData /* src: GUESS (low)
     if (node) {
         // Walk the list at +8 looking for the static sentinel DAT_143337678.
         while ((long long)node != (long long)bhkRigidBody_ms_RTTI) {
-            node = node->unk08;
+            node = node->next;
             if (!node) break;
         }
         found = node != 0;
@@ -662,7 +662,7 @@ bool bhkCollisionObject::QKeyframe() {
     bool found;  // src: GUESS (low)
     if (rtti) {
         while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-            rtti = rtti->unk08;
+            rtti = rtti->next;
             if (!rtti)
                 goto L5;
         }
@@ -693,7 +693,7 @@ void bhkCollisionObject::ClearVelocities() {
         bool found;  // src: GUESS (medium) whether body's RTTI chain contains DAT_143337678
         if (rtti) {
             while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto L5;
             }
@@ -732,7 +732,7 @@ char bhkCollisionObject::SetMotionType(int state /* src: GUESS (medium) */, NiOb
         Struct_14105d530_rtti* rtti = (Struct_14105d530_rtti*)object->GetRTTI();  // src: GUESS (medium)
         if (rtti) {
             while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     goto L5;
             }
@@ -806,7 +806,7 @@ void* bhkCollisionObject::GetVelocity(char* out /* src: GUESS (medium) */) {
         if (rtti) {
             // follow the RTTI parent chain looking for the target type
             while ((char*)rtti != bhkRigidBody_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti) break;
             }
             found = (rtti != 0);
@@ -837,14 +837,14 @@ void bhkCollisionObject::UpdateReferenceStatistics(void* counters__p) {
     SKD_FN(1402e2150);
     Struct_1402e2150_counters* counters /* src: GUESS (low) */ = (Struct_1402e2150_counters*)counters__p;
     bhkWorldObject* refHandle = this->body;  // src: GUESS (medium) same offset 0x20
-    Struct_1402e2150_statsRec* statsRec = (Struct_1402e2150_statsRec*)counters->unk10;  // src: GUESS (low)
+    Struct_1402e2150_statsRec* statsRec = (Struct_1402e2150_statsRec*)counters->statsRec;  // src: GUESS (low)
     char probe;  // src: GUESS (low) out-param to sub_140b4b240
     if (refHandle) {
         Struct_1402e2150_iter* iter = (Struct_1402e2150_iter*)refHandle->GetRTTI();  // src: GUESS (low)
         char found;  // src: GUESS (low)
         if (iter) {
             while ((char*)iter != bhkRigidBody_ms_RTTI) {
-                iter = (Struct_1402e2150_iter*)iter->unk08;
+                iter = (Struct_1402e2150_iter*)iter->next;
                 if (!iter)
                     goto L5;
             }

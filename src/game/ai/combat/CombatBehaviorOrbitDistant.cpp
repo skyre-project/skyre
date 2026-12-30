@@ -35,7 +35,7 @@ namespace {
 // Struct_1408ace00_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ace00_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408ace00_ctx* unk6A0;  // 6A0
+    Struct_1408ace00_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ace00_tls) == 0x6A8, "Struct_1408ace00_tls layout");
 }
@@ -43,15 +43,15 @@ namespace {
 // Struct_1408ace00_mgr2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ace00_mgr2 {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int targetHandle;                 // 28  src: GUESS (low)
+    unsigned int refHandle;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x68];
-    void* unk98;  // 98
+    void* provider;  // 98  src: GUESS (low)
     unsigned char _pad_A0[0x28];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
-    void* unkD8;                        // D8
+    void* targetRef;                        // D0  src: GUESS (low)
+    void* refNode;                        // D8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ace00_mgr2) == 0xE0, "Struct_1408ace00_mgr2 layout");
 }
@@ -114,17 +114,17 @@ void CombatBehaviorOrbitDistant::Enter() {
     SKD_FN(1408ace00);
     s64* out /* src: GUESS (medium) */ = (s64*)this;
     Struct_1408ace00_tls* tls = (Struct_1408ace00_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-    Struct_1408ace00_ctx* ctx = tls->unk6A0;  // src: GUESS (medium)
+    Struct_1408ace00_ctx* ctx = tls->context;  // src: GUESS (medium)
     Struct_1408ace00_mgr2* mgr = (ctx->unk158)->unk20;  // src: GUESS (medium)
 
     // Pick the target: either a cached pointer or a handle to resolve.
     Actor* targetRef;  // src: GUESS (medium) [retyped targetRef -> Actor: GUESS (confidence: medium), read off the code]
     unsigned targetHandle;  // src: GUESS (medium)
     if (mgr->unkC8 != 0) {
-        targetRef = (Actor*)mgr->unkD0;
+        targetRef = (Actor*)mgr->targetRef;
         targetHandle = 0;
     } else {
-        targetHandle = mgr->unk28;
+        targetHandle = mgr->targetHandle;
         targetRef = nullptr;
     }
 
@@ -136,12 +136,12 @@ void CombatBehaviorOrbitDistant::Enter() {
     if (targetHandle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&targetSrc.handle, &targetGuard.ref);
         targetRef = (Actor*)targetGuard.ref;
-        ctx = tls->unk6A0;
+        ctx = tls->context;
     }
     targetGuard.ptr = (char*)targetRef;
 
     Struct_1408ace00_mgr2* mgr2 = (ctx->unk158)->unk20;  // src: GUESS (medium)
-    char* provider = (char*)mgr2->unk98;  // src: GUESS (medium)
+    char* provider = (char*)mgr2->provider;  // src: GUESS (medium)
     if (provider) {
         float radius = (*(float (**)(char*))(*(char**)provider + 0x48))(provider);  // src: GUESS (medium)
         int* pos = (*(int* (**)(char*))(*(char**)provider + 0x40))(provider);  // src: GUESS (medium)
@@ -153,10 +153,10 @@ void CombatBehaviorOrbitDistant::Enter() {
         TESObjectREFR* refNode;  // src: GUESS (medium)
         unsigned refHandle;  // src: GUESS (medium)
         if (mgr2->unkC8 != 0) {
-            refNode = (TESObjectREFR*)mgr2->unkD8;
+            refNode = (TESObjectREFR*)mgr2->refNode;
             refHandle = 0;
         } else {
-            refHandle = mgr2->unk2C;
+            refHandle = mgr2->refHandle;
             refNode = nullptr;
         }
 

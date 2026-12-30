@@ -12,7 +12,7 @@ struct Opaque_1410bf6e0_next;
 namespace {
 // Struct_1410bf6e0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410bf6e0_node {
-    void* unk00;                        // 00
+    void* next;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1410bf6e0_node) == 0x10, "Struct_1410bf6e0_node layout");
@@ -23,11 +23,11 @@ extern "C" int DAT_14369ac98;
 
 extern "C" void** sub_1410bf6e0(Opaque_1410bf6e0_mm* mm /* src: GUESS (medium) */, void** outNext /* src: GUESS (medium) */, void*** nodeRef /* src: GUESS (medium) */) {
     Struct_1410bf6e0_node* node = (Struct_1410bf6e0_node*)*nodeRef;  // src: GUESS (medium) list node being removed
-    Opaque_1410bf6e0_next* next = (Opaque_1410bf6e0_next*)node->unk00;  // src: GUESS (high) next link stored at offset 0
+    Opaque_1410bf6e0_next* next = (Opaque_1410bf6e0_next*)node->next;  // src: GUESS (high) next link stored at offset 0
     ((void**)node->unk08)[0] = next;  // prev->next = next
-    ((void**)node->unk00)[1] = node->unk08;  // next->prev = prev
+    ((void**)node->next)[1] = node->unk08;  // next->prev = prev
     node->unk08 = 0;
-    node->unk00 = 0;
+    node->next = 0;
     if (MemoryManager_Instance_uiinitFence != 2)  // one-time init of the allocator
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
     MemoryManager_Instance_cbuffer.Deallocate(node, false);  // MemoryManager::Deallocate(node)

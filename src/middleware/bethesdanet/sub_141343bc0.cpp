@@ -12,7 +12,7 @@ struct Struct_141343bc0_self {
     unsigned char unk20C[0x2F84];       // 20C  src: SHAPE (embedded object: address only)
     void* unk3190;                      // 3190
     unsigned int unk3198;               // 3198
-    unsigned int unk319C;               // 319C
+    unsigned int err;               // 319C  src: GUESS (low)
     unsigned char _pad_31A0[0x2];
     unsigned char unk31A2[0x6];  // 31A2  src: SHAPE (embedded object: address only)
 };
@@ -35,9 +35,9 @@ extern "C" void sub_141343bc0(Struct_141343bc0_self* self, unsigned int bytesWri
     _InterlockedExchange((volatile long*)&self->unk20C, 2);
     if (!WinHttpReceiveResponse(self->unk3190, nullptr)) {
         DWORD err = GetLastError();
-        if (!self->unk319C) {
+        if (!self->err) {
             if (err) {
-                self->unk319C = err;
+                self->err = err;
                 if (!(*(unsigned char (**)(void*))(*(char**)self + 0x30))(self)) {
                     _InterlockedExchange((volatile long*)&self->unk208, 2);
                     bnet_WinHttpTransport_CloseRequestHandle((char*)self);

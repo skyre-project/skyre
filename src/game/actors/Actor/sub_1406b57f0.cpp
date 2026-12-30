@@ -19,7 +19,7 @@ namespace {
 struct Struct_1406b57f0_outVec {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
-    int unk08;                          // 08
+    int thirdWord;                          // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b57f0_outVec) == 0xC, "Struct_1406b57f0_outVec layout");
 }
@@ -29,7 +29,7 @@ extern "C" int sub_1406b57f0(ActorState* self /* src: GUESS (low) */, Struct_140
     ((float*)outVec)[0] = firstFloat;
     outVec->unk04 = ((Struct_1406b57f0_self*)self)[-1].unk04;
     int thirdWord = ((Struct_1406b57f0_self*)self)[-1].unk08;  // src: GUESS (medium)  // raw bits, copied unchanged
-    outVec->unk08 = thirdWord;
+    outVec->thirdWord = thirdWord;
     if (!(firstFloat != kFloat_Max)) *(int*)outVec = 0;  // FLT_MAX sentinel -> clear
     return thirdWord;  // src: GUESS (low)
 }

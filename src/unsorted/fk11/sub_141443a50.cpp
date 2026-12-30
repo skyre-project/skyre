@@ -58,7 +58,7 @@ struct Opaque_141443a50_root;
 namespace {
 // Struct_141443a50_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141443a50_a2 {
-    Struct_141443a50_resultObj* unk00;  // 00
+    Struct_141443a50_resultObj* resultObj;  // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_141443a50_a2) == 0x10, "Struct_141443a50_a2 layout");
@@ -186,7 +186,7 @@ extern "C" void** sub_141443a50(Struct_141443a50_a1* handler /* src: GUESS (low)
                 ((Struct_141443a50_unk23028*)handler->unk23028)->unk90 = status;
                 Struct_141443a50_resultObj* resultObj = (Struct_141443a50_resultObj*)handler->unk23028;
                 handler->unk23028 = nullptr;
-                output->unk00 = resultObj;
+                output->resultObj = resultObj;
                 output->unk08 = reinterpret_cast<void*>(&bnet_DeleteObject_09e30);
             }
         }

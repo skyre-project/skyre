@@ -199,13 +199,13 @@ struct Struct_140e2fcd0_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;  // 08
     unsigned char _pad_10[0x10];
-    char* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    char* cache;                        // 20  src: GUESS (low)
+    unsigned int index;                 // 28  src: GUESS (medium)
     float unk2C;                        // 2C
     float unk30;                        // 30
     float unk34;                        // 34
     float unk38;                        // 38
-    unsigned int unk3C;                 // 3C
+    unsigned int hsr;                 // 3C  src: GUESS (low)
     unsigned char _pad_40[0x30];
     float unk70;                        // 70
     float unk74;                        // 74
@@ -349,7 +349,7 @@ struct Struct_140e2fcd0_image {
     unsigned char _pad_0[0x10];
     void* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned int unk28;  // 28
+    unsigned int symW;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     float unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -361,11 +361,11 @@ namespace {
 // Struct_140e2fcd0_fm: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2fcd0_fm {
     unsigned char _pad_0[0x34];
-    unsigned char unk34;                // 34
+    unsigned char dynCache;                // 34  src: GUESS (low)
     unsigned char unk35;                // 35
     unsigned char _pad_36[0x2];
-    float unk38;                        // 38
-    unsigned int unk3C;                 // 3C
+    float maxRaster;                        // 38  src: GUESS (low)
+    unsigned int steady;                 // 3C  src: GUESS (low)
     unsigned char _pad_40[0x18];
     void* unk58;  // 58
 };
@@ -602,13 +602,13 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     Struct_140e2fcd0_fm* fm = (Struct_140e2fcd0_fm*)*(char**)&ctx->unk98;
     if (fm) {
-        self->unk20 = (char*)fm->unk58;
+        self->cache = (char*)fm->unk58;
         text3d = fm->unk35;
-        dynCache = fm->unk34;
-        maxRaster = fm->unk38;
-        steady = fm->unk3C;
+        dynCache = fm->dynCache;
+        maxRaster = fm->maxRaster;
+        steady = fm->steady;
     } else {
-        self->unk20 = 0;
+        self->cache = 0;
     }
 
     float matrix[6];
@@ -641,7 +641,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
     // mat = matrix prepended with (-hscroll, 0)
     float mat[6];
     {
-        float nhs = -(float)self->unk3C;
+        float nhs = -(float)self->hsr;
         mat[0] = matrix[0];
         mat[1] = matrix[1];
         mat[3] = matrix[3];
@@ -653,7 +653,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
     // yOffset = -VScrollOffsetInTwips
     u32 vs = 0;
     {
-        u32 first = self->unk28;
+        u32 first = self->index;
         u64 n = self->unk08;
         if (first && (u64)first < n && (int)first >= 0 && n) {
             char** lines = *(char***)self;
@@ -772,7 +772,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
             self->unk88 |= 1;
     }
 
-    if ((self->unk88 & 1) || changed || self->unk108 != self->unk3C) {
+    if ((self->unk88 & 1) || changed || self->unk108 != self->hsr) {
         char* ud = self->unk100;
         if (ud)
             GRefCountNTSImpl_Release(ud);
@@ -781,16 +781,16 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     char** pBatch = &((Struct_140e2fcd0_self_2*)self)->unk18;
     if ((self->unk88 & 1) || !paramEqual(param, (char*)((Struct_140e2fcd0_self_2*)self)->unk90) || changed || !*pBatch ||
-        !self->unk20 || (u32)ctx->unkE8 != 0 ||
-        self->unk108 != self->unk3C ||
-        !sub_140e708c0(self->unk20, *pBatch, ctx, (param.b[0xb] & 1) ? 0.0f : hr)) {
-        char* cache = self->unk20;
+        !self->cache || (u32)ctx->unkE8 != 0 ||
+        self->unk108 != self->hsr ||
+        !sub_140e708c0(self->cache, *pBatch, ctx, (param.b[0xb] & 1) ? 0.0f : hr)) {
+        char* cache = self->cache;
         if (cache)
             GFxFontCacheManagerImpl_ReleaseBatchPackage(cache, *pBatch);
         *pBatch = 0;
         self->unk88 &= 0xfe;
     }
-    self->unk108 = self->unk3C;
+    self->unk108 = self->hsr;
 
     // build the glyph batch
     u32 numGlyphs = 0;
@@ -798,7 +798,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         self->unk88 &= 0xfd;
         u8 st = (self->unk88 >> 2) & 1;
         self->unk88 &= 0xef;
-        u32 idx = self->unk28;
+        u32 idx = self->index;
         while (lineVisible((char*)self, idx, yOffset, st != 0)) {
             char* line = (*(char***)self)[idx];
             u8* gl = lineGlyphs(line);
@@ -834,11 +834,11 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                                 use = 0;
                                 self->unk88 |= 0x10;
                             }
-                        } else if (dynCache && self->unk20) {
+                        } else if (dynCache && self->cache) {
                             float rect[4] = {0.0f, 0.0f, 0.0f, 0.0f};
                             char* pf = font->unk18;
                             void* b = ((void* (*)(char*, u32, float*))((const FontFace_vtbl*)(vtbl(pf)))->GetGlyphBounds)(pf, gi, rect);  // class: GUESS (confidence: low) (placeholder: class not known)
-                            use = GFxFontCacheManagerImpl_IsGlyphTooTall(self->unk20, b, fs, hr, &param, maxRaster);
+                            use = GFxFontCacheManagerImpl_IsGlyphTooTall(self->cache, b, fs, hr, &param, maxRaster);
                         } else {
                             use = 0;
                         }
@@ -867,28 +867,28 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         LinesIt li;
         li.buf = (char*)self;
         li.hl = 0;
-        li.idx = self->unk28;
+        li.idx = self->index;
         li.yoff = yOffset;
         li.isStatic = (self->unk88 >> 2) & 1;
         float offset[2];
         offset[0] = self->unk2C;
         offset[1] = yOffset + self->unk30;
-        if (self->unk20) {
+        if (self->cache) {
             li.hl = (char*)hl;
             char* gh = *(char**)GMemory_pGlobalHeap;
             Opaque_140e2fcd0_heap* heap = (Opaque_140e2fcd0_heap*)((VFn2)((const GMemoryHeap_vtbl*)(vtbl(gh)))->GetAllocHeap)(gh, (char*)self);  // class: GUESS (confidence: medium) (read, not recorded)
-            *pBatch = GFxFontCacheManagerImpl_CreateBatchPackage(self->unk20, (char*)heap, *pBatch, &li, ctx, offset, (char*)&self->unk28, &param, numGlyphs);
+            *pBatch = GFxFontCacheManagerImpl_CreateBatchPackage(self->cache, (char*)heap, *pBatch, &li, ctx, offset, (char*)&self->index, &param, numGlyphs);
         }
         self->unk74 = matrix[2];
         self->unk78 = matrix[5];
     }
 
     u8 maskApplied = 0;
-    if (self->unk20)
-        GFxFontCacheManagerImpl_DisplayBatchPackage(self->unk20, *pBatch, ctx, disp, cxform);
+    if (self->cache)
+        GFxFontCacheManagerImpl_DisplayBatchPackage(self->cache, *pBatch, ctx, disp, cxform);
 
     bool vectorPath;
-    if (self->unk20 && *pBatch) {
+    if (self->cache && *pBatch) {
         Struct_140e2fcd0_sub* sub = (Struct_140e2fcd0_sub*)((Struct_140e2fcd0_a1*)(*pBatch))->unk10;
         vectorPath = sub && sub->unk70;
     } else {
@@ -897,7 +897,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     if (vectorPath) {
         // partially visible first line -> mask
-        u32 fv = self->unk28;
+        u32 fv = self->index;
         if (fv < *(u32*)&self->unk08) {
             char* line = (*(char***)self)[fv];
             if (lineWidth(line) && lineHeight(line)) {
@@ -912,7 +912,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
         memcpy(finalCx, cxform, 0x20);
         u8 flagsSnap = self->unk88;
         float glyphBounds[4] = {0.0f, 0.0f, 0.0f, 0.0f};
-        u32 idx = self->unk28;
+        u32 idx = self->index;
         while (lineVisible((char*)self, idx, yOffset, (flagsSnap & 4) != 0)) {
             char* line = (*(char***)self)[idx];
             float offx = (float)((Struct_140e2fcd0_line*)line)->unk0C + self->unk2C;
@@ -958,7 +958,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                     Struct_140e2fcd0_shape* shape = 0;
                     if (it.image) {
                         image = it.image;
-                        symW = (float)(u32)image->unk28;
+                        symW = (float)(u32)image->symW;
                     } else {
                         float fs = ((Struct_140e2fcd0_g*)g)->unk04 & 0xfff;
                         if (gf & 0x10)
@@ -966,7 +966,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                         scale = fs * 20.0f * 0.0009765625f;
                         Struct_140e2fcd0_fh* fh = (Struct_140e2fcd0_fh*)it.fontHandle;
                         Struct_140e2fcd0_font* font = (Struct_140e2fcd0_font*)(fh ? fh->unk30 : 0);
-                        char* cache = self->unk20;
+                        char* cache = self->cache;
                         if (cache) {
                             Struct_140e2fcd0_pf* pf = (Struct_140e2fcd0_pf*)font->unk18;
                             float h = pf->unk14 + pf->unk10;
@@ -997,7 +997,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                         }
                     }
 
-                    float adjox = offx - (float)self->unk3C;
+                    float adjox = offx - (float)self->hsr;
                     u8 fl = self->unk88;
                     bool brk = false;
                     bool skip = false;
@@ -1113,14 +1113,14 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
 
     // underlines
     if ((hasUnderline || (self->unk88 & 2)) && !self->unk100) {
-        float hsr = self->unk3C;
+        float hsr = self->hsr;
         float rect[4];
         rect[1] = self->unk30;
         rect[3] = self->unk38;
         u8 snap = self->unk88;
         rect[0] = hsr + self->unk2C;
         rect[2] = hsr + self->unk34;
-        u32 idx = self->unk28;
+        u32 idx = self->index;
         while (lineVisible((char*)self, idx, yOffset, (snap & 4) != 0)) {
             char* line = (*(char***)self)[idx];
             bool newLine = true;
@@ -1146,7 +1146,7 @@ extern "C" void sub_140e2fcd0(Struct_140e2fcd0_self* self, Struct_140e323a0* ctx
                 if (gf & 0x40)
                     adv = -adv;
                 if (it.ulStyle && !it.image && !(gf & 0x100)) {
-                    float adjox = off[0] - (float)self->unk3C;
+                    float adjox = off[0] - (float)self->hsr;
                     if (adjox >= self->unk34)
                         break;
                     if (!(self->unk2C > (float)adv + adjox)) {

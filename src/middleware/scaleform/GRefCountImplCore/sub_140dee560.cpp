@@ -31,7 +31,7 @@ struct Struct_140dee560_o {
     float unk00;  // 00
     unsigned char _pad_4[0x144];
     unsigned int unk148;                // 148
-    int unk14C;                         // 14C
+    int index;                         // 14C  src: GUESS (low)
     unsigned long long unk150;          // 150
 };
 static_assert(sizeof(Struct_140dee560_o) == 0x158, "Struct_140dee560_o layout");
@@ -43,7 +43,7 @@ extern "C" void GFxScale9GridInfo_Scale9Grid_TransformPoint(char* xf, float* x, 
 
 extern "C" void sub_140dee560(Struct_140dee560_o* out, Struct_140dee560* src, float* bounds, float scale, int idx) {
     Struct_140dee560_o* o = out;
-    o->unk14C = idx;
+    o->index = idx;
     o->unk150 = 0;
     __m128 scale4 = _mm_set1_ps(scale);
     o->unk00 = 1.0f / scale;

@@ -25,7 +25,7 @@ namespace {
 // Struct_140314370_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140314370_self {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;  // 04
+    unsigned int elementCount;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -40,7 +40,7 @@ extern "C" void EmptyFunction_14a30(void*, void*);  // 140314a30
 extern "C" void sub_140314370(Struct_140314370_self* self /* src: GUESS (medium) */) {
     Struct_140314370_element* element = (Struct_140314370_element*)self->unk20;  // src: GUESS (medium) first array element
     if (element) {
-        unsigned elementCount = self->unk04;  // src: GUESS (medium) element count
+        unsigned elementCount = self->elementCount;  // src: GUESS (medium) element count
         if (elementCount) {
             do {
                 --elementCount;
@@ -55,11 +55,11 @@ extern "C" void sub_140314370(Struct_140314370_self* self /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(element, false);  // MemoryManager::Deallocate
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->elementCount = 0;
         self->unk20 = 0;
         self->unk0C = 0;
     } else {
-        *(unsigned long long*)&self->unk04 = 0;
+        *(unsigned long long*)&self->elementCount = 0;
         self->unk0C = 0;
     }
 }

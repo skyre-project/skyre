@@ -11,7 +11,7 @@ namespace {
 // Struct_140c345b0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c345b0_cur {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c345b0_cur) == 0xC, "Struct_140c345b0_cur layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_140c345b0_curEnd: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c345b0_curEnd {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int tsc;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c345b0_curEnd) == 0xC, "Struct_140c345b0_curEnd layout");
 }
@@ -44,7 +44,7 @@ namespace {
 // Struct_140c345b0_origBody: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c345b0_origBody {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long motion;           // 10  src: GUESS (medium)
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x10];
     unsigned char unk30[0x30];  // +30
@@ -132,7 +132,7 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     if ((uint64_t)cur < tls->unk18) {
         *(const char**)cur = "TtColl3";
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)cur + 0x10;
     }
 
@@ -182,7 +182,7 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     }
 
     tempBody.parent = (const void*)origBody->unk18;
-    tempBody.motion = (const void*)origBody->unk10;
+    tempBody.motion = (const void*)origBody->motion;
     localInput.bodyA = &tempBody;
     tempBody.shape = newShape;
     localInput.bodyB = origBody;
@@ -203,7 +203,7 @@ extern "C" char* sub_140c345b0(const CollInput* collData /* src: GUESS (low) */,
     if ((uint64_t)curEnd < tlsEnd->unk18) {
         *(void**)curEnd = str_Et;
         uint64_t tsc = __rdtsc();
-        curEnd->unk08 = tsc;
+        curEnd->tsc = tsc;
         tlsEnd->unk08 = (uint64_t)curEnd + 0x10;
     }
 

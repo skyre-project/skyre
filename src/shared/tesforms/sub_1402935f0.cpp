@@ -29,7 +29,7 @@ namespace {
 struct Struct_1402935f0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402935f0_node) == 0x18, "Struct_1402935f0_node layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_1402935f0_freeNode {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0xC];
-    long long unk10;  // 10
+    long long next;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402935f0_freeNode) == 0x18, "Struct_1402935f0_freeNode layout");
 }
@@ -72,7 +72,7 @@ extern "C" char sub_1402935f0(clib::BSTScatterTableBody* self /* src: GUESS (med
                         *(long long*)((Struct_1402935f0_node_2*)node)->unk04 = *value;
                         return 1;
                     }
-                    node = (Struct_1402935f0_node*)node->unk10;
+                    node = (Struct_1402935f0_node*)node->next;
                 } while ((char*)node != (char*)self->sentinel);
                 int freeCount = self->free;  // src: GUESS (medium)
                 Struct_1402935f0_freeNode* freeNode = 0;  // src: GUESS (medium)
@@ -95,13 +95,13 @@ extern "C" char sub_1402935f0(clib::BSTScatterTableBody* self /* src: GUESS (med
                     long long nextSaved = *((long long*)bucket + 2);  // src: GUESS (medium)
                     freeNode->unk00 = *key;
                     *(long long*)((Struct_1402935f0_node_2*)freeNode)->unk04 = *value;
-                    freeNode->unk10 = nextSaved;
+                    freeNode->next = nextSaved;
                     *((long long*)bucket + 2) = (long long)freeNode;
                 } else {
                     Struct_1402935f0_freeNode* walker;  // src: GUESS (medium)
-                    for (walker = (Struct_1402935f0_freeNode*)prev->unk10; (unsigned*)walker != (unsigned*)bucket; walker = (Struct_1402935f0_freeNode*)walker->unk10) prev = (Struct_1402935f0_prev*)walker;
+                    for (walker = (Struct_1402935f0_freeNode*)prev->unk10; (unsigned*)walker != (unsigned*)bucket; walker = (Struct_1402935f0_freeNode*)walker->next) prev = (Struct_1402935f0_prev*)walker;
                     *(__m128*)freeNode = *(__m128*)bucket;
-                    freeNode->unk10 = *((long long*)bucket + 2);
+                    freeNode->next = *((long long*)bucket + 2);
                     prev->unk10 = (long long)freeNode;
                     long long head = (long long)self->sentinel;  // src: GUESS (medium)
                     *(unsigned*)bucket = *key;

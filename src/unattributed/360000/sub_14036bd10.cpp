@@ -15,7 +15,7 @@ namespace {
 // Struct_14036bd10_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036bd10_ref {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int aliasValue;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036bd10_ref) == 0x18, "Struct_14036bd10_ref layout");
 }
@@ -26,7 +26,7 @@ struct Struct_14036bd10_tls {
     unsigned char _pad_0[0x600];
     char unk600;  // 600
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* quest;  // 620  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14036bd10_tls) == 0x628, "Struct_14036bd10_tls layout");
 }
@@ -62,7 +62,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
     aliasValue = 0;
     if (ok) {
         Struct_14036bd10_tls* tls = (Struct_14036bd10_tls*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium) -- thread-local block
-        TESQuest* quest = (TESQuest*)tls->unk620;  // src: GUESS (medium) -- quest from TLS
+        TESQuest* quest = (TESQuest*)tls->quest;  // src: GUESS (medium) -- quest from TLS
         if (quest) {
             quest->GetAliasedRef(&handle, uialiasID);
             ref = 0;
@@ -71,7 +71,7 @@ extern "C" unsigned int sub_14036bd10(SCRIPT_PARAMETER* self /* src: GUESS (medi
                 // HandleRef releases the handle's refcount when this scope ends
                 HandleRef g = {(char*)ref};
                 if (ref) {
-                    aliasValue = ref->unk14;
+                    aliasValue = ref->aliasValue;
                     Script_PutNumericIDInFloat(&aliasValue, outRef);
                 }
             }

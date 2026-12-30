@@ -16,8 +16,8 @@ struct Opaque_1403e1780_headNode;
 namespace {
 // Struct_1403e1780_listHead: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403e1780_listHead {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* headNode;                        // 00  src: GUESS (low)
+    void* nextNode;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403e1780_listHead) == 0x10, "Struct_1403e1780_listHead layout");
 }
@@ -30,21 +30,21 @@ extern "C" void sub_1403e1780(Struct_1403e1780_self* self /* src: GUESS (medium)
     Struct_1403e1780_listHead* listHead = (Struct_1403e1780_listHead*)&self->unk08;  // src: GUESS (medium)
     if (listHead) {
         while (!sub_1403e24c0(listHead)) {
-            Opaque_1403e1780_headNode* headNode = (Opaque_1403e1780_headNode*)listHead->unk00;  // src: GUESS (medium)
+            Opaque_1403e1780_headNode* headNode = (Opaque_1403e1780_headNode*)listHead->headNode;  // src: GUESS (medium)
             if (headNode) {
                 TESCondition_dtor(headNode);
                 operator_delete_sized(headNode, 0x28);
             }
-            Struct_1403e1780_listHead* nextNode = (Struct_1403e1780_listHead*)listHead->unk08;  // src: GUESS (medium)
+            Struct_1403e1780_listHead* nextNode = (Struct_1403e1780_listHead*)listHead->nextNode;  // src: GUESS (medium)
             if (nextNode) {
                 // Move the next node into the head slot, then free it.
-                listHead->unk08 = nextNode->unk08;
-                listHead->unk00 = nextNode->unk00;
-                nextNode->unk08 = 0;
+                listHead->nextNode = nextNode->nextNode;
+                listHead->headNode = nextNode->headNode;
+                nextNode->nextNode = 0;
                 BSSimpleList_TESQuestStageItem_RemoveAll((void**)nextNode, 0, 0);
                 operator_delete_sized(nextNode, 0x10);
             } else {
-                listHead->unk00 = 0;
+                listHead->headNode = 0;
             }
         }
     }

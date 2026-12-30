@@ -9,7 +9,7 @@ struct Struct_1409bb470_a1 {
     unsigned char _pad_0[0x8];
     unsigned short unk08;  // 08
     unsigned char _pad_A[0x6];
-    void* unk10;  // 10
+    void* effect;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409bb470_a1) == 0x18, "Struct_1409bb470_a1 layout");
 }
@@ -18,7 +18,7 @@ static_assert(sizeof(Struct_1409bb470_a1) == 0x18, "Struct_1409bb470_a1 layout")
 // virtual: its callers may test eax). The value in al is unchanged.
 extern "C" unsigned int sub_1409bb470(Struct_1409bb470_a1* holder /* src: GUESS (low) */, ActiveEffect* effect /* src: GUESS (low) */) {
     if (effect && effect->usUniqueID == holder->unk08) {
-        holder->unk10 = effect;
+        holder->effect = effect;
     }
-    return (unsigned int)(bool)(holder->unk10 == nullptr);
+    return (unsigned int)(bool)(holder->effect == nullptr);
 }

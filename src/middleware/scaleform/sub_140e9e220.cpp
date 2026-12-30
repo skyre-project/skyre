@@ -17,7 +17,7 @@ namespace {
 // Struct_140e9e220_v7: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9e220_v7 {
     unsigned char _pad_0[0x1BC8];
-    char* unk1BC8;  // 1BC8
+    char* nextGlyph;  // 1BC8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9e220_v7) == 0x1BD0, "Struct_140e9e220_v7 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 // Struct_140e9e220_v9: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9e220_v9 {
     unsigned char _pad_0[0x23B8];
-    char* unk23B8;  // 23B8
+    char* nextSlot;  // 23B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e9e220_v9) == 0x23C0, "Struct_140e9e220_v9 layout");
 }
@@ -54,7 +54,7 @@ extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self) {
     char* nextGlyph;
     if (glyphNode) {
         do {
-            nextGlyph = glyphNode->unk1BC8;
+            nextGlyph = glyphNode->nextGlyph;
             result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, glyphNode);
             glyphNode = (Struct_140e9e220_v7*)nextGlyph;
         } while (nextGlyph);
@@ -63,7 +63,7 @@ extern "C" __int64 sub_140e9e220(GFxGlyphSlotQueue* self) {
     char* nextSlot;
     if (slotNode) {
         do {
-            nextSlot = slotNode->unk23B8;
+            nextSlot = slotNode->nextSlot;
             result = ((__int64 (*)(void*, void*))GMemory_pGlobalHeap->vtbl->Free)(GMemory_pGlobalHeap, slotNode);
             slotNode = (Struct_140e9e220_v9*)nextSlot;
         } while (nextSlot);

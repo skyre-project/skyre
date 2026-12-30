@@ -28,7 +28,7 @@ namespace {
 // Struct_1409929e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409929e0_self {
     unsigned char _pad_0[0x8];
-    Struct_1409929e0_listHead* unk08;  // 08
+    Struct_1409929e0_listHead* listHead;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409929e0_self) == 0x10, "Struct_1409929e0_self layout");
 }
@@ -38,7 +38,7 @@ extern "C" void* BSAutoLock_BSSpinLock_ctor(void* guard, void* lock);  // 140199
 extern "C" bool sub_1409929e0(Struct_1409929e0_self* self /* src: GUESS (medium) */) {
     Struct_1409929e0_guard* guard;  // src: GUESS (medium)
     BSAutoLock_BSSpinLock_ctor(&guard, self);
-    Struct_1409929e0_listHead* listHead = self->unk08;  // src: GUESS (medium)
+    Struct_1409929e0_listHead* listHead = self->listHead;  // src: GUESS (medium)
     bool isEmpty = !listHead || listHead->unk00 == (void*)listHead;  // src: GUESS (medium)
     Struct_1409929e0_guard* lockState = guard;  // src: GUESS (medium)
     if (lockState) {

@@ -6,7 +6,7 @@
 namespace {
 // Struct_140abc4c0_v6: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140abc4c0_v6 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -32,7 +32,7 @@ extern "C" char* sub_140abc4c0(Struct_140abc190* self, char* out /* src: GUESS (
                 unk10 = unk18->unk10;
                 if (unk00 >= unk10 && unk00 < unk10 + self->unk08 * unk18->unk18)
                     break;
-                unk18 = (Struct_140abc4c0_v6*)unk18->unk00;
+                unk18 = (Struct_140abc4c0_v6*)unk18->next;
                 if (!unk18)
                     goto fail;
             }

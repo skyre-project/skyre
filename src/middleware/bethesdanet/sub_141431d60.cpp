@@ -20,7 +20,7 @@ namespace {
 // Struct_141431d60_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141431d60_a2 {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* controlBlock;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141431d60_a2) == 0x10, "Struct_141431d60_a2 layout");
 }
@@ -42,11 +42,11 @@ struct Struct_141431d60_self {
     void* unk138;                       // 138
     void* unk140;                       // 140
     int unk148;                         // 148
-    int unk14C;                         // 14C
+    int stepWeight;                         // 14C  src: GUESS (low)
     unsigned char unk150[0x8];          // 150  src: SHAPE (embedded object: address only)
     unsigned char unk158[0x28];         // 158  src: SHAPE (embedded object: address only)
-    void* unk180;                       // 180
-    void* unk188;                       // 188
+    void* listener;                       // 180  src: GUESS (low)
+    void* response;                       // 188  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141431d60_self) == 0x190, "Struct_141431d60_self layout");
 }
@@ -124,23 +124,23 @@ extern "C" void* sub_141431d60(void* steps /* src: GUESS (medium) */, Struct_141
     self->unk18 = off_141B15C20;
     self->unk120 = off_141B15C30;
     self->unk148 = 0;
-    self->unk14C = stepWeight;
+    self->stepWeight = stepWeight;
     bnet_SharedMutex_ctor(&self->unk150);
 
     void* session = bnet_User_GetSession_Locked_048b0(object->unk00, v14);
     _mm_storeu_si128((__m128i*)copy, z);
-    unk08 = (Struct_141431d60_v10*)object->unk08;
+    unk08 = (Struct_141431d60_v10*)object->controlBlock;
     if (unk08) {
         _InterlockedIncrement((volatile long*)&unk08->unk08);
-        unk08 = (Struct_141431d60_v10*)object->unk08;
+        unk08 = (Struct_141431d60_v10*)object->controlBlock;
     }
     copy[0] = (unsigned long long)object->unk00;
     copy[1] = (unsigned long long)unk08;
     sub_141303c30(&self->unk158, copy, session);
-    self->unk180 = listener;
-    self->unk188 = response;
+    self->listener = listener;
+    self->response = response;
 
-    controlBlock = (Struct_141431d60_v11*)object->unk08;
+    controlBlock = (Struct_141431d60_v11*)object->controlBlock;
     if (controlBlock) {
         if (_InterlockedExchangeAdd((volatile long*)&controlBlock->unk08, -1) == 1) {
             (*(void (**)(void*))(*(void**)controlBlock))((void*)controlBlock);

@@ -22,7 +22,7 @@ struct Struct_14035dbc0_effectObj {
     unsigned char _pad_A0[0x50];
     void* unkF0;  // F0
     unsigned char _pad_F8[0x28];
-    void* unk120;  // 120
+    void* effectData;  // 120  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035dbc0_effectObj) == 0x128, "Struct_14035dbc0_effectObj layout");
 }
@@ -76,7 +76,7 @@ extern "C" bool sub_14035dbc0(SCRIPT_PARAMETER* self /* src: GUESS (high) */, SC
             TagScope scope(0x5F);  // tags allocations made while applying the visuals
 
             Struct_14035dbc0_effectObj* effect = effectObj;  // src: GUESS (medium) effect setting being applied
-            Struct_14035dbc0_effectData* effectData = (Struct_14035dbc0_effectData*)effect->unk120;  // src: GUESS (medium) optional override data on the setting
+            Struct_14035dbc0_effectData* effectData = (Struct_14035dbc0_effectData*)effect->effectData;  // src: GUESS (medium) optional override data on the setting
             BGSArtObject* target1 = (BGSArtObject*)(effectData ? effectData->unk20 : effect->unkF0);
             TESEffectShader* target2 = (TESEffectShader*)(effectData ? effectData->unk28 : effect->unk98);
 

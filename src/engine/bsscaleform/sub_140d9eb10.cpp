@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140d9eb10_newTable) == 0x10, "Struct_140d9eb10_newTa
 namespace {
 // Struct_140d9eb10_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d9eb10_table {
-    Struct_140d9eb10_newTable* unk00;  // 00
+    Struct_140d9eb10_newTable* table;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d9eb10_table) == 0x8, "Struct_140d9eb10_table layout");
 }
@@ -102,10 +102,10 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
                 --bucketCount;
             } while (bucketCount);
         }
-        if (table->unk00) {
-            unsigned long long remaining = ((Struct_140d9eb10_unk00*)table->unk00)->unk08 + 1;  // src: GUESS (medium)
+        if (table->table) {
+            unsigned long long remaining = ((Struct_140d9eb10_unk00*)table->table)->unk08 + 1;  // src: GUESS (medium)
             do {
-                Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->unk00 + byteOffset);  // src: GUESS (medium)
+                Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->table + byteOffset);  // src: GUESS (medium)
                 if (entry->unk10 != 0xFFFFFFFFFFFFFFFEull) {
                     unsigned long long refBlock = entry->unk20 & ~3ull;  // src: GUESS (medium)
                     unsigned long long hash = GString_BernsteinHashFunctionCIS((void*)(refBlock + 0xC),  // src: GUESS (medium)
@@ -119,17 +119,17 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
                 --remaining;
             } while (remaining);
             mgr = GMemory_pGlobalHeap;
-            ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, table->unk00);
+            ((GMemoryHeap*)mgr)->vtbl->Free((GMemoryHeap*)mgr, table->table);
         }
         result = (Struct_140d9eb10_result*)newTable;
-        table->unk00 = newTable;
+        table->table = newTable;
     } else {
-        result = (Struct_140d9eb10_result*)table->unk00;
-        if (table->unk00) {
+        result = (Struct_140d9eb10_result*)table->table;
+        if (table->table) {
             unsigned long long byteOffset = 0;  // src: GUESS (medium)
             unsigned long long remaining = result->unk08 + 1;  // src: GUESS (medium)
             do {
-                Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->unk00 + byteOffset);  // src: GUESS (medium)
+                Struct_140d9eb10_entry* entry = (Struct_140d9eb10_entry*)((char*)table->table + byteOffset);  // src: GUESS (medium)
                 if (entry->unk10 != 0xFFFFFFFFFFFFFFFEull) {
                     rel_ref(entry->unk28);
                     rel_ref(entry->unk20);
@@ -139,8 +139,8 @@ extern "C" void* sub_140d9eb10(Struct_140d9eb10_table* table /* src: GUESS (medi
                 --remaining;
             } while (remaining);
             mgr = GMemory_pGlobalHeap;
-            result = (Struct_140d9eb10_result*)((void* (*)(void*, void*))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, table->unk00);
-            table->unk00 = 0;
+            result = (Struct_140d9eb10_result*)((void* (*)(void*, void*))(*(const GMemoryHeap_vtbl**)mgr)->Free)(mgr, table->table);
+            table->table = 0;
         }
     }
     return result;

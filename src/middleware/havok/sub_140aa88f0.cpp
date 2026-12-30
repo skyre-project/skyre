@@ -8,7 +8,7 @@
 namespace {
 // Struct_140aa88f0_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140aa88f0_p {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;  // 10
     unsigned char _pad_18[0x8];
@@ -25,7 +25,7 @@ extern "C" DWORD DAT_14325a844;
 extern "C" BOOL sub_140aa88f0(Struct_140aa88f0_p* monitorState /* src: GUESS (high) */) {
     Struct_140aa88f0_p* p = monitorState;
     LPVOID monitorStream = TlsGetValue(hkMonitorStream_m_instance);
-    char* buffer = (char*)p->unk00;
+    char* buffer = (char*)p->buffer;
     if (buffer && p->unk20) {
         unsigned int n = (unsigned int)p->unk10 - (unsigned int)(unsigned long long)buffer;
         hkMemoryRouter* t = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);

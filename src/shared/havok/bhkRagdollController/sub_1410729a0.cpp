@@ -22,7 +22,7 @@ namespace {
 struct Struct_1410729a0_entry {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1410729a0_entry) == 0x18, "Struct_1410729a0_entry layout");
 }
@@ -53,9 +53,9 @@ extern "C" unsigned char sub_1410729a0(const char* key /* src: GUESS (high) pass
     found = 0;
     if (g_bhkRagdollController_dtor_6c670_ptr_2) {
         Struct_1410729a0_entry* entry = (Struct_1410729a0_entry*)(g_bhkRagdollController_dtor_6c670_ptr_2 + 0x18 * (size_t)(hash & (g_bhkRagdollController_dtor_6c670_int - 1)));  // src: GUESS (medium) bucket node
-        if (entry->unk10) {
+        if (entry->next) {
             while ((char*)entry->unk00 != key) {
-                entry = (Struct_1410729a0_entry*)entry->unk10;
+                entry = (Struct_1410729a0_entry*)entry->next;
                 if ((char*)entry == g_bhkRagdollController_dtor_6c670_ptr)
                     goto done;
             }

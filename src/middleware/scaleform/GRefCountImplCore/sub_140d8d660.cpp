@@ -118,7 +118,7 @@ namespace {
 // Struct_140d8d660_v20: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d8d660_v20 {
     unsigned char _pad_0[0x38];
-    long long unk38;  // 38
+    long long heap;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d8d660_v20) == 0x40, "Struct_140d8d660_v20 layout");
 }
@@ -261,7 +261,7 @@ extern "C" GFxEditTextCharacter* sub_140d8d660(GFxEditTextCharacter* self, Struc
     Struct_140d8d660_v30* pallocator = (Struct_140d8d660_v30*)sub_140d48da0((long long)parentCharacter);
     if (pallocator)
         ++pallocator->unk08;
-    long long heap = parentCharacter->unk38;
+    long long heap = parentCharacter->heap;
     long long docViewMem = (*(AllocFn*)(*(char**)heap + 0x50))(heap, 0x1D0, 0);
     if (docViewMem) {
         long long cachedLog = GFxMovieRoot_GetCachedLog((char*)self);

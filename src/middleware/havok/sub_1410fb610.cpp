@@ -58,7 +58,7 @@ namespace {
 // Struct_1410fb610_fNext: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_fNext {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* fPrev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_fNext) == 0x10, "Struct_1410fb610_fNext layout");
 }
@@ -67,7 +67,7 @@ namespace {
 // Struct_1410fb610_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_next {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_next) == 0x10, "Struct_1410fb610_next layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_1410fb610_f: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_f {
     unsigned char _pad_0[0x60];
-    int unk60;  // 60
+    int mark;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_f) == 0x64, "Struct_1410fb610_f layout");
 }
@@ -107,7 +107,7 @@ namespace {
 // Struct_1410fb610_fpPrev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_fpPrev {
     unsigned char _pad_0[0x1010];
-    char* unk1010;  // 1010
+    char* fpNext;  // 1010  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_fpPrev) == 0x1018, "Struct_1410fb610_fpPrev layout");
 }
@@ -125,7 +125,7 @@ namespace {
 // Struct_1410fb610_pPrev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410fb610_pPrev {
     unsigned char _pad_0[0xA10];
-    char* unkA10;  // A10
+    char* pNext;  // A10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_pPrev) == 0xA18, "Struct_1410fb610_pPrev layout");
 }
@@ -143,8 +143,8 @@ namespace {
 // Struct_1410fb610_fPage: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410fb610_fPage {
     unsigned char _pad_0[0x1008];
-    void* unk1008;                      // 1008
-    void* unk1010;                      // 1010
+    void* fpPrev;                      // 1008  src: GUESS (low)
+    void* fpNext;                      // 1010  src: GUESS (low)
     int unk1018;                        // 1018
     unsigned char _pad_101C[0x4];
 };
@@ -154,10 +154,10 @@ static_assert(sizeof(Struct_1410fb610_fPage) == 0x1020, "Struct_1410fb610_fPage 
 namespace {
 // Struct_1410fb610_facePtr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410fb610_facePtr {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* fNext;                        // 00  src: GUESS (low)
+    void* fPrev;                        // 08  src: GUESS (low)
     unsigned char unk10[0x60];          // 10  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    void* fPage;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_facePtr) == 0x78, "Struct_1410fb610_facePtr layout");
 }
@@ -166,8 +166,8 @@ namespace {
 // Struct_1410fb610_page: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410fb610_page {
     unsigned char _pad_0[0xA08];
-    void* unkA08;                       // A08
-    void* unkA10;                       // A10
+    void* pPrev;                       // A08  src: GUESS (low)
+    void* pNext;                       // A10  src: GUESS (low)
     int unkA18;                         // A18
     unsigned char _pad_A1C[0x4];
 };
@@ -177,12 +177,12 @@ static_assert(sizeof(Struct_1410fb610_page) == 0xA20, "Struct_1410fb610_page lay
 namespace {
 // Struct_1410fb610_v2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410fb610_v2 {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 00  src: GUESS (low)
+    void* prev;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x20];
     int unk30;  // 30
     unsigned char _pad_34[0xC];
-    void* unk40;  // 40
+    void* page;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410fb610_v2) == 0x48, "Struct_1410fb610_v2 layout");
 }
@@ -204,10 +204,10 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
         return;
 
     int32_t mark = hull->unk1BC;
-    if (f->unk60 == mark)
+    if (f->mark == mark)
         return;
 
-    f->unk60 = mark;
+    f->mark = mark;
     Struct_1410fb610_f2* f2 = (Struct_1410fb610_f2*)root->face;
     int64_t dist = (int64_t)vertex[10] * f2->unk48 + (int64_t)vertex[9] * f2->unk44 + (int64_t)vertex[8] * f2->unk40 + (int64_t)f2->unk50;
     if (dist < 0) {
@@ -258,54 +258,54 @@ extern "C" void sub_1410fb610(Struct_1410f67e0* hull /* src: GUESS (low) */, int
         Struct_1410fb610_v* v = (Struct_1410fb610_v*)*vtxIt;
         if (--v->unk30 == 0) {
             Struct_1410fb610_v2* vertRecord = (Struct_1410fb610_v2*)*vtxIt;
-            Struct_1410fb610_next* next = (Struct_1410fb610_next*)vertRecord->unk00;
-            char* prev = (char*)vertRecord->unk08;
+            Struct_1410fb610_next* next = (Struct_1410fb610_next*)vertRecord->next;
+            char* prev = (char*)vertRecord->prev;
             if (next)
-                next->unk08 = prev;
+                next->prev = prev;
             if (prev)
                 *(char**)prev = (char*)next;
             else
                 hull->unk28 = next;
             --hull->unk30;
 
-            Struct_1410fb610_page* page = (Struct_1410fb610_page*)vertRecord->unk40;
+            Struct_1410fb610_page* page = (Struct_1410fb610_page*)vertRecord->page;
             if (--page->unkA18 == 0) {
-                Struct_1410fb610_pPrev* pPrev = (Struct_1410fb610_pPrev*)page->unkA08;
-                char* pNext = (char*)page->unkA10;
+                Struct_1410fb610_pPrev* pPrev = (Struct_1410fb610_pPrev*)page->pPrev;
+                char* pNext = (char*)page->pNext;
                 if (pPrev)
-                    pPrev->unkA10 = pNext;
+                    pPrev->pNext = pNext;
                 else
                     hull->unk20 = pNext;
-                Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->unkA10;
+                Struct_1410fb610_pNext2* pNext2 = (Struct_1410fb610_pNext2*)page->pNext;
                 if (pNext2)
-                    pNext2->unkA08 = (char*)page->unkA08;
+                    pNext2->unkA08 = (char*)page->pPrev;
                 (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
                     &hkContainerHeapAllocator_s_alloc, (char*)page, 0xA20);
             }
         }
     }
 
-    Struct_1410fb610_fNext* fNext = (Struct_1410fb610_fNext*)facePtr->unk00;
-    char* fPrev = (char*)facePtr->unk08;
+    Struct_1410fb610_fNext* fNext = (Struct_1410fb610_fNext*)facePtr->fNext;
+    char* fPrev = (char*)facePtr->fPrev;
     if (fNext)
-        fNext->unk08 = fPrev;
+        fNext->fPrev = fPrev;
     if (fPrev)
         *(char**)fPrev = (char*)fNext;
     else
         hull->unk40 = fNext;
     --hull->unk48;
 
-    Struct_1410fb610_fPage* fPage = (Struct_1410fb610_fPage*)facePtr->unk70;
+    Struct_1410fb610_fPage* fPage = (Struct_1410fb610_fPage*)facePtr->fPage;
     if (--fPage->unk1018 == 0) {
-        Struct_1410fb610_fpPrev* fpPrev = (Struct_1410fb610_fpPrev*)fPage->unk1008;
-        char* fpNext = (char*)fPage->unk1010;
+        Struct_1410fb610_fpPrev* fpPrev = (Struct_1410fb610_fpPrev*)fPage->fpPrev;
+        char* fpNext = (char*)fPage->fpNext;
         if (fpPrev)
-            fpPrev->unk1010 = fpNext;
+            fpPrev->fpNext = fpNext;
         else
             hull->unk38 = fpNext;
-        Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->unk1010;
+        Struct_1410fb610_fpNext2* fpNext2 = (Struct_1410fb610_fpNext2*)fPage->fpNext;
         if (fpNext2)
-            fpNext2->unk1008 = (char*)fPage->unk1008;
+            fpNext2->unk1008 = (char*)fPage->fpPrev;
         (*(void(__fastcall**)(void*, char*, uint32_t))((Struct_1410fb610_DAT_1420bce08*)hkContainerHeapAllocator_s_alloc)->unk10)(
             &hkContainerHeapAllocator_s_alloc, (char*)fPage, 0x1020);
     }

@@ -10,7 +10,7 @@ struct Struct_1402fb290_self {
     unsigned char unk18[0x18];          // 18  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
-    unsigned char unk50;                // 50
+    unsigned char was;                // 50  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fb290_self) == 0x51, "Struct_1402fb290_self layout");
 }
@@ -78,8 +78,8 @@ extern "C" void sub_1402fb290(Struct_1402fb290_self* self, Opaque_1402fb290_ctx*
     Arr* addq = (Arr*)&self->unk18;  // data @+0x18, size @+0x28; src: GUESS (medium) pending adds
     Arr* remq = (Arr*)&self->unk30;  // data @+0x30, size @+0x40; src: GUESS (medium) pending removals
     Lock lk((char*)&self->unk48);  // src: GUESS (medium) guards the lists while dispatching
-    unsigned char was = self->unk50;  // src: GUESS (medium) re-entrancy flag, saved previous value
-    self->unk50 = 1;
+    unsigned char was = self->was;  // src: GUESS (medium) re-entrancy flag, saved previous value
+    self->was = 1;
     if (!was && addq->size) {
         unsigned n = addq->size;  // src: GUESS (medium) pending add count
         if (n) {
@@ -108,7 +108,7 @@ extern "C" void sub_1402fb290(Struct_1402fb290_self* self, Opaque_1402fb290_ctx*
             } while (end != it);
         }
     }
-    self->unk50 = was;
+    self->was = was;
     if (!was && remq->size) {
         unsigned qn = remq->size;  // src: GUESS (medium) pending removal count
         if (qn) {

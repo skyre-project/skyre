@@ -19,7 +19,7 @@ namespace {
 struct Struct_1414c2c50_node {
     long long unk00;                    // 00
     void* unk08;                        // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414c2c50_node) == 0x18, "Struct_1414c2c50_node layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_1414c2c50_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c2c50_prev {
     unsigned char _pad_0[0x10];
-    long long unk10;  // 10
+    long long sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c2c50_prev) == 0x18, "Struct_1414c2c50_prev layout");
 }
@@ -40,7 +40,7 @@ struct Struct_1414c2c50_table {
     unsigned int capacity;                 // 04
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c2c50_table) == 0x18, "Struct_1414c2c50_table layout");
 }
@@ -72,13 +72,13 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
     if (!buckets)
         return 0;
     Struct_1414c2c50_node* node = &((Struct_1414c2c50_node*)buckets)[((unsigned long long)(table->capacity - 1) & (unsigned long long)(unsigned int)hash)];  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     Struct_1414c2c50_prev* prev = 0;  // src: GUESS (medium)
     while (*(unsigned int*)node != *key) {
         prev = (Struct_1414c2c50_prev*)node;
-        node = (Struct_1414c2c50_node*)node->unk10;
-        if ((char*)node == (char*)table->unk10)
+        node = (Struct_1414c2c50_node*)node->next;
+        if ((char*)node == (char*)table->sentinel)
             return found;
     }
     volatile long** slot = *outValue;  // src: GUESS (medium)
@@ -91,30 +91,30 @@ extern "C" unsigned char sub_1414c2c50(Struct_1414c2c50_table* table /* src: GUE
         if (old)
             releaseNode(old);
     }
-    Struct_1414c2c50_next* next = (Struct_1414c2c50_next*)node->unk10;  // src: GUESS (medium)
+    Struct_1414c2c50_next* next = (Struct_1414c2c50_next*)node->next;  // src: GUESS (medium)
     found = 1;
-    long long sentinel = (long long)table->unk10;  // src: GUESS (medium)
+    long long sentinel = (long long)table->sentinel;  // src: GUESS (medium)
     if ((long long)next == sentinel) {
         if (prev)
-            prev->unk10 = sentinel;
-        node->unk10 = 0;
+            prev->sentinel = sentinel;
+        node->next = 0;
         volatile long* value = (volatile long*)node->unk08;  // src: GUESS (medium)
         if (value)
             releaseNode(value);
     } else {
         volatile long* value = (volatile long*)node->unk08;  // src: GUESS (medium)
-        node->unk10 = 0;
+        node->next = 0;
         if (value)
             releaseNode(value);
         if (next) {
             node->unk00 = next->unk00;
             *(long long*)&node->unk08 = next->unk08;
-            node->unk10 = next->unk10;
+            node->next = next->unk10;
         } else {
             // Chain ran out with no successor: zero the bucket and raise invalid parameter.
             node->unk00 = 0;
             node->unk08 = 0;
-            node->unk10 = 0;
+            node->next = 0;
             *_errno() = 0x16;
             _invalid_parameter_noinfo();
         }

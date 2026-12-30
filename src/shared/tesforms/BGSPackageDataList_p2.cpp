@@ -22,8 +22,8 @@ namespace {
 struct Struct_14044ba30_src {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    unsigned short unk10;               // 10
-    char unk12;                         // 12
+    unsigned short entryCount;               // 10  src: GUESS (low)
+    char nextUID;                         // 12  src: GUESS (medium)
     unsigned char _pad_13[0x5];
 };
 static_assert(sizeof(Struct_14044ba30_src) == 0x18, "Struct_14044ba30_src layout");
@@ -40,7 +40,7 @@ namespace {
 struct Struct_14044ba30_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14044ba30_node) == 0x18, "Struct_14044ba30_node layout");
 }
@@ -71,7 +71,7 @@ void BGSPackageDataList::Copy(void* src__p) {
     Struct_14044b5a0* self /* src: GUESS (medium) */ = (Struct_14044b5a0*)this;
     Struct_14044ba30_src* src /* src: GUESS (medium) */ = (Struct_14044ba30_src*)src__p;
     BGSPackageDataList_DeleteData(self);
-    unsigned short entryCount = src->unk10;  // src: GUESS (medium)
+    unsigned short entryCount = src->entryCount;  // src: GUESS (medium)
     MMTag memTag;  // src: GUESS (low)
     if (entryCount != 0) {
         u64 allocCount = entryCount;  // src: GUESS (medium)
@@ -103,14 +103,14 @@ void BGSPackageDataList::Copy(void* src__p) {
                     // open-chained bucket walk over the factory map
                     unsigned long long bucket = (BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_qword[0] - 1u) & hash;  // src: GUESS (medium)
                     Struct_14044ba30_node* node = &((Struct_14044ba30_node*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_ptr)[bucket];  // src: GUESS (medium)
-                    if (node->unk10 != 0) {
+                    if (node->next != 0) {
                         do {
                             clone = 0;
                             if (node->unk00 == *keyPtr) {
                                 if ((void*)node->unk08 != 0) clone = (long long*)((IBSTCreator*)node->unk08)->CreateImpl();
                                 break;
                             }
-                            node = (Struct_14044ba30_node*)node->unk10;
+                            node = (Struct_14044ba30_node*)node->next;
                         } while ((long long*)node != (long long*)BSTSingletonImplicit_BSTFactoryManager_BSFixedString_IBSTCreator_IPackageData_25_static_pScatterEntry);
                     }
                 }
@@ -129,5 +129,5 @@ void BGSPackageDataList::Copy(void* src__p) {
         } while (remaining != 0);
     }
     ((Struct_14044ba30_self*)((long long*)self))->unk10 = entryCount;
-    self->nextUID = src->unk12;
+    self->nextUID = src->nextUID;
 }

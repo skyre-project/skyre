@@ -11,7 +11,7 @@ namespace {
 struct Struct_140b14a30_a1 {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    unsigned char unk48;  // 48
+    unsigned char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
     long long unk50;                    // 50
     unsigned int unk58;                 // 58
@@ -29,7 +29,7 @@ struct Struct_140b14a30_a1 {
     unsigned char _pad_95[0x53];
     long long unkE8;                    // E8
     long long unkF0;                    // F0
-    void* unkF8;                        // F8
+    void* phantomShape;                        // F8  src: GUESS (medium)
     unsigned char unk100[0x10];         // 100  src: SHAPE (embedded object: address only)
     long long unk110;                   // 110
     unsigned char unk118;               // 118
@@ -49,7 +49,7 @@ extern "C" char DAT_1419ba670[];
 extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* proxyModifier) {
     hkbNode_ctor((void**)self, (char*)proxyModifier);
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = proxyModifier->enable;
+    self->enable = proxyModifier->enable;
     self->unk00 = hkbProxyModifier_vftable;
     self->unk50 = 0x3F800000LL;
     self->unk58 = 0x3DCCCCCDu;
@@ -68,7 +68,7 @@ extern "C" char* sub_140b14a30(Struct_140b14a30_a1* self, hkbProxyModifier* prox
     char* phantomShape = (char*)proxyModifier->phantomShape;
     if (phantomShape)
         hkReferencedObject_AddReference(phantomShape);
-    self->unkF8 = proxyModifier->phantomShape;
+    self->phantomShape = proxyModifier->phantomShape;
     (*(__m128*)&self->unk100) = *(__m128*)kVec4_Zero_copy2;
     self->unk110 = 0;
     self->unk118 = 1;

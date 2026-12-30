@@ -33,7 +33,7 @@ struct Struct_140c70790_self {
     Struct_140c70790_self_unk10* unk10;  // 10
     int unk18;                           // 18
     unsigned int unk1C;                  // 1C
-    void* unk20;                         // 20
+    void* listener;                         // 20  src: GUESS (low)
     long long unk28;                     // 28
     int unk30;                           // 30
     unsigned int unk34;                  // 34
@@ -63,7 +63,7 @@ extern "C" void* sub_140c70790(Struct_140c70790_self* table /* src: GUESS (mediu
     self->unk18 = 0;
     self->unk1C = 0x80000000;
     _ReadWriteBarrier();
-    self->unk20 = listener;
+    self->listener = listener;
     self->unk28 = 0;
     self->unk30 = 0;
     _ReadWriteBarrier();

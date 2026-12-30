@@ -210,7 +210,7 @@ struct Struct_1405e8840_entry {
     unsigned char unk08;                // 08
     unsigned char _pad_9[0x3];
     int unk0C;                          // 0C
-    unsigned long long unk10;           // 10
+    unsigned long long stamp;           // 10  src: GUESS (medium)
 };
 }
 // Struct_1405e8840_functor: a record only this function uses (allocator callback: vtable, context); fields as it accesses them (unk<offset>); src: SHAPE (class not known)
@@ -374,7 +374,7 @@ namespace {
 struct Struct_1405e8e30_listPtr {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405e8e30_listPtr) == 0x18, "Struct_1405e8e30_listPtr layout");
@@ -383,7 +383,7 @@ namespace {
 // Struct_1405e8e30_item: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405e8e30_item {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int mask;                 // 08  src: GUESS (low)
     float unk0C;                        // 0C
 };
 static_assert(sizeof(Struct_1405e8e30_item) == 0x10, "Struct_1405e8e30_item layout");
@@ -617,7 +617,7 @@ unsigned long TESAudio::CategorizeVoice(Actor* self, Struct_1405e8840* handle /*
         entry->unk04 = rec.a;
         entry->unk08 = rec.b;
         entry->unk0C = rec.c;
-        entry->unk10 = rec.stamp;
+        entry->stamp = rec.stamp;
     }
 
     SpeakerUpdator_call(&nt, (char*)&rec);
@@ -768,8 +768,8 @@ void TESAudio::UpdateRegionSounds() {
 
     int diff = GetTickCount() - (DWORD)iLastRegionUpdate;
     unsigned int absDiff = (diff ^ (diff >> 31)) - (diff >> 31);
-    if (absDiff <= 0x1F4 || listPtr->unk10 == 0) {
-        if (!listPtr || listPtr->unk10 == 0) {
+    if (absDiff <= 0x1F4 || listPtr->count == 0) {
+        if (!listPtr || listPtr->count == 0) {
             unsigned int cap = (*(unsigned int*)&g_TESAudio_int);
             if (cap != (*(unsigned int*)&g_TESAudio_count)) {
                 Opaque_1405e8e30_table* table = (Opaque_1405e8e30_table*)(*(char**)&g_TESAudio_qword);
@@ -817,7 +817,7 @@ void TESAudio::UpdateRegionSounds() {
     float invMax = kFloat_2p328306em10;
 
     while (true) {
-        unsigned int count = listPtr->unk10;
+        unsigned int count = listPtr->count;
         char** end = count ? ((char**)listPtr->unk00 + count) : nullptr;
         if (it == end)
             break;
@@ -829,7 +829,7 @@ void TESAudio::UpdateRegionSounds() {
             bool active = vobj->DoAudibilityTest(fRegionRandomSoundPlacementBase_Audio);
             bool geOne = !(one > item->unk0C);
             if (active) {
-                unsigned int mask = item->unk08;
+                unsigned int mask = item->mask;
                 if ((unsigned short)mask != 0 && sky) {
                     TESWeather* skySub = sky->currentWeather;
                     if (skySub) {

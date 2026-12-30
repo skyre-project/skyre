@@ -12,7 +12,7 @@ namespace {
 // Struct_1407880a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407880a0_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* handles;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x8];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -78,7 +78,7 @@ extern "C" void sub_1407880a0(Struct_1407880a0_self* self /* src: GUESS (high) *
     unsigned i = 0;  // src: GUESS (high) loop index over +0x30 handles
     if (self->unk40 > 0) {
         do {
-            unsigned* handles = (unsigned int*)self->unk30;  // src: GUESS (medium) handle array
+            unsigned* handles = (unsigned int*)self->handles;  // src: GUESS (medium) handle array
             ActorHandleGuard actorGuard;
             char* actor = nullptr;  // src: GUESS (medium) resolved actor
             // BSPointerHandle::get

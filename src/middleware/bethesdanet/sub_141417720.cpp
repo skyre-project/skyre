@@ -6,7 +6,7 @@ namespace {
 // Struct_141417720_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141417720_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* control;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141417720_a1) == 0x10, "Struct_141417720_a1 layout");
 }
@@ -20,7 +20,7 @@ extern "C" long long sub_141417720(Struct_141417720_a1* self /* src: GUESS (medi
     long long result = 0;
     if (self) {
         bnet_SubscriptionHolder_Clear(self);
-        volatile long* control = (volatile long*)self->unk08;
+        volatile long* control = (volatile long*)self->control;
         if (control) {
             result = (unsigned)_InterlockedExchangeAdd(control + 2, -1);
             if ((int)result == 1) {

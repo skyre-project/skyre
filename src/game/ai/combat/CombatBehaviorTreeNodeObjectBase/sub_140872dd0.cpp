@@ -31,7 +31,7 @@ namespace {
 // Struct_140872dd0_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140872dd0_owner {
     unsigned char _pad_0[0x150];
-    unsigned int unk150;  // 150
+    unsigned int flags;  // 150  src: GUESS (low)
     unsigned char _pad_154[0x4];
     void* unk158;  // 158
 };
@@ -88,8 +88,8 @@ extern "C" bool sub_140872dd0(Struct_140872dd0* self /* src: GUESS (high) */) {
         self->unk138 = 0;
         Struct_140872dd0_owner* owner = (Struct_140872dd0_owner*)self->unk160;  // src: GUESS (medium)
         if (owner) {
-            unsigned flags = owner->unk150 & 0xfffffffe;  // src: GUESS (medium)
-            owner->unk150 = flags;
+            unsigned flags = owner->flags & 0xfffffffe;  // src: GUESS (medium)
+            owner->flags = flags;
             if ((flags & 2) == 0) CombatBehaviorController_QueueThread(owner->unk158, owner);
         }
     }

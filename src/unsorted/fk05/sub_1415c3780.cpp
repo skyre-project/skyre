@@ -48,7 +48,7 @@ namespace {
 // Struct_1415c3780_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415c3780_a1 {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* img;  // 60  src: GUESS (low)
     unsigned char _pad_68[0x4];
     float unk6C;                        // 6C
     unsigned char unk70;                // 70
@@ -162,7 +162,7 @@ extern "C" void sub_1415c3780(Struct_1415c3780_a1* control /* src: GUESS (low) *
 
         if (match) {
             control->unk70 = 1;
-            Struct_1415c3780_img* img = (Struct_1415c3780_img*)control->unk60;
+            Struct_1415c3780_img* img = (Struct_1415c3780_img*)control->img;
             float w = img->unk18;
             float y = img->unk10;
             float x = img->unk0C;

@@ -6,9 +6,9 @@ namespace {
 // Struct_140931360_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140931360_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* elems;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
-    unsigned int unk38;  // 38
+    unsigned int count;  // 38  src: GUESS (low)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140931360_self) == 0x40, "Struct_140931360_self layout");
@@ -18,7 +18,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 extern "C" void BSFixedString_Release(void* str);  // 140eb1100
 
 extern "C" void sub_140931360(Struct_140931360_self* self /* src: GUESS (high) */, s64* key /* src: GUESS (medium) */) {
-    unsigned int count = self->unk38;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     unsigned int scanIdx = 0;  // src: GUESS (medium)
     unsigned int foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
     while (scanIdx < count) {
@@ -26,11 +26,11 @@ extern "C" void sub_140931360(Struct_140931360_self* self /* src: GUESS (high) *
             break;
         foundIdx = scanIdx;
         unsigned int curIdx = scanIdx++;  // src: GUESS (medium)
-        if (((__int64*)self->unk28)[(unsigned __int64)curIdx] != *key)
+        if (((__int64*)self->elems)[(unsigned __int64)curIdx] != *key)
             foundIdx = 0xFFFFFFFF;
     }
     if (foundIdx < count) {
-        char* elems = (char*)self->unk28;  // src: GUESS (medium)
+        char* elems = (char*)self->elems;  // src: GUESS (medium)
         if (count == 1) {
             if (elems) {
                 unsigned int n = 1;  // src: GUESS (low)
@@ -39,14 +39,14 @@ extern "C" void sub_140931360(Struct_140931360_self* self /* src: GUESS (high) *
                     elems += 8;
                     --n;
                 } while (n);
-                self->unk38 = 0;
+                self->count = 0;
             }
         } else {
             // Destroy the matched element, then shift the tail down over it.
             BSFixedString_Release(elems + 8 * (unsigned __int64)foundIdx);
-            BSTArrayBase_MoveItems(&self->unk38, self->unk28, foundIdx, foundIdx + 1,
-                                   self->unk38 - foundIdx - 1, 8);
-            --self->unk38;
+            BSTArrayBase_MoveItems(&self->count, self->elems, foundIdx, foundIdx + 1,
+                                   self->count - foundIdx - 1, 8);
+            --self->count;
         }
     }
 }

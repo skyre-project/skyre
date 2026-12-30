@@ -33,8 +33,8 @@ namespace {
 // Struct_140e6d1c0_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6d1c0_e {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long next;           // 10  src: GUESS (low)
+    unsigned long long index;           // 18  src: GUESS (low)
     unsigned long long unk20;           // 20
 };
 static_assert(sizeof(Struct_140e6d1c0_e) == 0x28, "Struct_140e6d1c0_e layout");
@@ -44,7 +44,7 @@ namespace {
 // Struct_140e6d1c0_ne: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6d1c0_ne {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -67,10 +67,10 @@ extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr 
     ++tb->unk00;
     tb = (Struct_140e6d1c0_tb*)*tableRef;
     Struct_140e6d1c0_e* e = (Struct_140e6d1c0_e*)((Struct_140e6d1c0_tb_el*)tb)[idx].unk00;
-    u64 next = e->unk10;
+    u64 next = e->next;
     u64 result;
     if (next == 0xFFFFFFFFFFFFFFFEull) {
-        e->unk10 = 0xFFFFFFFFFFFFFFFFull;
+        e->next = 0xFFFFFFFFFFFFFFFFull;
         result = *keyPtr;
     } else {
         u64 j = idx;
@@ -78,26 +78,26 @@ extern "C" u64 sub_140e6d1c0(u64* tableRef /* src: GUESS (low) */, u64 heapAddr 
             j = (u64)tb->unk08 & (j + 1);
         } while (((Struct_140e6d1c0_tb_el*)tb)[j].unk10 != 0xFFFFFFFFFFFFFFFEull);
         Struct_140e6d1c0_ne* ne = (Struct_140e6d1c0_ne*)((Struct_140e6d1c0_tb_el*)tb)[j].unk00;
-        u64 hv = e->unk18;
+        u64 hv = e->index;
         if (hv == idx) {
-            ne->unk10 = next;
-            ne->unk18 = e->unk18;
+            ne->next = next;
+            ne->unk18 = e->index;
             ne->unk20 = e->unk20;
             result = *keyPtr;
-            e->unk10 = j;
+            e->next = j;
         } else {
             u64* p = &((unsigned long long*)tb)[3 * hv + 2];
             while (*p != idx)
                 p = &((unsigned long long*)tb)[3 * *p + 2];
-            ne->unk10 = next;
-            ne->unk18 = e->unk18;
+            ne->next = next;
+            ne->unk18 = e->index;
             ne->unk20 = e->unk20;
             *p = j;
             result = *keyPtr;
-            e->unk10 = 0xFFFFFFFFFFFFFFFFull;
+            e->next = 0xFFFFFFFFFFFFFFFFull;
         }
     }
     e->unk20 = result;
-    e->unk18 = idx;
+    e->index = idx;
     return result;
 }

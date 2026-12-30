@@ -45,7 +45,7 @@ struct Struct_140cf6160_ctx {
     unsigned char _pad_28[0x10];
     int unk38;  // 38
     unsigned char _pad_3C[0xB4];
-    Struct_140cf6160_reg* unkF0;  // F0
+    Struct_140cf6160_reg* reg;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf6160_ctx) == 0xF8, "Struct_140cf6160_ctx layout");
 }
@@ -72,12 +72,12 @@ extern "C" unsigned char sub_140cf6160(Struct_140cf5a40* self, Struct_1401bb0c0*
     char s2[32];
     s1[0] = 0;
     s2[0] = 0;
-    Struct_140cf6160_reg* reg = ctx->unkF0;
+    Struct_140cf6160_reg* reg = ctx->reg;
     long long len = -1;
     do { ++len; } while (name[len] != 0);
     slot2 = (Struct_1401bb0c0*)GASStringManager_CreateConstStringNode(reg->unk4F8, name, len, 0);
     ++slot2->unk10;
-    char ok = ((char (*)(void*, void*, void*, void*))(*(void***)target)[0x58 / 8])(target, &ctx->unkF0, &slot2, s1);
+    char ok = ((char (*)(void*, void*, void*, void*))(*(void***)target)[0x58 / 8])(target, &ctx->reg, &slot2, s1);
     if (--slot2->unk10 == 0) GASStringNode_ReleaseNode(slot2);
     unsigned char result;
     if (!ok) {

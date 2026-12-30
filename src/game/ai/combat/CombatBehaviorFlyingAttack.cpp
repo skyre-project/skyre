@@ -202,7 +202,7 @@ namespace {
 // Struct_1408ac9f0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408ac9f0_p1 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int state;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408ac9f0_p1) == 0x18, "Struct_1408ac9f0_p1 layout");
 }
@@ -395,7 +395,7 @@ void CombatBehaviorFlyingAttack::Update() {
     if (pathBase) {
         CombatPath_Update(pathBase);
         Struct_1408ac9f0_p1* pathState = (*(Struct_1408ac9f0_p1**)&self->path);
-        int state = pathState->unk14;
+        int state = pathState->state;
         if (state == 5) {
             char* mgr = tls_6a0;
             CombatBehaviorThread_SetStatus(mgr, (char*)1);

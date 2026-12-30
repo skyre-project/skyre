@@ -78,7 +78,7 @@ struct Struct_1410d4790_coll {
     unsigned char unk5C;                // 5C
     unsigned char unk5D;                // 5D
     unsigned char unk5E;                // 5E
-    unsigned char unk5F;                // 5F
+    unsigned char shift;                // 5F  src: GUESS (low)
     unsigned int unk60;                 // 60
     int unk64;                          // 64
     int unk68;                          // 68
@@ -251,7 +251,7 @@ extern "C" void sub_1410d4790(void* a1, char** entities /* src: GUESS (medium) *
             if (coll->unk50 > coll->unk60) {
                 hkpEntityAabbUtil_entityBatchRecalcAabb(world->collisionInput, &collLocal, 1);
             }
-            unsigned char shift = coll->unk5F;
+            unsigned char shift = coll->shift;
             ++outPtr;
             int minY = coll->unk54 - ((int)coll->unk5D << shift);
             int minZ = coll->unk58 - ((int)coll->unk5E << shift);

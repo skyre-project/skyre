@@ -56,8 +56,8 @@ namespace {
 // Struct_140b17fc0_res: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140b17fc0_res {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    int unk18;                          // 18
+    void* list;                        // 10  src: GUESS (low)
+    int count;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b17fc0_res) == 0x20, "Struct_140b17fc0_res layout");
@@ -68,7 +68,7 @@ namespace {
 struct Struct_140b17fc0_p1 {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    char* unk20;                        // 20
+    char* handleSub;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b17fc0_p1) == 0x28, "Struct_140b17fc0_p1 layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140b17fc0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b17fc0_p2 {
     unsigned char _pad_0[0x30];
-    char* unk30;  // 30
+    char* ragdollRef;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b17fc0_p2) == 0x38, "Struct_140b17fc0_p2 layout");
 }
@@ -188,8 +188,8 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
             list = arr.data;
             count = arr.size;
         } else {
-            list = (void**)res->unk10;
-            count = res->unk18;
+            list = (void**)res->list;
+            count = res->count;
         }
         break;
     }
@@ -197,10 +197,10 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
         Struct_140b17fc0_p1* handleRec = (Struct_140b17fc0_p1*)modifier->handleIn;
         if (!handleRec)
             break;
-        Struct_140b17fc0_p2* handleSub = (Struct_140b17fc0_p2*)handleRec->unk20;
+        Struct_140b17fc0_p2* handleSub = (Struct_140b17fc0_p2*)handleRec->handleSub;
         if (!handleSub)
             break;
-        char* ragdollRef = handleSub->unk30;
+        char* ragdollRef = handleSub->ragdollRef;
         if (!ragdollRef)
             break;
         Struct_140b17fc0_res* res = (Struct_140b17fc0_res*)hkbRagdollDriver_getRagdoll(ragdollRef);
@@ -213,8 +213,8 @@ extern "C" void sub_140b17fc0(hkbSenseHandleModifier* modifier /* src: GUESS (me
             list = arr.data;
             count = arr.size;
         } else {
-            list = (void**)res->unk10;
-            count = res->unk18;
+            list = (void**)res->list;
+            count = res->count;
         }
         break;
     }

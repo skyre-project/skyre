@@ -20,7 +20,7 @@ namespace {
 // Struct_1411b48b0_nextState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411b48b0_nextState {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int nextFlags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x3C];
     int unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -272,10 +272,10 @@ void BSMusicManager::Update() {
             if (nextState->unk48 != 4)
                 goto LABEL_26;
         }
-        unsigned int nextFlags = nextState->unk08;  // src: GUESS (low)
+        unsigned int nextFlags = nextState->nextFlags;  // src: GUESS (low)
         if ((nextFlags & 0x10) != 0) {
             void** slotRefNext = currentSlot;  // src: GUESS (low)
-            nextState->unk08 = nextFlags & 0xFFFFFFEF;
+            nextState->nextFlags = nextFlags & 0xFFFFFFEF;
             try {
                 BSTPriorityQueue_Remove((char*)queueSlot, &slotRefNext);
             } catch (...) { throw; }

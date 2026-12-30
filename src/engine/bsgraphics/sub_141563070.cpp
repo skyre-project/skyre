@@ -26,9 +26,9 @@ static_assert(sizeof(Struct_141563070_walker) == 0x10, "Struct_141563070_walker 
 namespace {
 // Struct_141563070_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563070_node {
-    long long unk00;                    // 00
-    long long unk08;                    // 08
-    int unk10;                          // 10
+    long long listHead;                    // 00  src: GUESS (low)
+    long long table;                    // 08  src: GUESS (low)
+    int bucketIndex;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141563070_node) == 0x18, "Struct_141563070_node layout");
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_141563070_node) == 0x18, "Struct_141563070_node layo
 namespace {
 // Struct_141563070_outHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141563070_outHead {
-    s64* unk00;  // 00
+    s64* listHead;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141563070_outHead) == 0x8, "Struct_141563070_outHead layout");
 }
@@ -49,7 +49,7 @@ struct Struct_141563070_table {
     unsigned int unk0C;                 // 0C
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     void* unk28;  // 28
 };
@@ -81,7 +81,7 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
     node = (Struct_141563070_node*)(*listHead);
     if (node) {
         while (1) {
-            table = (Struct_141563070_table*)node->unk08;
+            table = (Struct_141563070_table*)node->table;
             cur = 0;
             end = 0;
             buckets = (long long)table->unk28;
@@ -97,7 +97,7 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                         cur += 2;
                 } while (!found);
             }
-            bucketIndex = node->unk10;
+            bucketIndex = node->bucketIndex;
             while (1) {
                 entries = (long long)table->unk28;
                 endSlot = entries ? entries + 0x10LL * table->unk0C : 0LL;
@@ -112,7 +112,7 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                     if (!cur) goto LABEL_34;
                     next = cur[1];
                     if (next) {
-                        sentinel = (unsigned int*)table->unk18;
+                        sentinel = (unsigned int*)table->sentinel;
                         if (next == sentinel) {
                             prev = &((Struct_141563070_prev*)table->unk28)[(*cur[0] & (table->unk0C - 1))];
                             if ((unsigned int**)prev != cur) {
@@ -147,15 +147,15 @@ extern "C" void sub_141563070(Struct_141562af0* ctx /* src: GUESS (low) */, Stru
                     while ((unsigned __int64)cur < end && !cur[1]);
                 }
             }
-            *listHead = node->unk00;
+            *listHead = node->listHead;
             // frees the 0x18-byte node; callee name unknown
             ((void (*)(__int64, int, __int64*))operator_delete_sized)((__int64)node, 0x18, listHead);
             node = (Struct_141563070_node*)(*listHead);
             if (!*listHead) {
-                outHead->unk00 = listHead;
+                outHead->listHead = listHead;
                 return;
             }
         }
     }
-    outHead->unk00 = listHead;
+    outHead->listHead = listHead;
 }

@@ -15,10 +15,10 @@ struct Struct_140cf45a0_v11 {
     unsigned char _pad_8[0x18];
     void* unk20;  // 20
     unsigned char _pad_28[0x8];
-    void* unk30;  // 30
+    void* prototype;  // 30  src: GUESS (low)
     unsigned char _pad_38[0x30];
-    void* unk68;                        // 68
-    void* unk70;                        // 70
+    void* pfc;                        // 68  src: GUESS (low)
+    void* puserData;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf45a0_v11) == 0x78, "Struct_140cf45a0_v11 layout");
 }
@@ -90,10 +90,10 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
         object->unk20 = GASUserDefinedFunctionObject_vftable_GASObjectInterface;
         if (pfc)
             RefCountImpl_AddRef((char*)pfc);
-        object->unk68 = pfc;
-        object->unk70 = puserData;
+        object->pfc = pfc;
+        object->puserData = puserData;
         char* prototype = (char*)GASGlobalContext_GetPrototype((char*)environment->unkF0, 7);
-        if (!object->unk30) {
+        if (!object->prototype) {
             char* unk20 = (char*)object->unk20;
             char* unk280 = (char*)&environment->unkF0->unk280;
             propertyFlags = 3;
@@ -104,8 +104,8 @@ extern "C" void sub_140cf45a0(GFxMovieRoot* self, GFxValue* pvalue, GFxFunctionH
         }
         if (prototype)
             add_ref(prototype);
-        release_ref((char*)object->unk30);
-        object->unk30 = prototype;
+        release_ref((char*)object->prototype);
+        object->prototype = prototype;
     } else {
         object = 0;
     }

@@ -6,7 +6,7 @@ namespace {
 struct Struct_1408ba2d0_rec {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* listHead;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x3F8];
     int unk408;  // 408
     unsigned char _pad_40C[0x4];
@@ -19,9 +19,9 @@ extern "C" void BSTArrayBase_dtor_e0ca0(void* self);  // 140ce0ca0
 extern "C" void sub_1408ba2d0(Struct_1408ba2d0_rec* rec /* src: GUESS (medium) */) {
     try {
         // Pick the list head: inline at +8, or a pointer stored there when the flag at +0 is non-negative.
-        char* listHead = (char*)&rec->unk08;  // src: GUESS (medium)
+        char* listHead = (char*)&rec->listHead;  // src: GUESS (medium)
         if (rec->unk00 >= 0)
-            listHead = (char*)rec->unk08;
+            listHead = (char*)rec->listHead;
         char* countSlot;  // src: GUESS (low)
         if (listHead) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(rec);

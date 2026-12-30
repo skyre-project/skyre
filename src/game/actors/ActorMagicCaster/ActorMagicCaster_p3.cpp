@@ -52,7 +52,7 @@ namespace {
 // Struct_1405bfdd0_effectData: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405bfdd0_effectData {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* resource;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bfdd0_effectData) == 0x140, "Struct_1405bfdd0_effectData layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_1405c0150_effect: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c0150_effect {
     unsigned char _pad_0[0x10];
-    Struct_1405c0150_effectBase* unk10;  // 10
+    Struct_1405c0150_effectBase* effectBase;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c0150_effect) == 0x18, "Struct_1405c0150_effect layout");
 }
@@ -91,11 +91,11 @@ namespace {
 // Struct_1405bfdd0_perkTable: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405bfdd0_perkTable {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* perkA;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x10];
-    void* unk80;  // 80
+    void* extraPerkA;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x10];
-    void* unk98;  // 98
+    void* extraPerkB;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405bfdd0_perkTable) == 0xA0, "Struct_1405bfdd0_perkTable layout");
 }
@@ -540,9 +540,9 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
     }
     if (spellType == 0xB && this->actor->IsCurrentShout((SpellItem*)spellItem)) {
         Struct_1405bfdd0_perkTable* perkTable = (Struct_1405bfdd0_perkTable*)sub_1406d9270((char*)this->actor);  // src: GUESS (low)
-        perkA = (MagicItem*)perkTable->unk68;
-        extraPerkA = (Opaque_1405bfdd0_extraPerkA*)perkTable->unk80;
-        extraPerkB = (Opaque_1405bfdd0_extraPerkB*)perkTable->unk98;
+        perkA = (MagicItem*)perkTable->perkA;
+        extraPerkA = (Opaque_1405bfdd0_extraPerkA*)perkTable->extraPerkA;
+        extraPerkB = (Opaque_1405bfdd0_extraPerkB*)perkTable->extraPerkB;
     LABEL_10:
         if (perkA)
             this->actor->AddCastPower(perkA);
@@ -579,7 +579,7 @@ void ActorMagicCaster::SpellCast(bool abSuccess /* name src: FO4_PDB */, uint32_
     if ((char*)this->actor == ((char*)TESObjectREFR_pPlayerRefr)) {
         Struct_1405bfdd0_effectData* effectData = (Struct_1405bfdd0_effectData*)spellItem->GetAVEffect();  // src: GUESS (low)
         if (effectData) {
-            TESImageSpaceModifier* resource = (TESImageSpaceModifier*)effectData->unk138;  // src: GUESS (low)
+            TESImageSpaceModifier* resource = (TESImageSpaceModifier*)effectData->resource;  // src: GUESS (low)
             if (resource)
                 ImageSpaceModifierInstanceForm::TriggerIfNotActive(resource, kFloat_1_copy10, nullptr);
         }
@@ -708,7 +708,7 @@ unsigned int ActorMagicCaster::CheckCast(MagicItem* spell /* src: GUESS (high) *
                     }
                     if (effect) {
                         uint8_t effectFlags = this->actor->WhoIsCasting();  // src: GUESS (medium)
-                        Struct_1405c0150_effectBase* effectBase = effect->unk10;  // src: GUESS (medium)
+                        Struct_1405c0150_effectBase* effectBase = effect->effectBase;  // src: GUESS (medium)
                         if (effectBase->unkDC == 0 && ((g_EffectSetting_InitItemImpl_data[6ULL * effectBase->unkC0] >> 5) & 1) != 0) {
                             int bit = this->castingSource;
                             long mask = effectFlags;

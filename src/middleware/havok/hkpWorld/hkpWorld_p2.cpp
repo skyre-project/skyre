@@ -34,7 +34,7 @@ struct Struct_140b55940_item {
     unsigned char _pad_8[0x10];
     void* unk18;  // 18
     unsigned char _pad_20[0x48];
-    int unk68;  // 68
+    int lastConstraintUID;  // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x14];
     void* unk80;  // 80
 };
@@ -138,7 +138,7 @@ static_assert(sizeof(Struct_140b5a960_a2_unk00) == 0x1C, "Struct_140b5a960_a2_un
 namespace {
 // Struct_140b5a960_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_a2 {
-    Struct_140b5a960_a2_unk00* unk00;  // 00
+    Struct_140b5a960_a2_unk00* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -148,7 +148,7 @@ namespace {
 // Struct_140b5a960_otherShape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5a960_otherShape {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeB;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140b5a960_otherShape) == 0x20, "Struct_140b5a960_otherShape layout");
@@ -211,7 +211,7 @@ void* hkpWorld::addConstraint(void* item__p) {
     this->blockExecutingPendingOperations = true;
     hkpConstraintInstance_pointNullsToFixedRigidBody(item);
     this->lastConstraintUID++;
-    item->unk68 = this->lastConstraintUID;
+    item->lastConstraintUID = this->lastConstraintUID;
     Opaque_140b55940_r* r = (Opaque_140b55940_r*)hkpWorldOperationUtil_addConstraintImmediately(this, item, 1);  // src: GUESS (low) result of the run step
     if (((hkpConstraintInstance*)item)->getType() == 1) {
         if (((Struct_140b55940_a1*)item->unk80)->unk10 == 0) hkpWorld_addAction(this, item->unk80);
@@ -243,7 +243,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     float tol = cdInput->tolerance - sim->tolerance * kFloat_0p5_copy3;
     float clampedTol = _mm_cvtss_f32(_mm_max_ss(_mm_set_ss(tol), _mm_setzero_ps()));
 
-    void* shape = collidable->unk00;
+    void* shape = collidable->shape;
     ((void(__fastcall*)(void*, void*, float, char*))(*(const hkpShape_vtbl**)shape)->getAabbImpl)(  // class: GUESS (confidence: medium) (read, not recorded)
         shape, collidable->unk10, clampedTol, aabb);
 
@@ -256,7 +256,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
     broadPhase->querySingleAabb(aabb, &pairs);
 
     Struct_140b5a960_data* data = (Struct_140b5a960_data*)pairs.data;
-    intptr_t typeA = collidable->unk00->unk18;
+    intptr_t typeA = collidable->shape->unk18;
 
     Struct_140b5a960_tls* tls2 = (Struct_140b5a960_tls*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140b5a960_p2* narrowTrace = (Struct_140b5a960_p2*)tls2->unk08;
@@ -281,7 +281,7 @@ void hkpWorld::getPenetrations(void* a2__p, hkpCollisionInput* cdInput /* src: G
                 if (*res != 0) {
                     Struct_140b5a960_otherShape* otherShape = (Struct_140b5a960_otherShape*)*other;
                     if (otherShape != nullptr) {
-                        intptr_t typeB = otherShape->unk18;
+                        intptr_t typeB = otherShape->typeB;
                         char* disp = (char*)cdInput->dispatcher;
                         uint8_t agentIdx = ((uint8_t(*)[32])((Struct_agentTable*)disp)->unk2B0)[row][typeB];
                         (*(void(__fastcall**)(void**, void**, char*, char*))((char*)&((Struct_140b5a960_disp_el*)((Struct_140b5a960_disp_h*)disp)->unkAB8)[(size_t)agentIdx]))(

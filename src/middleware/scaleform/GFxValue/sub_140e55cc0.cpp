@@ -8,7 +8,7 @@ namespace {
 struct Struct_140e55cc0_a1 {
     unsigned char _pad_0[0x68];
     unsigned char unk68[0x58];          // 68  src: SHAPE (embedded object: address only)
-    void* unkC0;                        // C0
+    void* dataBlock;                        // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e55cc0_a1) == 0xC8, "Struct_140e55cc0_a1 layout");
 }
@@ -18,10 +18,10 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e55cc0(Struct_140e55cc0_a1* objectBase /* src: GUESS (medium) */) {
-    void** dataBlock = (void**)objectBase->unkC0;
+    void** dataBlock = (void**)objectBase->dataBlock;
     if (dataBlock) {
         GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, *dataBlock);
-        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, objectBase->unkC0);
+        GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, objectBase->dataBlock);
     }
     GFxTextStyleManager_dtor(&objectBase->unk68);
     return GASObject_Finalize_GC(objectBase);

@@ -57,7 +57,7 @@ namespace {
 // Struct_14109fab0_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109fab0_a3 {
     unsigned char _pad_0[0x68];
-    float unk68;  // 68
+    float scale;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109fab0_a3) == 0x6C, "Struct_14109fab0_a3 layout");
 }
@@ -103,7 +103,7 @@ extern "C" void sub_14109fab0(hkHingeConstraintCinfo* self, Struct_14109fab0_dat
     _mm_storeu_ps(&data->unk90, _mm_loadu_ps(&src->unk90));
     __m128 pivotB = _mm_loadu_ps(&src->unkA0);
     _mm_storeu_ps(&data->unkA0, pivotB);
-    float scale = cloneOpts->unk68;
+    float scale = cloneOpts->scale;
     if (scale != 1.0f && data) {
         __m128 s = _mm_set_ss(scale);
         s = _mm_shuffle_ps(s, s, 0x00);

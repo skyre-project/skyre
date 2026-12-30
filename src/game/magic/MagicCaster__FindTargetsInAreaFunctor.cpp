@@ -36,7 +36,7 @@ namespace {
 // Struct_1405cf950_caster: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cf950_caster {
     unsigned char _pad_0[0x3C];
-    float unk3C;  // 3C
+    float radius;  // 3C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cf950_caster) == 0x40, "Struct_1405cf950_caster layout");
 }
@@ -132,8 +132,8 @@ int MagicCaster__FindTargetsInAreaFunctor::sub_1405cf950(Actor* candidate /* src
     if (target && !isSameRef && target != state->target && (!typedRef || (vcall<void*>(typedRef, 0x380) && !typedRef->IsGhost())) && (state->skipAreaCheck || !(TESObjectREFR_GetDistanceSqFromPoint(candidate, state->location) > state->areaSq))) {
         float radius = EffectItem_GetMagnitude(state->effectItem);  // src: GUESS (low) range value from state slot 2
         Struct_1405cf950_caster* caster = (Struct_1405cf950_caster*)state->caster;  // src: GUESS (medium) owning caster
-        if (caster->unk3C != 0.0f)
-            radius = caster->unk3C;
+        if (caster->radius != 0.0f)
+            radius = caster->radius;
         Cb cb;  // src: GUESS (medium) PostCreationCallback passed to the descriptor
         cb.vtbl = vtbl_1418f8768;
         cb.caster = caster;

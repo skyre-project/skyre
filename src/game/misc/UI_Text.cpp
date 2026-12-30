@@ -53,11 +53,11 @@ namespace {
 // Struct_1415f44e0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f44e0_self {
     void* unk00;                        // 00
-    char unk08;                         // 08
-    char unk09;                         // 09
+    char visible;                         // 08  src: GUESS (medium)
+    char enabled;                         // 09  src: GUESS (medium)
     char unk0A;                         // 0A
     unsigned char _pad_B[0x1];
-    unsigned int unk0C;                 // 0C
+    unsigned int width;                 // 0C  src: GUESS (low)
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -249,12 +249,12 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
         self->unk30 = 0;
         self->unk50 = 0x10;
         self->unk28 = 0;
-        *(unsigned long long*)&self->unk0C = 0;
+        *(unsigned long long*)&self->width = 0;
         self->unk14 = 1.0f;
         self->unk18 = 1.0f;
         if (self->unkD8) GRefCountNTSImpl_Release(self->unkD8);
         self->unkD8 = 0;
-        self->unk08 = 1;
+        self->visible = 1;
         std_string_assign_0d1b0(&self->unk58, str_141b58020, 0);
     } else {
         clearFn(self);
@@ -269,18 +269,18 @@ void* UI_Text::sub_1415f44e0(UI_Text* src /* src: GUESS (high) */) {
     self->unk20 = src->unk20;
     self->unk50 = src->unk50;
     self->unk30 = (unsigned long long)src->button3;
-    self->unk09 = src->enabled;
+    self->enabled = src->enabled;
     unsigned width = *(unsigned int*)&src->left;  // src: GUESS (low) -- copied scalar at +0xc
     __m128 vz = _mm_load_ss(&src->bottom);  // src: GUESS (low) -- float at +0x18
     __m128 vy = _mm_load_ss(&src->right);  // src: GUESS (low) -- float at +0x14
     __m128 vx = _mm_load_ss(&src->top);  // src: GUESS (low) -- float at +0x10
-    self->unk0C = width;
+    self->width = width;
     _mm_store_ss(&self->unk10, vx);
     _mm_store_ss(&self->unk14, vy);
     _mm_store_ss(&self->unk18, vz);
     self->unk0A = src->unk0A;
     self->unk28 = src->unk28;
-    self->unk08 = src->visible;
+    self->visible = src->visible;
     // Append every element of src's pointer vector to this vector
     char* begin = (char*)src->childrenBegin;  // src: GUESS (medium) -- source vector begin
     if ((((long long)src->childrenEnd - (long long)begin) >> 3) != 0) {

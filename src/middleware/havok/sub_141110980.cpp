@@ -37,10 +37,10 @@ struct Struct_141110980_a2 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     char* unk08;                        // 08
-    int unk10;                          // 10
+    int count;                          // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     char* unk18;                        // 18
-    int unk20;                          // 20
+    int length;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -61,7 +61,7 @@ struct Struct_141110980_a1 {
     int unk10;                          // 10
     int unk14;                          // 14
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int length;                          // 20  src: GUESS (low)
     int unk24;                          // 24
     int unk28;                          // 28
     int unk2C;                          // 2C
@@ -80,7 +80,7 @@ extern "C" void hkArrayUtil_reserve(void*** alloc, ArrData* d, int count, int el
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) */, Struct_141110980_a2* source /* src: GUESS (medium) */) {
     dest->unk00 = source->unk00;
-    int srcCount = source->unk10;
+    int srcCount = source->count;
     int copyCount = srcCount;
     if (srcCount > dest->unk10)
         copyCount = dest->unk10;
@@ -119,16 +119,16 @@ extern "C" char* sub_141110980(Struct_141110980_a1* dest /* src: GUESS (medium) 
     }
     dest->unk10 = srcCount;
     int c24 = dest->unk24;
-    if ((c24 & 0x3FFFFFFF) < source->unk20) {
+    if ((c24 & 0x3FFFFFFF) < source->length) {
         if (c24 >= 0) {
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(dest->unk18, (unsigned int)(4 * (c24 & 0x3FFFFFFF)));
         }
-        int byteBudget = 4 * source->unk20;
+        int byteBudget = 4 * source->length;
         dest->unk18 = ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufAlloc(&byteBudget);
         dest->unk24 = byteBudget / 4;
     }
-    int srcLen = source->unk20;
-    dest->unk20 = srcLen;
+    int srcLen = source->length;
+    dest->length = srcLen;
     int* w = (int*)dest->unk18;
     if (srcLen > 0) {
         intptr_t o = source->unk18 - (char*)w;

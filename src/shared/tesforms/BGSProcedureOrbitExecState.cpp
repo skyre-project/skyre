@@ -90,7 +90,7 @@ struct Struct_140478cb0_hashOwner {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    unsigned long long unk1A0;  // 1A0
+    unsigned long long buckets;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140478cb0_hashOwner) == 0x1A8, "Struct_140478cb0_hashOwner layout");
 }
@@ -99,8 +99,8 @@ namespace {
 // Struct_140478cb0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140478cb0_node {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long entryObj;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140478cb0_node) == 0x18, "Struct_140478cb0_node layout");
 }
@@ -211,16 +211,16 @@ void BGSProcedureOrbitExecState::LoadGame(BGSLoadGameBuffer* stream /* src: GUES
         resolved = 0;
         hashOwner = (Struct_140478cb0_hashOwner*)BSTSingletonImplicit_QInstance();
         BSCRC32_CRC_8Bytes(&hashIdx, keyBuf[0]);
-        buckets = hashOwner->unk1A0;
+        buckets = hashOwner->buckets;
         if (buckets) {
             node = (Struct_140478cb0_node*)(buckets + 0x18ULL * (hashIdx & (unsigned)(hashOwner->unk0C - 1)));
-            if (node->unk10) {
+            if (node->next) {
                 while (node->unk00 != keyBuf[0]) {
-                    node = (Struct_140478cb0_node*)node->unk10;
+                    node = (Struct_140478cb0_node*)node->next;
                     if ((unsigned long long*)node == (unsigned long long*)hashOwner->unk18)
                         goto LABEL_9;
                 }
-                entryObj = (void*)node->unk08;
+                entryObj = (void*)node->entryObj;
                 if (entryObj)
                     resolved = (*(void* (**)(void*))(*(char**)entryObj + 8))(entryObj);
             }

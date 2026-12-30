@@ -91,7 +91,7 @@ namespace {
 struct Struct_1404871b0_newNode {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x40];          // 08  src: SHAPE (embedded object: address only)
-    float unk48;                        // 48
+    float targetHeight;                        // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
     unsigned int unk54;  // 54
     unsigned char _pad_58[0x2B];
@@ -687,7 +687,7 @@ void BGSProcedureSitSleepExecState::ProcessLow(char*** ctx /* src: GUESS (low) *
                         newNode->unk100 = *actor->GetHandle(&outTmp1);  // src: GUESS (low)
                         float targetHeight = target->data.angle.z;  // src: GUESS (low)
                         newNode->unk83 = (newNode->unk83 & 0xF7) | 4;
-                        newNode->unk48 = targetHeight;
+                        newNode->targetHeight = targetHeight;
                         newNode->unk54 = 0;
                         newNode->unk138 = 0;
                         unsigned outTmp2;  // src: GUESS (low)

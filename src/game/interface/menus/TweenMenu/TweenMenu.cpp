@@ -151,7 +151,7 @@ namespace {
 // Struct_140987c00_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140987c00_elem {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140987c00_elem) == 0x10, "Struct_140987c00_elem layout");
 }
@@ -547,7 +547,7 @@ __int64 TweenMenu::ProcessMessage(UIMessage* uiMessage /* src: GUESS (medium) */
             if (idx != 0xFFFFFFFF) {
                 Struct_140987c00_elem* elem = &((Struct_140987c00_elem*)(*(char**)arrBase))[(unsigned long long)idx];
                 elem->unk00 = nullptr;
-                elem->unk08 = name;
+                elem->name = name;
             }
         }
         TweenMenu_StartMenuOpenAnim(this);

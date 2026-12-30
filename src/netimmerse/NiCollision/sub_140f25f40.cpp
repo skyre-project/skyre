@@ -19,12 +19,12 @@ namespace {
 // Struct_140f25f40_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f25f40_self {
     unsigned char _pad_0[0x298];
-    Struct_140f25f40_reader* unk298;  // 298
+    Struct_140f25f40_reader* reader;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f25f40_self) == 0x2A0, "Struct_140f25f40_self layout");
 }
 extern "C" unsigned int sub_140f25f40(Struct_140f25f40_self* self /* src: GUESS (low) */, unsigned int* outValue /* src: GUESS (medium) */) {
-    Struct_140f25f40_reader* reader = self->unk298;  // src: GUESS (medium)
+    Struct_140f25f40_reader* reader = self->reader;  // src: GUESS (medium)
     int bufSize = 4;  // src: GUESS (medium)
     unsigned int value;  // src: GUESS (medium)
     // read callback also adds its result to the counter at reader+8

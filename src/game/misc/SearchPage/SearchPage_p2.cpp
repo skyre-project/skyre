@@ -27,14 +27,14 @@ struct Struct_141611f30_s0;
 namespace {
 // Struct_141611f30_s0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611f30_s0 {
-    void* unk00;  // 00
+    void* sizerTopItem;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141611f30_s0) == 0x8, "Struct_141611f30_s0 layout");
 }
 namespace {
 // Struct_141611f30_sizers: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141611f30_sizers {
-    Struct_141611f30_s0* unk00;  // 00
+    Struct_141611f30_s0* sizerTop;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141611f30_sizers) == 0x8, "Struct_141611f30_sizers layout");
 }
@@ -142,8 +142,8 @@ __int64 SearchPage::SetupBottomBarButtons() {
 
     Struct_141611f30_sizers* sizers = (Struct_141611f30_sizers*)*(char***)&((Struct_141611f30_unk58*)self_->unk58)->unk78;
     {
-        Struct_141611f30_s0* sizerTop = sizers->unk00;
-        Struct_141611f30* sizerTopItem = (Struct_141611f30*)sizerTop->unk00;
+        Struct_141611f30_s0* sizerTop = sizers->sizerTop;
+        Struct_141611f30* sizerTopItem = (Struct_141611f30*)sizerTop->sizerTopItem;
         void (*f98)(void*, int) = (void (*)(void*, int))sizerTopItem->unk98;
         if ((char*)sizerTopItem == vtbl_141b5a398) {
             ((void (*)(void*, float, float, int, int, int))sizerTopItem->unk70)(sizerTop, 0.0f, 0.0f, 1, 0, 0);

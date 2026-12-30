@@ -175,7 +175,7 @@ namespace {
 // Struct_1403efda0_lhsRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403efda0_lhsRef {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int lhsVal;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403efda0_lhsRef) == 0x18, "Struct_1403efda0_lhsRef layout");
 }
@@ -241,7 +241,7 @@ namespace {
 struct Struct_1403ee9b0_objB {
     Struct_1403ee9b0_unk00* unk00;  // 00
     unsigned char _pad_8[0x2F];
-    char unk37;  // 37
+    char priorityB;  // 37  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ee9b0_objB) == 0x38, "Struct_1403ee9b0_objB layout");
 }
@@ -255,7 +255,7 @@ struct Struct_1403f0420_src {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403f0420_src) == 0x20, "Struct_1403f0420_src layout");
@@ -731,7 +731,7 @@ bool TESTopic::GetHasSameOwnerQuest(TESTopic* rhs /* src: FO4_PDB */ /* src: GUE
     if ((lhs->formFlags & 8) != 0) {
         Struct_1403efda0_lhsRef* lhsRef = (Struct_1403efda0_lhsRef*)((Struct_1403efda0_lhs*)lhs)->unk40;  // src: GUESS (medium)
         if (lhsRef)
-            lhsVal = lhsRef->unk14;
+            lhsVal = lhsRef->lhsVal;
         else
             lhsVal = 0;
     } else {
@@ -891,7 +891,7 @@ bool TESTopic::CompareTopics(char* objA /* src: GUESS (low) */, void* objB__p, b
     if (usePriority) {
         // +0x37 is the top byte of TESTopic::priorityAndJournalIndex (+0x34)
         unsigned char priorityA = objA[0x37];  // src: GUESS (medium)
-        unsigned char priorityB = objB->unk37;  // src: GUESS (medium)
+        unsigned char priorityB = objB->priorityB;  // src: GUESS (medium)
         if (priorityB > priorityA)
             return true;
         if (priorityB != priorityA)
@@ -932,7 +932,7 @@ void TESTopic::KillSDM() {
 void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */, void* src__p) {
     SKD_FN(1403f0420);
     Struct_1403f0420_src* src /* src: GUESS (medium) */ = (Struct_1403f0420_src*)src__p;
-    unsigned int srcCount = src->unk18;  // src: GUESS (medium)
+    unsigned int srcCount = src->count;  // src: GUESS (medium)
     if (srcCount) {
         unsigned int newCount = srcCount + ((Struct_1403f0420_array*)this)->unk50;  // src: GUESS (medium)
         u64 hi;  // src: GUESS (high)
@@ -951,21 +951,21 @@ void TESTopic::InsertTopicInfosAt(unsigned int keepCount /* src: GUESS (low) */,
                 --remaining;
             } while (remaining);
         }
-        if (src->unk18) {
+        if (src->count) {
             do {
                 *(unsigned long long*)(newData + 8ULL * (unsigned int)(idx + keepCount)) =
                     ((unsigned long long*)(src->unk08))[idx];
                 ++idx;
-            } while (idx < src->unk18);
+            } while (idx < src->count);
         }
         for (idx = keepCount; idx < ((Struct_1403f0420_array*)this)->unk50; ++idx)
-            *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->unk18)) =
+            *(unsigned long long*)(newData + 8ULL * (unsigned int)(keepCount + idx + src->count)) =
                 ((unsigned long long*)(((Struct_1403f0420_array*)this)->topicInfosA))[idx];
         Opaque_1403f0420_newData* oldData = (Opaque_1403f0420_newData*)((Struct_1403f0420_array*)this)->topicInfosA;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(oldData, false);
         ((Struct_1403f0420_array*)this)->topicInfosA = newData;
-        ((Struct_1403f0420_array*)this)->unk50 += src->unk18;
+        ((Struct_1403f0420_array*)this)->unk50 += src->count;
     }
 }

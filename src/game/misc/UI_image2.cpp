@@ -11,10 +11,10 @@ namespace {
 // Struct_141609e40_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141609e40_target {
     unsigned char _pad_0[0x10];
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float leftEdge;                        // 10  src: GUESS (low)
+    float topEdge;                        // 14  src: GUESS (low)
+    float rightEdge;                        // 18  src: GUESS (low)
+    float bottomEdge;                        // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141609e40_target) == 0x20, "Struct_141609e40_target layout");
 }
@@ -130,10 +130,10 @@ void UI_image2::Render() {
             float sliceLeft = this->unk70;
             if (this->unk58) {
                 float sliceBottom = this->unk74;
-                target->unk10 = leftEdge;
-                target->unk14 = topEdge;
-                target->unk18 = rightEdge;
-                target->unk1C = bottomEdge;
+                target->leftEdge = leftEdge;
+                target->topEdge = topEdge;
+                target->rightEdge = rightEdge;
+                target->bottomEdge = bottomEdge;
                 DrawFrameImage(target, sliceLeft, sliceTop, sliceRight, sliceBottom);
             } else {
                 float bottomOnScreen = this->unk84;
@@ -141,10 +141,10 @@ void UI_image2::Render() {
                 float rightOnScreen = this->unk7C;
                 float rightInTexture = this->unk80;
                 float sliceBottom = this->unk74;
-                target->unk10 = leftEdge;
-                target->unk14 = topEdge;
-                target->unk18 = rightEdge;
-                target->unk1C = bottomEdge;
+                target->leftEdge = leftEdge;
+                target->topEdge = topEdge;
+                target->rightEdge = rightEdge;
+                target->bottomEdge = bottomEdge;
                 DrawFrameImage_four_borders(target, sliceLeft, sliceTop, sliceRight, sliceBottom, rightInTexture, rightOnScreen, bottomInTexture, bottomOnScreen);
             }
         } else {

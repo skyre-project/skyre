@@ -10,7 +10,7 @@
 namespace {
 // Struct_140a686f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a686f0_entry {
-    void* unk00;  // 00
+    void* entryName;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x40];
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
@@ -84,8 +84,8 @@ extern "C" __int64 sub_140a686f0(Struct_140a67fa0* self /* src: GUESS (medium) *
     for (unsigned i = 0; i < self->unk38; ++i) {  // src: GUESS (medium) entry index
         Struct_140a686f0_entry* entry = (Struct_140a686f0_entry*)((char**)self->unk28)[(unsigned long long)i];  // src: GUESS (medium) entry record
         const char* entryName = str_Empty_19;  // src: GUESS (medium) name, falls back to empty string
-        if (entry->unk00)
-            entryName = (const char*)entry->unk00;
+        if (entry->entryName)
+            entryName = (const char*)entry->entryName;
         Rec srcRec;  // src: GUESS (medium) rebuilt name record
         GetCreationClubContentId(&srcRec, entryName);
         Rec copyRec;  // src: GUESS (medium) record copied into entry+0x48

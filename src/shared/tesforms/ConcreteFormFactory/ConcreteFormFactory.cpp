@@ -237,7 +237,7 @@ struct Struct_14024edc0_region {
     signed char unk1A;  // +1A
     unsigned char _pad_1B[0x5];
     char* unk20;                        // 20
-    char* unk28;                        // 28
+    char* slots;                        // 28  src: GUESS (low)
     long long unk30;                    // 30
     long long unk38;                    // 38
     long long unk40;                    // 40
@@ -1627,7 +1627,7 @@ TESForm* ConcreteFormFactory::CreateImpl_TESRegion() {
     } else {
         slots = 0;
     }
-    region->unk28 = (char*)slots;
+    region->slots = (char*)slots;
     region->unk1A = 0x3a;
     region->unk30 = 0;
     region->unk38 = 0;

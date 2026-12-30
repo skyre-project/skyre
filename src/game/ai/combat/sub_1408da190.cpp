@@ -80,11 +80,11 @@ struct Struct_1408da190_ctl {
     unsigned char _pad_8[0x7B];
     unsigned char unk83;  // 83
     unsigned char _pad_84[0x8];
-    float unk8C;  // 8C
+    float capacity;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x2A];
     unsigned short unkBA;  // BA
     unsigned char _pad_BC[0x4];
-    float unkC0;                        // C0
+    float speed;                        // C0  src: GUESS (low)
     float unkC4;                        // C4
     unsigned char _pad_C8[0x8];
     unsigned int unkD0;  // D0
@@ -148,7 +148,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
         speed = Actor_GetActorWidthOrRefDiameter((long long)actor) * 0.5f;
     else
         speed = Actor_GetFlightRadius((long long)actor);
-    ctl->unkC0 = speed;
+    ctl->speed = speed;
     ctl->unkC4 = Actor_GetHeight((long long)actor);
     ctl->unkD0 =
         ((unsigned char)~(unsigned char)(((Struct_1408da190_unk1F8*)actor->unk1F8)->unk108 >> 0x14) & 1) * 4 + 8 |
@@ -174,7 +174,7 @@ extern "C" void sub_1408da190(CombatPath* self /* src: GUESS (medium) */, Opaque
         unsigned capBits = 0x7f7fffff;  // src: GUESS (high) -- FLT_MAX bit pattern
         cap = *(float*)&capBits;
     }
-    ctl->unk8C = cap;
+    ctl->capacity = cap;
     ctl->unk100 = (unsigned)(int)*(long long*)&self->actor;
 
     if (((unsigned char)ctl->unkD0 & 0xc) != 8) {

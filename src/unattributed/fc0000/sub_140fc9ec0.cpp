@@ -51,7 +51,7 @@ namespace {
 // Struct_140fc9ec0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9ec0_entry {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int state;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc9ec0_entry) == 0x10, "Struct_140fc9ec0_entry layout");
 }
@@ -63,7 +63,7 @@ struct Struct_140fc9ec0_logCtx;
 namespace {
 // Struct_140fc9ec0_ctxRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc9ec0_ctxRef {
-    Struct_140fc9ec0_logCtx* unk00;  // 00
+    Struct_140fc9ec0_logCtx* logContext;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc9ec0_ctxRef) == 0x8, "Struct_140fc9ec0_ctxRef layout");
 }
@@ -84,7 +84,7 @@ struct Struct_140fc9ec0_table {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x10];
-    int unk1C;  // 1C
+    int lockVal;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc9ec0_table) == 0x20, "Struct_140fc9ec0_table layout");
 }
@@ -145,10 +145,10 @@ struct EntryPtr {
 
 extern "C" void sub_140fc9ec0(Struct_140fc9ec0_table* table /* src: GUESS (medium) */, Struct_140fc9ec0_ctxRef* ctxRef /* src: GUESS (medium) */) {
     // Take the table lock (spin on the low 31 bits, bump the count).
-    long lockVal = table->unk1C;  // src: GUESS (medium)
+    long lockVal = table->lockVal;  // src: GUESS (medium)
     for (;;) {
         long expected = lockVal & 0x7FFFFFFF;  // src: GUESS (medium)
-        long prev = _InterlockedCompareExchange((volatile long*)&table->unk1C, expected + 1, expected);  // src: GUESS (medium)
+        long prev = _InterlockedCompareExchange((volatile long*)&table->lockVal, expected + 1, expected);  // src: GUESS (medium)
         lockVal = prev;
         if (prev == expected)
             break;
@@ -160,10 +160,10 @@ extern "C" void sub_140fc9ec0(Struct_140fc9ec0_table* table /* src: GUESS (mediu
             char** arr = (char**)table->unk00;  // src: GUESS (medium)
             Struct_140fc9ec0_entry* entry = (Struct_140fc9ec0_entry*)arr[index];  // src: GUESS (medium)
             if (entry && (char*)entry != (char*)&g_BSResource_EntryDB_FindOrCreateEntry_0b450_pEntry) {
-                unsigned int state = entry->unk0C;  // src: GUESS (medium)
+                unsigned int state = entry->state;  // src: GUESS (medium)
                 if ((((state & 0x70000000) + 0xD0000000) & 0xEFFFFFFF) == 0) {
                     EntryPtr eGuard(((char**)table->unk00)[index]);  // src: GUESS (medium)
-                    Struct_140fc9ec0_logCtx* logCtx = ctxRef->unk00;  // src: GUESS (medium)
+                    Struct_140fc9ec0_logCtx* logCtx = ctxRef->logContext;  // src: GUESS (medium)
                     NodePtr nGuard(((Struct_140fc9ec0_p*)eGuard.p)->unk28);  // src: GUESS (medium)
 
                     unsigned int refCount = ((Struct_140fc9ec0_p_2*)nGuard.p)->unk08;  // src: GUESS (medium)
@@ -183,6 +183,6 @@ extern "C" void sub_140fc9ec0(Struct_140fc9ec0_table* table /* src: GUESS (mediu
         } while (index < table->unk08);
     }
 
-    _InterlockedDecrement((volatile long*)&table->unk1C);
+    _InterlockedDecrement((volatile long*)&table->lockVal);
     _mm_mfence();
 }

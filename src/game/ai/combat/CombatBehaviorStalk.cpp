@@ -55,7 +55,7 @@ namespace {
 // Struct_1408984c0_q: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408984c0_q {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* targetInfo;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408984c0_q) == 0x28, "Struct_1408984c0_q layout");
 // Struct_1408984c0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
@@ -102,8 +102,8 @@ namespace {
 // Struct_140898650_data: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140898650_data {
     unsigned char _pad_0[0x19C];
-    float unk19C;                       // 19C
-    float unk1A0;                       // 1A0
+    float minDist;                       // 19C  src: GUESS (low)
+    float time;                       // 1A0  src: GUESS (low)
     unsigned char _pad_1A4[0x4];
 };
 static_assert(sizeof(Struct_140898650_data) == 0x1A8, "Struct_140898650_data layout");
@@ -227,7 +227,7 @@ __int64 CombatBehaviorStalk::Enter() {
     Struct_1408984c0_tls* tls = (Struct_1408984c0_tls*)*(char**)(__readgsqword(0x58) + (unsigned __int64)g_tls_index * 8);  // src: GUESS (medium)
     Struct_1408984c0_p* p = tls->unk6A0;  // src: GUESS (low)
     Struct_1408984c0_q* q = p->unk158;  // src: GUESS (low)
-    CombatController* targetInfo = (CombatController*)q->unk20;  // src: GUESS (low)
+    CombatController* targetInfo = (CombatController*)q->targetInfo;  // src: GUESS (low)
     CombatTrackTargetAimController* found = 0;  // src: GUESS (low)
     unsigned formId;  // src: GUESS (low)
     Actor* payload;  // src: GUESS (low) [retyped payload -> Actor: GUESS (confidence: medium), read off the code]
@@ -311,7 +311,7 @@ void CombatBehaviorStalk::Update() {
 
     CombatBehaviorContext* ctx = (CombatBehaviorContext*)((Struct_140898650_controller*)(*reinterpret_cast<char**>(&((CombatBehaviorThread*)combat_tls6a0)->controller)))->unk20;
     Struct_140898650_data* data = (Struct_140898650_data*)ctx->unk10;
-    float curTime = data->unk1A0;
+    float curTime = data->time;
 
     if (*ctrlSlot) {
         CombatPath_Update(reinterpret_cast<char*>(const_cast<long*>(*ctrlSlot)));
@@ -320,7 +320,7 @@ void CombatBehaviorStalk::Update() {
         bool release = false;
         if (ctrlState <= 2u &&
             (((Struct_140898650_ctrl*)(reinterpret_cast<uintptr_t*>(const_cast<long*>(ctrl))[6]))->unk2C & 1) != 0 &&
-            CombatBehaviorContextFlankingMovement_CheckShouldStop(sub_14089da50(), data->unk1A0)) {
+            CombatBehaviorContextFlankingMovement_CheckShouldStop(sub_14089da50(), data->time)) {
             ctrl = *ctrlSlot;
             release = true;
         } else {
@@ -347,7 +347,7 @@ void CombatBehaviorStalk::Update() {
 
         HandleGuard guardB(pairB);  // src: GUESS (medium)
         Actor* target = (Actor*)(guardB.ptr);
-        float minDist = data->unk19C;
+        float minDist = data->minDist;
         if (CombatUtilities_CalculateDistanceSquared_6a730(actor, target) >= (minDist * minDist) && CombatController_SetupPath(ctx, curTime)) {
             volatile long* newCtrl = reinterpret_cast<volatile long*>(  // src: GUESS (medium)
                 CombatPathUtilities_CreatePath_ecc80(actor, reinterpret_cast<long long>((char*)target), curTime, 2));

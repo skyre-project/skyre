@@ -30,7 +30,7 @@ struct Struct_1402cf710_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entryArray;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cf710_self) == 0x28, "Struct_1402cf710_self layout");
 }
@@ -43,11 +43,11 @@ extern "C" long long sub_1402cf710(Struct_1402cf710_self* self /* src: GUESS (me
     long long* arrayEnd;  // src: GUESS (medium)
     s64 result;  // src: GUESS (low) 0 = match stored, 1 = keep scanning
 
-    long long entryArray = (long long)self->unk20;  // src: GUESS (medium)
+    long long entryArray = (long long)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         entryEnd = entryArray + 0x10LL * self->unk04;
         unsigned char found = 0;  // src: GUESS (medium) skip empty slots
-        cursor = (long long*)self->unk20;
+        cursor = (long long*)self->entryArray;
         do {
             if ((unsigned long long)cursor >= entryEnd)
                 break;

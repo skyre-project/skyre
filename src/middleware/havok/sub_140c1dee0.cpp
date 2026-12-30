@@ -47,7 +47,7 @@ struct Struct_140c1dee0_sc {
     unsigned char _pad_0[0x2];
     unsigned short unk02;  // 02
     unsigned char _pad_4[0x4];
-    float unk08;                        // 08
+    float tau;                        // 08  src: GUESS (low)
     float unk0C;                        // 0C
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
@@ -91,7 +91,7 @@ extern "C" void sub_140c1dee0(__m128* info, void* st, __int64 accums, __m128* sc
         float rhs[4];
         rhs[3] = 0.0f;
         do {
-            float tau = sc->unk08;
+            float tau = sc->tau;
             float invDt = ((Struct_140c1dee0_info*)info)->unk40;
             __m128* bA = (__m128*)(accums + off[i]);
             __m128* bB = (__m128*)(accums + off[i + 1]);

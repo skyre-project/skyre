@@ -25,7 +25,7 @@ namespace {
 // Struct_140306c10_foundItem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140306c10_foundItem {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* mgef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140306c10_foundItem) == 0x18, "Struct_140306c10_foundItem layout");
 }
@@ -37,7 +37,7 @@ struct Struct_140306c10_mgef {
     unsigned int unk68;  // 68
     unsigned char _pad_6C[0x50];
     float unkBC;                        // BC
-    unsigned int unkC0;                 // C0
+    unsigned int arch;                 // C0  src: GUESS (low)
     unsigned int unkC4;                 // C4
     unsigned char _pad_C8[0x18];
     unsigned int unkE0;  // E0
@@ -468,8 +468,8 @@ void TESWaterForm::InitItemImpl() {
                 if (foundItem != nullptr)
                     break;
                 Struct_140306c10_foundItem* item = (Struct_140306c10_foundItem*)((char**)spell->effects.data)[i];  // src: GUESS (medium)
-                Struct_140306c10_mgef* mgef = (Struct_140306c10_mgef*)item->unk10;  // src: GUESS (medium)
-                unsigned int arch = mgef->unkC0;  // src: GUESS (low)
+                Struct_140306c10_mgef* mgef = (Struct_140306c10_mgef*)item->mgef;  // src: GUESS (medium)
+                unsigned int arch = mgef->arch;  // src: GUESS (low)
                 if (((table[arch * 6] >> 1) & 1) != 0 &&
                     (mgef->unkC4 == 0x18 || arch == 5) &&
                     mgef->unkE0 == 0x18 &&

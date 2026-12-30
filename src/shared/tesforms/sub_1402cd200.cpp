@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_1402cd200_entry_unk08) == 0x48, "Struct_1402cd200_en
 namespace {
 // Struct_1402cd200_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402cd200_entry {
-    unsigned int unk00;                   // 00
+    unsigned int index;                   // 00  src: GUESS (low)
     unsigned int unk04;                   // 04
     Struct_1402cd200_entry_unk08* unk08;  // 08
 };
@@ -56,7 +56,7 @@ struct RefGuard {
 
 extern "C" void sub_1402cd200(unsigned tableIndex /* src: GUESS (medium) */) {
     Struct_1402cd200_entry* entry = &((Struct_1402cd200_entry*)g_ReleaseAndReinitGlobalHolder_BSTArrayHeapAllocator)[(unsigned long long)tableIndex];  // src: GUESS (medium)
-    unsigned idx = entry->unk00;  // src: GUESS (medium)
+    unsigned idx = entry->index;  // src: GUESS (medium)
     for (; idx < entry->unk04; ++idx) {
         unsigned* handles = (unsigned*)entry->unk08->unk40;  // src: GUESS (medium) [retyped handles -> unsigned*: GUESS (confidence: low), read off the code]
         TESObjectREFR* ref = 0;  // src: GUESS (medium)

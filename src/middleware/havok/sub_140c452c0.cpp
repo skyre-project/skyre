@@ -68,12 +68,12 @@ namespace {
 struct Struct_140c452c0_p {
     unsigned char _pad_0[0x4];
     float unk04;                        // 04
-    float unk08;                        // 08
-    float unk0C;                        // 0C
-    float unk10;                        // 10
-    float unk14;                        // 14
-    float unk18;                        // 18
-    float unk1C;                        // 1C
+    float accelGain;                        // 08  src: GUESS (low)
+    float velGain;                        // 0C  src: GUESS (low)
+    float posGain;                        // 10  src: GUESS (low)
+    float maxLin;                        // 14  src: GUESS (low)
+    float maxAng;                        // 18  src: GUESS (low)
+    float snapGain;                        // 1C  src: GUESS (low)
     float unk20;                        // 20
     float unk24;                        // 24
     float unk28;                        // 28
@@ -188,10 +188,10 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
         }
         const Struct_140c452c0_p* p = &((Struct_140c452c0_p*)params)[idx];
         Struct_140c452c0_body* body = (Struct_140c452c0_body*)bones->bodies[i];
-        float accelGain = p->unk08;
-        float velGain = p->unk0C;
-        float posGain = p->unk10;
-        float snapGain = p->unk1C;
+        float accelGain = p->accelGain;
+        float velGain = p->velGain;
+        float posGain = p->posGain;
+        float snapGain = p->snapGain;
         if (bones->paramScale) {
             const float s = bones->paramScale[i];
             accelGain *= s;
@@ -218,7 +218,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
             lv = _mm_add_ps(lv, _mm_mul_ps(dv, aG));
             lv = _mm_add_ps(lv, _mm_mul_ps(_mm_sub_ps(tv, lv), vG));
             __m128 pe = _mm_mul_ps(_mm_sub_ps(posErr, lv), pG);
-            const float maxLin = p->unk14;
+            const float maxLin = p->maxLin;
             float d2 = dot3sq(pe);
             if (d2 > maxLin * maxLin)
                 pe = _mm_mul_ps(pe, _mm_set1_ps(maxLin / sqrtf(d2)));
@@ -260,7 +260,7 @@ extern "C" void sub_140c452c0(float dt, Struct_140c452c0_ctrl* ctrl, Bones* bone
             __m128 av = _mm_add_ps(_mm_mul_ps(aG, dw), _mm_mul_ps(hier, *(__m128*)&body->unk240[0]));
             av = _mm_add_ps(av, _mm_mul_ps(_mm_sub_ps(tw, av), vG));
             __m128 pe = _mm_mul_ps(_mm_sub_ps(diff, av), pG);
-            const float maxAng = p->unk18;
+            const float maxAng = p->maxAng;
             float d2 = dot3sq(pe);
             if (d2 > maxAng * maxAng)
                 pe = _mm_mul_ps(pe, _mm_set1_ps(maxAng / sqrtf(d2)));

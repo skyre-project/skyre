@@ -20,7 +20,7 @@ struct Struct_1409b41f0_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b41f0_bucket* unk10;     // 10
+    Struct_1409b41f0_bucket* next;     // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b41f0_bucket) == 0x18, "Struct_1409b41f0_bucket layout");
 }
@@ -65,7 +65,7 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
     char* table = (char*)self->unk98;  // src: GUESS (medium) (bucket array)
     if (table) {
         bucket = &((Struct_1409b41f0_bucket*)table)[(unsigned long long)(hash & (self->unk7C - 1))];
-        for (atEnd = bucket->unk10 == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->unk88) {
+        for (atEnd = bucket->next == nullptr; !atEnd; atEnd = (char*)bucket == (char*)self->unk88) {
             if (bucket->unk00 == key) {
                 volatile long* refCount = (volatile long*)bucket->unk08;  // src: GUESS (medium) (intrusive refcount)
                 if (refCount) {
@@ -81,7 +81,7 @@ extern "C" bool sub_1409b41f0(Struct_1409b40a0* self /* src: GUESS (medium) */, 
                 }
                 break;
             }
-            bucket = bucket->unk10;
+            bucket = bucket->next;
         }
     }
     found = 0;

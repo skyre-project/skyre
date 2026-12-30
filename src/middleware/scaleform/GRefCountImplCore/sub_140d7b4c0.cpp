@@ -59,10 +59,10 @@ struct Struct_140d7b4c0_a1 {
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
     void* unk18;                        // 18
-    long long unk20;                    // 20
-    void* unk28;                        // 28
-    void* unk30;                        // 30
-    long long unk38;                    // 38
+    long long stateMemory;                    // 20  src: GUESS (low)
+    void* loaderImpl;                        // 28  src: GUESS (low)
+    void* resourceBase;                        // 30  src: GUESS (low)
+    long long resourceObj;                    // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d7b4c0_a1) == 0x40, "Struct_140d7b4c0_a1 layout");
 }
@@ -73,10 +73,10 @@ struct Struct_140d7b4c0_v15 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* pheap;                        // 10  src: GUESS (low)
     char* unk18;                        // 18
     char* unk20;                        // 20
-    unsigned int unk28;                 // 28
+    unsigned int loadFlags;                 // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
     unsigned char unk30[0x18];          // 30  src: SHAPE (embedded object: address only)
     unsigned char unk48[0x30];          // 48  src: SHAPE (embedded object: address only)
@@ -90,7 +90,7 @@ struct Struct_140d7b4c0_v15 {
     long long unkD0;                    // D0
     int unkD8;                          // D8
     unsigned char _pad_DC[0x4];
-    long long unkE0;                    // E0
+    long long frameUpdate;                    // E0  src: GUESS (low)
     int unkE8;                          // E8
     int unkEC;                          // EC
     unsigned char unkF0;                // F0
@@ -188,10 +188,10 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
     self->unk00 = vtbl_141a2de68;
     self->unk18 = vtbl_141a2df50;
     self->unk10 = 0;
-    self->unk20 = 0;
-    self->unk28 = 0;
-    self->unk30 = 0;
-    self->unk38 = 0;
+    self->stateMemory = 0;
+    self->loaderImpl = 0;
+    self->resourceBase = 0;
+    self->resourceObj = 0;
     if (!pheap) {
         long long name;
         const char* nm = GFxGetShortFilename((void*)((object->unk40->unk48 & 0xFFFFFFFFFFFFFFFCull) + 0xC));
@@ -216,7 +216,7 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
         _ReadWriteBarrier();
         resourceObj->unk00 = vtbl_141a2de60;
         resourceObj->unk08 = 1;
-        resourceObj->unk10 = pheap;
+        resourceObj->pheap = pheap;
         if (object) GFxResource_AddRef_077d0(object);
         resourceObj->unk18 = (char*)object;
         resourceObj->unk20 = (char*)self;
@@ -228,11 +228,11 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
         resourceObj->unkC0 = 0;
         resourceObj->unkC8 = 0;
         resourceObj->unkD0 = 0;
-        resourceObj->unkE0 = 0;
+        resourceObj->frameUpdate = 0;
         EnterCriticalSection(&resourceObj->unk48);
         resourceObj->unk78 = (char*)self;
         LeaveCriticalSection(&resourceObj->unk48);
-        resourceObj->unk28 = loadFlags;
+        resourceObj->loadFlags = loadFlags;
         resourceObj->unkF0 = 0;
         resourceObj->unkE8 = 0;
         resourceObj->unkEC = 0;
@@ -247,9 +247,9 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
             GWaitCondition_ctor(&frameUpdate->unk38);
             frameUpdate->unk40 = 0;
         }
-        RefObj* old = (RefObj*)resourceObj->unkE0;
+        RefObj* old = (RefObj*)resourceObj->frameUpdate;
         if (old) RefCountImpl_Release(old);
-        *(char**)&resourceObj->unkE0 = (char*)frameUpdate;
+        *(char**)&resourceObj->frameUpdate = (char*)frameUpdate;
         if (updateFlag) {
             char* unk18 = resourceObj->unk18;
             resourceObj->unkE8 = (*(long long (**)(void*))(*(char**)unk18 + 0x70))(unk18);
@@ -258,19 +258,19 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
     } else {
         resourceObj = 0;
     }
-    RefObj* o38 = (RefObj*)self->unk38;
+    RefObj* o38 = (RefObj*)self->resourceObj;
     if (o38) RefCountImpl_Release(o38);
     bool noHeap = heapArg == 0;
-    *(char**)&self->unk38 = (char*)resourceObj;
+    *(char**)&self->resourceObj = (char*)resourceObj;
     if (noHeap) sub_140cf9000(pheap, (unsigned long long)resourceObj);
     if (loaderImpl) RefCountImpl_AddRef((char*)loaderImpl);
-    RefObj* o28 = (RefObj*)self->unk28;
+    RefObj* o28 = (RefObj*)self->loaderImpl;
     if (o28) RefCountImpl_Release(o28);
-    self->unk28 = loaderImpl;
+    self->loaderImpl = loaderImpl;
     if (resourceBase) RefCountImpl_AddRef((char*)resourceBase);
-    RefObj* o30 = (RefObj*)self->unk30;
+    RefObj* o30 = (RefObj*)self->resourceBase;
     if (o30) RefCountImpl_Release(o30);
-    self->unk30 = resourceBase;
+    self->resourceBase = resourceBase;
     Struct_140d7b4c0_v25* stateMemory = (Struct_140d7b4c0_v25*)GAlloc(0x60);
     if (stateMemory) {
         stateMemory->unk00 = vtbl_1418ef390;
@@ -288,8 +288,8 @@ extern "C" char* sub_140d7b4c0(Struct_140d7b4c0_a1* self, Struct_140d7b4c0_a2* o
         if (o) RefCountImpl_Release(o);
         stateMemory->unk28 = unk28;
     }
-    RefObj* o20 = (RefObj*)self->unk20;
+    RefObj* o20 = (RefObj*)self->stateMemory;
     if (o20) RefCountImpl_Release(o20);
-    *(char**)&self->unk20 = (char*)stateMemory;
+    *(char**)&self->stateMemory = (char*)stateMemory;
     return (char*)self;
 }

@@ -195,7 +195,7 @@ static_assert(sizeof(Struct_1408d1f20_a2) == 0x12C, "Struct_1408d1f20_a2 layout"
 namespace {
 // Struct_14055f9e0_slotPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055f9e0_slotPtr {
-    void* unk00;  // 00
+    void* taggedObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055f9e0_slotPtr) == 0x8, "Struct_14055f9e0_slotPtr layout");
 }
@@ -229,7 +229,7 @@ namespace {
 // Struct_14055fcd0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055fcd0_next {
     unsigned char _pad_0[0x10];
-    Struct_14055fcd0_next* unk10;  // 10
+    Struct_14055fcd0_next* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14055fcd0_next) == 0x18, "Struct_14055fcd0_next layout");
 }
@@ -248,7 +248,7 @@ namespace {
 // Struct_1408a75f0_ctx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a75f0_ctx {
     unsigned char _pad_0[0x158];
-    Struct_1408a75f0_p1* unk158;  // 158
+    Struct_1408a75f0_p1* contextRecord;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a75f0_ctx) == 0x160, "Struct_1408a75f0_ctx layout");
 }
@@ -257,7 +257,7 @@ namespace {
 // Struct_1408a75f0_p1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a75f0_p1 {
     unsigned char _pad_0[0x20];
-    Struct_1408a75f0_p2* unk20;  // 20
+    Struct_1408a75f0_p2* recordOwner;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a75f0_p1) == 0x28, "Struct_1408a75f0_p1 layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_1408a75f0_p2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a75f0_p2 {
     unsigned char _pad_0[0x8];
-    Struct_1408a75f0_p3* unk08;  // 08
+    Struct_1408a75f0_p3* ownerSlot;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a75f0_p2) == 0x10, "Struct_1408a75f0_p2 layout");
 }
@@ -285,7 +285,7 @@ namespace {
 // Struct_1408a75f0_tls: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a75f0_tls {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a75f0_ctx* unk6A0;  // 6A0
+    Struct_1408a75f0_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a75f0_tls) == 0x6A8, "Struct_1408a75f0_tls layout");
 }
@@ -308,7 +308,7 @@ struct Struct_1408ba9e0_node {
     unsigned char _pad_C[0xC];
     Struct_1408ba9e0_node_unk18* unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int entryCount;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x8];
     unsigned char unk34[0x4];           // 34  src: SHAPE (embedded object: address only)
     void* unk38;                        // 38
@@ -337,9 +337,9 @@ static_assert(sizeof(Struct_14088bf80_pair) == 0x10, "Struct_14088bf80_pair layo
 namespace {
 // Struct_14087cbe0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14087cbe0_self {
-    void* unk00;  // 00
+    void* ringData;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int tailOff;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x118];
     unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
 };
@@ -349,9 +349,9 @@ static_assert(sizeof(Struct_14087cbe0_self) == 0x130, "Struct_14087cbe0_self lay
 namespace {
 // Struct_1408d8880_stackBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8880_stackBytes {
-    unsigned long long unk00;  // 00
+    unsigned long long bufferBase;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    unsigned int unk0C;  // 0C
+    unsigned int topOffset;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x118];
     unsigned char unk128[0x1];  // 128 only its address is used: extent unknown
 };
@@ -362,9 +362,9 @@ namespace {
 // Struct_140879330_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140879330_node {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int offset;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140879330_node) == 0x18, "Struct_140879330_node layout");
 }
@@ -378,8 +378,8 @@ struct Struct_140879330_slotMap {
     unsigned char _pad_10[0x8];
     long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    long long unk28;                    // 28
-    void* unk30;                        // 30
+    long long buckets;                    // 28  src: GUESS (low)
+    void* storage;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140879330_slotMap) == 0x38, "Struct_140879330_slotMap layout");
 }
@@ -726,11 +726,11 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
         slotPtr = 0;
 
     taggedObj = ReadTaggedObject_55090(loadBuffer);
-    oldObj = (NiRefObject*)slotPtr->unk00;
+    oldObj = (NiRefObject*)slotPtr->taggedObj;
     if (oldObj != taggedObj) {
         if (taggedObj)
             _InterlockedIncrement((volatile long*)&taggedObj->_refCount);
-        slotPtr->unk00 = taggedObj;
+        slotPtr->taggedObj = taggedObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
@@ -740,8 +740,8 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextRa
     form = TESForm_GetFormByNumericID(formId);
     castResult = (Opaque_14055f9e0_castResult*)RTDynamicCast_a97da(form, 0, TESForm_TypeDescriptor, TESObjectWEAP_TypeDescriptor, 0);
 
-    if (slotPtr->unk00)
-        ((Struct_14055f9e0_unk00*)slotPtr->unk00)->unk10 = castResult;
+    if (slotPtr->taggedObj)
+        ((Struct_14055f9e0_unk00*)slotPtr->taggedObj)->unk10 = castResult;
 
     state = _mm_loadu_si128((const __m128i*)((Struct_14055f9e0_buffer*)buffer)->unk128);
     result = (Struct_14055f110*)ByteBuffer_ReserveAdvance(buffer, (void**)&reserved, 16);
@@ -760,7 +760,7 @@ unsigned long long CombatBehaviorTreeCreateContextNodeBase::SaveGame(Struct_1405
     CombatObject_Save(stream, (VObj*)(*slot));
     Struct_14055fcd0_next* next = (Struct_14055fcd0_next*)(*slot);  // src: GUESS (medium)
     if (next)
-        next = next->unk10;
+        next = next->next;
     return ((unsigned long long (*)(char*, unsigned long long, unsigned int))BGSSaveGameBuffer_SaveFormID_39b00)(stream, (unsigned long long)next, 0);
 }
 
@@ -797,32 +797,32 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextAcq
             unsigned offset;  // src: GUESS (medium) (storage offset of slot)
             Struct_140879330_node* node = nullptr;  // src: GUESS (medium) (bucket chain cursor)
             bool found = false;  // src: GUESS (high) (lookup hit flag)
-            long long buckets = slotMap->unk28;  // src: GUESS (medium) (bucket array)
+            long long buckets = slotMap->buckets;  // src: GUESS (medium) (bucket array)
             if (buckets) {
                 node = &((Struct_140879330_node*)buckets)[(unsigned long long)(hash & (slotMap->unk0C - 1))];
-                while (node->unk10 != nullptr) {
+                while (node->next != nullptr) {
                     if ((char*)node->unk00 == g_CombatBlackboardKey_AITimer) {
-                        offset = node->unk08;
+                        offset = node->offset;
                         found = true;
                         break;
                     }
-                    node = (Struct_140879330_node*)node->unk10;
+                    node = (Struct_140879330_node*)node->next;
                     if ((long long)node == slotMap->unk18) break;
                 }
             }
             if (!found) {
                 unsigned newOffset;  // src: GUESS (medium) (offset returned by allocator)
                 Struct_14055f110 outRecord;  // src: GUESS (medium) (out buffer for sub_14055f110) [retyped outRecord -> Struct_14055f110: GUESS (confidence: low), read off the code]
-                ByteBuffer_ReserveAdvance(&slotMap->unk30, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
+                ByteBuffer_ReserveAdvance(&slotMap->storage, (void**)&outRecord, 8);  // sub_14055f110 writes {ptr; u32 @+8} (0xc)
                 newOffset = outRecord.unk08;  // retail reads the offset the callee stores at +8
                 offset = newOffset;
-                *(long long*)((char*)slotMap->unk30 + newOffset) = 0;
+                *(long long*)((char*)slotMap->storage + newOffset) = 0;
                 unsigned insertIdx = offset;  // src: GUESS (low) (index passed to insert)
                 void* insertKey[2];  // src: GUESS (medium) (key pair for BSTHashMap::Insert)
                 insertKey[0] = g_CombatBlackboardKey_AITimer;
                 BSTHashMap_Insert_644c0(&slotMap->unk08, insertKey, &insertIdx);
             }
-            char* storage = (char*)slotMap->unk30;  // src: GUESS (medium) (slot value storage)
+            char* storage = (char*)slotMap->storage;  // src: GUESS (medium) (slot value storage)
             *(float*)(storage + offset) = baseWeight;
             ((Struct_140879330_storage*)((char*)storage + offset))->unk04 = alpha;
             top = stack->stack.size;
@@ -921,10 +921,10 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14087cbe0* owner /* src: GUESS (medium) */) {
     SKD_FN(14087cbe0);
     Struct_14087cbe0_self* self = (Struct_14087cbe0_self*)owner;
-    unsigned int tailOff = self->unk0C - 0x10;  // src: GUESS (medium) ring tail moves back 16 bytes
-    char* ringData = (char*)self->unk00;  // src: GUESS (medium) ring buffer storage
+    unsigned int tailOff = self->tailOff - 0x10;  // src: GUESS (medium) ring tail moves back 16 bytes
+    char* ringData = (char*)self->ringData;  // src: GUESS (medium) ring buffer storage
     __m128i poppedRecord = _mm_loadu_si128((__m128i*)(ringData + tailOff));  // src: GUESS (medium) 16-byte pop
-    self->unk0C = tailOff;
+    self->tailOff = tailOff;
     unsigned int headerOff = tailOff - 0x18;  // src: GUESS (medium) header slot precedes record
     Struct_14087cbe0_refHeader* refHeader = (Struct_14087cbe0_refHeader*)((Struct_14087cbe0_ringData*)((char*)ringData + headerOff))->unk08;  // src: GUESS (medium) refcounted header pointer
     long long result = (unsigned int)headerOff;  // src: GUESS (low) return value when no header
@@ -934,7 +934,7 @@ long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_14087cbe0* owner 
         if ((int)result == 1)
             result = ((long long (*)(void*))(*(const NiRefObject_vtbl**)refHeader)->DeleteThis)(refHeader);
     }
-    self->unk0C -= 0x18;
+    self->tailOff -= 0x18;
     _mm_storeu_si128((__m128i*)&self->unk128, poppedRecord);
     return result;  // src: GUESS (low)
 }
@@ -1253,7 +1253,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
     *(unsigned long long*)((char*)*slotHolder + slotOffset) = 0;
 
     Struct_14055f9e0_slotPtr* slotBase = (Struct_14055f9e0_slotPtr*)*(void**)&resolved;  // src: GUESS (medium) base of resolved target
-    volatile long** refSlot = slotBase ? (volatile long**)((char*)slotBase->unk00 + slotOffset) : nullptr;  // src: GUESS (medium) refcounted pointer slot
+    volatile long** refSlot = slotBase ? (volatile long**)((char*)slotBase->taggedObj + slotOffset) : nullptr;  // src: GUESS (medium) refcounted pointer slot
 
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(source);  // src: GUESS (medium) object returned by stream lookup
     NiRefObject* oldObj = (NiRefObject*)*refSlot;  // src: GUESS (medium) previous referent of slot
@@ -1308,10 +1308,10 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextFlee(Com
         buffer->stack.size = offset;
 
         Struct_1408a75f0_tls* tls = (Struct_1408a75f0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium)
-        Struct_1408a75f0_ctx* ctx = tls->unk6A0;  // src: GUESS (low)
-        Struct_1408a75f0_p1* contextRecord = ctx->unk158;  // src: GUESS (low)
-        Struct_1408a75f0_p2* recordOwner = contextRecord->unk20;  // src: GUESS (low)
-        Struct_1408a75f0_p3* ownerSlot = recordOwner->unk08;  // src: GUESS (low)
+        Struct_1408a75f0_ctx* ctx = tls->context;  // src: GUESS (low)
+        Struct_1408a75f0_p1* contextRecord = ctx->contextRecord;  // src: GUESS (low)
+        Struct_1408a75f0_p2* recordOwner = contextRecord->recordOwner;  // src: GUESS (low)
+        Struct_1408a75f0_p3* ownerSlot = recordOwner->ownerSlot;  // src: GUESS (low)
         ownerSlot->unk04 = 0;
 
         uint32_t refOffset = buffer->stack.size - 8;  // src: GUESS (medium)
@@ -1391,11 +1391,11 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextFl
     else
         slot = nullptr;
     newObj = ReadTaggedObject_55090(source);
-    oldObj = (NiRefObject*)slot->unk00;
+    oldObj = (NiRefObject*)slot->taggedObj;
     if (oldObj != newObj) {
         if (newObj)
             _InterlockedIncrement((volatile long*)&newObj->_refCount);
-        slot->unk00 = newObj;
+        slot->taggedObj = newObj;
         if (oldObj && _InterlockedExchangeAdd((volatile long*)&oldObj->_refCount, -1) == 1)
             oldObj->DeleteThis();
     }
@@ -1565,9 +1565,9 @@ void CombatBehaviorTreeCreateContextNodeBase::Exit_CombatBehaviorContextMelee(Co
         refCounted->DeleteThis();
     if (record->unk18) {
         BSTArrayHeapAllocator_Deallocate((void**)&record->unk18);
-        record->unk28 = 0;
+        record->entryCount = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&record->unk28);
+    BSTArrayBase_dtor_e0ca0(&record->entryCount);
     BSTArrayHeapAllocator_dtor(&record->unk18);
     stack->stack.size -= 0x40;
     _mm_storeu_si128((__m128i*)&stack->currentContextPtr, saved);
@@ -1643,7 +1643,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextMe
     for (unsigned int i = 0; i < count; ++i) {
         float* elem;  // src: GUESS (medium)
         DummyElem dummy;  // src: GUESS (medium)
-        if (node->unk28 > i) {
+        if (node->entryCount > i) {
             elem = (float*)((char*)((Struct_1408ba9e0_unk18*)node->unk18)->unk28 + (uintptr_t)i * 0x30);
         } else {
             dummy.v0 = _mm_setzero_ps();
@@ -1677,14 +1677,14 @@ void CombatBehaviorTreeCreateContextNodeBase::SaveGame_CombatBehaviorContextMele
     stream->SaveDataEndian(&data->unk04, 4);
     AITimeStamp_SaveGame(&data->unk08, stream);
     CombatObject_Save(stream, (VObj*)data->unk38);
-    unsigned entryCount = data->unk28;  // src: GUESS (medium)
+    unsigned entryCount = data->entryCount;  // src: GUESS (medium)
     stream->SaveDataEndian(&entryCount, 4);
-    if (data->unk28) {
+    if (data->entryCount) {
         do {
             // each entry is a 0x30-byte record starting at +0x28 of the entry array
             AITimer_SaveGame((float*)((char*)&data->unk18->unk28 + 0x30 * (size_t)entryIndex), stream);
             entryIndex = entryIndex + 1;
-        } while (entryIndex < data->unk28);
+        } while (entryIndex < data->entryCount);
     }
 }
 
@@ -1869,7 +1869,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextSh
     sub_1408b3f60(*(char**)node + off);
     Struct_14055f9e0_slotPtr* loSlot = (Struct_14055f9e0_slotPtr*)*(char**)&slot;  // src: GUESS (medium)
     if (loSlot)
-        target = (Struct_1408d2120_target*)((char*)loSlot->unk00 + off);
+        target = (Struct_1408d2120_target*)((char*)loSlot->taggedObj + off);
     else
         target = 0;
     CombatBehaviorContextMagic_LoadGame((Struct_1408b4fc0*)target, text);
@@ -1952,7 +1952,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextCo
     unsigned off = slot.s.off;  // src: GUESS (medium) (offset into looked-up object)
     *(void**)((char*)*self + off) = 0;
     Struct_14055f9e0_slotPtr* lookupObj = slot.s.p;  // src: GUESS (medium) (object reached through the lookup slot)
-    volatile long** field = lookupObj ? (volatile long**)((char*)lookupObj->unk00 + off) : 0;  // src: GUESS (medium) (ref-counted pointer field)
+    volatile long** field = lookupObj ? (volatile long**)((char*)lookupObj->taggedObj + off) : 0;  // src: GUESS (medium) (ref-counted pointer field)
     CombatProjectileAimController* newObj = ReadTaggedObject_55090(stream);  // src: GUESS (medium) (object returned from stream)
     NiRefObject* oldObj = (NiRefObject*)*field;  // src: GUESS (medium) (previous ref-counted object)
     if ((volatile long*)oldObj != (volatile long*)newObj) {
@@ -1985,12 +1985,12 @@ CombatBehaviorTreeCreateContextNodeBase* CombatBehaviorTreeCreateContextNodeBase
 long long CombatBehaviorTreeCreateContextNodeBase::Exit(Struct_1408d8880* stackObj /* src: GUESS (medium) */) {
     SKD_FN(1408d8880);
     Struct_1408d8880_stackBytes* stackBytes = (Struct_1408d8880_stackBytes*)stackObj;  // src: GUESS (medium)
-    unsigned long long bufferBase = stackBytes->unk00;  // src: GUESS (medium)
-    unsigned topOffset = stackBytes->unk0C - 0x10;  // src: GUESS (medium)
+    unsigned long long bufferBase = stackBytes->bufferBase;  // src: GUESS (medium)
+    unsigned topOffset = stackBytes->topOffset - 0x10;  // src: GUESS (medium)
     __m128i record = _mm_loadu_si128((__m128i*)(bufferBase + topOffset));  // src: GUESS (medium)
-    stackBytes->unk0C = topOffset;
+    stackBytes->topOffset = topOffset;
     long long releaseResult = ((long long (*)(unsigned long long))CombatBehaviorTreeCreateContextNodeBase_ReleaseReferences)(bufferBase + (unsigned)(topOffset - 0x28));  // src: GUESS (medium)
-    stackBytes->unk0C -= 0x28;
+    stackBytes->topOffset -= 0x28;
     _mm_storeu_si128((__m128i*)&stackBytes->unk128, record);
     return releaseResult;  // src: GUESS (low)
 }
@@ -2010,7 +2010,7 @@ void** CombatBehaviorTreeCreateContextNodeBase::LoadGame_CombatBehaviorContextUs
     sub_1408b3f60(*(char**)self + slotOffset);
     Struct_14055f9e0_slotPtr* base = (Struct_14055f9e0_slotPtr*)*(char**)&slotA;  // src: GUESS (medium)
     if (base)
-        entry = (Struct_1408d2120_target*)((char*)base->unk00 + slotOffset);
+        entry = (Struct_1408d2120_target*)((char*)base->taggedObj + slotOffset);
     else
         entry = 0;
     CombatBehaviorContextMagic_LoadGame((Struct_1408b4fc0*)entry, key);

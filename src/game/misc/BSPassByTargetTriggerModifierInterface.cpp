@@ -65,7 +65,7 @@ namespace {
 // Struct_1407dbaa0_nodeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbaa0_nodeA {
     unsigned char _pad_0[0x30];
-    Struct_1407dbaa0_nodeB* unk30;  // 30
+    Struct_1407dbaa0_nodeB* nodeB;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dbaa0_nodeA) == 0x38, "Struct_1407dbaa0_nodeA layout");
 }
@@ -74,7 +74,7 @@ namespace {
 // Struct_1407dbaa0_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbaa0_nodeB {
     unsigned char _pad_0[0x210];
-    void* unk210;  // 210
+    void* actor;  // 210  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dbaa0_nodeB) == 0x218, "Struct_1407dbaa0_nodeB layout");
 }
@@ -83,7 +83,7 @@ namespace {
 // Struct_1407dbba0_ownerRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407dbba0_ownerRoot {
     unsigned char _pad_0[0x30];
-    Struct_1407dbaa0_nodeB* unk30;  // 30
+    Struct_1407dbaa0_nodeB* ownerBase;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407dbba0_ownerRoot) == 0x38, "Struct_1407dbba0_ownerRoot layout");
 }
@@ -123,9 +123,9 @@ unsigned int BSPassByTargetTriggerModifierInterface::GetEnabledImpl(void** holde
     bool isDifferent = true;  // src: GUESS (medium) cleared only when the mounter is not the global
     Struct_1407dbaa0_nodeA* nodeA = (Struct_1407dbaa0_nodeA*)((Struct_1407dbaa0_holder*)(*holder))->unk58;  // src: GUESS (low)
     if (nodeA) {
-        Struct_1407dbaa0_nodeB* nodeB = nodeA->unk30;  // src: GUESS (low)
+        Struct_1407dbaa0_nodeB* nodeB = nodeA->nodeB;  // src: GUESS (low)
         if (nodeB) {
-            Actor* actor = (Actor*)nodeB->unk210;  // src: GUESS (medium) type 0x3E is Actor
+            Actor* actor = (Actor*)nodeB->actor;  // src: GUESS (medium) type 0x3E is Actor
             Opaque_1407dbaa0_mountedBy* mounterRef = 0;  // src: GUESS (medium)
             if (!actor || (char)actor->formType != 0x3E)
                 actor = 0;
@@ -176,9 +176,9 @@ void BSPassByTargetTriggerModifierInterface::GetMovementDirectionImpl(void** arC
     unsigned& zWord = *(unsigned*)&pointOut.f[2];  // src: GUESS (low)
     Struct_1407dbba0_ownerRoot* ownerRoot = (Struct_1407dbba0_ownerRoot*)((Struct_1407dbba0_arContext*)(*arContext))->unk58;  // src: GUESS (low)
     if (ownerRoot) {
-        Struct_1407dbaa0_nodeB* ownerBase = ownerRoot->unk30;  // src: GUESS (low)
+        Struct_1407dbaa0_nodeB* ownerBase = ownerRoot->ownerBase;  // src: GUESS (low)
         if (ownerBase) {
-            Struct_1407dbba0_target* target = (Struct_1407dbba0_target*)ownerBase->unk210;  // src: GUESS (low)
+            Struct_1407dbba0_target* target = (Struct_1407dbba0_target*)ownerBase->actor;  // src: GUESS (low)
             if (target) {
                 if (target->unk1A == 0x3E) {
                     pointOut.q = 0;

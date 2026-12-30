@@ -52,7 +52,7 @@ namespace {
 // Struct_140e9e970_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9e970_a1 {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;           // 20
+    unsigned long long index;           // 20  src: GUESS (low)
     unsigned char unk28[0x10];          // 28  src: SHAPE (embedded object: address only)
     void* unk38;                        // 38
     unsigned char _pad_40[0x38];
@@ -97,7 +97,7 @@ extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS
         } while (unk08 != (char*)unkAD0);
     }
 
-    unsigned long long unk20 = glyphCache->unk20;
+    unsigned long long unk20 = glyphCache->index;
     unsigned int index = 0;
     unsigned long long innerIndex = 0;
     if (unk20) {
@@ -120,12 +120,12 @@ extern "C" long long sub_140e9e970(Struct_140e9e970_a1* glyphCache /* src: GUESS
                 destRecord[5] = sixthWord;
                 destRecord[6] = sourceRecord[6];
             }
-            unk20 = glyphCache->unk20;
+            unk20 = glyphCache->index;
             readIndex = ++innerIndex;
         } while (innerIndex < unk20);
     }
     if (index < unk20)
-        glyphCache->unk20 = index;
+        glyphCache->index = index;
 
     long long result = 5ull * textureIndex;
     ((Struct_140e9e970_unk78_el*)(&glyphCache->unk78))[textureIndex].unk00 = 0;

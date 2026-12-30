@@ -45,9 +45,9 @@ namespace {
 // Struct_1405330a0_rec: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405330a0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* recPtr;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
-    unsigned char unk20;                // 20
+    unsigned char recFlag;                // 20  src: GUESS (low)
     unsigned char _pad_21[0x7];
 };
 static_assert(sizeof(Struct_1405330a0_rec) == 0x28, "Struct_1405330a0_rec layout");
@@ -68,7 +68,7 @@ namespace {
 struct Struct_140533280_record {
     Struct_140533280_unk00_el* unk00;                        // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;                 // 10
+    unsigned int entryCount;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140533280_record) == 0x18, "Struct_140533280_record layout");
@@ -122,7 +122,7 @@ namespace {
 struct Struct_140533200_node {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    Struct_140533200_node* unk08;       // 08
+    Struct_140533200_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140533200_node) == 0x10, "Struct_140533200_node layout");
 }
@@ -141,9 +141,9 @@ namespace {
 // Struct_140533880_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140533880_arr {
     Struct_140533880_unk00_el* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;                 // 10
+    unsigned int count;                 // 10  src: GUESS (medium)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140533880_arr) == 0x18, "Struct_140533880_arr layout");
@@ -228,14 +228,14 @@ unsigned BGSStoryEventManager::RegisterEvent(Opaque_1405330a0_str* str /* src: G
 
         Struct_1405330a0_rec* rec = (Struct_1405330a0_rec*)(*((long long*)this) + (unsigned long long)newIndex * 0x28); // src: GUESS (medium)
         *(int*)rec = codeLocal;
-        rec->unk08 = recPtr;
+        rec->recPtr = recPtr;
         int* recName = (int*)rec + 4; // src: GUESS (medium)
         recName[0] = 0;
         recName[1] = 0;
         ((int*)rec)[6] = 0;
         unsigned char* nameSrc = (fixedStr.p != 0) ? (unsigned char*)fixedStr.p : str_Empty_19; // src: GUESS (medium)
         BSString_Set_0d710(recName, nameSrc, 0);
-        rec->unk20 = recFlag;
+        rec->recFlag = recFlag;
         resultIndex = newIndex;
     }
     // register code -> record index in the lookup table (InsertOrAssign)
@@ -250,7 +250,7 @@ unsigned BGSStoryEventManager::FindEntryIndex(unsigned idx /* src: GUESS (medium
     SKD_FN(140533280);
   unsigned matchIndex = 0xFFFFFFFFu;  // src: GUESS (high) result, -1 until a match is seen
   Struct_140533280_record* record = (Struct_140533280_record*)((Struct_140533280_this_el*)(*((char**)this)))[(unsigned long long)idx].unk08;  // src: GUESS (medium) per-index table record
-  unsigned entryCount = record->unk10;  // src: GUESS (medium) entry count
+  unsigned entryCount = record->entryCount;  // src: GUESS (medium) entry count
   unsigned next = 0;  // src: GUESS (high) loop index
   if (entryCount != 0) {
     do {
@@ -351,11 +351,11 @@ unsigned BGSStoryEventManager::GetEventIndex(unsigned long long key /* src: GUES
     // Bucket count is a power of two, so the mask is (count - 1).
     unsigned bucketIndex = hashValue & (this->registeredEventIDs.capacity - 1);  // src: GUESS (medium)
     Struct_140533200_node* node = &((Struct_140533200_node*)buckets)[(unsigned long long)bucketIndex];  // src: GUESS (medium)
-    if (!node->unk08)
+    if (!node->next)
         return 0xFFFFFFFFu;
     // Walk the chain; node+8 is the next link and this+0x30 is the end sentinel.
     while (node->unk00 != key32) {
-        node = node->unk08;
+        node = node->next;
         if ((char*)node == (char*)this->registeredEventIDs.sentinel)
             return 0xFFFFFFFFu;
     }
@@ -395,9 +395,9 @@ void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (med
   Struct_140533880_arr* arr = (Struct_140533880_arr*)&this->events;  // src: GUESS (medium) (array header at this+0x48)
   u64 offset = 0;  // src: GUESS (medium) (byte offset of element for fini pass)
   if (count) {
-    unsigned oldCount = arr->unk10;  // src: GUESS (medium)
+    unsigned oldCount = arr->count;  // src: GUESS (medium)
     if (count != oldCount) {
-      unsigned capacity = arr->unk08;  // src: GUESS (medium)
+      unsigned capacity = arr->capacity;  // src: GUESS (medium)
       if (count <= capacity) {
         if (count >= oldCount) {
           char* elem = (char*)(arr->unk00)[oldCount].unk00;  // src: GUESS (medium)
@@ -418,11 +418,11 @@ void BGSStoryEventManager::LoadGame(BGSLoadGameBuffer* buffer /* src: GUESS (med
           grown = BSTArrayHeapAllocator_Allocate((void**)arr, count, 0x38);
         if (!grown)
           goto LABEL_14;
-        DestroyElementRange_33bf0((char*)arr, arr->unk10, count - arr->unk10);
+        DestroyElementRange_33bf0((char*)arr, arr->count, count - arr->count);
       }
     }
   }
-  arr->unk10 = count;
+  arr->count = count;
 LABEL_14:
   if (count) {
     u64 remaining2 = count;  // src: GUESS (medium)

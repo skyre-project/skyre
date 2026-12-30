@@ -28,7 +28,7 @@ namespace {
 // Struct_140721a90_item: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140721a90_item {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int refCount;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned char unk18[0x8];  // 18  src: SHAPE (embedded object: address only)
 };
@@ -39,9 +39,9 @@ namespace {
 // Struct_140721a90_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140721a90_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* entries;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140721a90_entry) == 0x20, "Struct_140721a90_entry layout");
@@ -111,20 +111,20 @@ extern "C" void sub_140721a90(Struct_140721a90_self* self /* src: GUESS (medium)
         do {
             *(void**)(self->unk08->unk1B8 + offset) = nullptr;
             Struct_140721a90_entry* entry = (Struct_140721a90_entry*)(self->unk08->unk1B8 + offset);  // src: GUESS (medium)
-            char** entries = (char**)entry->unk08;  // src: GUESS (medium) item pointer array
+            char** entries = (char**)entry->entries;  // src: GUESS (medium) item pointer array
             if (entries) {
-                unsigned int count = entry->unk18;  // src: GUESS (medium) item count
+                unsigned int count = entry->count;  // src: GUESS (medium) item count
                 if (count) {
                     s64 rem = count;  // src: GUESS (medium) items left to process
                     do {
                         Struct_140721a90_item* item = (Struct_140721a90_item*)*entries;  // src: GUESS (medium) current refcounted item
                         if (item) {
                             Struct_140721a90_pool* pool = (Struct_140721a90_pool*)BSResource_EntryDB_BShkbHkxDB_pInstance;  // src: GUESS (medium) global item pool
-                            long refCount = item->unk0C;  // src: GUESS (medium)
+                            long refCount = item->refCount;  // src: GUESS (medium)
                             for (;;) {
                                 long prevRef = refCount;  // src: GUESS (medium)
                                 if (refCount == 0x30000001) {
-                                    refCount = _InterlockedCompareExchange((volatile long*)&item->unk0C, 0x40000000, 0x30000001);
+                                    refCount = _InterlockedCompareExchange((volatile long*)&item->refCount, 0x40000000, 0x30000001);
                                     if (refCount == 0x30000001) {
                                         intptr_t idx = (((pool->unk228 + 1) & 1) + 0x15);  // src: GUESS (low)
                                         Struct_140721a90_slot* slot = &((Struct_140721a90_slot*)pool)[idx];  // src: GUESS (low)
@@ -139,7 +139,7 @@ extern "C" void sub_140721a90(Struct_140721a90_self* self /* src: GUESS (medium)
                                         break;
                                     }
                                 } else {
-                                    refCount = _InterlockedCompareExchange((volatile long*)&item->unk0C, refCount - 1, refCount);
+                                    refCount = _InterlockedCompareExchange((volatile long*)&item->refCount, refCount - 1, refCount);
                                     if (refCount == prevRef)
                                         break;
                                 }
@@ -149,8 +149,8 @@ extern "C" void sub_140721a90(Struct_140721a90_self* self /* src: GUESS (medium)
                         --rem;
                     } while (rem);
                 }
-                BSTArrayHeapAllocator_Deallocate(&entry->unk08);
-                entry->unk18 = 0;
+                BSTArrayHeapAllocator_Deallocate(&entry->entries);
+                entry->count = 0;
             }
             offset += 0x20;
             --slotCount;

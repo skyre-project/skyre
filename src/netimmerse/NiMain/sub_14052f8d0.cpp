@@ -8,7 +8,7 @@ struct Struct_14052f8d0_self {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    long long unk10;                    // 10
+    long long buckets;                    // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -21,8 +21,8 @@ extern "C" __int64 sub_14052f8d0(Struct_14052f8d0_self* self /* src: GUESS (high
     __int64 head;  // src: GUESS (low)
     if (self->unk08) {
         do {
-            for (head = self->unk10; ((__int64*)head)[(size_t)bucketIndex] != 0; head = self->unk10) {
-                __int64* buckets = (long long*)self->unk10;  // src: GUESS (medium)
+            for (head = self->buckets; ((__int64*)head)[(size_t)bucketIndex] != 0; head = self->buckets) {
+                __int64* buckets = (long long*)self->buckets;  // src: GUESS (medium)
                 s64* node = (s64*)buckets[bucketIndex];  // src: GUESS (medium)
                 buckets[bucketIndex] = *node;
                 ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)self)->ClearValue)(self, node);  // class: RECORDED (receiver seen in the original game)

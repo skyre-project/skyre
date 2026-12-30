@@ -83,7 +83,7 @@ namespace {
 struct Struct_140e2cfb0_a2 {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long outCapacity;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_a2) == 0x18, "Struct_140e2cfb0_a2 layout");
 }
@@ -93,7 +93,7 @@ namespace {
 struct Struct_140e2cfb0_a3 {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* glyphData;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_a3) == 0x28, "Struct_140e2cfb0_a3 layout");
 }
@@ -104,7 +104,7 @@ struct Struct_140e2cfb0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
-    void* unk18;                        // 18
+    void* nodeGlyph;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e2cfb0_node) == 0x20, "Struct_140e2cfb0_node layout");
 }
@@ -112,9 +112,9 @@ static_assert(sizeof(Struct_140e2cfb0_node) == 0x20, "Struct_140e2cfb0_node layo
 namespace {
 // Struct_140e2cfb0_outElem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e2cfb0_outElem {
-    unsigned long long unk00;           // 00
+    unsigned long long fontSource;           // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int mappedIndex;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     float unk14;                        // 14
     float unk18;                        // 18
@@ -248,10 +248,10 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
     _mm_storeu_ps((float*)&glyphData->unk10, _mm_loadu_ps((const float*)&glyphCache->nominalGlyphSize));
     glyphData->unk08 = rc;
 
-    void* oldObj = fontSource->unk20;
+    void* oldObj = fontSource->glyphData;
     if (oldObj)
         GRefCountNTSImpl_Release(oldObj);
-    fontSource->unk20 = glyphData;
+    fontSource->glyphData = glyphData;
 
     float scale = (float)((int32_t)glyphCache->nominalGlyphSize) / DAT_141a3ebd4;
     void* obj18_3 = fontSource->unk18;
@@ -299,7 +299,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                     if ((int64_t)node->unk00 != -2 && node->unk08 == idx) {
                         while (true) {
                             if (node->unk08 == idx && node->unk10 == key.a3) {
-                                void* nodeGlyph = node->unk18;
+                                void* nodeGlyph = node->nodeGlyph;
                                 if ((*(bool(__fastcall**)(void*, void*))(*(char**)nodeGlyph + 0x40))(nodeGlyph, key.glyph)) {
                                     if (cur >= 0) {
                                         foundSlot = (Struct_140e2cfb0_foundSlot*)((Struct_140e2cfb0_unk218_el*)glyphCache->unk218)[cur].unk20;
@@ -330,7 +330,7 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
                 }
 
                 uint64_t outSize = buffer->unk08;
-                uint64_t outCap = buffer->unk10;
+                uint64_t outCap = buffer->outCapacity;
                 uint64_t nextSize = outSize + 1;
                 if (nextSize < outSize) {
                     if (nextSize < (outCap >> 1)) {
@@ -344,9 +344,9 @@ extern "C" void sub_140e2cfb0(GlyphTextureCache* glyphCache /* src: GUESS (low) 
 
                 buffer->unk08 = nextSize;
                 Struct_140e2cfb0_outElem* outElem = (Struct_140e2cfb0_outElem*)(*(char**)buffer + nextSize * 0x30 - 0x30);
-                outElem->unk00 = (uint64_t)fontSource;
+                outElem->fontSource = (uint64_t)fontSource;
                 outElem->unk08 = i;
-                outElem->unk0C = mappedIdx;
+                outElem->mappedIndex = mappedIdx;
                 outElem->unk10 = 0xFFFFFFFF;
                 outElem->unk14 = x1;
                 outElem->unk18 = y1;

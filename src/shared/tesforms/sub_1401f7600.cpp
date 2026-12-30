@@ -11,7 +11,7 @@ struct Opaque_1401f7600_child;
 namespace {
 // Struct_1401f7600_owner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401f7600_owner {
-    void* unk00;  // 00
+    void* list;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401f7600_owner) == 0x8, "Struct_1401f7600_owner layout");
 }
@@ -32,7 +32,7 @@ struct Struct_1401f7600_childList {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401f7600_childList) == 0x128, "Struct_1401f7600_childList layout");
@@ -71,13 +71,13 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
     }
     // not found in the table: apply the callback over the owner's list
     if (g_BGSParticleArrayAttach_Init_BSTArrayBase <= tableIndex) {
-        Struct_1401f7600_list* list = (Struct_1401f7600_list*)owner->unk00;  // src: GUESS (medium)
+        Struct_1401f7600_list* list = (Struct_1401f7600_list*)owner->list;  // src: GUESS (medium)
         idx = 0;
         if (list->unk18 != 0) {
             unsigned int nextElem;  // src: GUESS (low)
             do {
                 BSPSysArrayEmitter_Add(((void**)list->unk08)[idx], form);
-                list = (Struct_1401f7600_list*)owner->unk00;
+                list = (Struct_1401f7600_list*)owner->list;
                 nextElem = (unsigned int)idx + 1;
                 idx = nextElem;
             } while (nextElem < list->unk18);
@@ -86,7 +86,7 @@ extern "C" unsigned long long sub_1401f7600(Struct_1401f7600_form* form /* src: 
     // recurse over child forms (vtbl slot 3 returns the child container)
     Struct_1401f7600_childList* childList = (Struct_1401f7600_childList*)((fn_t)(((void**)form->unk00))[3])(form);  // src: GUESS (medium)
     if (childList != 0) {
-        unsigned short childCount = childList->unk122;  // src: GUESS (medium)
+        unsigned short childCount = childList->childCount;  // src: GUESS (medium)
         idx = 0;
         u64 childOff = 0;  // src: GUESS (medium)
         unsigned int childI = 0;  // src: GUESS (medium)

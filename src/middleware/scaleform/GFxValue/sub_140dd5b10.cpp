@@ -18,7 +18,7 @@ namespace {
 // Struct_140dd5b10_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140dd5b10_v8 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long candidateList;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140dd5b10_v8) == 0x10, "Struct_140dd5b10_v8 layout");
 }
@@ -43,10 +43,10 @@ extern "C" long long sub_140dd5b10(GFxIMEManager* self, GFxMovieView* pmovie, lo
             if ((long long)pitemUnderMousePtr == unk08) {
                 result = (Struct_140dd5b10_result*)(((long long (*)(GFxIMEManager*))self->vtbl->OnFinalize)(self));
                 Struct_140dd5b10_v8* impl = (Struct_140dd5b10_v8*)self->pImpl;
-                long long oldCandidateList = impl->unk08;
+                long long oldCandidateList = impl->candidateList;
                 if (oldCandidateList)
                     result = (Struct_140dd5b10_result*)(GRefCountNTSImpl_Release(oldCandidateList));
-                impl->unk08 = 0;
+                impl->candidateList = 0;
             }
         }
     }

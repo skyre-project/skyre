@@ -8,7 +8,7 @@ namespace {
 struct Struct_141396630_p {
     unsigned char _pad_0[0x20];
     char* unk20;                        // 20
-    void* unk28;                        // 28
+    void* callback;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141396630_p) == 0x30, "Struct_141396630_p layout");
 }
@@ -18,10 +18,10 @@ extern "C" void crt_Unlock_shared_ptr_spin_lock(void);  // 1415a6efc
 extern "C" bool sub_141396630(void* self) {
     Struct_141396630_p* p = (Struct_141396630_p*)self;
     crt_Lock_shared_ptr_spin_lock(self);
-    volatile long* cb = (volatile long*)p->unk28;
+    volatile long* cb = (volatile long*)p->callback;
     if (cb) {
         _InterlockedIncrement(cb + 2);
-        cb = (volatile long*)p->unk28;
+        cb = (volatile long*)p->callback;
     }
     char* obj = p->unk20;
     crt_Unlock_shared_ptr_spin_lock();

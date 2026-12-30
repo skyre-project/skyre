@@ -22,11 +22,11 @@ namespace {
 // Struct_141059e80_a1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_141059e80_a1 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* shapeInfo;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
-    void* unk28;                        // 28
+    void* list;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
@@ -48,7 +48,7 @@ namespace {
 // Struct_141059e80_p30: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141059e80_p30 {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int flags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141059e80_p30) == 0x30, "Struct_141059e80_p30 layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_141059e80_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141059e80_rtti {
     unsigned char _pad_0[0x8];
-    Struct_141059e80_rtti* unk08;  // 08
+    Struct_141059e80_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141059e80_rtti) == 0x10, "Struct_141059e80_rtti layout");
 }
@@ -169,7 +169,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
     }
 
     for (unsigned i = 0; i < worldObject->unk38; ++i) {
-        void** list = (void**)worldObject->unk28;
+        void** list = (void**)worldObject->list;
         void* item = list[i];
         if (!item)
             continue;
@@ -181,7 +181,7 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
                 match = true;
                 break;
             }
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         }
 
         bhkRefObject* target = (bhkRefObject*)(match ? item : nullptr);
@@ -189,10 +189,10 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
             continue;
 
         float fval = kFloat_1_copy10;
-        Struct_141059e80_p10* shapeInfo = (Struct_141059e80_p10*)worldObject->unk10;
+        Struct_141059e80_p10* shapeInfo = (Struct_141059e80_p10*)worldObject->shapeInfo;
         Struct_141059e80_p30* shapeRecord = (Struct_141059e80_p30*)(shapeInfo ? (char*)&shapeInfo->unk20 : nullptr);
         if (shapeInfo && shapeRecord) {
-            unsigned flags = shapeRecord->unk2C;
+            unsigned flags = shapeRecord->flags;
             unsigned lo = flags & 0x7F;
             if (lo == 8 || (lo - 0x20) <= 1) {
                 unsigned hi = (flags >> 8) & 0x1F;
@@ -223,11 +223,11 @@ extern "C" void sub_141059e80(Struct_141059e80_a1* worldObject /* src: GUESS (me
         Opaque_141059e80_elem* elem = (Opaque_141059e80_elem*)arr.data[j];
         unsigned idx;
         {
-            HeapFunctor hf(((char*)&worldObject->unk28));
+            HeapFunctor hf(((char*)&worldObject->list));
             idx = BSTArrayBase_AddUninitialized(&worldObject->unk38, &hf, worldObject->unk30, 8);
         }
         if (idx != 0xFFFFFFFF) {
-            ((void**)worldObject->unk28)[idx] = elem;
+            ((void**)worldObject->list)[idx] = elem;
             if (elem) {
                 _InterlockedIncrement((volatile long*)((Struct_141059e80_elem*)elem)->unk08);
             }

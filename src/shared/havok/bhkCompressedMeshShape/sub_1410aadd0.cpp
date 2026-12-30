@@ -10,14 +10,14 @@ namespace {
 // Struct_1410aadd0_arr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410aadd0_arr {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1410aadd0_arr) == 0x10, "Struct_1410aadd0_arr layout");
 }
 extern "C" int sub_1410aadd0(NiStream* self, Struct_1410aadd0_arr* arr /* src: GUESS (low) */) {
     NiBinaryStream* out = self->oStr;  // src: GUESS (high) (self->oStr)
-    int count = arr->unk08;  // src: GUESS (medium) (written as first counted field)
+    int count = arr->count;  // src: GUESS (medium) (written as first counted field)
     int elemSize = 4;  // src: GUESS (medium) (size passed to first write)
     *(int*)&out->_absoluteCurrentPos += ((int (*)(char*, int*, unsigned, int*, int))out->_writeFn)((char*)out, &count, 4, &elemSize, 1);
     int resultCount = count;  // src: GUESS (medium) (returned as 2*count+4)

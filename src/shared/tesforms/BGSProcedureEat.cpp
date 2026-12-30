@@ -44,7 +44,7 @@ namespace {
 // Struct_140464650_ref: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140464650_ref {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* targetFoodObject;  // 40  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140464650_ref) == 0x48, "Struct_140464650_ref layout");
 }
@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140464650_ref) == 0x48, "Struct_140464650_ref layout
 namespace {
 // Struct_140464650_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140464650_slot {
-    void* unk00;  // 00
+    void* targetFoodObject;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140464650_slot) == 0x8, "Struct_140464650_slot layout");
 }
@@ -92,7 +92,7 @@ namespace {
 // Struct_1404648d0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404648d0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int threadCounter;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_1404648d0_tlsBlock) == 0x2A10, "Struct_1404648d0_tlsBlock layout");
@@ -150,7 +150,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
             case 3: {
                 Struct_140464650_ref* ref = (Struct_140464650_ref*)((char* (*)(char*, void*))TESObjectREFR_GetLinkedRef)(**params, nullptr);  // src: GUESS (low)
                 if (ref)
-                    data->targetFoodObject = ref->unk40;
+                    data->targetFoodObject = ref->targetFoodObject;
                 break;
             }
             case 4: {
@@ -168,7 +168,7 @@ void BGSProcedureEat::Process(char*** params /* src: GUESS (medium) */) {
             }
             case 6: {
                 Struct_140464650_slot* slot = (Struct_140464650_slot*)Actor_GetBestFood((TESObjectREFR*)**params);  // src: GUESS (low)
-                data->targetFoodObject = slot->unk00;
+                data->targetFoodObject = slot->targetFoodObject;
                 break;
             }
             default:
@@ -219,7 +219,7 @@ unsigned long long BGSProcedureEat::InitSDM() {
     }
     ModuleTlsBlock** threadLocals = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (high) (TLS array via gs:0x58)
     Struct_1404648d0_tlsBlock* tlsBlock = (Struct_1404648d0_tlsBlock*)threadLocals[g_tls_index];  // src: GUESS (medium)
-    unsigned long long threadCounter = tlsBlock->unk2A08;  // src: GUESS (medium) (per-thread counter at TLS block +0x2a08)
+    unsigned long long threadCounter = tlsBlock->threadCounter;  // src: GUESS (medium) (per-thread counter at TLS block +0x2a08)
     if (BGSProcedureEat_InitSDM_guard > (int)threadCounter) {
         crt_Init_thread_header(&BGSProcedureEat_InitSDM_guard);
         if (BGSProcedureEat_InitSDM_guard == -1) {

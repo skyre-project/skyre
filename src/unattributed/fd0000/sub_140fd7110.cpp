@@ -33,7 +33,7 @@ namespace {
 // Struct_140fd7110_entryBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd7110_entryBlock {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* pool;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_140fd7110_entryBlock) == 0x30, "Struct_140fd7110_entryBlock layout");
@@ -72,7 +72,7 @@ extern "C" void sub_140fd7110(Opaque_140fd7110_self* self) {
                     volatile Struct_140fd7110_refObj* refObj = (Struct_140fd7110_refObj*)entryBlock->unk28;  // src: GUESS (medium) refcounted object
                     if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
                         ((NiRefObject*)refObj)->DeleteThis();
-                    Struct_140fd7110_pool* pool = (Struct_140fd7110_pool*)entryBlock->unk20;  // src: GUESS (low) pool with a counter at +0x10
+                    Struct_140fd7110_pool* pool = (Struct_140fd7110_pool*)entryBlock->pool;  // src: GUESS (low) pool with a counter at +0x10
                     if (pool) {
                         long poolCount = *(volatile long*)&pool->unk10;  // src: GUESS (low) counter, CAS-decremented
                         long prevCount;  // src: GUESS (low) CAS loop value

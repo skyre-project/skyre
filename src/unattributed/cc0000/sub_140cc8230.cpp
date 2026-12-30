@@ -6,11 +6,11 @@ namespace {
 // Struct_140cc8230_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc8230_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* firstPos;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x18];
     void* unk30;  // 30
     unsigned char _pad_38[0x18];
-    void* unk50;  // 50
+    void* refPos;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x18];
     float unk70;  // 70
     unsigned char _pad_74[0x4];
@@ -19,9 +19,9 @@ static_assert(sizeof(Struct_140cc8230_self) == 0x78, "Struct_140cc8230_self layo
 }
 
 extern "C" __m128* sub_140cc8230(Struct_140cc8230_self* self /* src: GUESS (low) */) {
-    __m128* firstPos = (__m128*)self->unk10;  // src: GUESS (medium)
+    __m128* firstPos = (__m128*)self->firstPos;  // src: GUESS (medium)
     __m128 origin = *(__m128*)self->unk30;  // src: GUESS (medium)
-    __m128* refPos = (__m128*)self->unk50;  // src: GUESS (medium)
+    __m128* refPos = (__m128*)self->refPos;  // src: GUESS (medium)
     __m128 edge0 = _mm_sub_ps(*firstPos, origin);  // src: GUESS (medium)
     __m128 edge1 = _mm_sub_ps(origin, *refPos);  // src: GUESS (medium)
     __m128 cross = _mm_sub_ps(  // src: GUESS (medium)

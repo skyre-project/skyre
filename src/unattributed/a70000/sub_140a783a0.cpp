@@ -5,7 +5,7 @@ namespace {
 // Struct_140a783a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a783a0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -32,7 +32,7 @@ extern "C" void operator_delete_sized(void* block, unsigned long long size);  //
 extern "C" void sub_140a783a0(Struct_140a783a0_self* self /* src: GUESS (medium) */) {
     unsigned int entryIndex = 0;  // src: GUESS (high)
     for (; entryIndex < self->unk28; entryIndex = entryIndex + 1) {
-        char** entries = (char**)self->unk18;  // src: GUESS (medium)
+        char** entries = (char**)self->entries;  // src: GUESS (medium)
         Struct_140a783a0_entry* entry = (Struct_140a783a0_entry*)entries[entryIndex];  // src: GUESS (medium)
         if (entry) {
             BSPlatform_ContentId_dtor(&entry->unk10);
@@ -42,8 +42,8 @@ extern "C" void sub_140a783a0(Struct_140a783a0_self* self /* src: GUESS (medium)
             operator_delete_sized(entry, 0x38);
         }
     }
-    if (self->unk18) {
-        BSTArrayHeapAllocator_Deallocate(&self->unk18);
+    if (self->entries) {
+        BSTArrayHeapAllocator_Deallocate(&self->entries);
         self->unk28 = 0;
     }
 }

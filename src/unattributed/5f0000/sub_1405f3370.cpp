@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_1405f3370_nameStr) == 0x10, "Struct_1405f3370_nameSt
 namespace {
 // Struct_1405f3370_info: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f3370_info {
-    int unk00;  // 00
+    int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08
     int unk18;                          // 18
@@ -35,7 +35,7 @@ extern "C" void* BSPlatform_BSUserContent_ctor_84ba0(void* self, const void* src
 extern "C" void* sub_1405f3370(Struct_1405f3370_info* self /* src: GUESS (high) */, int flags /* src: GUESS (low) */, const char* name /* src: GUESS (medium) */, int extra /* src: GUESS (low) */, Opaque_1405f3370_other* other /* src: GUESS (low) */) {
     try {
         Struct_1405f3370_info* info = self;  // src: GUESS (high) object base used for all field writes
-        info->unk00 = flags;
+        info->flags = flags;
         Struct_1405f3370_nameStr* nameStr = (Struct_1405f3370_nameStr*)&info->unk08;  // src: GUESS (medium) inline BSString at +8
         nameStr->unk00 = 0;  // reset string storage before Set
         nameStr->unk08 = 0;

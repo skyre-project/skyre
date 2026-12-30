@@ -25,8 +25,8 @@ struct Struct_140c3c770_res {
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* resObj;                        // 20  src: GUESS (low)
+    void* typeName;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c3c770_res) == 0x30, "Struct_140c3c770_res layout");
 }
@@ -77,8 +77,8 @@ extern "C" void* sub_140c3c770(Opaque_140c3c770_a1* a1, int sectionFlags /* src:
     res->unk10 = 0;
     res->unk18 = 0;
     res->unk1C = 0x80000000;
-    res->unk20 = resObj;
-    res->unk28 = typeName;
+    res->resObj = resObj;
+    res->typeName = typeName;
 
     hkArray_char_hkContainerHeapAllocator_swap((char*)&res->unk10, (char*)&arr);
 

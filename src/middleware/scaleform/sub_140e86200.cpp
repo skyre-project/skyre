@@ -8,7 +8,7 @@ namespace {
 struct Struct_140e86200_self {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long capacity;           // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140e86200_self) == 0x20, "Struct_140e86200_self layout");
@@ -21,7 +21,7 @@ typedef void* (*PFnAlloc)(void*, void*, unsigned int, int*);
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void* sub_140e86200(Struct_140e86200_self* container /* src: GUESS (medium) */, unsigned long long idx /* src: GUESS (low) */) {
     Struct_140e86200_self* self = container;
-    unsigned long long cap = self->unk10;
+    unsigned long long cap = self->capacity;
     void* result;
     if (idx >= cap) {
         void* arr = self->unk18;
@@ -34,7 +34,7 @@ extern "C" void* sub_140e86200(Struct_140e86200_self* container /* src: GUESS (m
             arr = (*(PFnAlloc*)(*(char**)mgr + 0x70))(mgr, container, 0x200, &allocFlags);
         }
         self->unk18 = arr;
-        self->unk10 += 0x40;
+        self->capacity += 0x40;
     }
     int pageFlags = 0x86;
     GMemoryHeap* mgr2 = GMemory_pGlobalHeap;

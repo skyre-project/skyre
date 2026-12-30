@@ -9,7 +9,7 @@ namespace {
 // Struct_1405d1170_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405d1170_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1405d1170_node) == 0x10, "Struct_1405d1170_node layout");
 }
@@ -23,7 +23,7 @@ extern "C" char* sub_1405d1170(char* container /* src: GUESS (medium) */, char* 
     node = (Struct_1405d1170_node*)result;
     if (result) {
         do {
-            if (!node->unk08 && !node->unk00)
+            if (!node->next && !node->unk00)
                 break;
             item = (ActiveEffect*)node->unk00;
             matches = true;
@@ -35,7 +35,7 @@ extern "C" char* sub_1405d1170(char* container /* src: GUESS (medium) */, char* 
                 item->Dispel(1);
                 item->flags |= 0x80000000u;
             } else {
-                node = (Struct_1405d1170_node*)node->unk08;
+                node = (Struct_1405d1170_node*)node->next;
             }
         } while (node);
     }

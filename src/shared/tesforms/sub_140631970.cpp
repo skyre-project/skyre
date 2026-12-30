@@ -39,7 +39,7 @@ struct Struct_140631970_outerNode {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* innerBuckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140631970_outerNode) == 0x30, "Struct_140631970_outerNode layout");
 }
@@ -53,7 +53,7 @@ struct Struct_140631970_self {
     unsigned char _pad_70[0x8];
     void* unk78;  // 78
     unsigned char _pad_80[0x8];
-    void* unk88;  // 88
+    void* buckets;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140631970_self) == 0x90, "Struct_140631970_self layout");
 }
@@ -64,7 +64,7 @@ struct Struct_140631970_bucket {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140631970_bucket) == 0x18, "Struct_140631970_bucket layout");
 }
@@ -120,15 +120,15 @@ extern "C" void sub_140631970(Struct_140631970_self* self /* src: GUESS (medium)
     Struct_140631970_outerNode* outerNode;  // src: GUESS (high)
     Struct_140631970_innerNode* innerNode;  // src: GUESS (high)
     BSCRC32_CRC_4Bytes(&hash, key);  // CRC32Calculator::Hash32
-    char* buckets = (char*)self->unk88;  // src: GUESS (medium)
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium)
     if (buckets) {
         Struct_140631970_bucket* bucket = &((Struct_140631970_bucket*)buckets)[(hash & (unsigned)(self->unk6C - 1))];  // src: GUESS (medium)
-        for (bool done = bucket->unk10 == nullptr; !done; done = (char*)bucket == (char*)self->unk78) {  // src: GUESS (low)
+        for (bool done = bucket->next == nullptr; !done; done = (char*)bucket == (char*)self->unk78) {  // src: GUESS (low)
             if (bucket->unk00 == key) {
                 outerNode = (Struct_140631970_outerNode*)bucket->unk08;
                 goto LABEL_13;
             }
-            bucket = (Struct_140631970_bucket*)bucket->unk10;
+            bucket = (Struct_140631970_bucket*)bucket->next;
         }
     }
     outerNode = (Struct_140631970_outerNode*)new OuterNode();
@@ -138,16 +138,16 @@ LABEL_13:
     unsigned innerKey = TESWorldSpace_GetKeyForWorldCoord(keyObj);  // src: GUESS (medium)
     *(unsigned*)&nodeSlot = innerKey;
     BSCRC32_CRC_4Bytes(&hash, innerKey);  // CRC32Calculator::Hash32
-    char* innerBuckets = (char*)outerNode->unk28;  // src: GUESS (medium)
+    char* innerBuckets = (char*)outerNode->innerBuckets;  // src: GUESS (medium)
     if (innerBuckets) {
         Struct_140631970_bucket* innerBucket = &((Struct_140631970_bucket*)innerBuckets)[(hash & (unsigned)(outerNode->unk0C - 1))];  // src: GUESS (medium)
-        for (bool innerDone = innerBucket->unk10 == nullptr; !innerDone;
+        for (bool innerDone = innerBucket->next == nullptr; !innerDone;
              innerDone = (char*)innerBucket == (char*)outerNode->unk18) {  // src: GUESS (low)
             if (innerBucket->unk00 == innerKey) {
                 innerNode = (Struct_140631970_innerNode*)innerBucket->unk08;
                 goto LABEL_25;
             }
-            innerBucket = (Struct_140631970_bucket*)innerBucket->unk10;
+            innerBucket = (Struct_140631970_bucket*)innerBucket->next;
         }
     }
     innerNode = (Struct_140631970_innerNode*)new InnerNode();

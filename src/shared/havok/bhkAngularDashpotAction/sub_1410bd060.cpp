@@ -7,7 +7,7 @@ namespace {
 // Struct_1410bd060_request: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410bd060_request {
     unsigned char _pad_0[0x8];
-    unsigned short unk08;  // 08
+    unsigned short overrideIndex;  // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_1410bd060_request) == 0x10, "Struct_1410bd060_request layout");
@@ -17,7 +17,7 @@ extern "C" unsigned int DAT_14325a844;
 
 extern "C" long long sub_1410bd060(Struct_1410bd060_request* request /* src: GUESS (low) */, unsigned int index /* src: GUESS (low) */) {
     try {
-        unsigned short overrideIndex = request->unk08;  // src: GUESS (low)
+        unsigned short overrideIndex = request->overrideIndex;  // src: GUESS (low)
         char* target = *(char**)((char*)TlsGetValue(hkMemoryRouter_s_memoryRouter) + 0x58);  // src: GUESS (low)
         // 0xFFFF in the request word means "keep the caller's index".
         if (overrideIndex != 0xFFFF)

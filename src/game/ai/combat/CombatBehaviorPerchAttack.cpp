@@ -181,7 +181,7 @@ namespace {
 // Struct_1408ac450_subsys: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408ac450_subsys {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -405,7 +405,7 @@ void CombatBehaviorPerchAttack::Exit() {
             held = (char*)subsys->unkD0;
             handleId = 0;
         } else {
-            handleId = subsys->unk28;
+            handleId = subsys->handleId;
             held = 0;
         }
         handle = handleId;

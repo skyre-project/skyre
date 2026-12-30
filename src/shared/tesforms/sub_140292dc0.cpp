@@ -30,7 +30,7 @@ struct Struct_140292dc0_srcTable {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* entries;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140292dc0_srcTable) == 0x30, "Struct_140292dc0_srcTable layout");
 }
@@ -40,12 +40,12 @@ namespace {
 struct Struct_140292dc0_dstTable {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x4];           // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int count;                 // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140292dc0_dstTable) == 0x30, "Struct_140292dc0_dstTable layout");
 }
@@ -58,9 +58,9 @@ extern "C" void sub_140292dc0(Struct_140292dc0_srcTable* srcTable /* src: GUESS 
         return;
 
     // Release dstTable's existing entries and backing array before copying.
-    char* dstEntries = (char*)dstTable->unk28;  // src: GUESS (medium)
+    char* dstEntries = (char*)dstTable->entries;  // src: GUESS (medium)
     if (dstEntries) {
-        unsigned int count = dstTable->unk0C;  // src: GUESS (medium)
+        unsigned int count = dstTable->count;  // src: GUESS (medium)
         Struct_140292dc0_entry* entry = (Struct_140292dc0_entry*)dstEntries;  // src: GUESS (medium)
         while (count != 0) {
             --count;
@@ -70,14 +70,14 @@ extern "C" void sub_140292dc0(Struct_140292dc0_srcTable* srcTable /* src: GUESS 
             }
             ++entry;
         }
-        ScrapHeap_Deallocate((ScrapHeap*)dstTable->unk20, dstTable->unk28);
-        dstTable->unk28 = nullptr;
+        ScrapHeap_Deallocate((ScrapHeap*)dstTable->unk20, dstTable->entries);
+        dstTable->entries = nullptr;
     }
-    *(u64*)&dstTable->unk0C = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_140292dc0_dstTable)
+    *(u64*)&dstTable->count = 0;  // src: GUESS (confidence: low) (read off the code: member Struct_140292dc0_dstTable)
     dstTable->unk14 = 0;
 
     // Walk srcTable's entries, skipping empty slots, and insert each live one into dstTable.
-    char* srcEntries = (char*)srcTable->unk28;  // src: GUESS (medium)
+    char* srcEntries = (char*)srcTable->entries;  // src: GUESS (medium)
     if (!srcEntries)
         return;
     char* srcEnd = srcEntries + (size_t)srcTable->unk0C * 0x18;  // src: GUESS (medium)

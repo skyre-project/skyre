@@ -75,7 +75,7 @@ struct Struct_14072dbf0_p50 {
     unsigned char _pad_3C[0x4];
     float unk40;  // 40
     unsigned char _pad_44[0x48];
-    float unk8C;  // 8C
+    float speed;  // 8C  src: GUESS (low)
     unsigned char _pad_90[0x40];
     unsigned int unkD0;  // D0
     unsigned char _pad_D4[0x4];
@@ -88,7 +88,7 @@ namespace {
 // field names: those of FleePackage at the same offsets
 struct Struct_14072dbf0_fleePkg {
     unsigned char _pad_0[0x40];
-    void* unk40;  // 40
+    void* pathTarget;  // 40  src: GUESS (low)
     unsigned char _pad_48[0xBC];
     float fleeTimer;  // 104
     unsigned char _pad_108[0x4];
@@ -242,7 +242,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
 
     if (!fleePkg) return;
     FleePackage_UpdateAvoidedRefList((char*)fleePkg, (char*)apActor);
-    PackageTargetCriteria* pathTarget = (PackageTargetCriteria*)fleePkg->unk40;  // src: GUESS (medium)
+    PackageTargetCriteria* pathTarget = (PackageTargetCriteria*)fleePkg->pathTarget;  // src: GUESS (medium)
     if (!pathTarget) return;
 
     unsigned int dummyId;  // src: GUESS (low) out-param only
@@ -251,7 +251,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
     Opaque_14072dbf0_chkPtr* chkPtr = nullptr;
     {
         unsigned int targetId;  // src: GUESS (low) out-param only
-        unsigned* h = PackageTarget_GetTargReference(fleePkg->unk40, &targetId);
+        unsigned* h = PackageTarget_GetTargReference(fleePkg->pathTarget, &targetId);
         RefHandlePtr targetRef;  // src: GUESS (low)
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(h, &targetRef.p);  // src: GUESS (low)
         chkPtr = (Opaque_14072dbf0_chkPtr*)targetRef.p;
@@ -321,7 +321,7 @@ extern "C" void sub_14072dbf0(AIProcess* self /* src: GUESS (medium) process bas
                 if (speed <= 0.0f) {
                     speed = kFloat_Max;
                 }
-                fleeRequest->unk8C = speed;
+                fleeRequest->speed = speed;
 
                 {
                     Struct_1407bb190* holder = (Struct_1407bb190*)FleePackage_CreateAvoidNodeArray((char*)fleePkg);  // src: GUESS (medium) [retyped holder -> Struct_1407bb190: GUESS (confidence: low), read off the code]

@@ -11,7 +11,7 @@ struct Struct_141446a90_self {
     void* unk68;                        // 68
     unsigned char unk70[0x2];           // 70  src: SHAPE (embedded object: address only)
     unsigned char unk72[0x2];           // 72  src: SHAPE (embedded object: address only)
-    int unk74;                          // 74
+    int err;                          // 74  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141446a90_self) == 0x78, "Struct_141446a90_self layout");
 }
@@ -26,9 +26,9 @@ extern "C" void sub_141446a90(void* a1) {
         char wasClosed = _InterlockedExchange8((char volatile*)&self->unk70, 1);
         if (!wasClosed && !WinHttpCloseHandle(self->unk68)) {
             unsigned int err = GetLastError();
-            if (!self->unk74) {
+            if (!self->err) {
                 if (err) {
-                    self->unk74 = err;
+                    self->err = err;
                     sub_141446a90(self);
                 }
             }

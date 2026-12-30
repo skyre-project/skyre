@@ -25,7 +25,7 @@ namespace {
 struct Struct_140ee3ed0_self {
     unsigned char _pad_0[0x258];
     unsigned char topObjects[0x14];         // 258  src: SHAPE (embedded object: address only)
-    unsigned int unk26C;                // 26C
+    unsigned int count;                // 26C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee3ed0_self) == 0x270, "Struct_140ee3ed0_self layout");
 }
@@ -68,7 +68,7 @@ namespace {
 // field names: those of NiStream at the same offsets
 struct Struct_140ee4480_self {
     unsigned char _pad_0[0x228];
-    unsigned int unk228;  // 228
+    unsigned int duration;  // 228  src: GUESS (low)
     unsigned char _pad_22C[0xAC];
     unsigned int backgroundLoadStatus;  // 2D8
     unsigned char _pad_2DC[0x4];
@@ -76,7 +76,7 @@ struct Struct_140ee4480_self {
     unsigned int link;                // 2E4
     unsigned int postLink;                // 2E8
     unsigned char _pad_2EC[0x4];
-    void* unk2F0;  // 2F0
+    void* releaseTarget;  // 2F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee4480_self) == 0x2F8, "Struct_140ee4480_self layout");
 }
@@ -158,7 +158,7 @@ namespace {
 // Struct_140ee5430_scrap_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140ee5430_scrap_2 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* items;                        // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -173,7 +173,7 @@ namespace {
 // Struct_140ee5430_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee5430_threadData {
     unsigned char _pad_0[0x9B8];
-    Struct_140ee5430_scrap* unk9B8;  // 9B8
+    Struct_140ee5430_scrap* scrap;  // 9B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee5430_threadData) == 0x9C0, "Struct_140ee5430_threadData layout");
 }
@@ -257,7 +257,7 @@ struct Struct_140ee70c0_parent {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short retval;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140ee70c0_parent) == 0x128, "Struct_140ee70c0_parent layout");
@@ -301,7 +301,7 @@ struct Struct_140ee7ab0_self {
     unsigned char _pad_0[0x280];
     void* unk280;  // 280
     unsigned char _pad_288[0x4];
-    unsigned int unk28C;  // 28C
+    unsigned int count;  // 28C  src: GUESS (low)
     unsigned char _pad_290[0x10];
     void* oStr;  // 2A0
 };
@@ -346,11 +346,11 @@ struct Struct_140ee8040_base {
     unsigned char _pad_0[0xD0];
     int unkD0;  // D0
     unsigned char _pad_D4[0x4];
-    void* unkD8;  // D8
+    void* table;  // D8  src: GUESS (low)
     unsigned char _pad_E0[0x18];
     int unkF8;  // F8
     unsigned char _pad_FC[0x1A4];
-    void* unk2A0;  // 2A0
+    void* handler;  // 2A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee8040_base) == 0x2A8, "Struct_140ee8040_base layout");
 }
@@ -383,7 +383,7 @@ void NiStream::RemoveChild(void* target__p) {
     Struct_140ee3ed0_self* self = (Struct_140ee3ed0_self*)this;
     Opaque_140ee3ed0_target* target /* src: GUESS (medium) */ = (Opaque_140ee3ed0_target*)target__p;
     unsigned int idx = 0;  // src: GUESS (medium)
-    unsigned int count = self->unk26C;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     if (count) {
         Struct_140ee9eb0* arr = (Struct_140ee9eb0*)&self->topObjects;  // src: GUESS (medium)
         void** data = (void**)arr->unk08;  // src: GUESS (medium)
@@ -439,10 +439,10 @@ unsigned int NiStream::UpdateLoadStateAndGetProgress(void* outRatios__p) {
     if ((unsigned int)(self->backgroundLoadStatus - 1) <= 1 && g_ExecuteAndSignalCompletion_int > 0) {
         if (WaitForSingleObject(g_StaticInit_CreateSemaphore_ptr, 0xFFFFFFFF) != 0x102)
             _InterlockedDecrement(&g_ExecuteAndSignalCompletion_int);
-        void* releaseTarget = self->unk2F0;  // src: GUESS (medium)
+        void* releaseTarget = self->releaseTarget;  // src: GUESS (medium)
         if (releaseTarget)
             ((PolymorphicObject*)releaseTarget)->DeletingDtor(1);
-        self->unk2F0 = 0;
+        self->releaseTarget = 0;
         self->backgroundLoadStatus = 0;
     }
     unsigned int state = self->backgroundLoadStatus;  // src: GUESS (medium)
@@ -452,7 +452,7 @@ unsigned int NiStream::UpdateLoadStateAndGetProgress(void* outRatios__p) {
             // No valid progress: output pair is zero.
             outRatios->unk00 = 0;
         } else {
-            unsigned int duration = self->unk228;  // src: GUESS (medium)
+            unsigned int duration = self->duration;  // src: GUESS (medium)
             *(float*)outRatios = (float)progress / (float)duration;
             ((Struct_140ee4480_outRatios_2*)outRatios)->unk04 =
                 (float)(self->link + self->postLink) /
@@ -612,7 +612,7 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
         unsigned tlsSlot = g_tls_index;  // src: GUESS (medium)
         char* tlsArray = (char*)__readgsqword(0x58);  // src: GUESS (medium)
         Struct_140ee5430_threadData* threadData = (Struct_140ee5430_threadData*)*(char**)(tlsArray + 8ull * tlsSlot);  // src: GUESS (medium)
-        Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->unk9B8;  // src: GUESS (medium)
+        Struct_140ee5430_scrap_2* scrap = (Struct_140ee5430_scrap_2*)threadData->scrap;  // src: GUESS (medium)
         ScrapFunctor functor;  // src: GUESS (medium)
         functor.vt = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
         functor.p = (char*)scrap;
@@ -620,7 +620,7 @@ __int64 NiStream::SetNumberOfLinkIDs(unsigned value /* src: GUESS (medium) */) {
         unsigned index = ((unsigned int (*)(void* size, void* alloc, unsigned int cap, unsigned int arg))BSTArrayBase_AddUninitialized)(&((Struct_140ee5430_scrap_3*)scrap)->unk18, &functor, scrap->unk10, 4);  // src: GUESS (medium)
         __int64 result = index;  // src: GUESS (medium)
         if (index != 0xFFFFFFFFu) {
-            Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->unk08;  // src: GUESS (medium)
+            Opaque_140ee5430_items* items = (Opaque_140ee5430_items*)scrap->items;  // src: GUESS (medium)
             result = (__int64)items;
             ((unsigned*)items)[index] = value;
         }
@@ -1041,12 +1041,12 @@ long long NiStream::SetSelectiveUpdateFlagsTTTFRecursive(void* node /* src: GUES
     Struct_140ee70c0_parent* parent = (Struct_140ee70c0_parent*)retval;  // src: GUESS (medium)
     if (parent) {
         unsigned childIndex = 0;  // src: GUESS (medium)
-        if ((unsigned short)childIndex < parent->unk122) {
+        if ((unsigned short)childIndex < parent->retval) {
             do {
                 Opaque_140ee70c0_child* child = (Opaque_140ee70c0_child*)((void**)parent->unk118)[childIndex];  // src: GUESS (medium)
                 if (child)
                     NiStream_SetSelectiveUpdateFlagsTTTFRecursive(context, child);
-                retval = parent->unk122;
+                retval = parent->retval;
                 childIndex = childIndex + 1;
             } while (childIndex < (unsigned)retval);
         }
@@ -1092,14 +1092,14 @@ void NiStream::SaveFixedStringTable() {
     SKD_FN(140ee7ab0);
     Struct_140ee7ab0_self* self /* src: GUESS (medium) */ = (Struct_140ee7ab0_self*)this;
     Struct_140ee7ab0_stream* stream = (Struct_140ee7ab0_stream*)self->oStr;  // src: GUESS (medium) stream object at +0x2A0
-    unsigned count = self->unk28C;  // src: GUESS (medium) element count at +0x28C
+    unsigned count = self->count;  // src: GUESS (medium) element count at +0x28C
     unsigned elemSize = 4;  // src: GUESS (medium) size of the count field
     stream->unk08 += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->unk18))(
         (char*)stream, &count, 4, &elemSize, 1);
 
     uint16_t writeIndex = 0;  // src: GUESS (medium) index of the write loop
     u64 maxLen = 0;  // src: GUESS (medium) longest string length seen
-    for (uint16_t scanIndex = 0; (unsigned)scanIndex < self->unk28C; ++scanIndex) {  // src: GUESS (medium) loop index
+    for (uint16_t scanIndex = 0; (unsigned)scanIndex < self->count; ++scanIndex) {  // src: GUESS (medium) loop index
         char* const* strings = (char* const*)self->unk280;  // src: GUESS (medium) string array at +0x280
         uint64_t strLen = (unsigned)((long long (*)(void* self))BSFixedString_length)((void*)&strings[scanIndex]);  // src: GUESS (medium) length of current string
         if (strLen <= maxLen)
@@ -1113,7 +1113,7 @@ void NiStream::SaveFixedStringTable() {
     stream->unk08 += (((int (*)(char*, unsigned int*, unsigned int, unsigned int*, int))stream->unk18))(
         (char*)stream, &maxLen32, 4, &elemSize, 1);
 
-    if (self->unk28C > (unsigned)writeIndex) {
+    if (self->count > (unsigned)writeIndex) {
         do {
             char* const* item = &(((char* const*)self->unk280))[writeIndex];  // src: GUESS (medium) current string slot
             elemSize = ((long long (*)(void* self))BSFixedString_length)((void*)item);
@@ -1128,7 +1128,7 @@ void NiStream::SaveFixedStringTable() {
             stream->unk08 += (((int (*)(char*, char*, unsigned int, unsigned int*, int))stream->unk18))(
                 (char*)stream, strBytes, elemSize, &count, 1);
             ++writeIndex;
-        } while ((unsigned)writeIndex < self->unk28C);
+        } while ((unsigned)writeIndex < self->count);
     }
 }
 
@@ -1190,17 +1190,17 @@ int NiStream::SaveObjectGroups() {
     SKD_FN(140ee8040);
     Struct_140ee8040_base* self = (Struct_140ee8040_base*)this;
     Struct_140ee8040_base* base = self;  // src: GUESS (medium) alias of self for byte-offset access
-    Struct_140ee8040_handler* handler = (Struct_140ee8040_handler*)base->unk2A0;  // src: GUESS (low) sub-object whose +8 accumulates the sums
+    Struct_140ee8040_handler* handler = (Struct_140ee8040_handler*)base->handler;  // src: GUESS (low) sub-object whose +8 accumulates the sums
     int lastIndex = base->unkF8 - 1;  // src: GUESS (medium) index of final table entry
     int elemSize = 4;  // src: GUESS (medium) element size passed to the vfunc
     int index = lastIndex;  // src: GUESS (medium) index value passed to the vfunc
     int delta = (((int (*)(void*, int*, int, int*, int))handler->unk18))(handler, &index, 4, &elemSize, 1);  // src: GUESS (low) vfunc+0x18 result
     handler->unk08 += delta;
     for (unsigned idx = 1; idx < (unsigned int)base->unkF8; ++idx) {
-        char* table = (char*)&base->unkD8;  // src: GUESS (medium) entry table, inline or heap-allocated
+        char* table = (char*)&base->table;  // src: GUESS (medium) entry table, inline or heap-allocated
         if (base->unkD0 >= 0)  // heap-allocated when the flag at +0xD0 is non-negative
-            table = (char*)base->unkD8;
-        Struct_140ee8040_handler* target = (Struct_140ee8040_handler*)base->unk2A0;  // src: GUESS (low) sub-object whose +8 accumulates the sums
+            table = (char*)base->table;
+        Struct_140ee8040_handler* target = (Struct_140ee8040_handler*)base->handler;  // src: GUESS (low) sub-object whose +8 accumulates the sums
         elemSize = 4;
         index = **(int**)(table + 8 * idx);
         delta = (((int (*)(void*, int*, int, int*, int))target->unk18))(target, &index, 4, &elemSize, 1);

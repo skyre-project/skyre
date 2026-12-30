@@ -76,7 +76,7 @@ namespace {
 // Struct_1405c9810_hit: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c9810_hit {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* formPtr;  // 50  src: GUESS (low)
     unsigned char _pad_58[0x38];
     void* unk90;  // 90
 };
@@ -276,7 +276,7 @@ void LightEffect::AttachBestLightEffect(MagicTarget* effect /* src: GUESS (mediu
     Struct_1405c9810_hit* hit = (Struct_1405c9810_hit*)visitor.result;  // src: GUESS (low)
     if (hit) {
         Actor* target = 0;  // src: GUESS (low)
-        Opaque_1405c9810_formPtr* formPtr = (Opaque_1405c9810_formPtr*)hit->unk50;  // src: GUESS (low)
+        Opaque_1405c9810_formPtr* formPtr = (Opaque_1405c9810_formPtr*)hit->formPtr;  // src: GUESS (low)
         if (formPtr)
             target = MagicTarget_GetTargetAsActor((MagicTarget*)formPtr);
         if (!hit->unk90) {

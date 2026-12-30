@@ -48,9 +48,9 @@ static_assert(sizeof(Struct_141174150_mgr) == 0x22C, "Struct_141174150_mgr layou
 namespace {
 // Struct_141174150_cacheData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141174150_cacheData {
-    int unk00;  // 00
+    int dataSize;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* name;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_141174150_cacheData) == 0x18, "Struct_141174150_cacheData layout");
@@ -63,12 +63,12 @@ struct Struct_141174150_memFile {
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
-    void* unk18;                        // 18
-    int unk20;                          // 20
+    void* dataPtr;                        // 18  src: GUESS (low)
+    int dataSize;                          // 20  src: GUESS (low)
     int unk24;                          // 24
-    char unk28;                         // 28
+    char valid;                         // 28  src: GUESS (low)
     unsigned char _pad_29[0x7];
-    void* unk30;  // 30
+    void* cacheBuffer;  // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141174150_memFile) == 0x38, "Struct_141174150_memFile layout");
 }
@@ -202,22 +202,22 @@ char* BSScaleformFileOpener::OpenFileEx(const char* path /* src: GUESS (high) */
         if (memFile) {
             Struct_1411760b0* cacheBuf = cacheEntry;  // src: GUESS (medium)
             Struct_141174150_cacheData* cacheData = (Struct_141174150_cacheData*)cacheBuf->unk28;  // src: GUESS (medium)
-            int dataSize = cacheData->unk00;  // src: GUESS (medium)
+            int dataSize = cacheData->dataSize;  // src: GUESS (medium)
             char* dataPtr = (char*)&cacheData->unk10;  // src: GUESS (medium)
-            if (!cacheData->unk00)
+            if (!cacheData->dataSize)
                 dataPtr = 0;
-            char* srcName = (char*)cacheData->unk08;  // src: GUESS (low)
+            char* srcName = (char*)cacheData->name;  // src: GUESS (low)
             memFile->unk00 = vtbl_1418ef390;
             memFile->unk08 = 1;
             memFile->unk00 = vtbl_141a9aed0;
             GString_ctor_fc860(&memFile->unk10, srcName);
-            memFile->unk18 = dataPtr;
-            memFile->unk20 = dataSize;
+            memFile->dataPtr = dataPtr;
+            memFile->dataSize = dataSize;
             memFile->unk24 = 0;
             bool valid = srcName && dataPtr && dataSize > 0;  // src: GUESS (low)
-            memFile->unk28 = valid;
+            memFile->valid = valid;
             memFile->unk00 = vtbl_141a9b4b0;
-            memFile->unk30 = cacheBuf;
+            memFile->cacheBuffer = cacheBuf;
             cacheEntry = 0;
             result = (char*)memFile;
         }

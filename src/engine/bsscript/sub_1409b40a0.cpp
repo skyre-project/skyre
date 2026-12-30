@@ -42,8 +42,8 @@ namespace {
 struct Struct_1409b40a0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* refCounter;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409b40a0_node) == 0x18, "Struct_1409b40a0_node layout");
 }
@@ -88,12 +88,12 @@ extern "C" bool sub_1409b40a0(Struct_1409b40a0* self /* src: GUESS (high) */, un
     if (buckets) {
         unsigned long long bucketIndex = keyHash & (unsigned)(self->unk7C - 1);  // src: GUESS (medium) bucket index
         Struct_1409b40a0_node* node = &((Struct_1409b40a0_node*)buckets)[bucketIndex];  // src: GUESS (medium) current chain node
-        bool atEnd = node->unk10 == nullptr;  // src: GUESS (medium) chain walk terminator
+        bool atEnd = node->next == nullptr;  // src: GUESS (medium) chain walk terminator
         for (; !atEnd; atEnd = (char*)node == (char*)self->unk88) {
             if (node->unk00 == key) {
-                volatile long* refCounter = (volatile long*)node->unk08;  // src: GUESS (medium) refcount of entry
+                volatile long* refCounter = (volatile long*)node->refCounter;  // src: GUESS (medium) refcount of entry
                 if (refCounter) {
-                    entry = (Struct_1409b40a0_entry*)node->unk08;
+                    entry = (Struct_1409b40a0_entry*)node->refCounter;
                     _InterlockedIncrement(refCounter);
                     ReleaseRefCountedObject_b90e0(0);
                     Struct_1409b40a0_data* data = (Struct_1409b40a0_data*)entry->unk08;  // src: GUESS (medium) entry payload
@@ -105,7 +105,7 @@ extern "C" bool sub_1409b40a0(Struct_1409b40a0* self /* src: GUESS (high) */, un
                 }
                 break;
             }
-            node = (Struct_1409b40a0_node*)node->unk10;
+            node = (Struct_1409b40a0_node*)node->next;
         }
     }
     found = 0;

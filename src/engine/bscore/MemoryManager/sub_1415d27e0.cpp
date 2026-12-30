@@ -8,7 +8,7 @@ namespace {
 // Struct_1415d27e0_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415d27e0_manager {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* sideBar;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d27e0_manager) == 0x40, "Struct_1415d27e0_manager layout");
 }
@@ -103,7 +103,7 @@ extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, ui
         // empty entry list selects the 1415fc3e0 path, otherwise 1415fc930
         if (numElements == 0) {
             if (manager) {
-                SideBar* sideBar = (SideBar*)(manager->unk38);  // src: GUESS (low)
+                SideBar* sideBar = (SideBar*)(manager->sideBar);  // src: GUESS (low)
                 if (sideBar) {
                     const char* name = (found->cap < 0x10) ? found->buf : found->ptr;  // src: GUESS (medium)
                     return UIPageManager_OnContentListUpdated((void*)SideBar_RemoveItemByName(sideBar, name));
@@ -111,7 +111,7 @@ extern "C" long long sub_1415d27e0(int commandType /* src: GUESS (medium) */, ui
             }
         } else {
             if (manager) {
-                SideBar* sideBar = (SideBar*)(manager->unk38);  // src: GUESS (low)
+                SideBar* sideBar = (SideBar*)(manager->sideBar);  // src: GUESS (low)
                 if (sideBar) {
                     const char* name = (found->cap < 0x10) ? found->buf : found->ptr;  // src: GUESS (medium)
                     return UIPageManager_OnContentListUpdated((void*)SideBar_FindOrCreateNodeByName(sideBar, name));

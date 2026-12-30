@@ -10,7 +10,7 @@ namespace {
 struct Struct_140cdef90_b {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140cdef90_b) == 0x18, "Struct_140cdef90_b layout");
@@ -65,7 +65,7 @@ extern "C" void sub_140cdef90(BSTEventSource* owner /* src: GUESS (low) */, s64 
         unsigned idx = 0xFFFFFFFFu;  // src: GUESS (medium) found index, 0xFFFFFFFF if absent
         if (self->notifying) {
             Struct_140cdef90_b* b = (Struct_140cdef90_b*)&self->pendingRegisters;  // src: GUESS (medium) array selected by flag at +0x50
-            unsigned cnt = b->unk10;  // src: GUESS (medium) element count
+            unsigned cnt = b->count;  // src: GUESS (medium) element count
             if (cnt)
                 idx = findIdx((long long*)b->unk00, cnt, item);
             if (idx == 0xFFFFFFFFu)

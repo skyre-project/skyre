@@ -12,7 +12,7 @@ struct TESObjectCELL;
 namespace {
 // Struct_1401ac620_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401ac620_entry {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ac620_entry) == 0x8, "Struct_1401ac620_entry layout");
 }
@@ -31,9 +31,9 @@ namespace {
 // Struct_1401ac620_owner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ac620_owner {
     unsigned char _pad_0[0x78];
-    void* unk78;  // 78
+    void* table;  // 78  src: GUESS (low)
     unsigned char _pad_80[0xC8];
-    void* unk148;  // 148
+    void* owningWorld;  // 148  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401ac620_owner) == 0x150, "Struct_1401ac620_owner layout");
 }
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
     if (interior)
         return TESObjectCELL_ForEachReference_abe70(&ctxPtr, interior);
 
-    Struct_1401ac620_table* table = (Struct_1401ac620_table*)owner->unk78;  // src: GUESS (medium)
+    Struct_1401ac620_table* table = (Struct_1401ac620_table*)owner->table;  // src: GUESS (medium)
     TESObjectCELL* ownerCell = 0;  // src: GUESS (low)
     unsigned int row = 0;  // src: GUESS (low)
     unsigned int count = table->unk10;  // src: GUESS (medium)
@@ -86,7 +86,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
                 if (status != 1)
                     break;
                 Struct_1401ac620_entry* entry = (Struct_1401ac620_entry*)GridCellArray_Get((GridCellArray*)table, (char*)(unsigned long long)row, (char*)(unsigned long long)col);  // src: GUESS (medium)
-                TESObjectCELL* cell = (TESObjectCELL*)(entry->unk00);  // src: GUESS (medium)
+                TESObjectCELL* cell = (TESObjectCELL*)(entry->cell);  // src: GUESS (medium)
                 if (cell) {
                     if (cell->cellState == 7) {
                         status = 1;
@@ -105,7 +105,7 @@ extern "C" unsigned int sub_1401ac620(Struct_1401ac620_owner* owner /* src: GUES
     if (status != 1)
         return status;  // src: GUESS (low)
     // Fall back to the owner cell stored at +0x148.
-    TESWorldSpace* owningWorld = (TESWorldSpace*)owner->unk148;  // src: GUESS (medium)
+    TESWorldSpace* owningWorld = (TESWorldSpace*)owner->owningWorld;  // src: GUESS (medium)
     if (owningWorld) {
         TESObjectCELL* skyCell = owningWorld->GetSkyCell();  // src: GUESS (medium)
         ownerCell = skyCell;

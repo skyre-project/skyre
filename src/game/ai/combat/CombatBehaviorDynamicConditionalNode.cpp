@@ -27,7 +27,7 @@ namespace {
 // Struct_140870c60_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870c60_manager {
     unsigned char _pad_0[0x138];
-    void* unk138;  // 138
+    void* subsystem;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870c60_manager) == 0x140, "Struct_140870c60_manager layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140870ce0_tls: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140870ce0_tls {
     unsigned char _pad_0[0x6A0];
-    char* unk6A0;  // 6A0
+    char* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870ce0_tls) == 0x6A8, "Struct_140870ce0_tls layout");
 }
@@ -87,7 +87,7 @@ namespace {
 // Struct_140870e80_threadBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140870e80_threadBlock {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* subsystem;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140870e80_threadBlock) == 0x6A8, "Struct_140870e80_threadBlock layout");
 }
@@ -152,7 +152,7 @@ void* CombatBehaviorDynamicConditionalNode::Enter() {
     char* tlsBlock = *(char**)(__readgsqword(0x58) + (uintptr_t)tlsIndex * 8);  // src: GUESS (medium)
     char* slot = tlsBlock + 0x6a0;  // src: GUESS (low)
     Struct_140870c60_manager* manager = (Struct_140870c60_manager*)*(char**)slot;  // src: GUESS (low)
-    char* subsystem = (char*)manager->unk138;  // src: GUESS (low)
+    char* subsystem = (char*)manager->subsystem;  // src: GUESS (low)
     // vcall slot 0x50 on subsystem decides whether a child thread already exists
     int ready = ((int (*)(char*))(*(const CombatBehaviorTreeValueNodeT_vtbl**)subsystem)->GetValue)(subsystem);  // src: GUESS (low)
     if (ready) {
@@ -175,7 +175,7 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     if (target->unk138 == nullptr) {
         unsigned int state = target->unk148 - 1;  // src: GUESS (low) (state code, 0 or 1 is active)
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
-        char* ctx = tls->unk6A0;  // src: GUESS (medium) (thread context from TLS +0x6a0)
+        char* ctx = tls->context;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         if (state <= 1) {
             CombatBehaviorThread_SetStatus(ctx, (char*)1);
         }
@@ -186,12 +186,12 @@ void CombatBehaviorDynamicConditionalNode::Update() {
     float now = AITimer_fTimer;  // src: GUESS (medium) (current game time)
     if (now - node->updateTimer.startTime > node->updateTimer.targetTime) {
         Struct_140870ce0_tls* tls = (Struct_140870ce0_tls*)((char**)__readgsqword(0x58))[_tls_index];  // src: GUESS (medium) (thread-local storage block)
-        Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->unk6A0;  // src: GUESS (medium) (thread context from TLS +0x6a0)
+        Struct_140870ce0_ctx* ctx = (Struct_140870ce0_ctx*)tls->context;  // src: GUESS (medium) (thread context from TLS +0x6a0)
         void* obj = ctx->unk138;  // src: GUESS (low) (sub-object of context)
         int res = ((int (*)(void*))(*(const CombatBehaviorTreeValueNodeT_vtbl**)obj)->GetValue)(obj);  // src: GUESS (low) (query result, 0 means failed)
         if (res == 0) {
             CombatBehaviorThread_Abort(node->childThread);
-            Struct_140870ce0_ctx2* ctx2 = (Struct_140870ce0_ctx2*)tls->unk6A0;  // src: GUESS (medium) (re-read of thread context)
+            Struct_140870ce0_ctx2* ctx2 = (Struct_140870ce0_ctx2*)tls->context;  // src: GUESS (medium) (re-read of thread context)
             ctx2->unk150 |= 1u;
         }
         float interval = node->updateTimer.targetTime;  // src: GUESS (low) (saved interval value)
@@ -224,7 +224,7 @@ long long CombatBehaviorDynamicConditionalNode::LoadGame(BGSLoadGameBuffer* ctx 
         AITimer_LoadGame(&self->updateTimer.startTime, ctx);
         char* tls = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS array base (retail: mov rax,gs:[0x58]; blk = [rax+idx*8])
         Struct_140870e80_threadBlock* threadBlock = (Struct_140870e80_threadBlock*)*(char**)(tls + (unsigned long long)g_tls_index * 8);  // src: GUESS (medium)
-        Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)threadBlock->unk6A0;  // src: GUESS (medium)
+        Struct_140870e80_subsystem* subsystem = (Struct_140870e80_subsystem*)threadBlock->subsystem;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         void* obj = MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x198, 0, 0);  // src: GUESS (medium)

@@ -269,7 +269,7 @@ namespace {
 // Struct_1414be790_frame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_frame {
     unsigned char _pad_0[0x8];
-    Struct_1414be790_frame* unk08;  // 08
+    Struct_1414be790_frame* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x18];
     unsigned char unk28[0x8];  // 28  src: SHAPE (embedded object: address only)
 };
@@ -290,7 +290,7 @@ namespace {
 struct Struct_1414be790_node {
     unsigned char _pad_0[0x30];
     unsigned char unk30[0x38];          // 30  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414be790_node) == 0x6C, "Struct_1414be790_node layout");
 }
@@ -299,7 +299,7 @@ namespace {
 // Struct_1414be790_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414be790_prevEntry {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414be790_prevEntry) == 0x18, "Struct_1414be790_prevEntry layout");
 }
@@ -924,7 +924,7 @@ struct Struct_1414bcb20_e {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1414bcb20_e) == 0x18, "Struct_1414bcb20_e layout");
 }
@@ -2528,10 +2528,10 @@ void BSScript__Internal__VirtualMachine::CreateStack(int stackType /* src: GUESS
         if (!table)
             break;
         Struct_1414bcb20_e* e = &((Struct_1414bcb20_e*)table)[(unsigned long long)(hash & (unsigned)(this->allRunningStacks.capacity - 1))];
-        if (!e->unk10)
+        if (!e->next)
             break;
         while (e->unk00 != this->nextStackID) {
-            e = (Struct_1414bcb20_e*)e->unk10;
+            e = (Struct_1414bcb20_e*)e->next;
             if ((char*)e == (char*)this->allRunningStacks.sentinel)
                 return;
         }
@@ -3323,7 +3323,7 @@ AFTER_LOOPS:
                     varObj->IncRef();
                     Struct_1414be790_node* node = (Struct_1414be790_node*)btree.root;
                     while (node) {
-                        unsigned int cnt = node->unk68;
+                        unsigned int cnt = node->count;
                         unsigned int lo = 0;
                         unsigned int hi = cnt;
                         unsigned int pos = cnt;
@@ -3374,7 +3374,7 @@ AFTER_LOOPS:
                     Opaque_1414be790_fObj* fObj = (Opaque_1414be790_fObj*)*(char**)BSScript_Variable_AsObjectReference((unsigned*)&frame->unk28);
                     if (fObj)
                         BSScript_Object_UnlockForRunning((long long)fObj, req.stack);
-                    frame = frame->unk08;
+                    frame = frame->next;
                     BSScript_Stack_PopFrame((Struct_14149c7d0*)req.stack);
                 }
                 unsigned int stackId = *((unsigned int*)req.stack + 0x20);
@@ -3395,7 +3395,7 @@ AFTER_LOOPS:
                         Struct_1414be790_nextEntry* nextEntry = (Struct_1414be790_nextEntry*)sentry->unk10;
                         if ((char*)nextEntry == sentinel) {
                             if (prevEntry)
-                                prevEntry->unk10 = sentinel;
+                                prevEntry->sentinel = sentinel;
                             sentry->unk10 = nullptr;
                             volatile long* st = (volatile long*)sentry->unk08;
                             if (st && _InterlockedExchangeAdd(st, -1) == 1) {

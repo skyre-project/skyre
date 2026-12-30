@@ -14,9 +14,9 @@ static_assert(sizeof(Struct_140643b50_lockBase) == 0x8, "Struct_140643b50_lockBa
 namespace {
 // Struct_140643b50_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140643b50_self {
-    void* unk00;  // 00
+    void* buffer;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x8];           // 18
     unsigned int unk20;                 // 20
@@ -35,14 +35,14 @@ extern "C" unsigned sub_140643b50(Struct_140643b50_self* self /* src: GUESS (hig
     Struct_140643b50_lockBase* lockBase = (Struct_140643b50_lockBase*)&self->unk18;  // src: GUESS (medium)
     BSRecursiveLock_Lock(lockBase, 0);
     if (self->unk28 && self->unk29) {
-        char* buffer = (char*)self->unk00;  // src: GUESS (low)
+        char* buffer = (char*)self->buffer;  // src: GUESS (low)
         unsigned long long offset = (unsigned long long)self->unk20 << 5;  // src: GUESS (low)
         __m128 zero = _mm_setzero_ps();  // src: GUESS (medium)
         _mm_storeu_ps((float*)(buffer + offset), zero);
         _mm_storeu_ps((float*)(buffer + offset + 0x10), zero);
-        unsigned count = self->unk10;  // src: GUESS (medium)
+        unsigned count = self->count;  // src: GUESS (medium)
         if (count) {
-            char* begin = (char*)self->unk00;  // src: GUESS (medium)
+            char* begin = (char*)self->buffer;  // src: GUESS (medium)
             char* end = begin + ((unsigned long long)count << 5);  // src: GUESS (medium)
             if (begin != end) {
                 do {

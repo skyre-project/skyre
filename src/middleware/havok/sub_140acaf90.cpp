@@ -74,7 +74,7 @@ struct Struct_140acaf90_v11 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    int unk10;                          // 10
+    int index;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     Struct_140acaf90_v12* unk18;        // 18
     char unk20;                         // 20
@@ -110,7 +110,7 @@ struct Struct_140acaf90_v9 {
     unsigned char _pad_4[0x4];
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long sender;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140acaf90_v9) == 0x20, "Struct_140acaf90_v9 layout");
 }
@@ -149,7 +149,7 @@ extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */
             queuedEvent->unk00 = unk00;
             queuedEvent->unk08 = unk08;
             queuedEvent->unk10 = unk10;
-            queuedEvent->unk18 = (long long)sender;
+            queuedEvent->sender = (long long)sender;
         }
         ++unk20->unk08;
         LeaveCriticalSection((LPCRITICAL_SECTION)&unk20->unk10);
@@ -182,13 +182,13 @@ extern "C" void sub_140acaf90(Struct_140acaf90_a1* object /* src: GUESS (low) */
             int want = unk08 ? 2 * unk08 : 8;
             hkbEventQueue_Reserve((RingBuf*)unk80, want);
         }
-        if (unk80->unk10 == unk80->unk08)
-            unk80->unk10 = 0;
-        long long idx = unk80->unk10;
+        if (unk80->index == unk80->unk08)
+            unk80->index = 0;
+        long long idx = unk80->index;
         char* base = (char*)unk80->unk00;
         *(Ent16*)&((Struct_140acaf90_base_el*)base)[idx].unk00[0] = e;
         ((Struct_140acaf90_base_el*)base)[idx].unk10 = tail;
-        ++unk80->unk10;
+        ++unk80->index;
         ++unk80->unk14;
     }
 }

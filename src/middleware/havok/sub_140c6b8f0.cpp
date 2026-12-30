@@ -13,7 +13,7 @@ struct Struct_140c6b8f0_a1 {
     void* unk00;                        // 00
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     void* unk18;                        // 18
-    int unk20;                          // 20
+    int index;                          // 20  src: GUESS (low)
     int unk24;                          // 24
 };
 static_assert(sizeof(Struct_140c6b8f0_a1) == 0x28, "Struct_140c6b8f0_a1 layout");
@@ -61,7 +61,7 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
         return objectOut;
     }
     {
-        unsigned int unk20 = writer->unk20;
+        unsigned int unk20 = writer->index;
         handleKey = handleStorage;
         hkMapBase_hkDataObject_Handle_int_Writer_HandleOps_insert((char*)&writer->unk08, hkContainerHeapAllocator_s_alloc, (char*)&handleKey, unk20);
     }
@@ -74,12 +74,12 @@ extern "C" char* sub_140c6b8f0(Struct_140c6b8f0_a1* writer /* src: GUESS (medium
             storedObject = hkDataObject_ctor_5a910(objectMemory, (char*)&uniqueObject);
         else
             storedObject = nullptr;
-        if (writer->unk20 == (writer->unk24 & 0x3fffffff))
+        if (writer->index == (writer->unk24 & 0x3fffffff))
             hkArrayUtil_reserveMore((void***)hkContainerTempAllocator_s_alloc, (ArrData*)&writer->unk18, 8);
         {
-            long long idx = writer->unk20;
+            long long idx = writer->index;
             char** slot = (char**)writer->unk18 + idx;
-            writer->unk20 = idx + 1;
+            writer->index = idx + 1;
             *slot = storedObject;
         }
     }

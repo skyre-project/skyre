@@ -35,7 +35,7 @@ static_assert(sizeof(Struct_140581fb0_insertedElem) == 0x18, "Struct_140581fb0_i
 namespace {
 // Struct_140581fb0_vec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140581fb0_vec {
-    unsigned long long unk00;           // 00
+    unsigned long long buffer;           // 00  src: GUESS (medium)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -52,12 +52,12 @@ extern "C" void _invalid_parameter_noinfo_noreturn();
 extern "C" char DAT_141b58020[];
 
 extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GUESS (high) */, char** pos /* src: GUESS (high) */, Struct_140581fb0_src* src /* src: GUESS (high) */) {
-    long long insertByteOff = (long long)pos - (long long)vec->unk00;  // src: GUESS (medium) byte offset of insert point
-    unsigned long long oldCount = (long long)(vec->unk08 - vec->unk00) >> 4;  // src: GUESS (medium) element count
+    long long insertByteOff = (long long)pos - (long long)vec->buffer;  // src: GUESS (medium) byte offset of insert point
+    unsigned long long oldCount = (long long)(vec->unk08 - vec->buffer) >> 4;  // src: GUESS (medium) element count
     if (oldCount == 0xFFFFFFFFFFFFFFFull)
         crt_Xlength_error_827b0(vec);
     unsigned long long newCount = oldCount + 1;  // src: GUESS (medium) count after insert
-    unsigned long long oldCap = (long long)(vec->unk10 - vec->unk00) >> 4;  // src: GUESS (medium) capacity in elements
+    unsigned long long oldCap = (long long)(vec->unk10 - vec->buffer) >> 4;  // src: GUESS (medium) capacity in elements
     u64 halfCap = oldCap >> 1;  // src: GUESS (medium) 1.5x growth step
     unsigned long long newCap;  // src: GUESS (medium) new capacity in elements
     if (oldCap <= 0xFFFFFFFFFFFFFFFull - halfCap) {
@@ -82,7 +82,7 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
     BSString_Set_0d710(insertedElem, srcStr, 0);
     char** endPtr = (char**)vec->unk08;  // src: GUESS (medium) old end of elements
     if (pos == endPtr) {
-        char** srcIt = (char**)vec->unk00;  // src: GUESS (medium) walks old elements
+        char** srcIt = (char**)vec->buffer;  // src: GUESS (medium) walks old elements
         Struct_140581fb0_dstElem* dstElem = (Struct_140581fb0_dstElem*)newBuffer;  // src: GUESS (medium) write cursor in new buffer
         for (; srcIt != endPtr; srcIt += 2) {
             *(unsigned long long*)dstElem = 0;
@@ -94,10 +94,10 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
             ++dstElem;
         }
     } else {
-        sub_140582720(vec, (void*)vec->unk00, pos, (void*)newBuffer);
+        sub_140582720(vec, (void*)vec->buffer, pos, (void*)newBuffer);
         sub_140582720(vec, pos, (void*)vec->unk08, &insertedElem->unk10);
     }
-    unsigned long long* oldBuf = (unsigned long long*)vec->unk00;  // src: GUESS (medium) previous element storage
+    unsigned long long* oldBuf = (unsigned long long*)vec->buffer;  // src: GUESS (medium) previous element storage
     if (oldBuf) {
         unsigned long long* oldBufEnd = (unsigned long long*)vec->unk08;  // src: GUESS (medium) previous end of elements
         if (oldBuf != oldBufEnd) {
@@ -105,7 +105,7 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
                 FreeBlockAndNull(oldBuf);
                 oldBuf += 2;
             } while (oldBuf != oldBufEnd);
-            oldBuf = (unsigned long long*)vec->unk00;
+            oldBuf = (unsigned long long*)vec->buffer;
         }
         if (((vec->unk10 - (unsigned long long)oldBuf) & 0xFFFFFFFFFFFFFFF0ull) >= 0x1000) {
             if ((unsigned long long)oldBuf - oldBuf[-1] - 8 > 0x1F)
@@ -114,8 +114,8 @@ extern "C" unsigned long long sub_140581fb0(Struct_140581fb0_vec* vec /* src: GU
         }
         operator_delete_sized(oldBuf);
     }
-    vec->unk00 = newBuffer;
+    vec->buffer = newBuffer;
     vec->unk08 = newBuffer + 0x10 * newCount;
     vec->unk10 = newBuffer + newCapBytes;
-    return insertBytes + vec->unk00;
+    return insertBytes + vec->buffer;
 }

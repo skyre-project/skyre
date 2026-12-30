@@ -28,7 +28,7 @@ struct Struct_140d4a890_q {
     unsigned char _pad_0[0x120];
     void* unk120;                       // 120
     void* unk128;                       // 128
-    void* unk130;                       // 130
+    void* viewBuffer;                       // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4a890_q) == 0x138, "Struct_140d4a890_q layout");
 }
@@ -127,7 +127,7 @@ extern "C" void sub_140d4a890(Struct_140d4a890_self* self, bool flag) {
             NiMatrix4_SetIdentity(viewBuf);
             GFxCharacter_GetWorldMatrix3D(in2, viewBuf);
             Struct_140d4a890_q* q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
-            q->unk130 = viewBuf;
+            q->viewBuffer = viewBuf;
             q = (Struct_140d4a890_q*)(*(GetFn*)(obj->__vftable)->unkA8)(obj);
             GScreenToWorld_GetWorldPoint(((Struct_140d4a890_q_2*)q)->unk110, ptOut);
         }

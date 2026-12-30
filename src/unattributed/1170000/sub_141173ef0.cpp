@@ -10,7 +10,7 @@ namespace {
 struct Struct_141173ef0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    char* unk08;                        // 08
+    char* payloadObj;                        // 08  src: GUESS (low)
     long long unk10;                    // 10
     long long unk18;                    // 18
     long long unk20;                    // 20
@@ -22,7 +22,7 @@ namespace {
 // Struct_141173ef0_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141173ef0_prevEntry {
     unsigned char _pad_0[0x20];
-    long long unk20;  // 20
+    long long endSentinel;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141173ef0_prevEntry) == 0x28, "Struct_141173ef0_prevEntry layout");
 }
@@ -69,16 +69,16 @@ extern "C" unsigned char sub_141173ef0(clib::BSTScatterTableBody* self /* src: G
         if (*linkSlot == endSentinel) {
             // Matched node is the chain tail: relink predecessor to the sentinel.
             if (prevEntry)
-                prevEntry->unk20 = endSentinel;
+                prevEntry->endSentinel = endSentinel;
             *linkSlot = 0;
-            char* payloadObj = entry->unk08;  // src: GUESS (medium)
+            char* payloadObj = entry->payloadObj;  // src: GUESS (medium)
             if (payloadObj) {
                 if (_InterlockedExchangeAdd((volatile long*)(payloadObj + 8), -1) == 1)
                     ((PolymorphicObject*)payloadObj)->DeletingDtor(1);
             }
         } else {
             *linkSlot = 0;
-            char* payloadObj = entry->unk08;  // src: GUESS (medium)
+            char* payloadObj = entry->payloadObj;  // src: GUESS (medium)
             if (payloadObj && _InterlockedExchangeAdd((volatile long*)(payloadObj + 8), -1) == 1)
                 ((PolymorphicObject*)payloadObj)->DeletingDtor(1);
             // Pull the next node's contents into this slot to close the gap.
@@ -88,7 +88,7 @@ extern "C" unsigned char sub_141173ef0(clib::BSTScatterTableBody* self /* src: G
                 *(double*)&entry->unk20 = nextEntry->unk20;
             } else {
                 *(long long*)entry = 0;
-                entry->unk08 = 0;
+                entry->payloadObj = 0;
                 entry->unk10 = 0;
                 entry->unk18 = 0;
                 entry->unk20 = 0;

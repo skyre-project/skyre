@@ -122,7 +122,7 @@ namespace {
 // Struct_1407f1040_candPart: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f1040_candPart {
     unsigned char _pad_0[0x80];
-    unsigned char unk80;  // 80
+    unsigned char candWeight;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f1040_candPart) == 0x81, "Struct_1407f1040_candPart layout");
 }
@@ -153,9 +153,9 @@ namespace {
 // Struct_1407f1040_partData: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407f1040_partData {
     unsigned char _pad_0[0x78];
-    float unk78;  // 78
+    float partMult;  // 78  src: GUESS (low)
     unsigned char _pad_7C[0x1];
-    unsigned char unk7D;  // 7D
+    unsigned char damageLimb;  // 7D  src: GUESS (medium)
     unsigned char _pad_7E[0x2];
 };
 static_assert(sizeof(Struct_1407f1040_partData) == 0x80, "Struct_1407f1040_partData layout");
@@ -167,7 +167,7 @@ struct Struct_1407f1040_shooterNode {
     unsigned char _pad_0[0xE4];
     float unkE4;                        // E4
     float unkE8;                        // E8
-    float unkEC;                        // EC
+    float shooterCenterZ;                        // EC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f1040_shooterNode) == 0xF0, "Struct_1407f1040_shooterNode layout");
 }
@@ -885,7 +885,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
             if (storedPart->unk10 != -1) {
                 if (!partContainer) goto L63;
                 partData = (Struct_1407f1040_partData*)BGSBodyPartData_GetBodyPart_8b740((char*)partContainer, storedPart->unk10);
-                this->damageLimb = partData ? partData->unk7D : 1u;
+                this->damageLimb = partData ? partData->damageLimb : 1u;
                 goto L55;
             }
             if (!sub_140441920(storedPart->unk00)) {
@@ -943,7 +943,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
         {
             float hitCenterX = hitNode->worldBound.center.x, hitCenterY = hitNode->worldBound.center.y, hitCenterZ = hitNode->worldBound.center.z;  // src: GUESS (medium)
             Struct_1407f1040_shooterNode* shooterNode = (Struct_1407f1040_shooterNode*)Node(shooterRef);  // src: GUESS (medium)
-            float shooterCenterX = shooterNode->unkE4, shooterCenterY = shooterNode->unkE8, shooterCenterZ = shooterNode->unkEC;  // src: GUESS (medium)
+            float shooterCenterX = shooterNode->unkE4, shooterCenterY = shooterNode->unkE8, shooterCenterZ = shooterNode->shooterCenterZ;  // src: GUESS (medium)
             bool hitFound = false;  // src: GUESS (medium)
             if (shooterRef == TESObjectREFR_pPlayerRefr) {
                 float rayOrigin[3] = {0.0f, 0.0f, 0.0f};  // src: GUESS (medium)
@@ -1014,7 +1014,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
                 if (partIndex != -1) {
                     Struct_1407f1040_candPart* candPart = (Struct_1407f1040_candPart*)partContainer->GetBodyPart(partIndex);  // src: GUESS (medium)
                     if (candPart) {
-                        unsigned candWeight = candPart->unk80;  // src: GUESS (medium)
+                        unsigned candWeight = candPart->candWeight;  // src: GUESS (medium)
                         totalWeight = candWeight;
                         candWeights[0] = candWeight;
                         candParts[0] = (char*)candPart;
@@ -1030,7 +1030,7 @@ void HitData::SetTargetedLimb(Projectile* sourceProj /* src: GUESS (medium) */) 
                     if (roll < candWeight) {
                         partData = (Struct_1407f1040_partData*)candParts[ci];
                         if (partData) {
-                            this->damageLimb = partData->unk7D;
+                            this->damageLimb = partData->damageLimb;
                             goto L51;
                         }
                         break;
@@ -1049,14 +1049,14 @@ L51:
     }
 L55:
     if (partData) {
-        this->damageLimb = partData->unk7D;
+        this->damageLimb = partData->damageLimb;
         float dmgScale = CombatFormulas_CalcTargetedLimbDamage(&static_cast<ActorValueOwner&>(*hitRef), (char*)partData, this->totalDamage);  // src: GUESS (medium)
         this->targetedLimbDamage = dmgScale;
         if ((char*)hitRef == TESObjectREFR_pPlayerRefr) {
             dmgScale = dmgScale * fCombatPlayerLimbDamageMult;
             this->targetedLimbDamage = dmgScale;
         }
-        float partMult = partData->unk78;  // src: GUESS (medium)
+        float partMult = partData->partMult;  // src: GUESS (medium)
         TESObjectWEAP* proj = this->weapon;  // src: GUESS (medium)
         if (!proj || (unsigned)((int)*(signed char*)&proj->weaponData.animationType + 1) <= 7) partMult = 1.0f;
         if (partMult > this->bonusHealthDamageMult) this->bonusHealthDamageMult = partMult;

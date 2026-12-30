@@ -117,7 +117,7 @@ namespace {
 // Struct_140494cd0_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140494cd0_tlsBlock {
     unsigned char _pad_0[0x2A08];
-    unsigned int unk2A08;  // 2A08
+    unsigned int tlsCount;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140494cd0_tlsBlock) == 0x2A10, "Struct_140494cd0_tlsBlock layout");
@@ -253,7 +253,7 @@ void BGSProcedureWander::InitSDM() {
         BSFixedString_Release((clib::BSFixedString*)fixedStr);
         tlsIndex = g_tls_index;
         tlsBlock = (Struct_140494cd0_tlsBlock*)((char**)__readgsqword(0x58))[tlsIndex];
-        tlsCount = tlsBlock->unk2A08;
+        tlsCount = tlsBlock->tlsCount;
         // Init_thread guard: run registration only once
         if (BGSProcedureWander_InitSDM_guard > (int)tlsCount) {
             crt_Init_thread_header(&BGSProcedureWander_InitSDM_guard);

@@ -9,7 +9,7 @@ struct Struct_1409c01e0_src {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* ref;                        // 10  src: GUESS (medium)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_1409c01e0_src) == 0x20, "Struct_1409c01e0_src layout");
@@ -32,12 +32,12 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
                 dst->unk08 = srcObj;
                 dstObj->ReleaseAndFree();
             }
-            volatile int* srcRef = (volatile int*)src->unk10;  // src: GUESS (low)
-            volatile int* dstRef = (volatile int*)dst->unk10;  // src: GUESS (low)
+            volatile int* srcRef = (volatile int*)src->ref;  // src: GUESS (low)
+            volatile int* dstRef = (volatile int*)dst->ref;  // src: GUESS (low)
             if (srcRef != dstRef) {
                 if (srcRef)
                     _InterlockedIncrement((volatile long*)srcRef);
-                *(volatile int**)&dst->unk10 = srcRef;
+                *(volatile int**)&dst->ref = srcRef;
                 BSScript_BoundScript_DecRef((int*)dstRef);
             }
             volatile int* srcRef2 = (volatile int*)src->unk18;  // src: GUESS (low)
@@ -56,7 +56,7 @@ extern "C" void* sub_1409c01e0(Struct_1409c01e0_src* dstArg /* src: GUESS (mediu
         if (dst->unk00 == 1) {
             // release the old destination references before overwriting
             BSScript_BoundScript_DecRef(dst->unk18);
-            BSScript_BoundScript_DecRef(dst->unk10);
+            BSScript_BoundScript_DecRef(dst->ref);
             BSScript_Object_ReleaseHeld(&dst->unk08);
         }
         dst->unk08 = src->unk08;

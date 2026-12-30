@@ -41,7 +41,7 @@ namespace {
 // Struct_1407f7360_handleNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1407f7360_handleNode {
     unsigned char _pad_0[0x190];
-    float unk190;  // 190
+    float scale;  // 190  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407f7360_handleNode) == 0x194, "Struct_1407f7360_handleNode layout");
 }
@@ -133,7 +133,7 @@ bool Projectile__WobbleControl::Update() {
         self->elapsedTime = *(float*)appTimer_2 + self->elapsedTime;
         Struct_1407f7360_transform* transform = (Struct_1407f7360_transform*)((TESObjectREFR*)handleNode)->Get3D2();  // src: GUESS (low)
         if (transform) {
-            float scale = handleNode->unk190;  // src: GUESS (low)
+            float scale = handleNode->scale;  // src: GUESS (low)
             float ratio;  // src: GUESS (low)
             if (scale > 0.0f)
                 ratio = self->elapsedTime / (*(float*)fArrowWobbleDuration * scale);

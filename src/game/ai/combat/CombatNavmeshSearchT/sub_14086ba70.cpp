@@ -30,7 +30,7 @@ struct Struct_14086ba70_rec {
     unsigned char _pad_C[0x4];
     Struct_14086ba70_rec_unk10* unk10;  // 10
     unsigned char _pad_18[0x10];
-    unsigned short unk28;  // 28
+    unsigned short index;  // 28  src: GUESS (medium)
     unsigned char _pad_2A[0x6];
 };
 static_assert(sizeof(Struct_14086ba70_rec) == 0x30, "Struct_14086ba70_rec layout");
@@ -82,7 +82,7 @@ extern "C" float sub_14086ba70(Struct_14086ba70_rec* rec /* src: GUESS (high) */
     if (BSPathingLocation_ResolveNavMeshInfo_b70b0(rec) && BSPathingLocation_HasNavMeshData(rec)) {
         Probe probe;  // src: GUESS (medium)
         probe.cell = rec->unk10->unk28;
-        probe.idx = rec->unk28;
+        probe.idx = rec->index;
         probe.id = 0xffffffffu;
         probe.x = rec->unk00;
         probe.y = rec->unk04;

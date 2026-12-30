@@ -241,9 +241,9 @@ namespace {
 struct Struct_140790020_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x40];
-    float unk48;  // 48
+    float goalRange;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x8];
-    float unk54;  // 54
+    float goalSlack;  // 54  src: GUESS (low)
     unsigned char _pad_58[0x2B];
     char unk83;  // 83
     unsigned char _pad_84[0x4];
@@ -600,8 +600,8 @@ unsigned long long ActorMover::SetGoalAndAngle(void* goalPos /* src: GUESS (low)
     BSPathingLocation_dtor_b6ab0(buf);
     obj = (Struct_140790020_obj*)req;
     obj->unk83 = ((unsigned char)obj->unk83 & 0xF7) | 4;
-    obj->unk48 = goalRange;
-    obj->unk54 = goalSlack;
+    obj->goalRange = goalRange;
+    obj->goalSlack = goalSlack;
     ret = ActorMover_SetGoal_8fca0(this, &req);  // src: GUESS (low)
     if (req && _InterlockedExchangeAdd((volatile long*)&req->_refCount, -1) == 1) {
         void** vt = *(void***)req;

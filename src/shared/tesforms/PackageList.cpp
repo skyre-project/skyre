@@ -37,7 +37,7 @@ namespace {
 // Struct_1404a2ff0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404a2ff0_list {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404a2ff0_list) == 0x10, "Struct_1404a2ff0_list layout");
 }
@@ -154,7 +154,7 @@ void PackageList::VisitPackages(PackageList__IPackageVisitor* visitor) {
     while (list != 0) {
         if (list->unk00 == 0) break;
         long long value = list->unk00;  // src: GUESS (medium) list node payload
-        list = (Struct_1404a2ff0_list*)list->unk08;
+        list = (Struct_1404a2ff0_list*)list->next;
         int visitResult = ((int (*)(void*, long long))(*(const PackageList__IPackageVisitor_vtbl**)visitor)->VisitPackage)(visitor, value);  // src: GUESS (medium) visitor callback result
         if (visitResult != 1) break;
     }

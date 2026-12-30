@@ -17,8 +17,8 @@ struct NiObject;
 namespace {
 // Struct_1404b7ee0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404b7ee0_node {
-    unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned long long fileCRC;           // 00  src: GUESS (medium)
+    unsigned int dirCRC;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x1C];
     void* unk28;  // 28
 };
@@ -167,8 +167,8 @@ bool BSTerrainEffect::InitializeModel(char* request /* src: GUESS (medium) */) {
     }
 
     Struct_1404b7ee0_node* node = (Struct_1404b7ee0_node*)nodeGuard.p;  // src: GUESS (medium)
-    *(unsigned int*)&this->modelID.dirCRC = node->unk08;
-    *(unsigned long long*)&this->modelID.fileCRC = node->unk00;
+    *(unsigned int*)&this->modelID.dirCRC = node->dirCRC;
+    *(unsigned long long*)&this->modelID.fileCRC = node->fileCRC;
     RefObj* child = (RefObj*)node->unk28;  // src: GUESS (medium)
     if (child) {
         localRef = child;

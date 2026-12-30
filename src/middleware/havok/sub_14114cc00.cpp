@@ -17,7 +17,7 @@ namespace {
 // Struct_14114cc00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14114cc00_self {
     unsigned char _pad_0[0x30];
-    void* unk30;  // 30
+    void* curr;  // 30  src: GUESS (low)
     unsigned char _pad_38[0xD1];
     unsigned char unk109;  // 109
     unsigned char _pad_10A[0x6];
@@ -60,7 +60,7 @@ struct alignas(16) QueryCtx {
 
 struct Opaque_14114cc00_tester;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" void sub_14114cc00(Struct_14114cc00_self* self, int group, const __m128* transform, Opaque_14114cc00_tester* tester, bool invert) {
-    Node* curr = (Node*)self->unk30;
+    Node* curr = (Node*)self->curr;
     if (curr) {
         do {
             Node* next = curr->next;

@@ -105,7 +105,7 @@ namespace {
 // Struct_140d3cfc0_v10: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3cfc0_v10 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeIndex;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
 };
@@ -134,9 +134,9 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
     ++*(uint64_t*)*self;
     Struct_140d3cfc0_v8* tableData = (Struct_140d3cfc0_v8*)*self;
     Struct_140d3cfc0_v10* occupiedEntry = (Struct_140d3cfc0_v10*)&((Struct_140d3cfc0_tableData_el*)tableData)[slotIndex];
-    uint64_t unk10 = occupiedEntry->unk10;
+    uint64_t unk10 = occupiedEntry->freeIndex;
     if (unk10 == 0xFFFFFFFFFFFFFFFEULL) {
-        occupiedEntry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         Struct_140d3cfc0_v11* unk00 = (Struct_140d3cfc0_v11*)key->unk00;
         occupiedEntry->unk18 = (uint64_t)unk00;
         ++unk00->unk10;
@@ -167,7 +167,7 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         occupiedEntry->unk18 = (uint64_t)unk00;
         uint64_t res = key->unk08;
         occupiedEntry->unk20 = res;
-        occupiedEntry->unk10 = freeIndex;
+        occupiedEntry->freeIndex = freeIndex;
         return res;
     } else {
         unsigned long long* chainLink = (unsigned long long*)&((Struct_140d3cfc0_tableData_el*)tableData)[naturalIndex].unk10;
@@ -187,7 +187,7 @@ extern "C" uint64_t sub_140d3cfc0(unsigned long long* self, void* pmemAddr /* sr
         occupiedEntry->unk18 = (uint64_t)unk00;
         uint64_t res = key->unk08;
         occupiedEntry->unk20 = res;
-        occupiedEntry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        occupiedEntry->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
         return res;
     }
 }

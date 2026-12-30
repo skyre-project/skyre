@@ -5,9 +5,9 @@
 namespace {
 // Struct_140eb0360_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb0360_table {
-    void* unk00;                        // 00
+    void* rows;                        // 00  src: GUESS (low)
     unsigned char unk08;                // 08
-    unsigned char unk09;                // 09
+    unsigned char count;                // 09  src: GUESS (low)
     unsigned char _pad_A[0x6];
 };
 static_assert(sizeof(Struct_140eb0360_table) == 0x10, "Struct_140eb0360_table layout");
@@ -21,9 +21,9 @@ void* NiFixedAllocator__Chunk::Init(size_t stride /* src: GUESS (medium) */, uns
     Struct_140eb0360_table* table /* src: GUESS (low) */ = (Struct_140eb0360_table*)this;
     unsigned char* rows = (unsigned char*)crt_NiExternalAlignedMalloc(stride * count, 4);  // src: GUESS (medium)
     unsigned char row = 0;  // src: GUESS (medium)
-    table->unk00 = rows;
+    table->rows = rows;
     table->unk08 = 0;
-    table->unk09 = count;
+    table->count = count;
     if (count) {
         do {
             *rows = ++row;

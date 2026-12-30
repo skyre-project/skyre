@@ -23,7 +23,7 @@ namespace {
 // Struct_14157cb60_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14157cb60_node {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14157cb60_node) == 0x10, "Struct_14157cb60_node layout");
 }
@@ -142,7 +142,7 @@ char BSNiAlphaPropertyTestRefController::InterpTargetIsCorrectType(void* source 
     Struct_14157cb60_node* node = (Struct_14157cb60_node*)(char*)((NiObjectNET*)source)->GetRTTI();  // src: GUESS (medium)
     if (!node) return 0;
     while ((char*)node != NiAlphaProperty_ms_RTTI) {
-        node = (Struct_14157cb60_node*)node->unk08;
+        node = (Struct_14157cb60_node*)node->next;
         if (!node) return 0;
     }
     return 1;

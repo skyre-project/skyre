@@ -7,9 +7,9 @@
 namespace {
 // Struct_140a77060_entryList: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a77060_entryList {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140a77060_entryList) == 0x18, "Struct_140a77060_entryList layout");
@@ -18,11 +18,11 @@ static_assert(sizeof(Struct_140a77060_entryList) == 0x18, "Struct_140a77060_entr
 extern "C" char DAT_141b58020[];
 
 extern "C" void* sub_140a77060(const char* name /* src: GUESS (high) */, Struct_140a77060_entryList* entryList /* src: GUESS (medium) */) {
-    unsigned int entryCount = entryList->unk10;  // count at +0x10 (src: GUESS (low))
+    unsigned int entryCount = entryList->entryCount;  // count at +0x10 (src: GUESS (low))
     unsigned int index = 0;  // src: GUESS (high)
     if (!entryCount)
         return 0;
-    char* entries = (char*)entryList->unk00;  // src: GUESS (medium)
+    char* entries = (char*)entryList->entries;  // src: GUESS (medium)
     while (1) {
         Struct_140a77060* entry = (Struct_140a77060*)*(char**)(entries + 8 * (ptrdiff_t)index);  // src: GUESS (medium)
         const char* candidateName = str_Empty_19;  // src: GUESS (medium)

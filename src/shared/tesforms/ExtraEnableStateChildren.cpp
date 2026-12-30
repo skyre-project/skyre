@@ -14,7 +14,7 @@ namespace {
 // Struct_140182a30_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140182a30_node {
     unsigned char _pad_0[0x8];
-    Struct_140182a30_node* unk08;  // 08
+    Struct_140182a30_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140182a30_node) == 0x10, "Struct_140182a30_node layout");
 }
@@ -43,8 +43,8 @@ void** ExtraEnableStateChildren::Destruct() {
         *(void**)this = ExtraEnableStateChildren_vftable_2;
         Struct_140182a30_node* node = (Struct_140182a30_node*)this->children.next;  // src: GUESS (medium) list head
         while (node) {
-            char** nextField = (char**)&node->unk08;  // src: GUESS (medium) pointer to node->next
-            node = node->unk08;
+            char** nextField = (char**)&node->next;  // src: GUESS (medium) pointer to node->next
+            node = node->next;
             // Unlink the node from the list before freeing it.
             *nextField = 0;
             ExtraRoomRefDataBlock* head = (ExtraRoomRefDataBlock*)this->children.next;  // src: GUESS (medium) node being freed

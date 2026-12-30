@@ -55,7 +55,7 @@ struct Struct_1408066d0_record {
     unsigned long long unk00;           // 00
     unsigned short unk08;               // 08
     unsigned char _pad_A[0x2];
-    unsigned int unk0C;                 // 0C
+    unsigned int hPlayer;                 // 0C  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
     unsigned char unk18[0x90];          // 18  src: SHAPE (embedded object: address only)
@@ -877,11 +877,11 @@ L9:
         void* mem = ((void* (*)(MemoryManager* memoryManager, size_t size, unsigned align, bool aligned))MemoryManager_Allocate_size_align_aligned)(&MemoryManager_Instance_cbuffer, 0xb8ULL, 0, false);  // src: GUESS (medium) (raw allocation from the memory manager)
         if (mem) {
             record = (Struct_1408066d0_record*)mem;
-            record->unk0C = 0;
+            record->hPlayer = 0;
             HitData_ctor_ef7d0((char*)&record->unk18);
             record->unk00 = 0xc;
             record->unk08 = 0;
-            record->unk0C = 0;
+            record->hPlayer = 0;
             record->unk10 = -1;
             record->unkA8 = 0;
             record->unkB0 = 0;
@@ -890,7 +890,7 @@ L9:
         }
     }
     *(unsigned*)record = 0xb;
-    record->unk0C = hPlayer;
+    record->hPlayer = hPlayer;
 
     // Append the record to the BSTArray at this+8.
     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;

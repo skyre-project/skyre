@@ -106,7 +106,7 @@ static_assert(sizeof(Struct_140cc25c0_Value) == 0x20, "Struct_140cc25c0_Value la
 namespace {
 // Struct_140cc25c0_b2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc25c0_b2 {
-    void* unk00;  // 00
+    void* shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     Struct_140cc25c0_unk10* unk10;  // 10
 };
@@ -116,7 +116,7 @@ static_assert(sizeof(Struct_140cc25c0_b2) == 0x18, "Struct_140cc25c0_b2 layout")
 namespace {
 // Struct_140cc25c0_b3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc25c0_b3 {
-    void* unk00;  // 00
+    void* shapeB;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
 };
@@ -127,7 +127,7 @@ namespace {
 // Struct_140cc25c0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc25c0_result {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long endEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -138,7 +138,7 @@ namespace {
 // Struct_140cc25c0_v11: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cc25c0_v11 {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long monitorEntry;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -203,19 +203,19 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
         Value->unk08 = (unsigned long long)&unk08->unk18;
     }
     Struct_140cc25c0_v11* monitorStream = (Struct_140cc25c0_v11*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140cc25c0_v12* monitorEntry = (Struct_140cc25c0_v12*)monitorStream->unk08;
+    Struct_140cc25c0_v12* monitorEntry = (Struct_140cc25c0_v12*)monitorStream->monitorEntry;
     if ((unsigned long long)monitorEntry < monitorStream->unk18) {
         monitorEntry->unk00 = "StSepNormal";
         unsigned long long t = __rdtsc();
         monitorEntry->unk08 = t;
-        monitorStream->unk08 = (unsigned long long)&monitorEntry->unk10;
+        monitorStream->monitorEntry = (unsigned long long)&monitorEntry->unk10;
     }
 
     hkpGskBaseAgent* agent = self;
     Struct_140cc25c0_b2* b2 = bodyA;
     Struct_140cc25c0_b3* b3 = bodyB;
-    Struct_140cc25c0_v14* shapeA = (Struct_140cc25c0_v14*)b2->unk00;
-    Struct_140cc25c0_v15* shapeB = (Struct_140cc25c0_v15*)b3->unk00;
+    Struct_140cc25c0_v14* shapeA = (Struct_140cc25c0_v14*)b2->shapeA;
+    Struct_140cc25c0_v15* shapeB = (Struct_140cc25c0_v15*)b3->shapeB;
 
     __m128 btoa[4];
     hkTransform_setMulInverseMul_a4460(btoa, (const __m128*)b2->unk10, (const __m128*)b3->unk10);
@@ -264,12 +264,12 @@ extern "C" void* sub_140cc25c0(hkpGskBaseAgent* self, Struct_140cc25c0_b2* bodyA
 LABEL_12:
     Struct_140cc25c0_result* result = (Struct_140cc25c0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140cc25c0_result* savedResult = result;
-    Struct_140cc25c0_v22* endEntry = (Struct_140cc25c0_v22*)result->unk08;
+    Struct_140cc25c0_v22* endEntry = (Struct_140cc25c0_v22*)result->endEntry;
     if ((unsigned long long)endEntry < result->unk18) {
         endEntry->unk00 = "lt";
         unsigned long long t = __rdtsc();
         endEntry->unk08 = t;
-        savedResult->unk08 = (unsigned long long)&endEntry->unk10;
+        savedResult->endEntry = (unsigned long long)&endEntry->unk10;
         result = (Struct_140cc25c0_result*)t;
     }
     return result;

@@ -49,7 +49,7 @@ struct Struct_1405aa4d0_recBase {
     unsigned char _pad_1C[0x1C];
     void* unk38;  // 38
     unsigned char _pad_40[0x8];
-    unsigned int unk48;  // 48
+    unsigned int count;  // 48  src: GUESS (low)
     unsigned char _pad_4C[0x4];
 };
 static_assert(sizeof(Struct_1405aa4d0_recBase) == 0x50, "Struct_1405aa4d0_recBase layout");
@@ -139,11 +139,11 @@ extern "C" bool sub_1405aa4d0(SharedPtrArg* arg /* src: GUESS (medium) */) {
     Struct_1405aa4d0_recBase* recBase = (Struct_1405aa4d0_recBase*)arg->ptr;  // src: GUESS (medium)
     if (recBase->unk18 == 0) {
         char* cur = nullptr;  // src: GUESS (medium)
-        if (recBase->unk48 != 0) {
+        if (recBase->count != 0) {
             cur = (char*)recBase->unk38;
         }
         for (;;) {
-            unsigned int cnt = recBase->unk48;  // src: GUESS (medium)
+            unsigned int cnt = recBase->count;  // src: GUESS (medium)
             char* end = cnt ? ((char*)recBase->unk38 + static_cast<uintptr_t>(cnt) * 0x2a8) : nullptr;  // src: GUESS (medium)
             if (cur == end) {
                 break;

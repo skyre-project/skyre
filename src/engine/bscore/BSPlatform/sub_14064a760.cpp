@@ -5,7 +5,7 @@ namespace {
 // Struct_14064a760_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14064a760_sub {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* subOwned;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14064a760_sub) == 0x40, "Struct_14064a760_sub layout");
 }
@@ -62,11 +62,11 @@ extern "C" long long sub_14064a760(Struct_14064a760_self* self /* src: GUESS (hi
         self->unk80 = 0;
     }
     Struct_14064a760_sub* sub = (Struct_14064a760_sub*)&self->unk88;  // src: GUESS (medium)
-    void* subOwned = sub->unk38;  // src: GUESS (medium)
+    void* subOwned = sub->subOwned;  // src: GUESS (medium)
     if (subOwned) {
         bool notEmbedded = (char*)subOwned != (char*)sub;  // src: GUESS (low)
         result = (*(long long (**)(void*, bool))(*(char**)subOwned + 0x20))(subOwned, notEmbedded);
-        sub->unk38 = 0;
+        sub->subOwned = 0;
     }
     return result;
 }

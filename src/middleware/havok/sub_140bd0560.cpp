@@ -16,7 +16,7 @@ struct Struct_140bd0560_v10 {
     unsigned long long unk00;           // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd0560_v10) == 0x18, "Struct_140bd0560_v10 layout");
 }
@@ -38,10 +38,10 @@ extern "C" unsigned char sub_140bd0560(BShkbAnimationGraph* self_, char* nameOut
         if (unk98) {
             unsigned long long idx = (unsigned long long)(projectDBData->unk7C - 1) & (unsigned long long)hash;
             Struct_140bd0560_v10* unk10 = &((Struct_140bd0560_v10*)unk98)[idx];
-            if (unk10->unk10) {
+            if (unk10->next) {
                 unsigned long long key = g_striState;
                 while (unk10->unk00 != key) {
-                    unk10 = (Struct_140bd0560_v10*)unk10->unk10;
+                    unk10 = (Struct_140bd0560_v10*)unk10->next;
                     if ((char*)unk10 == (char*)projectDBData->unk88)
                         break;
                 }

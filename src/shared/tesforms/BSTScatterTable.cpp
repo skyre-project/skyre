@@ -47,7 +47,7 @@ struct Struct_140626c70_hdr {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140626c70_hdr) == 0x28, "Struct_140626c70_hdr layout");
 }
@@ -205,7 +205,7 @@ void* BSTScatterTable::Construct_140626c70() {
     } else {
         buffer = 0;
     }
-    hdr->unk20 = buffer;
+    hdr->buffer = buffer;
     if (rawCount) {
         if (buffer) {
             unsigned remaining = hdr->unk04;  // src: GUESS (medium) (slots left to clear)

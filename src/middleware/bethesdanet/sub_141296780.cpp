@@ -15,24 +15,24 @@ namespace {
 // Struct_141296780_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141296780_src {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141296780_src) == 0x40, "Struct_141296780_src layout");
 }
 extern "C" void sub_141296780(Struct_141296780_dst* dst, Struct_141296780_src* src) {
-    void* unk38 = src->unk38;
+    void* unk38 = src->function;
     if (unk38) {
         if (unk38 == (void*)src) {
             dst->unk38 = (*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, dst);
-            void* function = src->unk38;
+            void* function = src->function;
             if (function) {
                 bool b = function != (void*)src;
                 (*(void (**)(void*, bool))(*(char**)function + 0x20))(function, b);
-                src->unk38 = 0;
+                src->function = 0;
             }
         } else {
             dst->unk38 = unk38;
-            src->unk38 = 0;
+            src->function = 0;
         }
     }
 }

@@ -14,7 +14,7 @@ namespace {
 // Struct_140147790_param_2: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140147790_param_2 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long settingName;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140147790_param_2) == 0x18, "Struct_140147790_param_2 layout");
 }
@@ -38,7 +38,7 @@ template <unsigned Off, typename R, typename... A> inline R vcall(void* o, A... 
 
 extern "C" void sub_140147790(Struct_140147790_param_1* table /* src: GUESS (medium) */, Struct_140147790_param_2* setting /* src: GUESS (medium) */) {
     if (setting == 0) return;
-    long long settingName = setting->unk10;
+    long long settingName = setting->settingName;
     if (settingName == 0) return;
     char* hashTable = (char*)&table->unk118;
     unsigned int bucket = vcall<8, unsigned int>(hashTable, settingName);

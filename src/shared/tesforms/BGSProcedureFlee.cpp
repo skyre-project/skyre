@@ -188,7 +188,7 @@ namespace {
 // Struct_140469db0_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140469db0_found {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char flagsByte;  // 08  src: GUESS (low)
     unsigned char _pad_9[0x7];
 };
 static_assert(sizeof(Struct_140469db0_found) == 0x10, "Struct_140469db0_found layout");
@@ -475,7 +475,7 @@ void* BGSProcedureFlee::ProcessLow(Struct_1404696e0* ctx /* src: GUESS (medium) 
                 Struct_140469db0_found* found = (Struct_140469db0_found*)((long long (*)(void* a, unsigned int b, void* c))BGSProcedureBase_ParameterArray_GetParam)(&this->parameters, 6u, ((void**)ctx->params)[2]);  // src: GUESS (medium)
                 unsigned char flag = 0;  // src: GUESS (medium)
                 if (found) {
-                    unsigned char flagsByte = found->unk08;  // src: GUESS (medium)
+                    unsigned char flagsByte = found->flagsByte;  // src: GUESS (medium)
                     flag = (flagsByte >> 1) & 1;
                 }
                 ((long long (*)(BGSProcedureTravelExecState* a, void* b, unsigned char c))BGSProcedureTravelExecState_Process)((BGSProcedureTravelExecState*)slots->unk10, ctx, flag);

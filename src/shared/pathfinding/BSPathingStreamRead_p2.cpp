@@ -25,7 +25,7 @@ struct Struct_1411eb040_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411eb040_entry) == 0x18, "Struct_1411eb040_entry layout");
 }
@@ -79,10 +79,10 @@ char BSPathingStreamRead::sub_1411eb040(void** outPtr /* src: GUESS (medium) */)
             char* tbl = *(char**)ResolveKeyedHandler_static_ptr_3;
             unsigned idx = hash & (*(unsigned*)ResolveKeyedHandler_static_ptr - 1);
             entry = &((Struct_1411eb040_entry*)tbl)[(unsigned long long)idx];
-            if (entry->unk10) {
+            if (entry->next) {
                 // Walk the bucket chain; stop at the sentinel node.
                 while (entry->unk00 != key) {
-                    entry = (Struct_1411eb040_entry*)entry->unk10;
+                    entry = (Struct_1411eb040_entry*)entry->next;
                     if ((char*)entry == *(char**)ResolveKeyedHandler_static_ptr_2)
                         goto LABEL_10;
                 }

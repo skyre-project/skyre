@@ -22,7 +22,7 @@ namespace {
 // Struct_140c046f0_v11: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c046f0_v11 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int timeStamp;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -55,7 +55,7 @@ namespace {
 // Struct_140c046f0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c046f0_result {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long timerCommand;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     long long unk18;  // 18
 };
@@ -72,7 +72,7 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadp
     if ((unsigned __int64)unk08 < (unsigned __int64)Value->unk18) {
         unk08->unk00 = str_TtRayCstCchSim;
         unsigned __int64 timeStamp = __rdtsc();
-        unk08->unk08 = timeStamp;
+        unk08->timeStamp = timeStamp;
         Value->unk08 = (__int64)&unk08->unk10;
     }
     __int64 rayFilter = (__int64)collisionFilter + 0x28;
@@ -109,12 +109,12 @@ extern "C" __int64* sub_140c046f0(hkpSimpleWorldRayCaster* self, __int64* broadp
     (*(void (**)(__int64*, Rec*, __int64*, int))(broadphaseVtable + 0xC8))(broadphase, &rec, (__int64*)self, 0);
     Struct_140c046f0_result* result = (Struct_140c046f0_result*)TlsGetValue(hkMonitorStream_m_instance);
     Struct_140c046f0_result* monitorStream = result;
-    Struct_140c046f0_v19* timerCommand = (Struct_140c046f0_v19*)result->unk08;
+    Struct_140c046f0_v19* timerCommand = (Struct_140c046f0_v19*)result->timerCommand;
     if ((unsigned __int64)timerCommand < (unsigned __int64)result->unk18) {
         timerCommand->unk00 = str_Et;
         result = (Struct_140c046f0_result*)__rdtsc();
         timerCommand->unk08 = (unsigned int)(unsigned __int64)result;
-        monitorStream->unk08 = (__int64)&timerCommand->unk10;
+        monitorStream->timerCommand = (__int64)&timerCommand->unk10;
     }
     return (__int64*)result;
 }

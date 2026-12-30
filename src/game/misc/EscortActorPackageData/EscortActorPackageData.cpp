@@ -69,7 +69,7 @@ namespace {
 struct Struct_1407b9580_self {
     unsigned char _pad_0[0x20];
     unsigned char escortedActors[0x8];  // 20  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (EscortActorPackageData::EscortedActors)
-    long long unk28;                    // 28
+    long long next;                    // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9580_self) == 0x30, "Struct_1407b9580_self layout");
 }
@@ -78,7 +78,7 @@ namespace {
 struct Struct_1407b9580_cur {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9580_cur) == 0x10, "Struct_1407b9580_cur layout");
 }
@@ -103,7 +103,7 @@ namespace {
 struct Struct_1407b9800_list {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
-    void* unk28;                        // 28
+    void* spare;                        // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407b9800_list) == 0x30, "Struct_1407b9800_list layout");
 }
@@ -114,7 +114,7 @@ namespace {
 struct Struct_1407b9800_head {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b9800_head) == 0x10, "Struct_1407b9800_head layout");
 }
@@ -198,7 +198,7 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
         Struct_1407b9580_cur* cur = (Struct_1407b9580_cur*)listHead;  // src: GUESS (medium)
         do {
             if (cur->unk00 == *ahActor) return;  // duplicate id: ignore
-            cur = (Struct_1407b9580_cur*)cur->unk08;
+            cur = (Struct_1407b9580_cur*)cur->next;
         } while (cur != 0);
     }
     int id = *ahActor;  // src: GUESS (medium)
@@ -206,8 +206,8 @@ void EscortActorPackageData::AddEscortedActor(int* ahActor /* name src: FO4_PDB 
         if (*listHead != 0) {
             // head is occupied: move its value into a pooled node chained at +0x28
             Node* node = new Node(*listHead);  // src: GUESS (medium)
-            node->next = self->unk28;
-            *(Node**)&self->unk28 = node;
+            node->next = self->next;
+            *(Node**)&self->next = node;
             id = *ahActor;
         }
         *listHead = id;
@@ -228,34 +228,34 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
     if (head) {
         do {
             unsigned handle = cur->unk00;  // src: GUESS (medium)
-            cur = (Struct_1407b9800_head*)cur->unk08;
+            cur = (Struct_1407b9800_head*)cur->next;
             Actor* obj = 0;  // src: GUESS (medium) [retyped obj -> Actor: GUESS (confidence: medium), read off the code]
             BSPointerHandleManagerInterface_GetSmartPointer_8ff80(&handle, &obj);
             RefHold hold((char*)obj);  // src: GUESS (medium)
             if (obj && ((obj->formFlags & 0x20) != 0 || !obj->IsFollowing(key))) {
                 if (handle) {
-                    spare = (Struct_1407b9800_head*)list->unk28;
+                    spare = (Struct_1407b9800_head*)list->spare;
                     if (spare || head->unk00) {
                         node = head;
                         prev = head;
                         if (head) {
                             while (node->unk00 != handle) {
                                 prev = node;
-                                node = (Struct_1407b9800_head*)node->unk08;
+                                node = (Struct_1407b9800_head*)node->next;
                                 if (!node)
                                     goto label18;
                             }
                             if (node != head) {
-                                prev->unk08 = node->unk08;
-                                node->unk08 = 0;
+                                prev->next = node->next;
+                                node->next = 0;
                                 BSSimpleList_RemoveAll_8c2b0((L*)node, nullptr, 0);
                                 released = (char*)node;
                                 goto label17;
                             }
                             if (spare) {
-                                list->unk28 = spare->unk08;
+                                list->spare = spare->next;
                                 head->unk00 = spare->unk00;
-                                spare->unk08 = 0;
+                                spare->next = 0;
                                 BSSimpleList_RemoveAll_8c2b0((L*)spare, nullptr, 0);
                                 released = (char*)spare;
                             label17:
@@ -267,13 +267,13 @@ unsigned EscortActorPackageData::GetNumEscortedActorsOfType(Actor* key /* src: G
                     }
                 }
             label18:
-                if (head->unk08 || head->unk00)
+                if (head->next || head->unk00)
                     cur = head;
             }
         } while (cur);
     }
     unsigned count = 0;  // src: GUESS (medium)
-    for (; head; head = (Struct_1407b9800_head*)head->unk08) {
+    for (; head; head = (Struct_1407b9800_head*)head->next) {
         TESPackage* obj2 = 0;  // src: GUESS (medium) [retyped obj2 -> TESPackage: GUESS (confidence: medium), read off the code]
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(head, &obj2);
         RefHold hold((char*)obj2);  // src: GUESS (medium)

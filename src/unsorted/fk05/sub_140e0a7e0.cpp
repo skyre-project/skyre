@@ -54,7 +54,7 @@ namespace {
 // Struct_140e0a7e0_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e0a7e0_a1 {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long count;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e0a7e0_a1) == 0x10, "Struct_140e0a7e0_a1 layout");
 }
@@ -68,7 +68,7 @@ struct Struct_140e0a7e0_a2 {
     float unk10;                        // 10
     float unk14;                        // 14
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float baselineY;                        // 1C  src: GUESS (low)
     unsigned char _pad_20[0x18];
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
@@ -150,7 +150,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
     if (!glyphOut)
         return;
 
-    uint64_t count = textDisplay->unk08;
+    uint64_t count = textDisplay->count;
     uint64_t index = 0;
     if (!count)
         return;
@@ -266,7 +266,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     glyphOut->unk14 = mat.m[3];
                     glyphOut->unk10 = unk10;
                     glyphOut->unk18 = mat.m[4];
-                    glyphOut->unk1C = baselineY;
+                    glyphOut->baselineY = baselineY;
                     mat.m[2] = unk10;
                     mat.m[5] = baselineY;
 
@@ -289,7 +289,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                     uint64_t highlightEnd = index + 1;
                     uint8_t unk50 = 0;
 
-                    if (textDisplay->unk08 > 0) {
+                    if (textDisplay->count > 0) {
                         uint64_t highlightOffset = 0;
                         do {
                             uintptr_t base = textDisplay->unk00;
@@ -312,7 +312,7 @@ extern "C" void sub_140e0a7e0(Struct_140e0a7e0_a1* textDisplay /* src: GUESS (me
                             }
                             ++highlightCount;
                             highlightOffset += 0x10;
-                        } while (highlightCount < textDisplay->unk08);
+                        } while (highlightCount < textDisplay->count);
                     }
 
                     {

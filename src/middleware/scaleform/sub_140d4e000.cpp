@@ -112,9 +112,9 @@ namespace {
 // Struct_140d4e000_v45: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4e000_v45 {
     unsigned char _pad_0[0x8];
-    Struct_140d4e000_v45* unk08;  // 08
+    Struct_140d4e000_v45* next;  // 08  src: GUESS (medium)
     unsigned char _pad_10[0x10];
-    char* unk20;  // 20
+    char* olderEntry;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d4e000_v45) == 0x28, "Struct_140d4e000_v45 layout");
 }
@@ -135,8 +135,8 @@ struct Struct_140d4e000_v7 {
     int unk08;                          // 08
     unsigned char _pad_C[0x14];
     int unk20;                          // 20
-    unsigned int unk24;                 // 24
-    unsigned int unk28;                 // 28
+    unsigned int depth;                 // 24  src: GUESS (medium)
+    unsigned int createFrame;                 // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     void* unk30;  // 30
     unsigned char _pad_38[0x98];
@@ -316,7 +316,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
         Struct_140d4e000_v45* loadQueueMTHead = (Struct_140d4e000_v45*)self->pLoadQueueMTHead;
         if (loadQueueMTHead) {
             while (true) {
-                Struct_140d4e000* olderEntry = (Struct_140d4e000*)loadQueueMTHead->unk20;
+                Struct_140d4e000* olderEntry = (Struct_140d4e000*)loadQueueMTHead->olderEntry;
                 if (olderEntry->unk70 < curPentry->unk70) {
                     int unk18 = curPentry->unk18;
                     bool eq;
@@ -341,7 +341,7 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
                     if (test && eq)
                         olderEntry->unkC8 = 1;
                 }
-                loadQueueMTHead = loadQueueMTHead->unk08;
+                loadQueueMTHead = loadQueueMTHead->next;
                 if (!loadQueueMTHead)
                     break;
             }
@@ -448,8 +448,8 @@ extern "C" long long sub_140d4e000(GFxMovieRoot* self, Struct_140d3f930* pentry,
             }
             if (sprite) {
                 GFxASCharacter_AddToPlayList((char*)sprite, self);
-                sprite->CreateFrame = object->unk28;
-                sprite->Depth = object->unk24;
+                sprite->CreateFrame = object->createFrame;
+                sprite->Depth = object->depth;
                 if (((object->unkE8 >> 0xE) & 1) == 0) {
                     long long rdx = object->unkD0;
                     if (!rdx) {

@@ -15,7 +15,7 @@ namespace {
 // Struct_14161bb80_newOwner: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161bb80_newOwner {
     unsigned char _pad_0[0x80];
-    void* unk80;  // 80
+    void* name;  // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161bb80_newOwner) == 0x88, "Struct_14161bb80_newOwner layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_14161bb80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161bb80_self {
     unsigned char _pad_0[0xA0];
-    long long unkA0;                    // A0
+    long long entries;                    // A0  src: GUESS (low)
     long long unkA8;                    // A8
 };
 static_assert(sizeof(Struct_14161bb80_self) == 0xB0, "Struct_14161bb80_self layout");
@@ -52,12 +52,12 @@ struct TmpStr {
 }
 
 extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: GUESS (high) */, Struct_14161bb80_newOwner* newOwner /* src: GUESS (medium) */) {
-    long long count = (self->unkA8 - self->unkA0) >> 3;  // src: GUESS (medium)
-    long long entries = self->unkA0;  // src: GUESS (medium)
+    long long count = (self->unkA8 - self->entries) >> 3;  // src: GUESS (medium)
+    long long entries = self->entries;  // src: GUESS (medium)
     for (unsigned long long index = 0; index < (unsigned long long)count; count = (self->unkA8 - entries) >> 3) {  // src: GUESS (medium)
         Struct_14161bb80_entry* entry = (Struct_14161bb80_entry*)*(long long**)(entries + 8 * index);  // src: GUESS (medium)
         if (entry->unk58) {
-            char* name = (char*)newOwner->unk80;  // src: GUESS (medium)
+            char* name = (char*)newOwner->name;  // src: GUESS (medium)
             const char* nameStr = str_Empty_19;  // src: GUESS (medium)
             TmpStr tmp;  // src: GUESS (medium)
             tmp.p = nullptr;
@@ -72,7 +72,7 @@ extern "C" unsigned long long sub_14161bb80(Struct_14161bb80_self* self /* src: 
                 (void)vtblPtr;
             }
         }
-        entries = self->unkA0;
+        entries = self->entries;
         ++index;  // src: GUESS (medium)
     }
     return count;

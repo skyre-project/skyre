@@ -98,7 +98,7 @@ namespace {
 // Struct_140d24550_table: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d24550_table {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long capacity;           // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140d24550_table) == 0x18, "Struct_140d24550_table layout");
@@ -168,7 +168,7 @@ extern "C" long long* sub_140d24550(GASGlobalContext* global /* src: GUESS (medi
     Struct_140d24550_table* table = (Struct_140d24550_table*)*tablePtr;
     long long idx;
     if (table) {
-        uint64_t cap = table->unk08;
+        uint64_t cap = table->capacity;
         idx = 0;
         long long* p = (long long*)&table->unk10;
         do {

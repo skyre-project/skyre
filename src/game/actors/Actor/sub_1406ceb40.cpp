@@ -44,8 +44,8 @@ struct Struct_1406ceb40_self {
     float unk10;                        // 10
     float unk14;                        // 14
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;                 // 1C
-    unsigned int unk20;                 // 20
+    unsigned int handleA;                 // 1C  src: GUESS (low)
+    unsigned int handleB;                 // 20  src: GUESS (low)
     unsigned char _pad_24[0x2C];
     float unk50;  // 50
     unsigned char _pad_54[0x4];
@@ -66,12 +66,12 @@ __forceinline void release_ref(char* obj, char* sub) {
 }
 
 extern "C" void sub_1406ceb40(Character* ctx /* src: GUESS (low) */, Struct_1406ceb40_self* self /* src: GUESS (low) */, bool forceFlag /* src: GUESS (low) */) {
-    unsigned handleA = self->unk1C;  // src: GUESS (medium)
+    unsigned handleA = self->handleA;  // src: GUESS (medium)
     Actor* resolvedA = 0;  // src: GUESS (medium)
     BSPointerHandleManagerInterface_GetSmartPointer_676c0(&handleA, &resolvedA);
     Actor* objA = resolvedA;  // src: GUESS (medium)
     if (objA) {
-        unsigned handleB = self->unk20;  // src: GUESS (medium)
+        unsigned handleB = self->handleB;  // src: GUESS (medium)
         char* resolvedB[2];  // src: GUESS (medium)
         resolvedB[0] = 0;
         BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleB, resolvedB);

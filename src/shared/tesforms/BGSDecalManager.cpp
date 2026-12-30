@@ -206,7 +206,7 @@ static_assert(sizeof(Struct_1401ffdf0_entry) == 0x58, "Struct_1401ffdf0_entry la
 namespace {
 // Struct_1401ffdf0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401ffdf0_slot {
-    void* unk00;  // 00
+    void* entryArray;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
@@ -235,7 +235,7 @@ struct Struct_140200010_child {
     unsigned char _pad_C[0x11C];
     void* unk128;  // 128
     unsigned char _pad_130[0x8];
-    unsigned int unk138;  // 138
+    unsigned int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
     char unk140;  // 140
     unsigned char _pad_141[0x7];
@@ -772,7 +772,7 @@ void BGSDecalManager::FlushPendingSimpleDecals() {
         }
     }
     Struct_1401ffdf0_slot* slot = (Struct_1401ffdf0_slot*)&self->pendingSimpleDecals;  // src: GUESS (medium) // address of the entry array pointer
-    void** entryArray = (void**)slot->unk00;  // src: GUESS (medium)
+    void** entryArray = (void**)slot->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         unsigned int count = self->pendingSimpleDecals.size;  // src: GUESS (medium)
         if (count) {
@@ -808,7 +808,7 @@ void BGSDecalManager::SaveAllDecals(BGSSaveGameBuffer* target /* src: GUESS (med
             _InterlockedIncrement(&child->unk08);
         RefHold hold(((char*)child));  // src: GUESS (low)
         if (child && !child->unk140) {
-            unsigned cnt = child->unk138;  // src: GUESS (medium)
+            unsigned cnt = child->count;  // src: GUESS (medium)
             char** entry = cnt ? (char**)child->unk128 : 0;  // src: GUESS (medium)
             char** entryEnd = cnt ? ((char**)child->unk128) + cnt : 0;  // src: GUESS (medium)
             for (; entry != entryEnd; ++entry) {

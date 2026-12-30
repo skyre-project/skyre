@@ -47,7 +47,7 @@ namespace {
 // Struct_140e73fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e73fa0_node {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long freeSlot;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x10];
     unsigned int unk30;                 // 30
@@ -83,9 +83,9 @@ LABEL_6: {
     char* base = (char*)table->unk00;
     Struct_140e73fa0_node* node = (Struct_140e73fa0_node*)&((Struct_140e743f0_unk00_el*)base)[bucket];  // src: GUESS (medium)
     unsigned int result;
-    if (node->unk10 == 0xFFFFFFFFFFFFFFFEULL) {
+    if (node->freeSlot == 0xFFFFFFFFFFFFFFFEULL) {
         // empty slot: place node directly
-        node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+        node->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         GStringLH_CopyConstructHelper(&node->_pad_20, (unsigned long long*)keyValue->unk00);  // src: GUESS (confidence: low) (read off the code: member Struct_140e73fa0_node)
         unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
         GString_ctor_fc640((GString*)&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
@@ -103,7 +103,7 @@ LABEL_6: {
         unsigned long long naturalHash = node->unk18;  // src: GUESS (medium)
         if (naturalHash == bucket) {
             // occupant belongs to this chain: move it to the free slot
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->unk10);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk20, (unsigned long long*)keyValue->unk00);
             unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk28, srcVal);
@@ -112,13 +112,13 @@ LABEL_6: {
             node->unk34 = srcVal[3];
             result = srcVal[4];
             node->unk38 = result;
-            node->unk10 = freeSlot;
+            node->freeSlot = freeSlot;
         } else {
             // occupant is foreign: walk its chain to find the predecessor link
             u64* prevLink = (u64*)&((Struct_140e743f0_unk00_el*)base)[naturalHash].unk10;  // src: GUESS (medium)
             for (unsigned long long i = *prevLink; *prevLink != bucket; i = *prevLink)
                 prevLink = (u64*)&((Struct_140e743f0_unk00_el*)base)[i].unk10;
-            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->unk10);
+            GHashsetCachedNodeEntry_ctor_74190((char*)&((Struct_140e743f0_unk00_el*)base)[freeSlot].unk10, &node->freeSlot);
             *prevLink = freeSlot;
             GString_assign_fd1f0(&((Struct_140e73fa0_node_2*)node)->unk20, (unsigned long long*)keyValue->unk00);
             unsigned int* srcVal = (unsigned int*)keyValue->unk08;  // src: GUESS (medium)
@@ -128,7 +128,7 @@ LABEL_6: {
             node->unk34 = srcVal[3];
             result = srcVal[4];
             node->unk38 = result;
-            node->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            node->freeSlot = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
     node->unk18 = bucket;

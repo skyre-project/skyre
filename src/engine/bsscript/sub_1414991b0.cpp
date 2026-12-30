@@ -25,7 +25,7 @@ struct Struct_1414991b0_node {
     unsigned char unk20[0x30];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
     unsigned char unk58[0x10];          // 58  src: SHAPE (embedded object: address only)
-    unsigned int unk68;                 // 68
+    unsigned int count;                 // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414991b0_node) == 0x6C, "Struct_1414991b0_node layout");
 }
@@ -97,7 +97,7 @@ extern "C" bool sub_1414991b0(
     __int64 ctx /* src: GUESS (low) */,
     Struct_1414991b0_resultSlot* resultSlot /* src: GUESS (low) */,
     bool failOnDuplicate /* src: GUESS (medium) */) {
-    unsigned int count = node->unk68;  // src: GUESS (medium)
+    unsigned int count = node->count;  // src: GUESS (medium)
     unsigned int low = 0;  // src: GUESS (medium)
     unsigned int high = count;  // src: GUESS (medium)
 
@@ -138,7 +138,7 @@ extern "C" bool sub_1414991b0(
         sub_141499be0((long long)node, high, count);
         BSFixedString_ctor_b1040((void**)(&((unsigned long long*)node)[high]), &entry.key);
         *(char**)&((Struct_1414991b0_node_a*)node)->unk30[(high + 1)] = entry.child;
-        node->unk68 = count + 1;
+        node->count = count + 1;
         *splitFlag = 0;
         return true;
     }
@@ -175,7 +175,7 @@ extern "C" bool sub_1414991b0(
         }
     }
 
-    node->unk68 = 3;
+    node->count = 3;
     newNode->unk68 = 3;
     newNode->unk30 = splitOut->value;
     splitOut->value = (__int64)newNode;

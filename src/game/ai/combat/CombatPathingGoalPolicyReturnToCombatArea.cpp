@@ -18,7 +18,7 @@ struct Struct_1408c1950_srcBytes {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* ref;                        // 20  src: GUESS (medium)
     unsigned int unk28;                 // 28
     unsigned int unk2C;                 // 2C
     unsigned int unk30;                 // 30
@@ -48,12 +48,12 @@ void* CombatPathingGoalPolicyReturnToCombatArea::sub_1408c1950(void* src__p) {
     dstBytes->unk14 = srcBytes->unk14;
     dstBytes->unk18 = srcBytes->unk18;
     // +0x20 is a refcounted pointer: take a ref on the new one, release the old one
-    NiRefObject* oldRef = (NiRefObject*)dstBytes->unk20;  // src: GUESS (medium)
-    volatile long* newRef = (volatile long*)srcBytes->unk20;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)dstBytes->ref;  // src: GUESS (medium)
+    volatile long* newRef = (volatile long*)srcBytes->ref;  // src: GUESS (medium)
     if ((volatile long*)oldRef != newRef) {
         if (newRef)
             _InterlockedIncrement(newRef + 2);
-        *(volatile long**)&dstBytes->unk20 = newRef;
+        *(volatile long**)&dstBytes->ref = newRef;
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();
     }

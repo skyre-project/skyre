@@ -19,7 +19,7 @@ namespace {
 // Struct_14117dec0_v3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14117dec0_v3 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14117dec0_v3) == 0x18, "Struct_14117dec0_v3 layout");
 }
@@ -58,7 +58,7 @@ extern "C" void sub_14117dec0(GMemoryHeapPT* self) {
         unk80 = 0;
     while ((char*)unk90 != unk80) {
         (*(void (**)(void*))(*(char**)unk90 + 0x108))(unk90);
-        unk90 = (Struct_14117dec0_v3*)unk90->unk10;
+        unk90 = (Struct_14117dec0_v3*)unk90->next;
     }
     LeaveCriticalSection(cs);
 }

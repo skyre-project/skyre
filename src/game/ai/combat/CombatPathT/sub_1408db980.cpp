@@ -21,7 +21,7 @@ namespace {
 // Struct_1408db980_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408db980_rec {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float weight;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
     unsigned int unk38;  // 38
     unsigned char _pad_3C[0x4];
@@ -89,7 +89,7 @@ extern "C" void* sub_1408db980(Struct_1408db980_input* self /* src: GUESS (low) 
                     Struct_1411b6ab0* tmpRef = (Struct_1411b6ab0*)BSPathingLocation_ctor_b6600(refBuf, keyRef);  // src: GUESS (low)
                     Struct_1408db980_rec* rec = (Struct_1408db980_rec*)((char*)list->unk00 + (slot << 6));  // src: GUESS (medium) new 0x40-byte record
                     BSPathingLocation_ctor_b6600(rec, tmpRef);
-                    rec->unk30 = weight;
+                    rec->weight = weight;
                     rec->unk38 = 0;
                     BSPathingLocation_dtor_b6ab0(tmpRef);
                 }

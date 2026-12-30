@@ -26,7 +26,7 @@ struct Struct_140ccb9a0_event {
     unsigned char _pad_0[0x10];
     long long unk10;                    // 10
     long long unk18;                    // 18
-    float unk20;                        // 20
+    float timeValue;                        // 20  src: GUESS (low)
     unsigned char unk24[0xC];           // 24  src: SHAPE (embedded object: address only)
     long long unk30;                    // 30
     long long unk38;                    // 38
@@ -87,7 +87,7 @@ namespace {
 struct Struct_140ccf5a0_n {
     unsigned long long unk00;           // 00
     char* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ccf5a0_n) == 0x18, "Struct_140ccf5a0_n layout");
 }
@@ -104,7 +104,7 @@ namespace {
 // Struct_140ccf5a0_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ccf5a0_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ccf5a0_prev) == 0x18, "Struct_140ccf5a0_prev layout");
 }
@@ -167,7 +167,7 @@ void BSAudioManager::FadeTo(int payload /* src: GUESS (low) */, unsigned short p
         event->unk18 = 0;
         event->unk30 = 0;
         event->unk38 = 0;
-        event->unk20 = timeValue;
+        event->timeValue = timeValue;
         *(long long*)event->unk24 = 0;
         AppendNodeToList_d4e30((void*)((long long*)((Struct_140ccb9a0_self_h*)self)->unk08)[(long long)self->unk00], event);
     }
@@ -234,12 +234,12 @@ void BSAudioManager::ProcessSoundUpdates() {
                 char* ents = (char*)self->stateMap.entries;  // src: GUESS (medium)
                 if (ents) {
                     Struct_140ccf5a0_n* n = &((Struct_140ccf5a0_n*)ents)[(unsigned long long)(keyHash & (self->stateMap.capacity - 1))];  // src: GUESS (medium) bucket node
-                    if (n->unk10) {
+                    if (n->next) {
                         Struct_140ccf5a0_prev* prev = 0;  // src: GUESS (medium) predecessor in bucket chain
                         bool hit = true;  // src: GUESS (medium)
                         while (*(unsigned*)n != *p) {
                             prev = (Struct_140ccf5a0_prev*)n;
-                            n = (Struct_140ccf5a0_n*)n->unk10;
+                            n = (Struct_140ccf5a0_n*)n->next;
                             if ((char*)n == (char*)self->stateMap.sentinel) {
                                 hit = false;
                                 break;
@@ -247,21 +247,21 @@ void BSAudioManager::ProcessSoundUpdates() {
                         }
                         if (hit) {
                             node = (BSAudioSoundNode*)n->unk08;
-                            Struct_140ccf5a0_nx* nx = (Struct_140ccf5a0_nx*)n->unk10;  // src: GUESS (medium) next node
+                            Struct_140ccf5a0_nx* nx = (Struct_140ccf5a0_nx*)n->next;  // src: GUESS (medium) next node
                             char* sentinel = (char*)self->stateMap.sentinel;  // src: GUESS (high)
                             if ((char*)nx == sentinel) {
-                                if (prev) prev->unk10 = sentinel;
-                                n->unk10 = 0;
+                                if (prev) prev->sentinel = sentinel;
+                                n->next = 0;
                             } else {
-                                n->unk10 = 0;
+                                n->next = 0;
                                 if (nx) {
                                     n->unk00 = nx->unk00;
                                     *(unsigned long long*)&n->unk08 = nx->unk08;
-                                    n->unk10 = nx->unk10;
+                                    n->next = nx->unk10;
                                 } else {
                                     *(void**)&n->unk00 = 0;
                                     n->unk08 = 0;
-                                    n->unk10 = 0;
+                                    n->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }

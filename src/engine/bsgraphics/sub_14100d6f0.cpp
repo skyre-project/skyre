@@ -13,7 +13,7 @@ namespace {
 // Struct_14100d6f0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100d6f0_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* mgr;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14100d6f0_self) == 0x50, "Struct_14100d6f0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" Struct_14100bac0* sub_14100d6f0(Struct_14100d6f0_self* self, unsigned
     srcLocal[0] = src;
     req.size = size;
     Struct_14100bac0* rec = (Struct_14100bac0*)MMAlloc21(0x18);  // src: GUESS (medium)
-    long long* mgr = (long long*)self->unk48;  // src: GUESS (medium)
+    long long* mgr = (long long*)self->mgr;  // src: GUESS (medium)
     ((void (*)(void*, void*, void*, void*))(*(ID3D11Device_vtbl**)mgr)->CreateBuffer)(mgr, &req, srcLocal, rec);
     void* payload = MMAlloc21(size);  // src: GUESS (medium)
     rec->unk08 = payload;

@@ -45,11 +45,11 @@ namespace {
 // Struct_1411274f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411274f0_a2 {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long sliceBase;           // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
     unsigned long long unk28;           // 28
-    unsigned long long unk30;           // 30
+    unsigned long long sliceMeta;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
     unsigned long long unk40;           // 40
     unsigned long long unk48;           // 48
@@ -59,7 +59,7 @@ struct Struct_1411274f0_a2 {
     int unk64;                          // 64
     int unk68;                          // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* sliceTable;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411274f0_a2) == 0x78, "Struct_1411274f0_a2 layout");
 }
@@ -152,10 +152,10 @@ extern "C" unsigned int sub_1411274f0(hkJobQueue* lpCriticalSection /* src: GUES
     *(int32_t*)buildJob->unk18 = count;
 
     if (count > 0) {
-        uint64_t sliceBase = buildJob->unk10;
-        uint64_t sliceMeta = buildJob->unk30;
+        uint64_t sliceBase = buildJob->sliceBase;
+        uint64_t sliceMeta = buildJob->sliceMeta;
         int32_t sliceCount = buildJob->unk60;
-        void* sliceTable = buildJob->unk70;
+        void* sliceTable = buildJob->sliceTable;
 
         jobs[0].f18 = (uint64_t)buildJob->unk18;
         jobs[0].f28 = buildJob->unk28;

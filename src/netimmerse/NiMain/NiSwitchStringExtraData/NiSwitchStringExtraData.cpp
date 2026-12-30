@@ -19,10 +19,10 @@ namespace {
 // Struct_140f16660_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f16660_dst {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (medium)
     unsigned char _pad_1C[0x4];
     void* unk20;                        // 20
-    int unk28;                          // 28
+    int index;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140f16660_dst) == 0x30, "Struct_140f16660_dst layout");
@@ -103,12 +103,12 @@ NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: G
     Struct_140f16660_dst* dst = (Struct_140f16660_dst*)clone;  // src: GUESS (high)
     NiExtraData_CopyMembers((char*)this, (char*)dst, cloningProcess);
     if (this->ppcValue != nullptr && this->size != 0) {
-        dst->unk18 = this->size;
+        dst->size = this->size;
         int32_t idx = this->index;  // src: GUESS (medium)
         if (idx > -1 && idx < (int32_t)this->size) {
-            dst->unk28 = idx;
+            dst->index = idx;
         } else {
-            dst->unk28 = -1;
+            dst->index = -1;
         }
         dst->unk20 = (char**)crt_NiMalloc(8LL * this->size);
         for (uint32_t i = 0; i < this->size; ++i) {  // src: GUESS (high)
@@ -123,7 +123,7 @@ NiObject* NiSwitchStringExtraData::CreateClone(void* cloningProcess__p /* src: G
         }
     } else {
         dst->unk20 = nullptr;
-        dst->unk18 = 0;
+        dst->size = 0;
     }
     return (NiObject*)(dst);
 }

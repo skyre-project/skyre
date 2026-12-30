@@ -47,8 +47,8 @@ namespace {
 // Struct_140d2d340_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d2d340_v13 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
-    unsigned int unk18;                 // 18
+    void* pdestBuffer;                        // 10  src: GUESS (low)
+    unsigned int size;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140d2d340_v13) == 0x20, "Struct_140d2d340_v13 layout");
@@ -126,14 +126,14 @@ extern "C" long long sub_140d2d340(Struct_140d2d340_a1* actionBuffer /* src: GUE
     int byteCount = stream->unk50 - stream->unk54 - stream->unk4C;
     Struct_140d2d340_v13* heldData = bufferHolder;
     unsigned int unk18 = byteCount + tagEndPosition;
-    bufferHolder->unk18 = unk18;
+    bufferHolder->size = unk18;
     char* pdestBuf = (char*)((void* (*)(GMemoryHeap*, void*, unsigned int, int))mgr->vtbl->AllocAutoHeap_E)(mgr, heldData, unk18, 0);
-    unsigned int size = bufferHolder->unk18;
-    bufferHolder->unk10 = pdestBuf;
+    unsigned int size = bufferHolder->size;
+    bufferHolder->pdestBuffer = pdestBuf;
     GFxStream_ReadToBuffer(unk3E8, pdestBuf, size);
     long long result = GFxStream_TestParseFlagsBit1(unk3E8);
     if ((char)result) {
-        char* unk10 = (char*)bufferHolder->unk10;
+        char* unk10 = (char*)bufferHolder->pdestBuffer;
         unsigned long long currentPosition = 0;
         char ch;
         do {

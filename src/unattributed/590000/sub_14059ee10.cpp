@@ -19,7 +19,7 @@ namespace {
 // Struct_14059ee10_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059ee10_node {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long keptHead;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059ee10_node) == 0x10, "Struct_14059ee10_node layout");
 }
@@ -53,7 +53,7 @@ extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
         int keptCount = 0;  // src: GUESS (medium)
         for (Struct_14059ee10_node* node = (Struct_14059ee10_node*)*(unsigned long long**)&self->unk20; node;
              node = (Struct_14059ee10_node*)*(unsigned long long**)&self->unk20) {
-            *(unsigned long long*)&self->unk20 = node->unk08;
+            *(unsigned long long*)&self->unk20 = node->keptHead;
             unsigned idx = 0;  // src: GUESS (medium)
             bool found = false;
             if (count) {
@@ -67,12 +67,12 @@ extern "C" unsigned sub_14059ee10(Struct_14059e680* self) {
                 found = true;
             }
             if (found) {
-                node->unk08 = keptHead;
+                node->keptHead = keptHead;
                 keptHead = (unsigned long long)node;
                 ++keptCount;
             } else {
             drop:
-                node->unk08 = 0;
+                node->keptHead = 0;
                 operator_delete_sized(node, 16);
             }
         }

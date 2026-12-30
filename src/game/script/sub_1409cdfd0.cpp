@@ -18,7 +18,7 @@ namespace {
 // Struct_1409cdfd0_entry: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409cdfd0_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* refHolder;                        // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_1409cdfd0_entry) == 0x18, "Struct_1409cdfd0_entry layout");
@@ -42,7 +42,7 @@ struct Struct_1409cdfd0_slotTable {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayToFree;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cdfd0_slotTable) == 0x28, "Struct_1409cdfd0_slotTable layout");
 }
@@ -54,7 +54,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src: GUESS (low) */, long long (*release)(void*, void*) /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
     long long retval = 0;  // src: GUESS (low) (last value returned by the release callback)
-    Struct_1409cdfd0_entry* entry = (Struct_1409cdfd0_entry*)slotTable->unk20;  // src: GUESS (medium) (first 0x18-byte slot)
+    Struct_1409cdfd0_entry* entry = (Struct_1409cdfd0_entry*)slotTable->arrayToFree;  // src: GUESS (medium) (first 0x18-byte slot)
     int remaining;  // src: GUESS (medium) (loop counter over slots)
     if (entry) {
         remaining = slotTable->unk04;
@@ -62,8 +62,8 @@ extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src:
             do {
                 --remaining;
                 if (entry->unk10) {
-                    retval = release(entry, &entry->unk08);
-                    Struct_1409cdfd0_refHolder* refHolder = (Struct_1409cdfd0_refHolder*)entry->unk08;  // src: GUESS (medium) (refcounted object in slot)
+                    retval = release(entry, &entry->refHolder);
+                    Struct_1409cdfd0_refHolder* refHolder = (Struct_1409cdfd0_refHolder*)entry->refHolder;  // src: GUESS (medium) (refcounted object in slot)
                     entry->unk10 = 0;
                     if (refHolder) {
                         retval = (unsigned)_InterlockedExchangeAdd((volatile long*)refHolder, -1);
@@ -79,14 +79,14 @@ extern "C" long long sub_1409cdfd0(Struct_1409cdfd0_slotTable* slotTable /* src:
             remaining = slotTable->unk04;
         }
         if (freeArray) {
-            Struct_1409cdfd0_arrayToFree* arrayToFree = (Struct_1409cdfd0_arrayToFree*)slotTable->unk20;  // src: GUESS (medium) (slot array base)
+            Struct_1409cdfd0_arrayToFree* arrayToFree = (Struct_1409cdfd0_arrayToFree*)slotTable->arrayToFree;  // src: GUESS (medium) (slot array base)
             // one-time init of the memory manager guarded by DAT_14369ac98 (2 = initialised)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);  // MemoryManager::OneTimeInit
             MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
             slotTable->unk04 = 0;
             remaining = 0;
-            slotTable->unk20 = 0;
+            slotTable->arrayToFree = 0;
         }
         slotTable->unk08 = remaining;
         slotTable->unk0C = remaining;

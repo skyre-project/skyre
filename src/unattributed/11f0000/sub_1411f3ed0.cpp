@@ -32,7 +32,7 @@ namespace {
 struct Struct_1411f3ed0_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1411f3ed0_node) == 0x18, "Struct_1411f3ed0_node layout");
 }
@@ -64,7 +64,7 @@ extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) 
     if (table) {
         // bucket index = (bucket count - 1) & hash; each bucket is 0x18 bytes
         Struct_1411f3ed0_node* node = &((Struct_1411f3ed0_node*)table)[((unsigned long long)(obj->unk10A4 - 1) & (unsigned long long)hash)];  // src: GUESS (medium) current chain node in the selected bucket
-        bool chainEnd = node->unk10 == nullptr;  // src: GUESS (low) end-of-chain flag
+        bool chainEnd = node->next == nullptr;  // src: GUESS (low) end-of-chain flag
         while (!chainEnd) {
             if (node->unk00 == key) {
                 Struct_1411f3ed0_entry* entry = (Struct_1411f3ed0_entry*)node->unk08;  // src: GUESS (medium) matched entry pointer
@@ -75,7 +75,7 @@ extern "C" long long sub_1411f3ed0(Struct_1411f2e50* mgr /* src: GUESS (medium) 
                 result = held->unk40;
                 break;
             }
-            node = (Struct_1411f3ed0_node*)node->unk10;
+            node = (Struct_1411f3ed0_node*)node->next;
             chainEnd = (char*)node == (char*)obj->unk10B0;
         }
     }

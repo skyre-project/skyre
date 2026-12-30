@@ -110,10 +110,10 @@ struct Struct_140545f80_a1 {
     unsigned char _pad_4[0xC];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    int unk18;  // 18
+    int grpFlag;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     unsigned char unk20[0x18];          // 20
-    unsigned int unk38;                 // 38
+    unsigned int groupCount;                 // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
 };
 static_assert(sizeof(Struct_140545f80_a1) == 0x40, "Struct_140545f80_a1 layout");
@@ -225,12 +225,12 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
     // resize the group array
     bool skipToFill = false;  // src: GUESS (low)
     if (!idCount) {
-        int grpFlag = table->unk18;  // src: GUESS (medium)
+        int grpFlag = table->grpFlag;  // src: GUESS (medium)
         char* base = (char*)&table->unk20;  // src: GUESS (medium)
         Struct_140545f80_grpCur* grpData = (Struct_140545f80_grpCur*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
-        if (grpData && table->unk38) {
+        if (grpData && table->groupCount) {
             Struct_140545f80_grpCur_2* grpCur = (Struct_140545f80_grpCur_2*)(grpFlag >= 0 ? *(char**)base : base);  // src: GUESS (medium)
-            unsigned long long remaining = table->unk38;  // src: GUESS (medium)
+            unsigned long long remaining = table->groupCount;  // src: GUESS (medium)
             do {
                 if (*(void**)grpCur) {
                     BSTArrayHeapAllocator_Deallocate((void**)grpCur);
@@ -243,27 +243,27 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
             } while (remaining);
             idCount = s.size;
         }
-        table->unk38 = groupCount;
+        table->groupCount = groupCount;
     } else {
-        unsigned oldGroupCount = table->unk38;  // src: GUESS (medium)
+        unsigned oldGroupCount = table->groupCount;  // src: GUESS (medium)
         if (idCount == oldGroupCount) {
-            table->unk38 = groupCount;
+            table->groupCount = groupCount;
         } else {
-            unsigned groupCap = (unsigned int)table->unk18 & 0x7FFFFFFFu;  // src: GUESS (medium)
+            unsigned groupCap = (unsigned int)table->grpFlag & 0x7FFFFFFFu;  // src: GUESS (medium)
             bool store = true;  // src: GUESS (medium)
             if (idCount <= groupCap) {
                 if (idCount < oldGroupCount) {
-                    sub_140545180((char*)&table->unk18, idCount, oldGroupCount - idCount);
+                    sub_140545180((char*)&table->grpFlag, idCount, oldGroupCount - idCount);
                 } else {
-                    sub_140545120((char*)&table->unk18, oldGroupCount, groupCount - oldGroupCount);
+                    sub_140545120((char*)&table->grpFlag, oldGroupCount, groupCount - oldGroupCount);
                 }
                 idCount = s.size;
             } else {
-                bool ok = groupCap == 0 ? BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)&table->unk18, idCount, 0x18, 0x18)
-                                        : BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)&table->unk18, idCount, oldGroupCount, 0, 0, 0x18, 0x18);
+                bool ok = groupCap == 0 ? BSTSmallArrayHeapAllocatorCore_Allocate((unsigned*)&table->grpFlag, idCount, 0x18, 0x18)
+                                        : BSTSmallArrayHeapAllocatorCore_Reallocate((unsigned*)&table->grpFlag, idCount, oldGroupCount, 0, 0, 0x18, 0x18);
                 if (ok) {
-                    oldGroupCount = table->unk38;
-                    sub_140545120((char*)&table->unk18, oldGroupCount, groupCount - oldGroupCount);
+                    oldGroupCount = table->groupCount;
+                    sub_140545120((char*)&table->grpFlag, oldGroupCount, groupCount - oldGroupCount);
                     idCount = s.size;
                 } else {
                     idCount = s.size;
@@ -271,7 +271,7 @@ extern "C" void sub_140545f80(Struct_140545f80_a1* table /* src: GUESS (medium) 
                 }
             }
             if (store)
-                table->unk38 = groupCount;
+                table->groupCount = groupCount;
         }
     }
 

@@ -23,7 +23,7 @@ struct Struct_14106bc00_lhs {
     unsigned int unk3C;                 // 3C
     void* unk40;                        // 40
     unsigned char _pad_48[0x8];
-    unsigned int unk50;  // 50
+    unsigned int count;  // 50  src: GUESS (low)
     unsigned char _pad_54[0x4];
 };
 static_assert(sizeof(Struct_14106bc00_lhs) == 0x58, "Struct_14106bc00_lhs layout");
@@ -37,9 +37,9 @@ extern "C" char sub_14106bc00(Struct_14106bc00_lhs* lhs /* src: GUESS (medium) *
     unsigned short rhsValue;  // src: GUESS (high) element from rhs array
     char result;  // src: GUESS (high) carries differed into the final return
 
-    count = lhs->unk50;
+    count = lhs->count;
     differed = 0;
-    if (count != rhs->unk50)
+    if (count != rhs->count)
         return 1;
     index = 0;
     if (count) {

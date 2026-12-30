@@ -8,7 +8,7 @@ namespace {
 struct Struct_1404bf610_s {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404bf610_s) == 0x18, "Struct_1404bf610_s layout");
@@ -18,9 +18,9 @@ namespace {
 // Struct_1404bf610_d: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404bf610_d {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404bf610_d) == 0x18, "Struct_1404bf610_d layout");
@@ -47,7 +47,7 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
     try {
         Struct_1404bf610_s* s = src;  // src: GUESS (medium) source array base as bytes
         Struct_1404bf610_d* d = dst;  // src: GUESS (medium) destination array base as bytes
-        unsigned srcCount = s->unk10;  // src: GUESS (medium) element count of source array
+        unsigned srcCount = s->count;  // src: GUESS (medium) element count of source array
         unsigned copied;  // src: GUESS (medium) elements copied so far
         unsigned dstCount;  // src: GUESS (medium) destination count
         unsigned dstCap;  // src: GUESS (medium) destination capacity
@@ -63,7 +63,7 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
         __m128i* srcIt;  // src: GUESS (medium) source iterator
         unsigned newIdx;  // src: GUESS (medium) index returned by allocator
 
-        if (d->unk10 >= srcCount) {
+        if (d->count >= srcCount) {
             copied = 0;
             if (!srcCount)
                 goto LABEL_13;
@@ -76,22 +76,22 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
                     copied++;
                     srcIt++;
                 } while (srcIt != srcEnd);
-                srcCount = s->unk10;
+                srcCount = s->count;
             }
-            if (!srcCount || (dstCount = d->unk10, srcCount == dstCount) || (dstCap = d->unk08, srcCount <= dstCap) || (dstCap ? (ok = BSTArrayHeapAllocator_Reallocate(d, srcCount, dstCount, 0, 0, 0x10)) : (ok = BSTArrayHeapAllocator_Allocate(d, srcCount, 0x10)), ok)) {
+            if (!srcCount || (dstCount = d->count, srcCount == dstCount) || (dstCap = d->capacity, srcCount <= dstCap) || (dstCap ? (ok = BSTArrayHeapAllocator_Reallocate(d, srcCount, dstCount, 0, 0, 0x10)) : (ok = BSTArrayHeapAllocator_Allocate(d, srcCount, 0x10)), ok)) {
             LABEL_13:
-                d->unk10 = srcCount;
+                d->count = srcCount;
             }
             return 1;
         }
 
-        cap = d->unk08;
+        cap = d->capacity;
         if (cap >= srcCount || (f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable,
                                 f.arr = d,
-                                (ret = BSTArrayBase_SetAllocSize(&d->unk10, &f, cap, srcCount, 0x10)) != 0)) {
-            dstCount2 = d->unk10;
+                                (ret = BSTArrayBase_SetAllocSize(&d->count, &f, cap, srcCount, 0x10)) != 0)) {
+            dstCount2 = d->count;
             outIdx = 0;
-            srcCount2 = s->unk10;
+            srcCount2 = s->count;
             if (srcCount2) {
                 srcCur = (__m128i*)s->unk00;
                 srcEnd = &((__m128i*)srcCur)[(unsigned long long)srcCount2];
@@ -100,8 +100,8 @@ extern "C" char sub_1404bf610(Struct_1404bf610_s* src /* src: GUESS (medium) */,
                         if (outIdx >= dstCount2) {
                             f.vt = (void**)BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                             f.arr = d;
-                            newIdx = BSTArrayBase_AddUninitialized(&d->unk10, &f,
-                                                                   d->unk08, 0x10);
+                            newIdx = BSTArrayBase_AddUninitialized(&d->count, &f,
+                                                                   d->capacity, 0x10);
                             f.vt = (void**)BSTArrayBase_IAllocatorFunctor_vftable;
                             if (newIdx != 0xFFFFFFFF)
                                 _mm_storeu_si128(&((__m128i*)d->unk00)[(unsigned long long)newIdx],

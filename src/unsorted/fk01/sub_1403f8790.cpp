@@ -50,7 +50,7 @@ namespace {
 // Struct_1403f8790_hk3Coll: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f8790_hk3Coll {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int filterInfo;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f8790_hk3Coll) == 0x30, "Struct_1403f8790_hk3Coll layout");
 }
@@ -406,7 +406,7 @@ extern "C" void sub_1403f8790(bhkCartTether* cartLink /* src: GUESS (medium) */,
             Struct_1403f8790_hk3Coll* hk3Coll = (Struct_1403f8790_hk3Coll*)(cartHavok ? (char*)&cartHavok->unk20 : nullptr);
             uint32_t filterInfo = 0;
             if (cartHavok && hk3Coll)
-                filterInfo = hk3Coll->unk2C;
+                filterInfo = hk3Coll->filterInfo;
 
             bhkWorld_SetCollisionGroup(mountNode, filterInfo >> 16, 1, 0);
             cinfo.collisionFilterInfo = (filterInfo & 0xFFFFFF80u) | 0x21u;

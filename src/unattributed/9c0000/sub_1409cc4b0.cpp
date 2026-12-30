@@ -7,9 +7,9 @@
 namespace {
 // Struct_1409cc4b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409cc4b0_self {
-    long long unk00;  // 00
+    long long slotArray;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int retval;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409cc4b0_self) == 0x18, "Struct_1409cc4b0_self layout");
@@ -18,9 +18,9 @@ static_assert(sizeof(Struct_1409cc4b0_self) == 0x18, "Struct_1409cc4b0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" __int64 sub_1409cc4b0(Struct_1409cc4b0_self* self /* src: GUESS (medium) */, unsigned int startIdx /* src: GUESS (medium) */, unsigned int releaseCount /* src: GUESS (medium) */) {
-    __int64 retval = self->unk10;  // src: GUESS (medium)
+    __int64 retval = self->retval;  // src: GUESS (medium)
     s64 start = startIdx;  // src: GUESS (medium)
-    __int64 slotArray = self->unk00;  // src: GUESS (medium)
+    __int64 slotArray = self->slotArray;  // src: GUESS (medium)
     if (releaseCount == (unsigned int)retval) {
         // Releasing the whole array.
         if (slotArray) {
@@ -38,7 +38,7 @@ extern "C" __int64 sub_1409cc4b0(Struct_1409cc4b0_self* self /* src: GUESS (medi
                     --remainingCount;
                 } while (remainingCount);
             }
-            self->unk10 = 0;
+            self->retval = 0;
         }
     } else {
         // Releasing a sub-range, then shifting the tail down.
@@ -52,11 +52,11 @@ extern "C" __int64 sub_1409cc4b0(Struct_1409cc4b0_self* self /* src: GUESS (medi
                 slot += 2;
                 --remainingCount;
             } while (remainingCount);
-            retval = self->unk10;
-            slotArray = self->unk00;
+            retval = self->retval;
+            slotArray = self->slotArray;
         }
-        BSTArrayBase_MoveItems(&self->unk10, (char*)slotArray, startIdx, startIdx + releaseCount, retval - start - releaseCount, 0x10);  // src: GUESS (low)
-        self->unk10 -= releaseCount;
+        BSTArrayBase_MoveItems(&self->retval, (char*)slotArray, startIdx, startIdx + releaseCount, retval - start - releaseCount, 0x10);  // src: GUESS (low)
+        self->retval -= releaseCount;
     }
     return retval;  // src: GUESS (low)
 }

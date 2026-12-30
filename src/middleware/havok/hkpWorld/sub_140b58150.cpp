@@ -43,7 +43,7 @@ namespace {
 struct Struct_140b58150_q {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacity;                          // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b58150_q) == 0x10, "Struct_140b58150_q layout");
 }
@@ -126,7 +126,7 @@ extern "C" void sub_140b58150(hkpWorld* world /* src: GUESS (high) */, hkStatist
         hkStatisticsCollector_addNormalChunk(statsCollector, (void*)"pendingOperationQueues", (void*)world->pendingOperationQueues, 0x20, 0);
         Struct_140b58150_q* q = (Struct_140b58150_q*)*(char**)world->pendingOperationQueues;
         if (q) {
-            int cap = q->unk0C;
+            int cap = q->capacity;
             if (cap >= 0 || (char)statsCollector->includeUnmanagedArrayMemory != 0) {
                 unsigned alloc_sz = hkStatisticsCollector_getAllocatedSize(q->unk00, (unsigned)(cap & 0x3FFFFFFF) * 0x28);
                 call_v28((char*)statsCollector, "pendingOperationQueuesArray", q->unk00, q->unk08 * 0x28, alloc_sz);

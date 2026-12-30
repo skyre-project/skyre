@@ -99,7 +99,7 @@ struct Struct_14085fa50_dst {
     float unk08;                        // 08
     unsigned char _pad_C[0x8];
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float dist;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085fa50_dst) == 0x20, "Struct_14085fa50_dst layout");
@@ -110,8 +110,8 @@ namespace {
 struct Struct_14085fa50_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    Struct_14085fa50_list* unk08;       // 08
-    Struct_14085fa50_entry* unk10;      // 10
+    Struct_14085fa50_list* list;       // 08  src: GUESS (low)
+    Struct_14085fa50_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14085fa50_entry) == 0x18, "Struct_14085fa50_entry layout");
 }
@@ -122,7 +122,7 @@ struct Struct_14085fa50_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14085fa50_list) == 0x20, "Struct_14085fa50_list layout");
@@ -192,12 +192,12 @@ extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium)
     if (table) {
         unsigned mask = self->capacity - 1;  // src: GUESS (medium)
         Struct_14085fa50_entry* entry = &((Struct_14085fa50_entry*)table)[(hash & mask)];  // src: GUESS (medium)
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             char* sentinel = (char*)self->sentinel;  // src: GUESS (medium)
             do {
                 if (entry->unk00 == key) {
-                    Struct_14085fa50_list* list = entry->unk08;  // src: GUESS (medium)
-                    unsigned count = list->unk18;  // src: GUESS (medium)
+                    Struct_14085fa50_list* list = entry->list;  // src: GUESS (medium)
+                    unsigned count = list->count;  // src: GUESS (medium)
                     if (count) {
                         Struct_14085fa50_begin* begin = (Struct_14085fa50_begin*)list->unk08;  // src: GUESS (medium)
                         char* end = (char*)((Struct_14085fa50_begin_el*)begin)[count].unk00;  // src: GUESS (medium)
@@ -227,7 +227,7 @@ extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium)
                                     dst->unk08 = z;
                                     *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk0C = 0;
                                     dst->unk14 = 0;
-                                    dst->unk18 = dist;
+                                    dst->dist = dist;
                                     *(uint64_t*)((Struct_14085fa50_dst_2*)dst)->unk1C = 0x3F800000ULL;
                                 }
                                 p = (Struct_14085fa50_p*)((Struct_14085fa50_p_2*)p)->unk18;
@@ -236,7 +236,7 @@ extern "C" void sub_14085fa50(clib::BSTScatterTable* self /* src: GUESS (medium)
                     }
                     break;
                 }
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((char*)entry != sentinel);
         }
     }

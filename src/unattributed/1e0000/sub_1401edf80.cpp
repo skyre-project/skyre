@@ -32,7 +32,7 @@ struct Struct_1401edf80_group {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1401edf80_group) == 0x128, "Struct_1401edf80_group layout");
@@ -51,7 +51,7 @@ extern "C" unsigned sub_1401edf80(Struct_1401edf80_node* node /* src: GUESS (med
     if (node) {
         Struct_1401edf80_group* group = (Struct_1401edf80_group*)(*(char* (**)(char*))(node->unk00)->unk18)((char*)node);  // src: GUESS (medium)
         if (group) {
-            unsigned childCount = group->unk122;  // src: GUESS (medium)
+            unsigned childCount = group->childCount;  // src: GUESS (medium)
             for (unsigned i = 0; i < childCount; ++i) {  // src: GUESS (high)
                 Opaque_1401edf80_child* child = (Opaque_1401edf80_child*)((char**)group->unk118)[i];  // src: GUESS (medium)
                 if (child) {

@@ -38,7 +38,7 @@ static_assert(sizeof(Struct_140512120_child) == 0x10, "Struct_140512120_child la
 namespace {
 // Struct_140512120_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140512120_ctxPtr {
-    void* unk00;  // 00
+    void* ctxObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_ctxPtr) == 0x8, "Struct_140512120_ctxPtr layout");
 }
@@ -58,9 +58,9 @@ namespace {
 // Struct_140512120_childRef: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140512120_childRef {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int expected;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x18];
-    void* unk28;  // 28
+    void* link;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_childRef) == 0x30, "Struct_140512120_childRef layout");
 }
@@ -69,7 +69,7 @@ namespace {
 // Struct_140512120_ctxObj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140512120_ctxObj {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* ctxSub;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_ctxObj) == 0x10, "Struct_140512120_ctxObj layout");
 }
@@ -79,8 +79,8 @@ namespace {
 struct Struct_140512120_link {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* linkB;                        // 10  src: GUESS (low)
+    void* linkA;                        // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140512120_link) == 0x20, "Struct_140512120_link layout");
 }
@@ -123,18 +123,18 @@ extern "C" char sub_140512120(Struct_140512120_self* self /* src: GUESS (medium)
             continue;
 
         Struct_140512120_childRef* childRef = (Struct_140512120_childRef*)child;  // src: GUESS (medium)
-        _InterlockedIncrement((volatile long*)&childRef->unk0C);
-        Struct_140512120_ctxObj* ctxObj = (Struct_140512120_ctxObj*)ctxPtr->unk00;  // src: GUESS (medium)
-        BSCullingProcess* ctxSub = (BSCullingProcess*)ctxObj->unk08;  // src: GUESS (medium)
+        _InterlockedIncrement((volatile long*)&childRef->expected);
+        Struct_140512120_ctxObj* ctxObj = (Struct_140512120_ctxObj*)ctxPtr->ctxObj;  // src: GUESS (medium)
+        BSCullingProcess* ctxSub = (BSCullingProcess*)ctxObj->ctxSub;  // src: GUESS (medium)
         float pos[3];  // src: GUESS (low)
         pos[0] = *(float*)&ctxSub->planes.basePlaneStates;
         pos[1] = *(float*)&ctxSub->planes.unk68;
         pos[2] = *(float*)&ctxSub->planes.unk6C;
 
-        Struct_140512120_link* link = (Struct_140512120_link*)childRef->unk28;  // src: GUESS (medium)
+        Struct_140512120_link* link = (Struct_140512120_link*)childRef->link;  // src: GUESS (medium)
         if (link) {
-            BSMultiBoundNode* linkA = (BSMultiBoundNode*)link->unk18;  // src: GUESS (low)
-            BSMultiBoundNode* linkB = (BSMultiBoundNode*)link->unk10;  // src: GUESS (low)
+            BSMultiBoundNode* linkA = (BSMultiBoundNode*)link->linkA;  // src: GUESS (low)
+            BSMultiBoundNode* linkB = (BSMultiBoundNode*)link->linkB;  // src: GUESS (low)
             ret = BGSTerrainNode_CheckNodeIntersectsViewFrustum2D((char*)link->unk00) ? 1 : 0;
             if (ret) {
                 if (linkA) {
@@ -155,18 +155,18 @@ extern "C" char sub_140512120(Struct_140512120_self* self /* src: GUESS (medium)
 
         if (childRef) {
             Struct_140512120_base* base = (Struct_140512120_base*)BSResource_EntryDB_BGSBtrDB_DB_pInstance;  // src: GUESS (medium)
-            unsigned int expected = childRef->unk0C;  // src: GUESS (medium)
+            unsigned int expected = childRef->expected;  // src: GUESS (medium)
             unsigned int prevState;  // src: GUESS (low)
             do {
                 while (1) {
                     prevState = expected;
                     if (expected == 0x30000001u)
                         break;
-                    expected = _InterlockedCompareExchange((volatile long*)&childRef->unk0C, expected - 1, expected);
+                    expected = _InterlockedCompareExchange((volatile long*)&childRef->expected, expected - 1, expected);
                     if (expected == prevState)
                         goto LABEL_22;
                 }
-                expected = _InterlockedCompareExchange((volatile long*)&childRef->unk0C, 0x40000000L, 0x30000001L);
+                expected = _InterlockedCompareExchange((volatile long*)&childRef->expected, 0x40000000L, 0x30000001L);
             } while (expected != 0x30000001u);
             BSResource_EntryQueue_Push_14ca0((char*)&base->unk1F8, (char*)childRef, base->unk228 + 1);
         }

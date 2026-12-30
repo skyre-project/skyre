@@ -42,7 +42,7 @@ namespace {
 // Struct_1408eb9a0_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1408eb9a0_owner {
     unsigned char _pad_0[0x118];
-    char* unk118;  // 118
+    char* req;  // 118  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408eb9a0_owner) == 0x120, "Struct_1408eb9a0_owner layout");
 }
@@ -106,7 +106,7 @@ void CombatPathT_Orbit_Location::LoadGame_1408eb910(BGSLoadGameBuffer* buf /* sr
 unsigned int CombatPathT_Orbit_Location::UpdatePathRequest() {
     SKD_FN(1408eb9a0);
     Struct_1408eb9a0_owner* owner = (Struct_1408eb9a0_owner*)this->request;  // src: GUESS (low)
-    BSPathingRequest* req = (BSPathingRequest*)owner->unk118;  // src: GUESS (low)
+    BSPathingRequest* req = (BSPathingRequest*)owner->req;  // src: GUESS (low)
     RefHold_1408eb9a0 g;  // src: GUESS (medium) holds a ref on req, released on scope exit
     g.p = (char*)req;
     if (req)

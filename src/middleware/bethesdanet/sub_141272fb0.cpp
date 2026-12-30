@@ -6,9 +6,9 @@ namespace {
 // Struct_141272fb0_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141272fb0_p {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141272fb0_p) == 0x18, "Struct_141272fb0_p layout");
@@ -30,7 +30,7 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
     if (n == 0) {
         data = (void**)p->unk00;
         if (data) {
-            cnt = p->unk10;
+            cnt = p->count;
             if (cnt) {
                 k = cnt;
                 do {
@@ -42,12 +42,12 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
         }
         goto store;
     }
-    cnt = p->unk10;
+    cnt = p->count;
     if (n == cnt) {
         r = true;
         goto store;
     }
-    cap = p->unk08;
+    cap = p->capacity;
     if (n > cap) {
         if (cap)
             r = BSTArrayHeapAllocator_Reallocate((void**)self, n, cnt, 0, 0, 0x10);
@@ -55,7 +55,7 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
             r = BSTArrayHeapAllocator_Allocate((void**)self, n, cap + 0x10);
         if (!r)
             return r;
-        cnt = p->unk10;
+        cnt = p->count;
         DefaultConstructRange(self, cnt, n - cnt);
         goto store;
     }
@@ -65,6 +65,6 @@ extern "C" bool sub_141272fb0(void* self, unsigned n) {
     }
     DefaultConstructRange(self, cnt, n - cnt);
 store:
-    p->unk10 = n;
+    p->count = n;
     return r;
 }

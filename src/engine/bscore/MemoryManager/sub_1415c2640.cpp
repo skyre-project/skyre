@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415c2640_writePtr) == 0x10, "Struct_1415c2640_write
 namespace {
 // Struct_1415c2640_poolBounds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415c2640_poolBounds {
-    void* unk00;  // 00
+    void* writePtr;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415c2640_poolBounds) == 0x8, "Struct_1415c2640_poolBounds layout");
 }
@@ -40,8 +40,8 @@ extern "C" char DAT_141b58020[];
 extern "C" __int64 sub_1415c2640(__int64 ctx /* src: GUESS (low) */, __int64*** srcVecRef /* src: GUESS (medium) */) {
     Struct_1415c2640_poolBounds* poolBounds = (Struct_1415c2640_poolBounds*)g_MenuGlobals_FreeStaticBuffer_vector;  // global pool first/last pair (src: GUESS (low))
     void** gLast = (void**)poolBounds + 1;  // src: GUESS (low)
-    ReleaseRecordBlockRange(poolBounds->unk00, *gLast);  // src: GUESS (low)
-    Struct_1415c2640_writePtr* writePtr = (Struct_1415c2640_writePtr*)poolBounds->unk00;  // src: GUESS (medium) next free string slot
+    ReleaseRecordBlockRange(poolBounds->writePtr, *gLast);  // src: GUESS (low)
+    Struct_1415c2640_writePtr* writePtr = (Struct_1415c2640_writePtr*)poolBounds->writePtr;  // src: GUESS (medium) next free string slot
     *gLast = writePtr;
     Struct_1415c2640_srcVec* srcVec = (Struct_1415c2640_srcVec*)**srcVecRef;  // src: GUESS (medium) source string-pointer vector
     if (srcVec) {
@@ -58,8 +58,8 @@ extern "C" __int64 sub_1415c2640(__int64 ctx /* src: GUESS (low) */, __int64*** 
                     writePtr->unk00 = 0;
                     const char* str = str_Empty_19;  // src: GUESS (low) default empty string
                     writePtr->unk08 = 0;
-                    if (srcEntry->unk00)
-                        str = (char*)srcEntry->unk00;
+                    if (srcEntry->writePtr)
+                        str = (char*)srcEntry->writePtr;
                     BSString_Set_0d710(writePtr, str, 0);
                     writePtr = (Struct_1415c2640_writePtr*)((char*)*gLast + 0x10);
                     *gLast = writePtr;

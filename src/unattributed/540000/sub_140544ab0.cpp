@@ -34,7 +34,7 @@ namespace {
 struct Struct_140544ab0_entryData {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int lookupFlag;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140544ab0_entryData) == 0x18, "Struct_140544ab0_entryData layout");
@@ -48,7 +48,7 @@ struct Struct_140544ab0_table {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* bucketArr;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140544ab0_table) == 0x30, "Struct_140544ab0_table layout");
 }
@@ -57,8 +57,8 @@ namespace {
 // Struct_140544ab0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long entryData;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140544ab0_node) == 0x18, "Struct_140544ab0_node layout");
 }
@@ -66,10 +66,10 @@ static_assert(sizeof(Struct_140544ab0_node) == 0x18, "Struct_140544ab0_node layo
 namespace {
 // Struct_140544ab0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140544ab0_ctx {
-    long long unk00;                    // 00
+    long long table;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long refData;                    // 18  src: GUESS (low)
     char unk20;                         // 20
     unsigned char _pad_21[0x7];
 };
@@ -131,21 +131,21 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
     lookupFlag = 0;
     ownerData = (Opaque_140544ab0_ownerData*)*owner;
     tag = ctx->unk08;
-    table = (Struct_140544ab0_table*)ctx->unk00;
-    refData = (Opaque_140544ab0_refData*)ctx->unk18;
+    table = (Struct_140544ab0_table*)ctx->table;
+    refData = (Opaque_140544ab0_refData*)ctx->refData;
     BSCRC32_CRC_8Bytes(&hashIdx, (unsigned long long)fixedKey);
-    bucketArr = (char*)table->unk28;
+    bucketArr = (char*)table->bucketArr;
     if (bucketArr) {
         node = ARRAY_ELEMENT(Struct_140544ab0_node, bucketArr, (hashIdx & (unsigned)(table->unk0C - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (long long)fixedKey) {
-                node = (Struct_140544ab0_node*)node->unk10;
+                node = (Struct_140544ab0_node*)node->next;
                 if ((long long*)node == (long long*)table->unk18)
                     goto LABEL_8;
             }
-            entryData = (Struct_140544ab0_entryData*)node->unk08;
+            entryData = (Struct_140544ab0_entryData*)node->entryData;
             if (entryData) {
-                lookupFlag = entryData->unk10;
+                lookupFlag = entryData->lookupFlag;
                 argsB[0] = ownerData;
                 argsB[1] = (void*)tag;
                 idx = find_record_match((long long*)entryData, (long long*)refData, 0, (long long*)argsB);
@@ -160,7 +160,7 @@ extern "C" long long sub_140544ab0(Struct_140544ab0_ctx* ctx /* src: GUESS (medi
         }
     }
 LABEL_8:
-    if ((unsigned)BSFixedString_length((char* const*)ctx->unk18) && lookupFlag == 1) {
+    if ((unsigned)BSFixedString_length((char* const*)ctx->refData) && lookupFlag == 1) {
         target = (Struct_140544ab0*)ctx->unk10;
         count = g_ShutdownStaticData_BSTArrayBase_2;
         newCount = target->unk18 + count;

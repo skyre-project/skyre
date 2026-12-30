@@ -9,7 +9,7 @@ namespace {
 struct Struct_140ecd2a0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;                        // 10
+    void* link;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
 };
 static_assert(sizeof(Struct_140ecd2a0_self) == 0x20, "Struct_140ecd2a0_self layout");
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ecd2a0_self) == 0x20, "Struct_140ecd2a0_self layo
 extern "C" void** sub_140ecd2a0(Struct_140ecd2a0_self* self /* src: GUESS (high) */, Opaque_140ecd2a0_payload* payload /* src: GUESS (low) */) {
     void** link = (void**)self + 1;  // src: GUESS (medium) -- the link slot after self[0]
     self->unk00 = payload;
-    self->unk10 = link;
+    self->link = link;
     *link = 0;
     self->unk18 = 0;
     return (void**)self;

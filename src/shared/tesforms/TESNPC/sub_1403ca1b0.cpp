@@ -9,7 +9,7 @@ namespace {
 struct Struct_1403ca1b0_self {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403ca1b0_self) == 0x18, "Struct_1403ca1b0_self layout");
@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_1403ca1b0_self) == 0x18, "Struct_1403ca1b0_self layo
 extern "C" int VisitNodeTreeRecursive_cb8b0(void* a, BGSHeadPart* elem);  // 1403cb8b0
 
 extern "C" unsigned long long sub_1403ca1b0(Struct_1403ca1b0_self* self, Struct_1403cb8b0* ctx /* src: GUESS (low) */) {
-    unsigned int count = self->unk10;  // src: GUESS (medium)
+    unsigned int count = self->count;  // src: GUESS (medium)
     if (count == 0) return 1;
     void** it = (void**)self->unk00;
     void** end = it + count;  // src: GUESS (medium)

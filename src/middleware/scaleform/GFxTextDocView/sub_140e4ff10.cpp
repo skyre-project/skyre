@@ -28,7 +28,7 @@ struct Struct_140e4ff10_fields {
     int unk2C;                          // 2C
     unsigned short unk30;               // 30
     unsigned char _pad_32[0x6];
-    unsigned char unk38;  // 38
+    unsigned char flags;  // 38  src: GUESS (low)
     unsigned char _pad_39[0x7];
 };
 static_assert(sizeof(Struct_140e4ff10_fields) == 0x40, "Struct_140e4ff10_fields layout");
@@ -40,7 +40,7 @@ extern "C" BSScaleformMovieLoadRecord* GFxTextDocView_GetSelectionHighlighterDes
 extern "C" void* sub_140e4ff10(GFxTextDocView* task /* src: GUESS (medium) */, int newValue /* src: GUESS (medium) */) {
     Struct_140e4ff10_subObject* subObject = (Struct_140e4ff10_subObject*)GFxTextDocView_GetSelectionHighlighterDesc_4dcf0((char*)task);  // src: GUESS (low)
     Struct_140e4ff10_fields* fields = (Struct_140e4ff10_fields*)subObject;  // src: GUESS (low)
-    unsigned char flags = fields->unk38;  // src: GUESS (medium)
+    unsigned char flags = fields->flags;  // src: GUESS (medium)
     int curValue;  // src: GUESS (medium)
     if ((flags & 8) != 0) {
         curValue = fields->unk2C;
@@ -54,7 +54,7 @@ extern "C" void* sub_140e4ff10(GFxTextDocView* task /* src: GUESS (medium) */, i
         curValue = valueBits;
     }
     if (curValue != newValue) {
-        fields->unk38 = flags | 8;
+        fields->flags = flags | 8;
         fields->unk2C = newValue;
         subObject = (Struct_140e4ff10_subObject*)(task->pHighlight);
         subObject->unk30 = 0;

@@ -15,7 +15,7 @@ struct Struct_141104690_a1 {
     int unk2C;                          // 2C
     void* unk30;                        // 30
     int unk38;                          // 38
-    int unk3C;                          // 3C
+    int capacity;                          // 3C  src: GUESS (low)
     void* unk40;                        // 40
     unsigned char unk48[0x18];          // 48  src: SHAPE (embedded object: address only)
     unsigned char unk60[0x8];           // 60  src: SHAPE (embedded object: address only)
@@ -41,12 +41,12 @@ extern "C" void** sub_141104690(Struct_141104690_a1* self /* src: GUESS (high) *
     if (p)
         hkReferencedObject_RemoveReference(p);
     self->unk40 = 0;
-    int cap = self->unk3C;
+    int cap = self->capacity;
     self->unk38 = 0;
     if (cap >= 0)
         ((void (*)(hkMemoryAllocator*, void*, unsigned int))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, self->unk30, 8 * (cap & 0x3fffffff));
     self->unk30 = 0;
-    self->unk3C = 0x80000000;
+    self->capacity = 0x80000000;
 
     char* arr = (char*)self->unk20;
     long long i = self->unk28 - 1;

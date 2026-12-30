@@ -14,7 +14,7 @@ namespace {
 // Struct_1402a2740_cellB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a2740_cellB {
     unsigned char _pad_0[0x40];
-    unsigned short unk40;  // 40
+    unsigned short flags;  // 40  src: GUESS (medium)
     unsigned char _pad_42[0x6];
 };
 static_assert(sizeof(Struct_1402a2740_cellB) == 0x48, "Struct_1402a2740_cellB layout");
@@ -77,11 +77,11 @@ extern "C" unsigned short* sub_1402a2740(Opaque_1402a2740_unused* unused /* src:
             landData->GetMinMaxLandHeight((char*)v14_s);
             float height = TESObjectCELL_GetExteriorWaterHeight((TESObjectCELL*)req->unk08);  // src: GUESS (low)
             Struct_1402a2740_cellB* cellB = (Struct_1402a2740_cellB*)req->unk08;  // src: GUESS (medium)
-            unsigned short flags = cellB->unk40;  // src: GUESS (medium)
+            unsigned short flags = cellB->flags;  // src: GUESS (medium)
             unsigned short clearedFlags = flags & 0xFFFD;  // src: GUESS (low)
             unsigned short newFlags = flags | 2;  // src: GUESS (low)
             if (height <= minHeight) newFlags = clearedFlags;
-            cellB->unk40 = newFlags;
+            cellB->flags = newFlags;
             if (bUseWater_Water) {
                 TESObjectCELL* cellRef = (TESObjectCELL*)(req->unk08);  // src: GUESS (medium)
                 if ((((char*)cellRef)[0x40] & 2) != 0 && !((char*)cellRef)[0x45]) {

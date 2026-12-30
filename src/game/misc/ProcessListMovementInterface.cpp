@@ -62,7 +62,7 @@ struct Opaque_140779f00_dispatchTarget;
 namespace {
 // Struct_140779e30_ctrlSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140779e30_ctrlSlot {
-    void* unk00;  // 00
+    void* ctrl;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140779e30_ctrlSlot) == 0x8, "Struct_140779e30_ctrlSlot layout");
 }
@@ -159,7 +159,7 @@ void ProcessListMovementInterface::ForOneMovementController(unsigned int aID /* 
         ActorRefGuard formGuard{(char*)actor};  // src: GUESS (medium)
         _InterlockedIncrement((volatile long*)&(((Struct_140779e30_actor_2*)actor)->unk28));
         Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC((char*)actor);  // src: GUESS (medium)
-        Struct_140779e30_ctrl* ctrl = (Struct_140779e30_ctrl*)ctrlSlot->unk00;  // src: GUESS (medium)
+        Struct_140779e30_ctrl* ctrl = (Struct_140779e30_ctrl*)ctrlSlot->ctrl;  // src: GUESS (medium)
         ControllerGuard ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
         volatile long* rc = (volatile long*)&ctrl->unk08;  // src: GUESS (medium)
         if (ctrl) {
@@ -191,7 +191,7 @@ void ProcessListMovementInterface::ForEachMovementController(Opaque_140779f00_di
         actorGuard.p = actorRef;
         if (actorRef) {
             Struct_140779e30_ctrlSlot* ctrlSlot = (Struct_140779e30_ctrlSlot*)Actor_QMovementControllerNPC(actorRef);  // src: GUESS (low)
-            Struct_140779f00_ctrl* ctrl = (Struct_140779f00_ctrl*)ctrlSlot->unk00;  // src: GUESS (low)
+            Struct_140779f00_ctrl* ctrl = (Struct_140779f00_ctrl*)ctrlSlot->ctrl;  // src: GUESS (low)
             ControllerGuard_140779f00 ctrlGuard{(char*)ctrl};  // src: GUESS (medium)
             if (ctrl) {
                 // Extra reference taken on the controller before dispatch

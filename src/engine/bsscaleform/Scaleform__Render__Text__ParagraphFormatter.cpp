@@ -172,7 +172,7 @@ namespace {
 struct Struct_140e49670_layout {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long paraStyle;           // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -182,20 +182,20 @@ struct Struct_140e49670_layout {
     int unk40;                          // 40
     unsigned char _pad_44[0x2C];
     unsigned long long unk70;           // 70
-    int unk78;                          // 78
+    int runningHeight;                          // 78  src: GUESS (low)
     int unk7C;                          // 7C
     unsigned int unk80;                 // 80
     float unk84;                        // 84
     float unk88;                        // 88
-    float unk8C;                        // 8C
+    float lineHeight;                        // 8C  src: GUESS (low)
     unsigned char _pad_90[0x58];
     int unkE8;                          // E8
     int unkEC;                          // EC
     int unkF0;                          // F0
     unsigned char _pad_F4[0x14];
-    unsigned int unk108;  // 108
+    unsigned int glyphCount;  // 108  src: GUESS (low)
     unsigned char _pad_10C[0x4];
-    unsigned int unk110;  // 110
+    unsigned int styleCount;  // 110  src: GUESS (low)
     unsigned char _pad_114[0x4];
     unsigned int unk118;                // 118
     unsigned int unk11C;                // 11C
@@ -209,7 +209,7 @@ struct Struct_140e49670_layout {
     int unkB08;                         // B08
     unsigned int unkB0C;                // B0C
     unsigned char _pad_B10[0x8];
-    int unkB18;                         // B18
+    int blockBottom;                         // B18  src: GUESS (medium)
     int unkB1C;                         // B1C
     unsigned char _pad_B20[0x4];
     char unkB24;  // B24
@@ -338,7 +338,7 @@ namespace {
 // Struct_140e4a3c0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4a3c0_result {
     unsigned char _pad_0[0x8];
-    Struct_140e4a3c0_result* unk08;  // 08
+    Struct_140e4a3c0_result* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140e4a3c0_result) == 0x10, "Struct_140e4a3c0_result layout");
 }
@@ -404,7 +404,7 @@ struct Opaque_140e4a3c0_v6;
 namespace {
 // Struct_140e4a3c0_v18: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4a3c0_v18 {
-    Struct_140e4a3c0_v92* unk00;        // 00
+    Struct_140e4a3c0_v92* imageSlot;        // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned short unk10;               // 10
     unsigned char _pad_12[0x6];
@@ -509,7 +509,7 @@ namespace {
 // Struct_140e4c750_obj158: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e4c750_obj158 {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float multiplier;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140e4c750_obj158) == 0x28, "Struct_140e4c750_obj158 layout");
@@ -888,34 +888,34 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
         }
         ((Struct_140e49670_curLine*)curLine)->unk06 = lineFlags;
     }
-    int unk78 = layout->unk78;
+    int unk78 = layout->runningHeight;
     if (layout->unk28)
         unk3C = layout->unk3C;
-    i64 unk10 = layout->unk10;
+    i64 unk10 = layout->paraStyle;
     int sum = unk78 + unk3C;
-    layout->unk78 = sum;
+    layout->runningHeight = sum;
     short unk1A = ((Struct_140e49670_v10*)unk10)->unk1A;
     char isJustified = *(char*)&((Struct_140e49670_v10*)unk10)->unk1A & 1;
     if ((isJustified && (unk1A & 0x600) == 0x200) || (isJustified && (unk1A & 0x600) == 0x600)) {
         int unkF0 = layout->unkF0;
         sum += unkF0;
         layout->unk7C += unkF0;
-        layout->unk78 = sum;
+        layout->runningHeight = sum;
         unk1A = ((Struct_140e49670_v10*)unk10)->unk1A;
     }
     float lineHeight;
     if (unk1A & 8)
         lineHeight = 0x14 * ((Struct_140e49670_v10*)unk10)->unk14;
     else
-        lineHeight = layout->unk8C;
+        lineHeight = layout->lineHeight;
     float lineWidth = layout->unk88 + layout->unk84;
     unsigned unk16 = rnd(lineWidth);
     int unk7C = layout->unk7C;
-    i64 glyphCount = layout->unk108;  // src: GUESS (low)
-    i64 styleCount = layout->unk110;  // src: GUESS (low)
+    i64 glyphCount = layout->glyphCount;  // src: GUESS (low)
+    i64 styleCount = layout->styleCount;  // src: GUESS (low)
     if (sum < 0)
         sum = 0;
-    layout->unk78 = sum;
+    layout->runningHeight = sum;
     int unk1D = rnd(lineHeight);
     if (unk7C < 0)
         unk7C = 0;
@@ -988,7 +988,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     if (!layout->unk125 && (((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 8) != 0) {
         unsigned gapCount = layout->unk118 - layout->unk11C;
         if (gapCount) {
-            i64 paraStyle = layout->unk10;
+            i64 paraStyle = layout->paraStyle;
             if ((((Struct_140e49670_v47*)paraStyle)->unk1A & 1) != 0 && (*(unsigned short*)&((Struct_140e49670_v47*)paraStyle)->unk1A & 0x600) == 0x400) {
                 int extraSpace = (int)(layout->unk490 - 30.0f) - layout->unkF0 - layout->unkEC - layout->unkE8 - layout->unk7C;
                 if (extraSpace > 0) {
@@ -998,7 +998,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
                     for (;;) {
                         i64 current = it.cur;
                         if (!it.cur || it.cur >= it.end) {
-                            layout->unk78 += extraSpace;
+                            layout->runningHeight += extraSpace;
                             if (it.v81)
                                 ((void (*)(i64 p))GRefCountNTSImpl_Release)(it.v81);
                             if (it.v80)
@@ -1036,7 +1036,7 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
         ((Struct_140e49670_newLine*)newLine)->unk1D = unk1D;
     int verticalOffset;
     bool isClamped;
-    if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) == 1) {
+    if (((((Struct_140e49670_unk10*)layout->paraStyle)->unk1A >> 9) & 3) == 1) {
         int modeFlags = newLineBits & 0xCFFFFFFF | 0x10000000;
         *(int*)newLine = modeFlags;
         int totalExtra = layout->unk7C;
@@ -1052,10 +1052,10 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
         isClamped = availableWidth - layout->unk7C < 0;
         verticalOffset = availableWidth - layout->unk7C;
     } else {
-        if (((((Struct_140e49670_unk10*)layout->unk10)->unk1A >> 9) & 3) != 3) {
+        if (((((Struct_140e49670_unk10*)layout->paraStyle)->unk1A >> 9) & 3) != 3) {
             int plainFlags = newLineBits & 0xCFFFFFFF;
             *(int*)newLine = plainFlags;
-            int runningHeight = layout->unk78;
+            int runningHeight = layout->runningHeight;
             if (plainFlags >= 0) {
                 *(int*)&((Struct_140e49670_newLine*)newLine)->unk14 = runningHeight;
                 *(int*)((Struct_140e49670_newLine*)newLine)->unk18 = unk16;
@@ -1087,11 +1087,11 @@ long long Scaleform__Render__Text__ParagraphFormatter::FinalizeLine() {
     if ((((Struct_140e49670_unk00*)layout->unk00)->unk1C6 & 1) != 0 || (((Struct_140e49670_unk00*)layout->unk00)->unk1C4 & 0x30) != 0)
         layout->unkB24 = 1;
 LABEL_110:
-    int blockBottom = lineAscent + layout->unk78;
-    if (blockBottom < layout->unkB18)
-        blockBottom = layout->unkB18;
+    int blockBottom = lineAscent + layout->runningHeight;
+    if (blockBottom < layout->blockBottom)
+        blockBottom = layout->blockBottom;
     unsigned baselineShift = unk16 - layout->unkB0C;
-    layout->unkB18 = blockBottom;
+    layout->blockBottom = blockBottom;
     int previousBottom = layout->unkB08;
     layout->unkB1C = previousBottom + baselineShift;
     double roundedSum = (double)(int)(unk16 + unk1D);
@@ -1099,8 +1099,8 @@ LABEL_110:
     layout->unkE8 = 0;
     i64 result = (unsigned)(previousBottom + (int)roundedTotal);
     layout->unkB08 = result;
-    layout->unk110 = 0;
-    layout->unk108 = 0;
+    layout->styleCount = 0;
+    layout->glyphCount = 0;
     layout->unk40 = 0;
     i64 unk28 = layout->unk28;
     if (unk28)
@@ -1186,7 +1186,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
         result = (Struct_140e4a3c0_result*)((ScaleformTextLayoutContext*)this)->unkC0;
         if (!result)
             break;
-        result = result->unk08;
+        result = result->next;
         if (((ScaleformTextLayoutContext*)this)->unkC8 >= (uint64_t)result)
             break;
 
@@ -1231,7 +1231,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
             }
         }
         if (!imageDesc) {
-            Struct_140e4a3c0* unk00 = (Struct_140e4a3c0*)textRun->unk00;
+            Struct_140e4a3c0* unk00 = (Struct_140e4a3c0*)textRun->imageSlot;
             if (unk00 && (unk00->unk42 & 0x200) != 0 && textRun->unk10) {
                 int* unk28 = (int*)unk00->unk28;
                 unsigned int newFlags = layoutFlags | 4;
@@ -1263,7 +1263,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
         int unk6E0 = 0;
 
         if (imageDesc) {
-            *imageSlot = textRun->unk00;
+            *imageSlot = textRun->imageSlot;
             float imageHeight = (float)(unsigned int)imageDesc[10];
             double roundedHeight = (imageHeight <= 0.0f) ? ((double)imageHeight - 0.5) : ((double)imageHeight + 0.5);
             unk6E0 = roundedHeight;
@@ -1287,7 +1287,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
             int* unk158 = (int*)((ScaleformTextLayoutContext*)this)->unk158;
             ((ScaleformTextLayoutContext*)this)->unk6F0 = unk6F0;
             Struct_140e4a3c0_v36* font = nullptr;
-            if (unk158 && (char*)*imageSlot == (char*)textRun->unk00) {
+            if (unk158 && (char*)*imageSlot == (char*)textRun->imageSlot) {
                 ++*unk158;
                 int* unk6C8 = (int*)((ScaleformTextLayoutContext*)this)->unk6C8;
                 if (unk6C8)
@@ -1295,7 +1295,7 @@ uint64_t Scaleform__Render__Text__ParagraphFormatter::Format(u64* paragraph /* s
                 font = (Struct_140e4a3c0_v36*)((ScaleformTextLayoutContext*)this)->unk158;
                 ((ScaleformTextLayoutContext*)this)->unk6C8 = font;
             } else {
-                *imageSlot = textRun->unk00;
+                *imageSlot = textRun->imageSlot;
                 font = (Struct_140e4a3c0_v36*)Scaleform_Render_Text_DocView_FindFont(((ScaleformTextLayoutContext*)this)->unk00, (long long*)&((ScaleformTextLayoutContext*)this)->unk140, textRun->unk10 == 0);
                 if (font)
                     ++font->unk00;
@@ -1666,7 +1666,7 @@ float Scaleform__Render__Text__ParagraphFormatter::GetActualFontSize() {
     Struct_140e4c750_obj158* obj158 = (Struct_140e4c750_obj158*)self->unk158;  // src: GUESS (low)
 
     float scale = (float)(obj148->unk3E) / 20.0f;  // src: GUESS (medium)
-    float multiplier = obj158->unk20;  // src: GUESS (medium)
+    float multiplier = obj158->multiplier;  // src: GUESS (medium)
     if (multiplier != 1.0f) {
         scale *= multiplier;
     }

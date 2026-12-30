@@ -31,12 +31,12 @@ namespace {
 // Struct_141613100_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141613100_self {
     unsigned char _pad_0[0x58];
-    long long unk58;                    // 58
+    long long itemsBegin;                    // 58  src: GUESS (low)
     long long unk60;                    // 60
     unsigned char _pad_68[0x8];
     int unk70;  // 70
     unsigned char _pad_74[0x4];
-    int unk78;                          // 78
+    int retval;                          // 78  src: GUESS (low)
     float unk7C;                        // 7C
     unsigned char _pad_80[0x4];
     float unk84;                        // 84
@@ -55,7 +55,7 @@ extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: 
     unsigned long long retval = *(long long*)&self->unk70;  // src: GUESS (medium)
     if (focusIndex != self->unk70) {
         if (self->unk70 >= 0) {
-            long long itemsBegin = self->unk58;  // src: GUESS (medium)
+            long long itemsBegin = self->itemsBegin;  // src: GUESS (medium)
             if ((unsigned long long)self->unk70 < (unsigned long long)((self->unk60 - itemsBegin) >> 3)) {
                 void* focused = *(void**)(itemsBegin + 8 * (long long)self->unk70);  // src: GUESS (medium)
                 (*(void (**)(void*, int))(*(char**)focused + 0x78))(focused, 0);
@@ -64,18 +64,18 @@ extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: 
         self->unk70 = focusIndex;
         SendMarketplaceEvent_c1cc0(3u, str_UIMenuFocus_copy2, 0, 0);
         if (self->unk70 >= 0) {
-            long long itemsBegin2 = self->unk58;  // src: GUESS (medium)
+            long long itemsBegin2 = self->itemsBegin;  // src: GUESS (medium)
             unsigned long long index = self->unk70;  // src: GUESS (medium)
             if (index < (unsigned long long)((self->unk60 - itemsBegin2) >> 3)) {
                 void* focused2 = *(void**)(itemsBegin2 + 8 * index);  // src: GUESS (medium)
                 (*(void (**)(void*, bool))(*(char**)focused2 + 0x78))(focused2, true);
             }
         }
-        retval = (unsigned long long)(unsigned int)self->unk78;
+        retval = (unsigned long long)(unsigned int)self->retval;
         float step = self->unk7C;  // src: GUESS (medium)
-        float pos = (float)(self->unk78) * step + range->unk08;  // src: GUESS (medium)
+        float pos = (float)(self->retval) * step + range->unk08;  // src: GUESS (medium)
         if (pos >= self->unk88) {
-            int diff = self->unk78 - self->unk8C;  // src: GUESS (low)
+            int diff = self->retval - self->unk8C;  // src: GUESS (low)
             retval = (unsigned long long)(unsigned int)diff;
             float rangeLo = range->unk00;  // src: GUESS (low)
             float rangeHi = -((float)diff * step) - 50.0f;  // src: GUESS (low)
@@ -96,7 +96,7 @@ extern "C" unsigned long long sub_141613100(Struct_141613100_self* self /* src: 
         }
         if (pos <= self->unk84) {
             float lowerBound = range->unk00;  // src: GUESS (low)
-            int diff2 = self->unk78 - self->unk8C + 2;  // src: GUESS (low)
+            int diff2 = self->retval - self->unk8C + 2;  // src: GUESS (low)
             retval = (unsigned long long)(unsigned int)diff2;
             float upperBound = -((float)diff2 * self->unk7C) - 50.0f;  // src: GUESS (low)
             float tail2 = 0.25f;  // src: GUESS (low)

@@ -8,7 +8,7 @@ namespace {
 // Struct_140436400_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140436400_cur {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_140436400_cur) == 0x18, "Struct_140436400_cur layout");
@@ -125,7 +125,7 @@ extern "C" void sub_140436400(Struct_140436400_self* self /* src: GUESS (medium)
             break;
 
         if (cur) {
-            RefObj* next = (RefObj*)cur->unk08;  // src: GUESS (low) (object of the current entry)
+            RefObj* next = (RefObj*)cur->next;  // src: GUESS (low) (object of the current entry)
             if (p != next) {
                 RefObj* old = p;  // src: GUESS (low) (previously held object)
                 p = next;

@@ -28,7 +28,7 @@ namespace {
 // Struct_140f7eaa0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f7eaa0_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f7eaa0_rtti) == 0x10, "Struct_140f7eaa0_rtti layout");
 }
@@ -302,7 +302,7 @@ char NiLightColorController::InterpTargetIsCorrectType(void* pkTarget /* name sr
     if (!rtti) return 0;
     // walk the RTTI parent chain (+8) looking for the target type
     while ((char*)rtti != NiLight_ms_RTTI) {
-        rtti = (Struct_140f7eaa0_rtti*)rtti->unk08;
+        rtti = (Struct_140f7eaa0_rtti*)rtti->next;
         if (!rtti) return 0;
     }
     return 1;

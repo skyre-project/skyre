@@ -38,9 +38,9 @@ struct Struct_141348180_a1 {
     long long unk728;                   // 728
     long long unk730;                   // 730
     unsigned char _pad_738[0xAD58];
-    void* unkB490;  // B490
+    void* listener;  // B490  src: GUESS (low)
     unsigned char _pad_B498[0x68];
-    void* unkB500;  // B500
+    void* sink;  // B500  src: GUESS (low)
     unsigned char _pad_B508[0x68];
     unsigned char unkB570;  // B570
     unsigned char _pad_B571[0xD7];
@@ -138,7 +138,7 @@ extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) *
                 self->unk20 -= 0x218;
                 self->unk30 = (self->unk20 - self->unk18) / 0x218;
             }
-            void** listener = (void**)self->unkB490;
+            void** listener = (void**)self->listener;
             if (listener)
                 (*(void (**)(void*, EventCopy*))((char*)*listener + 8))(listener, &ev);
         }
@@ -221,7 +221,7 @@ extern "C" void sub_141348180(Struct_141348180_a1* self /* src: GUESS (medium) *
 
     if (self->unkB570) {
         long long v31 = 0;
-        void** sink = (void**)self->unkB500;
+        void** sink = (void**)self->sink;
         (*(void (**)(void*, long long*))((char*)*sink + 8))(sink, &v31);
     }
 }

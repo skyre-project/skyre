@@ -52,7 +52,7 @@ namespace {
 struct Struct_1414a7900_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414a7900_freeSlot) == 0x18, "Struct_1414a7900_freeSlot layout");
 }
@@ -100,13 +100,13 @@ retry:
             unsigned long long next = home->unk10;  // src: GUESS (medium) saved chain link
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *val;
-            freeSlot->unk10 = next;
+            freeSlot->next = next;
             home->unk10 = (unsigned long long)freeSlot;
         } else {
             for (unsigned long long* it = (unsigned long long*)((Struct_1414a7900_prev*)prev)->unk10; it != (unsigned long long*)home; it = (unsigned long long*)((Struct_1414a7900_it*)it)->unk10) prev = it;  // src: GUESS (medium) walk to predecessor of home; it = chain cursor (GUESS (medium))
             __m128i tmp = _mm_loadu_si128((const __m128i*)home);  // src: GUESS (medium) move home entry to free slot
             _mm_storeu_si128((__m128i*)freeSlot, tmp);
-            freeSlot->unk10 = home->unk10;
+            freeSlot->next = home->unk10;
             ((Struct_1414a7900_prev*)prev)->unk10 = (unsigned long long)freeSlot;
             unsigned long long next = (unsigned long long)tbl->sentinel;  // src: GUESS (medium) saved chain head
             BSFixedString_ctor_b1040(home, key);

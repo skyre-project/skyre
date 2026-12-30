@@ -17,7 +17,7 @@ struct Struct_140734b90_collection {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    long long unk48;                    // 48
+    long long storage;                    // 48  src: GUESS (low)
     int unk50;                          // 50
     unsigned char _pad_54[0x50];
     int unkA4;  // A4
@@ -56,8 +56,8 @@ extern "C" void sub_140734b90(IAnimationGraphManagerHolder* self /* src: GUESS (
         if (collection->unk50 != 0) {
             do {
                 if (rc != 1) break;
-                long long* storage = &collection->unk48;  // src: GUESS (low)
-                if (-1 < collection->unk40) storage = (long long*)collection->unk48;  // heap storage when capacity sign set
+                long long* storage = &collection->storage;  // src: GUESS (low)
+                if (-1 < collection->unk40) storage = (long long*)collection->storage;  // heap storage when capacity sign set
                 rc = RagdollSystemUtils_AddRagdollToWorldFunctor_operator(visitContext, storage + itemIndex);
                 unsigned nextIndex = (unsigned)itemIndex + 1;  // src: GUESS (low)
                 itemIndex = nextIndex;

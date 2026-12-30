@@ -17,7 +17,7 @@ namespace {
 // Struct_14058cfe0_item: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_14058cfe0_item {
     unsigned char _pad_0[0x80];
-    char* unk80;  // 80
+    char* itemNamePtr;  // 80  src: GUESS (low)
     unsigned char _pad_88[0xE8];
 };
 static_assert(sizeof(Struct_14058cfe0_item) == 0x170, "Struct_14058cfe0_item layout");
@@ -107,7 +107,7 @@ extern "C" void sub_14058cfe0(Vec* out /* src: GUESS (medium) */) {
             if ((char*)item != itemEnd) {
                 const char* entryName = entry.name;  // src: GUESS (medium)
                 do {
-                    const char* itemNamePtr = item->unk80;  // src: GUESS (medium)
+                    const char* itemNamePtr = item->itemNamePtr;  // src: GUESS (medium)
                     const char* itemName = itemNamePtr ? itemNamePtr : str_Empty_19;  // src: GUESS (medium)
                     const char* cmpName = entryName ? entryName : str_Empty_19;  // src: GUESS (medium)
                     if (itemName) {

@@ -51,11 +51,11 @@ namespace {
 // Struct_1405f91a0_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405f91a0_src {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     int unk18;                          // 18
     int unk1C;                          // 1C
-    void* unk20;                        // 20
+    void* defaultName;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405f91a0_src) == 0x28, "Struct_1405f91a0_src layout");
 }
@@ -71,14 +71,14 @@ extern "C" void sub_1405f91a0(Struct_1405f91a0_owner* owner /* src: GUESS (low) 
     int kindCopy = kind;  // src: GUESS (medium)
     const char* defaultName = str_Empty_19;  // src: GUESS (medium)
     const char* name = str_Empty_19;  // src: GUESS (medium)
-    if (src->unk08) name = (const char*)src->unk08;
+    if (src->name) name = (const char*)src->name;
     const char* namePtr = name;  // src: GUESS (medium)
     __m128i recPair;  // src: GUESS (medium)
     LegalDocumentListRequestResponse_Create(&recPair, src, &namePtr, &kindCopy, ctx);
     Struct_1405f91a0_record* record = (Struct_1405f91a0_record*)*(char**)&recPair;  // src: GUESS (medium) (new record built by sub_1405fb6a0)
     record->unk20 = src->unk18;
     record->unk24 = src->unk1C;
-    if (src->unk20) defaultName = (char*)src->unk20;
+    if (src->defaultName) defaultName = (char*)src->defaultName;
     BSString_Set_0d710(&record->unk28, defaultName, 0);
     __m128i refPair = _mm_setzero_si128();  // src: GUESS (medium)
     Struct_1405f91a0_refcounted* refcounted = (Struct_1405f91a0_refcounted*)*(char**)((char*)&recPair + 8);  // src: GUESS (medium)

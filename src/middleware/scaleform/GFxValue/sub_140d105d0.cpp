@@ -60,7 +60,7 @@ namespace {
 // Struct_140d105d0_v9: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d105d0_v9 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long freeIndex;                    // 10  src: GUESS (low)
     void* unk18;                        // 18
     unsigned char _pad_20[0x1];
     unsigned char unk21;  // 21
@@ -82,9 +82,9 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
     ++*(long long*)*self;
     Struct_140d105d0_v8* tableData = (Struct_140d105d0_v8*)*self;
     Struct_140d105d0_v9* unk00 = (Struct_140d105d0_v9*)((Struct_140d105d0_v8_el*)tableData)[slotIndex].unk00;
-    long long unk10 = unk00->unk10;
+    long long unk10 = unk00->freeIndex;
     if (unk10 == -2) {
-        unk00->unk10 = -1;
+        unk00->freeIndex = -1;
         Struct_140d105d0* keyString = key->unk00;
         unk00->unk18 = keyString;
         ++keyString->unk10;
@@ -107,7 +107,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             GASValue_ctor_0b700((char*)((Struct_140d105d0_v9_2*)freeEntry)->unk20, (char*)((Struct_140d105d0_v9_2*)unk00)->unk20);
             freeEntry->unk21 = unk00->unk21;
             result = GHashNode_GASString_GASMember_assign((char*)&unk00->unk18, key);
-            unk00->unk10 = freeIndex;
+            unk00->freeIndex = freeIndex;
         } else {
             long long* chainLink = &((Struct_140d105d0_v8_el*)tableData)[naturalIndex].unk10;
             long long i = *chainLink;
@@ -131,7 +131,7 @@ extern "C" long long sub_140d105d0(void** self, long long pmemAddr /* src: GUESS
             GASValue_assign((char*)((Struct_140d105d0_v9_2*)unk00)->unk20, (char*)&key->unk08);
             result = key->unk09;
             unk00->unk21 = result;
-            unk00->unk10 = -1;
+            unk00->freeIndex = -1;
         }
     }
     return result;

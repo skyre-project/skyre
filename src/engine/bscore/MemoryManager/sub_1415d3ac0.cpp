@@ -18,7 +18,7 @@ struct Struct_1415d3ac0_dst {
     int unk24;                          // 24
     float unk28;                        // 28
     float unk2C;                        // 2C
-    int unk30;                          // 30
+    int flags;                          // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d3ac0_dst) == 0x34, "Struct_1415d3ac0_dst layout");
 }
@@ -30,15 +30,15 @@ struct Struct_1415d3ac0_src {
     int unk04;                          // 04
     int unk08;                          // 08
     int unk0C;                          // 0C
-    int unk10;                          // 10
-    int unk14;                          // 14
+    int width;                          // 10  src: GUESS (low)
+    int height;                          // 14  src: GUESS (low)
     int unk18;                          // 18
     int unk1C;                          // 1C
     int unk20;                          // 20
     int unk24;                          // 24
     float unk28;                        // 28
     float unk2C;                        // 2C
-    int unk30;                          // 30
+    int flags;                          // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d3ac0_src) == 0x34, "Struct_1415d3ac0_src layout");
 }
@@ -61,25 +61,25 @@ extern "C" long long sub_1415d3ac0(long long ctx /* src: GUESS (low) */, Struct_
     dst->unk04 = src->unk04;
     dst->unk08 = src->unk08;
     dst->unk0C = src->unk0C;
-    int srcWidth = src->unk10;  // src: GUESS (low)
+    int srcWidth = src->width;  // src: GUESS (low)
     dst->unk10 = srcWidth;
-    dst->unk14 = src->unk14;
+    dst->unk14 = src->height;
     dst->unk18 = src->unk18;
     dst->unk1C = src->unk1C;
     dst->unk20 = src->unk20;
     dst->unk24 = src->unk24;
-    int srcFlags = src->unk30;  // src: GUESS (low)
-    dst->unk30 = srcFlags;
+    int srcFlags = src->flags;  // src: GUESS (low)
+    dst->flags = srcFlags;
     dst->unk28 = src->unk28;
     dst->unk2C = src->unk2C;
-    float srcHeight = src->unk14;  // src: GUESS (low)
+    float srcHeight = src->height;  // src: GUESS (low)
     // aspect >= 2: clamp the width to 16:9 of the height and centre it
-    if ((float)((float)src->unk10 / srcHeight) >= 2.0f) {
+    if ((float)((float)src->width / srcHeight) >= 2.0f) {
         float scaledW = srcHeight * 1.7777778f;  // src: GUESS (low) 16:9 width
         int scaledWInt = scaledW;  // src: GUESS (low)
         dst->unk10 = scaledWInt;
         dst->unk28 = (float)scaledWInt * 0.00026041668f;
-        dst->unk08 = src->unk10 / 2 - scaledWInt / 2;
+        dst->unk08 = src->width / 2 - scaledWInt / 2;
     } else {
         dst->unk28 = (float)srcWidth * 0.00026041668f;
     }

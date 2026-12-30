@@ -15,9 +15,9 @@ static_assert(sizeof(Struct_140148530_n2) == 0x6C, "Struct_140148530_n2 layout")
 namespace {
 // Struct_140148530_src: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140148530_src {
-    float unk00;                        // 00
-    int unk04;                          // 04
-    int unk08;                          // 08
+    float magnitude;                        // 00  src: GUESS (low)
+    int areaSize;                          // 04  src: GUESS (low)
+    int durationTime;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     char* effectSetting;                // 10  // src: FO4_PDB (confidence: medium) (EffectItem::pEffectSetting)
     unsigned char _pad_18[0x8];
@@ -44,7 +44,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
     if ((n2->unk68 & 0x400) != 0)
         magnitude = 0.0f;
     else
-        magnitude = src->unk00;
+        magnitude = src->magnitude;
 
     EffectSetting* n1 = self->baseEffect;
     if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x400) == 0 && !(magnitude < 0.0f)) {
@@ -57,7 +57,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
     int durationTime = 0;
     int areaSize = 0;
     if ((n2->unk68 & 0x800) == 0)
-        areaSize = src->unk04;
+        areaSize = src->areaSize;
     if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x800) == 0 && areaSize >= 0) {
         *(int*)&dst->effectItem.area = areaSize;
         EffectItem_RecalculateRawCost(dst);
@@ -66,7 +66,7 @@ extern "C" __int64 sub_140148530(Effect* self, __int64 srcEffect /* src: GUESS (
     }
 
     if ((n2->unk68 & 0x200) == 0)
-        durationTime = src->unk08;
+        durationTime = src->durationTime;
     if (((*(clib::EffectSetting__EffectSettingData*)&n1->data).flags & 0x200) == 0 && durationTime >= 0) {
         *(int*)&dst->effectItem.duration = durationTime;
         EffectItem_RecalculateRawCost(dst);

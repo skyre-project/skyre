@@ -52,7 +52,7 @@ static_assert(sizeof(Struct_140511e10_ctx) == 0x190, "Struct_140511e10_ctx layou
 namespace {
 // Struct_140511e10_ctxSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140511e10_ctxSlot {
-    Struct_140511e10_ctx* unk00;  // 00
+    Struct_140511e10_ctx* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140511e10_ctxSlot) == 0x8, "Struct_140511e10_ctxSlot layout");
 }
@@ -136,7 +136,7 @@ void BGSBtrDB__OutputModelInfoFunctor::sub_140511e10(void* ctxSlot__p) {
                 unsigned int entryState = (entryPtr->unk0C & 0x70000000u) + 0xD0000000u;  // src: GUESS (low)
                 if ((entryState & 0xEFFFFFFFu) == 0) {
                     EntryPtr entryGuard(((char**)table->entries)[entryIdx]);  // src: GUESS (low)
-                    Struct_140511e10_ctx* ctx = ctxSlot->unk00;  // src: GUESS (medium)
+                    Struct_140511e10_ctx* ctx = ctxSlot->context;  // src: GUESS (medium)
                     Struct_140511e10_owner* owner = ((Struct_140511e10_p*)entryGuard.p)->unk28;  // src: GUESS (low)
                     NodePtr nodeRef((char*)owner->unk18);  // src: GUESS (low)
                     unsigned int refCount = ((Struct_140511e10_p_2*)nodeRef.p)->unk08;  // src: GUESS (medium)

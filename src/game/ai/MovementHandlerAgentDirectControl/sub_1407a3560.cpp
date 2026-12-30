@@ -12,7 +12,7 @@ namespace {
 struct Struct_1407a3560_freeSlot {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    long long unk10;                    // 10
+    long long nxt;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407a3560_freeSlot) == 0x18, "Struct_1407a3560_freeSlot layout");
 }
@@ -81,7 +81,7 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                         BSFixedString_ctor_b1040(freeSlot, key);
                         ret = (long long*)(*value);
                         freeSlot->unk08 = ret;
-                        freeSlot->unk10 = nxt;
+                        freeSlot->nxt = nxt;
                         slot[2] = (long long)freeSlot;
                     } else {
                         long long* pred;  // src: GUESS (medium) predecessor in displaced chain
@@ -94,7 +94,7 @@ extern "C" unsigned long long sub_1407a3560(Struct_1407a3560* self /* src: GUESS
                         ((unsigned*)freeSlot)[1] = savedHash;
                         ((unsigned*)freeSlot)[2] = (int)savedSlotValue;
                         ((unsigned*)freeSlot)[3] = savedProbe;
-                        freeSlot->unk10 = slot[2];
+                        freeSlot->nxt = slot[2];
                         squatterHome[2] = (long long)freeSlot;
                         long long sentinel = self->unk10;  // src: GUESS (medium) list sentinel
                         BSFixedString_ctor_b1040(slot, key);

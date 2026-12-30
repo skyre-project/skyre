@@ -10,9 +10,9 @@ namespace {
 struct Struct_141068fb0_arr {
     long long unk00;                    // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capFlags;                          // 0C  src: GUESS (low)
     long long unk10;                    // 10
-    int unk18;                          // 18
+    int elemCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141068fb0_arr) == 0x20, "Struct_141068fb0_arr layout");
@@ -26,7 +26,7 @@ extern "C" long long sub_141068fb0(Struct_141068fb0_arr* arr /* src: GUESS (medi
     long long end = arr->unk10;  // src: GUESS (high)
     if (end == arr->unk00)
         arr->unk08 = 0;
-    int elemCount = arr->unk18;  // src: GUESS (medium)
+    int elemCount = arr->elemCount;  // src: GUESS (medium)
     hkMemoryRouter* ret = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);  // src: GUESS (medium)
     int byteSize = (8 * elemCount + 0x7F) & 0xFFFFFF80;  // src: GUESS (medium)
     int allocSize = (byteSize + 0xF) & 0xFFFFFFF0;  // src: GUESS (medium)
@@ -37,11 +37,11 @@ extern "C" long long sub_141068fb0(Struct_141068fb0_arr* arr /* src: GUESS (medi
     else
         *(long long*)&ret->stack.cur = end;
     arr->unk08 = 0;
-    int capFlags = arr->unk0C;  // src: GUESS (high)
+    int capFlags = arr->capFlags;  // src: GUESS (high)
     if (capFlags >= 0)
         ret = (hkMemoryRouter*)((long long (*)(void*, long long, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
             hkContainerHeapAllocator_s_alloc, arr->unk00, (capFlags & 0x3fffffff) * 8);
     arr->unk00 = 0;
-    arr->unk0C = 0x80000000u;
+    arr->capFlags = 0x80000000u;
     return (long long)ret;  // src: GUESS (low)
 }

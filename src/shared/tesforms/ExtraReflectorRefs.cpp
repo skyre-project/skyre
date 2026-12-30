@@ -67,7 +67,7 @@ namespace {
 // Struct_1401837d0_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401837d0_dst {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int capacity;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
     int unk20;  // 20
 };
@@ -229,7 +229,7 @@ void ExtraReflectorRefs::Copy(long long* srcArr /* src: GUESS (medium) */) {
         }
         // Reserve room for the existing count plus the incoming count.
         unsigned newCap = (int)srcArr[4] + (int)((long long*)dst)[4];  // src: GUESS (medium)
-        if (newCap < dst->unk18) newCap = dst->unk18;
+        if (newCap < dst->capacity) newCap = dst->capacity;
         AllocFunctorH allocFn;  // src: GUESS (medium)
         allocFn.vtbl = &BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocFn.arr = dstData;

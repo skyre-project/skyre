@@ -6,7 +6,7 @@ namespace {
 // Struct_14017ae00_oldHome: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ae00_oldHome {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017ae00_oldHome) == 0x10, "Struct_14017ae00_oldHome layout");
 }
@@ -35,7 +35,7 @@ struct Struct_14017ae00_node {
     int unk00;                          // 00
     unsigned char unk04;                // 04
     unsigned char _pad_5[0x3];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14017ae00_node) == 0x10, "Struct_14017ae00_node layout");
 }
@@ -53,10 +53,10 @@ struct Struct_14017ae00_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;                 // 04
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
-    void* unk10;                        // 10
+    unsigned int probeIndex;                 // 0C  src: GUESS (medium)
+    void* sentinelRef;                        // 10  src: GUESS (low)
     unsigned char _pad_18[0x1000];
-    long long unk1018;  // 1018
+    long long table;  // 1018  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14017ae00_self) == 0x1020, "Struct_14017ae00_self layout");
 }
@@ -73,12 +73,12 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
     unsigned hashKey[2];  // src: GUESS (medium) hash of the key, low word selects the home bucket
     BSCRC32_CRC_4Bytes(hashKey, *key);
     do {
-        long long table = self->unk1018;  // src: GUESS (medium) bucket array base
+        long long table = self->table;  // src: GUESS (medium) bucket array base
         if (table != 0) {
             unsigned bucketMask = self->unk04 - 1;  // src: GUESS (medium) capacity - 1
             Struct_14017ae00_bucket* bucket = (Struct_14017ae00_bucket*)((unsigned long long)(bucketMask & hashKey[0]) * 0x10 + table);  // src: GUESS (medium) home bucket
             if (bucket->unk08 == 0) {
-                long long sentinelRef = (long long)self->unk10;  // src: GUESS (medium) end-of-chain sentinel
+                long long sentinelRef = (long long)self->sentinelRef;  // src: GUESS (medium) end-of-chain sentinel
                 bucket->unk00 = *key;
                 bucket->unk04 = value->unk00;
                 bucket->unk08 = sentinelRef;
@@ -91,17 +91,17 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
                     node->unk04 = value->unk00;
                     return 1;
                 }
-                node = (Struct_14017ae00_node*)node->unk08;
-            } while (&node->unk00 != (int*)self->unk10);
+                node = (Struct_14017ae00_node*)node->next;
+            } while (&node->unk00 != (int*)self->sentinelRef);
 
             if (self->unk08 != 0) {
-                unsigned probeIndex = self->unk0C;  // src: GUESS (medium) free-slot scan cursor
+                unsigned probeIndex = self->probeIndex;  // src: GUESS (medium) free-slot scan cursor
                 int* freeSlot = 0;  // src: GUESS (low) previous candidate during scan
                 Struct_14017ae00_bucket* emptySlot;  // src: GUESS (medium) free bucket found by scan
                 do {
                     probeIndex = (probeIndex - 1) & bucketMask;
                     emptySlot = (Struct_14017ae00_bucket*)((unsigned long long)probeIndex * 0x10 + table);
-                    self->unk0C = probeIndex;
+                    self->probeIndex = probeIndex;
                     if (emptySlot->unk08 != 0) emptySlot = (Struct_14017ae00_bucket*)freeSlot;
                     freeSlot = &emptySlot->unk00;
                 } while (emptySlot == 0);
@@ -118,13 +118,13 @@ unsigned long long CRC32Calculator::SizeOf32(int* key /* src: GUESS (medium) */,
                     *(int**)&bucket->unk08 = &emptySlot->unk00;
                 } else {
                     Struct_14017ae00_prev* prev;  // src: GUESS (medium) predecessor of the displaced entry in its home chain
-                    for (prev = (Struct_14017ae00_prev*)oldHome->unk08; &prev->unk00 != &bucket->unk00; prev = (Struct_14017ae00_prev*)prev->unk08)
+                    for (prev = (Struct_14017ae00_prev*)oldHome->prev; &prev->unk00 != &bucket->unk00; prev = (Struct_14017ae00_prev*)prev->unk08)
                         oldHome = (Struct_14017ae00_oldHome*)&prev->unk00;
                     long long next = bucket->unk08;  // src: GUESS (medium) chain link to keep
                     *(long long*)emptySlot = *(long long*)bucket;
                     emptySlot->unk08 = next;
-                    oldHome->unk08 = &emptySlot->unk00;
-                    long long sentinelRef = (long long)self->unk10;  // src: GUESS (medium) end-of-chain sentinel
+                    oldHome->prev = &emptySlot->unk00;
+                    long long sentinelRef = (long long)self->sentinelRef;  // src: GUESS (medium) end-of-chain sentinel
                     bucket->unk00 = *key;
                     bucket->unk04 = value->unk00;
                     bucket->unk08 = sentinelRef;

@@ -37,7 +37,7 @@ struct Struct_1411272a0_o {
     int unk70;  // 70
     unsigned char _pad_74[0x4];
     void* unk78;                        // 78
-    void* unk80;                        // 80
+    void* rayHitCollector;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411272a0_o) == 0x88, "Struct_1411272a0_o layout");
 }
@@ -51,7 +51,7 @@ struct Struct_1411272a0_p {
     unsigned char _pad_21[0x3];
     int unk24;  // 24
     unsigned char _pad_28[0x8];
-    void* unk30;                        // 30
+    void* hitResult;                        // 30  src: GUESS (low)
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
     char unk40;  // 40
@@ -97,8 +97,8 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
     Q q;
     q.c = &p->unk10;
     o->unk70 = p->unk24;
-    o->unk40 = p->unk30;
-    o->unk48 = p->unk30;
+    o->unk40 = p->hitResult;
+    o->unk48 = p->hitResult;
     o->unk30 = command;
     q.d = 0x10;
     q.e = 0;
@@ -115,7 +115,7 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
     }
     if (p->unk40) {
         if (rayHitCollector) {
-            void* unk30 = p->unk30;
+            void* unk30 = p->hitResult;
             unsigned unk38 = p->unk38;
             *(void**)rayHitCollector = hkpFixedBufferRayHitCollector_vftable;
             *(void**)&rayHitCollector->rayCastOutputBase = unk30;
@@ -127,12 +127,12 @@ extern "C" long long sub_1411272a0(void* broadphase /* src: GUESS (low) */, Stru
         } else {
             rayHitCollector = 0;
         }
-        o->unk80 = rayHitCollector;
+        o->rayHitCollector = rayHitCollector;
         g_FixedBufferRayHitCollectorAddRayHitCallbackFunc = (void*)hkpFixedBufferRayHitCollector_addRayHitImplementation;
     } else {
-        o->unk80 = 0;
+        o->rayHitCollector = 0;
     }
-    Struct_1411272a0_v9* hitResult = (Struct_1411272a0_v9*)p->unk30;
+    Struct_1411272a0_v9* hitResult = (Struct_1411272a0_v9*)p->hitResult;
     hitResult->unk50 = 0;
     hitResult->unk10 = 0x3f800000;
     *(long long*)((Struct_1411272a0_v9_2*)hitResult)->unk14 = -1;

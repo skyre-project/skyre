@@ -34,7 +34,7 @@ namespace {
 // Struct_140fcb2f0_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fcb2f0_next {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long headSlot;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fcb2f0_next) == 0x20, "Struct_140fcb2f0_next layout");
 }
@@ -68,9 +68,9 @@ extern "C" char sub_140fcb2f0(char* self /* src: GUESS (high) */, char flag /* s
             Struct_140fcb2f0_next* next = (Struct_140fcb2f0_next*)(*headSlot);  // src: GUESS (medium) next list entry
             if (next) {
                 node = next;
-                *headSlot = next->unk18;
+                *headSlot = next->headSlot;
                 result = 1;
-                next->unk18 = 0;
+                next->headSlot = 0;
                 if (!*headSlot)
                     *(long long*)((char*)lists + offset + 0x138) = (long long)headSlot;
             } else {

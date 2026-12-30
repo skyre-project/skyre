@@ -245,7 +245,7 @@ namespace {
 struct Struct_1404c6b60_e {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c6b60_e) == 0x18, "Struct_1404c6b60_e layout");
 }
@@ -265,7 +265,7 @@ namespace {
 struct Struct_1404c6c30_node {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c6c30_node) == 0x18, "Struct_1404c6c30_node layout");
 }
@@ -284,7 +284,7 @@ struct Struct_1404c6ce0_list {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404c6ce0_list) == 0x18, "Struct_1404c6ce0_list layout");
@@ -325,7 +325,7 @@ namespace {
 struct Struct_1404c6f30_infoList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404c6f30_infoList) == 0x18, "Struct_1404c6f30_infoList layout");
@@ -527,12 +527,12 @@ Struct_1407b5a30* NavMeshInfoMap::GetCkNavMeshInfo(TESWorldSpace* worldSpace /* 
         char* buckets = (char*)this->ckNavMeshInfoMap.entries;  // src: GUESS (medium) (hash bucket array)
         if (buckets) {
             Struct_1404c6b60_e* e = &((Struct_1404c6b60_e*)buckets)[(idx & (this->ckNavMeshInfoMap.capacity - 1))];
-            for (bool done = e->unk10 == 0; !done; done = ((char*)e == (char*)this->ckNavMeshInfoMap.sentinel)) {
+            for (bool done = e->next == 0; !done; done = ((char*)e == (char*)this->ckNavMeshInfoMap.sentinel)) {
                 if (e->unk00 == key) {
                     result = (Opaque_1404c6b60_result*)e->unk08;
                     break;
                 }
-                e = (Struct_1404c6b60_e*)e->unk10;
+                e = (Struct_1404c6b60_e*)e->next;
             }
         }
     }
@@ -553,13 +553,13 @@ long long NavMeshInfoMap::FindCellNavMeshes(TESObjectCELL* cell /* src: GUESS (m
         if (entries) {
             unsigned long long idx = hash & (unsigned long long)(this->ckNavMeshInfoMap.capacity - 1);
             Struct_1404c6c30_node* node = &((Struct_1404c6c30_node*)entries)[idx];  // src: GUESS (medium)
-            bool done = node->unk10 == 0;  // src: GUESS (low)
+            bool done = node->next == 0;  // src: GUESS (low)
             for (; !done; done = (long long*)node == (long long*)this->ckNavMeshInfoMap.sentinel) {
                 if ((unsigned long long)node->unk00 == formKey) {
                     result = node->unk08;
                     break;
                 }
-                node = (Struct_1404c6c30_node*)node->unk10;
+                node = (Struct_1404c6c30_node*)node->next;
             }
         }
     }
@@ -614,7 +614,7 @@ __int64 NavMeshInfoMap::AddFormToKeyList(Struct_1404c4160* srcForm /* src: GUESS
             if (node->unk00 == keyPair) {
                 list = (Struct_1404c6ce0_list*)node->unk08;
                 found = 0xFFFFFFFFu;
-                count = list->unk10;
+                count = list->count;
                 need17 = false;
                 if (count) {
                     while (found == 0xFFFFFFFFu) {
@@ -634,7 +634,7 @@ __int64 NavMeshInfoMap::AddFormToKeyList(Struct_1404c4160* srcForm /* src: GUESS
                 if (need17) {
                     functor.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
                     functor.arr = list;
-                    result = BSTArrayBase_AddUninitialized(&list->unk10, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
+                    result = BSTArrayBase_AddUninitialized(&list->count, (IAllocatorFunctor*)&functor,  // src: GUESS (low)
                                                            list->unk08, 8);
                     if ((unsigned)result != 0xFFFFFFFFu) {
                         result = (unsigned)result;
@@ -699,7 +699,7 @@ void NavMeshInfoMap::RemoveNavMeshInfo(char* info /* src: GUESS (medium) */) {
     Struct_1404c6f30_infoList* infoList = (Struct_1404c6f30_infoList*)node->unk08;  // src: GUESS (medium)
     if (!infoList) return;
 
-    unsigned count = infoList->unk10;  // src: GUESS (high)
+    unsigned count = infoList->count;  // src: GUESS (high)
     unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
     unsigned scan = 0;  // src: GUESS (low)
     if (!count) return;
@@ -716,14 +716,14 @@ void NavMeshInfoMap::RemoveNavMeshInfo(char* info /* src: GUESS (medium) */) {
     int remaining;  // src: GUESS (high)
     if (count == 1) {
         if (infoList->unk00) {
-            infoList->unk10 = 0;
+            infoList->count = 0;
             remaining = 0;
         } else {
             remaining = 1;
         }
     } else {
-        BSTArrayBase_MoveItems(&infoList->unk10, infoList->unk00, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-        remaining = --*(int*)&infoList->unk10;
+        BSTArrayBase_MoveItems(&infoList->count, infoList->unk00, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+        remaining = --*(int*)&infoList->count;
     }
     if (remaining) return;
 
@@ -771,9 +771,9 @@ void NavMeshInfoMap::RemoveNavMeshInfo(char* info /* src: GUESS (medium) */) {
     if (infoList) {
         if (infoList->unk00) {
             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)infoList);
-            infoList->unk10 = 0;
+            infoList->count = 0;
         }
-        BSTArrayBase_dtor_e0ca0(&infoList->unk10);
+        BSTArrayBase_dtor_e0ca0(&infoList->count);
         BSTArrayHeapAllocator_dtor(infoList);
         operator_delete_sized(infoList, 0x18);
     }

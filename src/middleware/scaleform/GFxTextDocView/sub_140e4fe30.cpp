@@ -8,8 +8,8 @@
 namespace {
 // Struct_140e4fe30_rangeOut: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e4fe30_rangeOut {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long rangeMin;           // 00  src: GUESS (low)
+    unsigned long long rangeSpan;           // 08  src: GUESS (low)
     unsigned char _pad_10[0x20];
     short unk30;  // 30
     unsigned char _pad_32[0x6];
@@ -53,9 +53,9 @@ extern "C" char* sub_140e4fe30(GFxTextDocView* self /* src: GUESS (high) */, uns
     if (valueB >= rangeMax)
         rangeMax = valueB;
     unsigned long long rangeSpan = rangeMax - rangeMin;  // src: GUESS (medium)
-    if (rangeOut->unk00 != rangeMin || rangeOut->unk08 != rangeSpan) {
-        rangeOut->unk00 = rangeMin;
-        rangeOut->unk08 = rangeSpan;
+    if (rangeOut->rangeMin != rangeMin || rangeOut->rangeSpan != rangeSpan) {
+        rangeOut->rangeMin = rangeMin;
+        rangeOut->rangeSpan = rangeSpan;
         rangeOut = (Struct_140e4fe30_rangeOut*)(*(BSScaleformMovieLoadSubTask**)&self->pHighlight);
         // Reset the flag field of the lazily created object when the range changes.
         rangeOut->unk30 = 0;

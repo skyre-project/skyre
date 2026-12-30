@@ -12,7 +12,7 @@ struct Struct_141375da0_a1 {
     unsigned char _pad_1A0[0x78];
     void* unk218;  // 218
     unsigned char _pad_220[0x4];
-    unsigned int unk224;  // 224
+    unsigned int err;  // 224  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141375da0_a1) == 0x228, "Struct_141375da0_a1 layout");
 }
@@ -47,9 +47,9 @@ extern "C" void sub_141375da0(Struct_141375da0_a1* self /* src: GUESS (medium) *
     }
     if (!WinHttpQueryDataAvailable(self->unk218, nullptr)) {
         unsigned long err = GetLastError();
-        if (self->unk224 == 0) {
+        if (self->err == 0) {
             if (err) {
-                self->unk224 = err;
+                self->err = err;
                 bnet_WinHttpFileTransport_CloseRequestHandle((char*)self);
             }
         }

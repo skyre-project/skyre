@@ -25,10 +25,10 @@ namespace {
 // Struct_140de63a0_freeSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de63a0_freeSlot {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
+    unsigned long long chainNext;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
-    long long unk28;                    // 28
+    long long movedRef;                    // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140de63a0_freeSlot) == 0x30, "Struct_140de63a0_freeSlot layout");
 }
@@ -78,7 +78,7 @@ extern "C" __int64 sub_140de63a0(s64* table /* src: GUESS (medium) */, __int64 i
         Struct_140de63a0_freeSlot* freeSlot = (Struct_140de63a0_freeSlot*)(slots + 0x20 * freeIdx);  // src: GUESS (medium)
         if (homeHash == bucket) {
             // Colliding entry belongs to this bucket: chain the new entry in.
-            CopyRefcountedRecord(&freeSlot->unk10, &homeSlot->unk10);  // CopyRefcountedRecord: moves the chain link into the free slot
+            CopyRefcountedRecord(&freeSlot->chainNext, &homeSlot->unk10);  // CopyRefcountedRecord: moves the chain link into the free slot
             homeSlot->unk20 = entry->unk00;
             GRefCountImplCore* newRef = (GRefCountImplCore*)entry->unk08;  // src: GUESS (medium)
             if (newRef)
@@ -97,7 +97,7 @@ extern "C" __int64 sub_140de63a0(s64* table /* src: GUESS (medium) */, __int64 i
                 prevLink = (u64*)(slots + 0x20 * nextIdx + 0x10);
                 nextIdx = *prevLink;
             }
-            freeSlot->unk10 = chainNext;
+            freeSlot->chainNext = chainNext;
             freeSlot->unk18 = homeSlot->unk18;
             freeSlot->unk20 = homeSlot->unk20;
             __int64 movedRef = homeSlot->unk28;  // src: GUESS (medium)
@@ -105,7 +105,7 @@ extern "C" __int64 sub_140de63a0(s64* table /* src: GUESS (medium) */, __int64 i
                 RefCountImpl_AddRef((void*)homeSlot->unk28);
                 movedRef = homeSlot->unk28;
             }
-            freeSlot->unk28 = movedRef;
+            freeSlot->movedRef = movedRef;
             *prevLink = freeIdx;
             homeSlot->unk20 = entry->unk00;
             GRefCountImplCore* newRef2 = (GRefCountImplCore*)entry->unk08;  // src: GUESS (medium)

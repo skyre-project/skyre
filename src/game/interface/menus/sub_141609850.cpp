@@ -40,7 +40,7 @@ namespace {
 // Struct_141609850_childVec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141609850_childVec {
     unsigned char _pad_0[0x8];
-    long long unk08;                    // 08
+    long long childPos;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_141609850_childVec) == 0x18, "Struct_141609850_childVec layout");
@@ -57,7 +57,7 @@ struct Struct_141609850_widget {
     unsigned char _pad_A4[0x4];
     float unkA8;  // A8
     unsigned char _pad_AC[0x2C];
-    void* unkD8;                        // D8
+    void* prev;                        // D8  src: GUESS (low)
     char unkE0;                         // E0
     unsigned char _pad_E1[0x7];
 };
@@ -163,31 +163,31 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
 
     // Each block resets the cached widget pointer at +0xD8 when a field changes.
     if (widget->unkA8 != 75.0f) {
-        void* prev /* src: GUESS (high) */ = widget->unkD8;
+        void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        widget->unkD8 = nullptr;
+        widget->prev = nullptr;
         widget->unkA8 = 75.0f;
     }
     if (widget->unkE0 != 0) {
-        void* prev /* src: GUESS (high) */ = widget->unkD8;
+        void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        widget->unkD8 = nullptr;
+        widget->prev = nullptr;
         widget->unkE0 = 0;
     }
     if (widget->unk9C != 2) {
-        void* prev /* src: GUESS (high) */ = widget->unkD8;
+        void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        widget->unkD8 = nullptr;
+        widget->prev = nullptr;
         widget->unk9C = 2;
     }
     if (widget->unkA0 != 1) {
-        void* prev /* src: GUESS (high) */ = widget->unkD8;
+        void* prev /* src: GUESS (high) */ = widget->prev;
         if (prev)
             GRefCountNTSImpl_Release(prev);
-        widget->unkD8 = nullptr;
+        widget->prev = nullptr;
         widget->unkA0 = 1;
     }
 
@@ -196,12 +196,12 @@ extern "C" void sub_141609850(Struct_141609050* owner /* src: GUESS (medium) */,
     (*(void (**)(void*, void*))(widget->unk00)->unk48)(widget, owner);
 
     Struct_141609850_childVec* childVec /* src: GUESS (medium) */ = (Struct_141609850_childVec*)&owner->unk38;
-    long long* childPos /* src: GUESS (medium) */ = (long long*)childVec->unk08;
+    long long* childPos /* src: GUESS (medium) */ = (long long*)childVec->childPos;
     if ((long long*)childVec->unk10 == childPos) {
         std_vector_void_Reallocate_insert_2cb60((long long*)childVec, childPos, &widgetSlot);
     } else {
         *childPos = (long long)widget;
-        childVec->unk08 += 8;
+        childVec->childPos += 8;
     }
 
     owner->unk60 = 0;

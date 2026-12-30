@@ -85,7 +85,7 @@ namespace {
 // Struct_14109ab10_v34: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14109ab10_v34 {
     unsigned char _pad_0[0x430];
-    void* unk430;  // 430
+    void* hkRbNode;  // 430  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14109ab10_v34) == 0x438, "Struct_14109ab10_v34 layout");
 }
@@ -309,7 +309,7 @@ void bhkCharRigidBodyController::SetPositionImpl(void* pos__p, bool applyCenterO
             Opaque_14109ab10_v33* unk10 = (Opaque_14109ab10_v33*)rcx_340->unk10;
             if (unk10) {
                 Struct_14109ab10_v34* warpWorld = (Struct_14109ab10_v34*)(char*)((bhkCharacterRigidBody*)rcx_340)->GetWorld1();  // class: RECORDED (receiver seen in the original game)
-                char* warpWorldPtr = warpWorld ? (char*)warpWorld->unk430 : nullptr;
+                char* warpWorldPtr = warpWorld ? (char*)warpWorld->hkRbNode : nullptr;
                 VirtualLockGuard lock2(warpWorldPtr);
                 Opaque_14109ab10_v38* pendingBody = (Opaque_14109ab10_v38*)hkpCharacterRigidBody_getRigidBody((char*)unk10);
                 hkpRigidBody_setPosition_4ce90((hkpRigidBody*)pendingBody, &position);
@@ -453,8 +453,8 @@ bhkCharRigidBodyController* bhkCharRigidBodyController::DeletingDtor(int flags /
         if (ahkBody) {
             ahkpWorld* ownerBody;  // src: GUESS (low)
             Struct_14109ab10_v34* charRbNode = (Struct_14109ab10_v34*)(char*)((bhkSerializable*)&this->charRigidBody)->GetWorld1();  // src: GUESS (low)
-            if (charRbNode && charRbNode->unk430) {
-                bhkSerializable* hkRbNode = (bhkSerializable*)charRbNode->unk430;  // src: GUESS (low)
+            if (charRbNode && charRbNode->hkRbNode) {
+                bhkSerializable* hkRbNode = (bhkSerializable*)charRbNode->hkRbNode;  // src: GUESS (low)
                 ownerBody = hkRbNode->GetWorld2();
                 if (ownerBody) {
                     Opaque_14109c100_ownerData* ownerData = (Opaque_14109c100_ownerData*)ownerBody->userData;  // src: GUESS (low)

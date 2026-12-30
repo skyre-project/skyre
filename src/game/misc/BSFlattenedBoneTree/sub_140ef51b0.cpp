@@ -28,7 +28,7 @@ struct Struct_140ef51b0_freeSlot {
     unsigned char _pad_0[0x8];
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;  // 10
+    char* nextOfHead;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef51b0_freeSlot) == 0x18, "Struct_140ef51b0_freeSlot layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_140ef51b0_prevNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ef51b0_prevNode {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ef51b0_prevNode) == 0x18, "Struct_140ef51b0_prevNode layout");
 }
@@ -72,7 +72,7 @@ struct Struct_140ef51b0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    Struct_140ef51b0_node* unk10;  // 10
+    Struct_140ef51b0_node* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ef51b0_node) == 0x18, "Struct_140ef51b0_node layout");
 }
@@ -118,7 +118,7 @@ extern "C" char sub_140ef51b0(clib::BSTScatterTableBody* self /* src: GUESS (med
                 node->unk08 = *value;
                 return 1;
             }
-            node = node->unk10;
+            node = node->next;
         } while ((char*)node != obj->name.data);
         refCount = obj->_refCount;
         freeSlot = 0;
@@ -140,14 +140,14 @@ extern "C" char sub_140ef51b0(clib::BSTScatterTableBody* self /* src: GUESS (med
             nextOfHead = head->unk10;
             BSFixedString_ctor_b1040(freeSlot, key);
             freeSlot->unk08 = *value;
-            freeSlot->unk10 = nextOfHead;
+            freeSlot->nextOfHead = nextOfHead;
             head->unk10 = (char*)freeSlot;
         } else {
-            for (walk = (Struct_140ef51b0_walk*)prevNode->unk10; (char*)walk != (char*)head; walk = (Struct_140ef51b0_walk*)walk->unk10)
+            for (walk = (Struct_140ef51b0_walk*)prevNode->freeSlot; (char*)walk != (char*)head; walk = (Struct_140ef51b0_walk*)walk->unk10)
                 prevNode = (Struct_140ef51b0_prevNode*)walk;
             *(__m128i*)freeSlot = *(__m128i*)head;
-            freeSlot->unk10 = head->unk10;
-            prevNode->unk10 = (char*)freeSlot;
+            freeSlot->nextOfHead = head->unk10;
+            prevNode->freeSlot = (char*)freeSlot;
             sentinel = obj->name.data;
             BSFixedString_ctor_b1040(head, key);
             head->unk08 = *value;

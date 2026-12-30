@@ -13,9 +13,9 @@ struct Opaque_140ee5570_createFn;
 namespace {
 // Struct_140ee5570_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ee5570_node {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 00  src: GUESS (medium)
+    void* name;                        // 08  src: GUESS (low)
+    void* createFn;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ee5570_node) == 0x18, "Struct_140ee5570_node layout");
 }
@@ -31,21 +31,21 @@ extern "C" int sub_140ee5570(const char* name /* src: GUESS (high) */, Opaque_14
     unsigned long long off = 8ull * ((unsigned int (*)(void*, const char*))(*(const NiTStringTemplateMap_vtbl**)map)->KeyToHashIndex)(map, name);  // src: GUESS (medium) (bucket byte offset)
     Struct_140ee5570_node* node = (Struct_140ee5570_node*)*(void***)((char*)map->ppkHashTable + off);  // src: GUESS (medium) (bucket head node)
     while (node) {
-        if (map->IsKeysEqual(name, (const char*)node->unk08)) {
-            if (!map->_copy) node->unk08 = (void*)name;
-            node->unk10 = createFn;
+        if (map->IsKeysEqual(name, (const char*)node->name)) {
+            if (!map->_copy) node->name = (void*)name;
+            node->createFn = createFn;
             return 0;
         }
-        node = (Struct_140ee5570_node*)node->unk00;
+        node = (Struct_140ee5570_node*)node->next;
     }
     node = (Struct_140ee5570_node*)MMAlloc(0x18);
     if (node) {
-        node->unk00 = 0;
-        node->unk08 = 0;
-        node->unk10 = 0;
+        node->next = 0;
+        node->name = 0;
+        node->createFn = 0;
     }
     ((SetFn)(*(const NiTStringTemplateMap_vtbl**)map)->vf3)(map, (void**)node, name, createFn);
-    node->unk00 = *(void**)((char*)map->ppkHashTable + off);
+    node->next = *(void**)((char*)map->ppkHashTable + off);
     *(void**)((char*)map->ppkHashTable + off) = node;
     ++*(int*)&map->allocator;
     return 0;

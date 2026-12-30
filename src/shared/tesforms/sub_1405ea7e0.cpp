@@ -12,7 +12,7 @@ struct Struct_1405ea7e0_self {
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1405ea7e0_self) == 0x20, "Struct_1405ea7e0_self layout");
@@ -23,7 +23,7 @@ extern "C" void BSTSmallArray_RemoveRange_eb880(void*, int, int);  // 1405eb880
 // Linear find of *key in the array at obj; on hit, calls sub_1405eb880(obj, idx, 1) and returns true.
 extern "C" bool sub_1405ea7e0(Struct_1405ea7e0_self* obj /* src: GUESS (medium) */, u64* key /* src: GUESS (medium) */) {
     Struct_1405ea7e0_self* self = obj;
-    unsigned count = self->unk18;  // src: GUESS (high) array length at +0x18
+    unsigned count = self->count;  // src: GUESS (high) array length at +0x18
     unsigned hitIndex = 0xFFFFFFFFu;  // src: GUESS (medium) 0xFFFFFFFF means not found
     unsigned scan = 0;  // src: GUESS (high) loop counter
     if (count) {

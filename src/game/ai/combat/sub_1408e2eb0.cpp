@@ -56,7 +56,7 @@ struct Struct_1408e2eb0_srcArr {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1408e2eb0_srcArr) == 0x20, "Struct_1408e2eb0_srcArr layout");
@@ -98,7 +98,7 @@ __forceinline void ZeroElems(char* dst, unsigned long long n) {
 }
 
 extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (medium) */, clib::BSTArray<void>* dstArr /* src: GUESS (medium) */) {
-    unsigned srcCount = srcArr->unk18;  // src: GUESS (medium)
+    unsigned srcCount = srcArr->count;  // src: GUESS (medium)
     try {
         if (dstArr->size >= srcCount) {
             unsigned copied = 0;  // src: GUESS (medium)
@@ -114,7 +114,7 @@ extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (med
                         CopyElem((char*)&((Struct_1408e2eb0_a0_el*)dstData)[dstIdx5], srcElem);
                         srcElem += 0x28;
                     } while (srcElem != srcEnd);
-                    srcCount = srcArr->unk18;
+                    srcCount = srcArr->count;
                 }
                 if (srcCount) {
                     unsigned dstSize = dstArr->size;  // src: GUESS (medium)
@@ -156,7 +156,7 @@ extern "C" char sub_1408e2eb0(Struct_1408e2eb0_srcArr* srcArr /* src: GUESS (med
         if (dstCap2 >= srcCount || (ret = BSTArrayBase_SetAllocSize(&dstArr->size, &allocFunctor, dstCap2, srcCount, 0x28)) != 0) {
             unsigned dstSize3 = dstArr->size;  // src: GUESS (medium)
             unsigned long long dstIdx = 0;  // src: GUESS (medium)
-            unsigned long long srcCount2 = srcArr->unk18;  // src: GUESS (medium)
+            unsigned long long srcCount2 = srcArr->count;  // src: GUESS (medium)
             if (!(unsigned)srcCount2)
                 return 1;
             char* srcData2 = (char*)srcArr->unk08;  // src: GUESS (medium)

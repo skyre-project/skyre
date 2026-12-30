@@ -25,7 +25,7 @@ struct Struct_1408b2560_node {
     void* childThread;                  // 08  // src: FO4_PDB (confidence: high) (CombatBehaviorDynamicSelector<ConditionalChildSelector>::pChildThread)
     int currentChild;                   // 10  // src: FO4_PDB (confidence: high) (CombatBehaviorDynamicSelector<ConditionalChildSelector>::uiCurrentChild)
     float interval;                     // 14  // src: FO4_PDB (confidence: medium) (CombatBehaviorDynamicSelector<ConditionalChildSelector>::fInterval)
-    float unk18;                        // 18
+    float now;                        // 18  src: GUESS (low)
     float unk1C;                        // 1C
 };
 static_assert(sizeof(Struct_1408b2560_node) == 0x20, "Struct_1408b2560_node layout");
@@ -57,7 +57,7 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
             CombatBehavior_StartChildThread(node, owner, targetIndex, 1);
             float now = AITimer_fTimer;  // src: GUESS (medium) (current time)
             node->unk1C = node->interval;
-            node->unk18 = now;
+            node->now = now;
             return;
         }
         if (childState == 1) {
@@ -69,12 +69,12 @@ extern "C" void sub_1408b2560(Struct_1408b2560_node* node /* src: GUESS (medium)
     }
 
     // Poll: act only when the timer interval has elapsed and state is not 2
-    if ((AITimer_fTimer - node->unk18) > node->unk1C && (int)owner->status != 2) {
+    if ((AITimer_fTimer - node->now) > node->unk1C && (int)owner->status != 2) {
         int found = ConditionalChildSelector_SelectChild(&node->unk01, tlsChild, -1);  // src: GUESS (low) (search result index)
         if (found == node->currentChild) {
             float now = AITimer_fTimer;  // src: GUESS (medium) (current time)
             node->unk1C = node->interval;
-            node->unk18 = now;
+            node->now = now;
             return;
         }
         Struct_14086d870* ownerRef = (Struct_14086d870*)node->childThread;  // src: GUESS (medium) (owner re-read before deactivate)

@@ -18,7 +18,7 @@ struct Struct_140e21f10_a1 {
     unsigned char unk38;  // 38
     unsigned char _pad_39[0x1F];
     unsigned long long unk58;           // 58
-    unsigned int unk60;                 // 60
+    unsigned int count;                 // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
     unsigned long long unk68;  // 68
 };
@@ -50,7 +50,7 @@ extern "C" unsigned int sub_140e21f10(Struct_140e21f10_a1* self, Struct_140e21f1
     c.q28 = self->unk58;
     c.v30 = _mm_loadu_si128((const __m128i*)&self->unk58);
     c.q40 = self->unk68;
-    unsigned int count = self->unk60;
+    unsigned int count = self->count;
     c.v4c = count;
     c.v48 = 0;
     if ((self->unk38 & 2) == 0)

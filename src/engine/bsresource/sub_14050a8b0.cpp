@@ -29,7 +29,7 @@ namespace {
 // Struct_14050a8b0_tableBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050a8b0_tableBase {
     unsigned char _pad_0[0x230];
-    long long unk230;  // 230
+    long long initCookie;  // 230  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050a8b0_tableBase) == 0x238, "Struct_14050a8b0_tableBase layout");
 }
@@ -111,7 +111,7 @@ extern "C" long long sub_14050a8b0() {
         g_BSResource_EntryDB_BGSBttDB_DBTraits = BSResource_EntryDB_BGSBttDB_DBTraits_vftable;
         BSResource_EntryDB_BGSBttDB_DB_pInstance = &g_BSResource_EntryDB_BGSBttDB_DBTraits;
     }
-    tableBase->unk230 = initCookie;
+    tableBase->initCookie = initCookie;
     // Tail-call: BSResource::ProcessWithGlobalLock (known name, comment only)
     return BSResource_RegisterDBForExtension(g_BSResource_InitGlobalTables_int, BSResource_EntryDB_BGSBttDB_DB_pInstance);
 }

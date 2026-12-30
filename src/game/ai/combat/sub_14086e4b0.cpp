@@ -22,9 +22,9 @@ struct Struct_14086e4b0_self {
     unsigned int unk34;                 // 34
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
-    void* unk40;  // 40
+    void* sentinel;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x8];
-    void* unk50;  // 50
+    void* buckets;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086e4b0_self) == 0x58, "Struct_14086e4b0_self layout");
 }
@@ -38,7 +38,7 @@ extern "C" __declspec(dllimport) void _invalid_parameter_noinfo(void);
 extern "C" void sub_14086e4b0(Struct_14086e4b0_self* self /* src: GUESS (medium) */, CombatBehaviorResource* keyRef /* src: GUESS (medium) */) {
     unsigned hash;  // src: GUESS (high) CRC32 output of the key
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)keyRef->resourceID.data);
-    char* buckets = (char*)self->unk50;  // src: GUESS (medium) bucket array, 0x18-byte nodes
+    char* buckets = (char*)self->buckets;  // src: GUESS (medium) bucket array, 0x18-byte nodes
     if (!buckets) return;
     unsigned long long bucketIndex = (unsigned long long)hash & (unsigned long long)(self->unk34 - 1);  // src: GUESS (medium) power-of-two mask
     Struct_14086e4b0_node* node = &((Struct_14086e4b0_node*)buckets)[bucketIndex];  // src: GUESS (medium) bucket head node
@@ -48,10 +48,10 @@ extern "C" void sub_14086e4b0(Struct_14086e4b0_self* self /* src: GUESS (medium)
     while (node->unk00 != key) {
         prev = node;
         node = (Struct_14086e4b0_node*)node->unk10;
-        if ((char*)node == (char*)self->unk40) return;  // sentinel reached: key not present
+        if ((char*)node == (char*)self->sentinel) return;  // sentinel reached: key not present
     }
     Struct_14086e4b0_node* next = (Struct_14086e4b0_node*)node->unk10;  // src: GUESS (medium) successor of the matched node
-    Struct_14086e4b0_node* sentinel = (Struct_14086e4b0_node*)self->unk40;  // src: GUESS (medium) end sentinel
+    Struct_14086e4b0_node* sentinel = (Struct_14086e4b0_node*)self->sentinel;  // src: GUESS (medium) end sentinel
     if (next == sentinel) {
         if (prev) prev->unk10 = sentinel;
         node->unk10 = 0;

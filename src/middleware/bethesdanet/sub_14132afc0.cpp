@@ -17,7 +17,7 @@ namespace {
 struct Struct_14132afc0_a2 {
     char* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14132afc0_a2) == 0x18, "Struct_14132afc0_a2 layout");
@@ -55,7 +55,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (m
     unsigned int res = 2;
     char* cur = entries->unk00;
     if (cur) {
-        unsigned int count = entries->unk10;
+        unsigned int count = entries->count;
         if (count) {
             uint64_t rem = count;
             do {
@@ -66,7 +66,7 @@ extern "C" unsigned int sub_14132afc0(Struct_14132afc0_a1* self /* src: GUESS (m
             } while (rem);
         }
         BSTArrayHeapAllocator_Deallocate((void**)entries);
-        entries->unk10 = 0;
+        entries->count = 0;
     }
 
     if (!BSPlatform_BSBethesdaPlatform_IsAvailable(self->unk08)) {

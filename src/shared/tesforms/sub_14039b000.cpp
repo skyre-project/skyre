@@ -14,7 +14,7 @@ namespace {
 // Struct_14039b000_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14039b000_self {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* entryArray;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x4];
 };
@@ -27,17 +27,17 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium) */) {
-    Opaque_14039b000_entryArray* entryArray = (Opaque_14039b000_entryArray*)self->unk10;  // src: GUESS (medium)
+    Opaque_14039b000_entryArray* entryArray = (Opaque_14039b000_entryArray*)self->entryArray;  // src: GUESS (medium)
     if (entryArray) {
         unsigned index = 0;  // src: GUESS (medium)
         if (index < self->unk18) {
             do {
-                entryArray = (Opaque_14039b000_entryArray*)self->unk10;
+                entryArray = (Opaque_14039b000_entryArray*)self->entryArray;
                 Opaque_14039b000_entry* entry = (Opaque_14039b000_entry*)((char**)entryArray)[index];  // src: GUESS (medium)
                 if (entry) {
                     TESQuestTarget_dtor(entry);
                     operator_delete_sized(entry, 0x60);  // called with (p, size) in retail; declared without args here
-                    entryArray = (Opaque_14039b000_entryArray*)self->unk10;
+                    entryArray = (Opaque_14039b000_entryArray*)self->entryArray;
                 }
                 index++;
             } while (index < self->unk18);
@@ -46,7 +46,7 @@ extern "C" void sub_14039b000(Struct_14039b000_self* self /* src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(entryArray, false);
-        self->unk10 = 0;
+        self->entryArray = 0;
         self->unk18 = 0;
     }
 }

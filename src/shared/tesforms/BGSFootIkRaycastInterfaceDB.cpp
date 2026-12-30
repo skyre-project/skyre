@@ -154,7 +154,7 @@ struct Struct_14054a170_arrInfo {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* buffer;  // 20  src: GUESS (low)
 };
 }
 extern "C" char vtbl_1418e9ce0[];
@@ -342,7 +342,7 @@ BSIFootIkRaycastInterfaceDB* BGSFootIkRaycastInterfaceDB::Construct() {
     }
 
     char* buf = (char*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ULL * capacity, 0, false);  // src: GUESS (medium)
-    arrInfo->unk20 = buf;
+    arrInfo->buffer = buf;
     if (buf) {
         // Zero the 0x18-byte entries' 8-byte field at +0x10 for each element.
         uint32_t count = arrInfo->unk04;  // src: GUESS (medium)

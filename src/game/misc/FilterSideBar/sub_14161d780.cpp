@@ -22,9 +22,9 @@ struct Opaque_14161d780_arg4;
 namespace {
 // Struct_14161d780_argBytes: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14161d780_argBytes {
-    unsigned long long unk00;  // 00
+    unsigned long long retval;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int index;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d780_argBytes) == 0x10, "Struct_14161d780_argBytes layout");
 }
@@ -37,13 +37,13 @@ extern "C" unsigned long long sub_14161d780(FilterSideBar* self /* src: GUESS (h
     Struct_14161d780_argBytes* argBytes = args;  // src: GUESS (low)
     long long begin = (long long)self->unk68;  // src: GUESS (medium)
     long long end = (long long)self->unk70;  // src: GUESS (medium)
-    long long index = argBytes->unk0C;  // src: GUESS (medium)
+    long long index = argBytes->index;  // src: GUESS (medium)
     unsigned long long retval = (unsigned long long)(end - begin) >> 3;  // src: GUESS (medium)
     // index must be inside the entry vector (count = (end - begin) / 8)
     if (retval > (unsigned long long)index) {
-        retval = argBytes->unk00;
+        retval = argBytes->retval;
         // only proceed if the entry at index matches args and it is a real change
-        if (**(unsigned long long**)(begin + 8 * index) == argBytes->unk00 &&
+        if (**(unsigned long long**)(begin + 8 * index) == argBytes->retval &&
             self->unk9C != (int)index) {
             self->unk9C = index;
             Opaque_14161d780_arg3* arg3;  // src: GUESS (low)

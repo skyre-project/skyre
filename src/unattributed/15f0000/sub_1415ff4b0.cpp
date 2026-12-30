@@ -5,15 +5,15 @@ namespace {
 // Struct_1415ff4b0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415ff4b0_self {
     unsigned char _pad_0[0xB0];
-    void* unkB0;  // B0
+    void* firstObj;  // B0  src: GUESS (low)
     unsigned char _pad_B8[0x8];
-    void* unkC0;  // C0
+    void* secondObj;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ff4b0_self) == 0xC8, "Struct_1415ff4b0_self layout");
 }
 extern "C" long long sub_1415ff4b0(Struct_1415ff4b0_self* self /* src: GUESS (medium) */) {
-    void* firstObj = self->unkB0;  // src: GUESS (low)
+    void* firstObj = self->firstObj;  // src: GUESS (low)
     (*(void (**)(void*))(*(char**)firstObj + 0x10))(firstObj);
-    void* secondObj = self->unkC0;  // src: GUESS (low)
+    void* secondObj = self->secondObj;  // src: GUESS (low)
     return (*(long long (**)(void*))(*(char**)secondObj + 0x10))(secondObj);
 }

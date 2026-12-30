@@ -29,7 +29,7 @@ static_assert(sizeof(Struct_140d7ae60_key) == 0x8, "Struct_140d7ae60_key layout"
 namespace {
 // Struct_140d7ae60_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d7ae60_entry {
-    unsigned long long unk00;           // 00
+    unsigned long long index;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
 };
@@ -57,8 +57,8 @@ extern "C" unsigned long long sub_140d7ae60(u64* table /* src: GUESS (medium) ha
            GString_CompareNoCase(
                (const char*)((entry->unk10 & 0xFFFFFFFFFFFFFFFCULL) + 0xC),
                (const char*)((*(unsigned long long*)key->unk00 & 0xFFFFFFFFFFFFFFFCULL) + 0xC)) != 0) {
-        index = entry->unk00;
-        if (entry->unk00 == 0xFFFFFFFFFFFFFFFFULL)
+        index = entry->index;
+        if (entry->index == 0xFFFFFFFFFFFFFFFFULL)
             return 0xFFFFFFFFFFFFFFFFULL;
         entry = (Struct_140d7ae60_entry*)ARRAY_ELEMENT(Struct_140d7ae60_table_el, (*table), (index + 4 * index + 2));
     }

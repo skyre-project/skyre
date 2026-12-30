@@ -324,7 +324,7 @@ struct Struct_1407a9a10_self {
     Struct_1407a9a10_unk70* unk70;      // 70
     unsigned char unk78[0x8];           // 78  src: SHAPE (embedded object: address only)
     unsigned char unk80[0x10];          // 80  src: SHAPE (embedded object: address only)
-    int unk90;                          // 90
+    int state;                          // 90  src: GUESS (low)
     unsigned int unk94;                 // 94
     unsigned char unk98[0x8];           // 98  src: SHAPE (embedded object: address only)
 };
@@ -1025,7 +1025,7 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
             return;
         }
 
-        int state = self->unk90;  // src: GUESS (medium)
+        int state = self->state;  // src: GUESS (medium)
         if (state != 0) {
             int stepOne = state - 1;  // src: GUESS (low)
             if (stepOne != 0) {
@@ -1034,12 +1034,12 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
                 int stepThree = stepTwo - 1;  // src: GUESS (low)
                 if (stepThree == 0) return;
                 if (stepThree == 1) {
-                    self->unk90 = 3;
+                    self->state = 3;
                 }
                 return;
             }
         } else {
-            *(unsigned long long*)&self->unk90 = 1;
+            *(unsigned long long*)&self->state = 1;
         }
 
         Rec rec;  // src: GUESS (medium) (scratch record filled by owner vfunc)
@@ -1070,7 +1070,7 @@ void MovementPlannerAgentWarp::OnPathFailed_1407a9a10(void* targetRef__p, volati
                 BSPathManager_BuildPath(pathManager, (char**)&navPtrA.p, (char**)&self->unk78, true);
                 Struct_1411f2e50* secondManager = (Struct_1411f2e50*)BSPathManager_GetSingleton();
                 BSPathManager_BuildPath(secondManager, (char**)&navPtrB.p, (char**)&self->unk80, true);
-                self->unk90 = 2;
+                self->state = 2;
             }
         }
     }

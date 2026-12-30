@@ -74,11 +74,11 @@ namespace {
 // Struct_1415df0c0_hudState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415df0c0_hudState {
     unsigned char _pad_0[0xD0];
-    float unkD0;                        // D0
+    float targetLevel;                        // D0  src: GUESS (low)
     float unkD4;                        // D4
     unsigned int unkD8;                 // D8
     unsigned int unkDC;                 // DC
-    float unkE0;                        // E0
+    float fadeAmount;                        // E0  src: GUESS (low)
     unsigned char _pad_E4[0x4];
 };
 static_assert(sizeof(Struct_1415df0c0_hudState) == 0xE8, "Struct_1415df0c0_hudState layout");
@@ -375,15 +375,15 @@ void OfflineLoadOrder::ProcessInput(Struct_1415df0c0* inputState /* src: GUESS (
 
             Struct_1415df0c0_hudState* hudState = (Struct_1415df0c0_hudState*)this->unk80;  // src: GUESS (low)
             this->unk70 = 1;
-            float curValue = hudState->unkD0;  // src: GUESS (low)
+            float curValue = hudState->targetLevel;  // src: GUESS (low)
             if (curValue == targetLevel)
                 fadeAmount = 0.0f;
             else
                 targetLevel = curValue;
 
-            hudState->unkD0 = targetLevel;
+            hudState->targetLevel = targetLevel;
             hudState->unkD4 = curValue;
-            hudState->unkE0 = fadeAmount;
+            hudState->fadeAmount = fadeAmount;
             hudState->unkD8 = 0x3F800000;
             hudState->unkDC = 5;
             *(unsigned long long*)((Struct_1415df0c0_hudState_2*)hudState)->unkE4 = 0;

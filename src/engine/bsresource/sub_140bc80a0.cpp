@@ -58,7 +58,7 @@ struct Struct_140bc80a0_map {
     unsigned char _pad_0[0x14];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x4];
-    unsigned int unk1C;  // 1C
+    unsigned int lockWord;  // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc80a0_map) == 0x20, "Struct_140bc80a0_map layout");
 }
@@ -88,10 +88,10 @@ extern "C" bool sub_140bc80a0(char* self, u32* id /* src: GUESS (high) */, Struc
         Struct_140bc80a0_map* map = (Struct_140bc80a0_map*)(self + 0x40);  // src: GUESS (medium)
         u32 spins = 0;  // src: GUESS (high)
         entry = 0;
-        u32 lockWord = map->unk1C;  // src: GUESS (medium)
+        u32 lockWord = map->lockWord;  // src: GUESS (medium)
         for (;;) {
             u32 expect = lockWord & 0x7fffffff;  // src: GUESS (medium)
-            lockWord = _InterlockedCompareExchange((volatile long*)&map->unk1C, expect + 1, expect);
+            lockWord = _InterlockedCompareExchange((volatile long*)&map->lockWord, expect + 1, expect);
             if (lockWord == expect) break;
             if (spins < 10000) {
                 ++spins;
@@ -111,7 +111,7 @@ extern "C" bool sub_140bc80a0(char* self, u32* id /* src: GUESS (high) */, Struc
             }
         }
         _mm_mfence();
-        _InterlockedDecrement((volatile long*)&map->unk1C);
+        _InterlockedDecrement((volatile long*)&map->lockWord);
         if (!entry) {
             Locator loc;  // src: GUESS (medium)
             Struct_140bc80a0_found* found = (Struct_140bc80a0_found*)entry;  // src: GUESS (medium)

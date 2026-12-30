@@ -166,7 +166,7 @@ namespace {
 // Struct_1406b2330_slot: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b2330_slot {
     unsigned char _pad_0[0xF4];
-    int unkF4;  // F4
+    int flagsWord;  // F4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b2330_slot) == 0xF8, "Struct_1406b2330_slot layout");
 }
@@ -352,8 +352,8 @@ namespace {
 struct Struct_1406b6a90_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* entryData;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406b6a90_entry) == 0x18, "Struct_1406b6a90_entry layout");
 }
@@ -383,7 +383,7 @@ namespace {
 // Struct_1406b6cb0_pkgData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b6cb0_pkgData {
     unsigned char _pad_0[0x128];
-    int unk128;                         // 128
+    int furnIndex;                         // 128  src: GUESS (low)
     unsigned char unk12C[0x4];          // 12C  src: SHAPE (embedded object: address only)
     unsigned char unk130[0x10];         // 130  src: SHAPE (embedded object: address only)
     char* unk140;                       // 140
@@ -499,7 +499,7 @@ namespace {
 // Struct_1406b72c0_baseForm: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1406b72c0_baseForm {
     unsigned char _pad_0[0x1E8];
-    char* unk1E8;  // 1E8
+    char* extData;  // 1E8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b72c0_baseForm) == 0x1F0, "Struct_1406b72c0_baseForm layout");
 }
@@ -515,7 +515,7 @@ namespace {
 // Struct_1406b72c0_elem: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1406b72c0_elem {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* itemBase;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b72c0_elem) == 0x10, "Struct_1406b72c0_elem layout");
 }
@@ -964,12 +964,12 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
                         if (table2->children.freeIdx) {
                             Struct_1406b2330_slot* slot = (Struct_1406b2330_slot*)*(char**)(*(char**)&table2->children.data);  // src: GUESS (medium)
                             if (slot) {
-                                int flagsWord = slot->unkF4;  // src: GUESS (medium)
+                                int flagsWord = slot->flagsWord;  // src: GUESS (medium)
                                 if (!clearFlag) {
-                                    slot->unkF4 = flagsWord | 1;
+                                    slot->flagsWord = flagsWord | 1;
                                     return;
                                 }
-                                slot->unkF4 = flagsWord & ~1;
+                                slot->flagsWord = flagsWord & ~1;
                             }
                         }
                     }
@@ -985,12 +985,12 @@ void Actor::ReparentWeaponHelper(TESObjectWEAP* state /* src: GUESS (low) */, ch
                             if (table3->children.freeIdx) {
                                 Struct_1406b2330_slot* slot = (Struct_1406b2330_slot*)*(char**)(*(char**)&table3->children.data);  // src: GUESS (medium)
                                 if (slot) {
-                                    int flagsWord = slot->unkF4;  // src: GUESS (medium)
+                                    int flagsWord = slot->flagsWord;  // src: GUESS (medium)
                                     if (!clearFlag) {
-                                        slot->unkF4 = flagsWord | 1;
+                                        slot->flagsWord = flagsWord | 1;
                                         return;
                                     }
-                                    slot->unkF4 = flagsWord & ~1;
+                                    slot->flagsWord = flagsWord & ~1;
                                 }
                             }
                         }
@@ -1554,13 +1554,13 @@ long long Actor::Repath() {
             unsigned dec = (unsigned)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1;  // src: GUESS (high)
             unsigned long long idx = dec & hashKey;  // src: GUESS (high)
             Struct_1406b6a90_entry* entry = (Struct_1406b6a90_entry*)(AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + idx * 0x18);  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != formId) {
-                    entry = (Struct_1406b6a90_entry*)entry->unk10;
+                    entry = (Struct_1406b6a90_entry*)entry->next;
                     if ((char*)entry == AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
                         goto LABEL_10;
                 }
-                void* entryData = entry->unk08;  // src: GUESS (medium)
+                void* entryData = entry->entryData;  // src: GUESS (medium)
                 if (entryData)
                     entryRef = (*(long long (**)(void*))(*(char**)entryData + 8))(entryData);
             }
@@ -1602,7 +1602,7 @@ void Actor::StartFlightActionEntry() {
         if (pkgType == PathingRequestFlyAction_GetClassType()) {
             Struct_1406b6cb0_pkgData* pkgData = (Struct_1406b6cb0_pkgData*)pkg.p;  // src: GUESS (low)
             Actor_SetFlyState((long long)this, 6, 0, 0);
-            intptr_t furnIndex = pkgData->unk128;  // src: GUESS (low)
+            intptr_t furnIndex = pkgData->furnIndex;  // src: GUESS (low)
             TESForm* defaultObjMgr = BGSDefaultObjectManager_func();  // src: GUESS (medium)
             Opaque_1406b6cb0_actionTarget* actionTarget = (Opaque_1406b6cb0_actionTarget*)(((BGSDefaultObjectManager*)defaultObjMgr)->objectInit[furnIndex] ? ((BGSDefaultObjectManager*)defaultObjMgr)->objects[furnIndex] : nullptr);  // src: GUESS (low)
 
@@ -1700,7 +1700,7 @@ void Actor::QueueWornItemModels() {
     Struct_1406b72c0_baseForm* baseForm = (Struct_1406b72c0_baseForm*)*(char**)&actor->data.objectReference;  // src: GUESS (medium)
     if (!baseForm)
         return;
-    Struct_1406b72c0_extData* extData = (Struct_1406b72c0_extData*)baseForm->unk1E8;  // src: GUESS (low)
+    Struct_1406b72c0_extData* extData = (Struct_1406b72c0_extData*)baseForm->extData;  // src: GUESS (low)
     if (!extData)
         return;
     if (!extData->unk58)
@@ -1732,7 +1732,7 @@ void Actor::QueueWornItemModels() {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
                     Struct_1406b72c0_elem* elem = (Struct_1406b72c0_elem*)*cursor;
-                    TESForm* itemBase = (TESForm*)elem->unk08;  // src: GUESS (medium)
+                    TESForm* itemBase = (TESForm*)elem->itemBase;  // src: GUESS (medium)
                     if (itemBase->formType == 0x1A) {
                         long long found = invList->GetObjectInList((TESBoundObject*)itemBase, 1, 0);  // src: GUESS (low)
                         if (!found || (int)(InventoryEntryData_GetCountDelta((char*)found) + *(unsigned int*)(*cursor)) != 0) {

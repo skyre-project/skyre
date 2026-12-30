@@ -15,7 +15,7 @@ namespace {
 // Struct_1407abe20_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407abe20_tlsBase {
     unsigned char _pad_0[0x690];
-    void* unk690;  // 690
+    void* cache;  // 690  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407abe20_tlsBase) == 0x698, "Struct_1407abe20_tlsBase layout");
 }
@@ -25,9 +25,9 @@ namespace {
 struct Struct_1407ac130_cache {
     unsigned char _pad_0[0x40];
     unsigned char unk40[0x8];           // 40  src: SHAPE (embedded object: address only)
-    unsigned long long unk48;           // 48
+    unsigned long long entryArray;           // 48  src: GUESS (low)
     unsigned char _pad_50[0x8];
-    unsigned int unk58;  // 58
+    unsigned int entryCount;  // 58  src: GUESS (low)
     unsigned char _pad_5C[0x4];
 };
 static_assert(sizeof(Struct_1407ac130_cache) == 0x60, "Struct_1407ac130_cache layout");
@@ -114,7 +114,7 @@ struct Struct_1407acbf0_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407acbf0_entry) == 0x18, "Struct_1407acbf0_entry layout");
 }
@@ -274,7 +274,7 @@ bool PathingStreamLoadGame::ReadPathString(void* outStr /* src: GUESS (medium) *
 unsigned int PathingStreamLoadGame::DoReadPathingRequest(void** outObj /* src: GUESS (medium) */) {
     SKD_FN(1407abe20);
     Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
-    CacheArray* cache = (CacheArray*)tlsBase->unk690;  // src: GUESS (medium) per-thread lookup cache
+    CacheArray* cache = (CacheArray*)tlsBase->cache;  // src: GUESS (medium) per-thread lookup cache
     uint8_t loadOk = 1;  // src: GUESS (low) success flag returned in al
 
     uint32_t ver = ((uint32_t (*)(void*))(*(const PathingStreamLoadGame_vtbl**)this)->GetDynamicDataVersionNumber)(this);  // src: GUESS (medium) stream version
@@ -347,7 +347,7 @@ not_found:
 unsigned int PathingStreamLoadGame::DoReadPathingSolution(void** outRef /* src: GUESS (medium) */) {
     SKD_FN(1407abfa0);
     Struct_1407abe20_tlsBase* tlsBase = (Struct_1407abe20_tlsBase*)*(uint64_t*)(__readgsqword(0x58) + 8ULL * _tls_index);  // src: GUESS (medium)
-    CacheHolder* cache = (CacheHolder*)tlsBase->unk690;  // src: GUESS (medium)
+    CacheHolder* cache = (CacheHolder*)tlsBase->cache;  // src: GUESS (medium)
     uint8_t res = 1;  // src: GUESS (low)
 
     uint32_t version = ((uint32_t (*)(void*))(*(const PathingStreamLoadGame_vtbl**)this)->GetDynamicDataVersionNumber)(this);  // src: GUESS (medium)
@@ -461,7 +461,7 @@ char PathingStreamLoadGame::DoReadPlayIdleResult(long long* outRef /* src: GUESS
     slotB = 0;
     if (key) {
         matchIdx = 0xFFFFFFFF;
-        entryCount = cache->unk58;
+        entryCount = cache->entryCount;
         scanIdx = 0;
         if (!entryCount) {
             PathingCache_GetOrAddEntry((char*)&cache->unk40, keyPair, outRef);
@@ -469,7 +469,7 @@ char PathingStreamLoadGame::DoReadPlayIdleResult(long long* outRef /* src: GUESS
         }
         // linear scan of the entry table for the key
         while (matchIdx == 0xFFFFFFFF) {
-            if (key == *(long long*)(0x10ULL * scanIdx + cache->unk48))
+            if (key == *(long long*)(0x10ULL * scanIdx + cache->entryArray))
                 matchIdx = scanIdx;
             if (++scanIdx >= entryCount) {
                 if (matchIdx == 0xFFFFFFFF) {
@@ -479,7 +479,7 @@ char PathingStreamLoadGame::DoReadPlayIdleResult(long long* outRef /* src: GUESS
                 break;
             }
         }
-        entryArray = cache->unk48;
+        entryArray = cache->entryArray;
         entryOff = 0x10LL * matchIdx;
         entryObj = (PathingStreamLoadGame*)*(long long*)(entryOff + entryArray + 8);
         if (entryObj) {
@@ -551,9 +551,9 @@ char PathingStreamLoadGame::LookupPathingRef(NiRefObject** outPtr /* src: GUESS 
         BSCRC32_CRC_4Bytes(&bucketHash, key);
         if (AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2) {
             Struct_1407acbf0_entry* entry = (Struct_1407acbf0_entry*)((char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry_2 + 0x18 * (bucketHash & (unsigned)((int)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_qword - 1)));  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != key) {
-                    entry = (Struct_1407acbf0_entry*)entry->unk10;
+                    entry = (Struct_1407acbf0_entry*)entry->next;
                     if ((char*)entry == (char*)AutoRegisterCombatPathingRequestGeneric_ctor_ee790_static_pScatterEntry)
                         goto LABEL_10;
                 }

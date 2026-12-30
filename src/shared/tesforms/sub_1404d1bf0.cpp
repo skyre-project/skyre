@@ -35,7 +35,7 @@ struct Struct_1404d1bf0_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* arrayToFree;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404d1bf0_self) == 0x28, "Struct_1404d1bf0_self layout");
 }
@@ -44,7 +44,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" void sub_1404d1bf0(Struct_1404d1bf0_self* self /* src: GUESS (medium) */, void (*releaseEntry)(void*, void*) /* src: GUESS (low) */, bool freeArray /* src: GUESS (medium) */) {
-    Struct_1404d1bf0_entry* entry = (Struct_1404d1bf0_entry*)self->unk20;  // src: GUESS (medium)
+    Struct_1404d1bf0_entry* entry = (Struct_1404d1bf0_entry*)self->arrayToFree;  // src: GUESS (medium)
     if (entry) {
         int remaining = self->unk04;  // src: GUESS (medium)
         if (remaining) {
@@ -65,12 +65,12 @@ extern "C" void sub_1404d1bf0(Struct_1404d1bf0_self* self /* src: GUESS (medium)
         }
         remaining = self->unk04;
         if (freeArray) {
-            Struct_1404d1bf0_arrayToFree* arrayToFree = (Struct_1404d1bf0_arrayToFree*)self->unk20;  // src: GUESS (medium)
+            Struct_1404d1bf0_arrayToFree* arrayToFree = (Struct_1404d1bf0_arrayToFree*)self->arrayToFree;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arrayToFree, false);  // MemoryManager::Deallocate
             self->unk04 = 0;
-            self->unk20 = 0;
+            self->arrayToFree = 0;
             remaining = 0;
         }
         self->unk08 = remaining;

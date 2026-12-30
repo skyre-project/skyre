@@ -33,7 +33,7 @@ struct Struct_140765490_handleSet {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140765490_handleSet) == 0x28, "Struct_140765490_handleSet layout");
 }
@@ -84,7 +84,7 @@ struct Functor {
 extern "C" int sub_140765490(Struct_140765490_handleSet* handleSet /* src: GUESS (medium) */, Struct_140765490_arrPtr* arrPtr /* src: GUESS (medium) */) {
     Struct_140765490_it* it = nullptr;
     char* last = nullptr;
-    char* entries = (char*)handleSet->unk20;
+    char* entries = (char*)handleSet->entries;
     char* end;
     if (entries) {
         last = entries + ((unsigned long long)handleSet->unk04 << 4);

@@ -29,7 +29,7 @@ namespace {
 // Struct_141426770_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141426770_node {
     unsigned char _pad_0[0x30];
-    unsigned long long unk30;           // 30
+    unsigned long long count;           // 30  src: GUESS (low)
     char* unk38;                        // 38
 };
 static_assert(sizeof(Struct_141426770_node) == 0x40, "Struct_141426770_node layout");
@@ -93,7 +93,7 @@ extern "C" __int64 sub_141426770(char* root /* src: GUESS (medium) */, char* pat
     }
 
     Struct_141426770_cur* cur = (Struct_141426770_cur*)node->unk38;
-    unsigned long long count = node->unk30;
+    unsigned long long count = node->count;
     __int64 first = numbers[0];
     unsigned long long cap;
     if (first == numbers[1]) {

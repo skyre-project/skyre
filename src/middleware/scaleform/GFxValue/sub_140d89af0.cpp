@@ -37,7 +37,7 @@ namespace {
 // Struct_140d89af0_docView3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d89af0_docView3 {
     unsigned char _pad_0[0x180];
-    char* unk180;  // 180
+    char* editorKit;  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89af0_docView3) == 0x188, "Struct_140d89af0_docView3 layout");
 }
@@ -55,7 +55,7 @@ namespace {
 // Struct_140d89af0_docView2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d89af0_docView2 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* styledText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x168];
     void* unk180;  // 180
 };
@@ -67,9 +67,9 @@ namespace {
 struct Struct_140d89af0_tf {
     void* unk00;  // 00
     unsigned char _pad_8[0x110];
-    void* unk118;  // 118
+    void* docView;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x50];
-    void* unk170;  // 170
+    void* pLock;  // 170  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d89af0_tf) == 0x178, "Struct_140d89af0_tf layout");
 }
@@ -110,7 +110,7 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     char* raw = (char*)(*(int64_t*)&fnCall->ThisPtr);
     Struct_140d89af0_tf* tf = (Struct_140d89af0_tf*)(raw ? (raw - 0x98) : nullptr);
 
-    void** pLock = (void**)tf->unk170;
+    void** pLock = (void**)tf->pLock;
     if (pLock && *pLock)
         return;
 
@@ -136,20 +136,20 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
     unsigned int endIdx = endIdx64;
 
     if (dStart >= 0.0 && dEnd >= 0.0 && startIdx <= endIdx) {
-        Struct_140d89af0_docView* docView = (Struct_140d89af0_docView*)tf->unk118;
+        Struct_140d89af0_docView* docView = (Struct_140d89af0_docView*)tf->docView;
         unsigned long long curLen = StyledText_GetTextLength((unsigned long long*)docView->unk10);
 
-        Struct_140d89af0_docView2* docView2 = (Struct_140d89af0_docView2*)tf->unk118;
+        Struct_140d89af0_docView2* docView2 = (Struct_140d89af0_docView2*)tf->docView;
         unsigned long long startPos = startIdx;
         unsigned long long newLen = curLen + (unsigned long long)repLen - (unsigned long long)(endIdx - startIdx);
-        unsigned long long* styledText = (unsigned long long*)docView2->unk10;
+        unsigned long long* styledText = (unsigned long long*)docView2->styledText;
 
         unsigned long long fmt1 = 0;
         unsigned long long fmt2 = 0;
 
         if (startPos >= curLen) {
             fmt2 = styledText[7];
-            fmt1 = ((unsigned long long*)docView2->unk10)[6];
+            fmt1 = ((unsigned long long*)docView2->styledText)[6];
         } else {
             GFxStyledText_GetTextAndParagraphFormat(styledText, &fmt2, &fmt1, startPos);
         }
@@ -162,29 +162,29 @@ extern "C" void sub_140d89af0(GASFnCall* fnCall /* src: GUESS (medium) */) {
         unsigned short stackBuf[1024];
         if (repLen < 0x400) {
             GUTF8Util_DecodeString(stackBuf, *(const char**)strHolder, -1);
-            GDocView_ReplaceTextA((char*)tf->unk118, stackBuf, startPos, endIdx, -1);
+            GDocView_ReplaceTextA((char*)tf->docView, stackBuf, startPos, endIdx, -1);
         } else {
             GMemoryHeap* heap = GMemory_pGlobalHeap;
             unsigned short* heapBuf = (unsigned short*)heap->vtbl->Alloc_A(heap, 2ULL * (repLen + 1), 0);
             GUTF8Util_DecodeString(heapBuf, *(const char**)strHolder, -1);
-            GDocView_ReplaceTextA((char*)tf->unk118, heapBuf, startPos, endIdx, -1);
+            GDocView_ReplaceTextA((char*)tf->docView, heapBuf, startPos, endIdx, -1);
             GMemoryHeap* heap2 = GMemory_pGlobalHeap;
             heap2->vtbl->Free(heap2, heapBuf);
         }
 
-        Struct_140d89af0_docView3* docView3 = (Struct_140d89af0_docView3*)tf->unk118;
-        char* editorKit = docView3->unk180;
+        Struct_140d89af0_docView3* docView3 = (Struct_140d89af0_docView3*)tf->docView;
+        char* editorKit = docView3->editorKit;
         if (editorKit && GFxTextEditorKit_GetCursorPos(editorKit) > newLen) {
-            Struct_140d89af0_docView4* docView4 = (Struct_140d89af0_docView4*)tf->unk118;
+            Struct_140d89af0_docView4* docView4 = (Struct_140d89af0_docView4*)tf->docView;
             GFxTextEditorKit_SetCursorPos(docView4->unk180, newLen, false);
         }
 
         unsigned int endNewPos = startIdx + repLen;
         if (fmt1) {
-            GFxTextDocView_SetParagraphFormat((char*)tf->unk118, (void*)fmt1, startPos, endNewPos);
+            GFxTextDocView_SetParagraphFormat((char*)tf->docView, (void*)fmt1, startPos, endNewPos);
         }
         if (fmt2) {
-            GFxTextDocView_SetTextFormat((char*)tf->unk118, (void*)fmt2, startPos, endNewPos);
+            GFxTextDocView_SetTextFormat((char*)tf->docView, (void*)fmt2, startPos, endNewPos);
             if (fmt2)
                 GFxTextFormat_Release((char*)fmt2);
         }

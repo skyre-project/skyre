@@ -31,7 +31,7 @@ namespace {
 struct Struct_1409cf2b0_a1 {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409cf2b0_a1) == 0x10, "Struct_1409cf2b0_a1 layout");
 }
@@ -39,12 +39,12 @@ static_assert(sizeof(Struct_1409cf2b0_a1) == 0x10, "Struct_1409cf2b0_a1 layout")
 extern "C" SkyrimVM* DAT_1421a36e0;
 
 extern "C" char sub_1409cf2b0(Struct_1409cf2b0_a1* holder /* src: GUESS (low) */, char* stream /* src: GUESS (low) */) {
-    Struct_1409cf2b0_oldRef* oldRef = (Struct_1409cf2b0_oldRef*)holder->unk08;  // src: GUESS (medium) refcounted object currently held in holder
+    Struct_1409cf2b0_oldRef* oldRef = (Struct_1409cf2b0_oldRef*)holder->ref;  // src: GUESS (medium) refcounted object currently held in holder
     BSScript__IVirtualMachine* newRef = GameVM_pInstance->impl;  // src: GUESS (medium) global slot object
     if ((char*)newRef != (char*)oldRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&*(int*)&newRef->_refCount);
-        holder->unk08 = newRef;
+        holder->ref = newRef;
         // Release the previous reference; destroy it when the count hits zero.
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->unk08, -1) == 1)
             ((PolymorphicObject*)oldRef)->DeletingDtor(1);

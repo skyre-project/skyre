@@ -23,10 +23,10 @@ struct Struct_14122e8c0_polyline {
     unsigned char _pad_14[0x4];
     unsigned unk18;  // 18
     unsigned char _pad_1C[0x4];
-    void* unk20;                        // 20
+    void* follower;                        // 20  src: GUESS (low)
     float unk28;                        // 28
-    float unk2C;                        // 2C
-    float unk30;                        // 30
+    float length;                        // 2C  src: GUESS (low)
+    float spacing;                        // 30  src: GUESS (low)
     char unk34;                         // 34
     unsigned char _pad_35[0x3];
 };
@@ -65,10 +65,10 @@ extern "C" char* sub_14122e8c0(Struct_14122e8c0_polyline* polyline /* src: GUESS
     allocA.owner = polyline;
     BSTArrayBase_InitialReserve(&polyline->unk18, (void***)&allocA, segments + 2, 0xC);  // src: GUESS (low)
     allocA.vtbl = BSTArrayBase_IAllocatorFunctor_vftable;
-    polyline->unk20 = follower;
+    polyline->follower = follower;
     polyline->unk28 = startParam;
-    polyline->unk2C = length;
-    polyline->unk30 = spacing;
+    polyline->length = length;
+    polyline->spacing = spacing;
     polyline->unk34 = 0;
     AllocFunctor allocB;  // src: GUESS (medium)
     allocB.vtbl = BSTArrayAllocatorFunctor_BSScrapArrayAllocator_vftable;
@@ -81,7 +81,7 @@ extern "C" char* sub_14122e8c0(Struct_14122e8c0_polyline* polyline /* src: GUESS
         *(unsigned long long*)&((unsigned(*)[3])data)[slot] = 0;
         ((unsigned(*)[3])data)[slot][2] = 0;
     }
-    BSPathingSolution_ComputeLocationFromParameter(polyline->unk20, startParam, (float*)(polyline->unk08)[slot].unk00);  // src: GUESS (low)
+    BSPathingSolution_ComputeLocationFromParameter(polyline->follower, startParam, (float*)(polyline->unk08)[slot].unk00);  // src: GUESS (low)
     stepSize = startParam;
     unsigned count = segments + 1;  // src: GUESS (medium)
     if (count != 0) {

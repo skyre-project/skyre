@@ -8,7 +8,7 @@ struct Struct_140bc3030_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140bc3030_list) == 0x20, "Struct_140bc3030_list layout");
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140bc3030_list) == 0x20, "Struct_140bc3030_list layo
 
 extern "C" void sub_140bc3030(void* ctx /* src: GUESS (low) */, Struct_140bc3030_list* list /* src: GUESS (medium) */) {
     (void)ctx;
-    uint32_t count = list->unk18;  // src: GUESS (medium) element count
+    uint32_t count = list->count;  // src: GUESS (medium) element count
     if (count) {
         void** cur = (void**)list->unk08;  // src: GUESS (medium) first element of the array
         void** last = cur + count;  // src: GUESS (medium) one past the last element

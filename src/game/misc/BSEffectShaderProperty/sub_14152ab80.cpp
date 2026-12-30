@@ -41,7 +41,7 @@ namespace {
 struct Struct_14152ab80_self {
     Struct_14152ab80_unk00* unk00;  // 00
     unsigned char _pad_8[0x120];
-    void* unk128;  // 128
+    void* prop;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14152ab80_self) == 0x130, "Struct_14152ab80_self layout");
 }
@@ -52,7 +52,7 @@ struct Struct_14152ab80_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_14152ab80_node) == 0x128, "Struct_14152ab80_node layout");
@@ -65,10 +65,10 @@ extern "C" unsigned int sub_14152ab80(Struct_14152ab80_self* self /* src: GUESS 
     if (!self)
         return 0;
     if (((NiObject*)self)->AsGeometry()) {  // class: GUESS (confidence: medium) (read, not recorded)
-        char* child /* src: GUESS (medium) */ = (char*)self->unk128;
+        char* child /* src: GUESS (medium) */ = (char*)self->prop;
         if (child) {
             if ((char*)((NiObject*)child)->GetRTTI() == BSEffectShaderProperty_ms_RTTI) {
-                BSShaderProperty* prop /* src: GUESS (medium) */ = (BSShaderProperty*)self->unk128;
+                BSShaderProperty* prop /* src: GUESS (medium) */ = (BSShaderProperty*)self->prop;
                 if (prop) {
                     BSShaderMaterial* material /* src: GUESS (medium) */ = prop->material;
                     if (material->uniqueCode == 0) {
@@ -84,7 +84,7 @@ extern "C" unsigned int sub_14152ab80(Struct_14152ab80_self* self /* src: GUESS 
     if (!node)
         return 0;
     unsigned int i /* src: GUESS (high) */ = 0;
-    unsigned int childCount /* src: GUESS (high) */ = node->unk122;
+    unsigned int childCount /* src: GUESS (high) */ = node->childCount;
     if (childCount) {
         size_t childOffset /* src: GUESS (high) */ = 0;
         while (result != 1) {

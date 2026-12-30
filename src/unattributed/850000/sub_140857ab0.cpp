@@ -6,7 +6,7 @@
 namespace {
 // Struct_140857ab0_dst: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140857ab0_dst {
-    long long unk00;                    // 00
+    long long recQword;                    // 00  src: GUESS (low)
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
 };
@@ -17,9 +17,9 @@ namespace {
 // Struct_140857ab0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140857ab0_node {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotOff;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140857ab0_node) == 0x18, "Struct_140857ab0_node layout");
 }
@@ -33,8 +33,8 @@ struct Struct_140857ab0_self {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* buckets;                        // 28  src: GUESS (low)
+    void* slotArr;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140857ab0_self) == 0x38, "Struct_140857ab0_self layout");
 }
@@ -54,25 +54,25 @@ extern "C" long long sub_140857ab0(Struct_140857ab0_self* self /* src: GUESS (me
     unsigned long long bucketIdx;  // src: GUESS (medium) masked hash index
 
     BSCRC32_CRC_8Bytes(&hash, key);
-    buckets = (char*)self->unk28;
+    buckets = (char*)self->buckets;
     if (!buckets)
         goto L5;
     bucketIdx = (unsigned long long)hash & (unsigned)(self->unk0C - 1);
     node = (Struct_140857ab0_node*)(buckets + 0x18 * bucketIdx);
-    if (node->unk10 == nullptr)
+    if (node->next == nullptr)
         goto L5;
     while (node->unk00 != key) {
-        node = (Struct_140857ab0_node*)node->unk10;
+        node = (Struct_140857ab0_node*)node->next;
         if ((char*)node == (char*)self->unk18)
             goto L5;
     }
-    slotOff = node->unk08;
+    slotOff = node->slotOff;
     goto L9;
 
 L5:
     // miss: allocate a new slot and insert it
-    ByteBuffer_ReserveAdvance(&self->unk30, newSlot, 0x10);
-    slotArr = (char*)self->unk30;
+    ByteBuffer_ReserveAdvance(&self->slotArr, newSlot, 0x10);
+    slotArr = (char*)self->slotArr;
     slotOff = newSlot->unk08;
     slotOffVal = slotOff;
     keyCopy = key;
@@ -80,9 +80,9 @@ L5:
     BSTHashMap_Insert_644c0(&self->unk08, &keyCopy, &slotOffVal, &hash);
 
 L9: {
-    long long recQword = rec->unk00;  // src: GUESS (low) qword of *rec, returned to caller
-    Struct_140857ab0_dst* dst = (Struct_140857ab0_dst*)((char*)self->unk30 + slotOff);  // src: GUESS (low)
-    dst->unk00 = rec->unk00;
+    long long recQword = rec->recQword;  // src: GUESS (low) qword of *rec, returned to caller
+    Struct_140857ab0_dst* dst = (Struct_140857ab0_dst*)((char*)self->slotArr + slotOff);  // src: GUESS (low)
+    dst->recQword = rec->recQword;
     dst->unk08 = rec->unk08;
     return recQword;
 }

@@ -19,9 +19,9 @@ struct Opaque_1415f4a80_owned;
 namespace {
 // Struct_1415f4a80_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415f4a80_src {
-    void* unk00;  // 00
+    void* chars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long length;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_1415f4a80_src) == 0x20, "Struct_1415f4a80_src layout");
@@ -39,8 +39,8 @@ extern "C" void sub_1415f4a80(Struct_1415f4a80_self* self /* src: GUESS (high) *
     const char* chars = (char*)src;  // src: GUESS (medium)
     // Strings with capacity >= 0x10 keep their data behind a pointer (SSO threshold).
     if (src->unk18 >= 0x10)
-        chars = (const char*)src->unk00;
-    unsigned long long len = src->unk10;  // src: GUESS (medium)
+        chars = (const char*)src->chars;
+    unsigned long long len = src->length;  // src: GUESS (medium)
     std_string_append_14530(&self->unk58, chars, len);
     if (self->unkE0)
         BSStringUtil_ToUpperUTF8(&self->unk58, &self->unk78);

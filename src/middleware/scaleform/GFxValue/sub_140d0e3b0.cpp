@@ -19,7 +19,7 @@ namespace {
 // Struct_140d0e3b0_scope: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d0e3b0_scope {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x8C];
     unsigned char unk98[0x8];  // 98  src: SHAPE (embedded object: address only)
 };
@@ -41,7 +41,7 @@ namespace {
 // Struct_140d0e3b0_inner: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d0e3b0_inner {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* getter;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
 };
 static_assert(sizeof(Struct_140d0e3b0_inner) == 0x30, "Struct_140d0e3b0_inner layout");
@@ -100,13 +100,13 @@ extern "C" char* sub_140d0e3b0(Struct_140d0e3b0_a1* self /* src: GUESS (medium) 
         if (self->T == 9) {
             Struct_140d0e3b0_scope* scope = (Struct_140d0e3b0_scope*)environment->Target;
             if (scope) {
-                int cnt = scope->unk08 + 1;
+                int cnt = scope->count + 1;
                 GFxVal val19;
                 val19.type = 0;
-                scope->unk08 = cnt;
+                scope->count = cnt;
                 if (self->T == 9) {
                     Struct_140d0e3b0_inner* inner = (Struct_140d0e3b0_inner*)self->unk08;
-                    char* getter = (char*)inner->unk20;
+                    char* getter = (char*)inner->getter;
                     if (getter) {
                         GFxVal val20;
                         val20.type = 0;

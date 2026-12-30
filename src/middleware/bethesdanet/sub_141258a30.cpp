@@ -8,7 +8,7 @@ namespace {
 // Struct_141258a30_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141258a30_self {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long used;           // 08  src: GUESS (low)
     char unk10;                         // 10
     unsigned char _pad_11[0x7];
 };
@@ -40,7 +40,7 @@ extern "C" char DAT_141acd380[];
 
 extern "C" void* sub_141258a30(void* dest /* src: GUESS (medium) */, Struct_141258a30_src* src) {
     Struct_141258a30_self* self = (Struct_141258a30_self*)dest;
-    self->unk08 = 0;
+    self->used = 0;
     self->unk10 = 0;
     char* p = (char*)&src->unk10;
     unsigned long long n = src->unk08;
@@ -55,14 +55,14 @@ extern "C" void* sub_141258a30(void* dest /* src: GUESS (medium) */, Struct_1412
     }
     if (n == 0)
         return dest;
-    unsigned long long used = self->unk08;
+    unsigned long long used = self->used;
     bool fits = (used + n) <= 0x7ffULL;
     FixedString_WarnUnless_5a420(self, fits, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-    unsigned long long rem = 0x7ffULL - self->unk08;
+    unsigned long long rem = 0x7ffULL - self->used;
     if (n >= rem)
         n = rem;
-    crt_memcpy_s_5ab80((char*)&self->unk10 + self->unk08, n, p, n);
-    self->unk08 += n;
-    ((char*)self)[0x10 + self->unk08] = 0;
+    crt_memcpy_s_5ab80((char*)&self->unk10 + self->used, n, p, n);
+    self->used += n;
+    ((char*)self)[0x10 + self->used] = 0;
     return dest;
 }

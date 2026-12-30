@@ -5,7 +5,7 @@ namespace {
 // Struct_140ad2000_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ad2000_self {
     unsigned char _pad_0[0x8];
-    int unk08;                          // 08
+    int length;                          // 08  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_140ad2000_self) == 0x10, "Struct_140ad2000_self layout");
@@ -42,5 +42,5 @@ extern "C" void sub_140ad2000(Struct_140ad2000_self* self, Opaque_140ad1fc0_b* c
             ln = ln - 1;
         } while (ln != 0);
     }
-    self->unk08 = newLen;
+    self->length = newLen;
 }

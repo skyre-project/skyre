@@ -49,7 +49,7 @@ struct Struct_141132d30_a1 {
     unsigned char _pad_0[0x10];
     Struct_141132d30_a1_unk10* unk10;   // 10
     int unk18;                          // 18
-    int unk1C;                          // 1C
+    int leafCount;                          // 1C  src: GUESS (low)
     unsigned char unk20[0x20];          // 20  src: SHAPE (embedded object: address only)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     unsigned char unk50[0x10];          // 50  src: SHAPE (embedded object: address only)
@@ -96,7 +96,7 @@ extern "C" long long hkAabbTreeNodeManager_reserve_37e90(char* self, int size, l
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141132d30(Struct_141132d30_a1* tree /* src: GUESS (medium) */, const __m128* boxIn /* src: GUESS (medium) */, int64_t* userData /* src: GUESS (medium) */, int leafCount /* src: GUESS (medium) */, ArrData* leaves /* src: GUESS (medium) */) {
     int64_t count = leafCount;
-    tree->unk1C = leafCount;
+    tree->leafCount = leafCount;
     if (!leafCount) {
         return;
     }

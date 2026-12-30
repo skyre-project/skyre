@@ -48,7 +48,7 @@ namespace {
 // Struct_140476a00_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140476a00_parent {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* childReady;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140476a00_parent) == 0x10, "Struct_140476a00_parent layout");
 }
@@ -91,14 +91,14 @@ struct LockName {
 void BGSProcedureLock::InitActorLocation(Struct_140476a00* arContext /* name src: FO4_PDB */, char* arVisitor /* name src: FO4_PDB */) {
     SKD_FN(140476a00);
     Struct_140476a00_parent* parent = (Struct_140476a00_parent*)arContext->execState;  // src: GUESS (low)
-    char* child = (char*)parent->unk08;  // src: GUESS (low)
+    char* child = (char*)parent->childReady;  // src: GUESS (low)
     // Ready check: if the child is missing or not ready, run the this vfunc slot 9 fallback.
     if (!child || !(*(bool (**)(char*))(*(char**)child + 0x90))(child)) {
         ((void (*)(char*, char*))(*(const BGSProcedureLock_vtbl**)this)->InitExecState)((char*)this, (char*)arContext);
     }
-    char* childReady = (char*)parent->unk08;  // src: GUESS (low)
+    char* childReady = (char*)parent->childReady;  // src: GUESS (low)
     if (childReady && (*(bool (**)(char*))(*(char**)childReady + 0x90))(childReady)) {
-        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, (char*)parent->unk08);
+        BGSVisitProceduresInitActorLocation_SetInitialLocation(arVisitor, (char*)parent->childReady);
         ((Struct_140476a00_arVisitor*)arVisitor)->randomizeLocationInInterior = 1;
     }
 }

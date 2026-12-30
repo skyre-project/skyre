@@ -46,7 +46,7 @@ struct Struct_1402ce680_self {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* tableBase;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402ce680_self) == 0x28, "Struct_1402ce680_self layout");
 }
@@ -59,7 +59,7 @@ extern "C" unsigned char TESObjectREFR_GetVisibleDistant(TESObjectREFR* obj /* s
 extern "C" void TESObjectREFR_UpdateReference3D(void* obj /* src: GUESS (low) */);  // 1402ee6d0
 
 extern "C" long long sub_1402ce680(Struct_1402ce680_self* self, char*** ctxp /* src: GUESS (medium) pointer to the processing context */) {
-    char* tableBase = (char*)self->unk20;  // src: GUESS (medium) first 16-byte table entry
+    char* tableBase = (char*)self->tableBase;  // src: GUESS (medium) first 16-byte table entry
     Struct_1402ce680_entry* entry = 0;  // src: GUESS (medium) current occupied entry
     char* entryEnd = 0;  // src: GUESS (medium) one past the last table entry
     if (tableBase) {

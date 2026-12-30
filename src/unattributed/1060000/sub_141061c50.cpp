@@ -13,7 +13,7 @@ namespace {
 // Struct_141061c50_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141061c50_rtti {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141061c50_rtti) == 0x10, "Struct_141061c50_rtti layout");
 }
@@ -167,7 +167,7 @@ extern "C" void sub_141061c50(void* unused /* src: GUESS (high) */,
                 bool matches = false;
                 if (rtti) {
                     while ((char*)rtti != g_strbhkConstraint) {
-                        rtti = (Struct_141061c50_rtti*)rtti->unk08;
+                        rtti = (Struct_141061c50_rtti*)rtti->next;
                         if (!rtti) {
                             goto no_match;
                         }

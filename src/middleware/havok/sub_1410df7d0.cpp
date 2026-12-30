@@ -39,7 +39,7 @@ struct Struct_1410df7d0_obj {
     unsigned char _pad_0[0x10];
     int unk10;  // 10
     unsigned char _pad_14[0x34];
-    int unk48;  // 48
+    int capacity;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410df7d0_obj) == 0x4C, "Struct_1410df7d0_obj layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_1410df7d0(void* a1, hkpCharacterRigidBody* charBody /* src: 
             Struct_1410df7d0_entry* entry = (Struct_1410df7d0_entry*)*(char**)((char*)arr.data + offset);
             Struct_1410df7d0_obj* obj = (Struct_1410df7d0_obj*)entry->unk08;
             if (obj->unk10 == 0) {
-                int cap = obj->unk48;
+                int cap = obj->capacity;
                 LocalArrU16 keys;
                 keys.data = nullptr;
                 keys.size = 0;

@@ -118,7 +118,7 @@ struct Struct_1403b06b0_InsertSorted_cur {
     unsigned char _pad_0[0x4];
     int unk04;                          // 04
     char* unk08;                        // 08
-    char* unk10;                        // 10
+    char* next;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403b06b0_InsertSorted_cur) == 0x18, "Struct_1403b06b0_InsertSorted_cur layout");
 }
@@ -176,7 +176,7 @@ namespace {
 struct Struct_1403bebf0_relationships {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403bebf0_relationships) == 0x18, "Struct_1403bebf0_relationships layout");
@@ -222,7 +222,7 @@ namespace {
 // Struct_1403c66f0_nodeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c66f0_nodeB {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int valueB;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c66f0_nodeB) == 0x8, "Struct_1403c66f0_nodeB layout");
 }
@@ -278,7 +278,7 @@ namespace {
 // Struct_1403c39c0_subTable: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c39c0_subTable {
     unsigned char _pad_0[0xC0];
-    Struct_1403c39c0_nodeArray* unkC0;  // C0
+    Struct_1403c39c0_nodeArray* nodeArray;  // C0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c39c0_subTable) == 0xC8, "Struct_1403c39c0_subTable layout");
 }
@@ -467,9 +467,9 @@ struct Name19 {
 namespace {
 // Struct_1403c39c0_nodeArray: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c39c0_nodeArray {
-    void* unk00;  // 00
+    void* nodeIt;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1403c39c0_nodeArray) == 0x18, "Struct_1403c39c0_nodeArray layout");
@@ -525,8 +525,8 @@ namespace {
 // Struct_1403c3ec0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403c3ec0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    Struct_1403c3ec0_node* unk10;       // 10
+    long long ref;                    // 08  src: GUESS (low)
+    Struct_1403c3ec0_node* next;       // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403c3ec0_node) == 0x18, "Struct_1403c3ec0_node layout");
 }
@@ -565,7 +565,7 @@ struct Struct_1403c5b80_srcBytes {
     unsigned char _pad_0[0x8];
     long long unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403c5b80_srcBytes) == 0x20, "Struct_1403c5b80_srcBytes layout");
@@ -607,13 +607,13 @@ __forceinline void InsertSorted(char*& head, char* nodeArg) {
     char first = 1;
     Struct_1403b06b0_InsertSorted_cur* cur = (Struct_1403b06b0_InsertSorted_cur*)head;
     while (first) {
-        char* next = cur->unk10;
+        char* next = cur->next;
         Struct_1403b06b0_InsertSorted_last* last = (Struct_1403b06b0_InsertSorted_last*)cur;
         if (cur->unk04 <= node->unk04) {
             if ((char*)cur == head)
                 head = (char*)node;
             node->unk08 = cur->unk08;
-            node->unk10 = (char*)cur;
+            node->next = (char*)cur;
             Struct_1403b06b0_InsertSorted_last* p = (Struct_1403b06b0_InsertSorted_last*)cur->unk08;
             if (p)
                 p->unk10 = (char*)node;
@@ -625,7 +625,7 @@ __forceinline void InsertSorted(char*& head, char* nodeArg) {
             if (first && last) {
                 last->unk10 = (char*)node;
                 node->unk08 = (char*)last;
-                node->unk10 = nullptr;
+                node->next = nullptr;
             }
             break;
         }
@@ -639,10 +639,10 @@ namespace {
 // Struct_1403ca2e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca2e0_entry {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
+    unsigned int bitIndex;                 // 6C  src: GUESS (low)
     void* unk70;                        // 70
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int childCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1403ca2e0_entry) == 0x88, "Struct_1403ca2e0_entry layout");
@@ -757,7 +757,7 @@ namespace {
 // Struct_1403bf670_raceEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403bf670_raceEntry {
     unsigned char _pad_0[0xB8];
-    Struct_1403bf670_charInfo_1403bf670* unkB8;  // B8
+    Struct_1403bf670_charInfo_1403bf670* charInfo;  // B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403bf670_raceEntry) == 0xC0, "Struct_1403bf670_raceEntry layout");
 }
@@ -802,7 +802,7 @@ namespace {
 // Struct_1403c5590_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403c5590_rec {
     unsigned char _pad_0[0x10];
-    Struct_1403c5590_form_1403c5590* unk10;  // 10
+    Struct_1403c5590_form_1403c5590* form;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403c5590_rec) == 0x18, "Struct_1403c5590_rec layout");
 }
@@ -924,7 +924,7 @@ extern "C" long long sub_1403cbfd0(TESForm* a1, unsigned long long* a2, long lon
 namespace {
 // Struct_1403ca030_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca030_ctx {
-    long long unk00;                    // 00
+    long long list;                    // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1403ca030_ctx) == 0x10, "Struct_1403ca030_ctx layout");
@@ -936,7 +936,7 @@ struct Struct_1403ca030_list {
     void* unk08;                        // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int listCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1403ca030_list) == 0x20, "Struct_1403ca030_list layout");
@@ -945,10 +945,10 @@ namespace {
 // Struct_1403ca030_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403ca030_node {
     unsigned char _pad_0[0x6C];
-    unsigned int unk6C;                 // 6C
-    void* unk70;                        // 70
+    unsigned int nodeBit;                 // 6C  src: GUESS (low)
+    void* children;                        // 70  src: GUESS (low)
     unsigned char _pad_78[0x8];
-    unsigned int unk80;  // 80
+    unsigned int childCount;  // 80  src: GUESS (low)
     unsigned char _pad_84[0x4];
 };
 static_assert(sizeof(Struct_1403ca030_node) == 0x88, "Struct_1403ca030_node layout");
@@ -1063,7 +1063,7 @@ void TESNPC::RemoveRelationship(BGSRelationship* relationship /* src: GUESS (med
     Struct_1403bebf0_relationships* relationships = (Struct_1403bebf0_relationships*)this->relationships;  // src: GUESS (medium)
     if (relationships) {
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-        unsigned count = relationships->unk10;  // src: GUESS (medium)
+        unsigned count = relationships->count;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (count) {
             do {
@@ -1074,10 +1074,10 @@ void TESNPC::RemoveRelationship(BGSRelationship* relationship /* src: GUESS (med
             } while (i < count);
             if (foundIdx == 0xFFFFFFFF) return;
             if (count == 1) {
-                if (*(void**)relationships) relationships->unk10 = 0;
+                if (*(void**)relationships) relationships->count = 0;
             } else {
-                BSTArrayBase_MoveItems(&relationships->unk10, *(char**)relationships, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
-                *(int*)&relationships->unk10 += -1;
+                BSTArrayBase_MoveItems(&relationships->count, *(char**)relationships, foundIdx, foundIdx + 1, count - foundIdx - 1, 8);
+                *(int*)&relationships->count += -1;
             }
             TESNPCRelationshipArray* holder = (TESNPCRelationshipArray*)this->relationships;  // src: GUESS (medium)
             if ((int)holder->count == 0) {
@@ -1556,11 +1556,11 @@ void TESNPC::GenerateFlattenedHeadPartArray(Opaque_1403c39c0_scrapArray__p* scra
     int idx_slot = ::TESActorBase_GetSex(this);  // src: GUESS (low)
     Struct_1403c39c0_subTable* subTable = (Struct_1403c39c0_subTable*)((char**)((Struct_1403c39c0_race_h*)race)->unk4A8)[idx_slot];  // src: GUESS (low)
     if (!subTable) return;
-    Struct_1403c39c0_nodeArray* nodeArray = subTable->unkC0;  // src: GUESS (low)
+    Struct_1403c39c0_nodeArray* nodeArray = subTable->nodeArray;  // src: GUESS (low)
     if (!nodeArray) return;
-    unsigned count = nodeArray->unk10;  // src: GUESS (medium)
+    unsigned count = nodeArray->count;  // src: GUESS (medium)
     if (!count) return;
-    long long* nodeIt = (long long*)nodeArray->unk00;  // src: GUESS (medium)
+    long long* nodeIt = (long long*)nodeArray->nodeIt;  // src: GUESS (medium)
     long long* nodeEnd = nodeIt + count;  // src: GUESS (medium)
     for (; nodeIt != nodeEnd; ++nodeIt) {
         long long node = *nodeIt;  // src: GUESS (medium)
@@ -1659,11 +1659,11 @@ void TESNPC::sub_1403c3ec0(void** refOut /* src: GUESS (medium) */) {
         if (((Struct_1403c3ec0_g_TESNPC_UpdateNeck_pEntry_2_el*)g_TESNPC_UpdateNeck_pEntry_2)[bucketIdx].unk10 != 0) {
             // walk the chain until the entry with matching key; bail at chain sentinel
             while (node->unk00 != (long long)this) {
-                node = node->unk10;
+                node = node->next;
                 if ((char*)node == PTR_DAT_14209c970) return;
             }
             long long* curRef = (long long*)(*refOut);  // src: GUESS (medium) current output ref
-            long long* newRef = (long long*)node->unk08;  // src: GUESS (medium) ref found in the entry
+            long long* newRef = (long long*)node->ref;  // src: GUESS (medium) ref found in the entry
             if (curRef != newRef) {
                 // take a reference on the new value before dropping the old one
                 if (newRef) _InterlockedIncrement((volatile long*)(newRef + 1));
@@ -1930,7 +1930,7 @@ void TESNPC::CopyHeadPartsFrom(Struct_1403c5b80* src__p) {
     SKD_FN(1403c5b80);
     Struct_1403c5b80_srcBytes* src = (Struct_1403c5b80_srcBytes*)src__p;
     Struct_1403c5b80_srcBytes* srcBytes = src;  // src: GUESS (medium) raw view of the source record
-    unsigned count = srcBytes->unk18;  // src: GUESS (medium) element count at +0x18
+    unsigned count = srcBytes->count;  // src: GUESS (medium) element count at +0x18
     if (count) {
         long long data = srcBytes->unk08;  // src: GUESS (low) element pointer at +0x8
         // numHeadParts is written back below; the flag is passed by address so the callee can update it
@@ -1998,9 +1998,9 @@ void TESNPC::AutoCalcSkillsAttributes() {
     Struct_1403c66f0_nodeB* nodeB = (Struct_1403c66f0_nodeB*)(statBuf + 0x1C8);  // src: GUESS (medium) magicka stat node
     nodeB->unk00 = 0x19;
     unsigned valueB = npcClassData ? npcClassData->data.attributeWeights.magicka : 0;  // src: GUESS (medium) class value for magicka
-    nodeB->unk04 = valueB;
+    nodeB->valueB = valueB;
     InsertSorted(head, (char*)nodeB);
-    unsigned totalValue = nodeB->unk04 + valueA;  // src: GUESS (medium) running stat total
+    unsigned totalValue = nodeB->valueB + valueA;  // src: GUESS (medium) running stat total
 
     // stamina node: id 0x1A, value from class byte +0x72
     Struct_1403c66f0_nodeA* nodeC = (Struct_1403c66f0_nodeA*)(statBuf + 0x1E0);  // src: GUESS (medium) stamina stat node
@@ -2143,7 +2143,7 @@ int TESNPC::CollectHeadParts(Opaque_1403ca2e0_visit__p* visit__p) {
         do {
             Struct_1403ca2e0_entry* entry = (Struct_1403ca2e0_entry*)*entries;  // src: GUESS (medium) (node pointer)
             if (entry) {
-                unsigned bitIndex = entry->unk6C;  // src: GUESS (medium) (id used as mask bit)
+                unsigned bitIndex = entry->bitIndex;  // src: GUESS (medium) (id used as mask bit)
                 unsigned maskBits = *visit->mask;  // src: GUESS (medium)
                 bool notValid = BGSHeadPart_GetMustHeadPartBeUnique(bitIndex) == 0;  // src: GUESS (low)
                 if (!((maskBits >> bitIndex) & 1) || notValid) {
@@ -2167,11 +2167,11 @@ int TESNPC::CollectHeadParts(Opaque_1403ca2e0_visit__p* visit__p) {
                         unsigned slot = BSTArrayBase_AddUninitialized(&set->count, (IAllocatorFunctor*)&alloc, set->cap, 8);  // src: GUESS (medium) (BSTArrayBase::ReserveSlot)
                         if (slot != 0xFFFFFFFFu) set->data[slot] = entry;
                     }
-                    *visit->mask |= 1u << entry->unk6C;
+                    *visit->mask |= 1u << entry->bitIndex;
                     long long walkCtx[2];  // src: GUESS (medium) (set and mask pointers)
                     walkCtx[0] = (long long)visit->set;
                     walkCtx[1] = (long long)visit->mask;
-                    unsigned childCount = entry->unk80;  // src: GUESS (medium)
+                    unsigned childCount = entry->childCount;  // src: GUESS (medium)
                     result = childCount;
                     if (childCount) {
                         char** child = (char**)entry->unk70;  // src: GUESS (medium)
@@ -2398,7 +2398,7 @@ unsigned int TESNPC::GetHeadDataFormID() {
         long long idx = ::TESActorBase_GetSex(this);  // src: GUESS (low)
         Struct_1403bf670_raceEntry* raceEntry = (Struct_1403bf670_raceEntry*)*(char**)(race + idx * 8 + 0x4a8);  // src: GUESS (low)
         if (raceEntry) {
-            Struct_1403bf670_charInfo_1403bf670* charInfo = raceEntry->unkB8;  // src: GUESS (low)
+            Struct_1403bf670_charInfo_1403bf670* charInfo = raceEntry->charInfo;  // src: GUESS (low)
             if (charInfo)
                 return charInfo->unk30;
         }
@@ -2479,10 +2479,10 @@ void TESNPC::BuildObjectArray(Actor* unusedB /* src: GUESS (low) */, s64* recBas
     unsigned recIndex = 0;  // src: GUESS (medium)
     do {
         Struct_1403c5590_rec* rec = (Struct_1403c5590_rec*)((long long)(int)recIndex * 0x78 + *recBase);  // src: GUESS (medium)
-        Struct_1403c5590_form_1403c5590* obj = rec->unk10;  // src: GUESS (medium)
+        Struct_1403c5590_form_1403c5590* obj = rec->form;  // src: GUESS (medium)
         // vfunc 0x138 is TESNPC slot 027 (IsBoundObject)
         if (obj && ((bool (*)(void*))VT(obj, 0x138))(obj)) {
-            char* form = (char*)rec->unk10;  // src: GUESS (medium)
+            char* form = (char*)rec->form;  // src: GUESS (medium)
             unsigned foundIdx = 0xffffffffu;  // src: GUESS (medium)
             unsigned k = 0;  // src: GUESS (low)
             bool skip = false;  // src: GUESS (medium)
@@ -2724,14 +2724,14 @@ int TESNPC::VisitNodeTree(void* ctx__p) {
         for (; entry != entryEnd; ++entry) {
             Struct_1403ca030_node* node = (Struct_1403ca030_node*)*entry;  // src: GUESS (medium)
             if (!node) continue;
-            unsigned nodeBit = node->unk6C;  // src: GUESS (medium)
+            unsigned nodeBit = node->nodeBit;  // src: GUESS (medium)
             int maskWord = *(int*)ctx->unk08;  // src: GUESS (medium)
             bool notLoaded = !((bool (*)(unsigned long long v))BGSHeadPart_GetMustHeadPartBeUnique)(nodeBit);  // src: GUESS (low)
             // node is processed when its visited bit is clear, or the helper reports it as not loaded
             if (!_bittest((long*)&maskWord, nodeBit) || notLoaded) {
-                Struct_1403ca030_list* list = (Struct_1403ca030_list*)ctx->unk00;  // src: GUESS (medium)
+                Struct_1403ca030_list* list = (Struct_1403ca030_list*)ctx->list;  // src: GUESS (medium)
                 unsigned listIndex = 0xFFFFFFFFu;  // src: GUESS (medium)
-                unsigned listCount = list->unk18;  // src: GUESS (medium)
+                unsigned listCount = list->listCount;  // src: GUESS (medium)
                 unsigned scan = 0;  // src: GUESS (medium)
                 // linear search of the visited list for node
                 if (listCount) {
@@ -2747,17 +2747,17 @@ int TESNPC::VisitNodeTree(void* ctx__p) {
                     void* allocFunctor[2];  // src: GUESS (medium)
                     allocFunctor[0] = vtbl_1417efb40;
                     allocFunctor[1] = list;
-                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->unk18, (IAllocatorFunctor*)allocFunctor, list->unk10, 8);  // src: GUESS (medium)
+                    unsigned newIndex = BSTArrayBase_AddUninitialized(&list->listCount, (IAllocatorFunctor*)allocFunctor, list->unk10, 8);  // src: GUESS (medium)
                     allocFunctor[0] = vtbl_1417e1408;
                     if (newIndex != 0xFFFFFFFFu) ((char**)list->unk08)[newIndex] = (char*)node;
                 }
-                *(unsigned int*)ctx->unk08 |= 1u << node->unk6C;
+                *(unsigned int*)ctx->unk08 |= 1u << node->nodeBit;
                 void* childCtx[3];  // src: GUESS (medium)
-                childCtx[0] = (void*)ctx->unk00;
+                childCtx[0] = (void*)ctx->list;
                 childCtx[1] = ctx->unk08;
-                unsigned childCount = node->unk80;  // src: GUESS (medium)
+                unsigned childCount = node->childCount;  // src: GUESS (medium)
                 if (childCount) {
-                    char** children = (char**)node->unk70;  // src: GUESS (medium)
+                    char** children = (char**)node->children;  // src: GUESS (medium)
                     char** childEnd = children + childCount;  // src: GUESS (medium)
                     for (; children != childEnd; ++children) {
                         if (VisitNodeTreeRecursive_cb8b0((long long*)childCtx, *children) != 1) break;

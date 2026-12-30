@@ -41,7 +41,7 @@ struct Struct_141009d30_cfgBase {
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
     long long unk70;                    // 70
     unsigned char _pad_78[0x10];
-    long long unk88;  // 88
+    long long frameBufferRenderView;  // 88  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141009d30_cfgBase) == 0x90, "Struct_141009d30_cfgBase layout");
 }
@@ -143,7 +143,7 @@ struct RecC {
 namespace {
 // Struct_14100d990_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14100d990_result {
-    void* unk00;  // 00
+    void* texture;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     short unk18;                        // 18
@@ -292,7 +292,7 @@ long long BSGraphics__Renderer::Begin(unsigned int slot /* src: GUESS (medium) *
     if (!cfgBase->unk70)
         cfgBase = (Struct_141009d30_cfgBase*)renderer;
     BSGraphics_pCurrentRenderWindow = &cfgBase->unk58;
-    *(long long*)&self->frameBufferRenderView = cfgBase->unk88;
+    *(long long*)&self->frameBufferRenderView = cfgBase->frameBufferRenderView;
     *(long long*)&self->frameBufferResourceView = ((Struct_141009d30_DAT_143330198*)BSGraphics_pCurrentRenderWindow)->unk38;
     RECT hostRect;  // src: GUESS (medium)
     GetClientRect(*(HWND*)BSGraphics_pCurrentRenderWindow, &hostRect);
@@ -390,7 +390,7 @@ void* BSGraphics__Renderer::CreateRenderTexture(int width /* src: GUESS (low) */
         result->unk1C = 1;
         result->unk1E = 0;
         result->unk20 = 1;
-        result->unk00 = texture;
+        result->texture = texture;
         Rec rec /* src: GUESS (medium) */;
         rec.b = 4;
         rec.d = 0;

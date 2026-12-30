@@ -47,7 +47,7 @@ struct Struct_14098a3c0_item {
     unsigned char _pad_144[0x4];
     void* unk148;  // 148
     unsigned char _pad_150[0x3D0];
-    unsigned int unk520;  // 520
+    unsigned int index;  // 520  src: GUESS (low)
     unsigned char _pad_524[0x4];
 };
 static_assert(sizeof(Struct_14098a3c0_item) == 0x528, "Struct_14098a3c0_item layout");
@@ -151,7 +151,7 @@ extern "C" float sub_14098a3c0() {
             BSRenderPass* ctx = (BSRenderPass*)BSShader_MakeRenderPass((BSShader*)BSUtilityShader_pInstance, 0, r8_val, (flag | 0x2002) + 0x2B, 1, &item);  // src: GUESS (medium)  // render pass object
             *(uint16_t*)((Struct_14098a3c0_ctx_2*)ctx)->unk1D = 0xFF;
 
-            uint32_t idx = item->unk520;  // src: GUESS (medium)  // index into table
+            uint32_t idx = item->index;  // src: GUESS (medium)  // index into table
             uint32_t val = Table_BSGraphics_RenderQueuedPasses[idx];  // src: GUESS (medium)  // looked-up state value
             if (g_BSGraphics_RenderLocalMap_int != val) {
                 g_BSGraphics_RenderLocalMap_int = val;

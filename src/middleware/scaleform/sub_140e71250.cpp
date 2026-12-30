@@ -319,7 +319,7 @@ struct Struct_140e71250_fx {
     unsigned int unk20;                 // 20
     short unk24;                        // 24
     short unk26;                        // 26
-    unsigned int unk28;                 // 28
+    unsigned int glow;                 // 28  src: GUESS (low)
     unsigned char unk2C;                // 2C
     unsigned char _pad_2D[0x3];
 };
@@ -876,7 +876,7 @@ extern "C" void sub_140e71250(GFxFontCacheManagerImpl* cache /* src: GUESS (medi
             pmemAddr->unk54 = s * dx;
         }
     }
-    u32 glow = fx->unk28;
+    u32 glow = fx->glow;
     pmemAddr->unk5C = glow;
     if (glow) {
         pmemAddr->unk60 = 0;

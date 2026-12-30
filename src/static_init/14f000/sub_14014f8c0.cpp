@@ -54,7 +54,7 @@ struct Struct_14014f8c0_p {
     unsigned int unk0C;                 // 0C
     long long unk10;                    // 10
     unsigned char _pad_18[0x8];
-    long long unk20;                    // 20
+    long long table;                    // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14014f8c0_p) == 0x28, "Struct_14014f8c0_p layout");
 }
@@ -68,7 +68,7 @@ extern "C" char sub_14014f8c0(long long set /* src: GUESS (low) */, long long* k
     unsigned hv = h[0];
 
     for (;;) {
-        long long tbl = p->unk20;
+        long long tbl = p->table;
         if (tbl != 0) {
             unsigned   mask = p->unk04 - 1;
             long long* home = (long long*)((unsigned long long)(mask & hv) * 0x10 + tbl);

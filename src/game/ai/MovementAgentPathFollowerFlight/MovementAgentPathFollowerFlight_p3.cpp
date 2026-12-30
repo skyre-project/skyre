@@ -44,7 +44,7 @@ struct Struct_141228b80_curPath {
     unsigned char _pad_0[0x90];
     Struct_141228b80_unk90_el* unk90;  // 90
     unsigned char _pad_98[0x8];
-    unsigned int unkA0;  // A0
+    unsigned int pointCount;  // A0  src: GUESS (low)
     unsigned char _pad_A4[0x4];
 };
 static_assert(sizeof(Struct_141228b80_curPath) == 0xA8, "Struct_141228b80_curPath layout");
@@ -71,10 +71,10 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
     SKD_FN(141228b80);
     Struct_141228b80_curPath* path = (Struct_141228b80_curPath*)this->path;  // src: GUESS (medium)
     unsigned cursor = this->curPathNodeIndex;  // src: GUESS (medium)
-    if (cursor >= path->unkA0)
+    if (cursor >= path->pointCount)
         return;
     this->lastPathNodeIndex = cursor;
-    unsigned pointCount = path->unkA0;  // src: GUESS (medium)
+    unsigned pointCount = path->pointCount;  // src: GUESS (medium)
     ScrapArr scrapPoints;  // src: GUESS (medium)
     {
         ScrapFunctor scrapFunctor(&scrapPoints);  // src: GUESS (medium)
@@ -113,7 +113,7 @@ void MovementAgentPathFollowerFlight::NextCurve(const float* pos /* src: GUESS (
         unsigned pathIdx = this->curPathNodeIndex;  // src: GUESS (medium)
         for (;;) {
             Struct_141228b80_curPath* curPath = (Struct_141228b80_curPath*)this->path;  // src: GUESS (medium)
-            if (pathIdx >= curPath->unkA0)
+            if (pathIdx >= curPath->pointCount)
                 break;
             Struct_141228b80_pathPt* pathPt = (Struct_141228b80_pathPt*)(curPath->unk90)[pathIdx].unk00;  // src: GUESS (medium)
             {

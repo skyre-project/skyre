@@ -18,9 +18,9 @@ struct Opaque_140253160_elem;
 namespace {
 // Struct_140253010_arrayHeader: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140253010_arrayHeader {
-    long long unk00;  // 00
+    long long soundCursor;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int allocCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140253010_arrayHeader) == 0x18, "Struct_140253010_arrayHeader layout");
@@ -38,21 +38,21 @@ long long TESRegionDataSound::ClearSoundList() {
     long long soundCursor;  // src: GUESS (medium)
     long long soundsEnd;  // src: GUESS (medium)
     if (this->sounds.size)
-        soundCursor = arrayHeader->unk00;
+        soundCursor = arrayHeader->soundCursor;
     else
         soundCursor = 0;
     for (;;) {
-        unsigned allocCount = arrayHeader->unk10;  // src: GUESS (medium)
-        soundsEnd = allocCount ? arrayHeader->unk00 + 8LL * allocCount : 0LL;
+        unsigned allocCount = arrayHeader->allocCount;  // src: GUESS (medium)
+        soundsEnd = allocCount ? arrayHeader->soundCursor + 8LL * allocCount : 0LL;
         if (soundsEnd == soundCursor)
             break;
         // release each sound with flags 0x10
         operator_delete_sized(*(void**)soundCursor, 0x10);
         soundCursor += 8;
     }
-    if (arrayHeader->unk00) {
+    if (arrayHeader->soundCursor) {
         BSTArrayHeapAllocator_Deallocate(arrayHeader);  // free the array buffer  // src: GUESS (low)
-        arrayHeader->unk10 = 0;
+        arrayHeader->allocCount = 0;
     }
     return soundsEnd;  // src: GUESS (low)
 }

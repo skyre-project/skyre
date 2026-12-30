@@ -83,7 +83,7 @@ struct Struct_140d32800_a2 {
     unsigned int unk04;                 // 04
     unsigned short unk08;               // 08
     unsigned char unk0A;                // 0A
-    signed char unk0B;                  // 0B
+    signed char index;                  // 0B  src: GUESS (low)
     unsigned char unk0C;                // 0C
     unsigned char _pad_D[0x3];
 };
@@ -190,7 +190,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
     if (((evt - 0x40) & 0xFFFFFFBF) == 0) {
         char* movieRoot = GASEnvironment_GetMovieRoot((char*)object);
         if (movieRoot) {
-            int idx = id->unk0B;
+            int idx = id->index;
             char* keyboardSlot = ((unsigned)idx >= 4) ? 0 : (char*)&((Struct_140d32800_movieRoot_el*)((Struct_140d32800_movieRoot_h*)movieRoot)->unkA80)[(long long)idx];
             GFxKeyboardState_UpdateListeners(keyboardSlot, id->unk08, id->unk0A, id->unk04);
         }
@@ -270,7 +270,7 @@ extern "C" unsigned int sub_140d32800(GFxASCharacter* self, Struct_140d32800_a2*
                             pushVal((char*)object, -1);
                         keyboardIndex = 2;
                     }
-                    pushVal((char*)object, id->unk0B);
+                    pushVal((char*)object, id->index);
                     int remaining = keyboardIndex + 1;
                     GAS_Invoke_26750(&eventVal, 0, (long long)&self->unk98, (long long)object, remaining,
                                      (int)(((long long)object->unk10 - (long long)object->unk18) >> 5) + -0x20 +

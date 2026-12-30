@@ -26,7 +26,7 @@ namespace {
 struct Struct_1405f18b0_entryList {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1405f18b0_entryList) == 0x18, "Struct_1405f18b0_entryList layout");
@@ -38,7 +38,7 @@ extern "C" MenuTopicManager* DAT_1431df408;
 extern "C" long long sub_1405f18b0(Struct_1405f18b0_entryList* container /* src: GUESS (low) */, Struct_1405f18b0_context* context /* src: GUESS (low) */) {
     Struct_1405f18b0_entryList* entryList = container;  // src: GUESS (medium) list header; count at +0x10, items at +0
     Struct_1405f18b0_context* visitContext = context;  // src: GUESS (low) context; +0x18 passed to callee
-    unsigned int count = entryList->unk10;  // src: GUESS (medium) entry count
+    unsigned int count = entryList->count;  // src: GUESS (medium) entry count
     if (!count)
         return 1;
     long long* entry = (long long*)entryList->unk00;  // src: GUESS (medium) first entry

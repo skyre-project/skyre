@@ -36,7 +36,7 @@ struct Struct_1404692a0_owner {
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
     unsigned char _pad_20[0x180];
-    unsigned long long unk1A0;  // 1A0
+    unsigned long long bucketsPtr;  // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404692a0_owner) == 0x1A8, "Struct_1404692a0_owner layout");
 }
@@ -145,7 +145,7 @@ void BGSProcedureFindExecState::LoadGame(BGSLoadGameBuffer* loadBuffer /* src: G
         loadBuffer->LoadStringA_140637c30(keyArr);
         owner = (Struct_1404692a0_owner*)BSTSingletonImplicit_QInstance();
         BSCRC32_CRC_8Bytes(&hashIdx, keyArr[0]);
-        bucketsPtr = owner->unk1A0;
+        bucketsPtr = owner->bucketsPtr;
         if (bucketsPtr) {
             node = (HNode*)(bucketsPtr + 0x18ull * ((unsigned long long)(owner->unk0C - 1) & (unsigned long long)hashIdx));
             if (node->next) {

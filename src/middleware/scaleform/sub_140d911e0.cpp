@@ -12,7 +12,7 @@ struct Struct_140d911e0_unk00_el {
 namespace {
 // Struct_140d911e0_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d911e0_entry {
-    long long unk00;                    // 00
+    long long entryStart;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140d911e0_entry) == 0x10, "Struct_140d911e0_entry layout");
@@ -34,7 +34,7 @@ extern "C" void sub_140d911e0(Struct_140d911e0* table /* src: GUESS (medium) */,
         if (index < count)
             entry = (Struct_140d911e0_entry*)&((Struct_140d911e0_unk00_el*)table->unk00)[index];
         if (entry) {
-            long long entryStart = entry->unk00;  // src: GUESS (medium)
+            long long entryStart = entry->entryStart;  // src: GUESS (medium)
             long long entryLength = 0;  // src: GUESS (medium)
             // extend the entry when the range touches or overlaps it
             if ((start >= entryStart && (entryLength = entry->unk08, start <= entryLength + entryStart - 1)) || (entryLength = entry->unk08, entryLength + entryStart == start)) {

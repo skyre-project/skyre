@@ -14,7 +14,7 @@ struct Struct_140804040_obj {
     unsigned long long unkA0;           // A0
     unsigned long long unkA8;           // A8
     unsigned char _pad_B0[0x124];
-    unsigned int unk1D4;  // 1D4
+    unsigned int flags;  // 1D4  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140804040_obj) == 0x1D8, "Struct_140804040_obj layout");
 }
@@ -73,7 +73,7 @@ extern "C" void sub_140804040(HandleArr* handleArray /* src: GUESS (medium) */, 
             Projectile_Manager_Find(it, &ref.p);
             Struct_140804040_obj* obj = (Struct_140804040_obj*)ref.p;
             if (obj && obj->unk60 != 0) {
-                uint32_t flags = obj->unk1D4;
+                uint32_t flags = obj->flags;
                 if (!TestBit(flags, 25) ||
                     ((obj->unkA8 != 0 || obj->unkA0 != 0) && !TestBit(flags, 22))) {
                     remove = false;

@@ -41,9 +41,9 @@ namespace {
 // Struct_1402d1e70_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d1e70_entry {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int flags;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x2C];
-    long long unk40;  // 40
+    long long form;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d1e70_entry) == 0x48, "Struct_1402d1e70_entry layout");
 }
@@ -75,9 +75,9 @@ extern "C" long long sub_1402d1e70(s64* list /* src: GUESS (medium) */,
                                    s64* entrySlot /* src: GUESS (medium) */) {
     Struct_1402d1e70_entry* entry = (Struct_1402d1e70_entry*)(*entrySlot);  // src: GUESS (medium)
     if (entry) {
-        int flags = entry->unk10;  // src: GUESS (medium)
+        int flags = entry->flags;  // src: GUESS (medium)
         if (((unsigned char)(flags >> 11) & 1) == 0 && ((unsigned char)(flags >> 5) & 1) == 0) {
-            long long form = entry->unk40;  // src: GUESS (low)
+            long long form = entry->form;  // src: GUESS (low)
             if ((((TESObjectDOOR*)form)->formType) == 0x1d && form != pJailMarker &&
                 ((long long (*)(char*))TESObjectREFR_GetTeleport)((char*)entry)) {
                 RefGuard guard;  // src: GUESS (medium)

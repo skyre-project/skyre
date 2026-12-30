@@ -152,7 +152,7 @@ namespace {
 // Struct_1411ff100_set: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411ff100_set {
     unsigned char _pad_0[0x18];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411ff100_set) == 0x20, "Struct_1411ff100_set layout");
@@ -400,7 +400,7 @@ unsigned char BSNavmeshSearchFilters::CanCrossEdge(char* arTraversalData /* name
     }
     char* ents = 0;  // src: GUESS (low)
     Struct_1411ff100_set* set = (Struct_1411ff100_set*)this->badNodeFilterBadNodes;  // src: GUESS (medium)
-    unsigned cnt = set->unk18;  // src: GUESS (medium)
+    unsigned cnt = set->count;  // src: GUESS (medium)
     for (unsigned e = 0; e < cnt; ++e) {  // src: GUESS (low)
         ents = ((Struct_1411ff100_unk148*)this->badNodeFilterBadNodes)->unk08;
         if (EntryMatches((char*)&((Struct_1411ff100_a0_el*)ents)[e], arTraversalData)) {

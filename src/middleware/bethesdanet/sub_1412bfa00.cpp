@@ -44,7 +44,7 @@ namespace {
 struct Struct_1412bfa00_a2 {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    char* unk08;                        // 08
+    char* nameValue;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     char* unk18;  // 18
 };
@@ -144,7 +144,7 @@ extern "C" unsigned long long sub_1412bfa00(Struct_1412bfa00_a1* self /* src: GU
                 long long& nameText = v25_s.a;
                 int& nameSize = v25_s.b;
                 const char* nameValue = str_Empty_19;
-                if (object->unk08) nameValue = object->unk08;
+                if (object->nameValue) nameValue = object->nameValue;
                 BSString_Set_0d710(&nameText, nameValue, 0);
                 struct {
                     long long a;

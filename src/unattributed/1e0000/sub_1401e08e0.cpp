@@ -24,8 +24,8 @@ namespace {
 // Struct_1401e08e0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401e08e0_list {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    void* items;                        // 08  src: GUESS (low)
+    unsigned int count;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1401e08e0_list) == 0x18, "Struct_1401e08e0_list layout");
@@ -42,26 +42,26 @@ extern "C" void* sub_1401e08e0(Struct_1401e08e0_list* list /* src: GUESS (medium
     int savedFlag = *tlsFlagSlot;  // src: GUESS (medium)
     *tlsFlagSlot = 0x65;
     if (item) {
-        unsigned count = list->unk10;  // src: GUESS (medium)
+        unsigned count = list->count;  // src: GUESS (medium)
         unsigned prevCount;  // src: GUESS (medium)
         u64 index = 0;  // src: GUESS (medium)
         u64 nextIndex;  // src: GUESS (medium)
         if (count) {
             do {
                 prevCount = count;
-                if (((void**)list->unk08)[index] == (void*)item) {
+                if (((void**)list->items)[index] == (void*)item) {
                     if ((unsigned)index < count - 1) {
                         do {
                             nextIndex = (unsigned)(index + 1);
-                            void** items = (void**)list->unk08;  // src: GUESS (medium)
+                            void** items = (void**)list->items;  // src: GUESS (medium)
                             items[(unsigned)index] = items[nextIndex];
                             index = (unsigned)(index + 1);
-                            count = list->unk10;
+                            count = list->count;
                         } while ((unsigned)nextIndex < count - 1);
                     }
                     prevCount = count - 1;
                     index = count;
-                    list->unk10 = count - 1;
+                    list->count = count - 1;
                 }
                 index = (unsigned)(index + 1);
                 count = prevCount;

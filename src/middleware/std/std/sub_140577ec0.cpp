@@ -6,7 +6,7 @@ namespace {
 struct Struct_140577ec0_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140577ec0_self) == 0x18, "Struct_140577ec0_self layout");
@@ -14,14 +14,14 @@ static_assert(sizeof(Struct_140577ec0_self) == 0x18, "Struct_140577ec0_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, char* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_140577ec0(Struct_140577ec0_self* self, int dstIdx /* src: GUESS (medium) */, int removeCount /* src: GUESS (medium) */) {
-    int cnt = self->unk10;
+    int cnt = self->count;
     char* base = (char*)self->unk00;
-    int* unk10 = &self->unk10;
+    int* unk10 = &self->count;
     if (removeCount == cnt) {
         if (base)
             *unk10 = 0;
     } else {
-        BSTArrayBase_MoveItems(&self->unk10, base, dstIdx, dstIdx + removeCount, cnt - dstIdx - removeCount, 8);
+        BSTArrayBase_MoveItems(&self->count, base, dstIdx, dstIdx + removeCount, cnt - dstIdx - removeCount, 8);
         *unk10 -= removeCount;
     }
 }

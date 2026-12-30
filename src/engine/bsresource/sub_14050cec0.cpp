@@ -9,7 +9,7 @@ namespace {
 // Struct_14050cec0_entry: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_14050cec0_entry {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* next;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050cec0_entry) == 0x20, "Struct_14050cec0_entry layout");
 }
@@ -40,7 +40,7 @@ namespace {
 // Struct_14050cec0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14050cec0_ctx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* releaser;                        // 08  src: GUESS (low)
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
 };
@@ -125,10 +125,10 @@ extern "C" void* sub_14050cec0(Struct_14050cec0_pool* pool /* src: GUESS (low) *
         if (entry) {
             Opaque_14050cec0_next* next;  // src: GUESS (medium) (next entry in the list)
             do {
-                next = (Opaque_14050cec0_next*)entry->unk18;
-                entry->unk18 = nullptr;
+                next = (Opaque_14050cec0_next*)entry->next;
+                entry->next = nullptr;
                 ret = sub_14050ee90(ctx->unk00, entry);  // src: GUESS (low)
-                void* releaser = ctx->unk08;  // src: GUESS (medium) (object vcalled after release)
+                void* releaser = ctx->releaser;  // src: GUESS (medium) (object vcalled after release)
                 if (releaser)
                     ret = ((void* (*)(void*))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)releaser)->operator_)(releaser);  // vtbl slot 1 (+8), no header yet
                 ++ctx->unk10;

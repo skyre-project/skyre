@@ -33,7 +33,7 @@ struct Opaque_140ee5690_key;
 namespace {
 // Struct_140ee5690_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ee5690_cur {
-    Struct_140ee5690_cur* unk00;        // 00
+    Struct_140ee5690_cur* next;        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_140ee5690_cur) == 0x10, "Struct_140ee5690_cur layout");
@@ -60,7 +60,7 @@ extern "C" long long sub_140ee5690(Opaque_140ee5690_key* key /* src: GUESS (medi
             // Walk the chain until the key matches, tracking the predecessor.
             for (;;) {
                 result = ((unsigned char (*)(void*, void*, void*))(*(NiTMapBase_vtbl**)pointerMap)->IsKeysEqual)(pointerMap, key, cur->unk08);  // class: GUESS (confidence: medium) (read, not recorded)
-                Struct_140ee5690_cur* next = cur->unk00;  // src: GUESS (medium)
+                Struct_140ee5690_cur* next = cur->next;  // src: GUESS (medium)
                 if ((unsigned char)result)
                     break;
                 node = (Struct_140ee5690_node*)cur;
@@ -68,7 +68,7 @@ extern "C" long long sub_140ee5690(Opaque_140ee5690_key* key /* src: GUESS (medi
                 if (!next)
                     return result;
             }
-            node->unk00 = (char*)cur->unk00;
+            node->unk00 = (char*)cur->next;
             ((void (*)(void*, void*))(*(NiTMapBase_vtbl**)pointerMap)->ClearValue)(pointerMap, cur);  // class: GUESS (confidence: medium) (read, not recorded)
             removed = (char*)cur;
         }

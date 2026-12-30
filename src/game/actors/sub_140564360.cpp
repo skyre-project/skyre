@@ -12,9 +12,9 @@ namespace {
 // Struct_140564360_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140564360_bucket {
     unsigned long long unk00;           // 00
-    unsigned int unk08;                 // 08
+    unsigned int slotIndex;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140564360_bucket) == 0x18, "Struct_140564360_bucket layout");
 }
@@ -28,9 +28,9 @@ struct Struct_140564360_table {
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
-    void* unk30;                        // 30
-    unsigned int unk38;                 // 38
+    unsigned long long buckets;           // 28  src: GUESS (low)
+    void* slots;                        // 30  src: GUESS (medium)
+    unsigned int capacity;                 // 38  src: GUESS (low)
     unsigned int unk3C;                 // 3C
 };
 static_assert(sizeof(Struct_140564360_table) == 0x40, "Struct_140564360_table layout");
@@ -59,33 +59,33 @@ extern "C" unsigned int sub_140564360(Struct_140564360_table* table /* src: GUES
 
     // Hash the key, then walk the bucket chain looking for an exact key match.
     BSCRC32_CRC_8Bytes(&hash, key);
-    buckets = table->unk28;
+    buckets = table->buckets;
     if (buckets) {
         bucket = &((Struct_140564360_bucket*)buckets)[(hash & (unsigned)(table->good - 1))];
-        for (atEnd = bucket->unk10 == 0; !atEnd;
+        for (atEnd = bucket->next == 0; !atEnd;
              atEnd = (unsigned long long)bucket == table->unk18) {
             if (bucket->unk00 == key) {
-                slotIdx = bucket->unk08;
+                slotIdx = bucket->slotIndex;
                 goto LABEL_17;  // key already present: reuse its slot
             }
-            bucket = (Struct_140564360_bucket*)bucket->unk10;
+            bucket = (Struct_140564360_bucket*)bucket->next;
         }
     }
 
     // Key not found: grow the slot array if the new count exceeds capacity.
     newCount = table->unk3C + 4;
-    if (newCount > table->unk38) {
-        Opaque_140564360_newSlots* oldSlots = (Opaque_140564360_newSlots*)table->unk30;  // src: GUESS (low) old slot array, freed below
+    if (newCount > table->capacity) {
+        Opaque_140564360_newSlots* oldSlots = (Opaque_140564360_newSlots*)table->slots;  // src: GUESS (low) old slot array, freed below
         u64 newCapacity = 0x10;  // src: GUESS (low) minimum capacity
         if (2 * newCount > 0x10)
             newCapacity = 2 * newCount;
-        table->unk38 = newCapacity;
+        table->capacity = newCapacity;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         Opaque_140564360_newSlots* newSlots = (Opaque_140564360_newSlots*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, newCapacity, 0, 0);  // src: GUESS (low) reallocated slot array
-        table->unk30 = newSlots;
+        table->slots = newSlots;
         if (oldSlots) {
-            crt_memcpy_s_0c240(newSlots, table->unk38, oldSlots, table->unk3C);
+            crt_memcpy_s_0c240(newSlots, table->capacity, oldSlots, table->unk3C);
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(oldSlots, 0);
@@ -103,7 +103,7 @@ LABEL_17:
     // Store the value into the slot and return it.
     {
         unsigned int result = *valuePtr;
-        *(unsigned*)((char*)table->unk30 + slotIdx) = result;
+        *(unsigned*)((char*)table->slots + slotIdx) = result;
         return result;
     }
 }

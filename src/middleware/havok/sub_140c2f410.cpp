@@ -62,7 +62,7 @@ namespace {
 // Struct_140c2f410_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2f410_cur {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -129,7 +129,7 @@ static_assert(sizeof(Struct_140c2f410_rdx) == 0x70, "Struct_140c2f410_rdx layout
 namespace {
 // Struct_140c2f410_bodyA: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2f410_bodyA {
-    unsigned long long unk00;  // 00
+    unsigned long long shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;  // 10
 };
@@ -139,7 +139,7 @@ static_assert(sizeof(Struct_140c2f410_bodyA) == 0x18, "Struct_140c2f410_bodyA la
 namespace {
 // Struct_140c2f410_bodyB: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2f410_bodyB {
-    unsigned long long unk00;  // 00
+    unsigned long long shapeB;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;  // 10
 };
@@ -149,8 +149,8 @@ static_assert(sizeof(Struct_140c2f410_bodyB) == 0x18, "Struct_140c2f410_bodyB la
 namespace {
 // Struct_140c2f410_rdi: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c2f410_rdi {
-    unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
+    unsigned char countA;                // 00  src: GUESS (low)
+    unsigned char countB;                // 01  src: GUESS (low)
     unsigned char unk02;                // 02
     unsigned char _pad_3[0x5];
 };
@@ -227,7 +227,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
     if ((uint64_t)cur < tls->unk18) {
         cur->unk00 = str_TtPredGskf3;
         uint64_t tsc = __rdtsc();
-        cur->unk08 = tsc;
+        cur->tsc = tsc;
         tls->unk08 = (uint64_t)&cur->unk10;
     }
 
@@ -274,9 +274,9 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
             Struct_140c2f410_bodyA* bodyA = (Struct_140c2f410_bodyA*)*(uint64_t**)agentInput;
             float f2 = ((Struct_140c2f410_a1*)(*((uint64_t*)agentInput + 3)))->unk10;
             buf.f2 = f2;
-            Struct_140c2f410_shapeA* shapeA = (Struct_140c2f410_shapeA*)bodyA->unk00;
-            Struct_140c2f410_shapeB* shapeB = (Struct_140c2f410_shapeB*)bodyB->unk00;
-            uint32_t countA = rdi->unk00;
+            Struct_140c2f410_shapeA* shapeA = (Struct_140c2f410_shapeA*)bodyA->shapeA;
+            Struct_140c2f410_shapeB* shapeB = (Struct_140c2f410_shapeB*)bodyB->shapeB;
+            uint32_t countA = rdi->countA;
             uint8_t* ptr = (unsigned char*)&((Struct_140c2f410_rdi_el*)rdi)[(size_t)dl].unk04[0];
             float f0 = shapeA->unk20;
             buf.f0 = f0;
@@ -291,7 +291,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
                 shapeA, ptr, countA, buf.v);
 
             const __m128* mA = (const __m128*)bodyA->unk10;
-            intptr_t cA = rdi->unk00;
+            intptr_t cA = rdi->countA;
             __m128 mA0 = mA[0];
             __m128 mA1 = mA[1];
             __m128 mA2 = mA[2];
@@ -308,7 +308,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
                 --idxA;
             } while (idxA >= 0);
 
-            uint32_t countB = rdi->unk01;
+            uint32_t countB = rdi->countB;
             __m128* baseB = &buf.v[cA];
             (*(void(__fastcall**)(void*, void*, uint32_t, __m128*))(shapeB->unk00 + 0x78))(
                 shapeB, (char*)&((Struct_140c2f410_ptr_el*)ptr)[cA], countB, baseB);
@@ -318,7 +318,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
             __m128 mB1 = mB[1];
             __m128 mB2 = mB[2];
             __m128 mB3 = mB[3];
-            intptr_t idxB = (int)rdi->unk01 - 1;
+            intptr_t idxB = (int)rdi->countB - 1;
             __m128* pB = &baseB[idxB];
             do {
                 __m128 v = *pB;
@@ -347,7 +347,7 @@ extern "C" uint8_t* sub_140c2f410(float* agentInput /* src: GUESS (medium) */, u
     }
 
     entry[2] = rdi->unk02;
-    int offset = 4 + 2 * ((int)rdi->unk00 + (int)rdi->unk01 + 4 * (int)rdi->unk02);
+    int offset = 4 + 2 * ((int)rdi->countA + (int)rdi->countB + 4 * (int)rdi->unk02);
     uint8_t* result = (uint8_t*)cache + (((intptr_t)offset + 0x1B) & -0x10);
 
     Struct_140c2f410_tls2* tls2 = (Struct_140c2f410_tls2*)TlsGetValue(hkMonitorStream_m_instance);

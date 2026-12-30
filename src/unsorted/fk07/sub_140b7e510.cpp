@@ -9,7 +9,7 @@ namespace {
 // Struct_140b7e510_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b7e510_a3 {
     unsigned char _pad_0[0xFE];
-    unsigned short unkFE;  // FE
+    unsigned short minKey;  // FE  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b7e510_a3) == 0x100, "Struct_140b7e510_a3 layout");
 }
@@ -22,10 +22,10 @@ struct Struct_140b7e510_self {
     unsigned char _pad_C[0x4];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
-    unsigned short unk30;               // 30
+    void* world;                        // 18  src: GUESS (low)
+    void* bodyA;                        // 20  src: GUESS (low)
+    void* bodyB;                        // 28  src: GUESS (low)
+    unsigned short minKey;               // 30  src: GUESS (low)
     unsigned char _pad_32[0x6];
 };
 static_assert(sizeof(Struct_140b7e510_self) == 0x38, "Struct_140b7e510_self layout");
@@ -39,15 +39,15 @@ extern "C" void* sub_140b7e510(Struct_140b7e510_self* self, Opaque_140b7e510_a2*
     self->unk10 = 1;
     self->unk00 = vtbl_1419f6278;
 
-    uint16_t unkFE = bodyA->unkFE;
-    uint16_t minKey = bodyB->unkFE;
+    uint16_t unkFE = bodyA->minKey;
+    uint16_t minKey = bodyB->minKey;
 
-    self->unk18 = world;
-    self->unk20 = bodyA;
-    self->unk28 = bodyB;
+    self->world = world;
+    self->bodyA = bodyA;
+    self->bodyB = bodyB;
     if (unkFE < minKey)
         minKey = unkFE;
-    self->unk30 = minKey;
+    self->minKey = minKey;
 
     return self;
 }

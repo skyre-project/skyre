@@ -19,7 +19,7 @@ struct Struct_140a97420_inner {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x1C];
-    int unk28;  // 28
+    int windowBits;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0xC];
     void* unk38;  // 38
 };
@@ -47,12 +47,12 @@ extern "C" int sub_140a97420(Struct_140a97420_raw* raw /* raw view of the stream
     if (windowBits && (unsigned)(windowBits - 8) > 7)
         return -2;
     if (inner->unk38) {
-        if (inner->unk28 != windowBits) {
+        if (inner->windowBits != windowBits) {
             (((void (*)(void*))raw->unk38))(raw->unk40);
             inner->unk38 = 0;
         }
     }
     inner->unk08 = mode;
-    inner->unk28 = windowBits;
+    inner->windowBits = windowBits;
     return inflateReset((ZStream*)raw);
 }

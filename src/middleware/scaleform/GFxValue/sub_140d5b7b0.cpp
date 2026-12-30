@@ -43,7 +43,7 @@ struct Struct_140d5b7b0_v2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
     int unk10;                          // 10
-    int unk14;                          // 14
+    int depth;                          // 14  src: GUESS (low)
     unsigned long long unk18;           // 18
     unsigned long long unk20;           // 20
     unsigned long long unk28;           // 28
@@ -108,7 +108,7 @@ extern "C" char* sub_140d5b7b0(GFxTimelineSnapshot* self /* src: GUESS (medium) 
     unk18->unk08 = &self->unk48;
     ((Struct_140d5b7b0_unk48*)self->unk48)->unk08 = (char*)unk18;
     self->unk48 = unk18;
-    unk18->unk14 = depth;
+    unk18->depth = depth;
 
     unk30 = self->unk30;
     if (unk30 > 0) {

@@ -27,11 +27,11 @@ namespace {
 // Struct_140613c00_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140613c00_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* elemData;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140613c00_self) == 0x28, "Struct_140613c00_self layout");
 }
@@ -43,9 +43,9 @@ extern "C" char DAT_14369ac98[];
 extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) */) {
     try {
         Struct_140613c00_self* self = arr;
-        Struct_140613c00_elemData* elemData = (Struct_140613c00_elemData*)self->unk20;  // src: GUESS (medium) (array data pointer at +0x20)
+        Struct_140613c00_elemData* elemData = (Struct_140613c00_elemData*)self->elemData;  // src: GUESS (medium) (array data pointer at +0x20)
         if (elemData) {
-            int count = self->unk04;  // src: GUESS (medium) (element count at +4)
+            int count = self->count;  // src: GUESS (medium) (element count at +4)
             if (count) {
                 do {
                     --count;
@@ -55,17 +55,17 @@ extern "C" void sub_140613c00(Struct_140613c00_self* arr /* src: GUESS (medium) 
                     }
                     ++elemData;
                 } while (count);
-                elemData = (Struct_140613c00_elemData*)self->unk20;
+                elemData = (Struct_140613c00_elemData*)self->elemData;
             }
             // Ensure the allocator's one-time init has completed before freeing.
             if (*(volatile int*)MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit((volatile int*)MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(elemData, false);
-            *(uint64_t*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(uint64_t*)&self->count = 0;
+            self->elemData = 0;
             self->unk0C = 0;
         } else {
-            *(uint64_t*)&self->unk04 = 0;
+            *(uint64_t*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

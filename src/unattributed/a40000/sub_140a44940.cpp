@@ -10,7 +10,7 @@ namespace {
 struct Struct_140a44940_functor {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int flags;                 // 0C  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned int unk14;                 // 14
     void* unk18;                        // 18
@@ -47,7 +47,7 @@ extern "C" __int64 sub_140a44940(volatile int* owner /* src: GUESS (medium) */, 
         unsigned* targetVec = target->GetHandle(&targetOut);  // src: GUESS (low)
         unsigned* sourceVec = source->GetHandle(&sourceOut);  // src: GUESS (low)
         functor->unk08 = 0;
-        functor->unk0C = flags;
+        functor->flags = flags;
         functor->unk00 = SkyrimScript_TetherFunctor_vftable;
         functor->unk10 = *sourceVec;
         functor->unk14 = *targetVec;

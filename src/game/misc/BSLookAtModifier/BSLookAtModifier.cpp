@@ -107,7 +107,7 @@ namespace {
 // Struct_140bb9d90_thresholdSrc: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb9d90_thresholdSrc {
     unsigned char _pad_0[0x30];
-    int unk30;  // 30
+    int threshold;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140bb9d90_thresholdSrc) == 0x38, "Struct_140bb9d90_thresholdSrc layout");
@@ -239,37 +239,37 @@ struct Struct_140bba2e0_self {
     unsigned char _pad_8[0x28];
     long long unk30;  // 30
     unsigned char _pad_38[0x10];
-    char unk48;  // 48
+    char enable;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x7];
-    char unk50;  // 50
+    char lookAtTarget;  // 50  src: GUESS (medium)
     unsigned char _pad_51[0x7];
     long long unk58;                    // 58
-    int unk60;                          // 60
+    int bonesCount;                          // 60  src: GUESS (low)
     unsigned int unk64;                 // 64
     long long unk68;                    // 68
-    int unk70;                          // 70
+    int eyeBonesCount;                          // 70  src: GUESS (low)
     unsigned int unk74;                 // 74
     unsigned int unk78;                 // 78
-    unsigned int unk7C;                 // 7C
-    char unk80;                         // 80
+    unsigned int limitAngleThresholdDegrees;                 // 7C  src: GUESS (medium)
+    char continueLookOutsideOfLimit;                         // 80  src: GUESS (medium)
     unsigned char _pad_81[0x3];
-    unsigned int unk84;                 // 84
-    unsigned int unk88;                 // 88
-    char unk8C;                         // 8C
+    unsigned int onGain;                 // 84  src: GUESS (medium)
+    unsigned int offGain;                 // 88  src: GUESS (medium)
+    char useBoneGains;                         // 8C  src: GUESS (medium)
     unsigned char _pad_8D[0x3];
     float unk90;  // 90
     unsigned char _pad_94[0xC];
-    char unkA0;  // A0
+    char targetOutsideLimits;  // A0  src: GUESS (medium)
     unsigned char _pad_A1[0x7];
-    unsigned int unkA8;  // A8
+    unsigned int targetOutOfLimitEventId;  // A8  src: GUESS (medium)
     unsigned char _pad_AC[0x4];
     void* unkB0;                        // B0
-    char unkB8;                         // B8
+    char lookAtCamera;                         // B8  src: GUESS (medium)
     unsigned char _pad_B9[0x3];
     unsigned int unkBC;                 // BC
     unsigned int unkC0;                 // C0
     unsigned int unkC4;                 // C4
-    unsigned int unkC8;                 // C8
+    unsigned int timeStep;                 // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x4];
     long long unkD0;  // D0
 };
@@ -324,12 +324,12 @@ struct Struct_140bbac30_self {
     unsigned char unk38[0x20];          // 38
     void* unk58;                        // 58
     int unk60;                          // 60
-    int unk64;                          // 64
+    int bufferBitsB;                          // 64  src: GUESS (low)
     void* unk68;                        // 68
     int unk70;                          // 70
-    int unk74;                          // 74
+    int bufferBitsA;                          // 74  src: GUESS (low)
     unsigned char _pad_78[0x38];
-    void* unkB0;  // B0
+    void* refHandle;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bbac30_self) == 0xB8, "Struct_140bbac30_self layout");
 }
@@ -448,7 +448,7 @@ void BSLookAtModifier::Activate(void** arContext /* name src: FO4_PDB */) {
     if ((releaseMask & 1) && prevRef)
         hkReferencedObject_RemoveReference((RefObj*)prevRef);
     if (thresholdSrc)
-        threshold = thresholdSrc->unk30;
+        threshold = thresholdSrc->threshold;
     else
         threshold = 0;
     this->ballBonesValid = 1;
@@ -648,43 +648,43 @@ void* BSLookAtModifier::Construct_140bba2e0(BSLookAtModifier* mod /* name src: F
     Struct_140bba2e0_self* self /* src: GUESS (high) */ = (Struct_140bba2e0_self*)this;
     hkbNode_ctor((void**)self, (char*)mod);
     self->unk00 = hkbModifier_vftable;
-    self->unk48 = mod->enable;
+    self->enable = mod->enable;
     self->unk00 = BSLookAtModifier_vftable;
-    self->unk50 = mod->lookAtTarget;
+    self->lookAtTarget = mod->lookAtTarget;
     self->unk58 = 0;
-    self->unk60 = 0;
+    self->bonesCount = 0;
     self->unk64 = 0x80000000u;
     self->unk68 = 0;
-    self->unk70 = 0;
+    self->eyeBonesCount = 0;
     self->unk74 = 0x80000000u;
     self->unk78 = *(unsigned int*)&mod->limitAngleDegrees;
-    self->unk7C = mod->limitAngleThresholdDegrees;
-    self->unk80 = mod->continueLookOutsideOfLimit;
-    self->unk84 = mod->onGain;
-    self->unk88 = mod->offGain;
-    self->unk8C = mod->useBoneGains;
+    self->limitAngleThresholdDegrees = mod->limitAngleThresholdDegrees;
+    self->continueLookOutsideOfLimit = mod->continueLookOutsideOfLimit;
+    self->onGain = mod->onGain;
+    self->offGain = mod->offGain;
+    self->useBoneGains = mod->useBoneGains;
     _mm_store_ps(&self->unk90, _mm_load_ps(&((Struct_140bba2e0_mod*)mod)->unk90));
-    self->unkA0 = mod->targetOutsideLimits;
-    self->unkA8 = mod->targetOutOfLimitEventId;
+    self->targetOutsideLimits = mod->targetOutsideLimits;
+    self->targetOutOfLimitEventId = mod->targetOutOfLimitEventId;
     self->unkB0 = 0;
     Opaque_140bba2e0_ro* ro = (Opaque_140bba2e0_ro*)mod->targetOutOfLimitEventPayload;  // src: GUESS (medium) shared ref-counted object
     if (ro) hkReferencedObject_AddReference((char*)ro);
     RefObj_140bba2e0* old = (RefObj_140bba2e0*)self->unkB0;  // src: GUESS (medium) previous shared object
     if (old) ((void (*)(RefObj_140bba2e0* obj))hkReferencedObject_RemoveReference)(old);
     self->unkB0 = ro;
-    self->unkB8 = mod->lookAtCamera;
+    self->lookAtCamera = mod->lookAtCamera;
     self->unkBC = *(unsigned int*)&mod->lookAtCameraX;
     self->unkC0 = *(unsigned int*)&mod->lookAtCameraY;
     self->unkC4 = *(unsigned int*)&mod->lookAtCameraZ;
-    self->unkC8 = mod->timeStep;
+    self->timeStep = mod->timeStep;
     self->unkD0 = 0;
     self->unk30 = 0;
     int bonesCount = mod->bonesSize;  // src: GUESS (medium) source array count
     CopyArray((char*)self, (char*)mod, offsetof(BSLookAtModifier, bonesData));
-    self->unk60 = bonesCount;
+    self->bonesCount = bonesCount;
     int eyeBonesCount = mod->eyeBonesSize;  // src: GUESS (medium) source array count
     CopyArray((char*)self, (char*)mod, offsetof(BSLookAtModifier, eyeBonesData));
-    self->unk70 = eyeBonesCount;
+    self->eyeBonesCount = eyeBonesCount;
     return self;
 }
 
@@ -693,24 +693,24 @@ void BSLookAtModifier::Destruct_140bbac30() {
     SKD_FN(140bbac30);
     Obj* obj /* src: GUESS (high) */ = (Obj*)this;
     Struct_140bbac30_self* self = (Struct_140bbac30_self*)obj;
-    RefObj_140bbac30* refHandle = (RefObj_140bbac30*)self->unkB0;  // src: GUESS (medium) owned refcounted object
+    RefObj_140bbac30* refHandle = (RefObj_140bbac30*)self->refHandle;  // src: GUESS (medium) owned refcounted object
     if (refHandle)
         ((void (*)(RefObj_140bbac30* obj))hkReferencedObject_RemoveReference)(refHandle);  // drop the owned reference
-    self->unkB0 = 0;
-    int bufferBitsA = self->unk74;  // src: GUESS (medium) buffer capacity/flags
+    self->refHandle = 0;
+    int bufferBitsA = self->bufferBitsA;  // src: GUESS (medium) buffer capacity/flags
     self->unk70 = 0;
     // high bit set means the buffer is not heap-owned; only free when bit 31 is clear
     if (bufferBitsA >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk68, (unsigned)((bufferBitsA & 0x3fffffff) << 6));
     self->unk68 = 0;
-    self->unk74 = 0x80000000;
-    int bufferBitsB = self->unk64;  // src: GUESS (medium) second buffer capacity/flags
+    self->bufferBitsA = 0x80000000;
+    int bufferBitsB = self->bufferBitsB;  // src: GUESS (medium) second buffer capacity/flags
     self->unk60 = 0;
     // same ownership check for the second buffer
     if (bufferBitsB >= 0)
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(self->unk58, (unsigned)((bufferBitsB & 0x3fffffff) << 6));
     self->unk58 = 0;
-    self->unk64 = 0x80000000;
+    self->bufferBitsB = 0x80000000;
     hkStringPtr_dtor(&self->unk38);
     return hkbNode_dtor_d1a70(obj);
 }

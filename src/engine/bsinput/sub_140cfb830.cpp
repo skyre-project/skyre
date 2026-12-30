@@ -39,7 +39,7 @@ namespace {
 // Struct_140cfb830_prevTail: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cfb830_prevTail {
     unsigned char _pad_0[0x10];
-    Struct_140cfb830_prevTail* unk10;  // 10
+    Struct_140cfb830_prevTail* recordAddr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cfb830_prevTail) == 0x18, "Struct_140cfb830_prevTail layout");
 }
@@ -63,7 +63,7 @@ extern "C" long long sub_140cfb830(Struct_140cfb830_self* self /* src: GUESS (hi
             self->unk558 = (char*)recordAddr;
         Struct_140cfb830_prevTail* prevTail = (Struct_140cfb830_prevTail*)self->unk560;  // src: GUESS (medium)
         if (prevTail)
-            *(char**)&prevTail->unk10 = (char*)recordAddr;
+            *(char**)&prevTail->recordAddr = (char*)recordAddr;
         self->unk560 = (char*)recordAddr;
         recordAddr->unk10 = 0;
         ++self->unk20;

@@ -8,7 +8,7 @@ namespace {
 // Struct_140a87520_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a87520_child {
     unsigned char _pad_0[0x8];
-    unsigned char unk08;  // 08
+    unsigned char type;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a87520_child) == 0x9, "Struct_140a87520_child layout");
 }
@@ -17,7 +17,7 @@ namespace {
 // Struct_140a87520_child1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a87520_child1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* comments;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140a87520_child1) == 0x18, "Struct_140a87520_child1 layout");
 }
@@ -59,7 +59,7 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) *
         if (isMultiLine)
             return isMultiLine;
         Struct_140a87520_child* child = (Struct_140a87520_child*)Json_Value_at_7d920(container, i);
-        uint8_t type = child->unk08;
+        uint8_t type = child->type;
         if ((uint8_t)(type - 6) <= 1u && Json_Value_size(child) != 0)
             isMultiLine = true;
         else
@@ -82,7 +82,7 @@ extern "C" bool sub_140a87520(Struct_140a87520_a1* self /* src: GUESS (medium) *
             intptr_t rem = count;
             do {
                 Struct_140a87520_child1* child1 = (Struct_140a87520_child1*)Json_Value_at_7d920(container, index);
-                Struct_140a873a0* comments = (Struct_140a873a0*)child1->unk10;
+                Struct_140a873a0* comments = (Struct_140a873a0*)child1->comments;
                 if ((comments && comments->unk00 != 0) ||
                     (comments && comments->unk08 != 0) ||
                     (comments && comments->unk10 != 0)) {

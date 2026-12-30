@@ -9,7 +9,7 @@ namespace {
 // Struct_140988440_args: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140988440_args {
     unsigned char _pad_0[0x10];
-    double unk10;  // 10
+    double actionCode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140988440_args) == 0x18, "Struct_140988440_args layout");
 }
@@ -30,6 +30,6 @@ extern "C" void TweenMenu_OpenHighlightedMenu(void* self, int action);  // 14098
 extern "C" void sub_140988440(Struct_140988440_params* params /* src: GUESS (high) */) {
     Struct_140988440_args* args = (Struct_140988440_args*)params->unk28;  // src: GUESS (medium) GFx argument array
     TweenMenu* self = (TweenMenu*)params->unk18;  // src: GUESS (medium) owning menu
-    s64 actionCode = args->unk10;  // src: GUESS (low) truncated action value [retyped actionCode -> s64: GUESS (confidence: low), read off the code]
+    s64 actionCode = args->actionCode;  // src: GUESS (low) truncated action value [retyped actionCode -> s64: GUESS (confidence: low), read off the code]
     TweenMenu_OpenHighlightedMenu(self, actionCode);
 }

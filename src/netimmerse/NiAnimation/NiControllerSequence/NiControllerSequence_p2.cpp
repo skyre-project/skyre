@@ -96,8 +96,8 @@ namespace {
 // Struct_140f573e0_ent: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f573e0_ent {
     unsigned char _pad_0[0x10];
-    Struct_140f573e0_blk* unk10;        // 10
-    unsigned char unk18;                // 18
+    Struct_140f573e0_blk* blk;        // 10  src: GUESS (low)
+    unsigned char index;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_140f573e0_ent) == 0x20, "Struct_140f573e0_ent layout");
@@ -467,9 +467,9 @@ afterSwitch:
     if (this->arraySize != 0) {
         do {
             Struct_140f573e0_ent* ent = &((Struct_140f573e0_ent*)this->interpArray.unk00)[(unsigned long long)i];  // src: GUESS (medium) interp entry
-            Struct_140f573e0_blk* blk = ent->unk10;  // src: GUESS (medium) controlled block
+            Struct_140f573e0_blk* blk = ent->blk;  // src: GUESS (medium) controlled block
             if (blk != 0) {
-                unsigned char idx = ent->unk18;  // src: GUESS (low) block index
+                unsigned char idx = ent->index;  // src: GUESS (low) block index
                 if (blk->unk1A == 1 && idx == blk->unk1B) {
                     blk->unk34 = u;
                 } else {

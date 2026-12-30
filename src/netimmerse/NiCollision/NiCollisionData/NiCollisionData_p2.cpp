@@ -25,7 +25,7 @@ namespace {
 // Struct_140f23b90_savedQ3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f23b90_savedQ3 {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long nodeBData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f23b90_savedQ3) == 0x48, "Struct_140f23b90_savedQ3 layout");
 }
@@ -46,7 +46,7 @@ namespace {
 // Struct_140f23b90_nodeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f23b90_nodeA {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long nodeAData;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f23b90_nodeA) == 0x48, "Struct_140f23b90_nodeA layout");
 }
@@ -152,7 +152,7 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     if (this->auxCallbacks || (ePropagationMode1 > 1 && ePropagationMode2 > 1)) {
         nodeA = (Struct_140f23b90_nodeA*)kIntr->objectA;
         if (nodeA) {
-            nodeAData = (Struct_140f23b90_ctxObj0Data*)nodeA->unk40;
+            nodeAData = (Struct_140f23b90_ctxObj0Data*)nodeA->nodeAData;
             if (nodeAData) {
                 probeA = (Fn140f23b90)nodeAData->unk50;
                 if (probeA || (kIntr->rootA && (ctxObj0Data = (Struct_140f23b90_ctxObj0Data*)*(__int64*)((long long)kIntr->rootA + 0x40)) != 0 &&
@@ -193,7 +193,7 @@ __int64 NiCollisionData::FindCollisionProcessing(NiCollisionContactRecord* kIntr
     savedQ10Copy = savedQ10;
     if (runSecondProbe) {
         if (savedQ3) {
-            nodeBData = (Struct_140f23b90_ctxObj0Data*)savedQ3->unk40;
+            nodeBData = (Struct_140f23b90_ctxObj0Data*)savedQ3->nodeBData;
             if (nodeBData) {
                 probeB = (Fn140f23b90)nodeBData->unk50;
                 if (probeB || (savedQ1 && (ctxObj1Data = (Struct_140f23b90_ctxObj0Data*)savedQ1->unk40) != 0 &&

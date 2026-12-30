@@ -6,7 +6,7 @@ namespace {
 // Struct_14159afa0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14159afa0_self {
     unsigned char _pad_0[0x180];
-    void* unk180;  // 180
+    void* name;  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159afa0_self) == 0x188, "Struct_14159afa0_self layout");
 }
@@ -15,7 +15,7 @@ extern "C" bool BSString_Assign_9ebc0(void* self, const char* src, unsigned int 
 extern "C" char DAT_141b58020[];
 
 extern "C" char sub_14159afa0(Struct_14159afa0_self* self /* src: GUESS (high) */, char* target /* src: GUESS (medium) */) {
-    const char* name = (const char*)self->unk180;  // stored string pointer, may be null (src: GUESS (low))
+    const char* name = (const char*)self->name;  // stored string pointer, may be null (src: GUESS (low))
     const char* str = name ? name : str_Empty_19;  // fall back to default string (src: GUESS (low))
     size_t len = -1;  // src: GUESS (low)
     do { ++len; } while (str[len]);

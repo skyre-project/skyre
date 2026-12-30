@@ -36,7 +36,7 @@ namespace {
 // Struct_140eb51b0_release_ref_p: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_140eb51b0_release_ref_p {
     unsigned char _pad_0[0x180];
-    unsigned char unk180[0x8];  // 180
+    unsigned char ctl[0x8];  // 180  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb51b0_release_ref_p) == 0x188, "Struct_140eb51b0_release_ref_p layout");
 }
@@ -63,7 +63,7 @@ extern "C" void* DAT_1433017f0[];
 namespace {
 __forceinline void release_ref(Struct_140eb51b0_release_ref_p* p) {  // src: GUESS (low) (ref-count release helper)
     if (p) {
-        Ctl* ctl = (Ctl*)p->unk180;  // src: GUESS (medium) (refcount block at +0x180)
+        Ctl* ctl = (Ctl*)p->ctl;  // src: GUESS (medium) (refcount block at +0x180)
         if (_InterlockedExchangeAdd(&ctl->rc, -1) == 1)
             ((void (*)(void*))((const NiRefObject_vtbl*)ctl->vt)->DeleteThis)(ctl);  // class: GUESS (confidence: medium) (read, not recorded)
     }
@@ -231,9 +231,9 @@ namespace {
 // Struct_140eb6770_folderEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140eb6770_folderEntry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int fileCount;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;  // 10
+    unsigned long long fileList;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140eb6770_folderEntry) == 0x18, "Struct_140eb6770_folderEntry layout");
 }
@@ -839,18 +839,18 @@ after_search:
     if (!foundArc.p || !folderEntry) {
         return false;
     }
-    unsigned int fileCount = folderEntry->unk08;
+    unsigned int fileCount = folderEntry->fileCount;
     if (!fileCount) {
         return false;
     }
     unsigned char noLock = ((Struct_140eb6770_p*)foundArc.p)->unk208 & 0x20;
     if (!noLock) {
         EnterCriticalSection((LPCRITICAL_SECTION)(foundArc.p + 0x1E0));
-        fileCount = folderEntry->unk08;
+        fileCount = folderEntry->fileCount;
     }
 
     unsigned int minVal = 0xFFFFFFFFu;
-    uintptr_t fileList = folderEntry->unk10;
+    uintptr_t fileList = folderEntry->fileList;
     for (unsigned int i = 0; i < fileCount; ++i) {
         unsigned int val = *(unsigned int*)(fileList + 0x10ULL * i + 8) & 0x3FFFFFFFu;
         unsigned int nextIdx = i;

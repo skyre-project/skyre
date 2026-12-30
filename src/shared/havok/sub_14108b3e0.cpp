@@ -31,7 +31,7 @@ struct Struct_14108b3e0_arrObj {
     unsigned char _pad_0[0xA8];
     unsigned char unkA8[0x10];          // A8  src: SHAPE (embedded object: address only)
     unsigned int unkB8;                 // B8
-    unsigned int unkBC;                 // BC
+    unsigned int insertIndex;                 // BC  src: GUESS (low)
     unsigned char _pad_C0[0x4];
     unsigned int unkC4;  // C4
 };
@@ -53,7 +53,7 @@ namespace {
 struct Struct_14108b3e0_self {
     Struct_14108b3e0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_14108b3e0_arrObj* unk10;  // 10
+    Struct_14108b3e0_arrObj* arrObj;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14108b3e0_self) == 0x18, "Struct_14108b3e0_self layout");
 }
@@ -119,13 +119,13 @@ extern "C" unsigned int sub_14108b3e0(Struct_14108b3e0_self* self /* src: GUESS 
             g.r.p = (volatile int*)refObj;
         }
         g.r.n = count;
-        Struct_14108b3e0_arrObj* arrObj = self->unk10;  // src: GUESS (medium)
+        Struct_14108b3e0_arrObj* arrObj = self->arrObj;  // src: GUESS (medium)
         if (arrObj) {
-            Struct_14108b3e0_arrObj* arrObj2 = self->unk10;  // src: GUESS (medium)
+            Struct_14108b3e0_arrObj* arrObj2 = self->arrObj;  // src: GUESS (medium)
             if (arrObj2) {
                 unsigned prevScratch = tlsBlock->unk768;  // src: GUESS (medium)
                 tlsBlock->unk768 = 0x35;
-                unsigned insertIdx = arrObj2->unkBC;  // src: GUESS (medium)
+                unsigned insertIdx = arrObj2->insertIndex;  // src: GUESS (medium)
                 if (insertIdx >= arrObj2->unkB8)
                     NiTLargeObjectArray_SetSize((char*)&arrObj2->unkA8, insertIdx + arrObj2->unkC4);
                 NiTLargeObjectArray_SetAt(&arrObj2->unkA8, insertIdx, &g.r);

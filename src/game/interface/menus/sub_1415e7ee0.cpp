@@ -9,7 +9,7 @@ struct Struct_1415e7ee0_self {
     unsigned char _pad_0[0x58];
     char unk58;  // 58
     unsigned char _pad_59[0xA7];
-    void* unk100;  // 100
+    void* callable;  // 100  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415e7ee0_self) == 0x108, "Struct_1415e7ee0_self layout");
 }
@@ -20,7 +20,7 @@ typedef void (*sub_1000000000000011a_fn)(void);
 extern "C" void* sub_1415e7ee0(Struct_1415e7ee0_self* self /* src: GUESS (high) */) {
     // flag at +0x58 is set before the callable is checked
     self->unk58 = 1;
-    char* callable = (char*)self->unk100;  // src: GUESS (medium)
+    char* callable = (char*)self->callable;  // src: GUESS (medium)
     if (!callable) {
         // empty std::function: raise bad_function_call
         sub_1000000000000011a();

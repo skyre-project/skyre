@@ -15,7 +15,7 @@ namespace {
 // Struct_140fc0420_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fc0420_found {
     unsigned char _pad_0[0x70];
-    long long unk70;  // 70
+    long long mapped;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fc0420_found) == 0x78, "Struct_140fc0420_found layout");
 }
@@ -25,7 +25,7 @@ namespace {
 struct Struct_140fc0420_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc0420_node) == 0x18, "Struct_140fc0420_node layout");
 }
@@ -34,8 +34,8 @@ namespace {
 // Struct_140fc0420_node2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc0420_node2 {
     unsigned long long unk00;           // 00
-    long long unk08;                    // 08
-    void* unk10;                        // 10
+    long long mapped;                    // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fc0420_node2) == 0x18, "Struct_140fc0420_node2 layout");
 }
@@ -118,9 +118,9 @@ long long NiPSysVolumeEmitter::ProcessClone(char* map__p /* src: GUESS (medium) 
     if (buckets) {
         unsigned long long bucketIdx = (map->capacity - 1) & (unsigned long long)keyHash;  // src: GUESS (medium) bucket index
         Struct_140fc0420_node* node = &((Struct_140fc0420_node*)buckets)[bucketIdx];  // src: GUESS (medium) chain node
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != (unsigned long long)this) {
-                node = (Struct_140fc0420_node*)node->unk10;
+                node = (Struct_140fc0420_node*)node->next;
                 if ((char*)node == (char*)map->sentinel)
                     goto LABEL_7;
             }
@@ -133,18 +133,18 @@ LABEL_7: {
         BSCRC32_CRC_8Bytes(&keyHash, key2);
         char* buckets2 = (char*)map->entries;  // src: GUESS (medium) bucket array
         Struct_140fc0420_node2* node2 = 0;  // src: GUESS (medium) chain node for key2
-        if (buckets2 && (node2 = &((Struct_140fc0420_node2*)buckets2)[((map->capacity - 1) & (unsigned long long)keyHash)], node2->unk10)) {
+        if (buckets2 && (node2 = &((Struct_140fc0420_node2*)buckets2)[((map->capacity - 1) & (unsigned long long)keyHash)], node2->next)) {
             while (node2->unk00 != key2) {
-                node2 = (Struct_140fc0420_node2*)node2->unk10;
+                node2 = (Struct_140fc0420_node2*)node2->next;
                 if ((char*)node2 == (char*)map->sentinel)
                     goto LABEL_12;
             }
-            mapped = node2->unk08;
+            mapped = node2->mapped;
         } else {
         LABEL_12:
             mapped = (long long)this->emitterObj;
         }
-        found->unk70 = mapped;
+        found->mapped = mapped;
     }
 }
     return mapped;  // src: GUESS (low)

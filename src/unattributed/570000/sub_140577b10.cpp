@@ -8,7 +8,7 @@ namespace {
 // Struct_140577b10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140577b10_self {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* objName;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577b10_self) == 0x18, "Struct_140577b10_self layout");
 }
@@ -16,7 +16,7 @@ static_assert(sizeof(Struct_140577b10_self) == 0x18, "Struct_140577b10_self layo
 extern "C" char DAT_141b58020[];
 
 extern "C" bool sub_140577b10(Struct_140577b10_self* self /* src: GUESS (medium) */, const char* name /* src: GUESS (medium) */) {
-    const char* objName = (const char*)self->unk10;  // src: GUESS (medium)
+    const char* objName = (const char*)self->objName;  // src: GUESS (medium)
     const char* compareName = str_Empty_19;  // src: GUESS (medium) default when +0x10 is null
     if (objName)
         compareName = objName;

@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_14055f210_unk00) == 0x140, "Struct_14055f210_unk00 l
 namespace {
 // Struct_14055f210_threadSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055f210_threadSlot {
-    Struct_14055f210_unk00* unk00;  // 00
+    Struct_14055f210_unk00* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055f210_threadSlot) == 0x8, "Struct_14055f210_threadSlot layout");
 }
@@ -30,7 +30,7 @@ namespace {
 struct Struct_14055f210_self {
     unsigned char _pad_0[0x1];
     unsigned char unk01[0x3];           // 01  src: SHAPE (embedded object: address only)
-    unsigned int unk04;                 // 04
+    unsigned int state;                 // 04  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055f210_self) == 0x8, "Struct_14055f210_self layout");
 }
@@ -43,14 +43,14 @@ extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void sub_14055f210(Struct_14055f210_self* self /* src: GUESS (low) */) {
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS slot array
     Struct_14055f210_threadSlot* threadSlot = (Struct_14055f210_threadSlot*)&tls[g_tls_index]->unk6A0;  // src: GUESS (low) pointer to slot at +0x6a0
-    unsigned int newState = sub_14086fae0(&self->unk01, threadSlot->unk00->unk138, (char*)(uintptr_t)self->unk04);  // src: GUESS (low) value written back to self+4
-    self->unk04 = newState;
-    Opaque_14055f210_ctx* ctx = (Opaque_14055f210_ctx*)threadSlot->unk00;  // src: GUESS (low) object for dispatch
+    unsigned int newState = sub_14086fae0(&self->unk01, threadSlot->context->unk138, (char*)(uintptr_t)self->state);  // src: GUESS (low) value written back to self+4
+    self->state = newState;
+    Opaque_14055f210_ctx* ctx = (Opaque_14055f210_ctx*)threadSlot->context;  // src: GUESS (low) object for dispatch
     if (newState != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend(ctx, (char*)(uintptr_t)newState);
         return;
     }
     // -1 sentinel: retry path; sub_140872fa0 = CombatBehaviorThread::Ascend
     CombatBehaviorThread_SetStatus(ctx, (char*)1);
-    CombatBehaviorThread_Ascend(threadSlot->unk00);
+    CombatBehaviorThread_Ascend(threadSlot->context);
 }

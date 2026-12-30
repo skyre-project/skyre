@@ -22,11 +22,11 @@ namespace {
 // Struct_140f24f30_objA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24f30_objA {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* rootA;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x34];
     unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    int tagA;                          // 9C  src: GUESS (low)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f24f30_objA) == 0xA8, "Struct_140f24f30_objA layout");
@@ -36,11 +36,11 @@ namespace {
 // Struct_140f24f30_objB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f24f30_objB {
     unsigned char _pad_0[0x40];
-    char* unk40;  // 40
+    char* rootB;  // 40  src: GUESS (low)
     unsigned char _pad_48[0x34];
     unsigned char unk7C[0x10];          // 7C  src: SHAPE (embedded object: address only)
     unsigned char unk8C[0x10];          // 8C  src: SHAPE (embedded object: address only)
-    int unk9C;                          // 9C
+    int tagA;                          // 9C  src: GUESS (low)
     unsigned char unkA0[0x8];           // A0  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_140f24f30_objB) == 0xA8, "Struct_140f24f30_objB layout");
@@ -78,8 +78,8 @@ extern "C" __int64 sub_140f24f30(
     char flags /* src: GUESS (low) */,
     NiCollisionContactRecord* contact /* src: GUESS (medium) */,
     Struct_140f24f30_hitFlag* hitFlag /* src: GUESS (medium) */) {
-    CollisionPairContext* rootA = (CollisionPairContext*)objA->unk40;  // src: GUESS (medium)
-    CollisionPairContext* rootB = (CollisionPairContext*)objB->unk40;  // src: GUESS (medium)
+    CollisionPairContext* rootA = (CollisionPairContext*)objA->rootA;  // src: GUESS (medium)
+    CollisionPairContext* rootB = (CollisionPairContext*)objB->rootB;  // src: GUESS (medium)
     CollisionPairContext* owner;  // src: GUESS (medium)
     int tagA;  // src: GUESS (low)
     __m128 extra;  // src: GUESS (low)
@@ -87,7 +87,7 @@ extern "C" __int64 sub_140f24f30(
 
     if ((uint32_t)rootA->collisionMode > 1u) {
         __m128 firstVector = _mm_loadu_ps((const float*)&objA->unk8C);  // src: GUESS (low)
-        tagA = objA->unk9C;
+        tagA = objA->tagA;
         owner = rootB;
         __m128 secondVector = _mm_loadu_ps((const float*)&objA->unk7C);  // src: GUESS (low)
         rootB = rootA;
@@ -96,7 +96,7 @@ extern "C" __int64 sub_140f24f30(
         td.v21 = secondVector;
     } else {
         __m128 firstVector = _mm_loadu_ps((const float*)&objB->unk7C);  // src: GUESS (low)
-        tagA = objB->unk9C;
+        tagA = objB->tagA;
         owner = rootA;
         __m128 secondVector = _mm_loadu_ps((const float*)&objB->unk8C);  // src: GUESS (low)
         td.v21 = firstVector;

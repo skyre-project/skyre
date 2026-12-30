@@ -15,7 +15,7 @@ namespace {
 // Struct_141172c40_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141172c40_self {
     unsigned char _pad_0[0xC];
-    unsigned int unk0C;  // 0C
+    unsigned int index;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141172c40_self) == 0x10, "Struct_141172c40_self layout");
 }
@@ -40,16 +40,16 @@ struct Struct_141172c40_self_a {
 extern "C" char* sub_141172c40(Struct_141172c40_self* self, int entryKind /* src: GUESS (low) */, int entryFlags /* src: GUESS (low) */,
                                float x /* src: GUESS (low) */, float y /* src: GUESS (low) */,
                                float z /* src: GUESS (low) */, int entryParam /* src: GUESS (low) */) {
-    unsigned n = self->unk0C;  // src: GUESS (medium) current entry count
+    unsigned n = self->index;  // src: GUESS (medium) current entry count
     if (n < 0x10) {
         ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)n].unk00 = entryKind;
-        ((Struct_141172c40_self_el*)self)[((unsigned long long)self->unk0C + 0x20)].unk00 = entryFlags;
-        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->unk0C].unk04 = x;
-        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->unk0C].unk08 = y;
-        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->unk0C].unk0C = z;
-        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->unk0C].unk14 = entryParam;
-        unsigned idx = self->unk0C;  // src: GUESS (medium) index of the new entry
-        self->unk0C = idx + 1;
+        ((Struct_141172c40_self_el*)self)[((unsigned long long)self->index + 0x20)].unk00 = entryFlags;
+        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->index].unk04 = x;
+        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->index].unk08 = y;
+        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->index].unk0C = z;
+        ((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)self->index].unk14 = entryParam;
+        unsigned idx = self->index;  // src: GUESS (medium) index of the new entry
+        self->index = idx + 1;
         return (char*)&((Struct_141172c40_self_a*)self)->unk2F0[(unsigned long long)idx].unk00;
     }
     return nullptr;

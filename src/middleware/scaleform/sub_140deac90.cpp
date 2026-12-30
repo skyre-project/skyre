@@ -79,7 +79,7 @@ static_assert(sizeof(Struct_140deac90_v13) == 0x20, "Struct_140deac90_v13 layout
 namespace {
 // Struct_140deac90_v18: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140deac90_v18 {
-    unsigned long long unk00;           // 00
+    unsigned long long searchIndex;           // 00  src: GUESS (low)
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
     unsigned int unk18;                 // 18
@@ -148,9 +148,9 @@ L11:
     searchIndex = insertIndex;
     entryOffset = 0x28 * insertIndex;
     insertEntry = (Struct_140deac90_v18*)((char*)((Struct_140deac90_v4_2*)tableData)->unk10 + entryOffset);
-    if (insertEntry->unk00 == 0xFFFFFFFFFFFFFFFEULL || insertEntry->unk08 != insertIndex) goto L21;
+    if (insertEntry->searchIndex == 0xFFFFFFFFFFFFFFFEULL || insertEntry->unk08 != insertIndex) goto L21;
     while (insertEntry->unk08 != insertIndex || insertEntry->unk10 != nameHandle || insertEntry->unk18 != lineNumber) {
-        searchIndex = insertEntry->unk00;
+        searchIndex = insertEntry->searchIndex;
         if (searchIndex == 0xFFFFFFFFFFFFFFFFULL) goto L21;
         entryOffset = 0x28 * searchIndex;
         insertEntry = (Struct_140deac90_v18*)((char*)((Struct_140deac90_v4_2*)tableData)->unk10 + entryOffset);

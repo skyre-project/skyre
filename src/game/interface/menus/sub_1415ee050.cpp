@@ -28,10 +28,10 @@ static_assert(sizeof(Struct_1415ee050_DAT_1420db8b0) == 0xC, "Struct_1415ee050_D
 namespace {
 // Struct_1415ee050_str: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ee050_str {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long capacity;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x10];
     unsigned int unk30;  // 30
     unsigned char _pad_34[0x4];
@@ -205,10 +205,10 @@ extern "C" void sub_1415ee050(char** mgr /* src: GUESS (low) */, int pageId /* s
             loadingPage->unkA1 = 0;
             Struct_1415ee050_str* str = (Struct_1415ee050_str*)&loadingPage->unk68;  // src: GUESS (low)
             str->unk30 = 0;
-            uint64_t cap = str->unk18;  // src: GUESS (low)
+            uint64_t cap = str->capacity;  // src: GUESS (low)
             str->unk10 = 0;
             if (cap >= 0x10)
-                str = (Struct_1415ee050_str*)str->unk00;
+                str = (Struct_1415ee050_str*)str->next;
             *(char*)str = 0;
             mgr[14] = mgr[5];
             break;

@@ -190,7 +190,7 @@ struct Opaque_141209ab0_log2;
 namespace {
 // Struct_141204d70_arr2Data: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141204d70_arr2Data {
-    void* unk00;  // 00
+    void* door;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141204d70_arr2Data) == 0x8, "Struct_141204d70_arr2Data layout");
 }
@@ -220,7 +220,7 @@ namespace {
 struct Struct_141204d70_pathList {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* slotBase;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x68];
     unsigned int unk78;  // 78
 };
@@ -242,10 +242,10 @@ static_assert(sizeof(Struct_141205880_prevRec) == 0x28, "Struct_141205880_prevRe
 namespace {
 // Struct_141208400_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141208400_v7 {
-    void* unk00;                        // 00
-    unsigned short unk08;               // 08
+    void* navQuery;                        // 00  src: GUESS (low)
+    unsigned short triIndex;               // 08  src: GUESS (low)
     unsigned char _pad_A[0x6];
-    unsigned int unk10;  // 10
+    unsigned int edgeIndex;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141208400_v7) == 0x18, "Struct_141208400_v7 layout");
@@ -1191,10 +1191,10 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
         PathBuilderFlight_AppendWaypoint((char*)this->solution, &this->request->start);
         Struct_141204d70_arr2Data* arr2Data = (Struct_141204d70_arr2Data*)pair.arr2.data;  // src: GUESS (medium) door objects
         Struct_141204d70_arr1Data* arr1Data = (Struct_141204d70_arr1Data*)pair.arr1.data;  // src: GUESS (medium) door path entries
-        if (arr2Data->unk00) {
+        if (arr2Data->door) {
             DoorLoc loc1;
             DoorLoc loc2;
-            void* door = arr2Data->unk00;
+            void* door = arr2Data->door;
             unsigned char (**vt)(void*, void*) = *(unsigned char (***)(void*, void*))door;
             if (((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetThisSideDoorLoc)(door, &loc1) && ((unsigned char (*)(void*, void*))((const BSPathingDoor_vtbl*)vt)->GetOtherSideDoorLoc)(door, &loc2)) {  // class: GUESS (confidence: medium) (read, not recorded)
                 sub_14120a2a0((char*)this->solution, arr1Data->unk00, &loc1, arr2Data);
@@ -1244,9 +1244,9 @@ bool BSPathBuilder::BuildNavMeshInfoPath(long long a2 /* src: GUESS (low) */, lo
                     if (slotIdx != 0xFFFFFFFFu) {
                         char* slotBase;  // src: GUESS (medium) element storage
                         if ((int)pathList->unk00 < 0)
-                            slotBase = (char*)&pathList->unk08;
+                            slotBase = (char*)&pathList->slotBase;
                         else
-                            slotBase = (char*)pathList->unk08;
+                            slotBase = (char*)pathList->slotBase;
                         BSVirtualPathingNode_ctor_03770((char*)&((Struct_1404fae40_a0_el*)slotBase)[slotIdx], pathEntry);
                     }
                 }
@@ -1957,9 +1957,9 @@ char BSPathBuilder::GetStartLocation(void* apPrevNode /* name src: FO4_PDB */, v
 bool BSPathBuilder::CheckClosestEdgeToGoal(unsigned int pointIndex /* src: GUESS (medium) */, char* request /* src: GUESS (medium) */, char* outPoints /* src: GUESS (medium) */) {
     SKD_FN(141208400);
     Struct_141208400_v7* searchInfo = ((Struct_141208400_request*)request)->unk08;
-    Struct_141208400* navQuery = (Struct_141208400*)searchInfo->unk00;
-    unsigned short triIndex = searchInfo->unk08;
-    unsigned int edgeIndex = searchInfo->unk10;
+    Struct_141208400* navQuery = (Struct_141208400*)searchInfo->navQuery;
+    unsigned short triIndex = searchInfo->triIndex;
+    unsigned int edgeIndex = searchInfo->edgeIndex;
 
     V3_1411df7f0 nearPos = (*(V3_1411df7f0*)&NiPoint3_ZERO);  // src: GUESS (low)
     V3_1411df7f0 farPos = nearPos;  // src: GUESS (low)

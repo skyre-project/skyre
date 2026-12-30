@@ -37,7 +37,7 @@ struct Struct_140926c30_menu {
     unsigned char _pad_108[0x8];
     unsigned int unk110;  // 110
     unsigned char _pad_114[0x34];
-    unsigned int unk148;  // 148
+    unsigned int sel;  // 148  src: GUESS (low)
     unsigned char _pad_14C[0x4];
 };
 static_assert(sizeof(Struct_140926c30_menu) == 0x150, "Struct_140926c30_menu layout");
@@ -56,7 +56,7 @@ namespace {
 // Struct_140926c30_params: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140926c30_params {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* menu;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     Struct_140926c30_params_unk28* unk28;  // 28
     unsigned int unk30;                    // 30
@@ -70,8 +70,8 @@ extern "C" void sub_140926c30(Struct_140926c30_params* params /* src: GUESS (med
     // Bail out when the callback carries no arguments.
     if (params->unk30 == 0)
         return;
-    Struct_140926c30_menu* menu = (Struct_140926c30_menu*)params->unk18;  // src: GUESS (medium)
-    unsigned sel = menu->unk148;  // src: GUESS (medium)
+    Struct_140926c30_menu* menu = (Struct_140926c30_menu*)params->menu;  // src: GUESS (medium)
+    unsigned sel = menu->sel;  // src: GUESS (medium)
     // Selection must index inside the item list.
     if (sel >= menu->unk110)
         return;

@@ -33,7 +33,7 @@ namespace {
 // Struct_1409b6e70_homeBucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409b6e70_homeBucket {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b6e70_homeBucket) == 0x18, "Struct_1409b6e70_homeBucket layout");
 }
@@ -48,7 +48,7 @@ struct Struct_1409b6e70_cur {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    Struct_1409b6e70_cur* unk10;        // 10
+    Struct_1409b6e70_cur* next;        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b6e70_cur) == 0x18, "Struct_1409b6e70_cur layout");
 }
@@ -125,15 +125,15 @@ extern "C" char sub_1409b6e70(clib::BSTScatterTableBody* map /* src: GUESS (medi
                 freeSlot->unk00 = *key;
                 *(volatile long**)&freeSlot->unk08 = *value;
                 if (*value) _InterlockedIncrement(*value);
-                *(char**)&freeSlot->unk10 = next;
+                *(char**)&freeSlot->next = next;
                 bucket->unk10 = freeSlot;
             } else {
                 Struct_1409b6e70_cur_2* cur;  // src: GUESS (medium)
-                for (cur = (Struct_1409b6e70_cur_2*)homeBucket->unk10; (char*)cur != (char*)bucket; cur = (Struct_1409b6e70_cur_2*)cur->unk10)
+                for (cur = (Struct_1409b6e70_cur_2*)homeBucket->freeSlot; (char*)cur != (char*)bucket; cur = (Struct_1409b6e70_cur_2*)cur->unk10)
                     homeBucket = (Struct_1409b6e70_homeBucket*)cur;
                 *(__m128i*)freeSlot = *(__m128i*)bucket;
-                *(long long*)&freeSlot->unk10 = (long long)bucket->unk10;
-                homeBucket->unk10 = (char*)freeSlot;
+                *(long long*)&freeSlot->next = (long long)bucket->unk10;
+                homeBucket->freeSlot = (char*)freeSlot;
                 char* next = (char*)map->sentinel;  // src: GUESS (medium)
                 bucket->unk00 = *key;
                 *(volatile long**)&bucket->unk08 = *value;

@@ -21,14 +21,14 @@ static_assert(sizeof(Struct_140cf5500_R) == 0x50, "Struct_140cf5500_R layout");
 namespace {
 // Struct_140cf5500_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cf5500_a3 {
-    double unk00;                       // 00
+    double positionX;                       // 00  src: GUESS (low)
     double unk08;                       // 08
     long long unk10;                    // 10
     unsigned char unk18[0x10];          // 18  src: SHAPE (embedded object: address only)
     double unk28;                       // 28
     char unk30;                         // 30
     unsigned char _pad_31[0x7];
-    long long unk38;                    // 38
+    long long matrixPointer;                    // 38  src: GUESS (low)
     unsigned char unk40[0x10];          // 40  src: SHAPE (embedded object: address only)
     long long unk50;                    // 50
     double unk58;                       // 58
@@ -40,7 +40,7 @@ struct Struct_140cf5500_a3 {
     unsigned char unkB0[0x10];          // B0  src: SHAPE (embedded object: address only)
     unsigned char unkC0[0x10];          // C0  src: SHAPE (embedded object: address only)
     unsigned char unkD0[0x10];          // D0  src: SHAPE (embedded object: address only)
-    unsigned short unkE0;               // E0
+    unsigned short flags;               // E0  src: GUESS (low)
     unsigned char _pad_E2[0x6];
 };
 static_assert(sizeof(Struct_140cf5500_a3) == 0xE8, "Struct_140cf5500_a3 layout");
@@ -91,39 +91,39 @@ extern "C" char sub_140cf5500(unsigned long long* self, void* pdata, Struct_140c
             __m128i rotationValues = scaleValues;
             pinfo->unk30 = unk30;
             long long matrixPointer = unk38;
-            pinfo->unkE0 |= 0x7FF;
+            pinfo->flags |= 0x7FF;
             (*(__m128i*)&pinfo->unk40) = rotationValues;
             pinfo->unk50 = unk40;
-            pinfo->unk00 = positionX;
+            pinfo->positionX = positionX;
             pinfo->unk08 = unk08;
             pinfo->unk10 = unk10;
             pinfo->unk28 = unk28;
-            pinfo->unk38 = matrixPointer;
+            pinfo->matrixPointer = matrixPointer;
             (*(__m128i*)&pinfo->unk18) = scaleCopy;
             float f = GFxCharacter_GetPerspectiveFOV(charBase, 0);
-            pinfo->unkE0 |= 0x800;
+            pinfo->flags |= 0x800;
             pinfo->unk58 = f;
             __m128i* perspective3D = (__m128i*)GFxCharacter_GetPerspective3D((char*)charBase, 0);
-            unsigned short unkE0 = pinfo->unkE0;
+            unsigned short unkE0 = pinfo->flags;
             if (perspective3D) {
-                pinfo->unkE0 = unkE0 | 0x1000;
+                pinfo->flags = unkE0 | 0x1000;
                 (*(__m128i*)&pinfo->unkA0) = perspective3D[0];
                 (*(__m128i*)&pinfo->unkB0) = perspective3D[1];
                 (*(__m128i*)&pinfo->unkC0) = perspective3D[2];
                 (*(__m128i*)&pinfo->unkD0) = perspective3D[3];
             } else {
-                pinfo->unkE0 = unkE0 & 0xEFFF;
+                pinfo->flags = unkE0 & 0xEFFF;
             }
             __m128i* view3D = (__m128i*)GFxCharacter_GetView3D(charBase, 0);
-            unsigned short oldFlags = pinfo->unkE0;
+            unsigned short oldFlags = pinfo->flags;
             if (view3D) {
-                pinfo->unkE0 = oldFlags | 0x2000;
+                pinfo->flags = oldFlags | 0x2000;
                 (*(__m128i*)&pinfo->unk60) = view3D[0];
                 (*(__m128i*)&pinfo->unk70) = view3D[1];
                 (*(__m128i*)&pinfo->unk80) = view3D[2];
                 (*(__m128i*)&pinfo->unk90) = view3D[3];
             } else {
-                pinfo->unkE0 = oldFlags & 0xDFFF;
+                pinfo->flags = oldFlags & 0xDFFF;
             }
         }
         return 1;

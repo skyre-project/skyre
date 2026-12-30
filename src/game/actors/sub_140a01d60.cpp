@@ -19,7 +19,7 @@ namespace {
 // Struct_140a01d60_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140a01d60_record {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_140a01d60_record) == 0x68, "Struct_140a01d60_record layout");
@@ -38,7 +38,7 @@ extern "C" void sub_140a01d60(BSScript__Internal__VirtualMachine* self /* src: G
         msg = str_DoesNotExist;
     } else {
         Struct_140a01d60_record* record = (Struct_140a01d60_record*)*(char**)(g_ActorValueList_ctor_pTable + (long long)avIndex * 8 + 8);  // src: GUESS (medium)
-        unsigned flags = record->unk60;  // src: GUESS (medium)
+        unsigned flags = record->flags;  // src: GUESS (medium)
         // bit 14 set means the entry is not modifiable: report an error
         if (((flags >> 14) & 1) == 0) {
             // |value| via sign-bit mask; bit 9 flips the sign

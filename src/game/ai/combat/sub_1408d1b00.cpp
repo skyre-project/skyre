@@ -35,7 +35,7 @@ namespace {
 // Struct_1408d1b00_ctxB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d1b00_ctxB {
     unsigned char _pad_0[0x158];
-    Struct_1408d1b00_ctxC* unk158;  // 158
+    Struct_1408d1b00_ctxC* ctxC;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d1b00_ctxB) == 0x160, "Struct_1408d1b00_ctxB layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1408d1b00_threadCtx: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408d1b00_threadCtx {
     unsigned char _pad_0[0x6A0];
-    Struct_1408d1b00_ctxB* unk6A0;  // 6A0
+    Struct_1408d1b00_ctxB* ctxB;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d1b00_threadCtx) == 0x6A8, "Struct_1408d1b00_threadCtx layout");
 }
@@ -63,11 +63,11 @@ namespace {
 // Struct_1408d1b00_src: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d1b00_src {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int keyLo;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* keyPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408d1b00_src) == 0xD8, "Struct_1408d1b00_src layout");
 }
@@ -105,7 +105,7 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     ByteBuffer_ReserveAdvance(base, entry, 0x28);  // src: GUESS (low)
     Struct_1408d1b00_target* target = (Struct_1408d1b00_target*)((char*)*base + entry->unk08);  // src: GUESS (medium)
     Struct_1408d1b00_threadCtx* threadCtx = (Struct_1408d1b00_threadCtx*)((char**)__readgsqword(0x58))[g_tls_index];  // src: GUESS (medium)
-    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->unk6A0)->unk128);  // src: GUESS (medium)
+    __m128i loaded = _mm_loadu_si128((__m128i*)((Struct_1408d1b00_unk6A0*)threadCtx->ctxB)->unk128);  // src: GUESS (medium)
     unsigned key[6];  // src: GUESS (low)
     _mm_storeu_si128((__m128i*)key, loaded);
     Struct_1408d1b00_ctxC* heldRef = 0;  // src: GUESS (medium)
@@ -119,16 +119,16 @@ extern "C" Struct_14055f110* sub_1408d1b00(void** base /* src: GUESS (low) */, S
     CombatBehaviorContextMagic_ctor(target, node);
     target->unk20 = node->unk10;
     if (target->unk18) {
-        Struct_1408d1b00_ctxB* ctxB = threadCtx->unk6A0;  // src: GUESS (low)
-        Struct_1408d1b00_ctxC* ctxC = ctxB->unk158;  // src: GUESS (low)
+        Struct_1408d1b00_ctxB* ctxB = threadCtx->ctxB;  // src: GUESS (low)
+        Struct_1408d1b00_ctxC* ctxC = ctxB->ctxC;  // src: GUESS (low)
         Struct_1408d1b00_src* src = (Struct_1408d1b00_src*)ctxC->unk20;  // src: GUESS (low)
         unsigned keyLo;  // src: GUESS (low)
         Actor* keyPtr;  // src: GUESS (low)
         if (src->unkC8) {
-            keyPtr = (Actor*)src->unkD0;
+            keyPtr = (Actor*)src->keyPtr;
             keyLo = 0;
         } else {
-            keyLo = src->unk28;
+            keyLo = src->keyLo;
             keyPtr = 0;
         }
         key[0] = keyLo;

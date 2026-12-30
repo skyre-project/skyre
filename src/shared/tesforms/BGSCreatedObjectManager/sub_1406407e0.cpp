@@ -9,7 +9,7 @@ namespace {
 // Struct_1406407e0_slot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406407e0_slot {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int entryData;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1406407e0_slot) == 0x10, "Struct_1406407e0_slot layout");
@@ -40,7 +40,7 @@ extern "C" unsigned sub_1406407e0(clib::BSTArray<void>* array /* src: GUESS (hig
         // 16-byte element: entry pointer at +0, payload at +8
         Struct_1406407e0_slot* slot = (Struct_1406407e0_slot*)(*(char**)array + ((unsigned long long)index << 4));  // src: GUESS (medium)
         slot->unk00 = entry;
-        slot->unk08 = entryData;
+        slot->entryData = entryData;
     }
     return index;  // src: GUESS (low)
 }

@@ -98,7 +98,7 @@ namespace {
 // Struct_1404115b0_assign_tex_geom: the fields this code uses; src: SHAPE (2 accesses, class not known)
 struct Struct_1404115b0_assign_tex_geom {
     unsigned char _pad_0[0x98];
-    void* unk98;  // 98
+    void* tex;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404115b0_assign_tex_geom) == 0xA0, "Struct_1404115b0_assign_tex_geom layout");
 }
@@ -143,7 +143,7 @@ namespace {
 // Struct_140414fe0_texGeom: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140414fe0_texGeom {
     unsigned char _pad_0[0x128];
-    char* unk128;  // 128
+    char* texTarget;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140414fe0_texGeom) == 0x130, "Struct_140414fe0_texGeom layout");
 }
@@ -411,12 +411,12 @@ inline void release_ref_1404173f0(void* r) {
 // Inline texture-slot-0 assignment (the body of sub_14041a070, with a possibly null new value).
 inline void assign_tex(char* geomArg /* src: GUESS (high) */, void* tex /* src: GUESS (high) */) {
     Struct_1404115b0_assign_tex_geom* geom = (Struct_1404115b0_assign_tex_geom*)geomArg;
-    void* old = geom->unk98;  // src: GUESS (high)
+    void* old = geom->tex;  // src: GUESS (high)
     if (old == tex)
         return;
     if (tex)
         _InterlockedIncrement((volatile long*)&((NiRefObject*)tex)->_refCount);
-    geom->unk98 = tex;
+    geom->tex = tex;
     release_ref_1404173f0(old);
 }
 
@@ -647,7 +647,7 @@ typedef int (*FFn)(Functor_140419150&, void*);
 namespace {
 // Struct_1404199a0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404199a0_slot {
-    void* unk00;  // 00
+    void* tex;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404199a0_slot) == 0x8, "Struct_1404199a0_slot layout");
 }
@@ -658,7 +658,7 @@ namespace {
 struct Struct_1404199a0_rawArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1404199a0_rawArray) == 0x18, "Struct_1404199a0_rawArray layout");
@@ -774,7 +774,7 @@ void Sky::HandleClimateChange() {
         NiSourceTexture* haveTexture = 0;  // src: GUESS (medium)
         {
             Struct_140414fe0_texGeom* texGeom = (Struct_140414fe0_texGeom*)this->sun->sunBase;  // src: GUESS (low)
-            char* texTarget = texGeom->unk128;  // src: GUESS (low)
+            char* texTarget = texGeom->texTarget;  // src: GUESS (low)
             char* entry = (char*)&this->currentClimate->skyObjects[0];  // src: GUESS (medium)
             NiSourceTexture* texture = 0;  // src: GUESS (medium) [retyped texture -> NiSourceTexture: GUESS (confidence: medium), read off the code]
             if (entry && BSFixedString_length((char* const*)(entry + 8))) {
@@ -792,7 +792,7 @@ void Sky::HandleClimateChange() {
         }
         {
             Struct_140414fe0_texGeom* texGeom = (Struct_140414fe0_texGeom*)this->sun->sunGlare;  // src: GUESS (low)
-            char* texTarget = texGeom->unk128;  // src: GUESS (low)
+            char* texTarget = texGeom->texTarget;  // src: GUESS (low)
             char* entry = (char*)&this->currentClimate->skyObjects[1];  // src: GUESS (medium)
             NiSourceTexture* texture = 0;  // src: GUESS (medium)
             if (entry && BSFixedString_length((char* const*)(entry + 8))) {
@@ -2046,9 +2046,9 @@ void Sky::Shutdown() {
     Sky_PerformWeatherStateOp_uibufferSize = 0;
     for (unsigned int i = 0; i < this->storedCloudTextures.size; ++i) {  // src: GUESS (high) loop index
         Struct_1404199a0_slot* slot = (Struct_1404199a0_slot*)((void**)this->storedCloudTextures.data + (size_t)i);  // src: GUESS (high) element slot
-        NiRefObject* tex = (NiRefObject*)slot->unk00;  // src: GUESS (medium) refcounted texture
+        NiRefObject* tex = (NiRefObject*)slot->tex;  // src: GUESS (medium) refcounted texture
         if (tex) {
-            slot->unk00 = 0;
+            slot->tex = 0;
             if (_InterlockedExchangeAdd((volatile long*)&tex->_refCount, -1) == 1)
                 tex->DeleteThis();
         }
@@ -2056,7 +2056,7 @@ void Sky::Shutdown() {
     Struct_1404199a0_rawArray* rawArray = (Struct_1404199a0_rawArray*)&this->storedCloudTextures;  // src: GUESS (low) array header inside Sky
     void** entry = (void**)rawArray->unk00;  // src: GUESS (medium) array data pointer
     if (entry) {
-        unsigned int cnt = rawArray->unk10;  // src: GUESS (medium) element count
+        unsigned int cnt = rawArray->count;  // src: GUESS (medium) element count
         if (cnt) {
             do {
                 NiRefObject* ref = (NiRefObject*)*entry;  // src: GUESS (medium) refcounted entry
@@ -2069,7 +2069,7 @@ void Sky::Shutdown() {
             } while (cnt);
         }
         ((void (*)(void* holder))BSTArrayHeapAllocator_Deallocate)(rawArray);
-        rawArray->unk10 = 0;
+        rawArray->count = 0;
     }
 }
 

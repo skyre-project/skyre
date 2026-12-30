@@ -7,7 +7,7 @@ namespace {
 struct Struct_140d6c840_a1 {
     unsigned char _pad_0[0x70];
     void* unk70;                        // 70
-    int unk78;                          // 78
+    int count;                          // 78  src: GUESS (low)
     unsigned char _pad_7C[0x4];
 };
 static_assert(sizeof(Struct_140d6c840_a1) == 0x80, "Struct_140d6c840_a1 layout");
@@ -16,14 +16,14 @@ extern "C" void GArrayData_Resize_6d620(long long* self, unsigned long long newS
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140d6c840(Struct_140d6c840_a1* self, int start, int count) {
-    int cnt = self->unk78;
+    int cnt = self->count;
     long long savedCount = count;
     long long savedStart = start;
     unsigned long long result = 0;
     GArrayData_Resize_6d620((long long*)&self->unk70, (unsigned long long)(long long)(cnt + count));
     long long remaining = savedCount;
     if (cnt) {
-        long long lastIndex = self->unk78 - 1;
+        long long lastIndex = self->count - 1;
         long long i = (long long)(int)(start + count);
         for (; lastIndex >= i; lastIndex--) {
             char* d = (char*)self->unk70;

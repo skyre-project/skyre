@@ -8,7 +8,7 @@ namespace {
 struct Struct_14056f350_state {
     unsigned char _pad_0[0x8];
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float boundRadius;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     int unk14;                          // 14
     float unk18;                        // 18
@@ -44,7 +44,7 @@ extern "C" unsigned int sub_14056f350(Struct_14056f350_state* state /* src: GUES
     float dx = state->unk18 - target[0xB];  // src: GUESS (medium) (delta of position fields)
     float dy = state->unk1C - target[0xC];  // src: GUESS (medium) (delta of position fields)
     float dz = state->unk20 - target[0xD];  // src: GUESS (medium) (delta of position fields)
-    float boundRadius = state->unk0C;  // src: GUESS (low) (copied field)
+    float boundRadius = state->boundRadius;  // src: GUESS (low) (copied field)
     b.dy = dy;
     b.tag = g_InitCollisionPairDispatchTable_index_2;
     b.f1 = state->unk08;

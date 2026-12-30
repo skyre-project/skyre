@@ -18,7 +18,7 @@ namespace {
 // Struct_14023ce60_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14023ce60_cur {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14023ce60_cur) == 0x10, "Struct_14023ce60_cur layout");
 }
@@ -48,7 +48,7 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
     Struct_14023ce60_cur* prev;  // src: GUESS (low) (node before scan)
     char searching;  // src: GUESS (low) (search-loop flag)
 
-    owner = (TESObjectREFR*)self->unk08;
+    owner = (TESObjectREFR*)self->next;
     if (owner)
         ownerData = owner->GetContainer();
     else
@@ -66,7 +66,7 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
                     if (node && node->unk00 && *(void**)node->unk00 == (void*)key)
                         searching = 0;
                     else
-                        node = (Struct_14023ce60_cur*)node->unk08;
+                        node = (Struct_14023ce60_cur*)node->next;
                     if (!node)
                         goto LABEL_42;
                 }
@@ -97,15 +97,15 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
             if (fabsf((float)(unsigned char)ExtraDataList_IsWorn(item, 1, 0)) > 0.0001f)
                 ExtraDataList_RemoveWorn((BaseExtraList*)item, 0);
             if (item->unk08) {
-                cur = (Struct_14023ce60_cur*)cur->unk08;
+                cur = (Struct_14023ce60_cur*)cur->next;
             } else {
-                key = (Struct_14023ce60_cur*)cur->unk08;
+                key = (Struct_14023ce60_cur*)cur->next;
                 if (key || cur->unk00) {
                     scan = cur;
                     prev = cur;
                     while (scan->unk00 != (void*)item) {
                         prev = scan;
-                        scan = (Struct_14023ce60_cur*)scan->unk08;
+                        scan = (Struct_14023ce60_cur*)scan->next;
                         if (!scan) {
                             cur = (Struct_14023ce60_cur*)head->unk08;
                             goto LABEL_41;
@@ -113,9 +113,9 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
                     }
                     if (scan == cur) {
                         if (key) {
-                            cur->unk08 = key->unk08;
+                            cur->next = key->next;
                             cur->unk00 = key->unk00;
-                            key->unk08 = 0;
+                            key->next = 0;
                             ExtraDataList_dtor_c6f30(key, 1);
                         } else {
                             cur->unk00 = 0;
@@ -123,8 +123,8 @@ extern "C" void sub_14023ce60(Struct_14023ce60_cur* self) {
                         cur = (Struct_14023ce60_cur*)head->unk08;
                         goto LABEL_41;
                     }
-                    prev->unk08 = scan->unk08;
-                    scan->unk08 = 0;
+                    prev->next = scan->next;
+                    scan->next = 0;
                     ExtraDataList_dtor_c6f30(scan, 1);
                 }
                 cur = (Struct_14023ce60_cur*)head->unk08;

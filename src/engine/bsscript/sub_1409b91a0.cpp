@@ -19,7 +19,7 @@ namespace {
 // Struct_1409b91a0_prev: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1409b91a0_prev {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* sentinel;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409b91a0_prev) == 0x28, "Struct_1409b91a0_prev layout");
 }
@@ -68,7 +68,7 @@ extern "C" bool sub_1409b91a0(clib::BSTScatterTable* table /* src: GUESS (medium
             if ((char*)next == sentinel) {
                 // matched node is the last in its chain: just unlink it
                 if (prev)
-                    prev->unk20 = sentinel;
+                    prev->sentinel = sentinel;
                 node->unk20 = 0;
                 BSFixedString_Release(&node->unk18);
                 BSFixedString_Release(&node->unk10);

@@ -21,7 +21,7 @@ namespace {
 // Struct_141157e20_bprev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141157e20_bprev {
     unsigned char _pad_0[0x1010];
-    Struct_141157e20_bnext* unk1010;  // 1010
+    Struct_141157e20_bnext* bnext;  // 1010  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141157e20_bprev) == 0x1018, "Struct_141157e20_bprev layout");
 }
@@ -30,8 +30,8 @@ namespace {
 // Struct_141157e20_block: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141157e20_block {
     unsigned char _pad_0[0x1008];
-    void* unk1008;                      // 1008
-    void* unk1010;                      // 1010
+    void* bprev;                      // 1008  src: GUESS (low)
+    void* bnext;                      // 1010  src: GUESS (low)
     unsigned int unk1018;               // 1018
     unsigned char _pad_101C[0x4];
 };
@@ -70,16 +70,16 @@ extern "C" void sub_141157e20(ListHead* self, Node* node) {
 
     Struct_141157e20_block* block = (Struct_141157e20_block*)node->block;
     if (--block->unk1018 == 0) {
-        Struct_141157e20_bprev* bprev = (Struct_141157e20_bprev*)block->unk1008;
-        char* bnext = (char*)block->unk1010;
+        Struct_141157e20_bprev* bprev = (Struct_141157e20_bprev*)block->bprev;
+        char* bnext = (char*)block->bnext;
         if (bprev) {
-            *(char**)&bprev->unk1010 = bnext;
+            *(char**)&bprev->bnext = bnext;
         } else {
             self->blocks = bnext;
         }
-        Struct_141157e20_bnext* bnext2 = (Struct_141157e20_bnext*)block->unk1010;
+        Struct_141157e20_bnext* bnext2 = (Struct_141157e20_bnext*)block->bnext;
         if (bnext2) {
-            *(char**)&bnext2->unk1008 = (char*)block->unk1008;
+            *(char**)&bnext2->unk1008 = (char*)block->bprev;
         }
         (*(void (**)(void*, void*, size_t))((char*)hkContainerHeapAllocator_s_alloc + 0x10))(&hkContainerHeapAllocator_s_alloc, block, 0x1020);
     }

@@ -32,9 +32,9 @@ static_assert(sizeof(Struct_141160d80_shape) == 0x8, "Struct_141160d80_shape lay
 namespace {
 // Struct_141160d80_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141160d80_a2 {
-    Struct_141160d80_shape* unk00;  // 00
+    Struct_141160d80_shape* shape;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long transform;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0xF];
@@ -67,9 +67,9 @@ void hkpCollidableMediator::projectPrimitive_141160d80(void* a2__p, uint16_t* qu
         q = *(const QuantizedAabb*)((const char*)primitive + 0x30);
     } else {
         __m128 aabb[2];
-        Struct_141160d80_shape* shape = primitive->unk00;
-        const Opaque_141160d80_transform* transform = (Opaque_141160d80_transform*)primitive->unk10;
-        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&primitive->unk10 + (const int8_t)primitive->unk20);
+        Struct_141160d80_shape* shape = primitive->shape;
+        const Opaque_141160d80_transform* transform = (Opaque_141160d80_transform*)primitive->transform;
+        const Struct_141160d80_body* body = (Struct_141160d80_body*)*(const char* const*)((const char*)&primitive->transform + (const int8_t)primitive->unk20);
 
         typedef void (*GetAabbFn)(void*, const void*, float, __m128*);
         (*(GetAabbFn*)(shape->unk00)->unk38)(shape, transform, 0.0f, aabb);

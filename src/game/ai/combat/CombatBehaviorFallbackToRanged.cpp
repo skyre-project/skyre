@@ -106,11 +106,11 @@ namespace {
 // Struct_140884660_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140884660_mgr {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int firstId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* firstActor;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140884660_mgr) == 0xD8, "Struct_140884660_mgr layout");
 }
@@ -315,10 +315,10 @@ void CombatBehaviorFallbackToRanged::Update() {
             char* firstActor;  // src: GUESS (medium)
             unsigned firstId;  // src: GUESS (medium)
             if (mgr->unkC8) {
-                firstActor = (char*)mgr->unkD0;
+                firstActor = (char*)mgr->firstActor;
                 firstId = 0;
             } else {
-                firstId = mgr->unk28;
+                firstId = mgr->firstId;
                 firstActor = nullptr;
             }
             firstPair.h = firstId;

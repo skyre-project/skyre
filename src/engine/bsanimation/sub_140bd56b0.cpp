@@ -14,7 +14,7 @@ struct Struct_140bd56b0_chainOwner {
     unsigned char _pad_80[0x8];
     void* unk88;  // 88
     unsigned char _pad_90[0x8];
-    void* unk98;  // 98
+    void* buckets;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bd56b0_chainOwner) == 0xA0, "Struct_140bd56b0_chainOwner layout");
 }
@@ -34,9 +34,9 @@ namespace {
 // Struct_140bd56b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bd56b0_node {
     unsigned long long unk00;           // 00
-    int unk08;                          // 08
+    int entryIndex;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bd56b0_node) == 0x18, "Struct_140bd56b0_node layout");
 }
@@ -50,20 +50,20 @@ extern "C" char sub_140bd56b0(Struct_140bd56b0_self* self /* src: GUESS (medium)
     Struct_140bd56b0_chainOwner* chainOwner = (Struct_140bd56b0_chainOwner*)self->projectDBData;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, *key);
-    char* buckets = (char*)chainOwner->unk98;  // src: GUESS (medium)
+    char* buckets = (char*)chainOwner->buckets;  // src: GUESS (medium)
     if (!buckets)
         return 0;
     // bucket count is a power of two, so masking the hash selects the bucket
     unsigned long long bucketIdx = hash & (unsigned long long)(chainOwner->unk7C - 1);  // src: GUESS (medium)
     Struct_140bd56b0_node* node = (Struct_140bd56b0_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return 0;
     while (node->unk00 != *key) {
-        node = (Struct_140bd56b0_node*)node->unk10;
+        node = (Struct_140bd56b0_node*)node->next;
         if ((char*)node == (char*)chainOwner->unk88)
             return 0;
     }
-    int entryIndex = node->unk08;  // src: GUESS (medium)
+    int entryIndex = node->entryIndex;  // src: GUESS (medium)
     if (entryIndex < 0 || entryIndex >= mapObj->count)
         return 0;
     *outValue = ((unsigned*)mapObj->data)[(long long)entryIndex];

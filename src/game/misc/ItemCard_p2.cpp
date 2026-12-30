@@ -65,13 +65,13 @@ struct Struct_1409472c0_ingrForm {
     unsigned char _pad_0[0x58];
     void* unk58;  // 58
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int numEffects;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0xA4];
     unsigned char unk110;  // 110
     unsigned char _pad_111[0x7];
     unsigned char unk118;  // 118
     unsigned char _pad_119[0x1F];
-    unsigned short unk138;  // 138
+    unsigned short mask;  // 138  src: GUESS (low)
     unsigned char _pad_13A[0x6];
 };
 }
@@ -471,13 +471,13 @@ void ItemCard::SetItem(void** formAndExtra /* src: GUESS (low) */, bool skipOwne
         memcpy(keyBuf, "itemEffect0", 12);
 
         {
-            GFxVal numVal((double)ingrForm->unk68);
+            GFxVal numVal((double)ingrForm->numEffects);
             SetMember((char*)self, "numItemEffects", numVal);
         }
 
-        uint32_t numEffects = ingrForm->unk68;
+        uint32_t numEffects = ingrForm->numEffects;
         for (uint32_t i = 0; i < numEffects; ++i) {
-            int32_t mask = ingrForm->unk138;
+            int32_t mask = ingrForm->mask;
             if (_bittest((const long*)&mask, i)) {
                 Opaque_1409472c0_effItem* effItem = (Opaque_1409472c0_effItem*)*(char**)((char*)ingrForm->unk58 + i * 8);
                 Struct_14020d100* baseEff = (Struct_14020d100*)EffectItem_GetEffectName((char*)effItem);

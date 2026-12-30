@@ -35,9 +35,9 @@ namespace {
 // Struct_1410d95f0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410d95f0_node {
     unsigned char _pad_0[0xFC];
-    unsigned short unkFC;  // FC
+    unsigned short index;  // FC  src: GUESS (low)
     unsigned char _pad_FE[0x62];
-    unsigned char unk160;  // 160
+    unsigned char type;  // 160  src: GUESS (low)
     unsigned char _pad_161[0xF];
     unsigned char unk170[0x40];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk1B0[0x8];          // 1B0  src: SHAPE (embedded object: address only)
@@ -81,10 +81,10 @@ extern "C" void sub_1410d95f0(hkpRigidBody* body /* src: GUESS (medium) */, int 
             if (minStamp <= (int)item->unk10) {
                 Struct_1410d95f0_ptr2* ptr2 = (Struct_1410d95f0_ptr2*)((Struct_1410d95f0_base*)((char*)base + offset))->unk08;
                 Struct_1410d95f0_node* node = (Struct_1410d95f0_node*)((char*)ptr2 + (int8_t)ptr2->unk20);
-                uint8_t type = node->unk160;
-                if (type == 5 || (uint8_t)(*flagMap)[node->unkFC] < 8u) {
+                uint8_t type = node->type;
+                if (type == 5 || (uint8_t)(*flagMap)[node->index] < 8u) {
                     if (type != 5) {
-                        uint16_t idx = node->unkFC;
+                        uint16_t idx = node->index;
                         char* flags = *flagMap;
                         if (flags[idx] == 0) {
                             flags[idx] = 1;

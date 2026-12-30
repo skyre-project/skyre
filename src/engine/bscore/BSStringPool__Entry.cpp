@@ -45,7 +45,7 @@ static_assert(sizeof(Struct_140eb2570_entry) == 0xC, "Struct_140eb2570_entry lay
 namespace {
 // Struct_140eb2570_bucketLock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140eb2570_bucketLock {
-    int unk00;                          // 00
+    int threadId;                          // 00  src: GUESS (low)
     int unk04;                          // 04
 };
 static_assert(sizeof(Struct_140eb2570_bucketLock) == 0x8, "Struct_140eb2570_bucketLock layout");
@@ -215,7 +215,7 @@ long long BSStringPool__Entry::release16() {
             bucketLock = &((Struct_140eb2570_bucketLock*)table)[((long long)((word >> 16) & 0x1F) + 0x10000)];
             threadId = GetCurrentThreadId();
             _mm_lfence();
-            if (*(volatile long*)&bucketLock->unk00 == (long)threadId) {
+            if (*(volatile long*)&bucketLock->threadId == (long)threadId) {
                 _InterlockedIncrement((volatile long*)&bucketLock->unk04);
             } else {
                 spins = 0;
@@ -234,7 +234,7 @@ long long BSStringPool__Entry::release16() {
                     }
                     _mm_lfence();
                 }
-                bucketLock->unk00 = (long)threadId;
+                bucketLock->threadId = (long)threadId;
                 _mm_sfence();
             }
             word2 = entry->unk08;
@@ -258,9 +258,9 @@ long long BSStringPool__Entry::release16() {
                 done = (word2 == word);
             }
             _mm_lfence();
-            if (*(volatile long*)&bucketLock->unk00 == (long)GetCurrentThreadId()) {
+            if (*(volatile long*)&bucketLock->threadId == (long)GetCurrentThreadId()) {
                 if (*(volatile long*)&bucketLock->unk04 == 1) {
-                    bucketLock->unk00 = 0;
+                    bucketLock->threadId = 0;
                     _mm_mfence();
                     _InterlockedCompareExchange((volatile long*)&bucketLock->unk04, 0, 1);
                 } else {

@@ -18,7 +18,7 @@ namespace {
 struct Struct_140bc87e0_refObj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bc87e0_refObj) == 0x18, "Struct_140bc87e0_refObj layout");
@@ -28,8 +28,8 @@ namespace {
 // Struct_140bc87e0_cache: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc87e0_cache {
     unsigned char _pad_0[0x40];
-    void* unk40;                        // 40
-    int unk48;                          // 48
+    void* slots;                        // 40  src: GUESS (low)
+    int probesLeft;                          // 48  src: GUESS (low)
     int unk4C;                          // 4C
     int unk50;                          // 50
     unsigned char _pad_54[0x8];
@@ -62,9 +62,9 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
 
     int retireState = 2;  // src: GUESS (medium) 2 = slow path, 3 = refcount check, 0 = done
     if (BShkbHkxDB_DBTraits_IsReleasable(entry, entry->havokObject) && _InterlockedCompareExchange((volatile long*)&entry->refCount, 0x70000000, 0x40000000) == 0x40000000) {
-        int probesLeft = cache->unk48;  // src: GUESS (medium) table capacity
+        int probesLeft = cache->probesLeft;  // src: GUESS (medium) table capacity
         retireState = 3;
-        Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->unk40;  // src: GUESS (medium) open-addressed slot array
+        Opaque_140bc87e0_slots* slots = (Opaque_140bc87e0_slots*)cache->slots;  // src: GUESS (medium) open-addressed slot array
         int mask = probesLeft - 1;  // src: GUESS (medium) capacity mask
         unsigned slotIndex = (unsigned)mask & entry->hash;  // src: GUESS (low) hash index
         for (;;) {
@@ -94,12 +94,12 @@ extern "C" long long sub_140bc87e0(Struct_140bc87e0_cache* cache /* src: GUESS (
     }
     Struct_140bc87e0_refObj* refObj = (Struct_140bc87e0_refObj*)entry->stream;  // src: GUESS (medium) refcounted object
     if (refObj) {
-        long refCount = refObj->unk10;  // src: GUESS (medium) current refcount
+        long refCount = refObj->refCount;  // src: GUESS (medium) current refcount
         long oldRef, newRef;  // src: GUESS (medium) CAS loop temporaries
         do {
             oldRef = refCount;
             newRef = refCount - 0x1000;  // drop one reference (count lives in units of 0x1000)
-            refCount = _InterlockedCompareExchange((volatile long*)&refObj->unk10, newRef, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)&refObj->refCount, newRef, refCount);
         } while (refCount != oldRef);
         if ((newRef & 0xfffff000) == 0)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);

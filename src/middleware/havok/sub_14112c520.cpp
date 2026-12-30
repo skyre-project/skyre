@@ -64,10 +64,10 @@ struct Struct_14112c520_assembler {
     Struct_14112c520_code* code;        // 20
     Struct_14112c520_params* params;    // 28
     unsigned char _pad_30[0x20];
-    unsigned char unk50[0x8];  // 50
+    unsigned char context[0x8];  // 50  src: GUESS (low)
 };
 static_assert(offsetof(Struct_14112c520_assembler, code) == 0x20, "code");
-static_assert(offsetof(Struct_14112c520_assembler, unk50) == 0x50, "unk50");
+static_assert(offsetof(Struct_14112c520_assembler, context) == 0x50, "unk50");
 static_assert(sizeof(Struct_14112c520_assembler) == 0x58, "Struct_14112c520_assembler layout");
 
 // MOPP tree node; src: SHAPE
@@ -75,16 +75,16 @@ struct Struct_14112c520_node {
     unsigned char _pad_0[0x8];
     unsigned char isTerminal;  // 08  // src: GUESS (confidence: medium)
     unsigned char _pad_9[0x3B];
-    int unk44;  // 44
+    int chunkIndex;  // 44  src: GUESS (low)
     unsigned char _pad_48[0x18];
     int unk60;  // 60
     unsigned char _pad_64[0x4];
     int* terminalIds;  // 68  // src: GUESS (confidence: medium) (pushed into the terminals array)
     unsigned char _pad_70[0x10];
-    Struct_14112c520_node* unk80;       // 80  child, assembled second
-    Struct_14112c520_node* unk88;       // 88  child, assembled first
+    Struct_14112c520_node* childA;       // 80  child, assembled second  src: GUESS (low)
+    Struct_14112c520_node* childB;       // 88  child, assembled first  src: GUESS (low)
 };
-static_assert(offsetof(Struct_14112c520_node, unk44) == 0x44, "unk44");
+static_assert(offsetof(Struct_14112c520_node, chunkIndex) == 0x44, "unk44");
 static_assert(offsetof(Struct_14112c520_node, unk60) == 0x60, "unk60");
 static_assert(offsetof(Struct_14112c520_node, terminalIds) == 0x68, "terminalIds");
 static_assert(sizeof(Struct_14112c520_node) == 0x90, "Struct_14112c520_node layout");
@@ -167,10 +167,10 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     Struct_14112c520_intArray idsB;
     idsB.capacityAndFlags = (int)0x80000000;
     state->unk34 = parent->unk34;
-    Struct_14112c520_node* childB = node->unk88;
+    Struct_14112c520_node* childB = node->childB;
     idsB.data = nullptr;
     idsB.size = 0;
-    void* context = self->unk50;
+    void* context = self->context;
     Struct_14112c520_nodeInfo info;
     hkpMoppAssemblerNodeInfo_ctor(&info, state, childB, context);
     int before = self->code->size;
@@ -181,7 +181,7 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
     if (callback && idsB.size)
         costB = CallbackCost(callback, idsB.data, idsB.size) + sizeB;
 
-    Struct_14112c520_node* childA = node->unk80;
+    Struct_14112c520_node* childA = node->childA;
     Struct_14112c520_intArray idsA;
     idsA.data = nullptr;
     idsA.size = 0;
@@ -226,14 +226,14 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
         Struct_14112c520_node* child;
         if (costA > costB) {
             cost = costA;
-            child = node->unk80;
+            child = node->childA;
             size = sizeA;
             costA = 5;
             splitA = true;
             total = splitB ? sizeSelf + 10 : costB + 5 + sizeSelf;
         } else {
             cost = costB;
-            child = node->unk88;
+            child = node->childB;
             size = sizeB;
             costB = 5;
             splitB = true;
@@ -241,11 +241,11 @@ extern "C" int sub_14112c520(Struct_14112c520_assembler* self /* src: GUESS (hig
         }
 
         chunk->unk08 = cost + self->params->unk30 + 5;
-        child->unk44 = chunkIndex;
+        child->chunkIndex = chunkIndex;
         self->code->size += 5 - size;
         if (splitB)
-            node->unk88->unk60 += 5 - size;
-        node->unk80->unk60 += 5 - size;
+            node->childB->unk60 += 5 - size;
+        node->childA->unk60 += 5 - size;
         node->unk60 += 5 - size;
     }
 

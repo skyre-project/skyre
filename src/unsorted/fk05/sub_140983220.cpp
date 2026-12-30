@@ -116,7 +116,7 @@ struct Struct_140983220_obj {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0xC];
-    void* unk50;  // 50
+    void* posPtr;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140983220_obj) == 0x58, "Struct_140983220_obj layout");
 }
@@ -230,7 +230,7 @@ extern "C" long long sub_140983220(_A0xd9af04ff__pdateStarText* view /* src: GUE
     } release = {starRef};  // starRef is a by-value smart pointer: the callee releases it (retail +0x3e5)
     Struct_140983220_obj* obj = (Struct_140983220_obj*)starRef->p;
     if (obj->unk40 == 0) {
-        float* posPtr = (float*)obj->unk50;
+        float* posPtr = (float*)obj->posPtr;
         float pos[3];
         pos[0] = posPtr[0x28];
         pos[1] = posPtr[0x29];

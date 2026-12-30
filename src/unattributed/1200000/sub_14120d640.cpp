@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_14120d640_walker) == 0x7, "Struct_14120d640_walker l
 namespace {
 // Struct_14120d640_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14120d640_a1 {
-    void* unk00;  // 00
+    void* walker;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14120d640_a1) == 0x8, "Struct_14120d640_a1 layout");
 }
@@ -139,7 +139,7 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* 
             if (n >= 0x18)
                 goto limit;
             {
-                Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->unk00;
+                Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->walker;
                 W.q = &L;
                 L.d = 0xFFFFFFFFu;
                 W.p = to;
@@ -190,7 +190,7 @@ extern "C" unsigned long long sub_14120d640(Struct_14120d640_a1* walkContext /* 
 exitLoop:
     if (n != 0x18) {
         float finalTarget[3];
-        Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->unk00;
+        Struct_14120d640_walker* walker = (Struct_14120d640_walker*)walkContext->walker;
         W.q = &L;
         finalTarget[2] = curZ;
         finalTarget[0] = t * ((float*)dirVec)[2] + curX;

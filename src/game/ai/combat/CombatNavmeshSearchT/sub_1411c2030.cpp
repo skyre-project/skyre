@@ -55,7 +55,7 @@ struct Struct_1411c2030_arr;
 namespace {
 // Struct_1411c2030_filterRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c2030_filterRef {
-    Struct_1411c2030_arr* unk00;  // 00
+    Struct_1411c2030_arr* filter;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c2030_filterRef) == 0x8, "Struct_1411c2030_filterRef layout");
 }
@@ -64,7 +64,7 @@ namespace {
 // Struct_1411c2030_pathEnds: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411c2030_pathEnds {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* endIn;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411c2030_pathEnds) == 0x10, "Struct_1411c2030_pathEnds layout");
 }
@@ -76,7 +76,7 @@ struct Struct_1411c2030_arr {
     long long unk08;                    // 08
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1411c2030_arr) == 0x20, "Struct_1411c2030_arr layout");
@@ -140,7 +140,7 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
         return res;
 
     V3_1411df7f0 curPt = start->pt;
-    V3_1411df7f0* endIn = (V3_1411df7f0*)pathEnds->unk08;
+    V3_1411df7f0* endIn = (V3_1411df7f0*)pathEnds->endIn;
     V3_1411df7f0 endPt = *endIn;
 
     NavPos curPos;
@@ -208,13 +208,13 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
             stepOk = BSNavmesh_GetMatchingEdge_dfcf0((char*)curPos.mesh, curPos.tri, edge, &nextMesh.p, &nextTri, &nextEdge);
             if (stepOk) {
                 // append next mesh to the path cache unless it is already the last entry
-                Struct_1411c2030_arr* arr = pathCache->unk00;
-                unsigned int sz = arr->unk18;
+                Struct_1411c2030_arr* arr = pathCache->filter;
+                unsigned int sz = arr->size;
                 if (!sz || ((long long*)arr->unk08)[(sz - 1)] != nextMesh.p) {
                     unsigned int idx;
                     {
                         IAllocatorFunctor func(((char*)arr));
-                        idx = BSTArrayBase_AddUninitialized(&arr->unk18, &func, arr->unk10, 8u);
+                        idx = BSTArrayBase_AddUninitialized(&arr->size, &func, arr->unk10, 8u);
                     }
                     if (idx != 0xFFFFFFFF) {
                         ((long long*)arr->unk08)[idx] = nextMesh.p;
@@ -235,8 +235,8 @@ extern "C" bool sub_1411c2030(Struct_1411c2030_pathEnds* pathEnds /* src: GUESS 
             break;
         }
 
-        if (filterRef->unk00) {
-            _A0x279bb6b4__CheckNavmeshPathFilter* filter = (_A0x279bb6b4__CheckNavmeshPathFilter*)filterRef->unk00;  // src: GUESS (confidence: medium) (read off the code: filter -> _A0x279bb6b4__CheckNavmeshPathFilter)
+        if (filterRef->filter) {
+            _A0x279bb6b4__CheckNavmeshPathFilter* filter = (_A0x279bb6b4__CheckNavmeshPathFilter*)filterRef->filter;  // src: GUESS (confidence: medium) (read off the code: filter -> _A0x279bb6b4__CheckNavmeshPathFilter)
             if (!filter->CanCrossEdge(&curPos, &nextPos)) {
                 res = false;
                 edge = curPos.edge;

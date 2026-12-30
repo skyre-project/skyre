@@ -56,8 +56,8 @@ struct Struct_1404f01e0_self {
     float unk174;                       // 174
     float unk178;                       // 178
     unsigned char _pad_17C[0x4];
-    void* unk180;                       // 180
-    unsigned short unk188;              // 188
+    void* navRef;                       // 180  src: GUESS (low)
+    unsigned short triIndex;              // 188  src: GUESS (low)
     unsigned char _pad_18A[0x6];
     float unk190;                       // 190
     float unk194;                       // 194
@@ -166,14 +166,14 @@ struct Struct_1404f0530_self {
     unsigned char unk158;  // 158
     unsigned char _pad_159[0x7];
     void* unk160;                       // 160
-    unsigned short unk168;              // 168
+    unsigned short fromTri;              // 168  src: GUESS (low)
     unsigned char _pad_16A[0x6];
     float unk170;                       // 170
     float unk174;                       // 174
     float unk178;                       // 178
     unsigned char _pad_17C[0x4];
-    void* unk180;                       // 180
-    unsigned short unk188;              // 188
+    void* toMesh;                       // 180  src: GUESS (low)
+    unsigned short toTri;              // 188  src: GUESS (low)
     unsigned char _pad_18A[0x6];
     float unk190;                       // 190
     float unk194;                       // 194
@@ -184,7 +184,7 @@ struct Struct_1404f0530_self {
     void* currentRequest;               // 1B0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rCurrentRequest)
     void* badNodes;                     // 1B8  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rBadNodes)
     void* highLevelSolution;            // 1C0  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::rHighLevelSolution)
-    float unk1C8;                       // 1C8
+    float maxCost;                       // 1C8  src: GUESS (low)
     unsigned char hasGoalNode;          // 1CC  // src: FO4_PDB (confidence: medium) (NavMeshSearchMaxCost::bHasGoalNode)
     unsigned char _pad_1CD[0x3];
 };
@@ -331,9 +331,9 @@ uint8_t NavMeshSearchMaxCost::BuildNodePath_1404f01e0(void* startPoint__p, Struc
         char found = BSPathingLocation_GetNavMeshAndTriangle_b6f20((char*)refr, &sp.p, (unsigned short*)&triOut);  // src: GUESS (medium)
         RefObj* navRef = sp.p;  // src: GUESS (medium)
         if (found) {
-            self->unk180 = navRef;
+            self->navRef = navRef;
             uint16_t triIdx = (uint16_t)(uintptr_t)triOut;
-            self->unk188 = triIdx;
+            self->triIndex = triIdx;
             uint16_t* tri = (uint16_t*)((char*)navRef->triangles + ((size_t)triIdx << 4));
             float* verts = navRef->vertices;
             size_t cornerA = (size_t)tri[0] * 3;
@@ -393,7 +393,7 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
     Struct_1404f0530_fromMesh* fromMesh = (Struct_1404f0530_fromMesh*)fromRef->mesh;  // src: GUESS (medium)
     self->unk160 = fromMesh;
     uint16_t fromTri = fromRef->tri;  // src: GUESS (medium)
-    self->unk168 = fromTri;
+    self->fromTri = fromTri;
 
     uint16_t* fromCornerList = (uint16_t*)((char*)fromMesh->unk28 + ((uint64_t)fromTri << 4));
     float* verts1 = (float*)fromMesh->unk10;
@@ -417,15 +417,15 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
 
     void* fromMeshObject = self->unk160;
     uint32_t vret = (*(uint32_t (**)(void*))(*(char**)fromMeshObject + 8))(fromMeshObject);
-    uint64_t packed = (uint64_t)(vret << 16) | self->unk168;
+    uint64_t packed = (uint64_t)(vret << 16) | self->fromTri;
     AStarSearch_AddNode(self, packed, &self->unk160, dist);
 
     if (toRef->mesh != nullptr || toRef->tri != 0xFFFF) {
         self->hasGoalNode = 1;
         Struct_1404f0530_toMesh* toMesh = (Struct_1404f0530_toMesh*)toRef->mesh;  // src: GUESS (medium)
-        self->unk180 = toMesh;
+        self->toMesh = toMesh;
         uint16_t toTri = toRef->tri;  // src: GUESS (medium)
-        self->unk188 = toTri;
+        self->toTri = toTri;
 
         uint16_t* toCornerList = (uint16_t*)((char*)toMesh->unk28 + ((uint64_t)toTri << 4));
         float* verts2 = (float*)toMesh->unk10;
@@ -446,7 +446,7 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
         self->hasGoalNode = 0;
     }
 
-    self->unk1C8 = maxCost;
+    self->maxCost = maxCost;
 
     ScrapArray arr1;
     ScrapArray arr2;
@@ -459,7 +459,7 @@ uint32_t* NavMeshSearchMaxCost::FindClosestPoint(uint32_t* outVec /* src: GUESS 
         ((char*)self->currentRequest),
         self->highLevelSolution,
         self->badNodes,
-        self->unk1C8);
+        self->maxCost);
     self->unk1A0 = &filters;
 
     BSWin32TaskletManager* mgr = BSTaskletManager_QInstance();  // src: GUESS (low) global manager

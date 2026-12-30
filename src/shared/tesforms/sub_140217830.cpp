@@ -21,7 +21,7 @@ namespace {
 // Struct_140217830_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140217830_self {
     unsigned char _pad_0[0x128];
-    Struct_140217830_handler* unk128;  // 128
+    Struct_140217830_handler* handler;  // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140217830_self) == 0x130, "Struct_140217830_self layout");
 }
@@ -35,7 +35,7 @@ struct Struct_140217830_vtbl {
 static_assert(sizeof(Struct_140217830_vtbl) == 0x1A0, "Struct_140217830_vtbl layout");
 }
 extern "C" int sub_140217830(Opaque_140217830_p1* object /* src: GUESS (low) */, Struct_140217830_self* self /* src: GUESS (medium) */) {
-    Struct_140217830_handler* handler = self->unk128;  // src: GUESS (medium) -- object stored at +0x128
+    Struct_140217830_handler* handler = self->handler;  // src: GUESS (medium) -- object stored at +0x128
     if (handler != nullptr) {
         void** vtbl = *(void***)handler;  // src: GUESS (high) -- vtable pointer of handler
         ((void (*)(void*, void*))vtbl[0x198 / 8])(handler, object);

@@ -19,7 +19,7 @@ static_assert(sizeof(Struct_1401124e0_v13) == 0x28, "Struct_1401124e0_v13 layout
 namespace {
 // Struct_1401124e0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401124e0_a2 {
-    char* unk00;                        // 00
+    char* lowerNode;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -58,12 +58,12 @@ extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_14011
         int order = memcmp(keyChars, unk20, size);
         if (order) {
             if (order >= 0) {
-                out->unk00 = (char*)lowerNode;
+                out->lowerNode = (char*)lowerNode;
                 out->unk08 = 0;
                 return (char*)out;
             }
         } else if (*(size_t*)&key->unk10 >= whereLength) {
-            out->unk00 = (char*)lowerNode;
+            out->lowerNode = (char*)lowerNode;
             out->unk08 = 0;
             return (char*)out;
         }
@@ -71,7 +71,7 @@ extern "C" char* sub_1401124e0(char* object /* src: GUESS (low) */, Struct_14011
     object = (char*)key;
     Struct_1401124e0_v13* entry = (Struct_1401124e0_v13*)std_Tree_Buynode_12970(0, 0, (void**)&object);
     std_Tree_Insert_hint_129d0(0, (void**)&object, lowerNode, (char*)&entry->unk20, entry);
-    out->unk00 = object;
+    out->lowerNode = object;
     out->unk08 = 1;
     return (char*)out;
 }

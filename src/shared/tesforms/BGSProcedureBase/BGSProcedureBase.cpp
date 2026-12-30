@@ -43,7 +43,7 @@ namespace {
 struct Struct_14045bf20_records {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* resolver;                        // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14045bf20_records) == 0x18, "Struct_14045bf20_records layout");
 }
@@ -109,8 +109,8 @@ namespace {
 // Struct_14045c070_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14045c070_bucket {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long handler;           // 08  src: GUESS (low)
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14045c070_bucket) == 0x18, "Struct_14045c070_bucket layout");
 }
@@ -300,7 +300,7 @@ bool BGSProcedureBase::Validate(void** arContext /* name src: FO4_PDB */ /* src:
     Struct_14045bf20_records* records = (Struct_14045bf20_records*)*arContext;  // src: GUESS (low) -- record pointer read from *a2
     const unsigned count = this->parameters.size;  // src: GUESS (medium) -- loop bound from unk18
     bool valid = true;  // src: GUESS (medium) -- final success flag
-    Struct_14044bcd0* resolver = (Struct_14044bcd0*)records->unk10;  // src: GUESS (low) -- passed as the first arg of sub_14044bcd0
+    Struct_14044bcd0* resolver = (Struct_14044bcd0*)records->resolver;  // src: GUESS (low) -- passed as the first arg of sub_14044bcd0
     Validator_14045bf20 local(records);  // src: GUESS (low) -- 0x10-byte validator, built by sub_14044d790
     for (unsigned i = 0; i < count; ++i) {
         if (((bool (*)(void*, unsigned))(*(const BGSProcedureBase_vtbl**)this)->GetParamRequired)(this, i)) {
@@ -419,12 +419,12 @@ long long* BGSProcedureBase::AllocateLocation(Struct_1404696e0* arContext /* nam
         BSCRC32_CRC_8Bytes(&crc, *keyPtr);
         if (AIProcess_ProcessLand_High_static_ptr_2) {
             Struct_14045c070_bucket* bucket = &((Struct_14045c070_bucket*)AIProcess_ProcessLand_High_static_ptr_2)[(crc & (unsigned)(AIProcess_ProcessLand_High_static_qword - 1))];  // src: GUESS (medium)
-            if (bucket->unk10) {
+            if (bucket->next) {
                 while (bucket->unk00 != *keyPtr) {
-                    bucket = (Struct_14045c070_bucket*)bucket->unk10;
+                    bucket = (Struct_14045c070_bucket*)bucket->next;
                     if ((char*)bucket == AIProcess_ProcessLand_High_static_ptr) goto done;
                 }
-                long long* handler = (long long*)bucket->unk08;  // src: GUESS (low)
+                long long* handler = (long long*)bucket->handler;  // src: GUESS (low)
                 if (handler)
                     ((IBSTCreator*)handler)->Destroy((void*)cached);
             }

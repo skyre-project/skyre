@@ -16,7 +16,7 @@ struct Struct_140d6fd00_self {
     unsigned char unk25;                // 25
     unsigned char unk26;                // 26
     unsigned char _pad_27[0x1];
-    void* unk28;                        // 28
+    void* buffer;                        // 28  src: GUESS (low)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
     double unk38;                       // 38
@@ -47,7 +47,7 @@ extern "C" void* sub_140d6fd00(Struct_140d6fd00_self* self, double a2) {
     self->unk18 = vtbl_141a2d1f0;
 
     char* buf = (char*)&self->unk1A3;
-    self->unk28 = buf;
+    self->buffer = buf;
     self->unk30 = 0;
     self->unk38 = a2;
     self->unk40 = 0;

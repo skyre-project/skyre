@@ -27,7 +27,7 @@ namespace {
 // Struct_14086f910_stringTables: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f910_stringTables {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* cacheEntries;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086f910_stringTables) == 0x20, "Struct_14086f910_stringTables layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_14086f910_threadState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086f910_threadState {
     unsigned char _pad_0[0x138];
-    Struct_14086f910_stringTables* unk138;  // 138
+    Struct_14086f910_stringTables* stringTables;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086f910_threadState) == 0x140, "Struct_14086f910_threadState layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_14086f910_threadSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14086f910_threadSlot {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* threadState;  // 6A0  src: GUESS (low)
     unsigned char _pad_6A8[0x2360];
     int unk2A08;  // 2A08
     unsigned char _pad_2A0C[0x4];
@@ -67,9 +67,9 @@ extern "C" char DAT_141b58020[];
 extern "C" void sub_14086f910(unsigned int* index /* src: GUESS (medium) */, BGSSaveGameBuffer* buf /* src: GUESS (medium) */) {
     Opaque_14086f910_tlsBlock* tlsBlock = (Opaque_14086f910_tlsBlock*)__readgsqword(0x58);  // thread-local storage block from gs:[0x58] (src: GUESS (low))
     Struct_14086f910_threadSlot* threadSlot = (Struct_14086f910_threadSlot*)((char**)tlsBlock)[g_tls_index];  // per-thread slot indexed by TLS id (src: GUESS (low))
-    Struct_14086f910_threadState* threadState = (Struct_14086f910_threadState*)threadSlot->unk6A0;  // src: GUESS (low)
-    Struct_14086f910_stringTables* stringTables = threadState->unk138;  // src: GUESS (low)
-    Opaque_14086f910_cacheEntries* cacheEntries = (Opaque_14086f910_cacheEntries*)stringTables->unk18;  // src: GUESS (low)
+    Struct_14086f910_threadState* threadState = (Struct_14086f910_threadState*)threadSlot->threadState;  // src: GUESS (low)
+    Struct_14086f910_stringTables* stringTables = threadState->stringTables;  // src: GUESS (low)
+    Opaque_14086f910_cacheEntries* cacheEntries = (Opaque_14086f910_cacheEntries*)stringTables->cacheEntries;  // src: GUESS (low)
     Struct_14086f910_cachedEntry* cachedEntry = (Struct_14086f910_cachedEntry*)((char**)cacheEntries)[*index];  // cached string entry for this index (src: GUESS (low))
     char** strRef;  // src: GUESS (low)
     if (cachedEntry) {

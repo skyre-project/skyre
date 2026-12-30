@@ -7,7 +7,7 @@ namespace {
 struct Struct_140494790_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140494790_node) == 0x18, "Struct_140494790_node layout");
 }
@@ -26,10 +26,10 @@ extern "C" long long sub_140494790(void) {
         unsigned long long bucketIndex = keyHash & (unsigned int)(self->unk0C - 1);  // src: GUESS (medium) mask by bucket count
         result = 3 * bucketIndex;
         Struct_140494790_node* node = (Struct_140494790_node*)(bucketArray + 0x18 * bucketIndex);  // src: GUESS (medium) 0x18-byte bucket entry
-        if (node->unk10) {
+        if (node->next) {
             result = BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName;
             while (node->unk00 != BGSProcedureTyped_BGSProcedureBase_kProcedureWaitParamTypes_ProcedureTypeName) {
-                node = (Struct_140494790_node*)node->unk10;
+                node = (Struct_140494790_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)self->unk18)
                     return result;
             }

@@ -158,7 +158,7 @@ namespace {
 // Struct_1411c9c90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411c9c90_node {
     float unk00;                        // 00
-    float unk04;                        // 04
+    float dur;                        // 04  src: GUESS (low)
     unsigned char _pad_8[0x18];
     void* unk20;                        // 20
     void* unk28;                        // 28
@@ -542,7 +542,7 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
             if (*(int*)&((Struct_1411c9c90_cand_arr*)cand_arr)->unk00 >= 0) cand_base = *(char***)cand_inline;
             Struct_1411c9c90_node* node = (Struct_1411c9c90_node*)cand_base[cand_i];  // src: GUESS (medium) candidate node being relinked
             float start = node->unk00;  // src: GUESS (medium) start time
-            float dur = node->unk04;  // src: GUESS (medium) duration
+            float dur = node->dur;  // src: GUESS (medium) duration
             if (node->unk28) *(void**)node->unk28 = node->unk30;
             char** next_link = (char**)&node->unk30;  // src: GUESS (medium) next pointer slot
             if (*next_link) *(void**)((char*)(*next_link) + 0x28) = node->unk28;
@@ -557,7 +557,7 @@ bool BSNavmeshInfoSearch::BuildPathStep() {
                 *(void**)&this->lastSearchedNode = 0;
                 break;
             }
-            float end_time = node->unk04 + node->unk00;  // src: GUESS (medium) end of candidate
+            float end_time = node->dur + node->unk00;  // src: GUESS (medium) end of candidate
             node->unk20 = cur_node;
             float period = *(float*)&this->searchQueueMaxFitness;  // src: GUESS (medium) bucket period
             unsigned idx;  // src: GUESS (medium) bucket index

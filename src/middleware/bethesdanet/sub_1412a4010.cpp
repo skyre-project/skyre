@@ -19,7 +19,7 @@ namespace {
 // Struct_1412a4010_v4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412a4010_v4 {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412a4010_v4) == 0x40, "Struct_1412a4010_v4 layout");
 }
@@ -120,11 +120,11 @@ extern "C" uint64_t sub_1412a4010(uint64_t* request /* src: GUESS (medium) */, S
             }
         }
     }
-    void* function = object->unk38;
+    void* function = object->function;
     if (function) {
         bool not_self = (function != (void*)object);
         (*(void (**)(void*, bool))(*(uint64_t*)function + 0x20))(function, not_self);
-        object->unk38 = 0;
+        object->function = 0;
     }
     return id;
 }

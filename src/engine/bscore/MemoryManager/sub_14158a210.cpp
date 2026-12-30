@@ -73,7 +73,7 @@ namespace {
 struct Struct_14158a210_freeEntry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14158a210_freeEntry) == 0x18, "Struct_14158a210_freeEntry layout");
 }
@@ -139,7 +139,7 @@ extern "C" void sub_14158a210(clib::BSTScatterTableBody* table /* src: GUESS (me
                     Struct_14158a210_freeEntry* next = (Struct_14158a210_freeEntry*)home->unk10;  // src: GUESS (medium) chain walk
                     while ((char*)next != (char*)bucket) {
                         home = (Struct_14158a210_home*)next;
-                        next = (Struct_14158a210_freeEntry*)next->unk10;
+                        next = (Struct_14158a210_freeEntry*)next->next;
                     }
                     if (freeEntry) {
                         ((unsigned long long*)freeEntry)[0] = ((unsigned long long*)bucket)[0];

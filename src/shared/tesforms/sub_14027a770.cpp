@@ -26,7 +26,7 @@ struct Struct_14027a770_list {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* elems;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14027a770_list) == 0x28, "Struct_14027a770_list layout");
 }
@@ -36,7 +36,7 @@ extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (low) */, void (*releaseElem)(char*, char*) /* src: GUESS (medium) */, bool flushPool /* src: GUESS (medium) */) {
     s64 retVal;  // src: GUESS (low)
-    char* elems = (char*)list->unk20;  // src: GUESS (medium)
+    char* elems = (char*)list->elems;  // src: GUESS (medium)
     if (elems) {
         int count = list->unk04;  // src: GUESS (medium)
         if (count) {
@@ -56,13 +56,13 @@ extern "C" long long sub_14027a770(Struct_14027a770_list* list /* src: GUESS (lo
         }
         if (flushPool) {
             // return the array memory to the global pool and reset the list
-            Opaque_14027a770_arr* arr = (Opaque_14027a770_arr*)list->unk20;  // src: GUESS (medium)
+            Opaque_14027a770_arr* arr = (Opaque_14027a770_arr*)list->elems;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(arr, false);
             list->unk04 = 0;
             count = 0;
-            list->unk20 = 0;
+            list->elems = 0;
         }
         list->unk08 = count;
         list->unk0C = count;

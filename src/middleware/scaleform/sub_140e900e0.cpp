@@ -112,7 +112,7 @@ namespace {
 // Struct_140e900e0_v42: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e900e0_v42 {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int currentStyle;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e900e0_v42) == 0x18, "Struct_140e900e0_v42 layout");
 }
@@ -130,11 +130,11 @@ namespace {
 // Struct_140e900e0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e900e0_a3 {
     unsigned char _pad_0[0x4];
-    unsigned int unk04;                 // 04
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
-    unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int leftStyle;                 // 04  src: GUESS (low)
+    unsigned int lowerStart;                 // 08  src: GUESS (low)
+    unsigned int lastUpper;                 // 0C  src: GUESS (low)
+    unsigned int position;                 // 10  src: GUESS (low)
+    unsigned int chainCount;                 // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e900e0_a3) == 0x18, "Struct_140e900e0_a3 layout");
 }
@@ -152,7 +152,7 @@ namespace {
 // Struct_140e900e0_v53: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e900e0_v53 {
     Struct_140e900e0_v53_unk00* unk00;  // 00
-    void* unk08;                        // 08
+    void* upperMonotone;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e900e0_v53) == 0x10, "Struct_140e900e0_v53 layout");
 }
@@ -163,7 +163,7 @@ struct Struct_140e900e0_v59 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
     unsigned int unk10;                 // 10
-    unsigned int unk14;                 // 14
+    unsigned int style;                 // 14  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140e900e0_v59) == 0x20, "Struct_140e900e0_v59 layout");
@@ -230,20 +230,20 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
     unsigned unk14 = pendingMonotone->unk14;
     const unsigned style = unk14;
     pendingMonotone->unk18 = 0;
-    unsigned unk10 = unk18->unk10;
-    unsigned position = upperBase->unk10;
-    unsigned remaining = unk18->unk14;
-    unsigned unk08 = unk18->unk08;
-    unsigned lowerStart = upperBase->unk08;
-    unsigned unk0C = unk18->unk0C;
-    unsigned leftStyle = unk18->unk04;
+    unsigned unk10 = unk18->position;
+    unsigned position = upperBase->position;
+    unsigned remaining = unk18->chainCount;
+    unsigned unk08 = unk18->lowerStart;
+    unsigned lowerStart = upperBase->lowerStart;
+    unsigned unk0C = unk18->lastUpper;
+    unsigned leftStyle = unk18->leftStyle;
     unsigned currentStyle = leftStyle;
-    unsigned chainCount = upperBase->unk14;
+    unsigned chainCount = upperBase->chainCount;
     char* const pendingStart = (char*)unk18;
     unsigned prevVertex = unk08;
     unsigned lowerEnd = recFirst((char*)self, unk10);
-    unsigned lastUpper = upperBase->unk0C;
-    unsigned unk04 = upperBase->unk04;
+    unsigned lastUpper = upperBase->lastUpper;
+    unsigned unk04 = upperBase->leftStyle;
     unsigned upperNext = *(unsigned*)&((Struct_140e900e0_ret*)(entryAt((char*)self, position)))->unk10;
     Rec16 loc;
     loc.first = prevVertex;
@@ -272,13 +272,13 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
                 link((char*)self, secondMonotone, upperNext, false);
             unk14 = style;
             remaining = curRemaining;
-            curChain->unk08 = chainEntry->p;
+            curChain->upperMonotone = chainEntry->p;
             isBefore = isBeforeEnd;
         }
-        if (unk04 != unk14 || !curChain->unk08) {
+        if (unk04 != unk14 || !curChain->upperMonotone) {
             if (*(unsigned char*)(self->VisibleStyles + unk04)) {
-                ensureNode((char*)self, (char**)&curChain->unk08, unk04);
-                char* upperMonotone = (char*)curChain->unk08;
+                ensureNode((char*)self, (char**)&curChain->upperMonotone, unk04);
+                char* upperMonotone = (char*)curChain->upperMonotone;
                 if (lowerStart != 0xffffffffu)
                     link((char*)self, upperMonotone, lowerStart, true);
                 if (upperNext != 0xffffffffu)
@@ -286,7 +286,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
                 remaining = curRemaining;
                 unk14 = style;
             } else {
-                curChain->unk08 = 0;
+                curChain->upperMonotone = 0;
             }
             isBefore = isBeforeEnd;
         }
@@ -305,7 +305,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
                 lowerEnd = unk0C;
             Struct_140e900e0_v42* chainMonotone = (Struct_140e900e0_v42*)chainEntry->p;
             if (chainMonotone) {
-                currentStyle = chainMonotone->unk14;
+                currentStyle = chainMonotone->currentStyle;
                 isBefore = isBeforeEnd;
                 leftStyle = currentStyle;
             } else {
@@ -371,7 +371,7 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
             clearedMonotone->unk00 = 0;
             clearedMonotone->unk08 = 0xffffffffffffffffULL;
             clearedMonotone->unk10 = 0xffffffffu;
-            clearedMonotone->unk14 = style;
+            clearedMonotone->style = style;
             clearedMonotone->unk18 = 0;
         }
         while (true) {
@@ -446,6 +446,6 @@ extern "C" char* sub_140e900e0(Struct_140e900e0_a1* self, GTessellator__ScanChai
         if (unk238)
             self->BaseLines = unk238 - 1;
     }
-    upperBase->unk14 = 0;
+    upperBase->chainCount = 0;
     return (char*)upperBase;
 }

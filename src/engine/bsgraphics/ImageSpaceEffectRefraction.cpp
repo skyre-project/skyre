@@ -51,7 +51,7 @@ struct Struct_1415655b0_ownerBase {
     unsigned char _pad_99[0xAF];
     int unk148;  // 148
     unsigned char _pad_14C[0x14];
-    int unk160;  // 160
+    int altCount;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415655b0_ownerBase) == 0x164, "Struct_1415655b0_ownerBase layout");
 }
@@ -181,7 +181,7 @@ long long ImageSpaceEffectRefraction::Setup(char* a2__p /* src: GUESS (medium) *
         if (!owner)
             ownerBase = 0;
         ownerBase->unk98 = 1;
-        int altCount = ownerBase->unk160;  // src: GUESS (low)
+        int altCount = ownerBase->altCount;  // src: GUESS (low)
         int bufCount = ownerBase->unk148 - 1;  // src: GUESS (low)
         unsigned* tlsTag = &core1_tlsAllocTag;  // src: GUESS (medium)
         unsigned savedTag = *tlsTag;  // src: GUESS (medium)

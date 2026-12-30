@@ -18,7 +18,7 @@ namespace {
 // Struct_1410dfdf0_v5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dfdf0_v5 {
     unsigned char _pad_0[0x20];
-    char* unk20;  // 20
+    char* bodyRec;  // 20  src: GUESS (low)
     unsigned char _pad_28[0x148];
     unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk180[0x10];         // 180  src: SHAPE (embedded object: address only)
@@ -46,7 +46,7 @@ namespace {
 // Struct_1410dfdf0_a5: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1410dfdf0_a5 {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int count;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410dfdf0_a5) == 0xC, "Struct_1410dfdf0_a5 layout");
 }
@@ -86,14 +86,14 @@ extern "C" void sub_1410dfdf0(void* a1, hkpCharacterRigidBody* charBody /* src: 
     Struct_1410dfdf0_v5* charRec = (Struct_1410dfdf0_v5*)*(char**)&charBody->character;
     float one = *(float*)kFloat_1_copy10;
     // [*entryRef + 0x18] == charRec + 0x20
-    float sgnOne = (((Struct_1410dfdf0_a3*)(*entryRef))->unk18 == (char*)&charRec->unk20) ? one : *(float*)kFloat_Neg1;
+    float sgnOne = (((Struct_1410dfdf0_a3*)(*entryRef))->unk18 == (char*)&charRec->bodyRec) ? one : *(float*)kFloat_Neg1;
     __m128 signFactor = _mm_set_ss(sgnOne);
-    Struct_1410dfdf0_v11* bodyRec = (Struct_1410dfdf0_v11*)charRec->unk20;
+    Struct_1410dfdf0_v11* bodyRec = (Struct_1410dfdf0_v11*)charRec->bodyRec;
     if (bodyRec->unk18 != 5) return;
 
     __m128 A = *(__m128*)bodyRec->unk30;
     __m128 B = *(__m128*)bodyRec->unk40;
-    long long count = pointIds->unk08;
+    long long count = pointIds->count;
     __m128 midPoint = _mm_mul_ps(splat0(_mm_load_ps((float*)hkQuadRealHalf)), _mm_add_ps(A, B));
     __m128 d = _mm_sub_ps(midPoint, A);
     __m128 axisVec = _mm_sub_ps(A, midPoint);

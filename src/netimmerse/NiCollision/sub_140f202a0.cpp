@@ -19,9 +19,9 @@ struct Struct_140f202a0_self {
     unsigned char _pad_8[0x38];
     void* unk40;  // 40
     unsigned char _pad_48[0xD0];
-    void* unk118;  // 118
+    void* childArray;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140f202a0_self) == 0x128, "Struct_140f202a0_self layout");
@@ -42,12 +42,12 @@ extern "C" long long sub_140f202a0(Struct_140f202a0_self* self /* src: GUESS (me
     }
     long long visitResult = (*(long long (**)(void*))(self->unk00)->unk18)(self);
     if (visitResult) {
-        unsigned short childCount = self->unk122;  // src: GUESS (medium)
+        unsigned short childCount = self->childCount;  // src: GUESS (medium)
         unsigned long long offset = 0;  // src: GUESS (medium)
         if (childCount) {
             u64 remaining = childCount;  // src: GUESS (medium)
             do {
-                char* childArray = (char*)self->unk118;  // src: GUESS (medium)
+                char* childArray = (char*)self->childArray;  // src: GUESS (medium)
                 Struct_140f202a0_self* child = *(Struct_140f202a0_self**)(childArray + offset);  // src: GUESS (medium) [retyped child -> Struct_140f202a0_self: GUESS (confidence: low), read off the code]
                 if (child)
                     visitResult = sub_140f202a0(child, transform);  // src: GUESS (low)

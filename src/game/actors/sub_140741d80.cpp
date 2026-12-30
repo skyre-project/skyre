@@ -8,7 +8,7 @@ namespace {
 // Struct_140741d80_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140741d80_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140741d80_node) == 0x10, "Struct_140741d80_node layout");
 }
@@ -25,7 +25,7 @@ extern "C" void sub_140741d80() {
                 object->flags |= 1u;  // src: GUESS (low) flag word at +0xf4
                 bhkWorld_EnableCollision((BSFadeNode*)object, 0, 1, 0);
             }
-            node = (Struct_140741d80_node*)node->unk08;
+            node = (Struct_140741d80_node*)node->next;
         } while (node);
     }
 }

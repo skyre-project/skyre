@@ -77,8 +77,8 @@ namespace {
 // Struct_140b2b9f0_result: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b2b9f0_result {
     unsigned char _pad_0[0x28];
-    void* unk28;                        // 28
-    int unk30;                          // 30
+    void* groupBase;                        // 28  src: GUESS (low)
+    int outerCount;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140b2b9f0_result) == 0x38, "Struct_140b2b9f0_result layout");
@@ -150,11 +150,11 @@ struct Opaque_140b2b9f0_a2;  // src: SHAPE (opaque placeholder: the pointer is o
 extern "C" void* sub_140b2b9f0(Struct_140b2b9f0_bindingWithTriggers* bindingWithTriggers /* name src: FO4_PDB */, Opaque_140b2b9f0_a2* annotationToEventIdMap /* name src: FO4_PDB */) {
     Struct_140b2b9f0_v2* trigBinding = (Struct_140b2b9f0_v2*)bindingWithTriggers;
     Struct_140b2b9f0_result* result = (bindingWithTriggers->unk10)->unk18;
-    int64_t outerCount = result->unk30;
+    int64_t outerCount = result->outerCount;
     if (outerCount > 0) {
         int64_t outerOff = 0;
         do {
-            char* groupBase = (char*)result->unk28;
+            char* groupBase = (char*)result->groupBase;
             int64_t innerCount = ((Struct_140b2b9f0_v7*)((char*)groupBase + outerOff))->unk10;
             if (innerCount > 0) {
                 int64_t innerOff = 0;

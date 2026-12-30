@@ -14,7 +14,7 @@ namespace {
 // Struct_1414616a0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414616a0_a1 {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* lockObj;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414616a0_a1) == 0x10, "Struct_1414616a0_a1 layout");
 }
@@ -23,7 +23,7 @@ extern "C" void bnet_CriticalSection_Unlock();  // 1412ed4a0
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1414616a0(Struct_1414616a0_a1* guard /* src: GUESS (medium) */) {
     try {
-        Struct_1414616a0_v1* lockObj = (Struct_1414616a0_v1*)guard->unk08;
+        Struct_1414616a0_v1* lockObj = (Struct_1414616a0_v1*)guard->lockObj;
         if (lockObj)
             ((void (*)(void*))bnet_CriticalSection_Unlock)(&lockObj->unk10);
     } catch (...) {

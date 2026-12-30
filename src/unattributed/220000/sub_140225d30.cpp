@@ -15,7 +15,7 @@ namespace {
 // Struct_140225d30_parent: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140225d30_parent {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* tagPtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140225d30_parent) == 0x18, "Struct_140225d30_parent layout");
 }
@@ -30,7 +30,7 @@ struct Struct_140225d30_state {
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
     unsigned char _pad_24[0x4];
-    unsigned int unk28;  // 28
+    unsigned int flags;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140225d30_state) == 0x30, "Struct_140225d30_state layout");
@@ -50,7 +50,7 @@ extern "C" char DAT_1433d3c88[];
 extern "C" char DAT_141803848[];
 
 extern "C" long long sub_140225d30(Struct_140225d30_self* self /* src: GUESS (medium) */, Struct_140225d30_state* state /* src: GUESS (medium) */) {
-    unsigned flags = state->unk28;  // src: GUESS (medium)
+    unsigned flags = state->flags;  // src: GUESS (medium)
     long long result;
     char* child;  // src: GUESS (medium)
     Struct_140225d30_parent* parent;  // src: GUESS (medium)
@@ -72,7 +72,7 @@ extern "C" long long sub_140225d30(Struct_140225d30_self* self /* src: GUESS (me
     return result;
 
 LABEL_6:
-    flags = state->unk28;
+    flags = state->flags;
 LABEL_7:
     if ((flags & 2) != 0) {
         child = (char*)self->unk10;
@@ -87,12 +87,12 @@ LABEL_7:
                 return result;
             }
         LABEL_12:
-            flags = state->unk28;
+            flags = state->flags;
         }
         if ((flags & 2) != 0) {
             parent = (Struct_140225d30_parent*)self->unk10;
             if (parent) {
-                tagPtr = parent->unk10;
+                tagPtr = parent->tagPtr;
                 if (tagPtr) {
                     i = 0;
                     while (1) {

@@ -26,7 +26,7 @@ struct Struct_1405eac00_self {
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    long long unk20;  // 20
+    long long storage;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405eac00_self) == 0x28, "Struct_1405eac00_self layout");
 }
@@ -34,7 +34,7 @@ extern "C" int DAT_14369ac98;
 extern "C" MemoryManager DAT_14369a810;
 extern "C" void EmptyFunction_eb1d0(void*, void*);  // 1405eb1d0
 extern "C" void sub_1405eac00(Struct_1405eac00_self* self /* src: GUESS (high) */) noexcept {
-    Struct_1405eac00_storage* storage = (Struct_1405eac00_storage*)self->unk20;  // src: GUESS (medium) element array base, also reused as cursor
+    Struct_1405eac00_storage* storage = (Struct_1405eac00_storage*)self->storage;  // src: GUESS (medium) element array base, also reused as cursor
     s64 zero = 0;  // src: GUESS (high) constant zero stored into cleared fields
     if (storage != 0) {
         int remaining = self->unk04;  // src: GUESS (medium) element count
@@ -48,13 +48,13 @@ extern "C" void sub_1405eac00(Struct_1405eac00_self* self /* src: GUESS (high) *
                 }
                 storage = (Struct_1405eac00_storage*)(&storage->unk18);
             } while (remaining != 0);
-            storage = (Struct_1405eac00_storage*)self->unk20;
+            storage = (Struct_1405eac00_storage*)self->storage;
         }
         if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // free the element storage through the memory manager
         MemoryManager_Instance_cbuffer.Deallocate(storage, 0);
         *(long long*)&self->unk04 = zero;
-        self->unk20 = zero;
+        self->storage = zero;
         self->unk0C = zero;
         return;
     }

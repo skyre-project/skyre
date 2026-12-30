@@ -149,7 +149,7 @@ struct Struct_140ff3d10_found {
     int unk28;                          // 28
     int unk2C;                          // 2C
     unsigned char _pad_30[0x10];
-    void* unk40;  // 40
+    void* slots;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ff3d10_found) == 0x48, "Struct_140ff3d10_found layout");
 }
@@ -391,7 +391,7 @@ void BSBoneMap::Create_140ff3d10(BSFadeNode* self /* src: GUESS (medium) */) {
     // Existing entry for this key: release its slots, then re-register it.
     Struct_140ff3d10_found* found = (Struct_140ff3d10_found*)self->GetExtraData((long long*)BSBoneMap_TagS);  // src: GUESS (medium)
     if (found) {
-        Struct_140ff3d10_slots* slots = (Struct_140ff3d10_slots*)found->unk40;  // src: GUESS (low)
+        Struct_140ff3d10_slots* slots = (Struct_140ff3d10_slots*)found->slots;  // src: GUESS (low)
         int remaining;  // src: GUESS (low)
         if (slots) {
             remaining = found->unk24;

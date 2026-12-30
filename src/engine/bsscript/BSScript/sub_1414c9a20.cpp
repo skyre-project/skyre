@@ -20,7 +20,7 @@ struct Struct_1414c9a20_dst {
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long aux;                    // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c9a20_dst) == 0x20, "Struct_1414c9a20_dst layout");
 }
@@ -37,12 +37,12 @@ extern "C" long long sub_1414c9a20(Struct_1414c9a20_dst* dst /* src: GUESS (medi
             BSScript_Object_IncRef((BSScript__Object*)payload);  // BSScript::Object::IncRef on refcounted payload
         long long value = srcTag->unk08;  // src: GUESS (medium)
         dst->unk10 = value;
-        dst->unk18 = aux;
+        dst->aux = aux;
         return value;  // src: GUESS (low)
     } else {
         long long value = srcTag->unk08;  // src: GUESS (medium)
         dst->unk10 = value;
-        dst->unk18 = aux;
+        dst->aux = aux;
         return value;  // src: GUESS (low)
     }
 }

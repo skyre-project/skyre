@@ -82,7 +82,7 @@ struct Struct_14150c810_mods {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14150c810_mods) == 0x20, "Struct_14150c810_mods layout");
@@ -94,7 +94,7 @@ struct Struct_141511980_sub {
     unsigned char _pad_0[0x128];
     void* unk128;  // 128
     unsigned char _pad_130[0x8];
-    int unk138;  // 138
+    int count;  // 138  src: GUESS (low)
     unsigned char _pad_13C[0x4];
 };
 static_assert(sizeof(Struct_141511980_sub) == 0x140, "Struct_141511980_sub layout");
@@ -112,10 +112,10 @@ struct Struct_14150c810_emitter {
     char unk62;                         // 62
     char unk63;                         // 63
     unsigned char _pad_64[0xBC];
-    void* unk120;  // 120
+    void* portalGraph;  // 120  src: GUESS (medium)
     unsigned char _pad_128[0x8];
-    void* unk130;                       // 130
-    void* unk138;                       // 138
+    void* curve;                       // 130  src: GUESS (medium)
+    void* mods;                       // 138  src: GUESS (medium)
     unsigned char _pad_140[0x400];
     float unk540;  // 540
     unsigned char _pad_544[0x10];
@@ -536,19 +536,19 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
         emitter->unk61 = params->b3;
         emitter->unk62 = params->b4;
         RC* newCurve = params->curve;  // src: GUESS (medium)
-        RC* oldCurve = (RC*)emitter->unk130;  // src: GUESS (medium)
+        RC* oldCurve = (RC*)emitter->curve;  // src: GUESS (medium)
         if (oldCurve != newCurve) {
             if (newCurve) _InterlockedIncrement(&newCurve->rc);
-            emitter->unk130 = newCurve;
+            emitter->curve = newCurve;
             if (oldCurve && _InterlockedExchangeAdd(&oldCurve->rc, -1) == 1) ((NiRefObject*)oldCurve)->DeleteThis();
         }
         emitter->unk63 = params->b5;
-        emitter->unk138 = params->mods;
+        emitter->mods = params->mods;
         Struct_14150c810_mods* mods = params->mods;
         if (mods) {
-            void** it = mods->unk18 == 0 ? 0 : (void**)mods->unk08;
+            void** it = mods->size == 0 ? 0 : (void**)mods->unk08;
             for (;;) {
-                unsigned sz = mods->unk18;
+                unsigned sz = mods->size;
                 void** end = sz == 0 ? 0 : (void**)mods->unk08 + sz;
                 if (it == end) break;
                 CallSlot<void>(&NiObject_vtbl::GetRTTI, *it);  // class: GUESS (confidence: medium) (the result is dropped: what is left of a checked cast; no runner-up)
@@ -556,7 +556,7 @@ char* ShadowSceneNode::AddLight(NiAVObject* src, Opaque_14150c810_params__p* par
             }
         }
         BSTArray_PushRefPtr(&this->lightQueueAdd, emitter);  // src: GUESS (low)
-        emitter->unk120 = this->portalGraph;
+        emitter->portalGraph = this->portalGraph;
     } else {
         emitter = 0;
     }
@@ -1048,14 +1048,14 @@ void ShadowSceneNode::SetPortalGraph(BSPortalGraph* ctx) {
                         n = n->next;
                         if (!v) continue;
                         Struct_141511980_sub* sub = v->unk128;
-                        int cnt = sub->unk138;
+                        int cnt = sub->count;
                         if (cnt > 0) {
                             for (int k = 0; k < cnt; ++k) RemoveValue((*(char***)&v->unk128->unk128)[k] + 0xf0, (char*)v);
                             sub = v->unk128;
                         }
                         if (sub->unk128) {
                             BSTArrayHeapAllocator_Deallocate((clib::BSTArray<void>*)&sub->unk128);
-                            sub->unk138 = 0;
+                            sub->count = 0;
                         }
                     }
                 }

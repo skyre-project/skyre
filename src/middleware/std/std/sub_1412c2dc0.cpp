@@ -5,7 +5,7 @@ namespace {
 // Struct_1412c2dc0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412c2dc0_a1 {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* blk;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412c2dc0_a1) == 0x18, "Struct_1412c2dc0_a1 layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1412c2dc0_blk) == 0x10, "Struct_1412c2dc0_blk layout
 extern "C" void operator_delete_sized();  // 1415a743c
 
 extern "C" __int64 sub_1412c2dc0(Struct_1412c2dc0_a1* self /* src: GUESS (medium) */, char freeSelf /* src: GUESS (medium) */) {
-    Struct_1412c2dc0_blk* blk = (Struct_1412c2dc0_blk*)self->unk10;
+    Struct_1412c2dc0_blk* blk = (Struct_1412c2dc0_blk*)self->blk;
     __int64 result = 0;
     if (blk) {
         result = (unsigned int)_InterlockedExchangeAdd((volatile long*)&blk->unk08, -1);

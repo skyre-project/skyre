@@ -22,7 +22,7 @@ struct Struct_1413de1f0_it {
     char* unk10;                        // 10
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x60];
-    void* unk80;  // 80
+    void* vPtr;  // 80  src: GUESS (low)
     unsigned char _pad_88[0x8];
     char* unk90;                        // 90
     unsigned long long unk98;           // 98
@@ -57,7 +57,7 @@ namespace {
 // Struct_1413de1f0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413de1f0_a2 {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* hConnect;                        // 08  src: GUESS (low)
     unsigned char unk10;                // 10
     unsigned char _pad_11[0x7];
 };
@@ -166,7 +166,7 @@ extern "C" long long sub_1413de1f0(
     unsigned char flags /* src: GUESS (medium) */,
     void** requestHandle /* src: GUESS (medium) */) {
     const wchar_t* verb = g_HttpMethodNames[self->unk3B0];
-    void* hConnect = connection->unk08;
+    void* hConnect = connection->hConnect;
     unsigned long dwFlags = ((unsigned long)flags << 8) | (connection->unk10 != 0 ? 0x800000u : 0u);
     const wchar_t* objName = (*(const wchar_t* (**)(char*))(*(unsigned long long*)self + 0x70))((char*)self);
 
@@ -276,7 +276,7 @@ extern "C" long long sub_1413de1f0(
             }
         }
 
-        const unsigned short* vPtr = (const unsigned short*)it->unk80;
+        const unsigned short* vPtr = (const unsigned short*)it->vPtr;
         if ((((const char*)it->unk90 - (const char*)vPtr) >> 1) == 0) {
             vPtr = &((Struct_1413de1f0_it_2*)it)->unkA0;
         }

@@ -47,7 +47,7 @@ namespace {
 // Struct_140dd75b0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dd75b0_a2 {
     unsigned char _pad_0[0x10];
-    void* unk10;                        // 10
+    void* weakProxy;                        // 10  src: GUESS (low)
     unsigned int unk18;                 // 18
     unsigned int unk1C;                 // 1C
     unsigned char _pad_20[0xC];
@@ -112,7 +112,7 @@ inline char* lockWeak(char** slot) {
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct_140dd75b0_a2* object /* src: GUESS (low) */, unsigned numButtons /* src: GUESS (low) */) {
     Struct_140d8e120* weakProxy = 0;
-    Struct_140dd75b0_v7* focusTarget = (Struct_140dd75b0_v7*)lockWeak((char**)&object->unk10);
+    Struct_140dd75b0_v7* focusTarget = (Struct_140dd75b0_v7*)lockWeak((char**)&object->weakProxy);
     if (focusTarget)
         GRefCountNTSImpl_Release(focusTarget);
     Struct_140dd75b0_v11* primaryTarget = (Struct_140dd75b0_v11*)lockWeak((char**)object);
@@ -224,15 +224,15 @@ extern "C" long long sub_140dd75b0(int mouseIndex /* src: GUESS (low) */, Struct
     object->unk2C |= (unsigned char)(4 * isSet);
     if (focusTarget) {
         weakProxy = (Struct_140d8e120*)GRefCountWeakSupportImpl_CreateWeakProxy((char*)focusTarget);
-        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->unk10;
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->weakProxy;
         if (unk10)
             dropWeak(unk10);
     } else {
-        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->unk10;
+        Struct_140d8e120* unk10 = (Struct_140d8e120*)object->weakProxy;
         if (unk10)
             dropWeak(unk10);
     }
-    object->unk10 = weakProxy;
+    object->weakProxy = weakProxy;
     if (primaryTarget)
         GRefCountNTSImpl_Release(primaryTarget);
     if (focusTarget)

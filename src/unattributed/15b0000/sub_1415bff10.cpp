@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_1415bff10_DAT_14369ad10) == 0x18, "Struct_1415bff10_
 namespace {
 // Struct_1415bff10_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415bff10_cursor {
-    Struct_1415bff10_cursor* unk00;  // 00
+    Struct_1415bff10_cursor* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x11];
     char unk19;  // 19
     unsigned char _pad_1A[0x6];
@@ -88,11 +88,11 @@ extern "C" long long sub_1415bff10(Struct_1415bff10_cursor* cursor /* src: GUESS
             node = (long long*)pred;
         } else {
             node = (long long*)node[2];
-            cursor = parent->unk00;
-            if (!parent->unk00->unk19) {  // src: GUESS (confidence: low) (read off the code: member Struct_1415bff10_cursor)
+            cursor = parent->next;
+            if (!parent->next->unk19) {  // src: GUESS (confidence: low) (read off the code: member Struct_1415bff10_cursor)
                 do {
                     node = (long long*)cursor;
-                    cursor = cursor->unk00;
+                    cursor = cursor->next;
                 } while (!cursor->unk19);
             }
         }

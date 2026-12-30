@@ -10,7 +10,7 @@ struct Struct_141126030_el {
     unsigned char _pad_0[0x20];
     unsigned int unk20;  // 20
     unsigned char _pad_24[0x4];
-    long long unk28;                    // 28
+    long long baseKey;                    // 28  src: GUESS (low)
     int unk30;                          // 30
     unsigned char _pad_34[0xC];
 };
@@ -44,7 +44,7 @@ namespace {
 struct Struct_141126030_a2 {
     unsigned char _pad_0[0x38];
     void* unk38;                        // 38
-    int unk40;                          // 40
+    int count;                          // 40  src: GUESS (low)
     int unk44;                          // 44
     unsigned char unk48[0x8];           // 48  src: SHAPE (embedded object: address only)
 };
@@ -89,12 +89,12 @@ extern "C" int sub_141126030(Opaque_141126030_lpCriticalSection* lpCriticalSecti
         c->unk08 = __rdtsc();
         v->unk08 = (unsigned long long)&c->unk10;
     }
-    int cnt = kdJob->unk40;
+    int cnt = kdJob->count;
     Struct_141126030_el* el = (Struct_141126030_el*)kdJob->unk38;
     if (cnt > 0) {
         unsigned long long n = (unsigned int)cnt;
         do {
-            __int64 baseKey = el->unk28;
+            __int64 baseKey = el->baseKey;
             int treeIdx = 0;
             unsigned int r14 = el->unk20;
             el->unk30 = 0;

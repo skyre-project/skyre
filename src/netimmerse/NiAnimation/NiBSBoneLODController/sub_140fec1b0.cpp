@@ -7,7 +7,7 @@ namespace {
 // Struct_140fec1b0_match: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fec1b0_match {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* name;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fec1b0_match) == 0x20, "Struct_140fec1b0_match layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_140fec1b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fec1b0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140fec1b0_rtti* unk08;  // 08
+    Struct_140fec1b0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fec1b0_rtti) == 0x10, "Struct_140fec1b0_rtti layout");
 }
@@ -32,10 +32,10 @@ namespace {
 // Struct_140fec1b0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fec1b0_node {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* children;                        // 20  src: GUESS (low)
     unsigned short unk28;               // 28
     unsigned char _pad_2A[0xEE];
-    void* unk118;  // 118
+    void* kids;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
     unsigned short unk122;  // 122
     unsigned char _pad_124[0x4];
@@ -52,7 +52,7 @@ extern "C" void sub_140fec1b0(Struct_140fec1b0_node* node /* src: GUESS (medium)
     unsigned int childIdx = 0;  // src: GUESS (high)
     if (node->unk28) {
         for (;;) {
-            void** children = (void**)node->unk20;  // src: GUESS (high)
+            void** children = (void**)node->children;  // src: GUESS (high)
             void* child = children[(uint16_t)childIdx];  // src: GUESS (high)
             if (child) {
                 Struct_140fec1b0_rtti* rtti = (Struct_140fec1b0_rtti*)(*(void* (**)(void*))(*(char**)child + 0x10))(child);  // src: GUESS (medium)
@@ -63,14 +63,14 @@ extern "C" void sub_140fec1b0(Struct_140fec1b0_node* node /* src: GUESS (medium)
                             found = true;
                             break;
                         }
-                        rtti = rtti->unk08;
+                        rtti = rtti->next;
                         if (!rtti) break;
                     }
                 }
                 Struct_140fec1b0_match* match = 0;  // src: GUESS (medium)
                 if (found) match = (Struct_140fec1b0_match*)child;
                 if (match) {
-                    const char* name = match->unk18;  // src: GUESS (medium)
+                    const char* name = match->name;  // src: GUESS (medium)
                     if (name) {
                         // Matching bone-root node: hand it to the collector and stop this level.
                         if (crt_strstr_a97e6(name, "BSBoneLOD#BoneRoot#")) {
@@ -87,7 +87,7 @@ extern "C" void sub_140fec1b0(Struct_140fec1b0_node* node /* src: GUESS (medium)
     // No bone root at this level: recurse into the secondary child list.
     if ((uint16_t)kidIdx < node->unk122) {
         do {
-            void** kids = (void**)node->unk118;  // src: GUESS (medium)
+            void** kids = (void**)node->kids;  // src: GUESS (medium)
             Struct_140fec1b0_node* kid = (Struct_140fec1b0_node*)kids[kidIdx];  // src: GUESS (medium) [retyped kid -> Struct_140fec1b0_node: GUESS (confidence: low), read off the code]
             if (kid) {
                 if ((*(void* (**)(void*))(*(char**)kid + 0x18))(kid))

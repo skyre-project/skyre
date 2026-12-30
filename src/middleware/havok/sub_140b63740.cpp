@@ -11,7 +11,7 @@ namespace {
 struct Struct_140b63740_v7 {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0xE];
-    unsigned short unk10;  // 10
+    unsigned short modBytes;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x6];
     void* unk18;  // 18
 };
@@ -44,7 +44,7 @@ extern "C" void** sub_140b63740(hkpConstraintInstance* inst /* src: GUESS (mediu
         do {
             Struct_140b63740_v7* modCur = modNode;
             modNode = (Struct_140b63740_v7*)modNode->unk18;
-            unsigned modBytes = modCur->unk10;
+            unsigned modBytes = modCur->modBytes;
             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
             hkMemoryAllocator* m = tls->heap;
             m->blockFree(modCur, modBytes);

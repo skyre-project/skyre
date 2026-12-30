@@ -7,7 +7,7 @@ namespace {
 // Struct_140345cc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140345cc0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140345cc0_node) == 0x10, "Struct_140345cc0_node layout");
 }
@@ -21,7 +21,7 @@ extern "C" unsigned char sub_140345cc0(TESObjectREFR* self /* src: GUESS (medium
     if (self) {
         Struct_140345cc0_node* node = (Struct_140345cc0_node*)&g_Script_data;  // src: GUESS (medium) list head, next pointer at +8
         while (node->unk00 != (long long)self) {
-            node = (Struct_140345cc0_node*)node->unk08;
+            node = (Struct_140345cc0_node*)node->next;
             if (!node)
                 goto leave;
         }

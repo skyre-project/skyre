@@ -17,7 +17,7 @@ namespace {
 // Struct_141256c80_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141256c80_self {
     unsigned char _pad_0[0x48];
-    void* unk48;  // 48
+    void* list;  // 48  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141256c80_self) == 0x50, "Struct_141256c80_self layout");
 }
@@ -44,7 +44,7 @@ static_assert(sizeof(Struct_141256c80_entry) == 0x10, "Struct_141256c80_entry la
 extern "C" char DAT_141b58020[];
 
 extern "C" bool sub_141256c80(Struct_141256c80_self* self /* src: GUESS (medium) */, const Struct_141256c80_k* name /* src: GUESS (medium) */) {
-    Struct_141256c80_list* list = (Struct_141256c80_list*)self->unk48;  // src: GUESS (medium) (list pointer at +0x48)
+    Struct_141256c80_list* list = (Struct_141256c80_list*)self->list;  // src: GUESS (medium) (list pointer at +0x48)
     if (!list) return true;
     if (list->unk40 == 0) return true;
     unsigned n = list->unk40;  // src: GUESS (low) (entry count dword at +0x40)

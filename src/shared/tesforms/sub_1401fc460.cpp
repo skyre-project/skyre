@@ -42,7 +42,7 @@ struct Struct_1401fc460_self {
     int unk10;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x10];
-    void* unk28;  // 28
+    void* entryTable;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401fc460_self) == 0x30, "Struct_1401fc460_self layout");
 }
@@ -68,7 +68,7 @@ extern "C" MemoryManager DAT_14369a810;
 
 extern "C" unsigned long long sub_1401fc460(Struct_1401fc460_self* self /* src: GUESS (high) */, unsigned char freeArray /* src: GUESS (medium) */) {
     u64 returnValue = freeArray;  // src: GUESS (low)
-    Struct_1401fc460_entryTable* entryTable = (Struct_1401fc460_entryTable*)self->unk28;  // src: GUESS (medium)
+    Struct_1401fc460_entryTable* entryTable = (Struct_1401fc460_entryTable*)self->entryTable;  // src: GUESS (medium)
     if (entryTable) {
         int entryCount = self->unk0C;  // src: GUESS (medium)
         if (entryCount) {
@@ -110,12 +110,12 @@ extern "C" unsigned long long sub_1401fc460(Struct_1401fc460_self* self /* src: 
             returnValue = freeArray;
         }
         if ((unsigned char)returnValue) {
-            Opaque_1401fc460_entryTable* outer = (Opaque_1401fc460_entryTable*)self->unk28;  // src: GUESS (medium)
+            Opaque_1401fc460_entryTable* outer = (Opaque_1401fc460_entryTable*)self->entryTable;  // src: GUESS (medium)
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(outer, 0);
             self->unk0C = 0;
-            self->unk28 = 0;
+            self->entryTable = 0;
             entryCount = 0;
         }
         self->unk10 = entryCount;

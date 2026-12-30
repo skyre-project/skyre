@@ -134,7 +134,7 @@ struct Struct_1407ea750_pick {
     unsigned char _pad_10[0x10];
     char unk20;  // 20
     unsigned char _pad_21[0x3];
-    unsigned int unk24;  // 24
+    unsigned int filter;  // 24  src: GUESS (low)
     unsigned char _pad_28[0x78];
     void* unkA0;                        // A0
     void* unkA8;                        // A8
@@ -265,7 +265,7 @@ namespace {
 // Struct_1407eaff0_chain: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eaff0_chain {
     unsigned char _pad_0[0x8];
-    Struct_1407eaff0_chain* unk08;  // 08
+    Struct_1407eaff0_chain* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eaff0_chain) == 0x10, "Struct_1407eaff0_chain layout");
 }
@@ -273,7 +273,7 @@ namespace {
 // Struct_1407eaff0_chain2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407eaff0_chain2 {
     unsigned char _pad_0[0x8];
-    Struct_1407eaff0_chain2* unk08;  // 08
+    Struct_1407eaff0_chain2* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407eaff0_chain2) == 0x10, "Struct_1407eaff0_chain2 layout");
 }
@@ -282,7 +282,7 @@ namespace {
 struct Struct_1407eaff0_self {
     Struct_1407eaff0_unk00* unk00;  // 00
     unsigned char _pad_8[0x160];
-    void* unk168;  // 168
+    void* listNode;  // 168  src: GUESS (low)
     unsigned char _pad_170[0x8];
     unsigned int unk178;  // 178
     unsigned char _pad_17C[0x4];
@@ -305,7 +305,7 @@ namespace {
 struct Struct_1407eaff0_entry {
     Struct_1407eaff0_unk00_2* unk00;  // 00
     unsigned char _pad_8[0x38];
-    float unk40;  // 40
+    float maxValue;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
 };
 static_assert(sizeof(Struct_1407eaff0_entry) == 0x48, "Struct_1407eaff0_entry layout");
@@ -498,7 +498,7 @@ char FlameProjectile::RunTargetPick() {
     targets[10] = origin[1] + dir[1] * reach;
     targets[11] = origin[2] + dir[2] * reach;
 
-    pick->unk24 = filter;
+    pick->filter = filter;
     float scale = kFloat_0p0142875;  // src: GUESS (low) havok unit scale
     pick->unk00 = origin[0] * scale;
     pick->unk04 = origin[1] * scale;
@@ -631,13 +631,13 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
     chain = (Struct_1407eaff0_chain*)(*(void* (**)(void*))(self->unk00)->unk10)(self);
     if (chain) {
         while ((char*)chain != BSStripParticleSystem_ms_RTTI) {
-            chain = chain->unk08;
+            chain = chain->next;
             if (!chain) goto L19;
         }
         // Walk the list to the node at 'index' and take its max if it has a value.
         do {
             if (index >= self->unk178) break;
-            listNode = (void**)self->unk168;
+            listNode = (void**)self->listNode;
             nodeIdx = 0;
             if (listNode) {
                 for (;;) {
@@ -651,10 +651,10 @@ float FlameProjectile::FindFlameConeAngle(void* self__p) {
                             chain2 = (Struct_1407eaff0_chain2*)(*(void* (**)(void*))(entry->unk00)->unk10)(entry);
                             if (chain2) {
                                 while ((char*)chain2 != NiPSysEmitter_ms_RTTI) {
-                                    chain2 = chain2->unk08;
+                                    chain2 = chain2->next;
                                     if (!chain2) goto L18;
                                 }
-                                maxValue = entry->unk40;
+                                maxValue = entry->maxValue;
                             }
                         }
                         break;

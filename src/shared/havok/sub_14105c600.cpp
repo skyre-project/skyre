@@ -11,7 +11,7 @@ struct Struct_14105c600_arr {
     unsigned char _pad_0[0x18];
     void* unk18;                        // 18
     unsigned int unk20;                 // 20
-    int unk24;                          // 24
+    int capacityBits;                          // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14105c600_arr) == 0x28, "Struct_14105c600_arr layout");
 }
@@ -23,14 +23,14 @@ extern "C" long long sub_14105c600(Struct_14105c600_arr* arr /* src: GUESS (medi
     long long freeResult;  // src: GUESS (medium) return value of the buffer free call
     try {
         self->unk20 = 0;  // element count reset
-        int capacityBits = self->unk24;  // src: GUESS (medium) high bit flags a non-owned buffer
+        int capacityBits = self->capacityBits;  // src: GUESS (medium) high bit flags a non-owned buffer
         if (capacityBits >= 0) {
             unsigned int byteSize = (unsigned int)(capacityBits & 0x3fffffff) * 8u;  // src: GUESS (medium) 8-byte entries
             freeResult = ((long long (*)(void*, void*, unsigned int))(*(hkContainerHeapAllocator__Allocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)(
                 hkContainerHeapAllocator_s_alloc, self->unk18, byteSize);
         }
         self->unk18 = 0;  // buffer pointer cleared
-        self->unk24 = 0x80000000u;  // capacity reset, marked as not owned
+        self->capacityBits = 0x80000000u;  // capacity reset, marked as not owned
     } catch (...) {
         throw;
     }

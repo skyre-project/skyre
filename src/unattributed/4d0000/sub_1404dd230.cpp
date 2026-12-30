@@ -22,7 +22,7 @@ namespace {
 // Struct_1404dd230_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404dd230_node {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* entries;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x2];
     unsigned short unk22;  // 22
     unsigned char _pad_24[0x4];
@@ -40,7 +40,7 @@ extern "C" bool sub_1404dd230(Struct_1404dd230_node* node /* src: GUESS (medium)
         for (;;) {
             if (index >= node->unk22)
                 return success;  // src: GUESS (low)
-            Opaque_1404dd230_entries* entries = (Opaque_1404dd230_entries*)node->unk18;  // src: GUESS (low)
+            Opaque_1404dd230_entries* entries = (Opaque_1404dd230_entries*)node->entries;  // src: GUESS (low)
             unsigned entryId = entries ? ((unsigned*)entries)[index] : 0u;  // src: GUESS (low)
             // resolve entry through the global table's vtable slot 2
             Struct_1404dd230_entry* entry = (Struct_1404dd230_entry*)((BSNavmeshInfoMap*)BSNavmeshInfoMap_pInstance)->GetNavmeshInfo(entryId);  // src: GUESS (low)

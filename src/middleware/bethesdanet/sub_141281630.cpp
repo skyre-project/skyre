@@ -5,14 +5,14 @@ namespace {
 // Struct_141281630_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141281630_a1 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* refBlock;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141281630_a1) == 0x10, "Struct_141281630_a1 layout");
 }
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" __int64 sub_141281630(Struct_141281630_a1* holder /* src: GUESS (medium) */) {
-    volatile long* refBlock = (volatile long*)holder->unk08;
+    volatile long* refBlock = (volatile long*)holder->refBlock;
     __int64 result = 0;
     if (refBlock) {
         result = (unsigned int)_InterlockedExchangeAdd(refBlock + 2, 0xFFFFFFFF);

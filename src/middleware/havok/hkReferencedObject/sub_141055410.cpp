@@ -36,7 +36,7 @@ struct Struct_141055410_v6 {
     Struct_141055410_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int typeId;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141055410_v6) == 0x20, "Struct_141055410_v6 layout");
@@ -141,7 +141,7 @@ extern "C" void sub_141055410(RefCountObj* owner /* src: GUESS (low) */, ArrayA2
     if (!shape) {
         return;
     }
-    int typeId = shape->unk18;
+    int typeId = shape->typeId;
     if (typeId == 0xA || typeId == 0x18) {
         return;
     }

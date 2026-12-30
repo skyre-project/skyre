@@ -77,7 +77,7 @@ namespace {
 // Struct_1410e0de0_freeRow: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e0de0_freeRow {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* freeHead;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -123,7 +123,7 @@ namespace {
 // Struct_1410e0e60_rowEntry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1410e0e60_rowEntry {
     unsigned char _pad_0[0x18];
-    void* unk18;                        // 18
+    void* freeHead;                        // 18  src: GUESS (low)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
 };
@@ -249,10 +249,10 @@ void* hkThreadMemory::blockAlloc_1410e0de0(int size /* src: GUESS (high) */) {
     else
         row = ((Struct_1410e0de0_self_b*)((char*)self + ((long long)(size + 0xf) >> 4)))->unk16C;
     Struct_1410e0de0_freeRow* freeRow = (Struct_1410e0de0_freeRow*)self[(long long)row].unk00;  // src: GUESS (medium) row entry in free-list table
-    Struct_1410e0de0_freeHead* freeHead = (Struct_1410e0de0_freeHead*)freeRow->unk18;  // src: GUESS (medium) head block of the row
+    Struct_1410e0de0_freeHead* freeHead = (Struct_1410e0de0_freeHead*)freeRow->freeHead;  // src: GUESS (medium) head block of the row
     if (!freeHead) return hkThreadMemory_onRowEmpty((char*)self, row);  // refill path when the row is empty
     --freeRow->unk20;
-    freeRow->unk18 = freeHead->unk00;
+    freeRow->freeHead = freeHead->unk00;
     return freeHead;
 }
 
@@ -282,10 +282,10 @@ void hkThreadMemory::blockFree_1410e0e60(HkThreadFreeListNode* block /* src: GUE
     }
     // Push onto the row's singly linked free list: block->next = old head; head = block; count++.
     Struct_1410e0e60_rowEntry* rowEntry = (Struct_1410e0e60_rowEntry*)(&self[(long long)row].unk00);  // src: GUESS (medium)
-    Opaque_1410e0e60_freeHead* freeHead = (Opaque_1410e0e60_freeHead*)rowEntry->unk18;  // src: GUESS (high)
+    Opaque_1410e0e60_freeHead* freeHead = (Opaque_1410e0e60_freeHead*)rowEntry->freeHead;  // src: GUESS (high)
     ++rowEntry->unk20;
     *(void**)&block->next = freeHead;
-    rowEntry->unk18 = block;
+    rowEntry->freeHead = block;
 }
 
 // sub_1410e11a0  name: hkThreadMemory::setMemory  // src: FO4_PDB (hkThreadMemory::setMemory, Diaphora best match (Same cleaned assembly, ratio 1.000), agrees with candidate rank 1)

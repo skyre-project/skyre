@@ -8,7 +8,7 @@ namespace {
 struct Struct_140d2f180_v5 {
     unsigned char unk00;  // 00
     unsigned char _pad_1[0x7];
-    void* unk08;  // 08
+    void* nameNode;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2f180_v5) == 0x10, "Struct_140d2f180_v5 layout");
 }
@@ -49,7 +49,7 @@ extern "C" void sub_140d2f180(GASExecutionContext* self /* src: GUESS (medium) *
     }
     unk10->unk00 = 5;
     Struct_140d2f180_v6* nameNode = (Struct_140d2f180_v6*)*namePtr;
-    unk10->unk08 = nameNode;
+    unk10->nameNode = nameNode;
     ++nameNode->unk10;
     if (self->actionData)
         sub_140d2b830(self->actionData, str_enumeratePush, nameNode->unk00);

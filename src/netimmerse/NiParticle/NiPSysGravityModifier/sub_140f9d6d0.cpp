@@ -5,7 +5,7 @@ namespace {
 // Struct_140f9d6d0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f9d6d0_self {
     unsigned char _pad_0[0x298];
-    void* unk298;  // 298
+    void* callee;  // 298  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140f9d6d0_self) == 0x2A0, "Struct_140f9d6d0_self layout");
 }
@@ -21,7 +21,7 @@ struct Struct_140f9d6d0_callee {
 static_assert(sizeof(Struct_140f9d6d0_callee) == 0x18, "Struct_140f9d6d0_callee layout");
 }
 extern "C" unsigned int sub_140f9d6d0(Struct_140f9d6d0_self* self /* src: GUESS (medium) */, unsigned int* outValue /* src: GUESS (medium) */) {
-    Struct_140f9d6d0_callee* callee = (Struct_140f9d6d0_callee*)self->unk298;  // src: GUESS (low)
+    Struct_140f9d6d0_callee* callee = (Struct_140f9d6d0_callee*)self->callee;  // src: GUESS (low)
     int size = 4;  // src: GUESS (low)
     unsigned int result;  // src: GUESS (medium)
     callee->unk08 += ((int (*)(void*, unsigned int*, unsigned int, int*, int))(callee->unk10))(callee, &result, 4, &size, 1);

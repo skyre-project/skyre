@@ -88,7 +88,7 @@ namespace {
 struct Struct_140c2e7b0_v11 {
     Struct_140c2e7b0_v11_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* collisionInput;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c2e7b0_v11) == 0x18, "Struct_140c2e7b0_v11 layout");
 }
@@ -163,7 +163,7 @@ extern "C" char* sub_140c2e7b0(void*** self /* src: GUESS (medium) */, char* out
     __m128 rotationRowA = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk30;
     __m128 rotationRowB = *(__m128*)((Struct_140c2e7b0_a1*)self)->unk40;
     __m128 centerB = splat_add((char*)&unk08->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk08->unk00)->unk30);
-    char** collisionInput = (char**)unk00->unk10;
+    char** collisionInput = (char**)unk00->collisionInput;
     __m128 halfExtentsA = splat_add((char*)&unk00->unk00->unk20, *(__m128*)((Struct_140c2e7b0_unk00*)unk00->unk00)->unk30);
     Struct_140c2e7b0_v20* unk18 = A->unk18;
     __m128 boxShapeB = _mm_load_ss(&unk18->unk10);

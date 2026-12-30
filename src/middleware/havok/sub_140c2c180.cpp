@@ -5,7 +5,7 @@
 namespace {
 // Struct_140c2c180_p: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c2c180_p {
-    int unk00;  // 00
+    int sig;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x1];
     unsigned char unk05[0x3];  // 05  src: SHAPE (embedded object: address only)
 };
@@ -61,7 +61,7 @@ extern "C" char* sub_140c2c180(char* packfileHeader /* name src: FO4_PDB */, Str
         do {
             int entryOffset = ebp + rbx->unk14;
             Struct_140c2c180_p* p = (Struct_140c2c180_p*)((char*)classReg + entryOffset);
-            int storedSig = p->unk00;
+            int storedSig = p->sig;
             if ((unsigned char)*(char*)&p->unk05 == 0xFF)
                 break;
             if (((char*)p)[4] != 9) {

@@ -9,11 +9,11 @@ namespace {
 // Struct_140faa560_curve: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faa560_curve {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int type;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    void* unk18;                        // 18
-    unsigned int unk20;                 // 20
-    unsigned char unk24;                // 24
+    void* keys;                        // 18  src: GUESS (low)
+    unsigned int numKeys;                 // 20  src: GUESS (low)
+    unsigned char loop;                // 24  src: GUESS (low)
     unsigned char _pad_25[0x3];
 };
 static_assert(sizeof(Struct_140faa560_curve) == 0x28, "Struct_140faa560_curve layout");
@@ -26,7 +26,7 @@ namespace {
 // Struct_140faa560_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140faa560_a3 {
     unsigned char _pad_0[0x7C];
-    unsigned short unk7C;  // 7C
+    unsigned short count;  // 7C  src: GUESS (low)
     unsigned char _pad_7E[0x12];
     void* unk90;  // 90
 };
@@ -59,11 +59,11 @@ extern "C" bool sub_140faa560(
     }
 
     Struct_140faa560_curve* curve = (Struct_140faa560_curve*)*(uintptr_t*)&self->colorData;
-    uint16_t count = input->unk7C;
-    uint8_t loop = curve->unk24;
-    Opaque_140faa560_keys* keys = (Opaque_140faa560_keys*)curve->unk18;
-    uint32_t type = curve->unk10;
-    uint32_t numKeys = curve->unk20;
+    uint16_t count = input->count;
+    uint8_t loop = curve->loop;
+    Opaque_140faa560_keys* keys = (Opaque_140faa560_keys*)curve->keys;
+    uint32_t type = curve->type;
+    uint32_t numKeys = curve->numKeys;
 
     for (uint16_t i = 0; i < count; ++i) {
         float ratio = src[3] / src[4];

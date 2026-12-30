@@ -43,7 +43,7 @@ struct Struct_1409cb800_self {
     int unk04;                          // 04
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* debugInterface;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409cb800_self) == 0x18, "Struct_1409cb800_self layout");
 }
@@ -54,12 +54,12 @@ extern "C" char sub_1409cb800(Struct_1409cb800_self* selfRaw /* src: GUESS (medi
     Struct_1409cb800_self* self = selfRaw;  // src: GUESS (medium)
     Struct_1409cb800_s* s = stream;  // src: GUESS (medium)
     // Swap the cached debug interface in self+0x10 for the VM's current one, keeping refcounts balanced.
-    void* oldInterface = self->unk10;  // src: GUESS (medium)
+    void* oldInterface = self->debugInterface;  // src: GUESS (medium)
     BSScript__IVirtualMachine* debugInterface = GameVM_pInstance->impl;
     if (debugInterface != oldInterface) {
         if (debugInterface)
             _InterlockedIncrement((volatile long*)&debugInterface->_refCount);
-        self->unk10 = debugInterface;
+        self->debugInterface = debugInterface;
         if (oldInterface && _InterlockedExchangeAdd((volatile long*)((Struct_1409cb800_oldInterface*)oldInterface)->unk08, -1) == 1)
             ((PolymorphicObject*)oldInterface)->DeletingDtor(1);
     }

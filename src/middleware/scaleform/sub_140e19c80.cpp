@@ -28,7 +28,7 @@ struct Struct_140e19c80_v8 {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* provider;                        // 10  src: GUESS (low)
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
     int unk20;                          // 20
     unsigned char _pad_24[0x4];
@@ -59,7 +59,7 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
         keyData->unk08 = 1;
         _ReadWriteBarrier();
         keyData->unk00 = DAT_141a3e5c0;
-        keyData->unk10 = 0;
+        keyData->provider = 0;
         GString_ctor_fc9d0(&keyData->unk18);
         void** r = GString_ctor_fc860((void**)&nameString, str);
         GString_ToLower((unsigned long long*)r, &lowerString);
@@ -71,10 +71,10 @@ extern "C" unsigned long long* sub_140e19c80(unsigned long long* object /* src: 
         keyData->unk20 = fontFlags & 3;
         if (provider)
             RefCountImpl_AddRef(provider);
-        void* old = keyData->unk10;
+        void* old = keyData->provider;
         if (old)
             RefCountImpl_Release(old);
-        keyData->unk10 = provider;
+        keyData->provider = provider;
     } else {
         keyData = 0;
     }

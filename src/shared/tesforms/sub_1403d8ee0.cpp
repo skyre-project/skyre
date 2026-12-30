@@ -8,7 +8,7 @@ namespace {
 // Struct_1403d8ee0_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1403d8ee0_it {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;           // 08
+    unsigned long long callback;           // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
 };
 static_assert(sizeof(Struct_1403d8ee0_it) == 0x18, "Struct_1403d8ee0_it layout");
@@ -88,7 +88,7 @@ extern "C" long long sub_1403d8ee0(long long self /* src: GUESS (medium) */, int
         }
         // Run each non-empty entry's cleanup callback.
         while ((unsigned long long)it != end) {
-            unsigned long long cb = it->unk08;  // src: GUESS (medium)
+            unsigned long long cb = it->callback;  // src: GUESS (medium)
             if (cb)
                 BSTArray_TESTopic_BSTArrayHeapAllocator_ForEach((char*)cb, &f.callbackArg);
             do

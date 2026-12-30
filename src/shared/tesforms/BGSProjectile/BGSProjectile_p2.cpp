@@ -9,7 +9,7 @@ namespace {
 // Struct_140266500_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140266500_threadData {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int threadCounter;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140266500_threadData) == 0x2A10, "Struct_140266500_threadData layout");
@@ -31,7 +31,7 @@ bool BGSProjectile::DecideIsTracer() {
     unsigned threshold = (unsigned)(int)(this->data_80.tracerChance * 100.0f);  // src: GUESS (medium)
     char* tlsBlock = (char*)__readgsqword(0x58);  // src: GUESS (low)
     Struct_140266500_threadData* threadData = (Struct_140266500_threadData*)((char**)tlsBlock)[(unsigned long long)g_tls_index];  // src: GUESS (low)
-    int threadCounter = threadData->unk2A08;  // src: GUESS (low)
+    int threadCounter = threadData->threadCounter;  // src: GUESS (low)
     if (ImageSpaceEffectTemporalAA_Render_guard > threadCounter) {
         try {
             crt_Init_thread_header(&ImageSpaceEffectTemporalAA_Render_guard);

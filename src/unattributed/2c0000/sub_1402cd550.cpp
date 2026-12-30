@@ -15,7 +15,7 @@ namespace {
 // Struct_1402cd550_form: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402cd550_form {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formKind;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402cd550_form) == 0x18, "Struct_1402cd550_form layout");
 }
@@ -31,7 +31,7 @@ extern "C" void sub_1402cd550(Struct_1402cd350* player /* src: GUESS (medium) */
     if (!player || !form)
         return;
 
-    unsigned int formKind = form->unk14;  // formID at +0x14 (src: GUESS (low))
+    unsigned int formKind = form->formKind;  // formID at +0x14 (src: GUESS (low))
     for (unsigned int i = 0; i < 4; i++) {
         if (formKind == *(unsigned int*)(Table_PlayerCharacter_UpdateFormFilterState + (size_t)i * 8)) {
             if (player->unkC702)

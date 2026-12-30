@@ -115,7 +115,7 @@ namespace {
 // Struct_1403f60f0_bucketHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403f60f0_bucketHead {
     unsigned char _pad_0[0x8];
-    Struct_1403f60f0_prev* unk08;  // 08
+    Struct_1403f60f0_prev* prev;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403f60f0_bucketHead) == 0x10, "Struct_1403f60f0_bucketHead layout");
 }
@@ -426,9 +426,9 @@ long long BGSAcousticSpaceListener::Update() {
                         BSCRC32_CRC_4Bytes(&bucketIndex, *(unsigned*)entry);
                         bucketHead = &((Struct_1403f60f0_bucketHead*)this->pendingRemovals.entries)[(bucketIndex & (unsigned)(this->pendingRemovals.capacity - 1))];
                         if ((unsigned*)bucketHead != (unsigned*)entry) {
-                            for (prev = bucketHead->unk08; (unsigned*)prev != (unsigned*)entry; prev = prev->unk08)
+                            for (prev = bucketHead->prev; (unsigned*)prev != (unsigned*)entry; prev = prev->unk08)
                                 bucketHead = (Struct_1403f60f0_bucketHead*)prev;
-                            *(void**)&bucketHead->unk08 = this->pendingRemovals.sentinel;
+                            *(void**)&bucketHead->prev = this->pendingRemovals.sentinel;
                         }
                         chainNode = (Struct_1403f60f0_chainNode*)entry;
                         ++entry;

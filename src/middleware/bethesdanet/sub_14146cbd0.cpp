@@ -32,7 +32,7 @@ struct Struct_14146cbd0_a1 {
     unsigned char _pad_48[0x10];
     unsigned char unk58[0x8];           // 58  src: SHAPE (embedded object: address only)
     long long unk60;                    // 60
-    long long unk68;                    // 68
+    long long deleter;                    // 68  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14146cbd0_a1) == 0x70, "Struct_14146cbd0_a1 layout");
 }
@@ -182,9 +182,9 @@ extern "C" void sub_14146cbd0(Struct_14146cbd0_a1* self /* src: GUESS (medium) *
     {
         PtrPair tmp;
         tmp.ptr = self->unk60;
-        tmp.deleter = self->unk68;
+        tmp.deleter = self->deleter;
         self->unk60 = 0;
-        self->unk68 = 0;
+        self->deleter = 0;
         bnet_JobQueueSet_Push_dd9e0((char**)&self->unk58, &tmp.ptr);
     }
 }

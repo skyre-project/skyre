@@ -6,7 +6,7 @@ namespace {
 // Struct_141461650_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141461650_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* buffer;                        // 20  src: GUESS (low)
     void* unk28;                        // 28
     void* unk30;                        // 30
 };
@@ -17,7 +17,7 @@ extern "C" void* DAT_143356370;
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_141461650(Struct_141461650_self* self) {
-    void* buffer = self->unk20;
+    void* buffer = self->buffer;
     if (buffer) {
         try {
             if (g_bnet_ModDetails_dtor_pItem) {
@@ -27,7 +27,7 @@ extern "C" void sub_141461650(Struct_141461650_self* self) {
         } catch (...) {
             throw;
         }
-        self->unk20 = 0;
+        self->buffer = 0;
         self->unk28 = 0;
         self->unk30 = 0;
     }

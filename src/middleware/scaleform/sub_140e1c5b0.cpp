@@ -22,8 +22,8 @@ namespace {
 // Struct_140e1c5b0_p2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e1c5b0_p2 {
     unsigned char _pad_0[0x18];
-    int unk18;                          // 18
-    unsigned char unk1C;                // 1C
+    int nominalSize;                          // 18  src: GUESS (low)
+    unsigned char maxVertices;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140e1c5b0_p2) == 0x20, "Struct_140e1c5b0_p2 layout");
@@ -134,8 +134,8 @@ extern "C" void sub_140e1c5b0(GFxFontDataCompactedSwf* a1, GFxLoadProcess* a2, i
     Struct_140e1c5b0_p0* loadStates = (Struct_140e1c5b0_p0*)a2->pLoadStates;
     Struct_140e1c5b0_p1* p1 = (Struct_140e1c5b0_p1*)loadStates->unk10;
     Struct_140e1c5b0_p2* p2 = (Struct_140e1c5b0_p2*)p1->unk48;
-    int nominalSize = p2->unk18;
-    unsigned char maxVertices = p2->unk1C;
+    int nominalSize = p2->nominalSize;
+    unsigned char maxVertices = p2->maxVertices;
 
     void* compactor[30];
     sub_140e7d120(compactor, &a1->unk28);

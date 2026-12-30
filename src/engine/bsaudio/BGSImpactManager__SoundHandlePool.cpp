@@ -12,8 +12,8 @@ namespace {
 // Struct_140641920_bestNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140641920_bestNode {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    float unk18;                        // 18
+    unsigned long long tick;           // 10  src: GUESS (low)
+    float score;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140641920_bestNode) == 0x20, "Struct_140641920_bestNode layout");
@@ -62,16 +62,16 @@ bool BGSImpactManager__SoundHandlePool::PlayInstance(BGSSoundDescriptorForm* eff
                 bestNode = node;
                 break;
             }
-            if (score < node->unk18) {
-                if (bestNode == 0 || bestNode->unk10 > node->unk10) bestNode = node;
+            if (score < node->score) {
+                if (bestNode == 0 || bestNode->tick > node->tick) bestNode = node;
             }
             idx++;
         } while (idx < pool->unk10);
     }
     if (bestNode != 0) {
         u64 tick = GetTickCount();  // src: GUESS (medium) -- timestamp for slot age
-        bestNode->unk18 = score;
-        bestNode->unk10 = tick;
+        bestNode->score = score;
+        bestNode->tick = tick;
         BSSoundHandle_Stop(bestNode);
         if (BGSAudio_SoundDistanceTest(effectRef, pos) != 0) {
             BSAudioManager_GetSoundHandle((BSAudioManager*)BSAudioManager_GetSingleton_ca610(), bestNode, &static_cast<BSISoundDescriptor&>(*effectRef), 0x10);  // +0x20: BSISoundDescriptor subobject

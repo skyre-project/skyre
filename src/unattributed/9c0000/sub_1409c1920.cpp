@@ -7,7 +7,7 @@ struct Struct_1409c1920_array {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int size;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1409c1920_array) == 0x20, "Struct_1409c1920_array layout");
@@ -18,7 +18,7 @@ extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int s
 
 extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (medium) */, unsigned int index /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
     s64 result = 0;
-    unsigned int size = array->unk18;  // src: GUESS (medium)
+    unsigned int size = array->size;  // src: GUESS (medium)
     if (count == size) {
         // Removing everything: release all elements and reset size.
         int** data = (int**)array->unk08;  // src: GUESS (medium)
@@ -30,7 +30,7 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
                     --remaining;
                 } while (remaining);
             }
-            array->unk18 = 0;
+            array->size = 0;
         }
     } else {
         char* base = (char*)array->unk08;  // src: GUESS (medium)
@@ -41,12 +41,12 @@ extern "C" __int64 sub_1409c1920(Struct_1409c1920_array* array /* src: GUESS (me
                 BSScript_BoundScript_DecRef(*elem++);
                 --remaining;
             } while (remaining);
-            size = array->unk18;
+            size = array->size;
             base = (char*)array->unk08;
         }
         // Shift the tail down over the removed range.
-        BSTArrayBase_MoveItems(&array->unk18, base, index, index + count, size - index - count, 8);
-        array->unk18 -= count;
+        BSTArrayBase_MoveItems(&array->size, base, index, index + count, size - index - count, 8);
+        array->size -= count;
     }
     return result;
 }

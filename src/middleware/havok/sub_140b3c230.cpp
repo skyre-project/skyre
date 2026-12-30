@@ -41,7 +41,7 @@ namespace {
 // Struct_140b3c230_last: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b3c230_last {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int infoVal;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3c230_last) == 0x30, "Struct_140b3c230_last layout");
 }
@@ -74,7 +74,7 @@ struct Struct_140b3c230_a4 {
     unsigned char _pad_C[0xC];
     void* unk18;  // 18
     unsigned char _pad_20[0xC];
-    unsigned int unk2C;  // 2C
+    unsigned int infoVal;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b3c230_a4) == 0x30, "Struct_140b3c230_a4 layout");
 }
@@ -120,7 +120,7 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
                 last = (Struct_140b3c230_last*)q;
                 q = (Struct_140b3c230_q*)q->unk18;
             } while (q);
-            infoVal = last->unk2C;
+            infoVal = last->infoVal;
             goto L18;
         }
         if (bodyFlags & 0x800000u) {
@@ -134,7 +134,7 @@ extern "C" char* sub_140b3c230(char* self, char* out /* src: GUESS (medium) */, 
     }
 
 L11:
-    infoVal = object->unk2C;
+    infoVal = object->infoVal;
 
 L18:
     hkpGroupFilter_isCollisionEnabled_3c490(self - 0x18, out, infoVal, unk2C);

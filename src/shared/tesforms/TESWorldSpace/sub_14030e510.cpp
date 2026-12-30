@@ -42,7 +42,7 @@ struct Struct_14030e510_regionEntry {
     unsigned char _pad_0[0x8];
     unsigned char unk08;  // 08
     unsigned char _pad_9[0x1];
-    unsigned char unk0A;  // 0A
+    unsigned char prio;  // 0A  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14030e510_regionEntry) == 0xB, "Struct_14030e510_regionEntry layout");
 }
@@ -53,8 +53,8 @@ struct Opaque_14030e510_poly;
 namespace {
 // Struct_14030e510_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14030e510_cur {
-    void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* poly;                        // 00  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14030e510_cur) == 0x10, "Struct_14030e510_cur layout");
 }
@@ -66,7 +66,7 @@ struct Struct_14030e510_item {
     unsigned int unk10;  // 10
     unsigned char _pad_14[0xC];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* subList;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
 };
 static_assert(sizeof(Struct_14030e510_item) == 0x38, "Struct_14030e510_item layout");
@@ -162,29 +162,29 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
             int bestPrio = -1;
             if (node) {
                 do {
-                    Struct_14030e510_item* item = (Struct_14030e510_item*)node->unk00;
+                    Struct_14030e510_item* item = (Struct_14030e510_item*)node->poly;
                     if (!item) {
                         break;
                     }
                     if (((item->unk10 >> 5) & 1) == 0 && (char*)item->unk30 == (char*)self) {
-                        Struct_14030e510_cur* subList = (Struct_14030e510_cur*)item->unk28;
-                        if (subList && (subList->unk08 != nullptr || subList->unk00 != nullptr)) {
+                        Struct_14030e510_cur* subList = (Struct_14030e510_cur*)item->subList;
+                        if (subList && (subList->next != nullptr || subList->poly != nullptr)) {
                             void* unkDb0 = g_pTESDataHandler->regionDataManager;
                             Struct_14030e510_vtbl* vtbl = (Struct_14030e510_vtbl*)*(void**)unkDb0;
                             TESRegionData* arg = TESRegionDataList_Find(item->unk20, 4);
                             Struct_14030e510_regionEntry* regionEntry = (Struct_14030e510_regionEntry*)((char* (*)(void*, void*))((const TESRegionDataManager_vtbl*)vtbl)->AsRegionDataMap)(unkDb0, arg);  // src: GUESS (low); class: GUESS (confidence: medium) (read, not recorded)
                             if (regionEntry) {
-                                Struct_14030e510_cur* cur = (Struct_14030e510_cur*)item->unk28;
+                                Struct_14030e510_cur* cur = (Struct_14030e510_cur*)item->subList;
                                 if (cur) {
                                     while (true) {
-                                        Opaque_14030e510_poly* poly = (Opaque_14030e510_poly*)cur->unk00;
+                                        Opaque_14030e510_poly* poly = (Opaque_14030e510_poly*)cur->poly;
                                         if (!poly) {
                                             goto next_item;
                                         }
                                         if (TESRegionPointList_IsInsideRegion((long long*)poly, (float*)&pt)) {
                                             break;
                                         }
-                                        cur = (Struct_14030e510_cur*)cur->unk08;
+                                        cur = (Struct_14030e510_cur*)cur->next;
                                         if (!cur) {
                                             goto next_item;
                                         }
@@ -192,12 +192,12 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                                     unsigned char flag = regionEntry->unk08;
                                     unsigned char prio;
                                     if (flag) {
-                                        if (!bestFlag || (int)regionEntry->unk0A > bestPrio) {
-                                            prio = regionEntry->unk0A;
+                                        if (!bestFlag || (int)regionEntry->prio > bestPrio) {
+                                            prio = regionEntry->prio;
                                             goto update_best;
                                         }
                                     } else if (!bestFlag) {
-                                        int p = regionEntry->unk0A;
+                                        int p = regionEntry->prio;
                                         if (p > bestPrio) {
                                             prio = p;
                                         update_best:
@@ -211,7 +211,7 @@ extern "C" char** sub_14030e510(TESWorldSpace* self /* src: GUESS (low) */, floa
                         }
                     }
                 next_item:
-                    node = (Struct_14030e510_cur*)node->unk08;
+                    node = (Struct_14030e510_cur*)node->next;
                 } while (node);
             }
         }

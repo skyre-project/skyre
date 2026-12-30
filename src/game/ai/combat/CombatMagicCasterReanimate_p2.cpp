@@ -31,7 +31,7 @@ struct Struct_1408377d0_node {
     unsigned long long unk00;           // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1408377d0_node) == 0x18, "Struct_1408377d0_node layout");
 }
@@ -95,12 +95,12 @@ bool CombatMagicCasterReanimate::CheckShouldEquip(CombatController* apCombatCont
         if (bucket) {
             Struct_1408377d0_node* node = &((Struct_1408377d0_node*)bucket)[(hashVal & (unsigned)(world->unk0C - 1))];  // src: GUESS (low)
             bool i;  // src: GUESS (low) (loop-termination flag over the bucket chain)
-            for (i = node->unk10 == nullptr; !i; i = (char*)node == (char*)world->unk18) {
+            for (i = node->next == nullptr; !i; i = (char*)node == (char*)world->unk18) {
                 if (node->unk00 == reinterpret_cast<unsigned long long>(MagicReanimateRestrictionTimerKey)) {
                     pos = (float*)((char*)world->unk30 + node->unk08);
                     goto LABEL_15;
                 }
-                node = (Struct_1408377d0_node*)node->unk10;
+                node = (Struct_1408377d0_node*)node->next;
             }
         }
         zeroKey = 0;

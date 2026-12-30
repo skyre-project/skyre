@@ -202,7 +202,7 @@ namespace {
 // Struct_140c082c0_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_a2 {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140c082c0_a2) == 0x10, "Struct_140c082c0_a2 layout");
@@ -221,7 +221,7 @@ static_assert(sizeof(Struct_140c082c0_elem) == 0x8, "Struct_140c082c0_elem layou
 namespace {
 // Struct_140c082c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140c082c0_entry {
-    unsigned short unk00;  // 00
+    unsigned short refId;  // 00  src: GUESS (low)
     unsigned char _pad_2[0x6];
     void* unk08;                        // 08
     int unk10;                          // 10
@@ -276,7 +276,7 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
     if (a3[2] < 1)
         return;
 
-    int count = a2->unk08;
+    int count = a2->count;
     int oldSize = ((Struct_140c082c0_a1*)a1)->unkB8;
     int count2 = count * 2;
     int hitCount = 0;
@@ -450,14 +450,14 @@ extern "C" void sub_140c082c0(__m128* a1, Struct_140c082c0_a2* a2, int* a3, Opaq
         if (cell > 0) {
             char* grid = ((Struct_140c082c0_a1*)a1)->unkF8;
             Struct_140c082c0_entry* entry = &((Struct_140c082c0_entry*)grid)[(int64_t)(cell - 1)];
-            int id0 = entry->unk00;
+            int id0 = entry->refId;
             bitmask[id0 >> 5] ^= 1u << (id0 & 0x1F);
             int n = entry->unk10 - 1;
             for (uint16_t* p = (uint16_t*)entry->unk08; n >= 0; --n) {
                 int id = *p++;
                 bitmask[id >> 5] ^= 1u << (id & 0x1F);
             }
-            uint16_t refId = entry->unk00;
+            uint16_t refId = entry->refId;
             char* nodes = (char*)mainArr->data;
             char* axData = (char*)axis0->data;
             char* endP = (char*)&((Struct_140c082c0_ax1Base_el*)axData)[(size_t)*(uint16_t*)&((Struct_140c082c0_nodes_el_b*)nodes)[(size_t)refId].unk0A];

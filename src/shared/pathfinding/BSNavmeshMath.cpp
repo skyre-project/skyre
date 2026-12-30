@@ -62,11 +62,11 @@ struct Struct_1411fc480_out {
     int type;  // 00  // src: FO4_PDB (confidence: high) (BSNavmeshMath::CSIResults::eType)
     unsigned char _pad_4[0x4];
     float unk08;                        // 08
-    float unk0C;                        // 0C
+    float rootE;                        // 0C  src: GUESS (low)
     float unk10;                        // 10
     unsigned char _pad_14[0x4];
     float unk18;                        // 18
-    float unk1C;                        // 1C
+    float rootG;                        // 1C  src: GUESS (low)
     float unk20;                        // 20
     unsigned char _pad_24[0x4];
 };
@@ -87,8 +87,8 @@ extern "C" char BSNavmeshMath_CircleLineIntersection(float* a1, float* a2, int* 
 namespace {
 // Struct_1411fc8b0_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411fc8b0_out {
-    int unk00;                          // 00
-    int unk04;                          // 04
+    int count;                          // 00  src: GUESS (low)
+    int signA;                          // 04  src: GUESS (low)
     float unk08;                        // 08
     float unk0C;                        // 0C
     int unk10;                          // 10
@@ -968,26 +968,26 @@ char BSNavmeshMath::CircleLineIntersection(float* circle /* src: GUESS (low) */,
                     rootH = rootF;
                 }
                 out->unk08 = rootC;
-                out->unk0C = rootE;
+                out->rootE = rootE;
                 out->unk18 = rootH;
-                out->unk1C = rootG;
+                out->rootG = rootG;
                 out->unk10 = (out->unk08 - base) * invPivot;
                 out->unk20 = (out->unk18 - base) * invPivot;
             } else {
                 out->type = 3;
                 t = -(ck * invA);
                 out->unk08 = t;
-                out->unk0C = invA * c;
+                out->rootE = invA * c;
                 out->unk10 = (t - base) * invPivot;
             }
         }
         if (swapped) {
             // swap the two x/y result pairs back to the caller's axis order
-            int bitsA = *(int*)&out->unk0C;
-            out->unk0C = out->unk08;
+            int bitsA = *(int*)&out->rootE;
+            out->rootE = out->unk08;
             *(int*)&out->unk08 = bitsA;
-            int bitsB = *(int*)&out->unk1C;
-            out->unk1C = out->unk18;
+            int bitsB = *(int*)&out->rootG;
+            out->rootG = out->unk18;
             *(int*)&out->unk18 = bitsB;
         }
     }
@@ -1149,7 +1149,7 @@ L6:
                 signA = 0;
                 outXA = dyChordA + dxScaledDiff;
             }
-            out->unk04 = signA;
+            out->signA = signA;
             count = 1;
             out->unk08 = outXA / centerDistSq;
             out->unk0C = outYA / centerDistSq;
@@ -1185,7 +1185,7 @@ L6:
         }
         result = count;
     }
-    out->unk00 = count;
+    out->count = count;
     return result;
 }
 

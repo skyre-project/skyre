@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_141608350_self) == 0xA0, "Struct_141608350_self layo
 namespace {
 // Struct_141608350_strData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141608350_strData {
-    char* unk00;  // 00
+    char* next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x10];
     unsigned long long unk18;  // 18
 };
@@ -38,7 +38,7 @@ extern "C" float sub_141608350(Struct_141608350_self* self /* src: GUESS (medium
     if (!((char*)self)[0xe0])
         strData = (Struct_141608350_strData*)&self->unk58;  // fallback block when flag at 0xe0 is clear
     if (strData->unk18 >= 0x10u)
-        strData = (Struct_141608350_strData*)strData->unk00;  // long strings are stored out-of-line
+        strData = (Struct_141608350_strData*)strData->next;  // long strings are stored out-of-line
     float out[2];  // src: GUESS (low)
     float span = self->unk14 - self->unk0C;  // src: GUESS (medium)
     MeasureTextExtent(g_pGFxDrawTextManager, out, strData, span, &self->unk98);

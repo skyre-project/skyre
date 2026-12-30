@@ -38,7 +38,7 @@ namespace {
 // Struct_1404d4b20_prev_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404d4b20_prev_2 {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404d4b20_prev_2) == 0x18, "Struct_1404d4b20_prev_2 layout");
 }
@@ -167,7 +167,7 @@ extern "C" void* sub_1404d4b20(clib::BSTScatterTableBody* table /* src: GUESS (m
                             Struct_1404d4b20_prev_2* prev = (Struct_1404d4b20_prev_2*)home->unk10;  // src: GUESS (low)
                             while ((char*)prev != (char*)bucket) {
                                 home = (Struct_1404d4b20_home*)prev;
-                                prev = (Struct_1404d4b20_prev_2*)prev->unk10;
+                                prev = (Struct_1404d4b20_prev_2*)prev->next;
                             }
                             if (spare) {
                                 copy16(spare, bucket);

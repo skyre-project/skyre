@@ -11,7 +11,7 @@ struct Struct_1409f2e80_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -83,7 +83,7 @@ extern "C" void sub_1409f2e80(Struct_1409f2e80_self* self /* src: GUESS (high) *
     }
     {
         // second list at +0x30, count at +0x40; erase item by shifting the tail down
-        unsigned count /* src: GUESS (medium) */ = self->unk40;
+        unsigned count /* src: GUESS (medium) */ = self->count;
         unsigned index /* src: GUESS (medium) */ = 0xFFFFFFFFu;
         unsigned i /* src: GUESS (low) */ = 0;
         if (count) {
@@ -94,8 +94,8 @@ extern "C" void sub_1409f2e80(Struct_1409f2e80_self* self /* src: GUESS (high) *
             if (index != 0xFFFFFFFFu) {
                 int moveCount /* src: GUESS (low) */ = 1;
                 if (count - index == 1) moveCount = count - index - 1;
-                BSTArrayBase_MoveItems(&self->unk40, self->unk30, index, count - moveCount, moveCount, 8);
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->count, self->unk30, index, count - moveCount, moveCount, 8);
+                --self->count;
             }
         }
     }

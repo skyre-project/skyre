@@ -27,7 +27,7 @@ namespace {
 // Struct_1409c91e0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409c91e0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* listeners;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -38,9 +38,9 @@ static_assert(sizeof(Struct_1409c91e0_self) == 0x20, "Struct_1409c91e0_self layo
 namespace {
 // Struct_1409c91e0_listenerArr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1409c91e0_listenerArr {
-    void* unk00;  // 00
+    void* entries;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int entryCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1409c91e0_listenerArr) == 0x18, "Struct_1409c91e0_listenerArr layout");
@@ -81,16 +81,16 @@ struct Elem {
 extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium) */, bool flag /* src: GUESS (medium) */) {
     // notify each listener with a fresh bool payload
     for (unsigned idx = 0; idx < self->unk18; ++idx) {  // src: GUESS (medium)
-        Elem* listeners = (Elem*)self->unk08;  // src: GUESS (medium)
+        Elem* listeners = (Elem*)self->listeners;  // src: GUESS (medium)
         void* listener = listeners[idx].obj;  // src: GUESS (medium)
         Variant payload(flag);  // src: GUESS (medium)
         (*(void (**)(void*, unsigned, Variant*))(*(char**)listener + 0x158))(listener, listeners[idx].arg, &payload);
     }
     // release the listener entries and clear the array
-    Struct_1409c91e0_listenerArr* listenerArr = (Struct_1409c91e0_listenerArr*)&self->unk08;  // src: GUESS (medium)
-    Struct_1409c91e0_entries* entries = (Struct_1409c91e0_entries*)listenerArr->unk00;  // src: GUESS (medium)
+    Struct_1409c91e0_listenerArr* listenerArr = (Struct_1409c91e0_listenerArr*)&self->listeners;  // src: GUESS (medium)
+    Struct_1409c91e0_entries* entries = (Struct_1409c91e0_entries*)listenerArr->entries;  // src: GUESS (medium)
     if (entries) {
-        unsigned entryCount = listenerArr->unk10;  // src: GUESS (medium)
+        unsigned entryCount = listenerArr->entryCount;  // src: GUESS (medium)
         if (entryCount) {
             void** entryPtr = (void**)&entries->unk10;  // src: GUESS (medium)
             u64 remaining = entryCount;  // src: GUESS (low)
@@ -106,6 +106,6 @@ extern "C" void sub_1409c91e0(Struct_1409c91e0_self* self /* src: GUESS (medium)
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(listenerArr);
-        listenerArr->unk10 = 0;
+        listenerArr->entryCount = 0;
     }
 }

@@ -13,7 +13,7 @@ struct Struct_140df3430_src {
     void* unk28;                        // 28
     void* unk30;                        // 30
     unsigned char _pad_38[0x38];
-    unsigned char unk70;  // 70
+    unsigned char debugHeap;  // 70  src: GUESS (medium)
     unsigned char _pad_71[0x7];
 };
 static_assert(sizeof(Struct_140df3430_src) == 0x78, "Struct_140df3430_src layout");
@@ -91,7 +91,7 @@ extern "C" void* sub_140df3430(GFxLoaderImpl* loaderImpl, Struct_140df3430_src* 
     self->LoadProcesses = &self->LoadProcesses;
     self->unk40 = &self->LoadProcesses;
     GLock_ctor(&(*(unsigned char(*)[40])(&self->LoadProcessesLock_cs)), 0);
-    self->DebugHeap = src->unk70;
+    self->DebugHeap = src->debugHeap;
 
     mm = GMemory_pGlobalHeap;
     stateBag = (Struct_140df3430_v7*)mm->vtbl->Alloc_A(mm, 0x60, 0);

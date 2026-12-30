@@ -42,9 +42,9 @@ namespace {
 struct Struct_140dd9260_a2 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    unsigned short unk08;               // 08
-    unsigned char unk0A;                // 0A
-    unsigned char unk0B;                // 0B
+    unsigned short keyCode;               // 08  src: GUESS (medium)
+    unsigned char asciiCode;                // 0A  src: GUESS (medium)
+    unsigned char controllerIndex;                // 0B  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140dd9260_a2) == 0x10, "Struct_140dd9260_a2 layout");
@@ -86,7 +86,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
             if ((*(bool (**)(char*, char*, unsigned long long*, char*))(*(uint64_t*)subObj + 0x58))(
                     subObj, (char*)&environment->unkF0, (unsigned long long*)&keyString, buffer)) {
                 if (environment->unkF8 >= 6u &&
-                    GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
+                    GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->controllerIndex)) {
                     Struct_140d4aca0* actionEntry = (Struct_140d4aca0*)GFxMovieRoot_ActionQueueType_InsertEntry((char*)&movieRoot->unk2510, 4);
                     if (actionEntry) {
                         __m128i keyPayload = _mm_loadu_si128((const __m128i*)object);
@@ -111,16 +111,16 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
     if (object->unk00 == 0x40) {
         if ((*modifierFlags & 0x10000) == 0) {
             EventObj ev1;
-            ev1.keyCode = object->unk08;
-            ev1.asciiCode = object->unk0A;
+            ev1.keyCode = object->keyCode;
+            ev1.asciiCode = object->asciiCode;
             ev1.type = 0x20000;
             ev1.wcharCode = 0;
             ev1.controllerIdx = 0;
             if (((bool (*)(char*, EventObj*))((const GFxButtonCharacter_vtbl*)self->__vftable)->OnButtonEvent)((char*)self, &ev1))
                 *modifierFlags |= 0x10000u;
         }
-        if (GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->unk0B)) {
-            uint16_t unk08 = object->unk08;
+        if (GFxMovieRoot_IsKeyboardFocused((char*)movieRoot, self, (uint32_t)(int32_t)(int8_t)object->controllerIndex)) {
+            uint16_t unk08 = object->keyCode;
             if (unk08 == 0xD || unk08 == 0x20) {
                 bool proceed = ((bool (*)(char*))((const GFxButtonCharacter_vtbl*)self->__vftable)->IsFocusRectEnabled)((char*)self);
                 if (!proceed) {
@@ -132,7 +132,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                 }
                 if (proceed) {
                     EventObj ev2;
-                    ev2.controllerIdx = object->unk0B;
+                    ev2.controllerIdx = object->controllerIndex;
                     ev2.type = 0x400;
                     ev2.keyCode = 0xD;
                     ev2.asciiCode = 0;
@@ -143,7 +143,7 @@ extern "C" bool sub_140dd9260(GFxButtonCharacter* self, Struct_140dd9260_a2* obj
                     (*(void (**)(char*, float, uint32_t))(*(uint64_t*)movieRoot + 0x128))((char*)movieRoot, 0.0f, 0);
 
                     EventObj ev3;
-                    ev3.controllerIdx = object->unk0B;
+                    ev3.controllerIdx = object->controllerIndex;
                     ev3.type = 0x800;
                     ev3.keyCode = 0xD;
                     ev3.asciiCode = 0;

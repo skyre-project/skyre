@@ -59,7 +59,7 @@ struct Struct_14148c900_it {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
     void* unk10;                        // 10
-    Struct_14148c900_it* unk18;         // 18
+    Struct_14148c900_it* nextOfHead;         // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14148c900_it) == 0x20, "Struct_14148c900_it layout");
 }
@@ -153,7 +153,7 @@ retry:
             if (sharedPair[0]) _InterlockedIncrement(sharedPair[0]);
             *(volatile long**)&newNode->unk10 = sharedPair[1];
             if (sharedPair[1]) _InterlockedIncrement(sharedPair[1]);
-            *(char**)&newNode->unk18 = nextOfHead;
+            *(char**)&newNode->nextOfHead = nextOfHead;
             head->unk18 = newNode;
         } else {
             for (it = (Struct_14148c900_it_2*)prev->unk18; (char*)it != (char*)head; it = (Struct_14148c900_it_2*)it->unk18)

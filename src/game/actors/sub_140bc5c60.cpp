@@ -9,7 +9,7 @@ namespace {
 // Struct_140bc5c60_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc5c60_cur {
     unsigned char _pad_0[0x18];
-    long long unk18;  // 18
+    long long nextNode;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc5c60_cur) == 0x20, "Struct_140bc5c60_cur layout");
 }
@@ -28,7 +28,7 @@ namespace {
 // Struct_140bc5c60_ctxCur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc5c60_ctxCur {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long handler;                    // 08  src: GUESS (low)
     unsigned int unk10;                 // 10
     unsigned char _pad_14[0x4];
 };
@@ -125,10 +125,10 @@ extern "C" long long sub_140bc5c60(Struct_140bc5c60_ring* ring /* src: GUESS (me
         cur = (Struct_140bc5c60_cur*)detached;
         if (cur) {
             do {
-                nextNode = cur->unk18;
-                cur->unk18 = 0;
+                nextNode = cur->nextNode;
+                cur->nextNode = 0;
                 ReleaseCacheEntry(ctxCur->unk00, cur);
-                handler = ctxCur->unk08;
+                handler = ctxCur->handler;
                 if (handler)
                     ret = ((long long (*)(long long))(*(const BSResource__IEntryDB__NotifyLoadDone_vtbl**)handler)->operator_)(handler);
                 ++ctxCur->unk10;

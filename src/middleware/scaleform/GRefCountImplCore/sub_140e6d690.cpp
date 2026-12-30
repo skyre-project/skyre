@@ -38,8 +38,8 @@ namespace {
 // Struct_140e6d690_v13: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e6d690_v13 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
-    long long unk18;                    // 18
+    long long chainNext;                    // 10  src: GUESS (low)
+    long long homeSlot;                    // 18  src: GUESS (low)
     unsigned char unk20[0x10];  // +20
     long long unk30;  // 30
 };
@@ -69,7 +69,7 @@ LABEL_6:;
     Struct_140e6d690_v13* homeEntry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)self->unk00)[homeSlot];
     long long result;
     if (chainNext == -2) {
-        homeEntry->unk10 = -1;
+        homeEntry->chainNext = -1;
         *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
         result = (long long)key->unk08;
         homeEntry->unk30 = *(long long*)result;
@@ -79,30 +79,30 @@ LABEL_6:;
             result = table->unk08 & (result + 1);
         } while (((Struct_140e6e410_unk00_el*)table)[result].unk10 != -2);
         Struct_140e6d690_v13* entry = (Struct_140e6d690_v13*)&((Struct_140e6e410_unk00_el*)table)[result];
-        long long unk18 = homeEntry->unk18;
+        long long unk18 = homeEntry->homeSlot;
         if (unk18 == (long long)homeSlot) {
-            entry->unk10 = chainNext;
-            entry->unk18 = homeEntry->unk18;
+            entry->chainNext = chainNext;
+            entry->homeSlot = homeEntry->homeSlot;
             *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
             entry->unk30 = homeEntry->unk30;
             *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
             homeEntry->unk30 = *(long long*)key->unk08;
-            homeEntry->unk10 = result;
+            homeEntry->chainNext = result;
         } else {
             long long* chainLink = &((long long*)table)[(5 * unk18 + 2)];
             for (long long i = *chainLink; *chainLink != (long long)homeSlot; i = *chainLink)
                 chainLink = &((long long*)table)[(5 * i + 2)];
-            entry->unk10 = chainNext;
-            entry->unk18 = homeEntry->unk18;
+            entry->chainNext = chainNext;
+            entry->homeSlot = homeEntry->homeSlot;
             *(__m128i*)&entry->unk20[0] = *(__m128i*)&homeEntry->unk20[0];
             entry->unk30 = homeEntry->unk30;
             *chainLink = result;
             *(__m128i*)&homeEntry->unk20[0] = *(__m128i*)key->unk00;
             result = (long long)key->unk08;
             homeEntry->unk30 = *(long long*)result;
-            homeEntry->unk10 = -1;
+            homeEntry->chainNext = -1;
         }
     }
-    homeEntry->unk18 = homeSlot;
+    homeEntry->homeSlot = homeSlot;
     return result;
 }

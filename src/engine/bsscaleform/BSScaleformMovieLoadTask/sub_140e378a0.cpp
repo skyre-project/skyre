@@ -9,7 +9,7 @@ struct GMemoryHeap;
 namespace {
 // Struct_140e378a0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e378a0_self {
-    int unk00;  // 00
+    int state;  // 00  src: GUESS (medium)
     unsigned char _pad_4[0x4];
     unsigned long long unk08;           // 08
     unsigned long long unk10;           // 10
@@ -17,12 +17,12 @@ struct Struct_140e378a0_self {
     unsigned long long unk20;           // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
-    unsigned int unk38;                 // 38
-    unsigned short unk3C;               // 3C
+    unsigned int tint;                 // 38  src: GUESS (medium)
+    unsigned short packed;               // 3C  src: GUESS (medium)
     unsigned short unk3E;               // 3E
-    unsigned char unk40;                // 40
+    unsigned char flagByte;                // 40  src: GUESS (medium)
     unsigned char _pad_41[0x1];
-    unsigned short unk42;  // 42
+    unsigned short flagWord;  // 42  src: GUESS (medium)
     unsigned char _pad_44[0x4];
     unsigned char unk48[0x8];  // 48  src: SHAPE (embedded object: address only)
 };
@@ -73,7 +73,7 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
     loc.ptrPair[0] = 0;
     loc.ptrPair[1] = 0;
     loc.flagWord = 0;
-    self->unk00 = loc.state;
+    self->state = loc.state;
     GString_assign_fd1f0(&self->unk08, loc.handleA);
     self->unk10 = loc.handleA[1];
     GString_assign_fd1f0(&self->unk18, loc.handleB);
@@ -91,11 +91,11 @@ extern "C" void sub_140e378a0(Struct_140e378a0_self* self /* src: GUESS (medium)
         GFxFontHandle_Release(self->unk30);
     refObj = (int*)loc.ptrPair[1];
     self->unk30 = refObj;
-    self->unk38 = loc.tint;
-    self->unk3C = loc.packed;
+    self->tint = loc.tint;
+    self->packed = loc.packed;
     self->unk3E = (unsigned int)loc.packed >> 16;
-    self->unk40 = loc.flagByte;
-    self->unk42 = loc.flagWord;
+    self->flagByte = loc.flagByte;
+    self->flagWord = loc.flagWord;
     // Drop the local references; the last release goes through the vtable.
     if (refObj)
         GFxFontHandle_Release(refObj);

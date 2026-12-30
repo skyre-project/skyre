@@ -16,7 +16,7 @@ struct Struct_140e13d50_p {
     void* unk08;                        // 08
     unsigned char _pad_10[0x10];
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* mutexMemory;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     unsigned int unk38;                 // 38
     unsigned char _pad_3C[0x4];
@@ -82,7 +82,7 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
             } else {
                 mutexMemory = 0;
             }
-            p->unk28 = mutexMemory;
+            p->mutexMemory = mutexMemory;
             Struct_140e13d50_v7* unk30 = (Struct_140e13d50_v7*)GMemory_pGlobalHeap->vtbl->Alloc_A(GMemory_pGlobalHeap, 0x40, 0);
             if (unk30) {
                 GLock_ctor(unk30, 0);
@@ -101,9 +101,9 @@ extern "C" long long sub_140e13d50(Opaque_140e13d50_a1* thread /* src: GUESS (me
     }
     Struct_140e13d50_p* object = (Struct_140e13d50_p*)GThreadList_pRunningThreads;
     Opaque_140e13d50_v11* threadRef = (Opaque_140e13d50_v11*)((void*)thread);
-    Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->unk28;
+    Struct_140e13d50_v5* unk28 = (Struct_140e13d50_v5*)(char*)object->mutexMemory;
     if (!WaitForSingleObject((HANDLE)unk28->unk00, 0xFFFFFFFF))
         ++unk28->unk0C;
     GHashSetBase_GThread_Set(object, object, &threadRef);
-    return GMutexImpl_Unlock(object->unk28, (char*)&object->unk08);
+    return GMutexImpl_Unlock(object->mutexMemory, (char*)&object->unk08);
 }

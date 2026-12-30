@@ -40,7 +40,7 @@ namespace {
 // Struct_140d460c0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d460c0_slot {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* charRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d460c0_slot) == 0x10, "Struct_140d460c0_slot layout");
 }
@@ -94,7 +94,7 @@ extern "C" void sub_140d460c0(GFxMovieRoot* movieRoot /* src: GUESS (medium) */,
         do {
             Struct_140d460c0_slot* slot = (Struct_140d460c0_slot*)((Struct_140d460c0_a1_el*)movieRoot)[i + 0x7B].unk00;
             if (slot) {
-                unsigned int* charRef = (unsigned int*)slot->unk08;
+                unsigned int* charRef = (unsigned int*)slot->charRef;
                 if (charRef) {
                     ++charRef[2];
                     ++charRef[2];

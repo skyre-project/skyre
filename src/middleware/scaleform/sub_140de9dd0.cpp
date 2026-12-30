@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_140de9dd0_v3) == 0x18, "Struct_140de9dd0_v3 layout")
 namespace {
 // Struct_140de9dd0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140de9dd0_a2 {
-    long long unk00;                    // 00
+    long long foundMap;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
 };
 static_assert(sizeof(Struct_140de9dd0_a2) == 0x10, "Struct_140de9dd0_a2 layout");
@@ -83,7 +83,7 @@ extern "C" long long* sub_140de9dd0(long long* hash /* src: GUESS (low) */, Stru
         foundMap = nullptr;
         unk08 = 0;
     }
-    out->unk00 = (long long)foundMap;
+    out->foundMap = (long long)foundMap;
     out->unk08 = unk08;
     return result;
 }

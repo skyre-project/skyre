@@ -66,7 +66,7 @@ namespace {
 // Struct_1408b9550_sub: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b9550_sub {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int flags;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1408b9550_sub) == 0x30, "Struct_1408b9550_sub layout");
@@ -77,12 +77,12 @@ struct Struct_1408b9550_frame {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x18];
-    unsigned int unk28;                 // 28
-    unsigned int unk2C;                 // 2C
+    unsigned int attackerId;                 // 28  src: GUESS (low)
+    unsigned int victimId;                 // 2C  src: GUESS (low)
     unsigned char _pad_30[0x98];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;                        // D0
+    void* attacker;                        // D0  src: GUESS (low)
     void* unkD8;                        // D8
 };
 static_assert(sizeof(Struct_1408b9550_frame) == 0xE0, "Struct_1408b9550_frame layout");
@@ -143,10 +143,10 @@ void CombatBehaviorAttack::Enter() {
     Actor* attacker;  // src: GUESS (confidence: low) (read off the code: attacker -> Actor)
     unsigned int attackerId;
     if (frame->unkC8 != 0) {
-        attacker = (Actor*)frame->unkD0;
+        attacker = (Actor*)frame->attacker;
         attackerId = 0;
     } else {
-        attackerId = frame->unk28;
+        attackerId = frame->attackerId;
         attacker = nullptr;
     }
 
@@ -171,7 +171,7 @@ void CombatBehaviorAttack::Enter() {
         victim = (char*)frame2->unkD8;
         victimId = 0;
     } else {
-        victimId = frame2->unk2C;
+        victimId = frame2->victimId;
         victim = nullptr;
     }
 
@@ -201,7 +201,7 @@ void CombatBehaviorAttack::Enter() {
                 Struct_1408b9550_sub* sub = (Struct_1408b9550_sub*)*(char**)Actor_GetCurrentAttackData((char*)attacker);
                 unsigned int code = 0x1A;
                 if (sub != nullptr) {
-                    unsigned int flags = sub->unk28;
+                    unsigned int flags = sub->flags;
                     code = ((flags >> 2) & 1) ? 0x1B : 0x1A;
                 }
                 Struct_1408b9550_c* cur2 = (Struct_1408b9550_c*)*slot;

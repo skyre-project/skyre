@@ -41,8 +41,8 @@ struct Struct_14160bdc0_self {
     float unk0C;                        // 0C
     float unk10;                        // 10
     unsigned char _pad_14[0x14];
-    void* unk28;                        // 28
-    void* unk30;                        // 30
+    void* elemBegin;                        // 28  src: GUESS (low)
+    void* elemEnd;                        // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14160bdc0_self) == 0x38, "Struct_14160bdc0_self layout");
 }
@@ -101,8 +101,8 @@ __forceinline const char* c_str_at(char* base) {  // src: GUESS (medium)
 
 extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium) */, const char* text /* src: GUESS (medium) */) {
     if (self->unk00 == 0) {
-        char** elemBegin = (char**)self->unk28;  // src: GUESS (medium)
-        char** elemEnd = (char**)self->unk30;  // src: GUESS (medium)
+        char** elemBegin = (char**)self->elemBegin;  // src: GUESS (medium)
+        char** elemEnd = (char**)self->elemEnd;  // src: GUESS (medium)
         Struct_14160bdc0_back* back = (Struct_14160bdc0_back*)elemBegin[(elemEnd - elemBegin) - 1];  // src: GUESS (medium)
         const char* lastStr = c_str_at((char*)&back->unk58);  // src: GUESS (medium)
 
@@ -121,16 +121,16 @@ extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium)
 
         std_string_append_14530(&combined, text, textLen);
 
-        elemBegin = (char**)self->unk28;
-        elemEnd = (char**)self->unk30;
+        elemBegin = (char**)self->elemBegin;
+        elemEnd = (char**)self->elemEnd;
         UI_Text_SetText((UI_Text*)elemBegin[(elemEnd - elemBegin) - 1], &combined);
 
         float right = self->unk0C;  // src: GUESS (medium)
         float top = self->unk08;  // src: GUESS (medium)
         float left = self->unk04;  // src: GUESS (medium)
 
-        elemBegin = (char**)self->unk28;
-        elemEnd = (char**)self->unk30;
+        elemBegin = (char**)self->elemBegin;
+        elemEnd = (char**)self->elemEnd;
         Struct_14160bdc0_lastElem* lastElem = (Struct_14160bdc0_lastElem*)elemBegin[(elemEnd - elemBegin) - 1];  // src: GUESS (medium)
 
         float width = lastElem->unk14 - lastElem->unk0C;  // src: GUESS (medium)
@@ -148,8 +148,8 @@ extern "C" void sub_14160bdc0(Struct_14160bdc0_self* self /* src: GUESS (medium)
         }
 
         float bottom = top + height;  // src: GUESS (medium)
-        elemBegin = (char**)self->unk28;
-        elemEnd = (char**)self->unk30;
+        elemBegin = (char**)self->elemBegin;
+        elemEnd = (char**)self->elemEnd;
         char* target = elemBegin[(elemEnd - elemBegin) - 1];  // src: GUESS (medium)
 
         float rect[4];  // src: GUESS (medium)

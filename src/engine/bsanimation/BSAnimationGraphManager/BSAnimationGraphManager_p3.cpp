@@ -17,7 +17,7 @@ struct Struct_140bc00b0_Obj_d {
     unsigned char unk70[0x30];          // 70
     unsigned long long unkA0;           // A0
     unsigned long long unkA8;           // A8
-    unsigned int unkB0;                 // B0
+    unsigned int index;                 // B0  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140bc00b0_Obj_d) == 0xB8, "Struct_140bc00b0_Obj_d layout");
 }
@@ -126,15 +126,15 @@ struct Obj : Base {
         Struct_140bc00b0_Obj_d* d = (Struct_140bc00b0_Obj_d*)this;  // src: GUESS (medium) -- base address for the offset macros
         d->unkA0 = 0;
         d->unkA8 = 0;
-        d->unkB0 = 0;
+        d->index = 0;
         BSTSmallArray_NiPointer8_Assign(ctx, d->unk40);
-        unsigned index = d->unkB0;  // src: GUESS (medium) -- element index into the 0x40 array
+        unsigned index = d->index;  // src: GUESS (medium) -- element index into the 0x40 array
         Guard g(&d->unkA0);  // src: GUESS (medium) -- scope guard for the lock at +0xa0
         if (index < d->unk50) {
-            BSTEventSource_UnregisterSink_c2dd0(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[d->unkB0] + 0x68, this);
+            BSTEventSource_UnregisterSink_c2dd0(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[d->index] + 0x68, this);
             BSTEventSource_BSAnimationGraphEvent_AddEventSink(((char**)(arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40)))[index] + 0x68, this);
             BSAnimationGraphVariableCache_SetAnimationGraph(d->unk70, arrdata((Struct_140bc00b0_arrdata_arr*)d->unk40) + 8ull * index);
-            d->unkB0 = index;
+            d->index = index;
         }
     }
     static void* operator new(size_t, void* p) { return p; }

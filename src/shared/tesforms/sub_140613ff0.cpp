@@ -33,7 +33,7 @@ namespace {
 // Struct_140613ff0_prevEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140613ff0_prevEntry {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* sentinel;  // 18  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140613ff0_prevEntry) == 0x20, "Struct_140613ff0_prevEntry layout");
 }
@@ -63,7 +63,7 @@ extern "C" bool sub_140613ff0(clib::BSTScatterTable* self, int* key /* src: GUES
                     Struct_140613ff0_nextEntry* nextEntry = (Struct_140613ff0_nextEntry*)*nextSlot;  // src: GUESS (medium) next entry in chain
                     if ((char*)nextEntry == (char*)self->sentinel) {
                         // last entry in chain: relink predecessor to the tail sentinel
-                        if (prevEntry != 0) prevEntry->unk18 = (char*)self->sentinel;
+                        if (prevEntry != 0) prevEntry->sentinel = (char*)self->sentinel;
                         *nextSlot = 0;
                     } else {
                         *nextSlot = 0;

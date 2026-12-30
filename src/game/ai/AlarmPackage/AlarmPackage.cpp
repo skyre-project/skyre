@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_1407b8300_node) == 0x8, "Struct_1407b8300_node layou
 namespace {
 // Struct_1407b7fa0_newNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b7fa0_newNode {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long crimes;           // 00  src: GUESS (medium)
+    unsigned long long crimesNext;           // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b7fa0_newNode) == 0x10, "Struct_1407b7fa0_newNode layout");
 }
@@ -45,7 +45,7 @@ namespace {
 // Struct_1407b7fa0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b7fa0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b7fa0_node) == 0x10, "Struct_1407b7fa0_node layout");
 }
@@ -54,7 +54,7 @@ namespace {
 // Struct_1407b8300_link: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b8300_link {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1407b8300_link) == 0x10, "Struct_1407b8300_link layout");
 }
@@ -219,17 +219,17 @@ long long AlarmPackage::Copy(void* other /* src: GUESS (medium) */) {
                     Struct_1407b7fa0_newNode* rawMem = (Struct_1407b7fa0_newNode*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x10, 0, 0);  // src: GUESS (medium)
                     Struct_1407b7fa0_newNode* newNode = rawMem;  // src: GUESS (low)
                     if (rawMem) {
-                        newNode->unk00 = this->crimes;
-                        newNode->unk08 = 0;
+                        newNode->crimes = this->crimes;
+                        newNode->crimesNext = 0;
                     } else {
                         newNode = nullptr;
                     }
-                    newNode->unk08 = (unsigned long long)this->crimesNext;
+                    newNode->crimesNext = (unsigned long long)this->crimesNext;
                     *(void**)&this->crimesNext = newNode;
                     result = node->unk00;
                 }
                 this->crimes = result;
-                node = (Struct_1407b7fa0_node*)node->unk08;
+                node = (Struct_1407b7fa0_node*)node->next;
             } while (node);
         }
     }
@@ -258,7 +258,7 @@ void AlarmPackage::SaveGame(BGSSaveFormBuffer* buf /* src: GUESS (high) */) {
                 buf->SaveDataEndian(&word, 2u);
                 ++count;
             }
-            link = (Struct_1407b8300_link*)link->unk08;
+            link = (Struct_1407b8300_link*)link->next;
         } while (link);
     }
     buf->WriteVariableSizedInt(count, countOffset);

@@ -30,7 +30,7 @@ struct Struct_1403a2b60_owner {
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* elements;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403a2b60_owner) == 0x28, "Struct_1403a2b60_owner layout");
 }
@@ -41,7 +41,7 @@ extern "C" MemoryManager DAT_14369a810;
 extern "C" int DAT_14369ac98;
 
 extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (low) object holding the element array */) {
-    Struct_1403a2b60_elements* elements = (Struct_1403a2b60_elements*)owner->unk20;  // src: GUESS (medium) array base at +0x20
+    Struct_1403a2b60_elements* elements = (Struct_1403a2b60_elements*)owner->elements;  // src: GUESS (medium) array base at +0x20
     long long ret;  // src: GUESS (low) return value of the pool release
     if (elements) {
         unsigned remaining = owner->unk04;  // src: GUESS (medium) element count
@@ -55,14 +55,14 @@ extern "C" long long sub_1403a2b60(Struct_1403a2b60_owner* owner /* src: GUESS (
                 }
                 ++elements;
             } while (remaining);
-            elements = (Struct_1403a2b60_elements*)owner->unk20;
+            elements = (Struct_1403a2b60_elements*)owner->elements;
         }
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         // Return the array block to the pool allocator.
         ret = ((long long (*)(char*, void*, bool))MemoryManager_Deallocate_de6a0)((char*)&MemoryManager_Instance_cbuffer, elements, false);
         *(long long*)&owner->unk04 = 0;
-        owner->unk20 = 0;
+        owner->elements = 0;
         owner->unk0C = 0;
     } else {
         *(long long*)&owner->unk04 = 0;

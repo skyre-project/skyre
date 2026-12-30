@@ -22,7 +22,7 @@ namespace {
 // Struct_140983070_perk_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140983070_perk_2 {
     unsigned char _pad_0[0x51];
-    signed char unk51;  // 51
+    signed char perkRank;  // 51  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140983070_perk_2) == 0x52, "Struct_140983070_perk_2 layout");
 }
@@ -76,7 +76,7 @@ namespace {
 // Struct_140983070_hit: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140983070_hit {
     unsigned char _pad_0[0x40];
-    Struct_140983070_perk* unk40;  // 40
+    Struct_140983070_perk* perk;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140983070_hit) == 0x48, "Struct_140983070_hit layout");
 }
@@ -137,7 +137,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
 
         Struct_140983070_hit* hit = (Struct_140983070_hit*)vis.res;  // src: GUESS (medium)
         if (hit) {
-            Struct_140983070_perk_2* perk = (Struct_140983070_perk_2*)hit->unk40;  // src: GUESS (medium)
+            Struct_140983070_perk_2* perk = (Struct_140983070_perk_2*)hit->perk;  // src: GUESS (medium)
             typedef bool (*fn_69f920)(char*, char*);
             bool hasPerk = ((fn_69f920)&Actor_HasPerk)(g_pPlayer, (char*)perk);  // src: GUESS (high)
 
@@ -150,7 +150,7 @@ extern "C" unsigned int sub_140983070(_A0xd9af04ff__pdateConstellationAnims* sel
             if (hasPerk) {
                 eventTag = g_strOwn;
             } else {
-                int perkRank = perk->unk51;  // src: GUESS (low)
+                int perkRank = perk->perkRank;  // src: GUESS (low)
                 typedef unsigned short (*fn_6797a0)(char*);
                 unsigned short rankLimit = ((fn_6797a0)&Actor_GetLevel)(g_pPlayer);  // src: GUESS (low)
                 if (perkRank >= (int)rankLimit || !TESCondition_IsTrue_a6e20(((Struct_140983070_perk_3*)perk)->unk58, g_pPlayer, nullptr)) {

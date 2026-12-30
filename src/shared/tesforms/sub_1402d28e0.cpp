@@ -20,7 +20,7 @@ namespace {
 // Struct_1402d28e0_CheckFilter_ctx: the fields this code uses; src: SHAPE (1 accesses, class not known)
 struct Struct_1402d28e0_CheckFilter_ctx {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* filter;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d28e0_CheckFilter_ctx) == 0x10, "Struct_1402d28e0_CheckFilter_ctx layout");
 }
@@ -31,7 +31,7 @@ struct Struct_1402d28e0_filter {
     unsigned char _pad_0[0x40];
     unsigned char unk40;  // 40
     unsigned char _pad_41[0x27];
-    void* unk68;  // 68
+    void* cellCoords;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d28e0_filter) == 0x70, "Struct_1402d28e0_filter layout");
 }
@@ -54,7 +54,7 @@ static_assert(sizeof(Struct_1402d28e0_refSlot) == 0x8, "Struct_1402d28e0_refSlot
 namespace {
 // Struct_1402d28e0_slot0: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d28e0_slot0 {
-    Struct_1402d28e0_ref* unk00;  // 00
+    Struct_1402d28e0_ref* ref;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d28e0_slot0) == 0x8, "Struct_1402d28e0_slot0 layout");
 }
@@ -63,11 +63,11 @@ namespace {
 // Struct_1402d28e0_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d28e0_ctx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* filter;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     void* unk18;                        // 18
     void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* outPos;                        // 28  src: GUESS (low)
     void* unk30;                        // 30
     void* unk38;                        // 38
 };
@@ -99,7 +99,7 @@ struct RefGuard {
 };
 
 __forceinline bool CheckFilter(Struct_1402d28e0_CheckFilter_ctx* ctx /* src: GUESS (medium) */, char* ref /* src: GUESS (medium) */) {
-    char* filter = ctx->unk08;  // src: GUESS (medium)
+    char* filter = ctx->filter;  // src: GUESS (medium)
     if ((((Struct_1402d28e0_filter*)filter)->unk40 & 1) != 0)
         return true;
     return TESObjectCELL_IsPointInCellExterior(filter, (char*)&((TESObjectREFR*)ref)->data.location.x);
@@ -123,9 +123,9 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
     char* ref = guard.p;  // src: GUESS (medium)
     if (ref && !CheckBit5((Struct_1402d28e0_CheckBit13_filter*)ref)) {
         Struct_1402d28e0_slot0* slot0 = (Struct_1402d28e0_slot0*)ctx->unk00;  // src: GUESS (low)
-        if (!slot0->unk00 && (void*)((TESObjectREFR*)ref)->data.objectReference == g_pTESObjectSTAT) {
+        if (!slot0->ref && (void*)((TESObjectREFR*)ref)->data.objectReference == g_pTESObjectSTAT) {
             if (CheckFilter((Struct_1402d28e0_CheckFilter_ctx*)ctx, ref))
-                *(char**)&slot0->unk00 = ref;
+                *(char**)&slot0->ref = ref;
         }
 
         Struct_1402d28e0_refSlot* slot1 = (Struct_1402d28e0_refSlot*)ctx->unk10;  // src: GUESS (low)
@@ -160,12 +160,12 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
                         float x = pos[0];  // src: GUESS (medium)
                         float y = pos[1];  // src: GUESS (medium)
                         float z = pos[2];  // src: GUESS (medium)
-                        Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->unk08;  // src: GUESS (medium)
+                        Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->filter;  // src: GUESS (medium)
                         bool match = false;  // src: GUESS (medium)
                         if ((filter->unk40 & 1) != 0 || CheckBit13((Struct_1402d28e0_CheckBit13_filter*)filter)) {
                             match = true;
                         } else {
-                            int* cellCoords = (int*)filter->unk68;  // src: GUESS (low)
+                            int* cellCoords = (int*)filter->cellCoords;  // src: GUESS (low)
                             int cx = 0;  // src: GUESS (low)
                             int cy = 0;  // src: GUESS (low)
                             if (cellCoords) {
@@ -184,7 +184,7 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
                             }
                         }
                         if (match) {
-                            float* outPos = (float*)ctx->unk28;  // src: GUESS (medium)
+                            float* outPos = (float*)ctx->outPos;  // src: GUESS (medium)
                             outPos[0] = x;
                             outPos[1] = y;
                             outPos[2] = z;
@@ -205,7 +205,7 @@ extern "C" int sub_1402d28e0(Struct_1402d28e0_ctx* ctx /* src: GUESS (medium) */
             }
         }
 
-        Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->unk08;  // src: GUESS (medium)
+        Struct_1402d28e0_filter* filter = (Struct_1402d28e0_filter*)ctx->filter;  // src: GUESS (medium)
         if ((filter->unk40 & 1) != 0 || TESObjectCELL_IsPointInCellExterior(filter, guard.p + 0x54)) {
             *(char**)ctx->unk38 = guard.p;
         }

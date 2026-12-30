@@ -28,9 +28,9 @@ namespace {
 struct Struct_1405aeaf0_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* nameA;                        // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    void* unk18;  // 18
+    void* nameB;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405aeaf0_entry) == 0x20, "Struct_1405aeaf0_entry layout");
 }
@@ -112,13 +112,13 @@ extern "C" unsigned int* sub_1405aeaf0(clib::BSTArray<void>* container /* src: G
             rec.b = entry->unk04;
             rec.s1.p = 0;
             rec.s1.n = 0;
-            nameA = (char*)entry->unk08;
+            nameA = (char*)entry->nameA;
             if (!nameA)
                 nameA = str_Empty_19;
             BSString_Set_0d710(&rec.s1, nameA, 0);
             rec.s2.p = 0;
             rec.s2.n = 0;
-            nameB = (char*)entry->unk18;
+            nameB = (char*)entry->nameB;
             if (!nameB)
                 nameB = str_Empty_19;
             BSString_Set_0d710(&rec.s2, nameB, 0);

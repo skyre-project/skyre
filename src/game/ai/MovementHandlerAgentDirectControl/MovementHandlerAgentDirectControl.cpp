@@ -36,7 +36,7 @@ struct Struct_1407a2bc0_self {
     unsigned char _pad_0[0xC];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x4];
-    float unk14;                        // 14
+    float scale;                        // 14  src: GUESS (low)
     unsigned char unk18[0xC];           // 18  src: SHAPE (embedded object: address only)
     unsigned char unk24[0x4];           // 24  src: SHAPE (embedded object: address only)
     int unk28;                          // 28
@@ -264,11 +264,11 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         float timeLeft = this->unk28;  // src: GUESS (medium)
         if (timeLeft <= dt) {
             if (timeLeft > 0.0f) {
-                *(unsigned int*)&self->unk14 = self->unk4C;
+                *(unsigned int*)&self->scale = self->unk4C;
                 self->unk28 = 0;
             }
         } else {
-            self->unk14 = (*(float*)&self->unk4C - self->unk14) * dt / timeLeft + self->unk14;
+            self->scale = (*(float*)&self->unk4C - self->scale) * dt / timeLeft + self->scale;
             this->unk28 = timeLeft - dt;
         }
         RampValueAndDecrementTimer_NiPoint3(&self->unk18, &self->unk50, &self->unk2C, dt);
@@ -281,7 +281,7 @@ void MovementHandlerAgentDirectControl::UpdateSmallDelta(Struct_1407a2bc0* io /*
         dir[2] = g_HighProcessData_ctor_float_2;
         // TESObjectREFR::GetForwardVector on self+8
         MovementUtils_ComputeDirectionFromEulerAngles(&this->_refCount, dir);
-        float scale = self->unk14;  // src: GUESS (low)
+        float scale = self->scale;  // src: GUESS (low)
         dir[0] = dir[0] * scale;
         dir[1] = dir[1] * scale;
         dir[2] = dir[2] * scale;

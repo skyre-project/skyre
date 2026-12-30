@@ -11,7 +11,7 @@ struct Struct_1409f3ce0_queue {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int count;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -86,7 +86,7 @@ extern "C" void sub_1409f3ce0(Struct_1409f3ce0_queue* queue /* src: GUESS (mediu
             BSTArray_Push_dad70(activeArr, &itemCopy);
     }
     {
-        unsigned count = queue->unk40;  // src: GUESS (medium)
+        unsigned count = queue->count;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (high)
         if (count) {
@@ -98,8 +98,8 @@ extern "C" void sub_1409f3ce0(Struct_1409f3ce0_queue* queue /* src: GUESS (mediu
                 // Remove the found entry; when it is the last element, move the one before it.
                 int moveCount = 1;  // src: GUESS (low)
                 if (count - foundIdx == 1) moveCount = count - foundIdx - 1;
-                BSTArrayBase_MoveItems(&queue->unk40, queue->unk30, foundIdx, count - moveCount, moveCount, 8);
-                --queue->unk40;
+                BSTArrayBase_MoveItems(&queue->count, queue->unk30, foundIdx, count - moveCount, moveCount, 8);
+                --queue->count;
             }
         }
     }

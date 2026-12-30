@@ -29,10 +29,10 @@ namespace {
 // Struct_14059ec00_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14059ec00_self {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (low)
     char* unk10;                        // 10
     unsigned char _pad_18[0x10];
-    unsigned long long unk28;           // 28
+    unsigned long long table;           // 28  src: GUESS (medium)
     unsigned int unk30;                 // 30
     unsigned char _pad_34[0x4];
 };
@@ -48,9 +48,9 @@ struct MemoryManager;
 namespace {
 // Struct_14059ec00_table: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14059ec00_table {
-    unsigned int unk00;                 // 00
+    unsigned int count;                 // 00  src: GUESS (low)
     unsigned int unk04;                 // 04
-    Struct_14059ec00_unk08_el* unk08;   // 08
+    Struct_14059ec00_unk08_el* slots;   // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14059ec00_table) == 0x10, "Struct_14059ec00_table layout");
 }
@@ -76,40 +76,40 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
     long long ret;  // src: GUESS (medium)
     ModuleTlsBlock* tlsBlock = (ModuleTlsBlock*)*(char**)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);  // src: GUESS (low)
     TagScope tag((int*)&tlsBlock->allocTag);  // src: GUESS (low)
-    Struct_14059ec00_table* table = (Struct_14059ec00_table*)self->unk28;  // src: GUESS (medium)
-    unsigned count = table->unk00;  // src: GUESS (medium)
+    Struct_14059ec00_table* table = (Struct_14059ec00_table*)self->table;  // src: GUESS (medium)
+    unsigned count = table->count;  // src: GUESS (medium)
     unsigned long long newTable = 0;  // src: GUESS (medium)
     if (table) {
         // Free each slot's entries before releasing the slot array.
         unsigned i = 0;  // src: GUESS (high)
         if (count) {
             do {
-                Struct_14059e680* entry = (Struct_14059e680*)(table->unk08)[(unsigned long long)i].unk08;  // src: GUESS (medium)
+                Struct_14059e680* entry = (Struct_14059e680*)(table->slots)[(unsigned long long)i].unk08;  // src: GUESS (medium)
                 if (entry) {
                     while (entry->unk18)
                         SynchronizedQueue_ReclaimRetiredNodes(entry);
                     operator_delete_sized(entry, 0x28);
                 }
                 ++i;
-            } while (i < table->unk00);
+            } while (i < table->count);
         }
-        Opaque_14059ec00_slots* slots = (Opaque_14059ec00_slots*)table->unk08;  // src: GUESS (medium)
+        Opaque_14059ec00_slots* slots = (Opaque_14059ec00_slots*)table->slots;  // src: GUESS (medium)
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
         MemoryManager_Instance_cbuffer.Deallocate(slots, 0);
         TlsFree(table->unk04);
         operator_delete_sized(table, 0x18);
     }
-    self->unk28 = 0;
+    self->table = 0;
     self->unk30 = 0;
-    if (self->unk08) {
+    if (self->next) {
         char* next;  // src: GUESS (medium)
         do {
-            SynchronizedQueueNode* node = (SynchronizedQueueNode*)self->unk08;  // src: GUESS (medium)
+            SynchronizedQueueNode* node = (SynchronizedQueueNode*)self->next;  // src: GUESS (medium)
             next = (char*)node->next;
             node->item = 0;
-            operator_delete_sized(self->unk08, 0x10);
-            self->unk08 = next;
+            operator_delete_sized(self->next, 0x10);
+            self->next = next;
         } while (next);
     }
     if (!rebuild) {
@@ -122,7 +122,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
         } else {
             block = nullptr;
         }
-        self->unk08 = (char*)block;
+        self->next = (char*)block;
         self->unk10 = (char*)block;
         if (MemoryManager_Instance_uiinitFence != 2)
             MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
@@ -131,7 +131,7 @@ extern "C" long long sub_14059ec00(Struct_14059ec00_self* self /* src: GUESS (me
             ret = (long long)SynchronizedQueue_AllocateTable((void*)ret, count);  // src: GUESS (low)
             newTable = ret;
         }
-        self->unk28 = newTable;
+        self->table = newTable;
     }
     return ret;  // src: GUESS (low)
 }

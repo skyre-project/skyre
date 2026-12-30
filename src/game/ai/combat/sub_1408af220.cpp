@@ -6,7 +6,7 @@ namespace {
 struct Struct_1408af220_self {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* subRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x3F8];
     int unk408;  // 408
     unsigned char _pad_40C[0x4];
@@ -19,10 +19,10 @@ extern "C" void BSTSmallArrayHeapAllocatorCore_Deallocate(void* rec);  // 140ce2
 extern "C" void sub_1408af220(Struct_1408af220_self* obj /* src: GUESS (medium) */) {
     Struct_1408af220_self* self = obj;  // src: GUESS (medium)
     try {
-        char* subRec = (char*)&self->unk08;  // src: GUESS (medium)
+        char* subRec = (char*)&self->subRec;  // src: GUESS (medium)
         // A non-negative flag at +0x0 means the sub-record pointer is loaded from +0x8.
         if (self->unk00 >= 0)
-            subRec = (char*)self->unk08;
+            subRec = (char*)self->subRec;
         if (subRec) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(self);
             self->unk408 = 0;

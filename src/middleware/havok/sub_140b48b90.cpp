@@ -33,9 +33,9 @@ namespace {
 struct Struct_140b48b90_s {
     Struct_140b48b90_unk00* unk00;  // 00
     unsigned char _pad_8[0x18];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    int unk28;                          // 28
+    int xRes;                          // 20  src: GUESS (medium)
+    int zRes;                          // 24  src: GUESS (medium)
+    int heightCenter;                          // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_140b48b90_s) == 0x30, "Struct_140b48b90_s layout");
@@ -59,13 +59,13 @@ extern "C" void* sub_140b48b90(hkpStorageSampledHeightFieldShape* p, Struct_140b
     self->storage.size = 0;
     self->storage.capacityAndFlags = 0x80000000;
     self->heightfieldType = 0;
-    self->xRes = s->unk20;
-    self->zRes = s->unk24;
+    self->xRes = s->xRes;
+    self->zRes = s->zRes;
     unsigned char flag;
     (*(void (**)(void*, unsigned char*))(s->unk00)->unk70)(s, &flag);
     int cellCount = self->zRes * self->xRes;
     *(char*)&self->triangleFlip = flag;
-    *(int*)&self->heightCenter = s->unk28;
+    *(int*)&self->heightCenter = s->heightCenter;
     (*(__m128*)&self->intToFloatScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk30;
     (*(__m128*)&self->floatToIntScale.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk40;
     (*(__m128*)&self->floatToIntOffsetFloorCorrected.x) = *(__m128*)((Struct_140b48b90_s_2*)s)->unk50;

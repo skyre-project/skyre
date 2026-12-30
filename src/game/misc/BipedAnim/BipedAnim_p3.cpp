@@ -35,7 +35,7 @@ namespace {
 // Struct_140218560_chainRoot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140218560_chainRoot {
     unsigned char _pad_0[0x68];
-    void* unk68;  // 68
+    void* next;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x30];
     unsigned char unkA0[0x8];  // A0  src: SHAPE (embedded object: address only)
 };
@@ -56,7 +56,7 @@ static_assert(sizeof(Struct_140218560_owner) == 0x128, "Struct_140218560_owner l
 namespace {
 // Struct_140218560_cur: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140218560_cur {
-    long long unk00;  // 00
+    long long next;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -119,13 +119,13 @@ void BipedAnim::RecursivelyRemoveAllDecalPlacementVectorDataFromWeaponBone(long 
         }
     } else if (*(long long*)&((Struct_140218560_obj*)obj)->unk130 != 0) {
         // Walk the owner's +0x68 chain looking for obj, then detach it.
-        long long* next = (long long*)chainRoot->unk68;  // src: GUESS (medium)
+        long long* next = (long long*)chainRoot->next;  // src: GUESS (medium)
         Struct_140218560_cur* cur;  // src: GUESS (medium)
         do {
             cur = (Struct_140218560_cur*)next;
             if (cur == 0)
                 return;
-            next = (long long*)cur->unk00;
+            next = (long long*)cur->next;
         } while (obj != (long long*)cur->unk10);
         if (cur != 0) {
             chainRoot = (Struct_140218560_chainRoot*)FixedStrings_GetSingleton();

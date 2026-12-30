@@ -9,7 +9,7 @@ namespace {
 // Struct_14025daa0_casResult: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14025daa0_casResult {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14025daa0_casResult) == 0x14, "Struct_14025daa0_casResult layout");
 }
@@ -65,7 +65,7 @@ extern "C" char sub_14025daa0(Struct_14025daa0_self* self /* src: GUESS (medium)
     if ((long long)casResult != *expected) {
         if (casResult) {
             // take a reference on the new pointer
-            int cnt = casResult->unk10;  // src: GUESS (medium)
+            int cnt = casResult->count;  // src: GUESS (medium)
             int prevCnt;  // src: GUESS (medium)
             do {
                 prevCnt = cnt;

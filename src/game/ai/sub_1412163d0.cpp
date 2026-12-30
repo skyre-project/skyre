@@ -19,7 +19,7 @@ struct Struct_1412163d0_list {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1412163d0_list) == 0x20, "Struct_1412163d0_list layout");
@@ -32,7 +32,7 @@ extern "C" bool sub_1412163d0(
     Struct_1412163d0_list* list /* src: GUESS (medium) */) {
     unsigned int i = 0;  // src: GUESS (high)
     int res = 1;  // src: GUESS (high)
-    unsigned int count = list->unk18;  // src: GUESS (medium)
+    unsigned int count = list->count;  // src: GUESS (medium)
     if (count) {
         do {
             if (res != 1)
@@ -44,7 +44,7 @@ extern "C" bool sub_1412163d0(
                 base = (void**)*base;
             res = visitor(&base[idx]);
             ++i;
-        } while (i < list->unk18);
+        } while (i < list->count);
     }
     return res == 1;
 }

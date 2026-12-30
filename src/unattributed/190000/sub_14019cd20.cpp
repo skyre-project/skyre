@@ -17,7 +17,7 @@ namespace {
 // Struct_14019cd20_slotTable: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14019cd20_slotTable {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entries;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14019cd20_slotTable) == 0x10, "Struct_14019cd20_slotTable layout");
 }
@@ -33,7 +33,7 @@ extern "C" void* sub_14019cd20(SynchronizedQueue* self) {
         unsigned int slotIndex = _InterlockedExchangeAdd((volatile long*)((unsigned int*)slotTable + 4), 1);  // src: GUESS (medium) slot 4 is the claim counter
         if (slotIndex < ((unsigned int*)slotTable)[0]) {  // src: GUESS (medium) slot 0 is the capacity
             value = self->AllocateInterface(slotIndex);
-            char* entries = slotTable->unk08;  // src: GUESS (medium) slot 2 points to the entry array
+            char* entries = slotTable->entries;  // src: GUESS (medium) slot 2 points to the entry array
             ((Struct_14019cd20_entries_el*)entries)[(unsigned long long)slotIndex].unk08 = value;
             ((Struct_14019cd20_entries_el*)entries)[(unsigned long long)slotIndex].unk00 = GetCurrentThreadId();
             TlsSetValue(((unsigned int*)slotTable)[1], value);

@@ -13,16 +13,16 @@ static_assert(sizeof(Struct_140cd89f0_pNative) == 0x10, "Struct_140cd89f0_pNativ
 namespace {
 // Struct_140cd89f0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd89f0_rec {
-    unsigned int unk00;                 // 00
-    int unk04;                          // 04
-    unsigned char unk08;                // 08
+    unsigned int firstDword;                 // 00  src: GUESS (low)
+    int dist;                          // 04  src: GUESS (low)
+    unsigned char level;                // 08  src: GUESS (low)
     unsigned char _pad_9[0x4];
     unsigned char unk0D;                // 0D
     unsigned char unk0E;                // 0E
     unsigned char unk0F;                // 0F
-    unsigned char unk10;                // 10
+    unsigned char packedNeg;                // 10  src: GUESS (low)
     unsigned char unk11;                // 11
-    unsigned char unk12;                // 12
+    unsigned char packedPos;                // 12  src: GUESS (low)
     unsigned char unk13;                // 13
     unsigned int unk14;                 // 14
     float unk18;                        // 18
@@ -42,7 +42,7 @@ namespace {
 struct Struct_140cd89f0_src {
     unsigned char _pad_0[0x10];
     float unk10;                        // 10
-    float unk14;                        // 14
+    float angle;                        // 14  src: GUESS (low)
     unsigned char _pad_18[0x4];
     float unk1C;  // 1C
     unsigned char _pad_20[0x4];
@@ -63,25 +63,25 @@ extern "C" long long sub_140cd89f0(Struct_140cd89f0_src* pI3DL2 /* name src: FO4
     pNative->unk13 = 6;
     pNative->unk18 = (float)*((int*)pI3DL2 + 1) * 0.01f;
     pNative->unk1C = (float)*((int*)pI3DL2 + 2) * 0.01f;
-    float angle = pI3DL2->unk14;  // src: GUESS (low)
+    float angle = pI3DL2->angle;  // src: GUESS (low)
     float scaled = log10f_a9a3e(angle);  // src: GUESS (low)
     float outValue;  // src: GUESS (low)
     if (angle < 1.0f) {
-        pNative->unk10 = 8;
+        pNative->packedNeg = 8;
         int posScaled = (int)(float)(scaled * 4.0f);  // src: GUESS (low)
         if (posScaled < (int)0xFFFFFFF8) posScaled = 0xFFFFFFF8;
         unsigned char packedPos = posScaled + 8;  // src: GUESS (low)
         if (posScaled >= 0) packedPos = 8;
-        pNative->unk12 = packedPos;
+        pNative->packedPos = packedPos;
         outValue = pI3DL2->unk10;
     } else {
         int negScaled = (int)(float)(scaled * -4.0f);  // src: GUESS (low)
         if (negScaled < (int)0xFFFFFFF8) negScaled = 0xFFFFFFF8;
         unsigned char packedNeg = negScaled + 8;  // src: GUESS (low)
-        pNative->unk12 = 8;
+        pNative->packedPos = 8;
         if (negScaled >= 0) packedNeg = 8;
-        pNative->unk10 = packedNeg;
-        outValue = pI3DL2->unk10 * pI3DL2->unk14;
+        pNative->packedNeg = packedNeg;
+        outValue = pI3DL2->unk10 * pI3DL2->angle;
     }
     pNative->unk28 = outValue;
     float dist = pI3DL2->unk1C * 1000.0f;  // src: GUESS (low)
@@ -90,10 +90,10 @@ extern "C" long long sub_140cd89f0(Struct_140cd89f0_src* pI3DL2 /* name src: FO4
         clampedDist = (dist > 1.0f) ? dist : 1.0f;
     else
         clampedDist = 299.0f;  // src: GUESS (low)
-    pNative->unk04 = clampedDist;
+    pNative->dist = clampedDist;
     float level = pI3DL2->unk24 * 1000.0f;  // src: GUESS (low)
     if (level >= 85.0f) level = 84.0f;  // clamp to the byte range the record stores
-    pNative->unk08 = (unsigned char)(int)level;
+    pNative->level = (unsigned char)(int)level;
     pNative->unk20 = (float)*((int*)pI3DL2 + 6) * 0.01f;
     pNative->unk24 = (float)*((int*)pI3DL2 + 8) * 0.01f;
     float ratio = pI3DL2->unk28 * 0.15f;  // src: GUESS (low)
@@ -102,6 +102,6 @@ extern "C" long long sub_140cd89f0(Struct_140cd89f0_src* pI3DL2 /* name src: FO4
     pNative->unk2C = pI3DL2->unk2C;
     pNative->unk14 = pI3DL2->unk30;
     unsigned int firstDword = *(unsigned int*)pI3DL2;  // src: GUESS (medium)
-    pNative->unk00 = firstDword;
+    pNative->firstDword = firstDword;
     return firstDword;
 }

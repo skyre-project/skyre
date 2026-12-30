@@ -73,7 +73,7 @@ struct Struct_140cf4800_ctxf0 {
     unsigned char _pad_0[0x4F8];
     void* unk4F8;  // 4F8
     unsigned char _pad_500[0x50];
-    Struct_140cf4800_v18* unk550;  // 550
+    Struct_140cf4800_v18* scope;  // 550  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cf4800_ctxf0) == 0x558, "Struct_140cf4800_ctxf0 layout");
 }
@@ -179,10 +179,10 @@ extern "C" void sub_140cf4800(GFxMovieRoot* root /* src: GUESS (medium) */, GFxV
         resultVal = GASEnvironment_OperatorNew_2c5e0((char*)env, env->unkF0->unk550, &key, argumentCount, -1);
         relKey((long long)key);
     } else {
-        Struct_140cf4800_v18* scope = ctxf0->unk550;
+        Struct_140cf4800_v18* scope = ctxf0->scope;
         if (scope) {
             scope->unk10 = (scope->unk10 + 1) & 0x8fffffffu;
-            scope = ctxf0->unk550;
+            scope = ctxf0->scope;
         }
         unsigned long long lim = 0x100;
         const char* path = str;

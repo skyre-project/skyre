@@ -34,7 +34,7 @@ namespace {
 struct Struct_140e5dea0_a1 {
     unsigned char _pad_0[0x10];
     void* unk10;                        // 10
-    unsigned long long unk18;           // 18
+    unsigned long long size;           // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5dea0_a1) == 0x20, "Struct_140e5dea0_a1 layout");
 }
@@ -79,14 +79,14 @@ extern "C" void sub_140e5dea0(Struct_140e5dea0_a1* container /* src: GUESS (low)
     stream->Read(&count, 4);
 
     uint64_t newSize = count;
-    uint64_t oldSize = container->unk18;
+    uint64_t oldSize = container->size;
     BSTArray_Resize_5fe30(&container->unk10, &container->unk10, newSize);
     if (newSize > oldSize) {
         void* base = container->unk10;
         memset(&((unsigned long long*)base)[oldSize], 0, (newSize - oldSize) * 8);
     }
 
-    for (uint64_t i = 0; i < container->unk18; ++i) {
+    for (uint64_t i = 0; i < container->size; ++i) {
         int tag = 2;
         GMemoryHeap* heap = GMemory_pGlobalHeap;
         Elem* obj = (Elem*)heap->vtbl->AllocAutoHeap_E(heap, container, 0x38, &tag);

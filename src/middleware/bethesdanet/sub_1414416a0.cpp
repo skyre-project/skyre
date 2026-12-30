@@ -6,7 +6,7 @@ namespace {
 // Struct_1414416a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414416a0_self {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* buffer;                        // 08  src: GUESS (low)
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
     unsigned char _pad_20[0x18];
@@ -27,13 +27,13 @@ extern "C" long long sub_1414416a0(Struct_1414416a0_self* self) {
             if (self->unk290)
                 self->unk290 = 0;
             long long result = std_vector_dtor_73040(&self->unk38);
-            void* buffer = self->unk08;
+            void* buffer = self->buffer;
             if (buffer) {
                 if (g_bnet_ModDetails_dtor_pItem) {
                     if (g_bnet_ModDetails_dtor_ptr)
                         g_bnet_ModDetails_dtor_ptr(buffer);
                 }
-                self->unk08 = 0;
+                self->buffer = 0;
                 self->unk10 = 0;
                 self->unk18 = 0;
                 return 0;

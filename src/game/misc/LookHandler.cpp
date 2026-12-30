@@ -122,11 +122,11 @@ namespace {
 // Struct_1407b4d10_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1407b4d10_out {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
-    int unk24;                          // 24
-    long long unk28;                    // 28
+    int device;                          // 20  src: GUESS (medium)
+    int eventType;                          // 24  src: GUESS (medium)
+    long long next;                    // 28  src: GUESS (medium)
     unsigned char unk30[0x8];           // 30
-    int unk38;                          // 38
+    int idCode;                          // 38  src: GUESS (medium)
     unsigned char _pad_3C[0x4];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
@@ -374,11 +374,11 @@ long long LookHandler::ResetSixaxis(int sourceDevice /* src: GUESS (low) */, int
     static_assert(sizeof(o) == 0x98, "retail size");
     char(&payloadBuf)[128] = o.v8;
     SixaxisEvent* built = SixaxisEvent_ctor((char*)&o, sourceDevice, sourceKind, sourceIndex);  // src: GUESS (medium) result block filled by sub_1407b1380
-    out->unk20 = built->device;
-    out->unk24 = built->eventType;
-    out->unk28 = (long long)built->next;
+    out->device = built->device;
+    out->eventType = built->eventType;
+    out->next = (long long)built->next;
     BSFixedString_MoveAssign(&out->unk30, &built->userEvent);
-    out->unk38 = built->idCode;
+    out->idCode = built->idCode;
     out->unk40 = (*(int*)&built->data);
     out->unk48 = ((Struct_1407b4d10_built*)built)->unk30;
     out->unk50 = ((Struct_1407b4d10_built*)built)->unk38;

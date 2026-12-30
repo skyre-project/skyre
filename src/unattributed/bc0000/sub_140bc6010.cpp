@@ -6,7 +6,7 @@ namespace {
 // Struct_140bc6010_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bc6010_node {
     unsigned char _pad_0[0x400];
-    char* unk400;  // 400
+    char* nextNode;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140bc6010_node) == 0x408, "Struct_140bc6010_node layout");
 }
@@ -24,11 +24,11 @@ namespace {
 struct Struct_140bc6010_self {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0x8];           // 08
-    void* unk10;                        // 10
+    void* listHead;                        // 10  src: GUESS (low)
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* tailNext;                        // 20  src: GUESS (low)
     unsigned long long unk28;           // 28
-    void* unk30;                        // 30
+    void* nextNode;                        // 30  src: GUESS (low)
     int unk38;                          // 38
     unsigned char _pad_3C[0x4];
 };
@@ -48,19 +48,19 @@ extern "C" long long sub_140bc6010(Struct_140bc6010_self* self /* src: GUESS (me
     RelFn releaseFn = (RelFn)DeallocateFromScrapHeap;  // src: GUESS (medium)
     if (self->unk38) {
         do {
-            *(unsigned long long*)&self->unk30 += 8;
+            *(unsigned long long*)&self->nextNode += 8;
             Struct_140bc6010_boundary* boundary = (Struct_140bc6010_boundary*)((char*)*listHead + 0x400);  // src: GUESS (low)
-            if ((unsigned long long)self->unk30 < (unsigned long long)boundary) {
+            if ((unsigned long long)self->nextNode < (unsigned long long)boundary) {
                 node = (Struct_140bc6010_node*)*listHead;
             } else {
                 node = (Struct_140bc6010_node*)boundary->unk00;
                 if ((char*)*listHead == (char*)self->unk18) {
                     self->unk28 = 0;
-                    *(unsigned long long*)&self->unk30 = 0;
-                    self->unk10 = listHead;
+                    *(unsigned long long*)&self->nextNode = 0;
+                    self->listHead = listHead;
                     self->unk18 = nullptr;
                 } else {
-                    self->unk30 = node;
+                    self->nextNode = node;
                 }
                 releaseFn((char*)self, (char*)*listHead);
                 *listHead = node;
@@ -71,29 +71,29 @@ extern "C" long long sub_140bc6010(Struct_140bc6010_self* self /* src: GUESS (me
     }
     if (node) {
         do {
-            nextNode = node->unk400;
+            nextNode = node->nextNode;
             if ((char*)node == (char*)self->unk18) {
                 self->unk28 = 0;
-                *(unsigned long long*)&self->unk30 = 0;
-                self->unk10 = listHead;
+                *(unsigned long long*)&self->nextNode = 0;
+                self->listHead = listHead;
                 self->unk18 = nullptr;
             } else {
-                self->unk30 = nextNode;
+                self->nextNode = nextNode;
             }
             releaseFn((char*)self, (char*)node);
             *listHead = nextNode;
             node = (Struct_140bc6010_node*)nextNode;
         } while (nextNode);
     }
-    self->unk10 = listHead;
+    self->listHead = listHead;
     self->unk18 = nullptr;
     self->unk28 = 0;
-    self->unk30 = nullptr;
-    if (self->unk20) {
+    self->nextNode = nullptr;
+    if (self->tailNext) {
         do {
-            tailNext = *(char**)((char*)self->unk20 + 0x400);
-            releaseFn((char*)self, (char*)self->unk20);
-            self->unk20 = tailNext;
+            tailNext = *(char**)((char*)self->tailNext + 0x400);
+            releaseFn((char*)self, (char*)self->tailNext);
+            self->tailNext = tailNext;
         } while (tailNext);
     }
     return ((TailFn)ScrapHeapAllocator_Dtor)((char*)self);

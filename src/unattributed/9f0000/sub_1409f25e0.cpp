@@ -11,7 +11,7 @@ struct Struct_1409f25e0_self {
     unsigned char unk18[0x18];          // 18
     void* unk30;                        // 30
     unsigned char _pad_38[0x8];
-    unsigned int unk40;  // 40
+    unsigned int entryCount;  // 40  src: GUESS (low)
     unsigned char _pad_44[0x4];
     unsigned unk48;  // 48
     unsigned char _pad_4C[0x4];
@@ -82,7 +82,7 @@ extern "C" void sub_1409f25e0(Struct_1409f25e0_self* self /* src: GUESS (medium)
             BSTArray_Push_08a80(list, &itemCopy);
     }
     {
-        unsigned entryCount = self->unk40;  // src: GUESS (medium)
+        unsigned entryCount = self->entryCount;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFFu;  // src: GUESS (medium)
         unsigned i = 0;  // src: GUESS (medium)
         if (entryCount) {
@@ -93,8 +93,8 @@ extern "C" void sub_1409f25e0(Struct_1409f25e0_self* self /* src: GUESS (medium)
             if (foundIdx != 0xFFFFFFFFu) {
                 int cnt = 1;  // src: GUESS (low) number of entries to erase
                 if (entryCount - foundIdx == 1) cnt = entryCount - foundIdx - 1;
-                BSTArrayBase_MoveItems(&self->unk40, self->unk30, foundIdx, entryCount - cnt, cnt, 8);
-                --self->unk40;
+                BSTArrayBase_MoveItems(&self->entryCount, self->unk30, foundIdx, entryCount - cnt, cnt, 8);
+                --self->entryCount;
             }
         }
     }

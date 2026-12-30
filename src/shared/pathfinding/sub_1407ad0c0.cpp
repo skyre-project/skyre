@@ -10,8 +10,8 @@ struct MovementControllerAI;
 namespace {
 // Struct_1407ad0c0_ret: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ad0c0_ret {
-    long long unk00;                    // 00
-    void* unk08;                        // 08
+    long long keyVal;                    // 00  src: GUESS (low)
+    void* ref;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ad0c0_ret) == 0x10, "Struct_1407ad0c0_ret layout");
 }
@@ -20,7 +20,7 @@ namespace {
 // Struct_1407ad0c0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1407ad0c0_entry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* ref;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1407ad0c0_entry) == 0x10, "Struct_1407ad0c0_entry layout");
 }
@@ -64,11 +64,11 @@ extern "C" __int64 sub_1407ad0c0(clib::BSScrapArray<void>* table /* src: GUESS (
         }
         entry = (Struct_1407ad0c0_entry*)((long long)table->data + 0x10 * (__int64)matchIdx);
         ret = (Struct_1407ad0c0_ret*)*refPtr;
-        oldRef = (volatile long*)entry->unk08;
+        oldRef = (volatile long*)entry->ref;
         if (*refPtr != oldRef) {
             if (ret)
                 _InterlockedIncrement((volatile long*)ret);
-            entry->unk08 = ret;
+            entry->ref = ret;
             if (oldRef)
                 goto LABEL_21;
         }
@@ -90,8 +90,8 @@ LABEL_12:
             newRef = ref;
         }
         ret = (Struct_1407ad0c0_ret*)((long long)table->data + 0x10 * (__int64)insertIdx);
-        ret->unk00 = keyVal;
-        *(volatile long**)&ret->unk08 = newRef;
+        ret->keyVal = keyVal;
+        *(volatile long**)&ret->ref = newRef;
         if (newRef) {
             _InterlockedIncrement(newRef);
             ret = (Struct_1407ad0c0_ret*)ref;

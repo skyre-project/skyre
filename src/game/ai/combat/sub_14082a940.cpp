@@ -11,7 +11,7 @@ struct CombatInventoryItem;
 namespace {
 // Struct_14082a940_ctxPtr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14082a940_ctxPtr {
-    void* unk00;  // 00
+    void* context;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14082a940_ctxPtr) == 0x8, "Struct_14082a940_ctxPtr layout");
 }
@@ -98,7 +98,7 @@ extern "C" void sub_14082a940(SourceArray* source /* src: GUESS (medium) */,
     do {
         void** items = source->data;  // src: GUESS (high)
         CombatInventoryItem* item = (CombatInventoryItem*)(items[i]);  // src: GUESS (medium)
-        CombatInventory* ctx = (CombatInventory*)ctxPtr->unk00;  // src: GUESS (medium)
+        CombatInventory* ctx = (CombatInventory*)ctxPtr->context;  // src: GUESS (medium)
 
         if (item->itemScore <= 0.0f || !CombatInventory_CheckMinimumRange(ctx, (CombatInventoryItem*)items[i]))
             continue;

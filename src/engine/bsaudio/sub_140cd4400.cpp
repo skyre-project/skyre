@@ -23,7 +23,7 @@ struct Struct_140cd4400_node {
     unsigned char unk14[0x4];           // 14  src: SHAPE (embedded object: address only)
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
-    long long unk20;  // 20
+    long long pFreeSoundInfos;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd4400_node) == 0x28, "Struct_140cd4400_node layout");
 }
@@ -45,8 +45,8 @@ extern "C" void sub_140cd4400(unsigned key /* src: GUESS (low) */, unsigned valu
     Lk g(lock);  // src: GUESS (medium) RAII guard around the map lock
     Struct_140cd4400_node* node = (Struct_140cd4400_node*)*pFreeSoundInfos;  // src: GUESS (medium) free-list head
     if (node) {
-        *pFreeSoundInfos = (long long*)node->unk20;
-        node->unk20 = 0;
+        *pFreeSoundInfos = (long long*)node->pFreeSoundInfos;
+        node->pFreeSoundInfos = 0;
     } else {
         node = (Struct_140cd4400_node*)MMAlloc(0x28);
         if (node) {
@@ -55,7 +55,7 @@ extern "C" void sub_140cd4400(unsigned key /* src: GUESS (low) */, unsigned valu
             node->unk10 = 0;
             *(char*)&node->unk14 = 0;
             node->unk18 = 0;
-            node->unk20 = 0;
+            node->pFreeSoundInfos = 0;
         }
     }
     // initialise the node fields; 0x3f800000 is float 1.0

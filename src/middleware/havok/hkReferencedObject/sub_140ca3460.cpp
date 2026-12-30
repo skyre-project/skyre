@@ -5,7 +5,7 @@
 namespace {
 // Struct_140ca3460_a1: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca3460_a1 {
-    void* unk00;                        // 00
+    void* ref;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     int unk0C;                          // 0C
 };
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140ca3460_a1) == 0x10, "Struct_140ca3460_a1 layout")
 namespace {
 // Struct_140ca3460_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ca3460_v7 {
-    void* unk00;                        // 00
+    void* ref;                        // 00  src: GUESS (low)
     int unk08;                          // 08
     int unk0C;                          // 0C
 };
@@ -36,28 +36,28 @@ extern "C" void sub_140ca3460(Struct_140ca3460_a1* self, int lastIndex /* src: G
         long long position = (long long)copy * 0x10 - 0x10;
         char savedVariant[16];
         do {
-            if (self->unk00)
-                hkReferencedObject_AddReference((char*)self->unk00);
-            void* unk00 = self->unk00;
+            if (self->ref)
+                hkReferencedObject_AddReference((char*)self->ref);
+            void* unk00 = self->ref;
             Struct_140ca3460_v7* candidate = (Struct_140ca3460_v7*)((char*)self + position);
             int unk08 = self->unk08;
             int unk0C = self->unk0C;
             if ((char*)self != (char*)candidate) {
-                void* candidateRef = candidate->unk00;
+                void* candidateRef = candidate->ref;
                 if (candidateRef)
                     hkReferencedObject_AddReference((char*)candidateRef);
-                if (self->unk00)
-                    hkReferencedObject_RemoveReference((RefObj*)self->unk00);
-                self->unk00 = candidateRef;
+                if (self->ref)
+                    hkReferencedObject_RemoveReference((RefObj*)self->ref);
+                self->ref = candidateRef;
             }
             self->unk08 = candidate->unk08;
             self->unk0C = candidate->unk0C;
             if ((char*)candidate != savedVariant) {
                 if (unk00)
                     hkReferencedObject_AddReference((char*)unk00);
-                if (candidate->unk00)
-                    hkReferencedObject_RemoveReference((RefObj*)candidate->unk00);
-                candidate->unk00 = unk00;
+                if (candidate->ref)
+                    hkReferencedObject_RemoveReference((RefObj*)candidate->ref);
+                candidate->ref = unk00;
             }
             copy = copy - 1;
             candidate->unk08 = unk08;

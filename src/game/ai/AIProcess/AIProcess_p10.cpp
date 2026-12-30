@@ -273,7 +273,7 @@ namespace {
 // Struct_140725400_lv1: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140725400_lv1 {
     unsigned char _pad_0[0x80];
-    long long unk80;  // 80
+    long long marker;  // 80  src: GUESS (low)
     unsigned char unk88[0x10];  // +88
     int unk98;  // 98
     unsigned char _pad_9C[0x4];
@@ -575,14 +575,14 @@ unsigned char AIProcess::CalculateFurnitureEntryPointandAnimation(long long* tar
                         BSRecursiveLock_Lock(pDVar12, 0);
                         Struct_140725400_lv1* subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
                         if (subGraphs->unk98 == 0) {
-                            if (subGraphs->unk80 != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
+                            if (subGraphs->marker != 0) AnimationFileManagerSingleton_CancelRequest(g_pAnimationFileManagerSingleton, 0);
                         } else {
                             ReturnObjectArrayToPool((unsigned long long)&subGraphs->unk88[0], 1);
                         }
                         ((Struct_140725400_x1b8*)(*(long long*)&this->middleHigh->subGraphHandles.data))->unk80 = 0;
                         subGraphs = (Struct_140725400_lv1*)*(long long*)&this->middleHigh->subGraphHandles.data;
                         long long marker = sub_1407da2b0(lVar4t + 0x50, targetRef, 4, (char)((targetRef == (long long*)TESObjectREFR_pPlayerRefr) + 1), (void*)sub_14072bae0, this, (long long)this->middleHigh + 0x1e8, 1);
-                        subGraphs->unk80 = marker;
+                        subGraphs->marker = marker;
                         if (pDVar12 != 0 && *pDVar12 == GetCurrentThreadId()) {
                             if ((int)lVar5t->lock.lockCount == 1) {
                                 *pDVar12 = 0;

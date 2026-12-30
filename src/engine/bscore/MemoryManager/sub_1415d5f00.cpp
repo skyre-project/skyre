@@ -9,9 +9,9 @@ namespace {
 // Struct_1415d5f00_rcx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1415d5f00_rcx {
     int unk00;                          // 00
-    int unk04;                          // 04
+    int height;                          // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
-    int unk0C;  // 0C
+    int components;  // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d5f00_rcx) == 0x10, "Struct_1415d5f00_rcx layout");
 }
@@ -29,9 +29,9 @@ extern "C" long long sub_1415d5f00(MemoryManager* self, int* out /* src: GUESS (
         heap = ((long long)self->heapsByContext[0]);
         self->heapsByContext[0] = nullptr;
         *out = rcx->unk00;
-        *height = rcx->unk04;
+        *height = rcx->height;
         if (components)
-            *components = rcx->unk0C;
+            *components = rcx->components;
     }
     void* staleHeap = self->heapsByContext[0];
     if (MemoryManager_Instance_uiinitFence != 2)

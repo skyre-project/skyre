@@ -11,7 +11,7 @@ namespace {
 // Struct_140452fb0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140452fb0_self {
     unsigned char _pad_0[0x10];
-    int unk10;  // 10
+    int size;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140452fb0_self) == 0x18, "Struct_140452fb0_self layout");
@@ -43,7 +43,7 @@ extern "C" void sub_140452fb0(Struct_140452fb0_self* self, Struct_1404529c0* key
     Arr* arr = (Arr*)self;  // src: GUESS (medium) view of self as array
     Rec* rec = (Rec*)key;  // src: GUESS (medium) record being inserted
     unsigned slot = 0xFFFFFFFF;  // src: GUESS (medium) found insert index, sentinel = not found
-    int size = self->unk10;  // src: GUESS (medium) element count
+    int size = self->size;  // src: GUESS (medium) element count
     int lo = 0;  // src: GUESS (medium) binary search low bound
     if (size) {
         int hi = size - 1;  // src: GUESS (medium) binary search high bound

@@ -6,7 +6,7 @@ namespace {
 // Struct_1412fca70_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412fca70_a1 {
     unsigned char _pad_0[0x1A70];
-    long long unk1A70;  // 1A70
+    long long context;  // 1A70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412fca70_a1) == 0x1A78, "Struct_1412fca70_a1 layout");
 }
@@ -15,7 +15,7 @@ extern "C" __int64 bnet_OperationQueues_GetCount(__int64 self);  // 141383500
 
 // locals: src: GUESS (confidence: low) (named from their use)
 extern "C" __int64 sub_1412fca70(Struct_1412fca70_a1* owner /* src: GUESS (low) */) {
-    __int64 context = owner->unk1A70;
+    __int64 context = owner->context;
     if (context)
         return bnet_OperationQueues_GetCount(context + 0x760);
     return 0;

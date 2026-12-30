@@ -17,9 +17,9 @@ static_assert(sizeof(Struct_140530040_items) == 0x10, "Struct_140530040_items la
 namespace {
 // Struct_140530040_obj: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140530040_obj {
-    void* unk00;  // 00
+    void* items;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140530040_obj) == 0x18, "Struct_140530040_obj layout");
@@ -42,9 +42,9 @@ inline void Release_140530040(void* a_ptr) noexcept {
 // body: MUDCRAB (skyrim_shared/quest/BGSStoryEventMember_8d130.cpp)
 extern "C" void sub_140530040(Struct_140530040_obj* self /* src: GUESS (medium) */) noexcept {
     Struct_140530040_obj* obj = self;  // src: GUESS (medium)
-    Struct_140530040_items* items = (Struct_140530040_items*)obj->unk00;  // src: GUESS (medium) array base pointer at offset 0
+    Struct_140530040_items* items = (Struct_140530040_items*)obj->items;  // src: GUESS (medium) array base pointer at offset 0
     if (items) {
-        unsigned count = obj->unk10;  // src: GUESS (medium) element count at offset 0x10
+        unsigned count = obj->count;  // src: GUESS (medium) element count at offset 0x10
         if (count) {
             char* slot = (char*)&items->unk08;  // src: GUESS (medium) first 0x18-stride entry field
             unsigned __int64 remaining = count;  // src: GUESS (high) loop counter
@@ -59,8 +59,8 @@ extern "C" void sub_140530040(Struct_140530040_obj* self /* src: GUESS (medium) 
             } while (remaining);
         }
         BSTArrayHeapAllocator_Deallocate(obj);
-        obj->unk10 = 0;
+        obj->count = 0;
     }
-    BSTArrayBase_dtor_e0ca0(&obj->unk10);
+    BSTArrayBase_dtor_e0ca0(&obj->count);
     BSTArrayHeapAllocator_dtor(obj);
 }

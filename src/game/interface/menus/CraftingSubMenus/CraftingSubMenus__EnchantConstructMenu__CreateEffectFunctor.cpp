@@ -27,11 +27,11 @@ namespace {
 // Struct_14091c9f0_paramsLater: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14091c9f0_paramsLater {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int paramType;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
-    float unk20;                        // 20
-    float unk24;                        // 24
+    float minValue;                        // 20  src: GUESS (low)
+    float rounded;                        // 24  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14091c9f0_paramsLater) == 0x28, "Struct_14091c9f0_paramsLater layout");
 }
@@ -107,22 +107,22 @@ int CraftingSubMenus__EnchantConstructMenu__CreateEffectFunctor::Visit(Effect* e
     if (!paramsNow)
         goto LABEL_20;
     {
-        float minValue = paramsNow->unk20;  // src: GUESS (medium)
+        float minValue = paramsNow->minValue;  // src: GUESS (medium)
         if (minValue <= rounded)
             clampedValue = minValue > 1.0f ? minValue : 1.0f;
         else
             clampedValue = rounded;
-        if (rounded != paramsNow->unk24)
+        if (rounded != paramsNow->rounded)
             clampedValue = rounded;
-        paramsNow->unk24 = rounded;
+        paramsNow->rounded = rounded;
         Struct_14091c9f0_paramsLater* paramsLater = (Struct_14091c9f0_paramsLater*)this->enchantmentParams;  // src: GUESS (medium)
-        int paramType = paramsLater->unk0C;  // src: GUESS (medium)
+        int paramType = paramsLater->paramType;  // src: GUESS (medium)
         if (paramType == 0x10) {
-            paramsLater->unk20 = clampedValue;
+            paramsLater->minValue = clampedValue;
         } else if (paramType == 0x20) {
             float scaledMin = value * this->soulGemRatio;  // src: GUESS (low)
             clampedValue = scaledMin > 1.0f ? scaledMin : 1.0f;
-            paramsLater->unk20 = clampedValue;
+            paramsLater->minValue = clampedValue;
         }
     }
 LABEL_20: {

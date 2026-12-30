@@ -56,8 +56,8 @@ struct Struct_14089f240_entry {
     float unk04;                        // 04
     float unk08;                        // 08
     unsigned char _pad_C[0x4];
-    unsigned long long unk10;           // 10
-    float unk18;                        // 18
+    unsigned long long cell;           // 10  src: GUESS (medium)
+    float radius;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14089f240_entry) == 0x20, "Struct_14089f240_entry layout");
@@ -215,8 +215,8 @@ void CombatBehaviorFleeToAlly::Enter() {
                                 entry->unk00 = actorPos.x;
                                 entry->unk04 = actorPos.y;
                                 entry->unk08 = actorPos.z;
-                                entry->unk10 = actorPos.cell;
-                                entry->unk18 = radius;
+                                entry->cell = actorPos.cell;
+                                entry->radius = radius;
                             }
                         }
                     }

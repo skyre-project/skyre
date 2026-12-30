@@ -25,7 +25,7 @@ namespace {
 // Struct_140bc6150_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bc6150_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     int unk0C;  // 0C
     unsigned char _pad_10[0x10];
@@ -41,7 +41,7 @@ extern "C" long long sub_140bc6150(Struct_140bc6150_self* self /* src: GUESS (me
     try {
         Struct_140bc6150_entry* entry = (Struct_140bc6150_entry*)self->unk20;  // entry array at +0x20 (src: GUESS (low))
         if (entry) {
-            int count = self->unk04;  // src: GUESS (medium)
+            int count = self->count;  // src: GUESS (medium)
             if (count) {
                 do {
                     --count;
@@ -54,11 +54,11 @@ extern "C" long long sub_140bc6150(Struct_140bc6150_self* self /* src: GUESS (me
                 entry = (Struct_140bc6150_entry*)self->unk20;
             }
             BSResource_FreeBlockTagged(entry);  // src: GUESS (low)
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk20 = 0;
             self->unk0C = 0;
         } else {
-            *(long long*)&self->unk04 = 0;
+            *(long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

@@ -15,7 +15,7 @@ namespace {
 // Struct_14035b210_handleObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14035b210_handleObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int targetId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14035b210_handleObj) == 0x18, "Struct_14035b210_handleObj layout");
 }
@@ -58,7 +58,7 @@ extern "C" char sub_14035b210(SCRIPT_PARAMETER* self /* src: GUESS (low) */, SCR
         {
             Rel g = {(char*)handleObj};
             if (handleObj) {
-                targetId = handleObj->unk14;
+                targetId = handleObj->targetId;
                 Script_PutNumericIDInFloat(&targetId, outResult);
             }
         }

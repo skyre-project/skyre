@@ -48,13 +48,13 @@ namespace {
 // Struct_14047ccc0_target: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14047ccc0_target {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int resolved;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x28];
-    float unk34;                        // 34
-    float unk38;                        // 38
+    float fFollowSlowdownZoneWidth;                        // 34  src: GUESS (low)
+    float fFollowMatchSpeedZoneWidth;                        // 38  src: GUESS (low)
     unsigned char _pad_3C[0x1];
     unsigned char unk3D[0x2];           // 3D
-    bool unk3F;                         // 3F
+    bool hasFlag;                         // 3F  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14047ccc0_target) == 0x40, "Struct_14047ccc0_target layout");
 }
@@ -185,7 +185,7 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
     long long ownerId = **cond;  // src: GUESS (medium) (first key field)
 
     RefPtr ref;
-    BSPointerHandleManagerInterface_GetSmartPointer(&target->unk08, &ref.p);
+    BSPointerHandleManagerInterface_GetSmartPointer(&target->resolved, &ref.p);
     if (!ref.p) {
         char* iterRaw = (char*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 0, (Struct_14044bcd0*)(*cond)[2]);  // src: GUESS (medium) (raw iterator lookup)
         Iter* iter = iterRaw ? (Iter*)(iterRaw - 8) : nullptr;  // src: GUESS (medium) (iterator object behind raw pointer)
@@ -229,14 +229,14 @@ void BGSProcedurePursue::InitExecState(long long** cond /* src: GUESS (low) (con
             }
         }
     found:
-        target->unk08 = resolved;
+        target->resolved = resolved;
         this->AllocateLocation((Struct_1404696e0*)cond, 1u, (long long*)target + 4);
         this->AllocateLocation((Struct_1404696e0*)cond, 2u, (long long*)target + 3);
         Struct_14047ccc0_flagNode* flagNode = (Struct_14047ccc0_flagNode*)BGSProcedureBase_ParameterArray_GetParam((char*)&this->parameters, 3u, (Struct_14044bcd0*)(*cond)[2]);  // src: GUESS (medium) (node carrying flag bits)
         bool hasFlag = flagNode ? (((flagNode->unk08) >> 1) & 1) != 0 : false;  // src: GUESS (medium) (bit 1 of node byte 8)
-        target->unk3F = hasFlag;
-        target->unk34 = fFollowSlowdownZoneWidth;
-        target->unk38 = fFollowMatchSpeedZoneWidth;
+        target->hasFlag = hasFlag;
+        target->fFollowSlowdownZoneWidth = fFollowSlowdownZoneWidth;
+        target->fFollowMatchSpeedZoneWidth = fFollowMatchSpeedZoneWidth;
         (*(uint16_t*)&target->unk3D) = 0x100;
     }
 }

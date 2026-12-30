@@ -53,7 +53,7 @@ namespace {
 // Struct_14055e200_ctx1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14055e200_ctx1 {
     unsigned char _pad_0[0x8];
-    Struct_14055e200_d1* unk08;  // 08
+    Struct_14055e200_d1* rangedState;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055e200_ctx1) == 0x10, "Struct_14055e200_ctx1 layout");
 }
@@ -75,7 +75,7 @@ struct Struct_14055e200_ctx {
     unsigned char _pad_2C[0x9C];
     unsigned int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    Struct_14055e200_target* unkD0;  // D0
+    Struct_14055e200_target* actionTarget;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14055e200_ctx) == 0xD8, "Struct_14055e200_ctx layout");
 }
@@ -148,7 +148,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
     Struct_14055e200_target* target;  // src: GUESS (medium)
     unsigned targetHandle;  // src: GUESS (medium)
     if (ctx->unkC8) {
-        target = ctx->unkD0;
+        target = ctx->actionTarget;
         targetHandle = 0;
     } else {
         targetHandle = ctx->unk28;
@@ -184,7 +184,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
         if (now - timers[0] > timeout) {
             Struct_14055d960* targetSlot = GetCombatBehaviorContext();  // src: GUESS (medium)
             Struct_14055e200_ctx1* ctx1 = (Struct_14055e200_ctx1*)get_ctx();  // src: GUESS (low)
-            Struct_14055e200_d1* rangedState = ctx1->unk08;  // src: GUESS (low)
+            Struct_14055e200_d1* rangedState = ctx1->rangedState;  // src: GUESS (low)
             if (rangedState->unk07 == 0) {
                 timers[0] = now;
                 timers[1] = 0.25f;
@@ -236,7 +236,7 @@ extern "C" void sub_14055e200(float* timers /* src: GUESS (low) */) {
             char* actionTarget;  // src: GUESS (low)
             unsigned actionHandle;  // src: GUESS (low)
             if (ctx3->unkC8) {
-                actionTarget = (char*)ctx3->unkD0;
+                actionTarget = (char*)ctx3->actionTarget;
                 actionHandle = 0;
             } else {
                 actionHandle = ctx3->unk28;

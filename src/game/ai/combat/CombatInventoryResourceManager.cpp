@@ -56,7 +56,7 @@ struct Struct_140829f30_owner {
     unsigned char _pad_0[0x178];
     char* unk178;  // 178
     unsigned char _pad_180[0x8];
-    unsigned int unk188;  // 188
+    unsigned int ownerCount;  // 188  src: GUESS (low)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_140829f30_owner) == 0x190, "Struct_140829f30_owner layout");
@@ -75,7 +75,7 @@ struct Struct_140829f30_owner2 {
     unsigned char _pad_0[0x178];
     Struct_140829f30_unk178_el* unk178;  // 178
     unsigned char _pad_180[0x8];
-    unsigned int unk188;  // 188
+    unsigned int counterCount;  // 188  src: GUESS (low)
     unsigned char _pad_18C[0x4];
 };
 static_assert(sizeof(Struct_140829f30_owner2) == 0x190, "Struct_140829f30_owner2 layout");
@@ -142,7 +142,7 @@ Struct_140824bb0* CombatInventoryResourceManager::GetActorValueEntry(CombatInven
         Struct_140829f30_owner* owner = (Struct_140829f30_owner*)self->inventory;  // src: GUESS (medium)
         unsigned long long ownerMatch = 0xFFFFFFFFull;  // src: GUESS (medium)
         unsigned ownerScan = 0;  // src: GUESS (medium)
-        unsigned ownerCount = owner->unk188;  // src: GUESS (medium)
+        unsigned ownerCount = owner->ownerCount;  // src: GUESS (medium)
         if (!ownerCount)
             goto LABEL_16;
         while ((unsigned)ownerMatch == 0xFFFFFFFFu) {
@@ -189,7 +189,7 @@ LABEL_16: {
     if (CombatInventoryItemDataMap_GetCount_2bca0(owner + 0xE8, (unsigned long long)item->item, 0xFFFFFFFFull) == 1) {
         Struct_140829f30_owner2* owner2 = (Struct_140829f30_owner2*)self->inventory;  // src: GUESS (medium)
         unsigned counterMatch = 0xFFFFFFFFu;  // src: GUESS (medium)
-        unsigned counterCount = owner2->unk188;  // src: GUESS (medium)
+        unsigned counterCount = owner2->counterCount;  // src: GUESS (medium)
         if (counterCount) {
             while (1) {
                 unsigned prev = entryScan;  // src: GUESS (medium)

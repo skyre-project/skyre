@@ -30,7 +30,7 @@ namespace {
 // Struct_1404e26d0_target: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404e26d0_target {
     unsigned char _pad_0[0x40];
-    long long unk40;  // 40
+    long long lockSlot;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404e26d0_target) == 0x48, "Struct_1404e26d0_target layout");
 }
@@ -256,7 +256,7 @@ unsigned int PathingLockData::EvaluateTargetWeight(void* refIn__p, float* outWei
                 Temp40 tmp(((char*)target));  // src: GUESS (low)
                 ActorLockData_assign(lockSlot, (long long*)tmp.buf);
             } else {
-                *lockSlot = target->unk40;
+                *lockSlot = target->lockSlot;
             }
 
             if ((ref->GetOwner() && ref->IsAnOwner((long long*)target, 1, 0)) ||

@@ -47,7 +47,7 @@ namespace {
 // Struct_140cd6610_next: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140cd6610_next {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140cd6610_next) == 0x18, "Struct_140cd6610_next layout");
 }
@@ -66,7 +66,7 @@ namespace {
 struct Struct_140cd6610_home {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* freeSlot;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140cd6610_home) == 0x18, "Struct_140cd6610_home layout");
 }
@@ -101,7 +101,7 @@ extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
                 if (nodes) {
                     unsigned mask = self->unk04 - 1;  // src: GUESS (high) (bucket mask)
                     Struct_140cd6610_home* home = (Struct_140cd6610_home*)(nodes + 0x18ull * (hash & mask));  // src: GUESS (medium) (home bucket)
-                    if (home->unk10) {
+                    if (home->freeSlot) {
                         unsigned freeCount = self->unk08;  // src: GUESS (medium) (free slots)
                         Struct_140cd6610_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free node found by scanning down)
                         if (freeCount) {
@@ -125,14 +125,14 @@ extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
                                 *_errno() = 0x16;
                                 _invalid_parameter_noinfo();
                             }
-                            freeSlot->unk10 = (char*)home->unk10;
-                            home->unk10 = freeSlot;
+                            freeSlot->unk10 = (char*)home->freeSlot;
+                            home->freeSlot = freeSlot;
                         } else {
                             Struct_140cd6610_prev* prev = (Struct_140cd6610_prev*)mainPos;  // src: GUESS (medium) (chain walker, one step behind)
                             Struct_140cd6610_next* next = (Struct_140cd6610_next*)prev->unk10;  // src: GUESS (medium) (chain walker)
                             while ((char*)next != (char*)home) {
                                 prev = (Struct_140cd6610_prev*)next;
-                                next = (Struct_140cd6610_next*)next->unk10;
+                                next = (Struct_140cd6610_next*)next->next;
                             }
                             if (freeSlot) {
                                 memcpy(freeSlot, home, 0x18);
@@ -142,11 +142,11 @@ extern "C" void sub_140cd6610(Struct_140cd6440* self /* src: GUESS (high) */) {
                             }
                             prev->unk10 = (char*)freeSlot;
                             memcpy(home, oldNodes, 0x18);
-                            *(unsigned long long*)&home->unk10 = self->unk10;
+                            *(unsigned long long*)&home->freeSlot = self->unk10;
                         }
                     } else {
                         memcpy(home, oldNodes, 0x18);
-                        *(unsigned long long*)&home->unk10 = self->unk10;
+                        *(unsigned long long*)&home->freeSlot = self->unk10;
                         --*(int*)&self->unk08;
                     }
                 }

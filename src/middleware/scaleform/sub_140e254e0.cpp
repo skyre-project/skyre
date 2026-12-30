@@ -7,7 +7,7 @@
 namespace {
 // Struct_140e254e0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e254e0_node {
-    void* unk00;  // 00
+    void* next;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e254e0_node) == 0x8, "Struct_140e254e0_node layout");
 }
@@ -24,7 +24,7 @@ extern "C" void sub_140e254e0(GVClass_141a3e7f0* p) {
     Struct_140e254e0_node* node = (Struct_140e254e0_node*)p->unk70;
     if (node) {
         do {
-            void* next = node->unk00;
+            void* next = node->next;
             GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, node);
             node = (Struct_140e254e0_node*)next;
         } while (node);

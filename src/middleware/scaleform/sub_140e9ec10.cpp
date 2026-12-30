@@ -44,7 +44,7 @@ namespace {
 // Struct_140e9ec10_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e9ec10_e {
     unsigned char _pad_0[0x58];
-    void* unk58;                        // 58
+    void* texture;                        // 58  src: GUESS (low)
     unsigned char unk60[0x18];          // 60  src: SHAPE (embedded object: address only)
     unsigned int unk78;                 // 78
     unsigned char _pad_7C[0x4];
@@ -57,13 +57,13 @@ extern "C" __int64 GFxGlyphSlotQueue_Clear(char* p);  // 140e9ecd0
 extern "C" __int64 sub_140e9ec10(Struct_140e9ec10_a1* self) {
     for (unsigned i = 0; i < self->unk08; i++) {
         Struct_140e9ec10_e* e = (Struct_140e9ec10_e*)((Struct_140e9ec10_a1_el*)self)[(size_t)i].unk00;
-        void* unk58 = e->unk58;
+        void* unk58 = e->texture;
         if (unk58) {
             (*(void (**)(void*, void*))(*(char**)unk58 + 0x58))(unk58, &e->unk60);
-            Struct_140e9ec10_v6* texture = (Struct_140e9ec10_v6*)e->unk58;
+            Struct_140e9ec10_v6* texture = (Struct_140e9ec10_v6*)e->texture;
             if (_InterlockedExchangeAdd((volatile long*)&texture->unk08, -1) == 1 && texture)
                 (*(void (**)(void*, int))(texture->unk00))(texture, 1);
-            e->unk58 = 0;
+            e->texture = 0;
         }
         e->unk78 = 0;
     }

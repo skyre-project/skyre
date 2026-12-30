@@ -40,7 +40,7 @@ namespace {
 // Struct_140acd4b0_eventQueue: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140acd4b0_eventQueue {
     unsigned char _pad_0[0xC];
-    int unk0C;  // 0C
+    int nextTail;  // 0C  src: GUESS (low)
     unsigned char _pad_10[0x4];
     unsigned int unk14;  // 14
     unsigned char _pad_18[0x8];
@@ -92,7 +92,7 @@ extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */,
     if ((int)eventQueue->unk14 > 0) {
         unsigned long long unk14 = eventQueue->unk14;
         do {
-            int unk0C = eventQueue->unk0C;
+            int unk0C = eventQueue->nextTail;
             Struct_140acd4b0_piVar1* queuedEvent = &((Struct_140acd4b0_piVar1*)(*(long long*)eventQueue))[(long long)unk0C];
             int unk00 = queuedEvent->unk00;
             unsigned long long unk08 = queuedEvent->unk08;
@@ -101,7 +101,7 @@ extern "C" void sub_140acd4b0(long long behaviorGraph /* src: GUESS (medium) */,
             if (nextTail == (int)((long long*)eventQueue)[1])
                 nextTail = 0;
             eventQueue->unk14 = (int)eventQueue->unk14 - 1;
-            eventQueue->unk0C = nextTail;
+            eventQueue->nextTail = nextTail;
 
             Struct_140acd4b0_lVar4* eventIdMap = (Struct_140acd4b0_lVar4*)((long long*)eventQueue)[3];
             if (eventIdMap != 0) {

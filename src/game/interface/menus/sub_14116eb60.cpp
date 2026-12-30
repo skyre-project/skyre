@@ -11,7 +11,7 @@ namespace {
 // Struct_14116eb60_payload: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14116eb60_payload {
     unsigned char _pad_0[0x20];
-    char unk20;  // 20
+    char payloadFlag;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116eb60_payload) == 0x21, "Struct_14116eb60_payload layout");
 }
@@ -44,7 +44,7 @@ extern "C" Struct_140352f10* sub_14116eb60(char* dispatcher /* src: GUESS (low) 
     Struct_140352f10* tlsRaw = (Struct_140352f10*)tls;  // src: GUESS (low)
     if (g_pUIMessageQueue) {
         Struct_14116eb60_payload* payload = (Struct_14116eb60_payload*)BSTCreateFactoryManager_BSFixedString_IUIMessageData_16_Create(&g_pInterfaceStrings->bsUIMessageData);  // src: GUESS (medium)
-        payload->unk20 = payloadFlag;
+        payload->payloadFlag = payloadFlag;
         try {
             g_pUIMessageQueue->AddMessage(dispatcher, msgType, (IUIMessageData*)payload);
         } catch (...) { throw; }

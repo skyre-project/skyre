@@ -16,7 +16,7 @@ namespace {
 // Struct_140f69300_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140f69300_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140f69300_cur) == 0x10, "Struct_140f69300_cur layout");
 }
@@ -158,7 +158,7 @@ void NiFloatExtraDataController::SynchronizePoseInterpolator(char* obj /* src: G
         bool found = false;  // src: GUESS (medium)
         if (cur) {
             while ((char*)cur != NiFloatInterpolator_ms_RTTI) {
-                cur = (Struct_140f69300_cur*)cur->unk08;
+                cur = (Struct_140f69300_cur*)cur->next;
                 if (!cur) goto fail;
             }
             found = true;

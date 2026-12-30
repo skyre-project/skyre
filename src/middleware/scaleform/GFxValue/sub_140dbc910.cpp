@@ -26,7 +26,7 @@ static_assert(sizeof(Struct_140dbc910_a1) == 0x1E8, "Struct_140dbc910_a1 layout"
 namespace {
 // Struct_140dbc910_allocBase: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140dbc910_allocBase {
-    void* unk00;  // 00
+    void* heap;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x200];
     unsigned long long unk208;          // 208
     unsigned long long unk210;          // 210
@@ -58,7 +58,7 @@ extern "C" int sub_140dbc910(Struct_140dbc910_a1* self /* src: GUESS (medium) */
                 }
                 mem = (void*)ptr;
             } else {
-                void* heap = allocBase->unk00;
+                void* heap = allocBase->heap;
                 if (!heap) {
                     heap = GMemory_pGlobalHeap;
                 }

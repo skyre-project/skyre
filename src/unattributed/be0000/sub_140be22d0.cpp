@@ -23,7 +23,7 @@ namespace {
 // Struct_140be22d0_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140be22d0_cur {
     unsigned char _pad_0[0x8];
-    int unk08;  // 08
+    int index;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     void* unk10;  // 10
 };
@@ -117,7 +117,7 @@ extern "C" long long sub_140be22d0(Struct_140be22d0_list* list /* src: GUESS (me
     }
     if ((char*)cur == stop) return 1;
     do {
-        long long index = cur->unk08;  // src: GUESS (medium)
+        long long index = cur->index;  // src: GUESS (medium)
         unsigned nameLen = BSFixedString_length((char* const*)cur);  // src: GUESS (medium)
         if (nameLen > (unsigned)BSFixedString_length((char* const*)&g_striState_2)) {
             char* prefix = g_striState_2;  // src: GUESS (medium)

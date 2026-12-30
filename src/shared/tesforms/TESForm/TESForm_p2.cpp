@@ -420,7 +420,7 @@ struct Struct_1401e6eb0_tbl2 {
     unsigned int unk0C;                 // 0C
     void* unk10;                        // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401e6eb0_tbl2) == 0x28, "Struct_1401e6eb0_tbl2 layout");
 }
@@ -514,7 +514,7 @@ struct Struct_1403aca50_result {
     unsigned char _pad_0[0x80];
     long long unk80;  // 80
     unsigned char _pad_88[0x8];
-    unsigned int unk90;  // 90
+    unsigned int count;  // 90  src: GUESS (low)
     unsigned char _pad_94[0x4];
 };
 static_assert(sizeof(Struct_1403aca50_result) == 0x98, "Struct_1403aca50_result layout");
@@ -580,7 +580,7 @@ struct Struct_14046c370_cand {
     unsigned char _pad_8[0x8];
     unsigned int unk10;  // 10
     unsigned char _pad_14[0x48];
-    float unk5C;                        // 5C
+    float threshold;                        // 5C  src: GUESS (low)
     long long unk60;                    // 60
     unsigned char _pad_68[0x80];
     unsigned int unkE8;  // E8
@@ -645,7 +645,7 @@ struct Struct_1406b82a0_ref {
     unsigned char _pad_0[0x20];
     Struct_1406b82a0_unk20* unk20;      // 20
     unsigned char unk28[0xD0];          // 28  src: SHAPE (embedded object: address only)
-    void* unkF8;                        // F8
+    void* handler;                        // F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406b82a0_ref) == 0x100, "Struct_1406b82a0_ref layout");
 }
@@ -749,7 +749,7 @@ namespace {
 // Struct_1401e5ae0_list: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1401e5ae0_list {
     void* unk00;                        // 00
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1401e5ae0_list) == 0x10, "Struct_1401e5ae0_list layout");
@@ -1169,7 +1169,7 @@ void TESForm::InitializeFormDataStructures() {
             tbl1->unk10 = g_TESForm_InitializeFormDataStructures_data_2;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap1, 0, 0);  // src: GUESS (medium) (24-byte entry table)
-            tbl1->unk20 = entries;
+            tbl1->entries = entries;
             if (entries) {
                 int remaining = tbl1->unk04;  // src: GUESS (medium) (entry count)
                 if (remaining) {
@@ -1202,7 +1202,7 @@ void TESForm::InitializeFormDataStructures() {
             tbl2->unk10 = g_TESForm_InitializeFormDataStructures_data;
             if (MemoryManager_Instance_uiinitFence != 2) MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             unsigned long long* entries = (unsigned long long*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, 0x18ull * cap2, 0, 0);  // src: GUESS (medium) (24-byte entry table)
-            tbl2->unk20 = entries;
+            tbl2->entries = entries;
             if (entries) {
                 int remaining = tbl2->unk04;  // src: GUESS (medium) (entry count)
                 if (remaining) {
@@ -1449,7 +1449,7 @@ long long TESForm::AddChangeRecord(int slot /* src: GUESS (low) */, long long va
 namespace {
 // the entry whose masked form ID is the wanted one, or null
 inline Struct_1403aca50_entry** FindEntry_1403aca50(Struct_1403aca50_result* result, unsigned int wanted) {
-    const unsigned int count = result->unk90;  // src: GUESS (medium) container entry count
+    const unsigned int count = result->count;  // src: GUESS (medium) container entry count
     for (unsigned int index = 0; index < count; ++index) {
         Struct_1403aca50_entry** entry = (Struct_1403aca50_entry**)result->unk80 + index;
         if (((*entry)->unk18 & 0x3fffffff) == wanted)
@@ -1580,7 +1580,7 @@ char TESForm::ValidateStealTarget(void* link__p) {
         (cand->unk10 & 0x20) ||
         !(cand->unkE8 & 0x40000000))
         return 0;
-    threshold = cand->unk5C;
+    threshold = cand->threshold;
     // distance test: reject when too far (or too close, on the other branch)
     if (Actor_DoesSwim((char*)target) && Actor_IsAllowedToSwim((long long*)target)) {
         if (Actor_SwimsOnly((char*)target)) {
@@ -1641,7 +1641,7 @@ __int64 TESForm::DispatchActionToReferences(int* actionCode /* src: GUESS (low) 
                         Struct_1406b82a0_ref* ref = resolvedRef;  // src: GUESS (medium)
                         if (ref) {
                             if ((char*)ref != ((char*)TESObjectREFR_pPlayerRefr)) {
-                                AIProcess* handler = (AIProcess*)(ref->unkF8);  // src: GUESS (medium)
+                                AIProcess* handler = (AIProcess*)(ref->handler);  // src: GUESS (medium)
                                 if (handler) {
                                     int actionArg = *actionCode;  // src: GUESS (medium)
                                     AIProcess_AddActorToDeadBodyArray(handler, &actionArg);
@@ -2084,7 +2084,7 @@ TESFile* TESForm::GetFile(int n /* src: GUESS (medium) */) {
     Struct_1401e5ae0_list* list = (Struct_1401e5ae0_list*)*(char**)&this->sourceFiles.array;  // src: GUESS (medium) -- entry list header
     if (!list)
         return nullptr;
-    int count = list->unk08;  // src: GUESS (medium) -- entry count at +8
+    int count = list->count;  // src: GUESS (medium) -- entry count at +8
     if (count <= 0)
         return nullptr;
     if (n < 0 || n >= count)

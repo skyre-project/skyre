@@ -39,7 +39,7 @@ namespace {
 // Struct_1404ea080_found: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404ea080_found {
     unsigned char _pad_0[0x50];
-    void* unk50;  // 50
+    void* pnext;  // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404ea080_found) == 0x58, "Struct_1404ea080_found layout");
 }
@@ -48,7 +48,7 @@ namespace {
 // Struct_1404ea080_arrHdr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1404ea080_arrHdr {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long arrData;                    // 08  src: GUESS (low)
     unsigned char _pad_10[0x10];
     int unk20;  // 20
     unsigned char _pad_24[0x4];
@@ -91,7 +91,7 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
         return true;
     }
     Struct_1404ea080_arrHdr* arrHdr = (Struct_1404ea080_arrHdr*)((long long*)self + 0x26);  // src: GUESS (low) scratch array header
-    long long* arr = &arrHdr->unk08;  // src: GUESS (low) scratch array base
+    long long* arr = &arrHdr->arrData;  // src: GUESS (low) scratch array base
     if (-1 < (int)arrHdr->unk00) arr = (long long*)*arr;
     u64 z = 0;
     if (arr != 0) arrHdr->unk20 = 0;
@@ -99,8 +99,8 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
     unsigned i = 0;  // src: GUESS (medium) scratch array index
     if (self->connectionCount != 0) {
         do {
-            long long* arrData = &arrHdr->unk08;  // src: GUESS (medium) scratch array base
-            if (-1 < (int)arrHdr->unk00) arrData = (long long*)arrHdr->unk08;
+            long long* arrData = &arrHdr->arrData;  // src: GUESS (medium) scratch array base
+            if (-1 < (int)arrHdr->unk00) arrData = (long long*)arrHdr->arrData;
             NavMeshSearchNode* node = (NavMeshSearchNode*)arrData[i];  // src: GUESS (medium) node being re-linked
             float nodeLo = node->costFromStart;  // src: GUESS (low) first key of node
             float nodeHi = node->heuristicCost;  // src: GUESS (low) second key of node
@@ -140,7 +140,7 @@ extern "C" bool sub_1404ea080(NavMeshSearchContext* self) {
                 } while (found != 0);
                 nv = 0;
                 if (found != 0) {
-                    found->unk50 = pnext;
+                    found->pnext = pnext;
                     nv = *slot;
                 }
             }

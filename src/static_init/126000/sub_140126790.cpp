@@ -9,8 +9,8 @@ struct Struct_140126790_p {
     unsigned char _pad_4[0x4];
     unsigned char unk08[0x10];          // 08  src: SHAPE (embedded object: address only)
     void* unk18;                        // 18
-    void* unk20;                        // 20
-    void* unk28;                        // 28
+    void* firstLink;                        // 20  src: GUESS (low)
+    void* secondLink;                        // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
 };
 static_assert(sizeof(Struct_140126790_p) == 0x38, "Struct_140126790_p layout");
@@ -35,8 +35,8 @@ extern "C" void* sub_140126790(void* dest /* src: GUESS (medium) */, int kind /*
     name->unk00 = 0;
     name->unk08 = 0;
     BSString_Set_0d710((BSStr*)name, text, 0);
-    p->unk20 = firstLink;
-    p->unk28 = secondLink;
+    p->firstLink = firstLink;
+    p->secondLink = secondLink;
     p->unk18 = a4;
     p->unk30 = 0;
     return dest;

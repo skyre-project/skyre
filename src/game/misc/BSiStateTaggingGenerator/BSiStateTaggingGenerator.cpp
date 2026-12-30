@@ -21,7 +21,7 @@ namespace {
 // Struct_140bb5770_cursor2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5770_cursor2 {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tlsValue;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -32,7 +32,7 @@ namespace {
 // Struct_140bb5770_writeCursor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140bb5770_writeCursor {
     char* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int tsc;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
     unsigned char unk10[0x8];  // 10  src: SHAPE (embedded object: address only)
 };
@@ -124,7 +124,7 @@ namespace {
 // Struct_140bb5770_profBuf: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bb5770_profBuf {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long writeCursor;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -239,24 +239,24 @@ bool BSiStateTaggingGenerator::isValid(Opaque_140bb5730_errorBuffer* errorBuffer
 void* BSiStateTaggingGenerator::generate(long long unusedArg /* src: GUESS (low) never read */, void** scopeList /* src: GUESS (medium) head pointer slot */, long long* stopNode /* src: GUESS (medium) compared against the first pointer */) {
     SKD_FN(140bb5770);
     Struct_140bb5770_profBuf* profBuf = (Struct_140bb5770_profBuf*)TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) per-thread profiler buffer
-    Struct_140bb5770_writeCursor* writeCursor = (Struct_140bb5770_writeCursor*)profBuf->unk08;  // src: GUESS (medium) next free entry
+    Struct_140bb5770_writeCursor* writeCursor = (Struct_140bb5770_writeCursor*)profBuf->writeCursor;  // src: GUESS (medium) next free entry
     if ((unsigned long long)writeCursor < profBuf->unk18) {
         writeCursor->unk00 = "TtBSiStateTaggingGenerator::generate";
         unsigned long long tsc = __rdtsc();  // src: GUESS (high) timestamp for scope entry
-        writeCursor->unk08 = tsc;
-        profBuf->unk08 = (unsigned long long)&writeCursor->unk10;
+        writeCursor->tsc = tsc;
+        profBuf->writeCursor = (unsigned long long)&writeCursor->unk10;
     }
     long long* current = (long long*)(*scopeList);  // src: GUESS (medium) first pointer held in *scopeList
     if (stopNode != current && current)
         ((void (*)(long long*, long long*))CopyRecordDataPlanes_Thunk)(current, stopNode);
     void* tlsValue = TlsGetValue(hkMonitorStream_m_instance);  // src: GUESS (medium) per-thread profiler buffer, re-read
     Struct_140bb5770_profBuf* profBuf2 = (Struct_140bb5770_profBuf*)tlsValue;  // src: GUESS (medium) same buffer as profBuf
-    Struct_140bb5770_cursor2* cursor2 = (Struct_140bb5770_cursor2*)profBuf2->unk08;  // src: GUESS (medium) next free entry
+    Struct_140bb5770_cursor2* cursor2 = (Struct_140bb5770_cursor2*)profBuf2->writeCursor;  // src: GUESS (medium) next free entry
     if ((unsigned long long)cursor2 < profBuf2->unk18) {
         cursor2->unk00 = str_Et;
         tlsValue = (void*)__rdtsc();
-        cursor2->unk08 = (unsigned int)(unsigned long long)tlsValue;
-        profBuf2->unk08 = (unsigned long long)&cursor2->unk10;
+        cursor2->tlsValue = (unsigned int)(unsigned long long)tlsValue;
+        profBuf2->writeCursor = (unsigned long long)&cursor2->unk10;
     }
     return tlsValue;  // src: GUESS (low)
 }

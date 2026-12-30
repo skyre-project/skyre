@@ -25,7 +25,7 @@ namespace {
 // Struct_1404c5d80_it: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1404c5d80_it {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* info;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_1404c5d80_it) == 0x18, "Struct_1404c5d80_it layout");
@@ -72,7 +72,7 @@ struct Struct_1404c5d80_e {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404c5d80_e) == 0x18, "Struct_1404c5d80_e layout");
 }
@@ -200,7 +200,7 @@ void NavMeshInfoMap::CheckMap() {
         if ((char*)it == stop)
             break;
         if (it)
-            info = (Struct_1404c5d80*)it->unk08;
+            info = (Struct_1404c5d80*)it->info;
         do
             ++it;
         while ((char*)it < end && !it->unk10);
@@ -438,7 +438,7 @@ void NavMeshInfoMap::CheckMap() {
         char* ents2 = ((char*)this->infoMap.entries);
         if (ents2) {
             Struct_1404c5d80_e* e = (Struct_1404c5d80_e*)(ents2 + (unsigned long long)((this->infoMap.capacity - 1) & hash) * 0x18);
-            if (e->unk10) {
+            if (e->next) {
                 for (;;) {
                     if (e->unk00 == key) {
                         Opaque_1404c5d80_val* val = (Opaque_1404c5d80_val*)e->unk08;
@@ -449,7 +449,7 @@ void NavMeshInfoMap::CheckMap() {
                         this->SetAltered(true);
                         break;
                     }
-                    e = (Struct_1404c5d80_e*)e->unk10;
+                    e = (Struct_1404c5d80_e*)e->next;
                     if ((char*)e == *(char**)((char*)this + offsetof(NavMeshInfoMap, infoMap.sentinel)))
                         break;
                 }

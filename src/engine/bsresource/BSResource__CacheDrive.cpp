@@ -34,7 +34,7 @@ struct Struct_140ed8180_obj {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x44];
-    void* unk88;                        // 88
+    void* waitEvent;                        // 88  src: GUESS (low)
     unsigned char unk90[0x4];           // 90  src: SHAPE (embedded object: address only)
     char unk94;                         // 94
     unsigned char _pad_95[0x3];
@@ -46,7 +46,7 @@ namespace {
 // Struct_140ed8250_subObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ed8250_subObj {
     unsigned char _pad_0[0x70];
-    int unk70;  // 70
+    int state;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ed8250_subObj) == 0x74, "Struct_140ed8250_subObj layout");
 }
@@ -86,7 +86,7 @@ int BSResource__CacheDrive::ReleaseHeldEntry(char wait /* src: GUESS (medium) */
                 } while (oldFlags != newFlags);
                 result = newFlags;
                 if (wait && !obj->unk94) {
-                    Opaque_140ed8180_waitEvent* waitEvent = (Opaque_140ed8180_waitEvent*)obj->unk88;  // src: GUESS (medium) event handle
+                    Opaque_140ed8180_waitEvent* waitEvent = (Opaque_140ed8180_waitEvent*)obj->waitEvent;  // src: GUESS (medium) event handle
                     obj->unk94 = 1;
                     result = WaitForSingleObject(waitEvent, 0xFFFFFFFF);
                 }
@@ -102,7 +102,7 @@ void BSResource__CacheDrive::ReleaseOrForwardRequest() {
     SKD_FN(140ed8250);
     Struct_140ed8250_subObj* subObj = (Struct_140ed8250_subObj*)this->impl;  // src: GUESS (low) holds the refcounted sub-object from +0x10
     if (subObj) {
-        int state = subObj->unk70;  // src: GUESS (medium) state field of the sub-object
+        int state = subObj->state;  // src: GUESS (medium) state field of the sub-object
         _ReadWriteBarrier();
         BSResource__CacheDrive__Impl* refObj = (BSResource__CacheDrive__Impl*)this->impl;  // src: GUESS (low) reloaded after the barrier
         if (state == 4) {

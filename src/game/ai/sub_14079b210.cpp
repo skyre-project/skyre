@@ -8,9 +8,9 @@ namespace {
 // Struct_14079b210_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14079b210_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* items;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int arrayCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14079b210_self) == 0x20, "Struct_14079b210_self layout");
@@ -19,8 +19,8 @@ static_assert(sizeof(Struct_14079b210_self) == 0x20, "Struct_14079b210_self layo
 extern "C" void BSTArrayBase_MoveItems(void* self, void* base, int dstIdx, int srcIdx, int count, int elemSize);  // 140ce0980
 
 extern "C" void sub_14079b210(Struct_14079b210_self* self, unsigned int firstIdx /* src: GUESS (medium) */, unsigned int count /* src: GUESS (medium) */) {
-    unsigned int arrayCount = self->unk18;  // src: GUESS (medium)
-    long long* items = (long long*)self->unk08;  // src: GUESS (medium)
+    unsigned int arrayCount = self->arrayCount;  // src: GUESS (medium)
+    long long* items = (long long*)self->items;  // src: GUESS (medium)
     if (count == arrayCount) {
         // Removing the whole array: release every element, then reset the count.
         if (items) {
@@ -37,7 +37,7 @@ extern "C" void sub_14079b210(Struct_14079b210_self* self, unsigned int firstIdx
                     --remaining;
                 } while (remaining);
             }
-            self->unk18 = 0;
+            self->arrayCount = 0;
         }
     } else {
         // Partial removal: release the slice, then shift the tail down.
@@ -51,10 +51,10 @@ extern "C" void sub_14079b210(Struct_14079b210_self* self, unsigned int firstIdx
                 ++slot;
                 --removeLeft;
             } while (removeLeft);
-            arrayCount = self->unk18;
-            items = (long long*)self->unk08;
+            arrayCount = self->arrayCount;
+            items = (long long*)self->items;
         }
-        BSTArrayBase_MoveItems(&self->unk18, items, firstIdx, firstIdx + count, arrayCount - firstIdx - count, 8);
-        self->unk18 -= count;
+        BSTArrayBase_MoveItems(&self->arrayCount, items, firstIdx, firstIdx + count, arrayCount - firstIdx - count, 8);
+        self->arrayCount -= count;
     }
 }

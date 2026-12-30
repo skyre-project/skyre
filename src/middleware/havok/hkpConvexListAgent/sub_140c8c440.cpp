@@ -62,7 +62,7 @@ namespace {
 // Struct_140c8c440_rt: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c440_rt {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* exitTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -73,7 +73,7 @@ namespace {
 // Struct_140c8c440_t2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c440_t2 {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* childTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -84,7 +84,7 @@ namespace {
 // Struct_140c8c440_tv: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c440_tv {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* hullTimer;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -127,12 +127,12 @@ struct Pay {
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medium) */, hkpCdBody* bodyB /* src: GUESS (medium) */, hkpCollisionInput* input /* src: GUESS (medium) */, void** collector /* src: GUESS (medium) */) {
     Struct_140c8c440_tv* tv = (Struct_140c8c440_tv*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v9* hullTimer = (Struct_140c8c440_v9*)tv->unk08;
+    Struct_140c8c440_v9* hullTimer = (Struct_140c8c440_v9*)tv->hullTimer;
     if ((char*)hullTimer < (char*)tv->unk18) {
         hullTimer->unk00 = str_LtCvxList;
         hullTimer->unk10 = str_StcheckHull;
         hullTimer->unk08 = __rdtsc();
-        tv->unk08 = &hullTimer->unk18;
+        tv->hullTimer = &hullTimer->unk18;
     }
 
     PairColl c1;
@@ -166,24 +166,24 @@ extern "C" unsigned long long sub_140c8c440(hkpCdBody* bodyA /* src: GUESS (medi
 
 L7: {
     Struct_140c8c440_t2* t2 = (Struct_140c8c440_t2*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v13* childTimer = (Struct_140c8c440_v13*)t2->unk08;
+    Struct_140c8c440_v13* childTimer = (Struct_140c8c440_v13*)t2->childTimer;
     if ((char*)childTimer < (char*)t2->unk18) {
         childTimer->unk00 = str_Stchildren;
         childTimer->unk08 = __rdtsc();
-        t2->unk08 = &childTimer->unk10;
+        t2->childTimer = &childTimer->unk10;
     }
     hkpSymmetricAgentLinearCast_staticGetClosestPoints_8ba60(bodyA, bodyB, input, collector);
 }
 
 L10: {
     Struct_140c8c440_rt* rt = (Struct_140c8c440_rt*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140c8c440_v17* exitTimer = (Struct_140c8c440_v17*)rt->unk08;
+    Struct_140c8c440_v17* exitTimer = (Struct_140c8c440_v17*)rt->exitTimer;
     unsigned long long ret = (unsigned long long)rt;
     if ((char*)exitTimer < (char*)rt->unk18) {
         exitTimer->unk00 = str_lt;
         ret = __rdtsc();
         exitTimer->unk08 = ret;
-        rt->unk08 = &exitTimer->unk10;
+        rt->exitTimer = &exitTimer->unk10;
     }
     return ret;
 }

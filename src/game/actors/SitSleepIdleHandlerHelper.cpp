@@ -167,7 +167,7 @@ struct Struct_1407246a0_v54 {
     unsigned char _pad_0[0x40];
     int unk40;  // 40
     unsigned char _pad_44[0x4];
-    void* unk48;                        // 48
+    void* slotBase;                        // 48  src: GUESS (low)
     unsigned int unk50;                 // 50
     unsigned char _pad_54[0x4C];
     unsigned unkA0;                     // A0
@@ -440,8 +440,8 @@ void SitSleepIdleHandlerHelper::SetActorSitSleepState(Actor* actor /* src: GUESS
                             int found = 1;
                             for (unsigned i = 0; i < graphState->unk50;) {
                                 if (found != 1) break;
-                                char* slotBase = (char*)&graphState->unk48;
-                                if (graphState->unk40 >= 0) slotBase = (char*)graphState->unk48;
+                                char* slotBase = (char*)&graphState->slotBase;
+                                if (graphState->unk40 >= 0) slotBase = (char*)graphState->slotBase;
                                 found = sub_140556050(&outFlag, (char*)&((Struct_1407246a0_a1_el*)slotBase)[i]);
                                 ++i;
                             }

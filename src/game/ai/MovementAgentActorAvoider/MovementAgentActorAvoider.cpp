@@ -187,7 +187,7 @@ namespace {
 // Struct_14121ddc0_result: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14121ddc0_result {
     unsigned char _pad_0[0x98];
-    char* unk98;  // 98
+    char* arrayToFree;  // 98  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14121ddc0_result) == 0xA0, "Struct_14121ddc0_result layout");
 }
@@ -197,7 +197,7 @@ namespace {
 struct Struct_14121e670_self {
     unsigned char _pad_0[0x18];
     char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* records;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x10];
     unsigned char unk38[0x8];  // 38  src: SHAPE (embedded object: address only)
 };
@@ -275,7 +275,7 @@ namespace {
 struct Struct_14121ddc0_elemArray {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_14121ddc0_elemArray) == 0x18, "Struct_14121ddc0_elemArray layout");
@@ -520,7 +520,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
     Struct_14121ddc0_result* result = (Struct_14121ddc0_result*)*objRef;  // src: GUESS (medium)
     Struct_14121ddc0_elemArray* elemArray = (Struct_14121ddc0_elemArray*)*(char**)&((BSPathingRequest*)result)->restrictions.avoidNodeArray;  // src: GUESS (medium)
     if (elemArray) {
-        unsigned int count = elemArray->unk10;  // src: GUESS (medium)
+        unsigned int count = elemArray->count;  // src: GUESS (medium)
         Struct_14121ddc0_cursor* cursor = 0;  // src: GUESS (medium)
         if (count)
             cursor = (Struct_14121ddc0_cursor*)elemArray->unk00;
@@ -528,7 +528,7 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
             if (count) {
                 result = (Struct_14121ddc0_result*)&((Struct_14121ddc0_unk00_el*)elemArray->unk00)[count];
             } else {
-                count = elemArray->unk10;
+                count = elemArray->count;
                 result = 0;
             }
             if ((long long)cursor == (long long)result)
@@ -538,13 +538,13 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
                 long long index = ((long long)cursor - elemArray->unk00) / 0x24;  // src: GUESS (medium)
                 if (count == 1) {
                     if (base) {
-                        elemArray->unk10 = 0;
+                        elemArray->count = 0;
                         count = 0;
                     }
                 } else {
-                    BSTArrayBase_MoveItems(&elemArray->unk10, (char*)base, index, index + 1,
-                                           (int)elemArray->unk10 - (int)index - 1, 0x24);
-                    count = --elemArray->unk10;
+                    BSTArrayBase_MoveItems(&elemArray->count, (char*)base, index, index + 1,
+                                           (int)elemArray->count - (int)index - 1, 0x24);
+                    count = --elemArray->count;
                 }
                 if (count) {
                     cursor = (Struct_14121ddc0_cursor*)&((Struct_14121ddc0_unk00_el*)elemArray->unk00)[(unsigned int)index];
@@ -558,9 +558,9 @@ long long MovementAgentActorAvoider::SetNewPath(long long* objRef /* src: GUESS 
         }
         if (!count) {
             result = (Struct_14121ddc0_result*)*objRef;  // src: GUESS (medium)
-            Struct_1407a9f20* arrayToFree = (Struct_1407a9f20*)result->unk98;  // src: GUESS (medium)
+            Struct_1407a9f20* arrayToFree = (Struct_1407a9f20*)result->arrayToFree;  // src: GUESS (medium)
             if (arrayToFree) {
-                result->unk98 = 0;
+                result->arrayToFree = 0;
                 if (_InterlockedExchangeAdd((volatile long*)&arrayToFree->unk18, -1) == 1) {
                     BSTArray_dtor_6cf60((long long*)arrayToFree);
                     return ((long long (*)(void*, int))operator_delete_sized)(arrayToFree, 0x20);
@@ -801,7 +801,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
         if ((outer->avoidActorsA.size) > recordIndex) {
             do {
                 uint64_t recOffset = (uint64_t)recordIndex << 6;  // src: GUESS (medium)
-                char* records = self->unk20;  // src: GUESS (medium)
+                char* records = self->records;  // src: GUESS (medium)
                 MovementAgentActorAvoider* shape = (MovementAgentActorAvoider*)BSPathingRequest_GetMovementActorAvoidanceParametersAddress(self->unk18);  // src: GUESS (low)
                 if (((unsigned char (*)(MovementAgentActorAvoider* a1, unsigned int a2, unsigned int* a3, unsigned int a4, unsigned int* a5))MovementActorAvoidanceParameters_ShouldAvoidActor)(shape, (outer->myID), (unsigned*)&self->unk38, *(unsigned*)&((Struct_14121e670_records*)((char*)records + recOffset))->unk2C, (unsigned*)(records + recOffset + 0x24))) {
                     // allocator functor passed to the array grow routine
@@ -816,7 +816,7 @@ bool MovementAgentActorAvoider::GetSphereObstacles(Opaque_14121e670_scrap__p* sc
                     allocator.vt = BSTArrayBase_IAllocatorFunctor_vftable;
                     if (slot != 0xFFFFFFFFu)
                         sub_141247980((char*)((Struct_14121e670_data_el*)scrap->data)[(uint64_t)slot].unk00);  // src: GUESS (low)
-                    float* rec = (float*)(self->unk20 + recOffset);  // src: GUESS (medium)
+                    float* rec = (float*)(self->records + recOffset);  // src: GUESS (medium)
                     float dir[3];  // src: GUESS (low)
                     float dirZ = rec[0xE] * rec[8];  // src: GUESS (low)
                     float dirY = rec[0xE] * rec[7];  // src: GUESS (low)

@@ -9,7 +9,7 @@ namespace {
 // Struct_141244820_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141244820_self {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float scale;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_141244820_self) == 0x38, "Struct_141244820_self layout");
@@ -31,7 +31,7 @@ long long BSPathingStart::Write(PathingStreamSaveGame* arStream /* name src: FO4
     SKD_FN(141244820);
     Struct_141244820_self* self /* src: GUESS (medium) */ = (Struct_141244820_self*)this;
     BSPathingLocation_Write(self, arStream);
-    float scale = self->unk30;  // src: GUESS (low) (float at self+0x30, passed to vf1)
+    float scale = self->scale;  // src: GUESS (low) (float at self+0x30, passed to vf1)
     return ((long long (*)(void*, float))(*(PathingStreamSaveGame_vtbl**)(arStream))->DoWrite_1)(arStream, scale);
 }
 

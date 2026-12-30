@@ -31,9 +31,9 @@ namespace {
 struct Struct_141054f10_a1 {
     void* unk00;                        // 00
     int unk08;                          // 08
-    int unk0C;                          // 0C
+    int capacityRaw;                          // 0C  src: GUESS (low)
     void* unk10;                        // 10
-    int unk18;                          // 18
+    int entryCount;                          // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141054f10_a1) == 0x20, "Struct_141054f10_a1 layout");
@@ -60,7 +60,7 @@ extern "C" __int64 sub_141054f10(Struct_141054f10_a1* rangeRec /* src: GUESS (me
     char* cur = (char*)rangeRec->unk10;
     if (cur == (char*)rangeRec->unk00)
         rangeRec->unk08 = 0;
-    int entryCount = rangeRec->unk18;
+    int entryCount = rangeRec->entryCount;
     hkMemoryRouter* Value = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int roundedBytes = (0x10 * entryCount + 0x7F) & 0xFFFFFF80;
     int size = (roundedBytes + 0xF) & 0xFFFFFFF0;
@@ -70,7 +70,7 @@ extern "C" __int64 sub_141054f10(Struct_141054f10_a1* rangeRec /* src: GUESS (me
     else
         Value->stack.cur = cur;
     rangeRec->unk08 = 0;
-    int capacityRaw = rangeRec->unk0C;
+    int capacityRaw = rangeRec->capacityRaw;
     if (capacityRaw >= 0) {
         unsigned n = (unsigned)(capacityRaw & 0x3FFFFFFF) << 4;
         result = ((__int64 (*)(hkMemoryAllocator*, void*, unsigned))(*(const hkMemoryAllocator_vtbl**)hkContainerHeapAllocator_s_alloc)->bufFree)((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc, rangeRec->unk00, n);

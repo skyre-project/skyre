@@ -18,7 +18,7 @@ namespace {
 // Struct_140e41530_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140e41530_self {
     unsigned char _pad_0[0x20];
-    unsigned long long unk20;  // 20
+    unsigned long long searchLength;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e41530_self) == 0x28, "Struct_140e41530_self layout");
 }
@@ -34,7 +34,7 @@ namespace {
 // Struct_140e41530_curSeg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e41530_curSeg {
     uint16_t* unk00;                    // 00; src: GUESS (confidence: low) (read off the code: curSeg->unk00 -> uint16_t*)
-    unsigned long long unk08;           // 08
+    unsigned long long length;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e41530_curSeg) == 0x10, "Struct_140e41530_curSeg layout");
 }
@@ -62,7 +62,7 @@ __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u6
     u64 count = (unsigned __int64)endIndex - start;  // src: GUESS (medium)
     GFxWStringBuffer_Resize(outStr, count + 1);  // reserve room for the characters plus the NUL terminator
 
-    unsigned __int64 searchLen = self->unk20;  // src: GUESS (low)
+    unsigned __int64 searchLen = self->searchLength;  // src: GUESS (low)
     Struct_140e41530_segList* segList = (Struct_140e41530_segList*)((Struct_140e41530_self_2*)self)->unk18;  // src: GUESS (medium)
     unsigned __int64 startOffset = 0;  // src: GUESS (medium)
     unsigned __int64 lo = 0;  // src: GUESS (low)
@@ -81,7 +81,7 @@ __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u6
         }
     }
 
-    if (lo < self->unk20) {
+    if (lo < self->searchLength) {
         Struct_140e41530_firstSeg* firstSeg = (Struct_140e41530_firstSeg*)*(char**)(*(char**)segList + 8 * lo);  // src: GUESS (low)
         unsigned __int64 firstBase = firstSeg->unk38;  // src: GUESS (low)
         if ((start >= firstBase && start < firstBase + firstSeg->unk08) || (unsigned)firstBase == (unsigned)start) {
@@ -97,7 +97,7 @@ __int64 GStyledText::GetText(Struct_140e2e6d0* outStr /* src: GUESS (low) */, u6
     __int64 written = 0;  // src: GUESS (medium)
     while (segList && segIndex >= 0 && segIndex < segList->unk08 && count) {
         Struct_140e41530_curSeg* curSeg = (Struct_140e41530_curSeg*)*(char**)(*(char**)segList + 8 * segIndex);  // src: GUESS (medium)
-        unsigned __int64 curLen = curSeg->unk08;  // src: GUESS (medium)
+        unsigned __int64 curLen = curSeg->length;  // src: GUESS (medium)
         if (curLen) {
             u64 lastIdx = curLen - 1;  // src: GUESS (low)
             uint16_t* lastChar = nullptr;  // src: GUESS (low)

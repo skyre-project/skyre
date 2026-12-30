@@ -121,7 +121,7 @@ struct Struct_141619db0_imageCtrl {
     unsigned int unk14;                 // 14
     unsigned int unk18;                 // 18
     unsigned char _pad_1C[0x94];
-    void* unkB0;  // B0
+    void* dimsSrc;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141619db0_imageCtrl) == 0xB8, "Struct_141619db0_imageCtrl layout");
 }
@@ -477,7 +477,7 @@ void UI_ScrollingList::CreateListEntry() {
         dimsSrc = nullptr;
     }
 
-    imageCtrl->unkB0 = dimsSrc;
+    imageCtrl->dimsSrc = dimsSrc;
     float rectW = kFloat_50;  // src: GUESS (medium) (default size when no source)
     float rectH = rectW;  // src: GUESS (medium) (default size when no source)
     if (dimsSrc) {

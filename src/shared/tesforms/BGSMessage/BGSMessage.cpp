@@ -55,7 +55,7 @@ struct Opaque_140323d00_v3;
 namespace {
 // Struct_140323b80_tlsp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140323b80_tlsp {
-    void* unk00;  // 00
+    void* blk;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140323b80_tlsp) == 0x8, "Struct_140323b80_tlsp layout");
 }
@@ -73,7 +73,7 @@ namespace {
 // Struct_140323b80_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140323b80_v7 {
     long long unk00;                    // 00
-    long long unk08;                    // 08
+    long long next;                    // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323b80_v7) == 0x10, "Struct_140323b80_v7 layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_140323e90_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140323e90_cur {
     unsigned char _pad_0[0x8];
-    Struct_140323e90_cur* unk08;  // 08
+    Struct_140323e90_cur* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140323e90_cur) == 0x10, "Struct_140323e90_cur layout");
 }
@@ -260,7 +260,7 @@ namespace {
 struct Struct_1403241f0_self {
     unsigned char _pad_0[0x50];
     unsigned char unk50[0x8];           // 50  src: SHAPE (embedded object: address only)
-    void* unk58;                        // 58
+    void* tailNode;                        // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403241f0_self) == 0x60, "Struct_1403241f0_self layout");
 }
@@ -458,11 +458,11 @@ long long BGSMessage::InitItemImpl_140323b80() {
         Struct_140323b80_tlsp* tlsp = (Struct_140323b80_tlsp*)((char*)__readgsqword(0x58) + (unsigned long long)g_tls_index * 8);
         do {
             long long unk00 = menuButtons->unk00;
-            if (!menuButtons->unk08 && !unk00)
+            if (!menuButtons->next && !unk00)
                 break;
-            menuButtons = (Struct_140323b80_v7*)menuButtons->unk08;
+            menuButtons = (Struct_140323b80_v7*)menuButtons->next;
             TESCondition_InitItem((char*)(unk00 + 8), (char*)this);
-            Struct_140323b80_blk* blk = (Struct_140323b80_blk*)tlsp->unk00;
+            Struct_140323b80_blk* blk = (Struct_140323b80_blk*)tlsp->blk;
             unsigned unk774 = blk->unk774;
             long refCount = _InterlockedIncrement(&g_TESDataHandler_CompileFiles_int);
             long initCount = g_TESDataHandler_CompileFiles_int;
@@ -592,7 +592,7 @@ void BGSMessage::AddButton(void* node__p) {
     Struct_140323e90_cur* cur = (Struct_140323e90_cur*)self->unk58;  // src: GUESS (medium)
     while (cur) {
         tail = (Struct_140323e90_newNode*)cur;
-        cur = cur->unk08;
+        cur = cur->next;
     }
     if (tail->unk00) {
         if ((*(int*)&MemoryManager_Instance_uiinitFence) != 2)
@@ -685,7 +685,7 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
     long long result;  // src: GUESS (low)
     listHeadSlot = (void**)&self->unk50;
     if (node) {
-        tailNode = (Struct_1403241f0*)self->unk58;
+        tailNode = (Struct_1403241f0*)self->tailNode;
         if (!tailNode && !(*listHeadSlot))
             goto LABEL_14;
         cur = (Struct_1403241f0*)&self->unk50;
@@ -703,7 +703,7 @@ long long BGSMessage::RemoveMenuButton(void* node__p) {
                 *listHeadSlot = 0;
                 goto LABEL_14;
             }
-            self->unk58 = tailNode->unk08;
+            self->tailNode = tailNode->unk08;
             *listHeadSlot = tailNode->unk00;
             tailNode->unk08 = 0;
             ((void (*)(Struct_1403241f0* node, void*, long long))BSSimpleList_MESSAGEBOX_BUTTON_RemoveAll)(tailNode, 0, 0);

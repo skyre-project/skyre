@@ -335,7 +335,7 @@ namespace {
 // Struct_1404dafd0_unk3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dafd0_unk3 {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int worldId;  // 14  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404dafd0_unk3) == 0x18, "Struct_1404dafd0_unk3 layout");
 }
@@ -406,7 +406,7 @@ namespace {
 // Struct_1404dab30_a2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1404dab30_a2 {
     unsigned char _pad_0[0x10];
-    Struct_1404dab30_v6* unk10;  // 10
+    Struct_1404dab30_v6* locationForm;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404dab30_a2) == 0x18, "Struct_1404dab30_a2 layout");
 }
@@ -1139,7 +1139,7 @@ bool Pathing::GetPathingCell_1404dafd0(float* pos, void* unk3__p, s64* outParam)
     TagScope_1404dafd0 scope(0x4B);
     CellKey key;
     key.cellCoord = 0;
-    key.worldId = (const int)unk3->unk14;
+    key.worldId = (const int)unk3->worldId;
     key.cellCoord = ((unsigned (*)(float* pos))TESWorldSpace_GetKeyForWorldCoord)(pos);
     return this->GetPathingCell(&key.worldId, outParam);
 }
@@ -1231,7 +1231,7 @@ bool Pathing::CompareWrappedObjects(void* a2__p, void* a3__p) {
         return false;
 
     Struct_1404dab30_v6_2* unk10 = (Struct_1404dab30_v6_2*)rightObject->unk10;
-    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->unk10;
+    Struct_1404dab30_v6_2* locationForm = (Struct_1404dab30_v6_2*)leftObject->locationForm;
     bool containsFormIdRecursive = false;
     if (locationForm == unk10) {
         containsFormIdRecursive = true;

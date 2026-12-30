@@ -69,14 +69,14 @@ struct Struct_1413b58c0_self {
     unsigned long long unk140;          // 140
     Struct_1413b58c0_request* unk148;   // 148
     unsigned char _pad_150[0x8];
-    Struct_1413b58c0_queue* unk158;     // 158
+    Struct_1413b58c0_queue* queue;     // 158  src: GUESS (low)
     unsigned int unk160;                // 160
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_1413b58c0_self) == 0x168, "Struct_1413b58c0_self layout");
 static_assert(offsetof(Struct_1413b58c0_self, unk140) == 0x140, "self unk140");
 static_assert(offsetof(Struct_1413b58c0_self, unk148) == 0x148, "self unk148");
-static_assert(offsetof(Struct_1413b58c0_self, unk158) == 0x158, "self unk158");
+static_assert(offsetof(Struct_1413b58c0_self, queue) == 0x158, "self unk158");
 static_assert(offsetof(Struct_1413b58c0_self, unk160) == 0x160, "self unk160");
 }
 
@@ -129,7 +129,7 @@ extern "C" void sub_1413b58c0(Struct_1413b58c0_self* self /* src: GUESS (high) *
     self->unk148 = nullptr;
     pending.deleter = (void (*)(void*))&bnet_DeleteObject_09e30;
 
-    Struct_1413b58c0_queue* queue = self->unk158;
+    Struct_1413b58c0_queue* queue = self->queue;
     if (queue) {
         Lock(queue->buckets[0].lock);
         Lock(queue->buckets[1].lock);

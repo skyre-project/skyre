@@ -25,7 +25,7 @@ struct Struct_1403dacb0_bucket {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    unsigned long long unk20;  // 20
+    unsigned long long entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403dacb0_bucket) == 0x28, "Struct_1403dacb0_bucket layout");
 }
@@ -34,7 +34,7 @@ namespace {
 struct Struct_1403dacb0_node {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403dacb0_node) == 0x18, "Struct_1403dacb0_node layout");
 }
@@ -48,7 +48,7 @@ struct Struct_1403daea0_bucket {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x8];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403daea0_bucket) == 0x28, "Struct_1403daea0_bucket layout");
 }
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1403daea0_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403daea0_node) == 0x18, "Struct_1403daea0_node layout");
 }
@@ -78,9 +78,9 @@ namespace {
 // Struct_1403db0f0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1403db0f0_self {
     unsigned char _pad_0[0x58];
-    void* unk58;  // 58
+    void* elements;  // 58  src: GUESS (low)
     unsigned char _pad_60[0x8];
-    unsigned int unk68;  // 68
+    unsigned int count;  // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_1403db0f0_self) == 0x70, "Struct_1403db0f0_self layout");
@@ -150,12 +150,12 @@ void TESQuest::AddBranch(int tableIndex /* src: GUESS (low) */, BGSDialogueBranc
         Struct_1403dacb0_bucket* bucket = (Struct_1403dacb0_bucket*)((Struct_1403dacb0_this_el*)this)[((long long)tableIndex + 6)].unk00;  // src: GUESS (medium) per-index sub-table
         unsigned hash;  // src: GUESS (high) CRC32 of key
         BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-        unsigned long long entries = bucket->unk20;  // src: GUESS (medium) entry array base
+        unsigned long long entries = bucket->entries;  // src: GUESS (medium) entry array base
         Struct_1403dacb0_node* node;  // src: GUESS (medium) current chain node
         unsigned long long value[3];  // src: GUESS (low) output slot for insert
-        if (entries && (node = &((Struct_1403dacb0_node*)entries)[(hash & (bucket->unk04 - 1))], node->unk10)) {
+        if (entries && (node = &((Struct_1403dacb0_node*)entries)[(hash & (bucket->unk04 - 1))], node->next)) {
             while (node->unk00 != (unsigned long long)key) {
-                node = (Struct_1403dacb0_node*)node->unk10;
+                node = (Struct_1403dacb0_node*)node->next;
                 if ((unsigned long long*)node == (unsigned long long*)bucket->unk10)
                     goto L6;
             }
@@ -176,15 +176,15 @@ Struct_14038ce30* TESQuest::GetTopicArray(int index /* src: GUESS (medium) */, B
     Struct_1403daea0_bucket* bucket = (Struct_1403daea0_bucket*)((Struct_1403dacb0_this_el*)this)[index + 6LL].unk00;  // src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     BSCRC32_CRC_8Bytes(&hash, (unsigned long long)key);
-    char* entries = (char*)bucket->unk20;  // src: GUESS (medium)
+    char* entries = (char*)bucket->entries;  // src: GUESS (medium)
     if (!entries)
         return nullptr;
     // Bucket chain walk: entries are 0x18-byte nodes {key, value, next}.
     Struct_1403daea0_node* node = &((Struct_1403daea0_node*)entries)[(unsigned long long)(hash & (bucket->unk04 - 1))];  // src: GUESS (medium)
-    if (!node->unk10)
+    if (!node->next)
         return nullptr;
     while (node->unk00 != (unsigned long long)key) {
-        node = (Struct_1403daea0_node*)node->unk10;
+        node = (Struct_1403daea0_node*)node->next;
         if ((char*)node == (char*)bucket->unk10)
             return nullptr;
     }
@@ -216,16 +216,16 @@ void* TESQuest::FindEntryByKey(const u64* key) {
 unsigned int TESQuest::ClearAndDeleteElements() {
     SKD_FN(1403db0f0);
     Struct_1403db0f0_self* self /* src: GUESS (medium) */ = (Struct_1403db0f0_self*)this;
-    unsigned int count = self->unk68;  // src: GUESS (high) (count at +0x68 per comment)
+    unsigned int count = self->count;  // src: GUESS (high) (count at +0x68 per comment)
     while (count) {
-        char* elements = (char*)self->unk58;  // src: GUESS (medium) (element array at +0x58 per comment)
+        char* elements = (char*)self->elements;  // src: GUESS (medium) (element array at +0x58 per comment)
         void* removed = *(void**)elements;  // src: GUESS (medium) (head element that is removed)
-        BSTArrayBase_MoveItems(&self->unk68, elements, 0, count - (count != 1), count != 1, 8);
-        count = --self->unk68;
+        BSTArrayBase_MoveItems(&self->count, elements, 0, count - (count != 1), count != 1, 8);
+        count = --self->count;
         if (removed) {
             // Deleting dtor, flag 1 frees the object.
             ((PolymorphicObject*)removed)->DeletingDtor(1);
-            count = self->unk68;
+            count = self->count;
         }
     }
     return count;

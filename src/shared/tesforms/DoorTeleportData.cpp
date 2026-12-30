@@ -71,7 +71,7 @@ struct Struct_140191ce0_self {
     unsigned char unk04[0x10];          // 04
     float unk14;                        // 14
     float unk18;                        // 18
-    unsigned char unk1C;                // 1C
+    unsigned char tailByte;                // 1C  src: GUESS (low)
     unsigned char _pad_1D[0x3];
 };
 static_assert(sizeof(Struct_140191ce0_self) == 0x20, "Struct_140191ce0_self layout");
@@ -240,7 +240,7 @@ void DoorTeleportData::Load(TESFile* apFile /* name src: FO4_PDB */) {
     _mm_storeu_si128((__m128i*)&self->unk04, block16);
     self->unk14 = xtel.f[5];
     self->unk18 = tailFloat6;
-    self->unk1C = tailByte;
+    self->tailByte = tailByte;
 }
 
 // sub_140191dc0  name: DoorTeleportData::InitItem  // src: FO4_PDB (order: between 140191ce0 and 140192240; bytes partly alike, no other candidate close, callees or strings agree, 2 direct neighbours paired; FO4 size 579, here 469)

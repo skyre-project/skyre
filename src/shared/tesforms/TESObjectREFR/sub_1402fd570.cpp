@@ -28,7 +28,7 @@ struct MemoryManager;
 namespace {
 // Struct_1402fd570_graphSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402fd570_graphSlot {
-    void* unk00;  // 00
+    void* graph;  // 00  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402fd570_graphSlot) == 0x8, "Struct_1402fd570_graphSlot layout");
 }
@@ -46,14 +46,14 @@ extern "C" bool sub_1402fd570(IAnimationGraphManagerHolder* self /* src: GUESS (
     if (graph)
         // holder is the IAnimationGraphManagerHolder subobject at TESObjectREFR+0x38; -0x38 recovers the owning REFR
         graph = graph->Construct((TESObjectREFR*)((char*)self - 0x38), 0);
-    oldGraph = (Struct_1402fd570_oldGraph*)graphSlot->unk00;
-    if (graph != graphSlot->unk00) {
+    oldGraph = (Struct_1402fd570_oldGraph*)graphSlot->graph;
+    if (graph != graphSlot->graph) {
         // refcount lives at +8 of the object (BSTSmartPointer-style intrusive count)
         if (graph)
             _InterlockedIncrement((volatile long*)&graph->_refCount);
-        graphSlot->unk00 = graph;
+        graphSlot->graph = graph;
         if (oldGraph && _InterlockedExchangeAdd((volatile long*)&oldGraph->unk08, -1) == 1)
             ((PolymorphicObject*)oldGraph)->DeletingDtor(1);
     }
-    return graphSlot->unk00 != 0;
+    return graphSlot->graph != 0;
 }

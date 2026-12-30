@@ -101,7 +101,7 @@ namespace {
 // Struct_14021f3b0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14021f3b0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_14021f3b0_rtti* unk08;  // 08
+    Struct_14021f3b0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14021f3b0_rtti) == 0x10, "Struct_14021f3b0_rtti layout");
 }
@@ -231,7 +231,7 @@ extern "C" void sub_14021f3b0(NiNode* self /* src: GUESS (low) */, BSFadeNode* n
                 isType = true;
                 break;
             }
-            rtti = rtti->unk08;
+            rtti = rtti->next;
         }
         Struct_14021f3b0_typedObj* typedObj = (Struct_14021f3b0_typedObj*)(isType ? extraObj : nullptr);  // src: GUESS (low)
         if (typedObj) {

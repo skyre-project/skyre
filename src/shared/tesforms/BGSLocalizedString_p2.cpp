@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14020d3d0_s1) == 0x10, "Struct_14020d3d0_s1 layout")
 namespace {
 // Struct_14020d3d0_srcSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020d3d0_srcSlot {
-    void* unk00;  // 00
+    void* string;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020d3d0_srcSlot) == 0x8, "Struct_14020d3d0_srcSlot layout");
 }
@@ -50,7 +50,7 @@ bool BGSLocalizedString::GetEquals(char* target /* src: GUESS (medium) */) {
     SKD_FN(14020d3d0);
     Struct_14020d3d0_srcSlot* srcSlot /* src: GUESS (medium) */ = (Struct_14020d3d0_srcSlot*)this;
     if (target == 0) return false;
-    Struct_14020d3d0_s1* localString = (Struct_14020d3d0_s1*)srcSlot->unk00;  // src: GUESS (medium) first slot entry is the string pointer
+    Struct_14020d3d0_s1* localString = (Struct_14020d3d0_s1*)srcSlot->string;  // src: GUESS (medium) first slot entry is the string pointer
     bool hasIdPrefix = false;  // src: GUESS (high) prefix test is the only branch on localString
     if (localString != 0) hasIdPrefix = strncmp((char*)localString, "<ID=", 4) == 0;
     char* cur = hasIdPrefix ? (char*)&localString->unk0D : (char*)localString;  // src: GUESS (medium) skip the 13-byte "<ID=...>" header

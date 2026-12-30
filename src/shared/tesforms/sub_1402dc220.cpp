@@ -7,7 +7,7 @@ namespace {
 struct Struct_1402dc220_arr {
     long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_1402dc220_arr) == 0x18, "Struct_1402dc220_arr layout");
@@ -24,8 +24,8 @@ static_assert(sizeof(Struct_1402dc220_sizePtr) == 0x8, "Struct_1402dc220_sizePtr
 extern "C" void BSTArrayBase_MoveItems(void*, void*, int, int, int, int);  // 140ce0980: known name: ArrayBase::MoveElements
 
 extern "C" bool sub_1402dc220(Struct_1402dc220_arr* arr /* src: GUESS (medium) (array header: data ptr at +0, size at +0x10) */, int* key /* src: GUESS (medium) (value to remove) */) {
-    unsigned count = arr->unk10;  // src: GUESS (medium) (element count at +0x10)
-    Struct_1402dc220_sizePtr* sizePtr = (Struct_1402dc220_sizePtr*)(&arr->unk10);  // src: GUESS (medium) (points at the size field)
+    unsigned count = arr->count;  // src: GUESS (medium) (element count at +0x10)
+    Struct_1402dc220_sizePtr* sizePtr = (Struct_1402dc220_sizePtr*)(&arr->count);  // src: GUESS (medium) (points at the size field)
     int foundIdx = -1;  // src: GUESS (high) (-1 means not found)
     u64 idx = 0;  // src: GUESS (high) (scan index)
     if (count != 0) {

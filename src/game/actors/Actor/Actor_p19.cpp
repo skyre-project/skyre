@@ -213,7 +213,7 @@ struct Struct_1406a7100_pathData {
     unsigned char _pad_0[0x8];
     Struct_1406a7100_pathData_unk08* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406a7100_pathData) == 0x20, "Struct_1406a7100_pathData layout");
@@ -224,7 +224,7 @@ namespace {
 // Struct_1406ab990_mgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ab990_mgr {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* mgrForm;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
     char unkC5B;  // C5B
     unsigned char _pad_C5C[0x4];
@@ -334,7 +334,7 @@ struct Struct_1406ae9c0_cur {
     unsigned char _pad_204[0x18];
     unsigned int unk21C;  // 21C
     unsigned char _pad_220[0x2C];
-    unsigned int unk24C;  // 24C
+    unsigned int markerId;  // 24C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ae9c0_cur) == 0x250, "Struct_1406ae9c0_cur layout");
 }
@@ -349,15 +349,15 @@ namespace {
 // Struct_1406ae9c0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ae9c0_self {
     unsigned char _pad_0[0x50];
-    unsigned int unk50;  // 50
+    unsigned int markerExtra;  // 50  src: GUESS (low)
     unsigned char _pad_54[0xC];
     Struct_1406ae9c0_unk60* unk60;  // 60
     unsigned char _pad_68[0x60];
-    unsigned int unkC8;  // C8
+    unsigned int flags;  // C8  src: GUESS (medium)
     unsigned char _pad_CC[0x2C];
     long long currentProcess;  // F8  // src: FO4_PDB (confidence: medium) (Actor::pCurrentProcess)
     unsigned char _pad_100[0x50];
-    Struct_1406ae9c0_movementController* unk150;  // 150
+    Struct_1406ae9c0_movementController* movementController;  // 150  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406ae9c0_self) == 0x158, "Struct_1406ae9c0_self layout");
 }
@@ -706,7 +706,7 @@ void Actor::BuildRequest(void* a__p, void* b, TESForm* form /* src: GUESS (mediu
 int Actor::FindClosestReachableLocation(void* pathData__p) {
     SKD_FN(1406a7100);
     Struct_1406a7100_pathData* pathData /* src: GUESS (low) */ = (Struct_1406a7100_pathData*)pathData__p;
-    unsigned count = pathData->unk18;  // src: GUESS (medium)
+    unsigned count = pathData->count;  // src: GUESS (medium)
     u64 idx = 0;  // src: GUESS (medium)
     unsigned bestBits = 0x7F7FFFFF;  // FLT_MAX bit pattern (src: GUESS (low))
     float bestDist = *(float*)&bestBits;  // src: GUESS (medium)
@@ -777,7 +777,7 @@ unsigned char Actor::IsValidCombatTarget_1406ab990(void* excludeRef /* src: GUES
     Struct_1406ab990_mgr* mgr = (Struct_1406ab990_mgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* mgrForm;  // src: GUESS (low)
     if (mgr->unkC5B)
-        mgrForm = (BGSKeyword*)mgr->unk4F8;
+        mgrForm = (BGSKeyword*)mgr->mgrForm;
     else
         mgrForm = 0;  // src: GUESS (low)
     // vtbl slot 0x240/8 = 0x48, HasKeywordHelper(this, keyword) per Actor_vtbl
@@ -869,13 +869,13 @@ bool Actor::GetOverrideOrBaseData(void* out__p) {
 long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long long arg3 /* src: GUESS (low) */, long long arg4 /* src: GUESS (low) */) {
     SKD_FN(1406ae9c0);
     Struct_1406ae9c0_self* self /* src: GUESS (high) */ = (Struct_1406ae9c0_self*)this;
-    unsigned flags = self->unkC8;  // src: GUESS (medium) ActorState1 word at +0xc8
+    unsigned flags = self->flags;  // src: GUESS (medium) ActorState1 word at +0xc8
     unsigned oldState = flags >> 0x12 & 7;  // src: GUESS (medium) occupancy state in bits 0x1c0000
     if (newState == oldState)
         return 1;
 
     flags = (newState << 0x12 ^ flags) & 0x1c0000 ^ flags;
-    self->unkC8 = flags;
+    self->flags = flags;
     flags &= 0x1c0000;
     int collisionFlag, flag3D;  // src: GUESS (medium) 3D collision/AI flag pair
     if (flags == 0 || flags == 0x140000) {
@@ -891,7 +891,7 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
         cur->unk200 = flag3D;
     }
     {
-        Struct_1406ae9c0_movementController* movementController = self->unk150;  // src: GUESS (medium) MovementControllerNPC
+        Struct_1406ae9c0_movementController* movementController = self->movementController;  // src: GUESS (medium) MovementControllerNPC
         ((VF)(*(const MovementControllerNPC_vtbl**)((long long)movementController))->SetFlying)((long long)movementController, collisionFlag, arg3, arg4);  // class: RECORDED (receiver seen in the original game)
     }
     cur = (Struct_1406ae9c0_cur*)((TESObjectREFR*)self)->GetWorldSpace();
@@ -899,7 +899,7 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
         unsigned char isInterior = 0;  // src: GUESS (low) bit 0x2000 of parent cell formFlags
         if (self->unk60 != 0)
             isInterior = (unsigned char)(self->unk60->unk10 >> 0xd) & 1;
-        if ((self->unkC8 & 0x1c0000) == 0) {
+        if ((self->flags & 0x1c0000) == 0) {
             if (isInterior != 0) {
                 TESWorldSpace_RemoveFromSky((long long)cur, (long long)self);
                 Struct_1406ae9c0_mounter* mounter = 0;  // src: GUESS (medium) out-param of Actor::GetMountedBy
@@ -925,12 +925,12 @@ long long Actor::SetFlyState(unsigned newState /* src: GUESS (high) */, long lon
             }
         }
     }
-    if ((self->unkC8 & 0x1c0000) == 0x40000 && self->currentProcess != 0 &&
+    if ((self->flags & 0x1c0000) == 0x40000 && self->currentProcess != 0 &&
         (cur = (Struct_1406ae9c0_cur*)AIProcess_GetCharController(self->currentProcess), cur != 0)) {
         // furniture marker: refresh the reference's marker against the 3D node
-        unsigned markerId = cur->unk24C;  // src: GUESS (medium)
+        unsigned markerId = cur->markerId;  // src: GUESS (medium)
         unsigned markerZero = 0;  // src: GUESS (low)
-        unsigned markerExtra = self->unk50;  // src: GUESS (low)
+        unsigned markerExtra = self->markerExtra;  // src: GUESS (low)
         unsigned furnitureMarker[3] = {markerId, markerZero, markerExtra};  // src: GUESS (medium)
         TESObjectREFR_SetAngle((long long)self, furnitureMarker);
     }

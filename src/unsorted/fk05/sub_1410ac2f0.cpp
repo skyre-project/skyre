@@ -7,11 +7,11 @@ namespace {
 // Struct_1410ac2f0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ac2f0_a1 {
     unsigned char _pad_0[0x10];
-    unsigned short unk10;  // 10
+    unsigned short numVerts;  // 10  src: GUESS (low)
     unsigned char _pad_12[0x16];
-    void* unk28;  // 28
+    void* verts;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x38];
-    unsigned short unk68;  // 68
+    unsigned short numTris;  // 68  src: GUESS (low)
     unsigned char _pad_6A[0x6];
 };
 static_assert(sizeof(Struct_1410ac2f0_a1) == 0x70, "Struct_1410ac2f0_a1 layout");
@@ -40,7 +40,7 @@ extern "C" void hkArrayUtil_reserve(void* alloc, void* d, int count, int elemSiz
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* mesh /* src: GUESS (medium) */, ArrData* arrays /* src: GUESS (medium) */, uint32_t materialIndex /* src: GUESS (medium) */) {
-    uint16_t numVerts = mesh->unk10;
+    uint16_t numVerts = mesh->numVerts;
     uint32_t curCap = arrays[0].capAndFlags & 0x3FFFFFFF;
     if ((int)curCap < (int)numVerts) {
         int newCap = curCap * 2;
@@ -50,7 +50,7 @@ extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* mesh /* src: GUESS (medium) *
     }
     arrays[0].size = numVerts;
 
-    float* srcVerts = (float*)mesh->unk28;
+    float* srcVerts = (float*)mesh->verts;
     for (uint16_t i = 0; i < numVerts; ++i) {
         Vec4* dst = (Vec4*)arrays[0].data;
         float scale = kFloat_0p0142875;
@@ -60,7 +60,7 @@ extern "C" void sub_1410ac2f0(Struct_1410ac2f0_a1* mesh /* src: GUESS (medium) *
         dst[i].w = 0.0f;
     }
 
-    uint16_t numTris = mesh->unk68;
+    uint16_t numTris = mesh->numTris;
     uint32_t curTriCap = arrays[1].capAndFlags & 0x3FFFFFFF;
     if ((int)curTriCap < (int)numTris) {
         int newCap = curTriCap * 2;

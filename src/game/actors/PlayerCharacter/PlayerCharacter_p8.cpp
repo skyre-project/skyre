@@ -63,7 +63,7 @@ namespace {
 struct Struct_14075b130_n {
     void* unk00;                        // 00
     unsigned long long unk08;           // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14075b130_n) == 0x18, "Struct_14075b130_n layout");
 }
@@ -125,13 +125,13 @@ bool PlayerCharacter::IsFriendAnOwner(TESFaction* form /* src: GUESS (high) */, 
                 char* tab = (char*)this->factionOwnerFriendsMap.entries;  // src: GUESS (medium) -- node table
                 if (tab) {
                     Struct_14075b130_n* n = &((Struct_14075b130_n*)tab)[(unsigned long long)((this->factionOwnerFriendsMap.capacity - 1) & hash)];  // src: GUESS (medium) -- current node
-                    if (n->unk10 != nullptr) {
+                    if (n->next != nullptr) {
                         do {
                             if ((char*)n->unk00 == (char*)form) {
                                 val = n->unk08;
                                 break;
                             }
-                            n = (Struct_14075b130_n*)n->unk10;
+                            n = (Struct_14075b130_n*)n->next;
                         } while ((char*)n != ((char*)this->factionOwnerFriendsMap.sentinel));
                     }
                 }

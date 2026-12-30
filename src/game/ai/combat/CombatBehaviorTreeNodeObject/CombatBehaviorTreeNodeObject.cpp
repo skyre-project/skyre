@@ -202,7 +202,7 @@ namespace {
 // Struct_1408a7440_tlsBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408a7440_tlsBlock {
     unsigned char _pad_0[0x6A0];
-    Struct_1408a7440_ctx* unk6A0;  // 6A0
+    Struct_1408a7440_ctx* context;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408a7440_tlsBlock) == 0x6A8, "Struct_1408a7440_tlsBlock layout");
 }
@@ -211,7 +211,7 @@ namespace {
 // Struct_1408b0710_manager: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0710_manager {
     unsigned char _pad_0[0x158];
-    Struct_1408b0710_sceneRoot* unk158;  // 158
+    Struct_1408b0710_sceneRoot* sceneRoot;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0710_manager) == 0x160, "Struct_1408b0710_manager layout");
 }
@@ -230,7 +230,7 @@ namespace {
 // Struct_1408b0710_tlsBase: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408b0710_tlsBase {
     unsigned char _pad_0[0x6A0];
-    Struct_1408b0710_manager* unk6A0;  // 6A0
+    Struct_1408b0710_manager* manager;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0710_tlsBase) == 0x6A8, "Struct_1408b0710_tlsBase layout");
 }
@@ -239,7 +239,7 @@ namespace {
 // Struct_1408cf370_blk: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408cf370_blk {
     unsigned char _pad_0[0x6A0];
-    void* unk6A0;  // 6A0
+    void* thread;  // 6A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408cf370_blk) == 0x6A8, "Struct_1408cf370_blk layout");
 }
@@ -328,11 +328,11 @@ namespace {
 // Struct_1408b0710_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408b0710_node {
     unsigned char _pad_0[0x28];
-    int unk28;  // 28
+    int queryVal;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* queryPtr;  // D0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1408b0710_node) == 0xD8, "Struct_1408b0710_node layout");
 }
@@ -372,7 +372,7 @@ namespace {
 // Struct_1408d8710_actorState: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8710_actorState {
     unsigned char _pad_0[0x28];
-    unsigned int unk28;  // 28
+    unsigned int hasHandle;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
@@ -385,7 +385,7 @@ namespace {
 // Struct_1408d8710_combatCtx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1408d8710_combatCtx {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* handler;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     void* unk20;  // 20
 };
@@ -1567,7 +1567,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     cmdDst->unk0C = 0x3f800000;
 
     Struct_1408a7440_tlsBlock* tlsBlock /* src: GUESS (low) */ = (Struct_1408a7440_tlsBlock*)((char**)__readgsqword(0x58))[_tls_index];
-    Struct_1408a7440_ctx* ctx = tlsBlock->unk6A0;  // src: GUESS (low) per-thread AI context
+    Struct_1408a7440_ctx* ctx = tlsBlock->context;  // src: GUESS (low) per-thread AI context
     CombatController* aiState /* src: GUESS (low) */ = (CombatController*)ctx->unk158->unk20;  // src: GUESS (confidence: low) (read off the code: member Struct_1408a7440_ctx_unk158::unk20 (char*, 8 bytes at +0x20))
 
     char* target;  // src: GUESS (medium) move target object
@@ -1588,7 +1588,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorHide(void** apThread /* n
     if (handle != 0) {
         BSPointerHandleManagerInterface_GetSmartPointer_676c0(&hp.h, &guard.p);
         target = guard.p;
-        ctx = tlsBlock->unk6A0;
+        ctx = tlsBlock->context;
     }
     guard.p2 = target;
 
@@ -1888,16 +1888,16 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorTakeoff(void* apThread /*
     ByteBuffer_ReserveAdvance((void**)apThread, (Struct_14055f110*)outRefs, 1);  // src: GUESS (low)
     unsigned idx = (g_tls_index);
     Struct_1408b0710_tlsBase* tlsBase = (Struct_1408b0710_tlsBase*)((char**)__readgsqword(0x58))[idx];  // src: GUESS (low)
-    Struct_1408b0710_manager* manager = tlsBase->unk6A0;  // src: GUESS (low)
-    Struct_1408b0710_sceneRoot* sceneRoot = manager->unk158;  // src: GUESS (low)
+    Struct_1408b0710_manager* manager = tlsBase->manager;  // src: GUESS (low)
+    Struct_1408b0710_sceneRoot* sceneRoot = manager->sceneRoot;  // src: GUESS (low)
     Struct_1408b0710_node* node = (Struct_1408b0710_node*)sceneRoot->unk20;  // src: GUESS (low)
     char* queryPtr;  // src: GUESS (low)
     int queryVal;  // src: GUESS (low)
     if (node->unkC8) {
-        queryPtr = (char*)node->unkD0;
+        queryPtr = (char*)node->queryPtr;
         queryVal = 0;
     } else {
-        queryVal = node->unk28;
+        queryVal = node->queryVal;
         queryPtr = 0;
     }
     Pair pr;
@@ -2226,7 +2226,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorForceFail(void** apThread
     ByteBuffer_ReserveAdvance(apThread, (Struct_14055f110*)out, 1);
     ModuleTlsBlock** tls = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TLS block array
     Struct_1408cf370_blk* blk = (Struct_1408cf370_blk*)tls[(g_tls_index)];  // src: GUESS (medium) per-thread slot block
-    Opaque_1408cf370_thread* thread = (Opaque_1408cf370_thread*)blk->unk6A0;  // src: GUESS (medium) CombatBehaviorThread instance
+    Opaque_1408cf370_thread* thread = (Opaque_1408cf370_thread*)blk->thread;  // src: GUESS (medium) CombatBehaviorThread instance
     ((void (*)(char* a /* src: GUESS (low) */, char* b /* src: GUESS (low) */))CombatBehaviorThread_SetStatus)((char*)thread, (char*)1);
     return CombatBehaviorThread_Ascend((char*)thread);
 }
@@ -2374,7 +2374,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDrinkPotion(void* owner /
             target = (Actor*)actorState->unkD0;
             hasHandle = 0;
         } else {
-            hasHandle = actorState->unk28;
+            hasHandle = actorState->hasHandle;
             target = 0;
         }
         *(unsigned*)&handleRef.lo = hasHandle;
@@ -2398,7 +2398,7 @@ void CombatBehaviorTreeNodeObject::Enter_CombatBehaviorDrinkPotion(void* owner /
         }
         unsigned char shouldAscend = (*(Actor_vtbl**)target)->DrinkPotion(target, (AlchemyItem*)combatCtx->unk20, 0);  // src: COMMONLIB (Actor vtable slot 0x10F DrinkPotion(potion, extraList))
         if (shouldAscend) {
-            CombatMagicCaster* handler = (CombatMagicCaster*)combatCtx->unk10;  // src: GUESS (low)
+            CombatMagicCaster* handler = (CombatMagicCaster*)combatCtx->handler;  // src: GUESS (low)
             handler->NotifyStartCast((CombatController*)((Struct_1408a7440_ctx*)threadState->unk00)->unk158->unk20);
         }
         if (tempRef) {

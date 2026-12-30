@@ -6,7 +6,7 @@ namespace {
 // Struct_1414c8240_arrayObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8240_arrayObj {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int arrType;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c8240_arrayObj) == 0xC, "Struct_1414c8240_arrayObj layout");
 }
@@ -23,7 +23,7 @@ static_assert(sizeof(Struct_1414c8240_arrayRef_unk00) == 0x14, "Struct_1414c8240
 namespace {
 // Struct_1414c8240_arrayRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8240_arrayRef {
-    Struct_1414c8240_arrayRef_unk00* unk00;  // 00
+    Struct_1414c8240_arrayRef_unk00* arrayObj;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c8240_arrayRef) == 0x8, "Struct_1414c8240_arrayRef layout");
 }
@@ -32,9 +32,9 @@ namespace {
 // Struct_1414c8240_writer: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414c8240_writer {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
-    unsigned char unk18;                // 18
+    void* iface;                        // 08  src: GUESS (low)
+    void* logSink;                        // 10  src: GUESS (low)
+    unsigned char writeOk;                // 18  src: GUESS (low)
     unsigned char _pad_19[0x7];
 };
 static_assert(sizeof(Struct_1414c8240_writer) == 0x20, "Struct_1414c8240_writer layout");
@@ -115,13 +115,13 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
     unsigned long long arrayId = 0;  // src: GUESS (medium)
     unsigned entryCount = 0;  // src: GUESS (medium)
 
-    if (arrayRef->unk00) {
-        void* iface = writer->unk08;  // src: GUESS (medium)
+    if (arrayRef->arrayObj) {
+        void* iface = writer->iface;  // src: GUESS (medium)
         unsigned long long (**ifaceVtbl)(void*, void*) = *(unsigned long long (***)(void*, void*))iface;  // src: GUESS (low)
-        arrayId = ifaceVtbl[11](iface, arrayRef->unk00);
+        arrayId = ifaceVtbl[11](iface, arrayRef->arrayObj);
 
-        Struct_1414c8240_arrayObj* arrayObj = (Struct_1414c8240_arrayObj*)arrayRef->unk00;  // src: GUESS (medium)
-        unsigned rawArrType = arrayObj->unk08;  // src: GUESS (medium)
+        Struct_1414c8240_arrayObj* arrayObj = (Struct_1414c8240_arrayObj*)arrayRef->arrayObj;  // src: GUESS (medium)
+        unsigned rawArrType = arrayObj->arrType;  // src: GUESS (medium)
         if (rawArrType < 0x10) {
             arrType = rawArrType;
         } else {
@@ -130,23 +130,23 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
         }
 
         if (arrType == 1 && rawArrType >= 0x10 && (rawArrType - 0xB > 4)) {
-            uintptr_t typeInfo = *(uintptr_t*)&arrayObj->unk08;  // src: GUESS (low)
+            uintptr_t typeInfo = *(uintptr_t*)&arrayObj->arrType;  // src: GUESS (low)
             if ((typeInfo & 1) == 0 && typeInfo != 0) {
                 BSFixedString_assign_b11e0(&strGuard.p, (char**)(typeInfo + 8));
             }
         }
-        entryCount = arrayRef->unk00->unk10;
+        entryCount = arrayRef->arrayObj->unk10;
     }
 
-    bool writeOk = writer->unk18 && (BSStorage_Write_unsigned_int64(writer->unk00, arrayId) == 0);  // src: GUESS (medium)
-    writer->unk18 = writeOk;
+    bool writeOk = writer->writeOk && (BSStorage_Write_unsigned_int64(writer->unk00, arrayId) == 0);  // src: GUESS (medium)
+    writer->writeOk = writeOk;
 
     writeOk = writeOk && WriteByte(writer->unk00, arrType);
-    writer->unk18 = writeOk;
+    writer->writeOk = writeOk;
 
     if (arrType == 1) {
         if (writeOk) {
-            void* iface = writer->unk08;  // src: GUESS (low)
+            void* iface = writer->iface;  // src: GUESS (low)
             void* (**ifaceVtbl)(void*) = *(void* (***)(void*))iface;
             void* strTable = ifaceVtbl[16](iface);  // src: GUESS (low)
             if (BSScript_Internal_WritableStringTable_WriteStringCI(strTable, writer->unk00, &strGuard.p)) {
@@ -157,21 +157,21 @@ extern "C" unsigned sub_1414c8240(Struct_1414c8240_writer* writer /* src: GUESS 
         } else {
             writeOk = false;
         }
-        writer->unk18 = writeOk;
+        writer->writeOk = writeOk;
     }
 
     writeOk = writeOk && (BSStream_WriteUInt32(writer->unk00, entryCount) == 0);
-    writer->unk18 = writeOk;
+    writer->writeOk = writeOk;
 
     if (!writeOk) {
         TagScope tagScope(0x14);  // src: GUESS (medium)
         char logBuf[1064];  // src: GUESS (medium)
         crt_sprintf_s_18990(logBuf, 0x400, "Failed to write array table entry for array 0x%X to save game", arrayId);
-        Struct_1414c8240_arrayRef* logSink = (Struct_1414c8240_arrayRef*)writer->unk10;  // src: GUESS (medium)
-        void (**logVtbl)(void*, char*, unsigned) = (void (**)(void*, char*, unsigned int))logSink->unk00;
+        Struct_1414c8240_arrayRef* logSink = (Struct_1414c8240_arrayRef*)writer->logSink;  // src: GUESS (medium)
+        void (**logVtbl)(void*, char*, unsigned) = (void (**)(void*, char*, unsigned int))logSink->arrayObj;
         logVtbl[3](logSink, logBuf, 2);
     }
 
-    result = writer->unk18 != 0;
+    result = writer->writeOk != 0;
     return result;
 }

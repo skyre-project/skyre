@@ -8,7 +8,7 @@ namespace {
 struct Struct_140eca2c0_Arr_base {
     unsigned char _pad_0[0x8];
     unsigned char unk08[0xA0];          // 08
-    unsigned int unkA8;                 // A8
+    unsigned int count;                 // A8  src: GUESS (low)
     unsigned char _pad_AC[0x4];
     unsigned long long unkB0;  // B0
 };
@@ -42,7 +42,7 @@ struct Arr {
     explicit Arr(char* s /* src: GUESS (high) */) : self(s) {}
     ~Arr() {
         Struct_140eca2c0_Arr_base* base = (Struct_140eca2c0_Arr_base*)self;  // src: GUESS (medium)
-        unsigned count = base->unkA8;  // src: GUESS (medium)
+        unsigned count = base->count;  // src: GUESS (medium)
         if (count) {
             unsigned long long idx = count - 1;  // src: GUESS (low)
             unsigned prev;  // src: GUESS (low)
@@ -53,7 +53,7 @@ struct Arr {
                 prev = idx;
                 idx = (unsigned)(idx - 1);
             } while (prev);
-            base->unkA8 = 0;
+            base->count = 0;
         }
         base->unkB0 = 0;
         CRT_EHVectorDestructorIterator(base->unk08, 0x10, 8, sub_140eca210);

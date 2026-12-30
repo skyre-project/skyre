@@ -96,7 +96,7 @@ namespace {
 // Struct_140be0f20_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be0f20_v19 {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* ref;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be0f20_v19) == 0x28, "Struct_140be0f20_v19 layout");
 }
@@ -282,10 +282,10 @@ extern "C" bool sub_140be0f20(long long path /* src: GUESS (medium) */, Struct_1
                         (long long*)ser.data);
                     if (loadedRef)
                         hkReferencedObject_AddReference(loadedRef);
-                    RefObj* old_ref = (RefObj*)loadRecord->unk20;
+                    RefObj* old_ref = (RefObj*)loadRecord->ref;
                     if (old_ref)
                         hkReferencedObject_RemoveReference(old_ref);
-                    loadRecord->unk20 = loadedRef;
+                    loadRecord->ref = loadedRef;
                 }
 
                 Struct_140be0f20_f58_2* f58_2 = (Struct_140be0f20_f58_2*)ldr2.ldr.field58;

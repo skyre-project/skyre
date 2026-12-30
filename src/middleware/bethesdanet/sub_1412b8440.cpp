@@ -8,7 +8,7 @@ namespace {
 // Struct_1412b8440_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412b8440_a1 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* ents;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -46,7 +46,7 @@ extern "C" void sub_1412b8440(Struct_1412b8440_a1* self /* src: GUESS (medium) *
         do {
             if (found != 0xFFFFFFFF)
                 return;
-            char* ents = self->unk18;
+            char* ents = self->ents;
             const char* en = str_Empty_19;
             if (*(char**)(ents + off + 8))
                 en = *(const char**)(ents + off + 8);
@@ -71,5 +71,5 @@ extern "C" void sub_1412b8440(Struct_1412b8440_a1* self /* src: GUESS (medium) *
         if (found != 0xFFFFFFFF)
             return;
     }
-    BSTArray_BSPlatform_ContentId_push_back((char*)&self->unk18, &k);
+    BSTArray_BSPlatform_ContentId_push_back((char*)&self->ents, &k);
 }

@@ -37,7 +37,7 @@ struct Struct_1402c3470_self {
     unsigned char _pad_0[0x94];
     unsigned int unk94;  // 94
     unsigned char _pad_98[0x18];
-    void* unkB0;  // B0
+    void* table;  // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c3470_self) == 0xB8, "Struct_1402c3470_self layout");
 }
@@ -76,7 +76,7 @@ extern "C" void sub_1402c3470(Struct_1402c3470_self* self /* src: GUESS (medium)
         char** entry = 0;  // src: GUESS (low) -- current slot in entry table
         char* scanLimit = 0;  // src: GUESS (low) -- end of table as bounded by count
         char** tableEnd = 0;  // src: GUESS (low) -- end of table for the main walk
-        char* table = (char*)self->unkB0;  // src: GUESS (medium) -- entry table base
+        char* table = (char*)self->table;  // src: GUESS (medium) -- entry table base
         if (table) {
             scanLimit = table + 0x10 * self->unk94;
             unsigned char found = 0;  // src: GUESS (low) -- set once a live slot is found

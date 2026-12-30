@@ -24,10 +24,10 @@ struct Struct_1414810d0_self {
     void* unk120;                       // 120
     void* unk128;                       // 128
     unsigned char _pad_130[0x18];
-    void* unk148;                       // 148
-    void* unk150;                       // 150
-    void* unk158;                       // 158
-    void* unk160;                       // 160
+    void* socket;                       // 148  src: GUESS (low)
+    void* host;                       // 150  src: GUESS (low)
+    void* port;                       // 158  src: GUESS (low)
+    void* service;                       // 160  src: GUESS (low)
     void* unk168;                       // 168
     unsigned char unk170[0x10];         // 170  src: SHAPE (embedded object: address only)
     void* unk180;                       // 180
@@ -59,10 +59,10 @@ extern "C" void* sub_1414810d0(Struct_1414810d0_self* self, void* socket /* src:
     self->unk00 = bnet_SecureSocket_ReceiveOp_vftable;
     self->unk18 = bnet_SecureSocket_ReceiveOp_vftable_for_IJobCollection;
     self->unk120 = bnet_SecureSocket_ReceiveOp_vftable_for_Observable;
-    self->unk148 = socket;
-    self->unk150 = host;
-    self->unk158 = port;
-    self->unk160 = service;
+    self->socket = socket;
+    self->host = host;
+    self->port = port;
+    self->service = service;
     self->unk168 = flags;
     _mm_storeu_si128((__m128i*)&self->unk170, _mm_loadu_si128(bufferPtr));
     self->unk180 = 0;

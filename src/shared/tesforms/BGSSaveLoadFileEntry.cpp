@@ -85,7 +85,7 @@ struct Struct_140614490_self {
     long long unk48;                    // 48
     long long unk50;                    // 50
     long long unk58;                    // 58
-    int unk60;                          // 60
+    int init;                          // 60  src: GUESS (low)
     unsigned char unk64;                // 64
     unsigned char _pad_65[0x3];
     unsigned short unk68;  // 68
@@ -241,7 +241,7 @@ Struct_140629280* BGSSaveLoadFileEntry::ctor(const char* str /* src: GUESS (medi
     self->unk38 = 0;
     self->unk40 = 0;
     self->unk48 = 0;
-    self->unk60 = initArg;
+    self->init = initArg;
     self->unk64 = 0;
     self->unk68 = 0;
     self->unk6C = 0;

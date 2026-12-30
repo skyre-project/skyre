@@ -48,7 +48,7 @@ namespace {
 // Struct_1410ad330_dst: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410ad330_dst {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* refTarget;                        // 08  src: GUESS (low)
     unsigned char unk10[0x8];           // 10  src: SHAPE (embedded object: address only)
     unsigned char _pad_18[0x8];
     unsigned char unk20[0x8];  // 20  src: SHAPE (embedded object: address only)
@@ -69,7 +69,7 @@ extern "C" void* sub_1410ad330(bhkRefObject* self, Struct_1410ad330_dst* dst /* 
     Struct_1410ad330_refTarget* refTarget = (Struct_1410ad330_refTarget*)self->referencedObject;  // src: GUESS (low)
     if (refTarget)
         refTarget = (Struct_1410ad330_refTarget*)refTarget->unk30;
-    dst->unk08 = refTarget;
+    dst->refTarget = refTarget;
     Struct_1410ad330_refBase* refBase = (Struct_1410ad330_refBase*)self->referencedObject;  // src: GUESS (medium)
     // Copy 64 bytes from the referenced object's block, or from the global fallback when it is null.
     if (refBase)

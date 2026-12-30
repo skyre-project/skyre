@@ -9,7 +9,7 @@ namespace {
 // Struct_140b47050_a4: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b47050_a4 {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float dist;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140b47050_a4) == 0x14, "Struct_140b47050_a4 layout");
 }
@@ -36,7 +36,7 @@ static_assert(offsetof(NearestHitCollector, hit) == 0x10 && offsetof(NearestHitC
 struct Opaque_140b47050_a3;  // src: SHAPE (opaque placeholder: the pointer is only passed on)
 extern "C" unsigned char* sub_140b47050(hkpSampledHeightFieldShape* self, unsigned char* out /* src: GUESS (medium) */, Opaque_140b47050_a3* input, Struct_140b47050_a4* hitCtx /* src: GUESS (medium) */) {
     NearestHitCollector h;
-    h.dist = hitCtx->unk10;
+    h.dist = hitCtx->dist;
     h.src = hitCtx;
     h.vt = NearestHitCollector_vftable;
     h.hit = 0;

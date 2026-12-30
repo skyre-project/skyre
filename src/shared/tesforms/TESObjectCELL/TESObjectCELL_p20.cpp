@@ -44,7 +44,7 @@ struct Struct_1402be760_self {
     char unk40;  // 40
     unsigned char _pad_41[0x7];
     unsigned char unk48[0xE0];          // 48
-    void* unk128;                       // 128
+    void* linkedObj;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402be760_self) == 0x130, "Struct_1402be760_self layout");
 }
@@ -93,7 +93,7 @@ static_assert(sizeof(Struct_1402c06a0_self) == 0x124, "Struct_1402c06a0_self lay
 namespace {
 // Struct_1402c06a0_handleSlot: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c06a0_handleSlot {
-    unsigned int unk00;  // 00
+    unsigned int slotFlags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -132,7 +132,7 @@ static_assert(sizeof(Struct_1402c0820_self) == 0x124, "Struct_1402c0820_self lay
 namespace {
 // Struct_1402c0820_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402c0820_entry {
-    unsigned int unk00;  // 00
+    unsigned int flags;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     void* unk08;  // 08
 };
@@ -235,7 +235,7 @@ namespace {
 // Struct_1402c9620_evn: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402c9620_evn {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* processState;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402c9620_evn) == 0x138, "Struct_1402c9620_evn layout");
 }
@@ -248,7 +248,7 @@ struct Struct_1402c9620_processState {
     int unk16C;                         // 16C
     int unk170;                         // 170
     unsigned char _pad_174[0x8];
-    char unk17C;  // 17C
+    char stateFlag;  // 17C  src: GUESS (low)
     unsigned char _pad_17D[0x3];
 };
 static_assert(sizeof(Struct_1402c9620_processState) == 0x180, "Struct_1402c9620_processState layout");
@@ -339,7 +339,7 @@ namespace {
 // Struct_1402d9f10_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402d9f10_self {
     unsigned char _pad_0[0x130];
-    void* unk130;  // 130
+    void* stateList;  // 130  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d9f10_self) == 0x138, "Struct_1402d9f10_self layout");
 }
@@ -439,7 +439,7 @@ void* TESObjectCELL::HasLoadedCombinedObjects() {
     Struct_1402be760_self* self /* src: GUESS (medium) */ = (Struct_1402be760_self*)this;
     Opaque_1402be760_innerPtr* innerPtr = (Opaque_1402be760_innerPtr*)ExtraDataList_GetEncounterZone(&self->unk48);  // src: GUESS (medium) first-stage lookup on embedded member at +0x48
     if (!innerPtr && !(self->unk40 & 1)) {
-        Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->unk128;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
+        Struct_1402be760_linkedObj* linkedObj = (Struct_1402be760_linkedObj*)self->linkedObj;  // src: GUESS (low) pointer stored at +0x128; falls back here when the lookup misses
         if (linkedObj)
             return linkedObj->unk220;
     }
@@ -497,7 +497,7 @@ int TESObjectCELL::RegisterAllWaterRefs() {
                     _InterlockedIncrement((volatile long*)&refBase->unk28);
                     heldRef = (Struct_1402c06a0_heldRef*)refBase;
                 }
-                unsigned slotFlags = handleSlot->unk00;  // src: GUESS (medium)
+                unsigned slotFlags = handleSlot->slotFlags;  // src: GUESS (medium)
                 if ((slotFlags & 0x4000000) && (slotFlags & 0x3f00000) == handleClass &&
                     ((heldRef->unk28) >> 11) == handleIndex) {
                     TESObjectREFR_AddWaterRefToWaterSystem((TESObjectREFR*)heldRef);
@@ -561,7 +561,7 @@ int TESObjectCELL::UnregisterAllWaterRefs() {
                     _InterlockedIncrement((volatile long*)&refBase->unk28);
                     held = (Struct_1402c0820_held*)refBase;
                 }
-                unsigned flags = entry->unk00;  // src: GUESS (medium) entry flags
+                unsigned flags = entry->flags;  // src: GUESS (medium) entry flags
                 if ((flags & 0x4000000) && (flags & 0x3f00000) == classBits &&
                     ((held->unk28) >> 11) == index) {
                     TESObjectREFR_RemoveWaterRefFromWaterSystem(held);
@@ -662,26 +662,26 @@ bool TESObjectCELL::IsReferenceListLocked_c9600() {
 long long TESObjectCELL::ProcessLoadedStateEvents() {
     SKD_FN(1402c9620);
     Struct_1402c9620_evn* owner /* src: GUESS (low) */ = (Struct_1402c9620_evn*)this;
-    Struct_1402c9620_processState* processState = (Struct_1402c9620_processState*)owner->unk130;  // src: GUESS (medium)
+    Struct_1402c9620_processState* processState = (Struct_1402c9620_processState*)owner->processState;  // src: GUESS (medium)
     if (processState) {
-        char stateFlag = processState->unk17C;  // src: GUESS (medium)
+        char stateFlag = processState->stateFlag;  // src: GUESS (medium)
         if ((!stateFlag || processState->unk168) && !processState->unk170 && !processState->unk16C) {
             if (!stateFlag) {
                 // first event goes to the singleton source at +0x210
                 Opaque_1402c9620_sourceHolder* sourceHolder = (Opaque_1402c9620_sourceHolder*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
                 Struct_1402c9620_evn* evn = owner;  // src: GUESS (medium)
                 BSTEventSource_SendEvent_b4e50((EventSource*)((Struct_1402c9620_sourceHolder*)sourceHolder)->unk210, &evn);
-                processState = (Struct_1402c9620_processState*)owner->unk130;
+                processState = (Struct_1402c9620_processState*)owner->processState;
             }
             if (processState->unk168) {
                 // second event goes to the holder at +0x268
                 Struct_1402c9620_sourceHolder2* sourceHolder2 = (Struct_1402c9620_sourceHolder2*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
                 Struct_1402c9620_evn* evn2 = owner;  // src: GUESS (medium)
                 sub_1402d4ee0(&sourceHolder2->unk268, &evn2);
-                processState = (Struct_1402c9620_processState*)owner->unk130;
+                processState = (Struct_1402c9620_processState*)owner->processState;
             }
-            processState->unk17C = 1;
-            processState = (Struct_1402c9620_processState*)owner->unk130;
+            processState->stateFlag = 1;
+            processState = (Struct_1402c9620_processState*)owner->processState;
             processState->unk168 = 0;
         }
     }
@@ -750,7 +750,7 @@ void TESObjectCELL::AddWaterRef(unsigned int* newState /* src: GUESS (medium) */
     SKD_FN(1402d9f10);
     Struct_1402d9f10_self* self /* src: GUESS (medium) */ = (Struct_1402d9f10_self*)this;
     TagScope_1402d9f10 scope(0x6A);  // src: GUESS (low) (RAII tag save/restore)
-    Target* stateList = (Target*)self->unk130;  // src: GUESS (low) (list head holding current state and chain)
+    Target* stateList = (Target*)self->stateList;  // src: GUESS (low) (list head holding current state and chain)
     if (stateList && *newState) {
         if (stateList->cur != 0) {
             Node* node = new Node(stateList->cur);  // src: GUESS (low) (saved state node)

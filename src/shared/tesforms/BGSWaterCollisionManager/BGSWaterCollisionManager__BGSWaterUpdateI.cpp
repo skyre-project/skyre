@@ -82,7 +82,7 @@ namespace {
 // Struct_140524ee0_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140524ee0_node {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* next;  // 28  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140524ee0_node) == 0x30, "Struct_140524ee0_node layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_140525040_curNode: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140525040_curNode {
     unsigned char _pad_0[0x28];
-    char* unk28;  // 28
+    char* nextNode;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140525040_curNode) == 0x30, "Struct_140525040_curNode layout");
 }
@@ -319,7 +319,7 @@ namespace {
 struct Struct_140525280_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* shapeArray;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned int unk18;  // 18
     unsigned char _pad_1C[0x4];
@@ -406,7 +406,7 @@ namespace {
 // Struct_1405254b0_hkObj: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405254b0_hkObj {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* world;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405254b0_hkObj) == 0x18, "Struct_1405254b0_hkObj layout");
 }
@@ -508,7 +508,7 @@ namespace {
 // Struct_140525090_node: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140525090_node {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;  // 08
+    unsigned int flags;  // 08  src: GUESS (low)
     unsigned char _pad_C[0x1C];
     char* unk28;  // 28
 };
@@ -581,12 +581,12 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::Destruct_140524ee0() {
         // unlink this from the global list
         while (node != (void*)this) {
             prev = node;
-            node = (Struct_140524ee0_node*)node->unk28;
+            node = (Struct_140524ee0_node*)node->next;
             if (!node)
                 goto LABEL_17;
         }
         if (prev)
-            prev->unk28 = (void*)this->next;
+            prev->next = (void*)this->next;
         else
             BGSWaterCollisionManager_BGSWaterUpdateI_pHead = (void*)this->next;
         *(void**)&this->next = 0;
@@ -618,12 +618,12 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::SetDisabledInternal(char set /* 
 void BGSWaterCollisionManager__BGSWaterUpdateI::RemoveNodeFromList() {
     SKD_FN(140525040);
     Struct_140525040_curNode* prevNode = 0;  // src: GUESS (high)
-    for (Struct_140525040_curNode* curNode = (Struct_140525040_curNode*)(*(char**)&BGSWaterCollisionManager_BGSWaterUpdateI_pHead); curNode; curNode = (Struct_140525040_curNode*)curNode->unk28) {  // src: GUESS (high)
+    for (Struct_140525040_curNode* curNode = (Struct_140525040_curNode*)(*(char**)&BGSWaterCollisionManager_BGSWaterUpdateI_pHead); curNode; curNode = (Struct_140525040_curNode*)curNode->nextNode) {  // src: GUESS (high)
         if ((char*)curNode == (char*)this) {
             char* nextNode = (char*)this->next;  // src: GUESS (high)
             // Splice the matched node out: patch the predecessor or the list head.
             if (prevNode)
-                prevNode->unk28 = nextNode;
+                prevNode->nextNode = nextNode;
             else
                 BGSWaterCollisionManager_BGSWaterUpdateI_pHead = nextNode;
             *(char**)&this->next = 0;
@@ -638,7 +638,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::RemoveNodeFromList() {
 void BGSWaterCollisionManager__BGSWaterUpdateI::RegisterCollisionNode() {
     SKD_FN(140525240);
     // Walk the list first so a node is never linked in twice.
-    for (Struct_140525040_curNode* cur = (Struct_140525040_curNode*)(*(char**)&BGSWaterCollisionManager_BGSWaterUpdateI_pHead); cur; cur = (Struct_140525040_curNode*)cur->unk28) {  // src: GUESS (medium)
+    for (Struct_140525040_curNode* cur = (Struct_140525040_curNode*)(*(char**)&BGSWaterCollisionManager_BGSWaterUpdateI_pHead); cur; cur = (Struct_140525040_curNode*)cur->nextNode) {  // src: GUESS (medium)
         if ((char*)cur == (char*)this)
             return;
     }
@@ -692,9 +692,9 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::ProcessWaterCollisions(float del
                 unsigned int i = 0;  // src: GUESS (medium)
                 if (entry->unk18) {
                     do {
-                        char* shapeArray = (char*)&entry->unk08;  // src: GUESS (low)
+                        char* shapeArray = (char*)&entry->shapeArray;  // src: GUESS (low)
                         if (entry->unk00 >= 0)
-                            shapeArray = (char*)entry->unk08;
+                            shapeArray = (char*)entry->shapeArray;
                         Opaque_140525280_collidable* collidable = (Opaque_140525280_collidable*)((Struct_140525280_shapeArray_el*)shapeArray)[(size_t)i].unk00;  // src: GUESS (medium)
                         if (ref->ProcessInWater((char*)collidable, levelValue, deltaTime)) {
                             anyHit = 1;
@@ -1042,7 +1042,7 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::UpdateCollisionPairs(bhkRefObjec
     if (!hkObj)
         return;
 
-    hkpWorld* world = (hkpWorld*)hkObj->unk10;  // src: GUESS (medium)
+    hkpWorld* world = (hkpWorld*)hkObj->world;  // src: GUESS (medium)
     if (!world)
         return;
 
@@ -1129,11 +1129,11 @@ void BGSWaterCollisionManager__BGSWaterUpdateI::SetAllEnabled(char disable /* sr
     SKD_FN(140525090);
     Struct_140525090_node* node = (Struct_140525090_node*)BGSWaterCollisionManager_BGSWaterUpdateI_pHead;  // src: GUESS (medium) (head of linked list)
     while (node) {
-        unsigned flags = node->unk08;  // src: GUESS (medium) (bit 0 is a state flag)
+        unsigned flags = node->flags;  // src: GUESS (medium) (bit 0 is a state flag)
         if (disable) {
-            node->unk08 = flags & 0xFFFFFFFEu;
+            node->flags = flags & 0xFFFFFFFEu;
         } else {
-            node->unk08 = flags | 1u;
+            node->flags = flags | 1u;
             // vtable slot 5 is called only when the flag is newly set
             (*(void (**)(void*))(*(char**)node + 0x28))(node);
         }

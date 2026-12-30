@@ -645,7 +645,7 @@ namespace {
 // Struct_14116b5f0_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14116b5f0_entry {
     unsigned char _pad_0[0x1C];
-    int unk1C;                          // 1C
+    int entryFlags;                          // 1C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116b5f0_entry) == 0x20, "Struct_14116b5f0_entry layout");
 }
@@ -683,7 +683,7 @@ struct Struct_14116b780_factoryMgr {
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
     unsigned char _pad_20[0x180];
-    void* unk1A0;                       // 1A0
+    void* buckets;                       // 1A0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14116b780_factoryMgr) == 0x1A8, "Struct_14116b780_factoryMgr layout");
 }
@@ -691,8 +691,8 @@ namespace {
 // Struct_14116b780_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14116b780_node {
     unsigned long long unk00;           // 00
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* typeInfo;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14116b780_node) == 0x18, "Struct_14116b780_node layout");
 }
@@ -738,7 +738,7 @@ struct Struct_1415ef5b0_loaMenu {
     void* unkA0;                        // A0
     void* unkA8;                        // A8
     unsigned char _pad_B0[0x10];
-    void* unkC0;                        // C0
+    void* list;                        // C0  src: GUESS (low)
     void* unkC8;                        // C8
 };
 static_assert(sizeof(Struct_1415ef5b0_loaMenu) == 0xD0, "Struct_1415ef5b0_loaMenu layout");
@@ -754,7 +754,7 @@ struct Struct_1415ef5b0_optMenu {
     void* unk88;                        // 88
     void* unk90;                        // 90
     unsigned char _pad_98[0x10];
-    void* unkA8;                        // A8
+    void* list;                        // A8  src: GUESS (low)
     void* unkB0;                        // B0
 };
 static_assert(sizeof(Struct_1415ef5b0_optMenu) == 0xB8, "Struct_1415ef5b0_optMenu layout");
@@ -773,7 +773,7 @@ namespace {
 // Struct_1415ef5b0_splashImg: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1415ef5b0_splashImg {
     unsigned char _pad_0[0xB0];
-    char* unkB0;                        // B0
+    char* texEntry;                        // B0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415ef5b0_splashImg) == 0xB8, "Struct_1415ef5b0_splashImg layout");
 }
@@ -784,7 +784,7 @@ struct Struct_1415ef5b0_splashMenu {
     unsigned char unkB8[0xB8];          // B8  src: SHAPE (embedded object: address only)
     unsigned char unk170[0xB8];         // 170  src: SHAPE (embedded object: address only)
     unsigned char unk228[0xE8];         // 228  src: SHAPE (embedded object: address only)
-    unsigned int unk310;                // 310
+    unsigned int index;                // 310  src: GUESS (low)
     unsigned char _pad_314[0x4];
     float unk318;                       // 318
     unsigned char _pad_31C[0x8];
@@ -1226,16 +1226,16 @@ char UI::UpdateMenuMode(Struct_141169d20* key /* src: GUESS (high) */, bool flag
     char result = ((bool (*)(void* map /* src: GUESS (low) */, void* key /* src: GUESS (low) */, void* out /* src: GUESS (low) */))BSTCRC32Map_Find)(&self->unk128[0], key, lookupOut);  // src: GUESS (medium) lookup result, reused as return value
     Struct_14116b5f0_entry* entry = (Struct_14116b5f0_entry*)lookupOut[0];  // src: GUESS (medium) map entry pointer
     if (entry) {
-        int entryFlags = entry->unk1C;  // src: GUESS (medium) flags word of the entry
+        int entryFlags = entry->entryFlags;  // src: GUESS (medium) flags word of the entry
         result = (entryFlags & 1) != 0;
         if ((bool)result != flag) {
             int oldCount = self->unk160;  // src: GUESS (medium) counter before update
             char newState;  // src: GUESS (medium) zero-crossing state for notify
             if (flag) {
-                entry->unk1C = entryFlags | 1;
+                entry->entryFlags = entryFlags | 1;
                 ++*(int*)&self->unk160;
             } else {
-                entry->unk1C = entryFlags & 0xFFFFFFFE;
+                entry->entryFlags = entryFlags & 0xFFFFFFFE;
                 --*(int*)&self->unk160;
             }
             result = (char)(int)self->unk160;
@@ -1276,17 +1276,17 @@ void UI::DisplayLoadingText(const char* fmt /* src: GUESS (medium) */, ...) {
     Struct_14116b780_factoryMgr* factoryMgr = (Struct_14116b780_factoryMgr*)MessageDataFactoryManager_GetSingleton();  // src: GUESS (medium)
     ((unsigned long long (*)(void* out, unsigned long long key))BSCRC32_CRC_8Bytes)(hashOut, *typeKey);
     // Walk the hash bucket chain for the BSUIMessageData key to find its type info.
-    char* buckets = (char*)factoryMgr->unk1A0;  // src: GUESS (low)
+    char* buckets = (char*)factoryMgr->buckets;  // src: GUESS (low)
     if (buckets) {
         unsigned long long bucketIdx = (factoryMgr->unk0C - 1) & (unsigned long long)hashOut[0];  // src: GUESS (low)
         Struct_14116b780_node* node = (Struct_14116b780_node*)(buckets + 0x18 * bucketIdx);  // src: GUESS (low)
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != *typeKey) {
-                node = (Struct_14116b780_node*)node->unk10;
+                node = (Struct_14116b780_node*)node->next;
                 if ((char*)node == (char*)factoryMgr->unk18)
                     goto LABEL_8;
             }
-            char* typeInfo = (char*)node->unk08;  // src: GUESS (low)
+            char* typeInfo = (char*)node->typeInfo;  // src: GUESS (low)
             if (typeInfo)
                 handler = (Struct_14116b780_handler*)(*(char* (**)(void*))(*(char**)typeInfo + 8))(typeInfo);
         }
@@ -1369,14 +1369,14 @@ void UI::RenderMenus_1415ef5b0() {
             VCall10(&splashMenu->unk170);
             VCall10(&splashMenu->unk170);
 
-            unsigned int idx = splashMenu->unk310;
+            unsigned int idx = splashMenu->index;
             unsigned int count = g_MemoryManager_Shutdown_bb9b0_count;
             if (idx >= count)
                 idx %= count;
 
             Struct_1415ef5b0_texEntry* texEntry = (Struct_1415ef5b0_texEntry*)*(char**)(g_MemoryManager_Shutdown_bb9b0_pSlot18[idx] + 0x10); // src: GUESS (low) texture entry
             Struct_1415ef5b0_splashImg* splashImg = (Struct_1415ef5b0_splashImg*)&splashMenu->unkB8; // src: GUESS (medium) splash image object
-            splashImg->unkB0 = (char*)texEntry;
+            splashImg->texEntry = (char*)texEntry;
 
             float w = 50.0f;
             float h = 50.0f;
@@ -1464,12 +1464,12 @@ void UI::RenderMenus_1415ef5b0() {
                 VCall10(optMenu->unk80);
                 VCall10(optMenu->unk90);
                 uint64_t idx = 0;
-                char** list = (char**)optMenu->unkA8;
+                char** list = (char**)optMenu->list;
                 if ((((char**)optMenu->unkB0 - list)) != 0) {
                     do {
                         RenderButton3(list[idx]);
                         ++idx;
-                        list = (char**)optMenu->unkA8;
+                        list = (char**)optMenu->list;
                     } while (idx < (uint64_t)((char**)optMenu->unkB0 - list));
                 }
                 VCall10(optMenu->unk88);
@@ -1487,12 +1487,12 @@ void UI::RenderMenus_1415ef5b0() {
                 VCall10(loaMenu->unk98);
                 VCall10(loaMenu->unkA8);
                 uint64_t idx = 0;
-                char** list = (char**)loaMenu->unkC0;
+                char** list = (char**)loaMenu->list;
                 if ((((char**)loaMenu->unkC8 - list)) != 0) {
                     do {
                         RenderButton3(list[idx]);
                         ++idx;
-                        list = (char**)loaMenu->unkC0;
+                        list = (char**)loaMenu->list;
                     } while (idx < (uint64_t)((char**)loaMenu->unkC8 - list));
                 }
                 VCall10(loaMenu->unkA0);

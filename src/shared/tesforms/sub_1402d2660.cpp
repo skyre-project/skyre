@@ -70,7 +70,7 @@ struct Struct_1402d2660_sceneCtx {
     unsigned char unk40;  // 40
     unsigned char _pad_41[0x7];
     unsigned char unk48[0xE0];          // 48
-    void* unk128;                       // 128
+    void* process;                       // 128  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d2660_sceneCtx) == 0x130, "Struct_1402d2660_sceneCtx layout");
 }
@@ -87,9 +87,9 @@ static_assert(sizeof(Struct_1402d2660_ctx_unk10) == 0x50, "Struct_1402d2660_ctx_
 namespace {
 // Struct_1402d2660_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402d2660_ctx {
-    Struct_1402d2660_list* unk00;       // 00
+    Struct_1402d2660_list* list;       // 00  src: GUESS (low)
     void* unk08;                        // 08
-    Struct_1402d2660_ctx_unk10* unk10;  // 10
+    Struct_1402d2660_ctx_unk10* sceneContext;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1402d2660_ctx) == 0x18, "Struct_1402d2660_ctx layout");
 }
@@ -161,7 +161,7 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
                 visitRef = (char*)ref;
             }
             if (visitRef) {
-                Struct_1402d2660_list* list = ctx->unk00;  // src: GUESS (low) (queue container)
+                Struct_1402d2660_list* list = ctx->list;  // src: GUESS (low) (queue container)
                 unsigned slot;  // src: GUESS (low) (index returned by the grow helper)
                 {
                     ScrapAllocFunctor func(((char*)list));
@@ -180,11 +180,11 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
 
         Struct_1402d2660_refCur* refCur = (Struct_1402d2660_refCur*)held.p;  // src: GUESS (medium) (same reference after the visit)
         if (refCur->unk40 == pNorthMarker) {
-            Struct_1402d2660_sceneCtx* sceneCtx = (Struct_1402d2660_sceneCtx*)ctx->unk10;  // src: GUESS (low) (scene/light context)
+            Struct_1402d2660_sceneCtx* sceneCtx = (Struct_1402d2660_sceneCtx*)ctx->sceneContext;  // src: GUESS (low) (scene/light context)
             if ((sceneCtx->unk40 & 1) != 0) {
                 ExtraDataList_SetNorthRotation((char*)&sceneCtx->unk48, -refCur->unk50);
             } else {
-                Struct_1402d2660_process* process = (Struct_1402d2660_process*)sceneCtx->unk128;  // src: GUESS (low) (attached process object)
+                Struct_1402d2660_process* process = (Struct_1402d2660_process*)sceneCtx->process;  // src: GUESS (low) (attached process object)
                 if (process && (process->unkA0 & 0x40) != 0) {
                     process->unk348 = -refCur->unk50;
                 }
@@ -211,7 +211,7 @@ extern "C" int sub_1402d2660(Struct_1402d2660_ctx* ctx /* src: GUESS (low) */, S
             dir.y *= scale;
             dir.z *= scale;
 
-            ExtraDataList_SetWaterCurrentLinearVelocity(&ctx->unk10->unk48, &dir.x);
+            ExtraDataList_SetWaterCurrentLinearVelocity(&ctx->sceneContext->unk48, &dir.x);
         }
     }
     return 1;

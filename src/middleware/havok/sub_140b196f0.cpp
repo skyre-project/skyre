@@ -57,7 +57,7 @@ namespace {
 // Struct_140b196f0_Value: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b196f0_Value {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* timerRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -68,7 +68,7 @@ namespace {
 // Struct_140b196f0_r: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b196f0_r {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* exitRec;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     void* unk18;  // 18
 };
@@ -83,12 +83,12 @@ struct Opaque_140b196f0_a3;  // src: SHAPE (opaque placeholder: the pointer is o
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140b196f0(hkbTwistModifier* modifier /* src: GUESS (medium) */, void** context /* name src: FO4_PDB */, Opaque_140b196f0_a3* inOut /* name src: FO4_PDB */) {
     Struct_140b196f0_Value* Value = (Struct_140b196f0_Value*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b196f0_v7* timerRec = (Struct_140b196f0_v7*)Value->unk08;
+    Struct_140b196f0_v7* timerRec = (Struct_140b196f0_v7*)Value->timerRec;
     if ((unsigned long long)timerRec < (unsigned long long)Value->unk18) {
         timerRec->unk00 = "TthkbTwistModifier";
         unsigned long long t = __rdtsc();
         timerRec->unk08 = t;
-        Value->unk08 = &timerRec->unk10;
+        Value->timerRec = &timerRec->unk10;
     }
     if (*context) {
         Struct_140b196f0_p* p = (Struct_140b196f0_p*)((Struct_140b196f0_context*)(*context))->unk50;
@@ -99,11 +99,11 @@ extern "C" void sub_140b196f0(hkbTwistModifier* modifier /* src: GUESS (medium) 
         }
     }
     Struct_140b196f0_r* r = (Struct_140b196f0_r*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b196f0_v13* exitRec = (Struct_140b196f0_v13*)r->unk08;
+    Struct_140b196f0_v13* exitRec = (Struct_140b196f0_v13*)r->exitRec;
     if ((unsigned long long)exitRec < (unsigned long long)r->unk18) {
         exitRec->unk00 = str_Et;
         unsigned long long t = __rdtsc();
         exitRec->unk08 = t;
-        r->unk08 = &exitRec->unk10;
+        r->exitRec = &exitRec->unk10;
     }
 }

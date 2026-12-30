@@ -23,7 +23,7 @@ namespace {
 struct Struct_140593820_self {
     unsigned char _pad_0[0x58];
     unsigned char unk58[0x18];          // 58  src: SHAPE (embedded object: address only)
-    int unk70;                          // 70
+    int tick;                          // 70  src: GUESS (medium)
     unsigned char _pad_74[0x4];
 };
 static_assert(sizeof(Struct_140593820_self) == 0x78, "Struct_140593820_self layout");
@@ -34,7 +34,7 @@ namespace {
 struct Struct_140593820_entryArray {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140593820_entryArray) == 0x18, "Struct_140593820_entryArray layout");
@@ -55,7 +55,7 @@ namespace {
 // Struct_140593820_recordHandle: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140593820_recordHandle {
     Struct_140593820_recordHandle_unk00* unk00;  // 00
-    void* unk08;                                 // 08
+    void* refHandle;                                 // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140593820_recordHandle) == 0x10, "Struct_140593820_recordHandle layout");
 }
@@ -87,22 +87,22 @@ extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS
         result = 0;
         break;
     }
-    int tick = self->unk70;  // src: GUESS (medium)
+    int tick = self->tick;  // src: GUESS (medium)
     if (tick) {
         tick = tick - 1;
-        self->unk70 = tick;
+        self->tick = tick;
     }
     Struct_140593820_record* record = (Struct_140593820_record*)recordHandle->unk00;  // src: GUESS (medium)
     Struct_140593820_entryArray* entryArray = (Struct_140593820_entryArray*)&self->unk58;  // src: GUESS (medium)
     if (!record->unk18) {
         BSTArray_AppendAndInitElement(entryArray, (BSPlatform__BSUserContent*)&record->unk38);
-        tick = self->unk70;
+        tick = self->tick;
     }
     if (!tick) {
         BSPlatform_NotifyUserContentEvent(0x26, entryArray, recordHandle->unk00->unk24, 0);
         char* entry = (char*)entryArray->unk00;  // src: GUESS (medium)
         if (entry) {
-            unsigned count = entryArray->unk10;  // src: GUESS (medium)
+            unsigned count = entryArray->count;  // src: GUESS (medium)
             if (count) {
                 u64 remaining = count;  // src: GUESS (medium)
                 do {
@@ -113,10 +113,10 @@ extern "C" unsigned char sub_140593820(Struct_140593820_self* self /* src: GUESS
                 } while (remaining);
             }
             BSTArrayHeapAllocator_Deallocate(entryArray);
-            entryArray->unk10 = 0;
+            entryArray->count = 0;
         }
     }
-    volatile long* refHandle = (volatile long*)recordHandle->unk08;  // src: GUESS (medium)
+    volatile long* refHandle = (volatile long*)recordHandle->refHandle;  // src: GUESS (medium)
     if (refHandle) {
         // release the refcounted handle; destroy when both counts reach zero
         if (!_InterlockedDecrement(refHandle + 2)) {

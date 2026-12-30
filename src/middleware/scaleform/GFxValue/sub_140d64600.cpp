@@ -27,7 +27,7 @@ struct Struct_140d64600_v6 {
     unsigned char _pad_8[0x8E];
     unsigned char unk96;  // 96
     unsigned char _pad_97[0x57];
-    unsigned short unkEE;  // EE
+    unsigned short maskBits;  // EE  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d64600_v6) == 0xF0, "Struct_140d64600_v6 layout");
 }
@@ -45,7 +45,7 @@ extern "C" __int64 sub_140d64600(GFxSprite* sprite /* src: GUESS (low) */, unsig
             result = s;
             eligibleChild = (Struct_140d64600_v6*)((s & 1) ? (char*)childEntry : 0);
             if (eligibleChild) {
-                eligibleChild->unkEE = maskBits;
+                eligibleChild->maskBits = maskBits;
                 result = (*(__int64 (**)(void*, unsigned int))(eligibleChild->unk00)->unk260)(eligibleChild, maskBits);
             }
             ++i;

@@ -33,7 +33,7 @@ struct Struct_14097a2e0_node {
     unsigned char _pad_0[0x40];
     void* unk40;  // 40
     unsigned char _pad_48[0x10];
-    void* unk58;  // 58
+    void* tree;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14097a2e0_node) == 0x60, "Struct_14097a2e0_node layout");
 }
@@ -290,7 +290,7 @@ void StatsMenu::UpdateDescriptionCard() {
                     pushCall(args, t);
                 }
                 pushNum(args, xp);
-                Opaque_14097a2e0_tree* tree = (Opaque_14097a2e0_tree*)node->unk58;  // src: GUESS (medium)
+                Opaque_14097a2e0_tree* tree = (Opaque_14097a2e0_tree*)node->tree;  // src: GUESS (medium)
                 if (g_StatsMenu_flag) {
                     pushStr(args, fullName((char*)tree));
                 } else {

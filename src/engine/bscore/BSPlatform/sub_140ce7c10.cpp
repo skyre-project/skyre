@@ -17,7 +17,7 @@ static_assert(sizeof(Struct_140ce7c10_self) == 0x10, "Struct_140ce7c10_self layo
 namespace {
 // Struct_140ce7c10_srcRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ce7c10_srcRef {
-    void* unk00;  // 00
+    void* text;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ce7c10_srcRef) == 0x8, "Struct_140ce7c10_srcRef layout");
 }
@@ -31,8 +31,8 @@ extern "C" void FormatString_27190(void* a, void* b, void* c, void* d);  // 1401
 extern "C" void sub_140ce7c10(Struct_140ce7c10_self* self /* src: GUESS (medium) */, int value /* src: GUESS (medium) */, Struct_140ce7c10_srcRef* srcRef /* src: GUESS (medium) */) {
     try {
         const char* text = str_Empty_19;  // src: GUESS (medium) default string
-        if (srcRef->unk00)
-            text = (char*)srcRef->unk00;
+        if (srcRef->text)
+            text = (char*)srcRef->text;
         *(int*)self = -1;  // sentinel before the buffer is rebuilt
         FormatString_27190(self->unk08, str_D_2, 0, 0);
         BSString_Set_0d710(self->unk08, text, 0);

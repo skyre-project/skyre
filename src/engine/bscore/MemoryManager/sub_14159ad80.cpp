@@ -14,9 +14,9 @@ namespace {
 // Struct_14159ad80_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14159ad80_self {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* buffer;  // 160  src: GUESS (medium)
     unsigned char _pad_168[0x1C];
-    unsigned int unk184;  // 184
+    unsigned int size;  // 184  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14159ad80_self) == 0x188, "Struct_14159ad80_self layout");
 }
@@ -38,17 +38,17 @@ extern "C" void sub_14159ad80(Struct_14159ad80_self* self /* src: GUESS (medium)
                 if (MemoryManager_Instance_uiinitFence != 2)
                     MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                 Opaque_14159ad80_buf* newBuf = (Opaque_14159ad80_buf*)MemoryManager_Allocate_size_align_aligned(&MemoryManager_Instance_cbuffer, byteCount, 0, 0);  // src: GUESS (medium)
-                Opaque_14159ad80_buf* oldBuf = (Opaque_14159ad80_buf*)self->unk160;  // src: GUESS (medium)
-                self->unk160 = newBuf;
+                Opaque_14159ad80_buf* oldBuf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
+                self->buffer = newBuf;
                 if (oldBuf) {
                     if (MemoryManager_Instance_uiinitFence != 2)
                         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
                     MemoryManager_Instance_cbuffer.Deallocate(oldBuf, 0);
                 }
-                Opaque_14159ad80_buf* buf = (Opaque_14159ad80_buf*)self->unk160;  // src: GUESS (medium)
+                Opaque_14159ad80_buf* buf = (Opaque_14159ad80_buf*)self->buffer;  // src: GUESS (medium)
                 if (buf) {
                     crt_memcpy_s_0c240(buf, byteCount, src, byteCount);
-                    self->unk184 = size;
+                    self->size = size;
                 }
             }
         }

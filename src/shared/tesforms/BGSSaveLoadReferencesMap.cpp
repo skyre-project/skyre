@@ -64,13 +64,13 @@ struct Struct_140631870_self {
     int unk10;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
+    void* entries;                        // 28  src: GUESS (low)
     unsigned char unk30[0x3C];          // 30
     int unk6C;                          // 6C
     int unk70;                          // 70
     int unk74;                          // 74
     unsigned char _pad_78[0x10];
-    void* unk88;  // 88
+    void* records;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140631870_self) == 0x90, "Struct_140631870_self layout");
 }
@@ -349,7 +349,7 @@ struct Struct_140631740_self {
     int unk10;                          // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x10];
-    void* unk28;                        // 28
+    void* slots;                        // 28  src: GUESS (low)
     unsigned char unk30[0x8];           // 30
     unsigned char unk38[0x30];          // 38
     unsigned char unk68[0x4];           // 68
@@ -357,7 +357,7 @@ struct Struct_140631740_self {
     int unk70;                          // 70
     int unk74;                          // 74
     unsigned char _pad_78[0x10];
-    void* unk88;  // 88
+    void* entries;  // 88  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140631740_self) == 0x90, "Struct_140631740_self layout");
 }
@@ -420,7 +420,7 @@ long long BGSSaveLoadReferencesMap::Clear() {
     Struct_140631870_self* self /* src: GUESS (medium) */ = (Struct_140631870_self*)this;
     long long retval;  // src: GUESS (medium)
     try {
-        Struct_140631870_entries* entries = (Struct_140631870_entries*)self->unk28;  // src: GUESS (medium)
+        Struct_140631870_entries* entries = (Struct_140631870_entries*)self->entries;  // src: GUESS (medium)
         int count;  // src: GUESS (medium)
         if (entries) {
             count = self->unk0C;
@@ -442,7 +442,7 @@ long long BGSSaveLoadReferencesMap::Clear() {
         self->unk10 = count;
         self->unk14 = count;
         retval = BGSCellNumericIDArrayMap_Clear(&self->unk30);  // src: GUESS (low)
-        Struct_140631870_records* records = (Struct_140631870_records*)self->unk88;  // src: GUESS (medium)
+        Struct_140631870_records* records = (Struct_140631870_records*)self->records;  // src: GUESS (medium)
         if (records) {
             int recordCount = self->unk6C;  // src: GUESS (medium)
             if (recordCount) {
@@ -649,7 +649,7 @@ long long BGSSaveLoadReferencesMap::Reset() {
     SKD_FN(140631740);
     Struct_140631740_self* self /* src: GUESS (medium) */ = (Struct_140631740_self*)this;
     try {
-        Struct_140631740_slots* slots = (Struct_140631740_slots*)self->unk28;  // src: GUESS (medium)
+        Struct_140631740_slots* slots = (Struct_140631740_slots*)self->slots;  // src: GUESS (medium)
         int slotCount;  // src: GUESS (medium)
         if (slots) {
             slotCount = self->unk0C;
@@ -672,7 +672,7 @@ long long BGSSaveLoadReferencesMap::Reset() {
         self->unk14 = slotCount;
         BGSCellNumericIDArrayMap_Clear(&self->unk30);
 
-        Struct_140631740_entries* entries = (Struct_140631740_entries*)self->unk88;  // src: GUESS (medium)
+        Struct_140631740_entries* entries = (Struct_140631740_entries*)self->entries;  // src: GUESS (medium)
         int entryCount;  // src: GUESS (medium)
         if (entries) {
             entryCount = self->unk6C;

@@ -64,9 +64,9 @@ struct Struct_140df8e00_resObj {
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* img;                        // 18  src: GUESS (low)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    int unk30;                          // 30
+    int use;                          // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_140df8e00_resObj) == 0x38, "Struct_140df8e00_resObj layout");
@@ -227,16 +227,16 @@ extern "C" unsigned int sub_140df8e00(GFxImageFileResourceCreator* a1, Struct_14
                     resObj->unk00 = vtbl_141a3be78;
                     resObj->unk08 = 1;
                     resObj->unk10 = nullptr;
-                    resObj->unk18 = nullptr;
+                    resObj->img = nullptr;
                     GFxResourceKey_ctor_06980((char*)&resObj->unk20);
                     (img->unk08)++;
-                    void* oldImg = resObj->unk18;
+                    void* oldImg = resObj->img;
                     if (oldImg)
                         GRefCountNTSImpl_Release(oldImg);
-                    resObj->unk18 = img;
+                    resObj->img = img;
                     GFxResourceKey_assign((void**)&resObj->unk20, (void**)key);
                     resolvedResource = (char*)resObj;
-                    resObj->unk30 = savedUse;
+                    resObj->use = savedUse;
                 }
                 if (resolvedResource) {
                     GFxResourceLib_ResourceSlot_Resolve(bindData.res, resolvedResource);

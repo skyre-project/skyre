@@ -28,7 +28,7 @@ namespace {
 // Struct_140769000_entry2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140769000_entry2 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* handler;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140769000_entry2) == 0x20, "Struct_140769000_entry2 layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_140769000_entryData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140769000_entryData {
     unsigned char _pad_0[0x14];
-    int unk14;  // 14
+    int entryTag;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140769000_entryData) == 0x18, "Struct_140769000_entryData layout");
 }
@@ -112,7 +112,7 @@ extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GU
             if (entryKey != 0xFFFF && entryData != nullptr) {
                 RefPtr playerPtr(g_pPlayer);  // src: GUESS (medium)
                 RefPtr targetPtr(sp.p);  // src: GUESS (medium)
-                int entryTag = entryData->unk14;  // src: GUESS (low)
+                int entryTag = entryData->entryTag;  // src: GUESS (low)
                 Struct_140769000_manager* manager = (Struct_140769000_manager*)ScriptEventSourceHolder::GetSingleton();  // src: GUESS (medium)
                 {
                     EventData eventData(targetPtr, playerPtr, entryTag, entryKey);  // src: GUESS (medium)
@@ -120,7 +120,7 @@ extern "C" void sub_140769000(ActivateChoiceMenuCallbackFunctor* self /* src: GU
                 }
             }
             Struct_140769000_entry2* entry2 = (Struct_140769000_entry2*)*(char**)((char*)g_ActivateChoiceMenuCallbackFunctor_Run_data + slotOffset);  // src: GUESS (medium)
-            Opaque_140769000_handler* handler = (Opaque_140769000_handler*)entry2->unk18;  // src: GUESS (low)
+            Opaque_140769000_handler* handler = (Opaque_140769000_handler*)entry2->handler;  // src: GUESS (low)
             char* p = sp.p;  // src: GUESS (low)
             if (handler && p) {
                 char* player = g_pPlayer;  // src: GUESS (medium)

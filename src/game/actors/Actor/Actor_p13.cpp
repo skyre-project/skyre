@@ -87,7 +87,7 @@ namespace {
 // Struct_1406a7c90_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a7c90_node {
     unsigned char _pad_0[0x18];
-    float unk18;  // 18
+    float height;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x10];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x20];
@@ -107,7 +107,7 @@ namespace {
 // Struct_1406a7d30_holder: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406a7d30_holder {
     unsigned char _pad_0[0x20];
-    float unk20;  // 20
+    float scale;  // 20  src: GUESS (low)
     unsigned char _pad_24[0x8];
     unsigned int unk2C;  // 2C
     unsigned char _pad_30[0x20];
@@ -206,7 +206,7 @@ struct Struct_1406a98a0_handlerMgr {
     unsigned char _pad_228[0x8];
     char* unk230;  // 230
     unsigned char _pad_238[0x180];
-    char* unk3B8;  // 3B8
+    char* table;  // 3B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1406a98a0_handlerMgr) == 0x3C0, "Struct_1406a98a0_handlerMgr layout");
 }
@@ -222,8 +222,8 @@ namespace {
 struct Struct_1406a98a0_entry {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1406a98a0_entry) == 0x18, "Struct_1406a98a0_entry layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_1406ab930_defaultObjects: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406ab930_defaultObjects {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* keyword;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
     char unkC5B;  // C5B
     unsigned char _pad_C5C[0x4];
@@ -277,7 +277,7 @@ namespace {
 // Struct_1406abaa0_defaultObjMgr: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406abaa0_defaultObjMgr {
     unsigned char _pad_0[0x4F8];
-    void* unk4F8;  // 4F8
+    void* keyword;  // 4F8  src: GUESS (low)
     unsigned char _pad_500[0x75B];
     char unkC5B;  // C5B
     unsigned char _pad_C5C[0x4];
@@ -476,7 +476,7 @@ struct Struct_1406af9d0_refs {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int refCount;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_1406af9d0_refs) == 0x20, "Struct_1406af9d0_refs layout");
@@ -497,8 +497,8 @@ namespace {
 // Struct_1406af9d0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1406af9d0_record {
     unsigned char unk00;                // 00
-    unsigned char unk01;                // 01
-    unsigned char unk02;                // 02
+    unsigned char scheduleLimit;                // 01  src: GUESS (low)
+    unsigned char dayLimit;                // 02  src: GUESS (low)
     unsigned char unk03;                // 03
     unsigned char _pad_4[0x4];
 };
@@ -559,7 +559,7 @@ struct Struct_140697330_node {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short childCount;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140697330_node) == 0x128, "Struct_140697330_node layout");
@@ -739,7 +739,7 @@ void* Actor::UpdateRootNodeHeight() {
     if (node) {
         Struct_1406a7c90_node* obj3D = (Struct_1406a7c90_node*)node->unk50;  // src: GUESS (medium)
         if (obj3D) {
-            obj3D->unk18 = height;
+            obj3D->height = height;
             node = (Struct_1406a7c90_node*)node->unk50;
             node->unk2C |= 0x1000u;  // flag bit set on the 3D node
         }
@@ -774,7 +774,7 @@ void* Actor::UpdateModelScale() {
     if (holder) {
         Struct_1406a7d30_holder* node = (Struct_1406a7d30_holder*)holder->unk50;  // src: GUESS (low)
         if (node) {
-            node->unk20 = scale;
+            node->scale = scale;
             holder = (Struct_1406a7d30_holder*)holder->unk50;
             holder->unk2C |= 0x800u;
         }
@@ -991,18 +991,18 @@ long long Actor::HandleMovementMessage(MovementMessageMovementTypeChange* obj /*
     int typeId = obj->GetType();  // src: GUESS (medium) type id from vfunc 1
     unsigned hash;  // src: GUESS (medium) hash of typeId
     BSCRC32_CRC_4Bytes(&hash, typeId);
-    char* table = handlerMgr->unk3B8;  // src: GUESS (medium) hash table base
+    char* table = handlerMgr->table;  // src: GUESS (medium) hash table base
     if (table != 0) {
         unsigned long long bucket = (handlerMgr->unk224 - 1u) & hash;  // src: GUESS (medium) bucket index mask
         Struct_1406a98a0_entry* entry = &((Struct_1406a98a0_entry*)table)[bucket];  // src: GUESS (medium) bucket entry
-        if (entry->unk10 != nullptr) {
+        if (entry->next != nullptr) {
             do {
                 if (entry->unk00 == typeId) {
-                    Struct_1406a98a0_handler* handler = (Struct_1406a98a0_handler*)entry->unk08;  // src: GUESS (medium) registered handler
+                    Struct_1406a98a0_handler* handler = (Struct_1406a98a0_handler*)entry->handler;  // src: GUESS (medium) registered handler
                     if (handler == 0) return 1;  // no handler registered for this type id
                     return ((long long (*)(void*, void*, void*))(*(const ActorMovementMessageMap_vtbl**)handler)->HandleMessage)(handler, this, obj);  // class: RECORDED (receiver seen in the original game)
                 }
-                entry = (Struct_1406a98a0_entry*)entry->unk10;  // src: GUESS (medium) chain link
+                entry = (Struct_1406a98a0_entry*)entry->next;  // src: GUESS (medium) chain link
             } while ((char*)entry != handlerMgr->unk230);
         }
     }
@@ -1054,7 +1054,7 @@ char Actor::UsesHorseControls() {
     Struct_1406ab930_defaultObjects* defaultObjects = (Struct_1406ab930_defaultObjects*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* keyword;  // src: GUESS (medium)
     if (defaultObjects->unkC5B)
-        keyword = (BGSKeyword*)defaultObjects->unk4F8;
+        keyword = (BGSKeyword*)defaultObjects->keyword;
     else
         keyword = 0;
     char hasKeyword = this->HasKeywordHelper(keyword);  // src: GUESS (medium)
@@ -1074,7 +1074,7 @@ bool Actor::QMountCanEnterCombat() {
     Struct_1406abaa0_defaultObjMgr* defaultObjMgr = (Struct_1406abaa0_defaultObjMgr*)BGSDefaultObjectManager_func();  // src: GUESS (medium)
     BGSKeyword* keyword;  // src: GUESS (medium)
     if (defaultObjMgr->unkC5B)
-        keyword = (BGSKeyword*)defaultObjMgr->unk4F8;
+        keyword = (BGSKeyword*)defaultObjMgr->keyword;
     else
         keyword = 0;
     bool hasKeyword = this->HasKeywordHelper(keyword);  // src: GUESS (medium)
@@ -1793,7 +1793,7 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
         else
             cursor[0] = 0x18;
 
-        unsigned refCount = refs->unk18;  // src: GUESS (medium) count field at +0x18
+        unsigned refCount = refs->refCount;  // src: GUESS (medium) count field at +0x18
         if (refCount) {
             char** it = (char**)refs->unk08;  // src: GUESS (medium) array base at +8
             char** itEnd = it + refCount;  // src: GUESS (medium) one past last entry
@@ -1803,9 +1803,9 @@ unsigned Actor::FindMissedPackages(void* refs__p, void* scrap__p, int* cursor /*
                 if (!notFirstPass) ++flaggedCount;
                 Struct_1406af9d0_record* record = (Struct_1406af9d0_record*)&entry->unk50;  // src: GUESS (medium) limits block at +0x50
                 if (record->unk00 != 0xff && (signed char)record->unk00 > cursor[2]) continue;
-                unsigned char dayLimit = record->unk02;
+                unsigned char dayLimit = record->dayLimit;
                 if (dayLimit != 0 && (signed char)dayLimit > cursor[1]) continue;
-                unsigned char scheduleLimit = record->unk01;
+                unsigned char scheduleLimit = record->scheduleLimit;
                 if (scheduleLimit != 0xff && (signed char)scheduleLimit > maxByte) continue;
                 if (record->unk03 != 0xff) {
                     if (PackageSchedule_GetPackageStartTime((char*)record) > (float)cursor[0]) continue;
@@ -1965,14 +1965,14 @@ char Actor::IsSkinnedToLimb_97330(void* obj__p, NiNode* ctxC /* src: GUESS (low)
         if (((void* (*)(void*))VSLOT(obj, 0x38))(obj) == 0) {
             Struct_140697330_node* node = (Struct_140697330_node*)((char* (*)(void*))VSLOT(obj, 0x18))(obj);  // src: GUESS (low)
             if (node && ((void* (*)(void*))VSLOT(obj, 0x28))(obj) == 0) {
-                unsigned short childCount = node->unk122;  // src: GUESS (medium)
+                unsigned short childCount = node->childCount;  // src: GUESS (medium)
                 if (childCount != 0) {
                     unsigned childIdx = 0;  // src: GUESS (medium)
                     // recurse into each child node until one reports an excluded entry
                     do {
                         if (Actor_IsSkinnedToLimb(this, (Struct_140697330_obj*)(((char**)node->unk118)[childIdx]), ctxC)) return 1;
                         ++childIdx;
-                    } while (childIdx < node->unk122);
+                    } while (childIdx < node->childCount);
                 }
             }
         } else {

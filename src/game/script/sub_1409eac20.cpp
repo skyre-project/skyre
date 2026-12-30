@@ -63,7 +63,7 @@ struct Struct_1409eac20_table {
     unsigned char _pad_0[0x4];
     unsigned int unk04;  // 04
     unsigned char _pad_8[0x18];
-    void* unk20;  // 20
+    void* entries;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409eac20_table) == 0x28, "Struct_1409eac20_table layout");
 }
@@ -82,7 +82,7 @@ extern "C" __declspec(thread) int boot_tls2a08;
 extern "C" __declspec(thread) unsigned core1_tlsAllocTag;
 
 extern "C" long long sub_1409eac20(Struct_1409eac20_table* table /* src: GUESS (medium) */, char*** vmRef /* src: GUESS (medium) */) {
-    char* entries = (char*)table->unk20;  // src: GUESS (medium)
+    char* entries = (char*)table->entries;  // src: GUESS (medium)
     Struct_1409eac20_cur* cur = 0;  // src: GUESS (high)
     char* end = 0;  // src: GUESS (medium)
     char* last;  // src: GUESS (medium)

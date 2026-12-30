@@ -29,16 +29,16 @@ namespace {
 // Struct_140963530_msg: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140963530_msg {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* bodyText;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     Struct_140963530_unk20_el* unk20;  // 20
     unsigned char _pad_28[0x8];
-    unsigned int unk30;  // 30
+    unsigned int count;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
-    int unk38;                          // 38
+    int msgType;                          // 38  src: GUESS (low)
     int unk3C;                          // 3C
     unsigned char _pad_40[0x8];
-    unsigned char unk48;  // 48
+    unsigned char depthPriority;  // 48  src: GUESS (medium)
     unsigned char _pad_49[0x4];
     bool unk4D;                         // 4D
     bool unk4E;                         // 4E
@@ -233,7 +233,7 @@ struct Struct_1409625f0_local_80 {
     long long unk00;                    // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    long long unk10;  // 10
+    long long callback;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409625f0_local_80) == 0x18, "Struct_1409625f0_local_80 layout");
 }
@@ -267,7 +267,7 @@ void MessageBoxMenu::ShowMessage() {
 
             unsigned int idx = g_MessageBoxMenu_BSTArrayBase - 1;  // src: GUESS (medium) index of last queued entry
             Struct_140963530_msg* msg = (Struct_140963530_msg*)g_MessageBoxMenu_BSTArrayHeapAllocator[idx];  // src: GUESS (high) queued MessageBoxData item
-            int msgType = msg->unk38;  // src: GUESS (medium) message type
+            int msgType = msg->msgType;  // src: GUESS (medium) message type
             if ((unsigned int)msgType <= 0x1E && g_MessageBoxMenu_data[msgType]) {
                 MessageBoxMenu_RemoveMessageFromQueue(self, msg);
             } else {
@@ -276,7 +276,7 @@ void MessageBoxMenu::ShowMessage() {
                 FxArgs1 argsVert;
                 FxArgs2 argsCancel;
 
-                const char* bodyText = (const char*)msg->unk10;  // src: GUESS (medium) body text
+                const char* bodyText = (const char*)msg->bodyText;  // src: GUESS (medium) body text
                 if (!bodyText)
                     bodyText = str_Empty_19;
                 argsMsg.Add(TempGFxVal(bodyText));
@@ -293,7 +293,7 @@ void MessageBoxMenu::ShowMessage() {
                 bool flag = BSInputManager_QUsingGamepad(g_Main_ctor_ptr);  // src: GUESS (medium) cancellable flag
                 argsBtns.Add(TempGFxVal(flag));
 
-                unsigned int count = msg->unk30;  // src: GUESS (medium) button count
+                unsigned int count = msg->count;  // src: GUESS (medium) button count
                 for (unsigned int i = 0; i < count; ++i) {  // src: GUESS (high) loop index over buttons
                     const char* btnText = msg->unk20[i].unk00;  // src: GUESS (medium) button label
                     if (!btnText)
@@ -302,7 +302,7 @@ void MessageBoxMenu::ShowMessage() {
                 }
                 FxValue_AssignAndInvokeCall(self->uiMovie, "setButtons", (Provider*)&argsBtns, 0);
 
-                self->depthPriority = msg->unk48;
+                self->depthPriority = msg->depthPriority;
                 (*(unsigned char*)&static_cast<MessageBoxMenu*>(self)->isPopulated) = 1;
             }
         }
@@ -381,7 +381,7 @@ unsigned char MessageBoxMenu::Create_1409625f0(s64 callback /* src: GUESS (mediu
             if (callbackObject != 0) {
                 callbackObject->unk08 = 0;
                 callbackObject->unk00 = (long long)vtbl_14197c7d8;
-                callbackObject->unk10 = callback;
+                callbackObject->callback = callback;
                 _InterlockedExchangeAdd((long*)&callbackObject->unk08, 1);
                 callbackRef = callbackObject;
                 callbackHolder = (long long*)callbackObject;

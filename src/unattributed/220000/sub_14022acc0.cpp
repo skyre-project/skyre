@@ -18,7 +18,7 @@ namespace {
 // Struct_14022acc0_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14022acc0_node {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14022acc0_node) == 0x10, "Struct_14022acc0_node layout");
 }
@@ -41,7 +41,7 @@ extern "C" int sub_14022acc0(Struct_14022acc0_owner* owner /* src: GUESS (medium
             short value = ExtraDataList_GetCount_648f0(entry);  // src: GUESS (low)
             total += value;
         }
-        node = (Struct_14022acc0_node*)node->unk08;
+        node = (Struct_14022acc0_node*)node->next;
     } while (node != nullptr);
     return total;  // src: GUESS (low)
 }

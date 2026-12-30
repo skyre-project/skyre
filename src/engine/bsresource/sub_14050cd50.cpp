@@ -5,7 +5,7 @@
 namespace {
 // Struct_14050cd50_listHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14050cd50_listHead {
-    void* unk00;  // 00
+    void* merged;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14050cd50_listHead) == 0x8, "Struct_14050cd50_listHead layout");
 }
@@ -27,7 +27,7 @@ __forceinline unsigned long long KeyOf(LNode* n) {
 }
 
 extern "C" void* sub_14050cd50(Opaque_14050cd50_unusedCtx* unusedCtx /* src: GUESS (low) */, Struct_14050cd50_listHead* listHead /* src: GUESS (high) */) {
-    LNode* cur = (LNode*)listHead->unk00;  // src: GUESS (high)
+    LNode* cur = (LNode*)listHead->merged;  // src: GUESS (high)
     if (!cur) return nullptr;
     unsigned runLen = 1;  // src: GUESS (medium) (run size doubles each pass)
     LNode* merged = nullptr;  // src: GUESS (medium)
@@ -88,6 +88,6 @@ extern "C" void* sub_14050cd50(Opaque_14050cd50_unusedCtx* unusedCtx /* src: GUE
         }
         break;
     }
-    listHead->unk00 = merged;
+    listHead->merged = merged;
     return merged;  // src: GUESS (low)
 }

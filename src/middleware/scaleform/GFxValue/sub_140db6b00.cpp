@@ -20,7 +20,7 @@ namespace {
 struct Struct_140db6b00_v5 {
     char T;  // 00
     unsigned char _pad_1[0x7];
-    double unk08;  // 08
+    double arcTangent;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140db6b00_v5) == 0x10, "Struct_140db6b00_v5 layout");
 }
@@ -36,6 +36,6 @@ extern "C" void sub_140db6b00(Struct_140db6b00_a1* self /* src: GUESS (medium) *
     Struct_140db6b00_v5* unk08 = (Struct_140db6b00_v5*)self->Result;
     if ((unsigned char)unk08->T >= 5)
         GASValue_DropRefs((unsigned char*)unk08);
-    unk08->unk08 = arcTangent;
+    unk08->arcTangent = arcTangent;
     unk08->T = 3;
 }

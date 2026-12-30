@@ -84,9 +84,9 @@ namespace {
 // Struct_14124c220_t: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124c220_t {
     unsigned char _pad_0[0x6];
-    unsigned short unk06;               // 06
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short linkFirst;               // 06  src: GUESS (low)
+    unsigned short linkSecond;               // 08  src: GUESS (low)
+    unsigned short linkThird;               // 0A  src: GUESS (low)
     unsigned int unk0C;                 // 0C
 };
 static_assert(sizeof(Struct_14124c220_t) == 0x10, "Struct_14124c220_t layout");
@@ -101,7 +101,7 @@ struct Struct_14124c220_L {
     unsigned char _pad_30[0x3C];
     unsigned int unk6C;  // 6C
     unsigned char _pad_70[0x18];
-    char* unk88;  // 88
+    char* ownTable;  // 88  src: GUESS (low)
     unsigned char _pad_90[0x18];
     void* unkA8;  // A8
 };
@@ -112,7 +112,7 @@ namespace {
 // Struct_14124c220_cur: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14124c220_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* nodeHold;                        // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_14124c220_cur) == 0x18, "Struct_14124c220_cur layout");
@@ -133,7 +133,7 @@ struct Struct_14124c220_node {
     unsigned short unk00;  // 00
     unsigned char _pad_2[0x6];
     char* unk08;                        // 08
-    long long unk10;                    // 10
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14124c220_node) == 0x18, "Struct_14124c220_node layout");
 }
@@ -142,7 +142,7 @@ namespace {
 // Struct_14124c220_prev: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14124c220_prev {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* sentinel;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14124c220_prev) == 0x18, "Struct_14124c220_prev layout");
 }
@@ -178,8 +178,8 @@ struct Struct_14124c220_rec {
     unsigned char unk03;                // 03
     unsigned char unk04;                // 04
     unsigned char _pad_5[0x3];
-    unsigned short unk08;               // 08
-    unsigned short unk0A;               // 0A
+    unsigned short linkSecond;               // 08  src: GUESS (low)
+    unsigned short linkThird;               // 0A  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_14124c220_rec) == 0x10, "Struct_14124c220_rec layout");
@@ -288,21 +288,21 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
         else
             f &= 0xfffffffeu;
         t->unk0C = f;
-        t->unk06 = linkFirst;
+        t->linkFirst = linkFirst;
         rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
-        unsigned short linkSecond = rec->unk08;
+        unsigned short linkSecond = rec->linkSecond;
         if (rec->unk03)
             t->unk0C |= 2;
         else
             t->unk0C &= 0xfffffffdu;
-        t->unk08 = linkSecond;
+        t->linkSecond = linkSecond;
         rec = (Struct_14124c220_rec*)&((Struct_14124c220_data_el*)(*(char**)&((BSNavmeshObstacleUndoData*)self_->unk50)->savedTriangleLinks.data))[i];
-        unsigned short linkThird = rec->unk0A;
+        unsigned short linkThird = rec->linkThird;
         if (rec->unk04)
             t->unk0C |= 4;
         else
             t->unk0C &= 0xfffffffbu;
-        t->unk0A = linkThird;
+        t->linkThird = linkThird;
     }
 
     // 3: set bit 0x20 on the block's triangle id range [d28, d28 + d2c)
@@ -419,7 +419,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                 char* buckets = (char*)table->entries;
                 if (buckets) {
                     Struct_14124c220_node* node = &((Struct_14124c220_node*)buckets)[(hash & (table->count - 1))];
-                    if (node->unk10 != 0) {
+                    if (node->next != 0) {
                         Struct_14124c220_prev* prev = 0;
                         bool found = false;
                         for (;;) {
@@ -428,27 +428,27 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
                                 break;
                             }
                             prev = (Struct_14124c220_prev*)node;
-                            node = (Struct_14124c220_node*)node->unk10;
+                            node = (Struct_14124c220_node*)node->next;
                             if ((char*)node == (char*)table->data)
                                 break;
                         }
                         if (found) {
-                            Struct_14124c220_next* next = (Struct_14124c220_next*)node->unk10;
+                            Struct_14124c220_next* next = (Struct_14124c220_next*)node->next;
                             char* sentinel = (char*)table->data;
                             if ((char*)next == sentinel) {
                                 if (prev)
-                                    prev->unk10 = sentinel;
-                                node->unk10 = 0;
+                                    prev->sentinel = sentinel;
+                                node->next = 0;
                                 relObj(node->unk08);
                             } else {
-                                node->unk10 = 0;
+                                node->next = 0;
                                 relObj(node->unk08);
                                 if (next) {
                                     *(Node24*)node = *(Node24*)next;
                                 } else {
                                     *(long long*)node = 0;
                                     node->unk08 = 0;
-                                    node->unk10 = 0;
+                                    node->next = 0;
                                     *_errno() = 0x16;
                                     _invalid_parameter_noinfo();
                                 }
@@ -467,7 +467,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
     // 10: re-insert the block's own table (block+0x88, 0x18-byte slots, count block+0x6c) into the mesh table
     {
         Struct_14124c220_L* L = (Struct_14124c220_L*)*(char**)&self_->unk50;
-        char* ownTable = L->unk88;  // src: GUESS (medium)
+        char* ownTable = L->ownTable;  // src: GUESS (medium)
         char* ownEnd = ownTable ? (char*)&((Struct_14124c220_ownTable_el_b*)ownTable)[L->unk6C] : 0;  // src: GUESS (medium)
         Struct_14124c220_cur* cur = 0;  // src: GUESS (medium)
         char* curEnd = 0;  // src: GUESS (medium)
@@ -490,7 +490,7 @@ extern "C" char sub_14124c220(Struct_14124b080* self_ /* src: GUESS (medium) */,
             unsigned short key = 0;
             if (cur) {
                 key = *(unsigned short*)cur;
-                Struct_14124c220_v90* nodeHold = (Struct_14124c220_v90*)cur->unk08;
+                Struct_14124c220_v90* nodeHold = (Struct_14124c220_v90*)cur->nodeHold;
                 if (nodeHold) {
                     releaseHold = (Opaque_14124c220_v104*)nodeHold;
                     _InterlockedIncrement((volatile long*)&nodeHold->unk08);

@@ -17,7 +17,7 @@ struct Struct_14109f870_refObj {
     float unk5C;                        // 5C
     float unk60;                        // 60
     float unk64;                        // 64
-    float unk68;                        // 68
+    float wValue;                        // 68  src: GUESS (low)
     float unk6C;                        // 6C
 };
 static_assert(sizeof(Struct_14109f870_refObj) == 0x70, "Struct_14109f870_refObj layout");
@@ -59,7 +59,7 @@ extern "C" void* sub_14109f870(bhkRefObject* self /* src: GUESS (high) */, Struc
         outBlock->unk24 = refObj->unk54;
         outBlock->unk28 = refObj->unk58;
         outBlock->unk2C = refObj->unk5C;
-        wValue = refObj->unk68;
+        wValue = refObj->wValue;
     } else {
         // null referenced object: zero the pointer slots
         *(void**)&outBlock->unk10 = 0;

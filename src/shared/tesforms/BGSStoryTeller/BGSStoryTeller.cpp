@@ -55,7 +55,7 @@ static_assert(sizeof(Struct_14053c260_obj) == 0xDE, "Struct_14053c260_obj layout
 namespace {
 // Struct_14053c260_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053c260_array {
-    void* unk00;                        // 00
+    void* items;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     unsigned unk10;  // 10
@@ -547,8 +547,8 @@ namespace {
 struct Struct_14053c0c0_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* bucket;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14053c0c0_node) == 0x18, "Struct_14053c0c0_node layout");
 }
@@ -1034,7 +1034,7 @@ void* BGSStoryTeller::ShutDownQuestHelper(void* obj /* src: GUESS (medium) */) {
         allocator.vt = BSTArrayAllocatorFunctor_BSTArrayHeapAllocator_vftable;
         allocator.arr = array;
         unsigned index = BSTArrayBase_AddUninitialized(&array->unk10, &allocator, array->unk08, 8);  // src: GUESS (medium) (index of the appended slot)
-        void** items = (void**)array->unk00;  // src: GUESS (medium) (array data pointer)
+        void** items = (void**)array->items;  // src: GUESS (medium) (array data pointer)
         items[index] = obj;
         return items;  // src: GUESS (low)
     } catch (...) {
@@ -1403,16 +1403,16 @@ long long BGSStoryTeller::AddWaitingStageForQuest(unsigned stageKey /* src: GUES
     char* entries = (char*)this->questStageWaitMap.entries;  // src: GUESS (medium)
     if (entries) {
         Struct_14053c0c0_node* node = &((Struct_14053c0c0_node*)entries)[((unsigned long long)hash & (unsigned)(this->questStageWaitMap.capacity - 1))];  // src: GUESS (medium)
-        while (node->unk10 != nullptr) {
+        while (node->next != nullptr) {
             if (node->unk00 == stageKey) {
-                bucket = (Struct_14053c0c0_bucket*)node->unk08;
+                bucket = (Struct_14053c0c0_bucket*)node->bucket;
                 bucketRef = (long long)bucket;
                 if (!bucket)
                     break;
                 wasFound = 1;
                 goto LABEL_9;
             }
-            node = (Struct_14053c0c0_node*)node->unk10;
+            node = (Struct_14053c0c0_node*)node->next;
             if ((char*)node == (char*)this->questStageWaitMap.sentinel)
                 break;
         }

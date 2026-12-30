@@ -99,7 +99,7 @@ namespace {
 // Struct_140fc2f60_job: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140fc2f60_job {
     void* unk00;                        // 00
-    long long unk08;                    // 08
+    long long refs;                    // 08  src: GUESS (low)
     long long unk10;                    // 10
 };
 static_assert(sizeof(Struct_140fc2f60_job) == 0x18, "Struct_140fc2f60_job layout");
@@ -439,7 +439,7 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
         case 1: {
             bool claimed = (_InterlockedCompareExchange((long*)&((Struct_140fc2f60_apTask*)apTask)->unk0C, 6, 1) == 1);  // src: GUESS (high)
             if (claimed) {
-                _InterlockedExchangeAdd((long*)&apTask->unk08, 1);
+                _InterlockedExchangeAdd((long*)&apTask->refs, 1);
                 unsigned bucket = ((unsigned int (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf8)((long long*)this, apTask->unk10);  // src: GUESS (medium)
                 char ok = ((char (*)(long long*, long long))(*(const BSTaskManager_vtbl**)this)->vf5)((long long*)this, apTask->unk10);  // src: GUESS (medium)
                 if (ok != 0) {
@@ -447,8 +447,8 @@ unsigned long long IOManager::TryCancelTask(void* apTask__p, void* apTaskOwner__
                     _InterlockedExchangeAdd((long*)((long long*)this + 0x17), -1);
                 }
                 ((BSTask*)apTask)->Cancel(1, (void*)apTaskOwner);
-                long long prevRefs = apTask->unk08;  // src: GUESS (medium)
-                _InterlockedExchangeAdd((long*)&apTask->unk08, -1);
+                long long prevRefs = apTask->refs;  // src: GUESS (medium)
+                _InterlockedExchangeAdd((long*)&apTask->refs, -1);
                 if ((int)prevRefs != 1) return 1;
                 ((PolymorphicObject*)apTask)->DeletingDtor(1);
                 return 1;

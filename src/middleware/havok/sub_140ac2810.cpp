@@ -7,7 +7,7 @@ namespace {
 struct Struct_140ac2810_desc {
     unsigned char _pad_0[0x18];
     char* unk18;                        // 18
-    int unk20;                          // 20
+    int count;                          // 20  src: GUESS (low)
     unsigned char _pad_24[0x4];
 };
 static_assert(sizeof(Struct_140ac2810_desc) == 0x28, "Struct_140ac2810_desc layout");
@@ -42,7 +42,7 @@ extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int
                 if ((unsigned int)hkTrackerLayoutCalculator_calcTypeInfo(calc, typeKey, info) == 0 && info[0x0D] != 0) {
                     Struct_140ac2810_desc* desc = (Struct_140ac2810_desc*)hkTrackerLayoutCalculator_getLayout((long long)calc, (unsigned long long)typeKey);
                     if (desc) {
-                        int count = desc->unk20;
+                        int count = desc->count;
                         int i = 0;
                         if (count > 0) {
                             uint64_t off = 0;
@@ -56,7 +56,7 @@ extern "C" void sub_140ac2810(char* calc /* src: GUESS (medium) */, unsigned int
                                     a5);
                                 ++i;
                                 off += 0x20;
-                            } while (i < desc->unk20);
+                            } while (i < desc->count);
                         }
                     }
                 }

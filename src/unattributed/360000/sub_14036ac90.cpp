@@ -28,8 +28,8 @@ static_assert(sizeof(Struct_14036ac90_formData) == 0x30, "Struct_14036ac90_formD
 namespace {
 // Struct_14036ac90_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14036ac90_node {
-    void* unk00;                        // 00
-    Struct_14036ac90_node* unk08;       // 08
+    void* imageSpace;                        // 00  src: GUESS (low)
+    Struct_14036ac90_node* next;       // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14036ac90_node) == 0x10, "Struct_14036ac90_node layout");
 }
@@ -50,7 +50,7 @@ extern "C" char sub_14036ac90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         Struct_14036ac90_node* node = (Struct_14036ac90_node*)&g_tes->activeImageSpaceModifiers;  // src: GUESS (medium) list head at +0x108
         if (node) {
             for (;;) {
-                volatile signed __int32* imageSpace = (volatile int*)node->unk00;  // src: GUESS (medium) refcounted ImageSpace
+                volatile signed __int32* imageSpace = (volatile int*)node->imageSpace;  // src: GUESS (medium) refcounted ImageSpace
                 if (imageSpace)
                     _InterlockedIncrement((volatile long*)((volatile char*)imageSpace + 8));  // hold a ref while inspecting
                 scriptArgs[2] = (long long)imageSpace;
@@ -65,7 +65,7 @@ extern "C" char sub_14036ac90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
                         }
                     }
                 }
-                node = node->unk08;
+                node = node->next;
                 if (imageSpace && _InterlockedExchangeAdd((volatile long*)((volatile char*)imageSpace + 8), -1) == 1)  // drop ref, free on last
                     ((NiRefObject*)imageSpace)->DeleteThis();
                 if (!node)

@@ -18,7 +18,7 @@ namespace {
 // Struct_140352100_ws: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140352100_ws {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140352100_ws) == 0x18, "Struct_140352100_ws layout");
 }
@@ -36,7 +36,7 @@ namespace {
 // Struct_140352100_dObj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140352100_dObj {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int dId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140352100_dObj) == 0x18, "Struct_140352100_dObj layout");
 }
@@ -303,12 +303,12 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
             ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;
             if (*(uint8_t*)(baseAddr + offset * 8) != 0) {
                 Struct_140352100_ws* ws = (Struct_140352100_ws*)*(char**)(baseAddr + offset * 8 + 8);
-                unsigned formId = ws->unk14;
+                unsigned formId = ws->formId;
                 const char* name = (*(const char* (**)(char*))(*(uint64_t*)ws + 0x190))((char*)ws);
                 ConsoleLog_PrintLine(logger, "Worldspace %s (%08x)", name, formId);
             } else {
                 Struct_140352100_ws* cell = (Struct_140352100_ws*)*(char**)(baseAddr + offset * 8 + 0x10);
-                unsigned formId = cell->unk14;
+                unsigned formId = cell->formId;
                 const char* name = (*(const char* (**)(char*))(*(uint64_t*)cell + 0x190))((char*)cell);
                 ConsoleLog_PrintLine(logger, "Interior cell %s (%08x)", name, formId);
             }
@@ -379,7 +379,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
                     uint64_t d = pathGuard.p.doors;
                     Struct_140352100_ws* curDoor = (Struct_140352100_ws*)*(char**)(d + offset * 8);
                     Struct_140352100_prevDoor* prevDoor = (Struct_140352100_prevDoor*)*(char**)(d + (uint64_t)(idx - 1) * 24);
-                    unsigned curId = curDoor->unk14;
+                    unsigned curId = curDoor->formId;
                     unsigned prevId = prevDoor->unk14;
                     ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
                     const char* curName = (*(const char* (**)(char*))(*(uint64_t*)curDoor + 0x190))((char*)curDoor);
@@ -393,7 +393,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
                         curId);
                 } else {
                     Struct_140352100_ws* curDoor = (Struct_140352100_ws*)*(char**)(pathGuard.p.doors + offset * 8);
-                    unsigned curId = curDoor->unk14;
+                    unsigned curId = curDoor->formId;
                     ConsoleLog* log2 = (ConsoleLog*)g_pConsoleLog;
                     const char* curName = (*(const char* (**)(char*))(*(uint64_t*)curDoor + 0x190))((char*)curDoor);
                     ConsoleLog_PrintLine(
@@ -452,7 +452,7 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
 
             Struct_140352100_dObj* dObj = (Struct_140352100_dObj*)*(char**)(pathGuard.p.doors + offset * 8);
             const char* sPtr = statusStr.data ? statusStr.data : str_Empty_19;
-            unsigned dId = dObj->unk14;
+            unsigned dId = dObj->dId;
             ConsoleLog* log3 = (ConsoleLog*)g_pConsoleLog;
             const char* dName = (*(const char* (**)(char*))(*(uint64_t*)dObj + 0x190))((char*)dObj);
             ConsoleLog_PrintLine(log3, "Activate Door %s (%08x) (%s)", dName, dId, sPtr);
@@ -480,12 +480,12 @@ extern "C" char sub_140352100(Script* apParameters /* name src: FO4_PDB */, char
     ConsoleLog* logger = (ConsoleLog*)g_pConsoleLog;
     if (*(uint8_t*)(baseAddr + endOffset * 8) != 0) {
         Struct_140352100_ws* ws = (Struct_140352100_ws*)*(char**)(baseAddr + endOffset * 8 + 8);
-        unsigned formId = ws->unk14;
+        unsigned formId = ws->formId;
         const char* name = (*(const char* (**)(char*))(*(uint64_t*)ws + 0x190))((char*)ws);
         ConsoleLog_PrintLine(logger, "Worldspace %s (%08x)", name, formId);
     } else {
         Struct_140352100_ws* cell = (Struct_140352100_ws*)*(char**)(baseAddr + endOffset * 8 + 0x10);
-        unsigned formId = cell->unk14;
+        unsigned formId = cell->formId;
         const char* name = (*(const char* (**)(char*))(*(uint64_t*)cell + 0x190))((char*)cell);
         ConsoleLog_PrintLine(logger, "Interior cell %s (%08x)", name, formId);
     }

@@ -68,7 +68,7 @@ namespace {
 // Struct_141049c00_refNodeInfo: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141049c00_refNodeInfo {
     unsigned char _pad_0[0x2C];
-    int unk2C;  // 2C
+    int nodeFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141049c00_refNodeInfo) == 0x30, "Struct_141049c00_refNodeInfo layout");
 }
@@ -77,7 +77,7 @@ namespace {
 // Struct_141049c00_dataRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141049c00_dataRef {
     unsigned char _pad_0[0x20];
-    unsigned short unk20;  // 20
+    unsigned short flags;  // 20  src: GUESS (low)
     unsigned char _pad_22[0x6];
 };
 static_assert(sizeof(Struct_141049c00_dataRef) == 0x28, "Struct_141049c00_dataRef layout");
@@ -91,7 +91,7 @@ namespace {
 // Struct_141049c00_refData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141049c00_refData {
     unsigned char _pad_0[0x10];
-    void* unk10;  // 10
+    void* refNode;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned char unk20;  // 20
     unsigned char _pad_21[0x7];
@@ -182,16 +182,16 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
             if (entity) {
                 Struct_141049c00_dataRef* dataRef = (Struct_141049c00_dataRef*)*(char**)&entity->userData;  // src: GUESS (medium)
                 if (dataRef) {
-                    unsigned short flags = dataRef->unk20;
+                    unsigned short flags = dataRef->flags;
                     if ((flags & 0x30) == 0) {
                         if (self_->pendingAddEntityCount >= 0xbb8) {
                             self_->AddBatchedEntitiesPartial(0, 1);
                             self_->FlushPendingRemovals();
                             self_->AddBatchedActions();
                             bhkWorld_AddBatchedConstraints((Owner*)this);
-                            flags = dataRef->unk20;
+                            flags = dataRef->flags;
                         }
-                        dataRef->unk20 = flags | 0x10;
+                        dataRef->flags = flags | 0x10;
                         entity->AddReference();
                         unsigned int slot = self_->pendingAddEntityCount;  // src: GUESS (medium)
                         *ARRAY_ELEMENT(char*, this->pendingAddEntities, slot) = (char*)entity;
@@ -204,11 +204,11 @@ void bhkWorld::Add(hkpWorldObject* entity /* src: GUESS (medium) */) {
                 Struct_141049c00_refData* refData = (Struct_141049c00_refData*)*(char**)&entity->userData;  // src: GUESS (medium)
                 if (refData && (refData->unk20 & 0x30) == 0) {
                     if (g_bhkWorld_Add_49c00_flag) {
-                        Struct_141049c00_refNode* refNode = (Struct_141049c00_refNode*)refData->unk10;  // src: GUESS (medium)
+                        Struct_141049c00_refNode* refNode = (Struct_141049c00_refNode*)refData->refNode;  // src: GUESS (medium)
                         Struct_141049c00_refNodeInfo* refNodeInfo = (Struct_141049c00_refNodeInfo*)(refNode ? (char*)&refNode->unk20 : nullptr);  // src: GUESS (low)
                         int nodeFlags = 0;  // src: GUESS (low)
                         if (refNode && refNodeInfo) {
-                            nodeFlags = refNodeInfo->unk2C;
+                            nodeFlags = refNodeInfo->nodeFlags;
                         }
                         if ((nodeFlags & 0x7f) != 8) {
                             const float* fallbackPos = (const float*)&kVec4_Zero_copy2;  // src: GUESS (low)

@@ -69,7 +69,7 @@ namespace {
 // Struct_140d2e1c0_v19: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d2e1c0_v19 {
     unsigned char _pad_0[0x25E0];
-    unsigned int unk25E0;  // 25E0
+    unsigned int extensionFlags;  // 25E0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d2e1c0_v19) == 0x25E4, "Struct_140d2e1c0_v19 layout");
 }
@@ -157,7 +157,7 @@ extern "C" char sub_140d2e1c0(GASGlobalObject* self, GASEnvironment* environment
             if (!movieRoot)
                 return GASObject_SetMemberRaw((long long*)self, (char*)&environment->StringContext_pContext, (long long*)string, (char*)value, (char*)flags);
             char noInvisibleAdvance = GASValue_ToBool((char*)value, (char*)environment);
-            unsigned unk25E0 = movieRoot->unk25E0;
+            unsigned unk25E0 = movieRoot->extensionFlags;
             if (noInvisibleAdvance)
                 extensionFlags = unk25E0 | 0x200000;
             else
@@ -170,13 +170,13 @@ extern "C" char sub_140d2e1c0(GASGlobalObject* self, GASEnvironment* environment
         }
         if (movieRoot) {
             char extensionsEnabled = GASValue_ToBool((char*)value, (char*)environment);
-            unsigned unk25E0 = movieRoot->unk25E0;
+            unsigned unk25E0 = movieRoot->extensionFlags;
             if (extensionsEnabled)
                 extensionFlags = unk25E0 | 0x800;
             else
                 extensionFlags = unk25E0 & 0xFFFFF7FF;
         LABEL_21:
-            movieRoot->unk25E0 = extensionFlags;
+            movieRoot->extensionFlags = extensionFlags;
         }
     }
     return GASObject_SetMemberRaw((long long*)self, (char*)&environment->StringContext_pContext, (long long*)string, (char*)value, (char*)flags);

@@ -31,8 +31,8 @@ namespace {
 // Struct_140e5a710_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e5a710_self {
     unsigned char _pad_0[0xB0];
-    void* unkB0;                        // B0
-    void* unkB8;                        // B8
+    void* arrayDataA;                        // B0  src: GUESS (low)
+    void* countA;                        // B8  src: GUESS (low)
     unsigned char _pad_C0[0x8];
     void* unkC8;                        // C8
     void* unkD0;                        // D0
@@ -43,10 +43,10 @@ struct Struct_140e5a710_self {
     void* unk108;                       // 108
     void* unk110;                       // 110
     void* unk118;                       // 118
-    void* unk120;                       // 120
-    void* unk128;                       // 128
+    void* arrayDataB;                       // 120  src: GUESS (low)
+    void* countB;                       // 128  src: GUESS (low)
     unsigned char _pad_130[0x8];
-    void* unk138;  // 138
+    void* primaryRef;  // 138  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140e5a710_self) == 0x140, "Struct_140e5a710_self layout");
 }
@@ -57,12 +57,12 @@ extern "C" GMemoryHeap* DAT_143275ae0;
 
 // Teardown: releases owned refs and arrays, then optionally frees self.
 extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (medium) */, char flags /* src: GUESS (high) */) {
-    Opaque_140e5a710_primaryRef* primaryRef = (Opaque_140e5a710_primaryRef*)self->unk138;  // src: GUESS (low)
+    Opaque_140e5a710_primaryRef* primaryRef = (Opaque_140e5a710_primaryRef*)self->primaryRef;  // src: GUESS (low)
     if (primaryRef)
         RefCountImpl_Release(primaryRef);
-    size_t countB = (size_t)self->unk128;  // src: GUESS (low)
-    Opaque_140e5a710_arrayDataB* arrayDataB = (Opaque_140e5a710_arrayDataB*)self->unk120;  // src: GUESS (low)
-    void** cursorB = (void**)self->unk120 + (countB - 1);  // src: GUESS (low)
+    size_t countB = (size_t)self->countB;  // src: GUESS (low)
+    Opaque_140e5a710_arrayDataB* arrayDataB = (Opaque_140e5a710_arrayDataB*)self->arrayDataB;  // src: GUESS (low)
+    void** cursorB = (void**)self->arrayDataB + (countB - 1);  // src: GUESS (low)
     if (countB) {
         do {
             if (*cursorB)
@@ -70,7 +70,7 @@ extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (mediu
             cursorB -= 1;
             --countB;
         } while (countB);
-        arrayDataB = (Opaque_140e5a710_arrayDataB*)self->unk120;
+        arrayDataB = (Opaque_140e5a710_arrayDataB*)self->arrayDataB;
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, arrayDataB);
     Opaque_140e5a710_ptr23* ptr23 = (Opaque_140e5a710_ptr23*)self->unk118;  // src: GUESS (low)
@@ -90,9 +90,9 @@ extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (mediu
     Opaque_140e5a710_ptr19* ptr19 = (Opaque_140e5a710_ptr19*)self->unkC8;  // src: GUESS (low)
     if (ptr19)
         RefCountImpl_Release(ptr19);
-    size_t countA = (size_t)self->unkB8;  // src: GUESS (low)
-    Opaque_140e5a710_arrayDataA* arrayDataA = (Opaque_140e5a710_arrayDataA*)self->unkB0;  // src: GUESS (low)
-    void** cursorA = (void**)self->unkB0 + (countA - 1);  // src: GUESS (low)
+    size_t countA = (size_t)self->countA;  // src: GUESS (low)
+    Opaque_140e5a710_arrayDataA* arrayDataA = (Opaque_140e5a710_arrayDataA*)self->arrayDataA;  // src: GUESS (low)
+    void** cursorA = (void**)self->arrayDataA + (countA - 1);  // src: GUESS (low)
     if (countA) {
         do {
             if (*cursorA)
@@ -100,7 +100,7 @@ extern "C" void** sub_140e5a710(Struct_140e5a710_self* self /* src: GUESS (mediu
             cursorA -= 1;
             --countA;
         } while (countA);
-        arrayDataA = (Opaque_140e5a710_arrayDataA*)self->unkB0;
+        arrayDataA = (Opaque_140e5a710_arrayDataA*)self->arrayDataA;
     }
     GMemory_pGlobalHeap->vtbl->Free(GMemory_pGlobalHeap, arrayDataA);
     GRefCountImplCore_dtor_f3100(self);  // src: GUESS (low)

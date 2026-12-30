@@ -20,7 +20,7 @@ struct Struct_140577600_self {
     char* unk28;                        // 28
     unsigned char _pad_30[0x8];
     unsigned char unk38[0x38];          // 38  src: SHAPE (embedded object: address only)
-    void* unk70;                        // 70
+    void* ownedObj;                        // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140577600_self) == 0x78, "Struct_140577600_self layout");
 }
@@ -29,7 +29,7 @@ extern "C" void FreeBlockAndNull(void* pp);  // 14010d6a0
 
 extern "C" void sub_140577600(Struct_140577600_self* self /* src: GUESS (medium) */) {
     Struct_140577600_innerSlot* innerSlot = (Struct_140577600_innerSlot*)&self->unk38;  // src: GUESS (low) (address used as a sentinel for the +0x70 pointer)
-    void* ownedObj = self->unk70;  // src: GUESS (low)
+    void* ownedObj = self->ownedObj;  // src: GUESS (low)
     if (ownedObj) {
         bool notInner = ownedObj != (void*)innerSlot;  // src: GUESS (medium) (compares against the inner slot)
         (*(void (**)(void*, bool))(*(char**)ownedObj + 0x20))(ownedObj, notInner);

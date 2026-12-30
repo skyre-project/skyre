@@ -16,7 +16,7 @@ namespace {
 // Struct_140be4800_v12: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4800_v12 {
     unsigned char _pad_0[0x70];
-    unsigned short unk70;  // 70
+    unsigned short bindingIndex;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be4800_v12) == 0x72, "Struct_140be4800_v12 layout");
 }
@@ -25,7 +25,7 @@ namespace {
 // Struct_140be4800_v8: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be4800_v8 {
     unsigned char _pad_0[0x50];
-    char* unk50;  // 50
+    char* nodeInfo;  // 50  src: GUESS (low)
     unsigned char _pad_58[0xD0];
     unsigned short unk128;  // 128
     unsigned char _pad_12A[0x6];
@@ -226,9 +226,9 @@ extern "C" bool sub_140be4800(hkbBehaviorGraph* behaviorGraph /* src: GUESS (med
                 void* classType = ((hkReferencedObject*)node)->getClassType();
                 if (classType == GetGlobal_afd50()) {
                     list.push((char*)node);
-                    Struct_140be4800_v12* nodeInfo = (Struct_140be4800_v12*)node->unk50;
+                    Struct_140be4800_v12* nodeInfo = (Struct_140be4800_v12*)node->nodeInfo;
                     if (nodeInfo) {
-                        int16_t bindingIndex = nodeInfo->unk70;
+                        int16_t bindingIndex = nodeInfo->bindingIndex;
                         if (bindingIndex >= 0 && (int)bindingIndex < bindingSet->bindings.size) {
                             hkMemoryRouter* tls = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
                             hkMemoryAllocator* allocObj = tls->heap;

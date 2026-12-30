@@ -19,7 +19,7 @@ struct Struct_141216720_keys {
     unsigned char _pad_0[0x8];
     void* unk08;  // 08
     unsigned char _pad_10[0x8];
-    unsigned int unk18;  // 18
+    unsigned int count;  // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_141216720_keys) == 0x20, "Struct_141216720_keys layout");
@@ -32,7 +32,7 @@ extern "C" bool sub_141216720(
     Struct_141216720_keys* keys /* src: GUESS (medium) */) {
     unsigned int i = 0;  // src: GUESS (high) loop index over keys
     int res = 1;  // src: GUESS (high) visitor result, 1 = keep going
-    unsigned int count = keys->unk18;  // src: GUESS (high) key count
+    unsigned int count = keys->count;  // src: GUESS (high) key count
     if (count) {
         do {
             if (res != 1)
@@ -43,7 +43,7 @@ extern "C" bool sub_141216720(
                 base = (void**)*base;
             res = visitor(&base[idx]);
             ++i;
-        } while (i < keys->unk18);
+        } while (i < keys->count);
     }
     return res == 1;
 }

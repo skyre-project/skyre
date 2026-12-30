@@ -59,9 +59,9 @@ namespace {
 // Struct_1402ce880_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402ce880_ctx {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* firstCentre;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
-    void* unk18;                        // 18
+    void* secondCentre;                        // 18  src: GUESS (low)
     void* unk20;                        // 20
     void* unk28;                        // 28
     void* unk30;                        // 30
@@ -117,13 +117,13 @@ extern "C" long long sub_1402ce880(Struct_1402ce880_self* self /* src: GUESS (me
             if (obj) {
                 float firstRadius = *(float*)ctx->unk00;  // src: GUESS (medium) first radius
                 pass = true;
-                if (firstRadius != kMax && dist2((Struct_1402ce880_dist2_o*)obj, (float*)ctx->unk08) >= firstRadius * firstRadius)
+                if (firstRadius != kMax && dist2((Struct_1402ce880_dist2_o*)obj, (float*)ctx->firstCentre) >= firstRadius * firstRadius)
                     pass = false;
                 if (pass) {
                     float secondRadius = *(float*)ctx->unk10;  // src: GUESS (medium) second radius
                     if (secondRadius != kMax) {
-                        const float* firstCentre = (const float*)ctx->unk08;  // src: GUESS (medium) first centre
-                        const float* secondCentre = (const float*)ctx->unk18;  // src: GUESS (medium) second centre
+                        const float* firstCentre = (const float*)ctx->firstCentre;  // src: GUESS (medium) first centre
+                        const float* secondCentre = (const float*)ctx->secondCentre;  // src: GUESS (medium) second centre
                         if (firstRadius != secondRadius || secondCentre[0] != firstCentre[0] || secondCentre[1] != firstCentre[1] || secondCentre[2] != firstCentre[2]) {
                             if (dist2((Struct_1402ce880_dist2_o*)obj, secondCentre) >= secondRadius * secondRadius)
                                 pass = false;

@@ -21,7 +21,7 @@ struct Struct_1404e95a0_self {
     unsigned char _pad_C[0x10C];
     int unk118;  // 118
     unsigned char _pad_11C[0x4];
-    void* unk120;  // 120
+    void* recPtr;  // 120  src: GUESS (low)
     unsigned char _pad_128[0x38];
     int unk160;  // 160
     unsigned char _pad_164[0x14];
@@ -40,9 +40,9 @@ extern "C" void sub_1404e95a0(Struct_1404e95a0_self* self /* src: GUESS (high) *
         // Drop the reference; on last release call the object's first vtable slot.
         if (refObj && _InterlockedExchangeAdd((volatile long*)&refObj->unk08, -1) == 1)
             ((PolymorphicObject*)refObj)->DeletingDtor(1);
-        char* recPtr = (char*)&self->unk120;  // src: GUESS (low) inline or indirect record pointer
+        char* recPtr = (char*)&self->recPtr;  // src: GUESS (low) inline or indirect record pointer
         if (self->unk118 >= 0)
-            recPtr = (char*)self->unk120;
+            recPtr = (char*)self->recPtr;
         if (recPtr) {
             BSTSmallArrayHeapAllocatorCore_Deallocate(&self->unk118);
             self->unk160 = 0;

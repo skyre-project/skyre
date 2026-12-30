@@ -22,7 +22,7 @@ namespace {
 // Struct_140b35cf0_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b35cf0_shapeA {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeA;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b35cf0_shapeA) == 0x1C, "Struct_140b35cf0_shapeA layout");
 }
@@ -31,7 +31,7 @@ namespace {
 // Struct_140b35cf0_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b35cf0_shapeB {
     unsigned char _pad_0[0x18];
-    int unk18;  // 18
+    int typeB;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140b35cf0_shapeB) == 0x1C, "Struct_140b35cf0_shapeB layout");
 }
@@ -166,8 +166,8 @@ extern "C" void sub_140b35cf0(
     colB.m_shapeSizeOnSpu = 0;
     colB.m_broadPhaseHandleOffset = (uintptr_t)&colB - (uintptr_t)&colB.m_ownerOffset;
 
-    int64_t typeB = shapeB->unk18;
-    int64_t typeA = shapeA->unk18;
+    int64_t typeB = shapeB->typeB;
+    int64_t typeA = shapeA->typeA;
     uint8_t agentIdx = *(uint8_t*)(dispatcher + (typeA << 5) + typeB + 0x2B0);
     typedef void (*GetPenetrationsFn)(void*, void*, void*, void*);
     GetPenetrationsFn fn = *(GetPenetrationsFn*)&((Struct_140b35cf0_dispatcher_el*)((Struct_140b35cf0_dispatcher_h*)dispatcher)->unkAB8)[(size_t)agentIdx].unk00[0];

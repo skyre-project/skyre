@@ -43,7 +43,7 @@ static_assert(sizeof(Struct_140e17770_base) == 0x10, "Struct_140e17770_base layo
 namespace {
 // Struct_140e17770_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140e17770_v12 {
-    unsigned long long unk00;           // 00
+    unsigned long long freeIndex;           // 00  src: GUESS (low)
     unsigned short unk08;               // 08
     unsigned short unk0A;               // 0A
     unsigned char _pad_C[0x4];
@@ -84,10 +84,10 @@ L6:;
         ++*(unsigned long long*)&base->unk00;
         Struct_140e17770_b2* b2 = (Struct_140e17770_b2*)*object;
         Struct_140e17770_v12* element = &((Struct_140e17770_v12*)b2)[maskedBits + 1];
-        unsigned long long unk00 = element->unk00;
+        unsigned long long unk00 = element->freeIndex;
         uint16_t* result;
         if (unk00 == 0xFFFFFFFFFFFFFFFEULL) {
-            element->unk00 = 0xFFFFFFFFFFFFFFFFULL;
+            element->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
             element->unk08 = **(uint16_t**)keyValuePair;
             result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
             element->unk0A = *result;
@@ -106,7 +106,7 @@ L6:;
                 element->unk08 = **(uint16_t**)keyValuePair;
                 result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
                 element->unk0A = *result;
-                element->unk00 = freeIndex;
+                element->freeIndex = freeIndex;
             } else {
                 unsigned long long* chainLink = &((Struct_140e17770_b2_el*)b2)[naturalIndex + 1].unk00;
                 unsigned long long i = *chainLink;
@@ -121,7 +121,7 @@ L6:;
                 element->unk08 = **(uint16_t**)keyValuePair;
                 result = (uint16_t*)((Struct_140e17770_a3*)keyValuePair)->unk08;
                 element->unk0A = *result;
-                element->unk00 = 0xFFFFFFFFFFFFFFFFULL;
+                element->freeIndex = 0xFFFFFFFFFFFFFFFFULL;
             }
         }
         return result;

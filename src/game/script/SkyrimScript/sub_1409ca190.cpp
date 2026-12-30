@@ -42,7 +42,7 @@ struct Struct_1409ca190_self {
     int unk08;                          // 08
     int unk0C;                          // 0C
     unsigned char _pad_10[0x10];
-    void* unk20;  // 20
+    void* table;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409ca190_self) == 0x28, "Struct_1409ca190_self layout");
 }
@@ -56,7 +56,7 @@ extern "C" long long sub_1409ca190(Struct_1409ca190_self* self /* src: GUESS (hi
                                    long long (*releaseEntry)(void*, void*) /* src: GUESS (medium) */,
                                    bool clearTable /* src: GUESS (medium) */) {
     long long callResult;  // src: GUESS (low) last callback / interlocked result
-    Struct_1409ca190_entry_2* entry = (Struct_1409ca190_entry_2*)self->unk20;  // src: GUESS (medium) entry array base
+    Struct_1409ca190_entry_2* entry = (Struct_1409ca190_entry_2*)self->table;  // src: GUESS (medium) entry array base
     if (entry) {
         int remaining = self->unk04;  // src: GUESS (medium) entry count
         if (remaining) {
@@ -79,13 +79,13 @@ extern "C" long long sub_1409ca190(Struct_1409ca190_self* self /* src: GUESS (hi
             remaining = self->unk04;
         }
         if (clearTable) {
-            Struct_1409ca190_entry* table = (Struct_1409ca190_entry*)self->unk20;  // src: GUESS (medium) table to free
+            Struct_1409ca190_entry* table = (Struct_1409ca190_entry*)self->table;  // src: GUESS (medium) table to free
             if (MemoryManager_Instance_uiinitFence != 2)
                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);
             MemoryManager_Instance_cbuffer.Deallocate(table, false);  // MemoryManager::Deallocate
             self->unk04 = 0;
             remaining = 0;
-            self->unk20 = 0;
+            self->table = 0;
         }
         self->unk08 = remaining;
         self->unk0C = remaining;

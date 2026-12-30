@@ -8,7 +8,7 @@ namespace {
 // Struct_1413ede40_a3: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1413ede40_a3 {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long length;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1413ede40_a3) == 0x10, "Struct_1413ede40_a3 layout");
 }
@@ -72,12 +72,12 @@ extern "C" char sub_1413ede40(char** context /* src: GUESS (medium) */, char* pa
             }
             char ch = out;
             FixedString_WarnUnless_5a2a0(dest, true, str_SourceIsBiggerThanAvailableSpaceOnBuffer);
-            long long len = dest->unk08;
+            long long len = dest->length;
             unsigned long long n = 0xFF - len;
             if (n > 1) n = 1;
             crt_memcpy_s_06000((char*)dest + len + 0x10, n, &ch, n);
-            dest->unk08 += n;
-            ((char*)dest)[dest->unk08 + 0x10] = 0;
+            dest->length += n;
+            ((char*)dest)[dest->length + 0x10] = 0;
         }
 
         return 1;

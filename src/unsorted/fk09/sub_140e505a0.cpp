@@ -102,9 +102,9 @@ struct Struct_140e505a0_a1 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
-    void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* textFormat;                        // 10  src: GUESS (low)
+    void* task;                        // 18  src: GUESS (low)
+    void* movieDefinition;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x48];
     unsigned long long unk70;           // 70
     unsigned char unk78;                // 78
@@ -182,14 +182,14 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->unk00 = vtbl_1418ef390;
     self->unk08 = 1;
     self->unk00 = vtbl_141a3f438;
-    self->unk10 = 0;
-    self->unk18 = task;
+    self->textFormat = 0;
+    self->task = task;
 
     Struct_140e505a0_v4* movieDefinition = (Struct_140e505a0_v4*)sub_140e51c30(*(char**)&task->unk10);
     if (movieDefinition) {
         ++movieDefinition->unk08;
     }
-    self->unk20 = movieDefinition;
+    self->movieDefinition = movieDefinition;
 
     void* movieDef = sub_140e51c30(*(char**)&task->unk10);
     GParagraph_ctor(&((Struct_140e505a0_a1_2*)self)->unk28, movieDef);
@@ -213,7 +213,7 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
     self->unkC8 = 0;
     self->unkCC = 0;
 
-    Struct_140e505a0_v6* unk20 = (Struct_140e505a0_v6*)self->unk20;
+    Struct_140e505a0_v6* unk20 = (Struct_140e505a0_v6*)self->movieDefinition;
     self->unkF8 = 0;
     uint64_t unk30 = unk20->unk30;
 
@@ -235,8 +235,8 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
         stateRef = sharedState;
     }
 
-    unsigned* textFormat = GFxTextAllocator_AllocateTextFormat((char*)self->unk20, stateRef);
-    Struct_140e3c730* unk10 = (Struct_140e3c730*)self->unk10;
+    unsigned* textFormat = GFxTextAllocator_AllocateTextFormat((char*)self->movieDefinition, stateRef);
+    Struct_140e3c730* unk10 = (Struct_140e3c730*)self->textFormat;
     if (unk10) {
         if ((unk10->unk00)-- == 1) {
             GFxTextFormat_dtor((char*)unk10);
@@ -244,11 +244,11 @@ extern "C" void* sub_140e505a0(Struct_140e505a0_a1* self, BSTask* task) {
             ((GMemoryHeap*)heap)->vtbl->Free((GMemoryHeap*)heap, unk10);
         }
     }
-    self->unk10 = textFormat;
+    self->textFormat = textFormat;
 
-    GFxTextParagraph_AppendTermNull(&((Struct_140e505a0_a1_2*)self)->unk28, self->unk20, (long long)textFormat);
+    GFxTextParagraph_AppendTermNull(&((Struct_140e505a0_a1_2*)self)->unk28, self->movieDefinition, (long long)textFormat);
 
-    Struct_140e76030* loadedObject = (Struct_140e76030*)Scaleform_Render_Text_DocView_CreateHighlighterManager(((Struct_140e505a0_unk18*)self->unk18)->unk10);  // src: GUESS (confidence: low) (read off the code: v15 -> Struct_140e76030)
+    Struct_140e76030* loadedObject = (Struct_140e76030*)Scaleform_Render_Text_DocView_CreateHighlighterManager(((Struct_140e505a0_unk18*)self->task)->unk10);  // src: GUESS (confidence: low) (read off the code: v15 -> Struct_140e76030)
     uint32_t* dst = &((Struct_140e505a0_a1_2*)self)->unkD0;
     size_t count = 10;
     do {

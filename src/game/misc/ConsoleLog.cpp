@@ -38,7 +38,7 @@ struct Struct_14090f1e0_entry {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    char* unk10;                        // 10
+    char* category;                        // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -50,7 +50,7 @@ namespace {
 struct Struct_14090f1e0_node {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_14090f1e0_node) == 0x18, "Struct_14090f1e0_node layout");
 }
@@ -136,7 +136,7 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
         if (tbl) {
             unsigned mask = (unsigned)MenuManager_FindOrCreateMenuRecord_static_qword - 1;  // src: GUESS (medium)
             Struct_14090f1e0_node* node = &((Struct_14090f1e0_node*)tbl)[(unsigned long long)(mask & hash)];  // src: GUESS (medium)
-            if (node->unk10 != nullptr) {
+            if (node->next != nullptr) {
                 unsigned long long key = (uint64_t)logCtx->consoleData.data;  // src: GUESS (medium)
                 void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;  // src: GUESS (medium)
                 for (;;) {
@@ -145,7 +145,7 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
                         if (f) category = ((char* (*)(char*, void*))(*(const IBSTCreator_vtbl**)f)->CreateImpl)(f, sentinel);
                         break;
                     }
-                    node = (Struct_14090f1e0_node*)node->unk10;
+                    node = (Struct_14090f1e0_node*)node->next;
                     if (node == sentinel) break;
                 }
             }
@@ -158,7 +158,7 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
             Struct_14090f1e0_entry* entry = &((Struct_14090f1e0_entry*)history)[((unsigned long long)count + 0x1C)];  // src: GUESS (medium)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
             entry->unk08 = 0;
-            entry->unk10 = category;
+            entry->category = category;
             entry->unk18 = 1;
             unsigned long long slot = (unsigned long long)((Struct_14090f1e0_history_el*)history)[((unsigned long long)((UIMessageQueue*)history)->poolUsed + 0x1C)].unk00;  // src: GUESS (low)
             BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->unk08;  // src: GUESS (low) [retyped pushSink -> BSTCommonStaticMessageQueue: GUESS (confidence: medium), read off the code]
@@ -178,13 +178,13 @@ int ConsoleLog::Print(const char* fmt /* src: GUESS (high) */, char* ap /* src: 
                 }
                 BSFixedString_ctor_b1040((void**)entry, (void* const*)&PathFollowerStatePlayIdle_LoadGame_static_BSFixedString);
                 entry->unk08 = 0xE;
-                entry->unk10 = nullptr;
+                entry->category = nullptr;
                 entry->unk18 = 1;
             }
             unsigned long long slot = (unsigned long long)entry;  // src: GUESS (low)
             BSFixedString_assign_b11e0((char**)entry, (char**)&ctx->console);
             entry->unk08 = 0;
-            entry->unk10 = category;
+            entry->category = category;
             entry->unk18 = 0;
             BSTCommonStaticMessageQueue* pushSink = (BSTCommonStaticMessageQueue*)&history->unk08;  // src: GUESS (low)
             if (!pushSink->Push(&slot)) {

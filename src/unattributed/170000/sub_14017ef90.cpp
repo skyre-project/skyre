@@ -16,7 +16,7 @@ namespace {
 // Struct_14017ef90_bucket: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ef90_bucket {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int pairWord;                 // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
 };
@@ -27,7 +27,7 @@ namespace {
 // Struct_14017ef90_freeSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14017ef90_freeSlot {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
+    unsigned int pairWord;                 // 04  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned int unk0C;                 // 0C
 };
@@ -39,7 +39,7 @@ namespace {
 struct Struct_14017ef90_self {
     unsigned char _pad_0[0x4];
     int capacity;                          // 04
-    int unk08;                          // 08
+    int count;                          // 08  src: GUESS (low)
     unsigned int good;                 // 0C
     unsigned long long unk10;           // 10
     unsigned char unk18[0x8];           // 18  src: SHAPE (embedded object: address only)
@@ -60,7 +60,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
     int newCount = oldCount * 2;  // src: GUESS (high) (doubled size)
     if (oldCount == 0) newCount = 0x100;  // default initial size
     self->capacity = newCount;
-    self->unk08 = newCount;
+    self->count = newCount;
     self->unk1018 = &self->unk18;  // point table at inline storage
     self->good = newCount;
     if ((&self->unk18) != nullptr && newCount != 0) {
@@ -84,14 +84,14 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                     if (((unsigned long long*)bucket)[1] == 0) {
                         unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                         bucket->unk00 = *(unsigned*)oldEntries;
-                        bucket->unk04 = pairWord;
+                        bucket->pairWord = pairWord;
                         bucket->unk08 = w2;
                         bucket->unk0C = w3;
                         ((unsigned long long*)bucket)[1] = self->unk10;
-                        self->unk08 -= 1;
+                        self->count -= 1;
                     } else {
                         Struct_14017ef90_freeSlot* freeSlot = 0;  // src: GUESS (medium) (free slot found by backward scan)
-                        if (self->unk08 != 0) {
+                        if (self->count != 0) {
                             unsigned scanIdx = self->good;  // src: GUESS (medium) (scan cursor)
                             unsigned long long* prev = 0;  // src: GUESS (low) (previous candidate)
                             do {
@@ -101,7 +101,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                                 if (((unsigned long long*)freeSlot)[1] != 0) freeSlot = (Struct_14017ef90_freeSlot*)prev;
                                 prev = (unsigned long long*)freeSlot;
                             } while (freeSlot == 0);
-                            self->unk08 -= 1;
+                            self->count -= 1;
                         }
                         unsigned homeHash;  // src: GUESS (medium) (hash of occupant key)
                         BSCRC32_CRC_4Bytes(&homeHash, bucket->unk00);
@@ -115,7 +115,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                             } else {
                                 unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                                 freeSlot->unk00 = *(unsigned*)oldEntries;
-                                freeSlot->unk04 = pairWord;
+                                freeSlot->pairWord = pairWord;
                                 freeSlot->unk08 = w2;
                                 freeSlot->unk0C = w3;
                                 ((unsigned long long*)freeSlot)[1] = ((unsigned long long*)bucket)[1];
@@ -134,7 +134,7 @@ extern "C" void sub_14017ef90(Struct_14017ef90_self* self) {
                             home[1] = (unsigned long long)freeSlot;
                             unsigned pairWord = ((unsigned*)oldEntries)[1], w2 = *(unsigned int*)&oldEntries->unk08, w3 = ((unsigned*)oldEntries)[3];  // src: GUESS (low) (entry payload words 1-3)
                             bucket->unk00 = *(unsigned*)oldEntries;
-                            bucket->unk04 = pairWord;
+                            bucket->pairWord = pairWord;
                             bucket->unk08 = w2;
                             bucket->unk0C = w3;
                             ((unsigned long long*)bucket)[1] = self->unk10;

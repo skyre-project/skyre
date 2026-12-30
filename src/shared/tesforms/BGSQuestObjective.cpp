@@ -179,7 +179,7 @@ namespace {
 struct Struct_14039ba30_a2 {
     void* unk00;                        // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* pTarget;                        // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -230,7 +230,7 @@ namespace {
 // Struct_14039bc60_sortedArr: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14039bc60_sortedArr {
     unsigned char _pad_0[0x10];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14039bc60_sortedArr) == 0x14, "Struct_14039bc60_sortedArr layout");
 }
@@ -565,7 +565,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                     ++j;
                 } while (j < n);
             }
-            if (elem && (!elem->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&elem->conditions.head, (ConditionEvalContext*)syncContext->unk10))) {  // src: GUESS (confidence: low) (read off the code: member none)
+            if (elem && (!elem->conditions.head || TESCondition_IsTrue_a6e70((TESCondition*)&elem->conditions.head, (ConditionEvalContext*)syncContext->pTarget))) {  // src: GUESS (confidence: low) (read off the code: member none)
                 if (idx == 0xFFFFFFFF) {
                     ScrapArray* dst = (ScrapArray*)syncContext->unk00;
                     unsigned newIdx;
@@ -579,7 +579,7 @@ void BGSQuestObjective::UpdateTargetList(void* a2__p) {
                         dst->data[newIdx] = (char*)elem;
                 }
                 if (syncContext->unk18) {
-                    ConditionEvalContext* pTarget = (ConditionEvalContext*)syncContext->unk10;
+                    ConditionEvalContext* pTarget = (ConditionEvalContext*)syncContext->pTarget;
                     if (pTarget->subject) {
                         TESObjectREFR* g = (TESObjectREFR*)g_pPlayer;
                         bool f = TestBit0(elem);
@@ -622,7 +622,7 @@ void BGSQuestObjective::SyncTargetList(void* arrHolder__p) {
         TESQuestTarget* target = (TESQuestTarget*)(((char**)(this->targets))[i]);  // src: GUESS (medium)
         Struct_14039bc60_sortedArr* sortedArr = (Struct_14039bc60_sortedArr*)arrHolder->unk00;  // src: GUESS (medium)
         unsigned foundIdx = 0xFFFFFFFF;  // src: GUESS (medium)
-        unsigned count = sortedArr->unk10;  // src: GUESS (medium)
+        unsigned count = sortedArr->count;  // src: GUESS (medium)
         for (unsigned j = 0; j < count; ++j)  // src: GUESS (low)
         {
             if (foundIdx != 0xFFFFFFFF)

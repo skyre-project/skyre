@@ -72,7 +72,7 @@ namespace {
 // Struct_140d96d70_bmpRes: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d96d70_bmpRes {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* imgBase;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d96d70_bmpRes) == 0x20, "Struct_140d96d70_bmpRes layout");
 }
@@ -107,7 +107,7 @@ struct Struct_140d96d70_desc {
     void* unk00;                        // 00
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
-    void* unk10;                        // 10
+    void* imgRes;                        // 10  src: GUESS (low)
     long long unk18;                    // 18
     long long unk20;                    // 20
     long long unk28;                    // 28
@@ -122,7 +122,7 @@ struct Struct_140d96d70_imgObj {
     unsigned char _pad_0[0x20];
     long long unk20;  // 20
     unsigned char _pad_28[0x40];
-    Struct_140d96d70_bmpRes* unk68;  // 68
+    Struct_140d96d70_bmpRes* bmpRes;  // 68  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d96d70_imgObj) == 0x70, "Struct_140d96d70_imgObj layout");
 }
@@ -254,7 +254,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     if (GetMemberBuiltin(obj20, (char*)(void*)call->Env, "image", 5, &sImage, val)) {
         Struct_140d96d70_imgObj* imgObj = (Struct_140d96d70_imgObj*)GASValue_ToObject(val, (long long*)(void*)call->Env);
         if (imgObj && (*(unsigned int (**)(long long))(imgObj->unk20 + 0x10))((long long)&imgObj->unk20) == 0x1A) {
-            Struct_140d96d70_bmpRes* bmpRes = imgObj->unk68;
+            Struct_140d96d70_bmpRes* bmpRes = imgObj->bmpRes;
             void* heap = ((Struct_140d96d70_xF0*)(((Struct_140d96d70_unk30*)(void*)call->Env)->unkF0))->unk520;
             void* mem = (*(void* (**)(void*, size_t, size_t))(*(long long*)heap + 0x50))(heap, 0xD0, 0);
             if (mem)
@@ -262,7 +262,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
             GFxShapeWithStyles_SetToImage(imgRes, (char*)bmpRes, 1);
 
             int rect[4];
-            void* imgBase = bmpRes->unk18;
+            void* imgBase = bmpRes->imgBase;
             (*(void (**)(void*, int*))(*(long long*)imgBase + 0x28))(imgBase, rect);
             screenW = (rect[2] - rect[0]) * 20;
             screenH = (rect[3] - rect[1]) * 20;
@@ -329,7 +329,7 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
         desc->unk00 = vtbl_1418ef390;
         desc->unk08 = 1;
         desc->unk00 = vtbl_141a2f228;
-        desc->unk10 = 0;
+        desc->imgRes = 0;
         desc->unk18 = 0;
         desc->unk20 = 0;
         desc->unk28 = 0;
@@ -343,9 +343,9 @@ extern "C" void sub_140d96d70(GFxEditTextCharacter* textField /* src: GUESS (med
     substDef.pImageDesc = (char*)desc;
 
     GFxResource_AddRef_26370(imgRes);
-    if (desc->unk10)
-        GFxResource_Release_2b2b0(desc->unk10);
-    desc->unk10 = imgRes;
+    if (desc->imgRes)
+        GFxResource_Release_2b2b0(desc->imgRes);
+    desc->imgRes = imgRes;
 
     ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk20 = baseLineX;
     ((Struct_140d96d70_pImageDesc*)substDef.pImageDesc)->unk24 = baseLineY;

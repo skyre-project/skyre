@@ -25,7 +25,7 @@ namespace {
 // Struct_14060e9c0_lockState: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14060e9c0_lockState {
     unsigned char _pad_0[0x158];
-    int unk158;  // 158
+    int ownerId;  // 158  src: GUESS (low)
     unsigned char _pad_15C[0x4];
 };
 static_assert(sizeof(Struct_14060e9c0_lockState) == 0x160, "Struct_14060e9c0_lockState layout");
@@ -50,7 +50,7 @@ extern "C" void sub_14060e9c0(char signal /* src: GUESS (medium) */) {
     Struct_14060e9c0_lockState* lockState = (Struct_14060e9c0_lockState*)UI_pInstance;  // src: GUESS (medium) owner-thread lock block
     _mm_lfence();
     DWORD curThread = GetCurrentThreadId();  // src: GUESS (high) current thread id
-    int ownerId = lockState->unk158;  // src: GUESS (medium) owner thread id
+    int ownerId = lockState->ownerId;  // src: GUESS (medium) owner thread id
     bool ownedByMe = (ownerId == (int)curThread);  // src: GUESS (medium) caller owns the lock
     if (ownerId == (int)curThread) {
         Struct_140352f10* lockRelease = (Struct_140352f10*)UI_pInstance;  // src: GUESS (low) re-read of lock block

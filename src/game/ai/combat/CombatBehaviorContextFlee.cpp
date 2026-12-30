@@ -264,13 +264,13 @@ struct Struct_14089f020_list;
 namespace {
 // Struct_14089f020_listMgr2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089f020_listMgr2 {
-    Struct_14089f020_list* unk00;  // 00
+    Struct_14089f020_list* list;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x20];
-    unsigned int unk28;  // 28
+    unsigned int handleId;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x9C];
     int unkC8;  // C8
     unsigned char _pad_CC[0x4];
-    void* unkD0;  // D0
+    void* listHead;  // D0  src: GUESS (low)
 };
 }
 namespace {
@@ -492,7 +492,7 @@ namespace {
 // Struct_14089ef40_threadData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14089ef40_threadData {
     unsigned char _pad_0[0x158];
-    Struct_14089ef40_subsystem* unk158;  // 158
+    Struct_14089ef40_subsystem* subsystem;  // 158  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14089ef40_threadData) == 0x160, "Struct_14089ef40_threadData layout");
 }
@@ -565,10 +565,10 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             unsigned handleId;  // src: GUESS (low) (handle id or 0 when the list uses a pointer)
             TESObjectREFR* listHead;  // src: GUESS (low) (object pointer alternative to handleId) [retyped listHead -> TESObjectREFR: GUESS (confidence: medium), read off the code]
             if (listMgr->unkC8) {
-                listHead = (TESObjectREFR*)listMgr->unkD0;
+                listHead = (TESObjectREFR*)listMgr->listHead;
                 handleId = 0;
             } else {
-                handleId = listMgr->unk28;
+                handleId = listMgr->handleId;
                 listHead = 0;
             }
             unsigned handle = handleId;  // src: GUESS (low) (copy of handleId passed to the resolver)
@@ -594,7 +594,7 @@ void CombatBehaviorContextFlee::AddFleeAvoidNodes(CombatPath* self, float radius
             char pos[24];  // src: GUESS (low) (position/location output of sub_1402f0b70)
             listHead->GetWorldLocation(pos);
             Struct_14089f020_listMgr2* listMgr2 = (Struct_14089f020_listMgr2*)((Struct_14089f020_unk158*)procCtx->unk6A0->unk158)->unk20;  // src: GUESS (low)
-            Struct_14089f020_list* list = listMgr2->unk00;  // src: GUESS (low) (entry array container)
+            Struct_14089f020_list* list = listMgr2->list;  // src: GUESS (low) (entry array container)
             unsigned idx = 0;  // src: GUESS (medium) (loop index over entries)
             if (list->unk18) {
                 do {
@@ -643,7 +643,7 @@ char CombatBehaviorContextFlee::StartFlee() {
     SKD_FN(14089ef40);
     // the module's thread-local slot at 6A0 holds the per-thread data block
     Struct_14089ef40_threadData* threadData = (Struct_14089ef40_threadData*)ptr_tls6a0;  // src: GUESS (low) (per-thread data block)
-    Struct_14089ef40_subsystem* subsystem = threadData->unk158;  // src: GUESS (low) (subsystem pointer inside thread data)
+    Struct_14089ef40_subsystem* subsystem = threadData->subsystem;  // src: GUESS (low) (subsystem pointer inside thread data)
     CombatController* handle = (CombatController*)(subsystem->unk20);  // src: GUESS (low) (handle argument passed to sub_140816f90)
     CombatDialogueManager_StartDialogue_16f90(pCombatDialogueManager, handle, 3, 0x1e, 1);
     return 1;

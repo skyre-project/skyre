@@ -9,7 +9,7 @@ struct Struct_140196ee0_subsys {
     unsigned char _pad_0[0x68];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
-    void* unk70;  // 70
+    void* childObj;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140196ee0_subsys) == 0x78, "Struct_140196ee0_subsys layout");
 }
@@ -28,7 +28,7 @@ char IOManager::IsBusy() {
     if (counterDiff)
         return 1;
     Struct_140196ee0_subsys* subsys = (Struct_140196ee0_subsys*)this->unkB0;  // src: GUESS (medium)
-    void* childObj = subsys->unk70;  // src: GUESS (low)
+    void* childObj = subsys->childObj;  // src: GUESS (low)
     int busyResult = (*(int (**)(void*))(*(char**)childObj + 0x18))(childObj);  // src: GUESS (low) virtual check result
     busyResult += subsys->unk68;
     if (busyResult)

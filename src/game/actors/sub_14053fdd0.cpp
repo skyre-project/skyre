@@ -30,9 +30,9 @@ struct Opaque_14053fdd0_loaded;
 namespace {
 // Struct_14053fdd0_record: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14053fdd0_record {
-    float unk00;                        // 00
+    float weight;                        // 00  src: GUESS (low)
     short unk04;                        // 04
-    short unk06;                        // 06
+    short pairCount;                        // 06  src: GUESS (low)
     unsigned char unk08[0x1];           // 08 only its address is used: extent unknown
 };
 static_assert(sizeof(Struct_14053fdd0_record) == 0xC, "Struct_14053fdd0_record layout");
@@ -58,9 +58,9 @@ extern "C" void* sub_14053fdd0(short tag /* src: GUESS (low) */, clib::BSTScatte
         return 0;
     record->unk04 = tag;
     Struct_14053fdd0_cursor* cursor = 0;  // src: GUESS (medium)
-    record->unk06 = pairCount;
+    record->pairCount = pairCount;
     char* rangeEnd = 0;  // src: GUESS (medium)
-    record->unk00 = weight;
+    record->weight = weight;
     Struct_14053fdd0_outPair* outPair = (Struct_14053fdd0_outPair*)&record->unk08;  // src: GUESS (medium)
     char* listBegin = (char*)src->entries;  // src: GUESS (medium)
     if (listBegin) {

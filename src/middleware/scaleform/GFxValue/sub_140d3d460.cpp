@@ -115,7 +115,7 @@ namespace {
 // Struct_140d3d460_v12: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d3d460_v12 {
     unsigned char _pad_0[0x10];
-    long long unk10;                    // 10
+    long long freeIndex;                    // 10  src: GUESS (low)
     Struct_140d3d460_v12_unk18* unk18;  // 18
     unsigned char unk20[0x8];           // 20  src: SHAPE (embedded object: address only)
 };
@@ -164,9 +164,9 @@ L6: {
     ++*(long long*)*self;
     Struct_140d3d460_v11* tableData = (Struct_140d3d460_v11*)*self;
     Struct_140d3d460_v12* unk00 = (Struct_140d3d460_v12*)((Struct_140d3d460_v11_el*)tableData)[slotIndex].unk00;
-    long long unk10 = unk00->unk10;
+    long long unk10 = unk00->freeIndex;
     if (unk10 == (long long)0xFFFFFFFFFFFFFFFEull) {
-        unk00->unk10 = -1;
+        unk00->freeIndex = -1;
         Struct_140d3d460_v14* keyNode = (Struct_140d3d460_v14*)*(long long*)key->unk00;
         *(long long*)&unk00->unk18 = (long long)keyNode;
         ++keyNode->unk10;
@@ -193,7 +193,7 @@ L6: {
             GASStringNode_ReleaseNode((Obj*)dropNodeA);
         *(long long*)&unk00->unk18 = (long long)storedNode;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->unk20, (long long*)key->unk08);
-        unk00->unk10 = freeIndex;
+        unk00->freeIndex = freeIndex;
     } else {
         long long* chainLink = (long long*)&((Struct_140d3d460_unk10_el*)(&tableData->unk10))[naturalIndex];
         long long i = *chainLink;
@@ -214,7 +214,7 @@ L6: {
             GASStringNode_ReleaseNode((Obj*)dropNodeB);
         *(long long*)&unk00->unk18 = (long long)saved;
         result = (long long)GFxMovieRoot_InvokeAliasInfo_assign((long long*)&unk00->unk20, (long long*)key->unk08);
-        unk00->unk10 = -1;
+        unk00->freeIndex = -1;
     }
     return result;
 }

@@ -35,7 +35,7 @@ namespace {
 struct Struct_140606ec0_slot {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140606ec0_slot) == 0x18, "Struct_140606ec0_slot layout");
 }
@@ -141,11 +141,11 @@ void noCreationsDownloadedCallback::Run(char mode /* src: GUESS (low) */) {
     if (table) {
         unsigned int mask = static_cast<unsigned int>(MenuManager_FindOrCreateMenuRecord_static_qword) - 1;
         Struct_140606ec0_slot* slot = (Struct_140606ec0_slot*)(table + 0x18ULL * static_cast<unsigned long long>(hash & mask));
-        if (slot->unk10 != 0) {
+        if (slot->next != 0) {
             unsigned long long key = (uint64_t)lookupCtx->bsUIMessageData.data;
             void* sentinel = MenuManager_FindOrCreateMenuRecord_static_pFactoryEntry;
             while (slot->unk00 != key) {
-                slot = (Struct_140606ec0_slot*)slot->unk10;
+                slot = (Struct_140606ec0_slot*)slot->next;
                 if (slot == sentinel) {
                     goto after_lookup;
                 }

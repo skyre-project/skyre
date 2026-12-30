@@ -31,7 +31,7 @@ struct Struct_1409baa60_streamBytes {
     unsigned char _pad_8[0x4];
     char unk0C;  // 0C
     unsigned char _pad_D[0x3];
-    Struct_1409baa60_buffer* unk10;     // 10
+    Struct_1409baa60_buffer* buffer;     // 10  src: GUESS (low)
     char unk18;                         // 18
     unsigned char _pad_19[0x7];
 };
@@ -63,12 +63,12 @@ bool SkyrimScript__DataFileHandleReaderWriter::WriteUInt32(void* stream__p, unsi
     unsigned int outValue = value;  // src: GUESS (medium)
     if (streamBytes->unk0C != 0)
         outValue = _byteswap_ulong(outValue);
-    if (!streamBytes->unk18 || !streamBytes->unk10) {
+    if (!streamBytes->unk18 || !streamBytes->buffer) {
         return (*(int (**)(void*, unsigned int, unsigned int*))(streamBytes->unk00)->unk28)(stream, 4, &outValue) == 0;
     }
     int result = BSStorage_PrepareStreamBuffer(stream, 4);  // src: GUESS (medium)
     if (result == 0) {
-        Struct_1409baa60_buffer* buffer = streamBytes->unk10;  // src: GUESS (medium)
+        Struct_1409baa60_buffer* buffer = streamBytes->buffer;  // src: GUESS (medium)
         *(unsigned int*)buffer->unk10 = outValue;
         *(char**)&buffer->unk10 += 4;
         return true;

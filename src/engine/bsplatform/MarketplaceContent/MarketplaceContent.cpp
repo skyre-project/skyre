@@ -90,7 +90,7 @@ struct Struct_14058d370_entry2 {
     unsigned char _pad_0[0x8];
     int unk08;  // 08
     unsigned char _pad_C[0x4];
-    void* unk10;  // 10
+    void* have;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058d370_entry2) == 0x18, "Struct_14058d370_entry2 layout");
 }
@@ -100,7 +100,7 @@ namespace {
 struct Struct_14058d370_sub {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;  // 08
+    void* have;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14058d370_sub) == 0x10, "Struct_14058d370_sub layout");
 }
@@ -1167,11 +1167,11 @@ void MarketplaceContent::UpdateBundles() {
         for (unsigned j = 0; j < entry->unkF0; ++j) {  // src: GUESS (medium) sub-list index
             Struct_14058d370_sub* sub = (Struct_14058d370_sub*)(entry->unkE0)[j].unk00;  // src: GUESS (medium) sub-list element
             const char* want = Str_14058d370(entryKey.str);  // src: GUESS (medium) wanted name
-            const char* have = (const char*)sub->unk08;  // src: GUESS (medium) element name
+            const char* have = (const char*)sub->have;  // src: GUESS (medium) element name
             have = Str_14058d370(have);
             if (want) {
                 if (_stricmp(have, want)) continue;
-            } else if (sub->unk08) {
+            } else if (sub->have) {
                 continue;
             }
             if (sub->unk00 == entryKey.id) {
@@ -1187,7 +1187,7 @@ void MarketplaceContent::UpdateBundles() {
             BSPlatform_ContentId_dtor((char*)&entryKey);
             Struct_14058d370_entry2* entry2 = (Struct_14058d370_entry2*)*(char**)((char*)g_BSPlatform_DispatchToMatchingEntries_BSTArrayHeapAllocator + byteOff);  // src: GUESS (medium) registry entry reloaded
             const char* want = Str_14058d370(nameKey.str);  // src: GUESS (medium) wanted name
-            const char* have = (const char*)entry2->unk10;  // src: GUESS (medium) entry name
+            const char* have = (const char*)entry2->have;  // src: GUESS (medium) entry name
             const char* haveS = Str_14058d370(have);  // src: GUESS (medium) normalised entry name
             if (want) {
                 if (_stricmp(haveS, want)) goto next;

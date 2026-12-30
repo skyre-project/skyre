@@ -163,7 +163,7 @@ namespace {
 // Struct_1405cefc0_found: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_1405cefc0_found {
     unsigned char _pad_0[0x60];
-    char* unk60;  // 60
+    char* outCell;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cefc0_found) == 0x68, "Struct_1405cefc0_found layout");
 }
@@ -192,7 +192,7 @@ namespace {
 struct Struct_1405cc430_boundsPtr {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    int unk20;                          // 20
+    int boundsFlags;                          // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cc430_boundsPtr) == 0x24, "Struct_1405cc430_boundsPtr layout");
 }
@@ -202,7 +202,7 @@ namespace {
 struct Struct_1405cd6b0_refHeld {
     unsigned char _pad_0[0x20];
     long long unk20;                    // 20
-    int unk28;                          // 28
+    int refCount;                          // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_1405cd6b0_refHeld) == 0x30, "Struct_1405cd6b0_refHeld layout");
@@ -212,7 +212,7 @@ namespace {
 // Struct_1405cefc0_actor: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cefc0_actor {
     unsigned char _pad_0[0x160];
-    void* unk160;  // 160
+    void* combat;  // 160  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cefc0_actor) == 0x168, "Struct_1405cefc0_actor layout");
 }
@@ -266,7 +266,7 @@ namespace {
 // Struct_1405cefc0_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405cefc0_obj {
     unsigned char _pad_0[0x60];
-    void* unk60;  // 60
+    void* outCell;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405cefc0_obj) == 0x68, "Struct_1405cefc0_obj layout");
 }
@@ -619,7 +619,7 @@ namespace {
 // Struct_1405ccbf0_avStats: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405ccbf0_avStats {
     unsigned char _pad_0[0x30];
-    float unk30;  // 30
+    float avValue;  // 30  src: GUESS (low)
     unsigned char _pad_34[0x4];
 };
 static_assert(sizeof(Struct_1405ccbf0_avStats) == 0x38, "Struct_1405ccbf0_avStats layout");
@@ -652,7 +652,7 @@ static_assert(sizeof(Struct_1405ccf00_listOwner) == 0x8, "Struct_1405ccf00_listO
 namespace {
 // Struct_1405ccf00_iter: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405ccf00_iter {
-    void* unk00;                        // 00
+    void* effect;                        // 00  src: GUESS (low)
     void* unk08;                        // 08
 };
 static_assert(sizeof(Struct_1405ccf00_iter) == 0x10, "Struct_1405ccf00_iter layout");
@@ -1054,7 +1054,7 @@ void MagicCaster::DoExplosion(float* origin /* src: GUESS (medium) */, TESObject
         Struct_1405cc430_boundsPtr* boundsPtr = (Struct_1405cc430_boundsPtr*)(rawNode ? (char*)&rawNode->unk7C : NiMatrix3_IDENTITY);  // src: GUESS (low)
         __m128 boundsA = _mm_loadu_ps((const float*)boundsPtr);  // src: GUESS (low)
         __m128 boundsB = _mm_loadu_ps((const float*)&boundsPtr->unk10);  // src: GUESS (low)
-        int boundsFlags = boundsPtr->unk20;  // src: GUESS (low)
+        int boundsFlags = boundsPtr->boundsFlags;  // src: GUESS (low)
 
         unsigned int ownerHandle = *((unsigned int*)this + 8);  // src: GUESS (medium)
         RefGuard ownerGuard;  // src: GUESS (medium)
@@ -1442,8 +1442,8 @@ void MagicCaster::FinishCast() {
         if (isFound != 0 && resolvedRef != 0) Projectile_Kill(resolvedRef);
         Projectile_LaunchData_dtor(queryDesc);
         if (refHeld != 0) {
-            int oldRefCount = refHeld->unk28;  // src: GUESS (medium) intrusive refcount
-            _InterlockedExchangeAdd((long*)&refHeld->unk28, -1);
+            int oldRefCount = refHeld->refCount;  // src: GUESS (medium) intrusive refcount
+            _InterlockedExchangeAdd((long*)&refHeld->refCount, -1);
             if (((unsigned)(oldRefCount - 1) & 0x3ff) == 0)
                 ((NiRefObject*)&refHeld->unk20)->DeleteThis();
         }
@@ -1555,7 +1555,7 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
         return 0;
 
     if ((char*)actor != TESObjectREFR_pPlayerRefr || !((void* (*)(char*))VT(this)[0x70 / 8])((char*)this)) {
-        CombatController* combat = (CombatController*)actor->unk160;
+        CombatController* combat = (CombatController*)actor->combat;
         if (!combat)
             return 0;
         unsigned tmp;
@@ -1583,7 +1583,7 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
             ReleaseRef((char*)p);
         if (found) {
             CopyPos(outPos, (char*)found);
-            *outCell = found->unk60;
+            *outCell = found->outCell;
             return Vf2e8((char*)found);
         }
     }
@@ -1638,7 +1638,7 @@ long long MagicCaster::FindPickTarget(bool useCrosshair /* src: GUESS (medium) *
                 if (obj) {
                     CopyPos(outPos, (char*)ref);
                     result = Vf2e8((char*)obj);
-                    *outCell = (char*)obj->unk60;
+                    *outCell = (char*)obj->outCell;
                     goto release;
                 }
                 HitPoint((char*)in, outPos);
@@ -1738,7 +1738,7 @@ void MagicCaster::ExplodeActor(void** avOwner /* src: GUESS (low) */, float* off
     float avValue;  // src: GUESS (medium)
     if (source && source->baseEffect && source->baseEffect->data.explosion) {
         Struct_1405ccbf0_avStats* avStats = (Struct_1405ccbf0_avStats*)BGSExplosion_GetData(source->baseEffect->data.explosion);  // src: GUESS (low)
-        avValue = avStats->unk30;
+        avValue = avStats->avValue;
     } else
         avValue = 0.0f;
     float scale = fMagicExplosionPowerMax;  // src: GUESS (medium)
@@ -1814,8 +1814,8 @@ bool MagicCaster::CheckWillKill(Actor* node, SpellItem* other) {
                 iter = (Struct_1405ccf00_iter*)((void** (*)(void*))((void**)listOwner->unk00)[0x38 / 8])(listOwner);
             }
             float totalMagnitude = 0.0f;  // src: GUESS (high) -- accumulates matching effect magnitudes
-            for (; iter && (iter->unk08 != 0 || iter->unk00 != 0); iter = (Struct_1405ccf00_iter*)iter->unk08) {
-                ActiveEffect* effect = (ActiveEffect*)iter->unk00;  // src: GUESS (medium) -- list entry
+            for (; iter && (iter->unk08 != 0 || iter->effect != 0); iter = (Struct_1405ccf00_iter*)iter->unk08) {
+                ActiveEffect* effect = (ActiveEffect*)iter->effect;  // src: GUESS (medium) -- list entry
                 if (effect && (char*)effect->spell == (char*)other &&
                     *(int*)(ActiveEffect_QEffectSetting(effect) + 0xc4) == 0x18 &&
                     ((*(unsigned*)(ActiveEffect_QEffectSetting(effect) + 0x68) >> 2) & 1) != 0 &&

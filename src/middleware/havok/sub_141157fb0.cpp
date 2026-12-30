@@ -38,7 +38,7 @@ namespace {
 struct Struct_141157fb0_v2 {
     unsigned char _pad_0[0xC08];
     long long unkC08;                   // C08
-    long long unkC10;                   // C10
+    long long nextBlock;                   // C10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141157fb0_v2) == 0xC18, "Struct_141157fb0_v2 layout");
 }
@@ -48,12 +48,12 @@ extern "C" long long sub_141157fb0(Struct_141157fb0_a1* self /* src: GUESS (medi
         do {
             Struct_141157fb0_v2* unk00 = (Struct_141157fb0_v2*)self->unk00;
             Struct_141157fb0_v3* unkC08 = (Struct_141157fb0_v3*)unk00->unkC08;
-            long long unkC10 = unk00->unkC10;
+            long long unkC10 = unk00->nextBlock;
             if (unkC08)
                 unkC08->unkC10 = unkC10;
             else
                 self->unk00 = unkC10;
-            Struct_141157fb0_v5* nextBlock = (Struct_141157fb0_v5*)unk00->unkC10;
+            Struct_141157fb0_v5* nextBlock = (Struct_141157fb0_v5*)unk00->nextBlock;
             if (nextBlock)
                 nextBlock->unkC08 = unk00->unkC08;
             ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->blockFree(unk00, 0xC20);

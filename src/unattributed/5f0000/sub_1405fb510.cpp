@@ -15,7 +15,7 @@ namespace {
 // Struct_1405fb510_out: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405fb510_out {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* rep;                        // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405fb510_out) == 0x10, "Struct_1405fb510_out layout");
 }
@@ -129,6 +129,6 @@ extern "C" void** sub_1405fb510(Struct_1405fb510_out* out /* src: GUESS (medium)
                                 const SharedBuf* buf /* src: GUESS (low) */, const Opaque_1405f9bc0_vaList* extra /* src: GUESS (low) */) {
     RefCountImageResp* rep = new RefCountImageResp(id, name, flags, buf, (const uint64_t*)extra);
     out->unk00 = &rep->storage;
-    out->unk08 = rep;
+    out->rep = rep;
     return (void**)out;  // src: GUESS (low)
 }

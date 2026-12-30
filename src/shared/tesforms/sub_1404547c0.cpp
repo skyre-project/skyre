@@ -8,7 +8,7 @@ namespace {
 struct Struct_1404547c0_entry {
     unsigned long long unk00;           // 00
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404547c0_entry) == 0x18, "Struct_1404547c0_entry layout");
 }
@@ -31,9 +31,9 @@ extern "C" long long sub_1404547c0() {
     if (buckets) {
         // bucket index = hash & (bucketCount - 1)
         Struct_1404547c0_entry* entry = (Struct_1404547c0_entry*)(buckets + 0x18 * (unsigned long long)(hash & (registry->unk0C - 1)));  // src: GUESS (low) (current chain node)
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != BGSPackageDataTopic_Type) {
-                entry = (Struct_1404547c0_entry*)entry->unk10;
+                entry = (Struct_1404547c0_entry*)entry->next;
                 if ((char*)entry == (char*)registry->unk18)
                     goto LABEL_8;
             }

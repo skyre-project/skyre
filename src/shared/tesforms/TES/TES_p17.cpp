@@ -10,7 +10,7 @@ struct TESObjectCELL;
 namespace {
 // Struct_1401a6fd0_cellSlot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401a6fd0_cellSlot {
-    void* unk00;  // 00
+    void* cell;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401a6fd0_cellSlot) == 0x8, "Struct_1401a6fd0_cellSlot layout");
 }
@@ -33,7 +33,7 @@ u64 TES::Pick_1401a6fd0(float* pos /* src: GUESS (medium) */, char useCell /* sr
         // fall back to the grid center cell when no parent cell is set
         uint32_t halfGrid = uGridsToLoad_General >> 1;  // src: GUESS (low)
         Struct_1401a6fd0_cellSlot* cellSlot = (Struct_1401a6fd0_cellSlot*)GridCellArray_Get((GridCellArray*)self->gridCells, (char*)(uintptr_t)halfGrid, (char*)(uintptr_t)halfGrid);  // src: GUESS (low)
-        cell = (TESObjectCELL*)cellSlot->unk00;
+        cell = (TESObjectCELL*)cellSlot->cell;
         if (!cell)
             return 0;
     }

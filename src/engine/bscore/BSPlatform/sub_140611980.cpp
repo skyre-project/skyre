@@ -6,7 +6,7 @@ namespace {
 // Struct_140611980_entry: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_140611980_entry {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* entryName;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x30];
 };
 static_assert(sizeof(Struct_140611980_entry) == 0x40, "Struct_140611980_entry layout");
@@ -66,8 +66,8 @@ extern "C" char* sub_140611980(Struct_140611980_key* key /* src: GUESS (medium) 
             name2Src = (char*)key->unk18;
         BSString_Set_0d710((BSStr*)&secondaryName, name2Src, 0);
         const char* entryName = str_Empty_19;  // src: GUESS (medium) entry name, defaulted if empty
-        if (entry->unk08)
-            entryName = entry->unk08;
+        if (entry->entryName)
+            entryName = entry->entryName;
         const char* recName = str_Empty_19;  // src: GUESS (medium) record name, defaulted if empty
         if (primaryName.p)
             recName = primaryName.p;

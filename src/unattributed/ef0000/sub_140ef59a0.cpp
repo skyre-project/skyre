@@ -42,11 +42,11 @@ static_assert(sizeof(Struct_140ef59a0_tree) == 0x20, "Struct_140ef59a0_tree layo
 namespace {
 // Struct_140ef59a0_rec: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ef59a0_rec {
-    unsigned short unk00;               // 00
+    unsigned short parentIndex;               // 00  src: GUESS (low)
     unsigned char unk02[0x4];           // 02
     unsigned short unk06;               // 06
     void* unk08;                        // 08
-    unsigned char unk10;                // 10
+    unsigned char hasLink;                // 10  src: GUESS (low)
     unsigned char unk11[0x2];           // 11
     unsigned char _pad_13[0x5];
 };
@@ -96,11 +96,11 @@ extern "C" __int64 sub_140ef59a0(Struct_140ef59a0_tree* tree /* src: GUESS (low)
                     recBuf[0] = BSTArrayBase_IAllocatorFunctor_vftable;
                     size_t idx = 3ull * newIdx;  // src: GUESS (low)
                     Struct_140ef59a0_rec* rec = (Struct_140ef59a0_rec*)(&((Struct_140ef59a0_unk08_el*)tree->unk08)[idx].unk00);  // src: GUESS (medium)
-                    rec->unk00 = parentIdx;
+                    rec->parentIndex = parentIdx;
                     (*(unsigned*)&rec->unk02) = 0xFFFF;
                     rec->unk06 = 0xFFFF;
                     rec->unk08 = child;
-                    rec->unk10 = hasLink;
+                    rec->hasLink = hasLink;
                     (*(unsigned short*)&rec->unk11) = 0;
                     if ((int)parentIdx >= 0)
                         ++((Struct_140ef59a0_unk08_el_2*)tree->unk08)[parentIdx].unk04;

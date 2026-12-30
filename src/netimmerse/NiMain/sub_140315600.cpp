@@ -9,7 +9,7 @@ struct Struct_140315600_self {
     unsigned int unk08;  // 08
     unsigned char _pad_C[0x4];
     long long unk10;                    // 10
-    unsigned int unk18;                 // 18
+    unsigned int bucketIndex;                 // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_140315600_self) == 0x20, "Struct_140315600_self layout");
@@ -31,9 +31,9 @@ extern "C" long long sub_140315600(Struct_140315600_self* self /* src: GUESS (me
             }
             bucketIndex = bucketIndex + 1;
         } while (bucketIndex < self->unk08);
-        self->unk18 = 0;
+        self->bucketIndex = 0;
     } else {
-        self->unk18 = bucketIndex;
+        self->bucketIndex = bucketIndex;
     }
     return lastHead;  // src: GUESS (low)
 }

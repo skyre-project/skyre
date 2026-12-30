@@ -635,7 +635,7 @@ struct Struct_1405172e0_self {
     unsigned int minLevel;                 // 20
     unsigned int rootLevel;                 // 24
     unsigned char _pad_28[0x84];
-    int unkAC;                          // AC
+    int level;                          // AC  src: GUESS (low)
     void* childNodeBufferStart;                        // B0
     void* childNodeBufferCurr;                        // B8
     unsigned long long childNodeBufferEnd;           // C0
@@ -1059,7 +1059,7 @@ void* BGSTerrainManager::InitChildNodeBuffer() {
         sizeRemaining >>= 1;
         shiftFactor *= 4;
     }
-    self->unkAC = level;
+    self->level = level;
     unsigned long long bufferSize = (unsigned)(0x50 * level);  // src: GUESS (medium)
     if (MemoryManager_Instance_uiinitFence != 2)
         MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

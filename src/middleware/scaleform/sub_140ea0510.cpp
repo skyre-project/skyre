@@ -54,10 +54,10 @@ struct Struct_140ea0510_v4 {
     unsigned char _pad_8[0x8];
     void* unk10;  // 10
     unsigned char _pad_18[0x20];
-    void* unk38;                        // 38
+    void* band;                        // 38  src: GUESS (low)
     unsigned short unk40;               // 40
-    short unk42;                        // 42
-    short unk44;                        // 44
+    short startX;                        // 42  src: GUESS (low)
+    short startY;                        // 44  src: GUESS (low)
     unsigned short unk46;               // 46
     unsigned char _pad_48[0x2370];
     void* unk23B8;  // 23B8
@@ -135,10 +135,10 @@ extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /
         }
     }
     unk38->unk10 = unkC0;
-    unk38->unk38 = band;
+    unk38->band = band;
     unk38->unk40 = band[0];
-    unk38->unk42 = startX;
-    unk38->unk44 = startY;
+    unk38->startX = startX;
+    unk38->startY = startY;
     unk38->unk46 = 0;
     unkC0->unk00 = 0;
     unkC0->unk08 = 0;
@@ -147,9 +147,9 @@ extern "C" void* sub_140ea0510(Struct_140ea0510_a1* self, unsigned short* band /
     unkC0->unk18 = 0;
     unkC0->unk20 = 0;
     unsigned short w[4];
-    w[0] = unk38->unk42;
+    w[0] = unk38->startX;
     w[1] = band[1];
-    w[2] = unk38->unk44;
+    w[2] = unk38->startY;
     w[3] = band[2];
     unkC0->unk28 = *(unsigned long long*)w;
     unkC0->unk30 = 0;

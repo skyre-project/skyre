@@ -13,11 +13,11 @@ struct Struct_14146d810_control;
 struct Struct_14146d810_self {
     unsigned char _pad_0[0x20];
     void* unk20;                        // 20  object of the shared pointer
-    Struct_14146d810_control* unk28;    // 28  control block of the shared pointer
+    Struct_14146d810_control* control;    // 28  control block of the shared pointer  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14146d810_self) == 0x30, "Struct_14146d810_self layout");
 static_assert(offsetof(Struct_14146d810_self, unk20) == 0x20, "Struct_14146d810_self unk20");
-static_assert(offsetof(Struct_14146d810_self, unk28) == 0x28, "Struct_14146d810_self unk28");
+static_assert(offsetof(Struct_14146d810_self, control) == 0x28, "Struct_14146d810_self unk28");
 
 // Struct_14146d810_control: the control block of a shared pointer, MSVC layout; src: SHAPE (matches the MSVC shared_ptr control block)
 struct Struct_14146d810_control {
@@ -84,10 +84,10 @@ extern "C" Opaque_14146d810_proxy* sub_14146d810(
 
     // the operation shares the object's pointer; the control block's use count goes up
     Struct_14146d810_sharedRef shared = {nullptr, nullptr};
-    Struct_14146d810_control* control = self->unk28;
+    Struct_14146d810_control* control = self->control;
     if (control) {
         _InterlockedIncrement(&control->uses);
-        control = self->unk28;
+        control = self->control;
     }
     shared.object = self->unk20;
     shared.control = control;

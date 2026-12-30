@@ -46,7 +46,7 @@ namespace {
 // Struct_140ff1f60_shape: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff1f60_shape {
     unsigned char _pad_0[0x128];
-    Struct_140ff1f60_oldProp* unk128;  // 128
+    Struct_140ff1f60_oldProp* prop;  // 128  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff1f60_shape) == 0x130, "Struct_140ff1f60_shape layout");
 }
@@ -173,11 +173,11 @@ extern "C" NiAVObject* /* src: FO4_PDB */ sub_140ff1f60(
     }
 
     // Swap the shape's shader property, keeping refcounts balanced.
-    Struct_140ff1f60_oldProp* oldProp = shape->unk128;  // src: GUESS (medium)
+    Struct_140ff1f60_oldProp* oldProp = shape->prop;  // src: GUESS (medium)
     if (oldProp != prop) {
         if (prop)
             _InterlockedIncrement((volatile long*)&prop->unk08);
-        shape->unk128 = prop;
+        shape->prop = prop;
         if (oldProp && _InterlockedExchangeAdd((volatile long*)&oldProp->unk08, -1) == 1) {
             typedef void (*DeleteThisFn)(void*);
             ((DeleteThisFn)(*(const NiRefObject_vtbl**)oldProp)->DeleteThis)(oldProp);

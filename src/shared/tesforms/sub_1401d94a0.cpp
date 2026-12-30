@@ -14,7 +14,7 @@ namespace {
 // Struct_1401d94a0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d94a0_node {
     unsigned char _pad_0[0x8];
-    Struct_1401d94a0_node* unk08;  // 08
+    Struct_1401d94a0_node* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401d94a0_node) == 0x10, "Struct_1401d94a0_node layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_1401d94a0_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401d94a0_self {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* listHead;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1401d94a0_self) == 0x20, "Struct_1401d94a0_self layout");
 }
@@ -32,7 +32,7 @@ extern "C" FixedStrings* FixedStrings_GetSingleton(void);  // 1401544f0
 extern "C" bool sub_1401d94a0(Struct_1401d94a0_self* self /* src: GUESS (high) */) {
     typedef void* (*fn_t)(void*);
     if (self == 0) return false;
-    NiControllerManager* listHead = (NiControllerManager*)self->unk18;  // src: GUESS (medium) list head at +0x18
+    NiControllerManager* listHead = (NiControllerManager*)self->listHead;  // src: GUESS (medium) list head at +0x18
     if (listHead == 0) return false;
     Struct_1401d94a0_node* node = (Struct_1401d94a0_node*)((fn_t)(*(const NiControllerManager_vtbl**)listHead)->GetRTTI)(listHead);  // src: GUESS (medium) first node from vtbl[2]; class: GUESS (confidence: medium) (read, not recorded)
     bool found = false;  // src: GUESS (high) set when DAT_14331dd58 is reached in the list
@@ -45,7 +45,7 @@ extern "C" bool sub_1401d94a0(Struct_1401d94a0_self* self /* src: GUESS (high) *
             found = true;
             break;
         }
-        node = node->unk08;
+        node = node->next;
     }
     NiControllerManager* target = 0;  // src: GUESS (medium) list head is returned only when the marker was found
     if (found) target = listHead;

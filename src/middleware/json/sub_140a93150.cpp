@@ -16,7 +16,7 @@ struct Struct_140a93150_self {
     void* unk18;                        // 18
     void* unk20;                        // 20
     unsigned char _pad_28[0x8];
-    unsigned long long unk30;           // 30
+    unsigned long long length;           // 30  src: GUESS (low)
     unsigned long long unk38;           // 38
     unsigned char _pad_40[0x28];
     unsigned char unk68;  // 68
@@ -54,7 +54,7 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
     if (comments && comments->unk00) {
         if ((self->unk68 & 2) == 0) {
             void* stream = std_write_78a60(self->unk18, 0xA);
-            unsigned long long length = self->unk30;
+            unsigned long long length = self->length;
             void* d = &self->unk20;
             if (self->unk38 >= 0x10)
                 d = self->unk20;
@@ -87,7 +87,7 @@ extern "C" void sub_140a93150(Struct_140a93150_self* writer /* src: GUESS (high)
                     void* d = &self->unk20;
                     if (self->unk38 >= 0x10)
                         d = self->unk20;
-                    std_Insert_string(self->unk18, d, self->unk30);
+                    std_Insert_string(self->unk18, d, self->length);
                 }
             }
             ++it;

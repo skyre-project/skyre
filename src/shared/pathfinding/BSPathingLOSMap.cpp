@@ -149,8 +149,8 @@ namespace {
 // Struct_141202e40_bucketNode: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141202e40_bucketNode {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int accumLength;                 // 04  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202e40_bucketNode) == 0x10, "Struct_141202e40_bucketNode layout");
 }
@@ -163,7 +163,7 @@ struct Struct_141202e40_self {
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
     unsigned char _pad_20[0x8];
-    void* unk28;                        // 28
+    void* hashTable;                        // 28  src: GUESS (low)
     unsigned char _pad_30[0x8];
     void* navMeshesBuffer;                        // 38
     unsigned char _pad_40[0x8];
@@ -200,8 +200,8 @@ namespace {
 // Struct_141202f50_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_141202f50_e {
     unsigned int unk00;                 // 00
-    unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    unsigned int matchOffset;                 // 04  src: GUESS (low)
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141202f50_e) == 0x10, "Struct_141202f50_e layout");
 }
@@ -212,7 +212,7 @@ namespace {
 struct Struct_141203070_entry {
     unsigned int unk00;                 // 00
     unsigned int unk04;                 // 04
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_141203070_entry) == 0x10, "Struct_141203070_entry layout");
 }
@@ -334,18 +334,18 @@ char BSPathingLOSMap::GetNavMeshAndTriangleForIndex(unsigned position /* src: GU
     char* childNode = ((char**)self->navMeshesBuffer)[(unsigned long long)childIndex];  // src: GUESS (medium)
     unsigned childKey = (*(int (**)(void*))(*(char**)childNode + 8))(childNode);  // src: GUESS (medium)
     BSCRC32_CRC_4Bytes(&childHash, childKey);
-    char* hashTable = (char*)self->unk28;  // src: GUESS (medium)
+    char* hashTable = (char*)self->hashTable;  // src: GUESS (medium)
     if (!hashTable) return 0;
     // Bucket index is the hash masked by (bucketCount - 1).
     Struct_141202e40_bucketNode* bucketNode = (Struct_141202e40_bucketNode*)(hashTable + 0x10 * ((unsigned long long)(self->unk0C - 1) & childHash));  // src: GUESS (medium)
-    if (!bucketNode->unk08) return 0;
+    if (!bucketNode->next) return 0;
     while (bucketNode->unk00 != childKey) {
-      bucketNode = (Struct_141202e40_bucketNode*)bucketNode->unk08;
+      bucketNode = (Struct_141202e40_bucketNode*)bucketNode->next;
       if ((char*)bucketNode == (char*)self->unk18) return 0;
     }
-    if (bucketNode->unk04 <= position) {
+    if (bucketNode->accumLength <= position) {
       ++childIndex;
-      accumLength = bucketNode->unk04;
+      accumLength = bucketNode->accumLength;
       if (childIndex < self->navMeshesSize) continue;
     }
     break;
@@ -386,15 +386,15 @@ char BSPathingLOSMap::GetUnseenNavMeshAndTriangle(void* outRef__p, unsigned shor
           if (!tbl) break;
           unsigned long long bucket = (unsigned long long)hash & (unsigned)(self->navMeshToOffsetMap.capacity - 1);  // src: GUESS (medium)
           Struct_141202f50_e* e = (Struct_141202f50_e*)(tbl + bucket * 0x10);  // src: GUESS (medium)
-          if (!e->unk08) break;
+          if (!e->next) break;
           // Walk the collision chain (next pointer at +8) until the key matches or the chain ends.
           while (e->unk00 != key) {
-            e = (Struct_141202f50_e*)e->unk08;
+            e = (Struct_141202f50_e*)e->next;
             if ((char*)e == (char*)self->navMeshToOffsetMap.sentinel) goto next;
           }
-          if (e->unk04 <= i) {
+          if (e->matchOffset <= i) {
             k++;
-            matchOffset = e->unk04;
+            matchOffset = e->matchOffset;
             if (k < (unsigned int)self->navMeshesSize) continue;
           }
           *outOffset = i - matchOffset;
@@ -430,10 +430,10 @@ long long BSPathingLOSMap::GetArrayForNavMesh_03070(unsigned int key /* src: GUE
     return 0;
   // bucket index = hash masked by (bucket count - 1); bucket count is at +0xC
   Struct_141203070_entry* entry = &((Struct_141203070_entry*)buckets)[(hash & (unsigned int)(table->unk0C - 1))];  // src: GUESS (medium)
-  if (!entry->unk08)
+  if (!entry->next)
     return 0;
   while (entry->unk00 != key) {
-    entry = (Struct_141203070_entry*)entry->unk08;
+    entry = (Struct_141203070_entry*)entry->next;
     // reached the sentinel end node: key not present
     if ((char*)entry == (char*)table->unk18)
       return 0;

@@ -62,7 +62,7 @@ namespace {
 struct Struct_140daba30_node {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    unsigned int unk10;                 // 10
+    unsigned int nodeFlags;                 // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
     void* unk18;  // 18
 };
@@ -81,10 +81,10 @@ extern "C" void sub_140daba30(Struct_140daba30_a1* self /* src: GUESS (medium) *
         for (unsigned long long i = 0; i < n; ++i) {
             Struct_140daba30_node* node = (Struct_140daba30_node*)((char**)(*(char**)(self->unkB0)))[i];
             if (node) {
-                unsigned v = ++node->unk10;
+                unsigned v = ++node->nodeFlags;
                 if (v & 0x70000000) {
                     unsigned nodeFlags = v & 0x8fffffff;
-                    node->unk10 = nodeFlags;
+                    node->nodeFlags = nodeFlags;
                     if (nodeFlags & 0x8000000) {
                         ((Struct_140daba30_unk18*)node->unk18)->unk08 = (char*)node->unk08;
                         ((Struct_140daba30_unk08*)node->unk08)->unk18 = (char*)node->unk18;

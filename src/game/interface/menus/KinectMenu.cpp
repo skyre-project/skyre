@@ -43,7 +43,7 @@ struct Struct_1405b83f0_msgQueue {
     unsigned char _pad_0[0x8];
     char* unk08;  // 08
     unsigned char _pad_10[0x368];
-    unsigned int unk378;  // 378
+    unsigned int slotCount;  // 378  src: GUESS (low)
     unsigned char _pad_37C[0x4];
 };
 static_assert(sizeof(Struct_1405b83f0_msgQueue) == 0x380, "Struct_1405b83f0_msgQueue layout");
@@ -224,7 +224,7 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
                     if (!bUseKinect_Controls) {
                         InterfaceStrings* uiRoot = g_pInterfaceStrings;  // src: GUESS (low)
                         Struct_1405b83f0_msgQueue* msgQueue = (Struct_1405b83f0_msgQueue*)g_pUIMessageQueue;  // src: GUESS (low)
-                        unsigned int slotCount = msgQueue->unk378;  // src: GUESS (low) queue count
+                        unsigned int slotCount = msgQueue->slotCount;  // src: GUESS (low) queue count
                         if (slotCount < 0x40) {
                             Struct_1405b83f0_slot* slot = (Struct_1405b83f0_slot*)&((Struct_Holder_cap_el*)msgQueue)[(unsigned long long)(slotCount + 0x1c)];  // src: GUESS (low)
                             BSFixedString_assign_b11e0((char**)slot, (char**)(uint64_t*)&uiRoot->kinectMenu.data);
@@ -232,9 +232,9 @@ unsigned int KinectMenu::ProcessMessage_1405b83f0(UIMessage* message /* src: GUE
                             slot->unk10 = 0;
                             slot->unk18 = 1;
                             // queue append: new entry goes at the current count, then the count is bumped
-                            char* loc = (char*)&((Struct_Holder_cap_el*)msgQueue)[(unsigned long long)(msgQueue->unk378 + 0x1c)];  // src: GUESS (low)
+                            char* loc = (char*)&((Struct_Holder_cap_el*)msgQueue)[(unsigned long long)(msgQueue->slotCount + 0x1c)];  // src: GUESS (low)
                             ((BSTMessageQueue*)&msgQueue->unk08)->Push(&loc);
-                            ++*(int*)&msgQueue->unk378;
+                            ++*(int*)&msgQueue->slotCount;
                         } else {
                             if (MemoryManager_Instance_uiinitFence != 2)
                                 MemoryManager_Instance_cbuffer.OneTimeInit(&MemoryManager_Instance_uiinitFence);

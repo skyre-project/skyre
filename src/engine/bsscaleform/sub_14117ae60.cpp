@@ -43,8 +43,8 @@ static_assert(sizeof(Struct_14117ae60_probeEntry) == 0x18, "Struct_14117ae60_pro
 namespace {
 // Struct_14117ae60_keyValuePair: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ae60_keyValuePair {
-    unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long valObj;           // 00  src: GUESS (low)
+    unsigned long long valPair;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14117ae60_keyValuePair) == 0x10, "Struct_14117ae60_keyValuePair layout");
 }
@@ -53,10 +53,10 @@ namespace {
 // Struct_14117ae60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14117ae60_entry {
     unsigned char _pad_0[0x10];
-    unsigned long long unk10;           // 10
-    unsigned long long unk18;           // 18
+    unsigned long long probe;           // 10  src: GUESS (low)
+    unsigned long long headHome;           // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    unsigned long long unk28;           // 28
+    unsigned long long valObj;           // 28  src: GUESS (low)
     unsigned long long unk30;           // 30
 };
 static_assert(sizeof(Struct_14117ae60_entry) == 0x38, "Struct_14117ae60_entry layout");
@@ -102,18 +102,18 @@ LABEL_6:
     ++((unsigned long long*)table->unk00)[0];
     entries = (unsigned long long*)table->unk00;
     entry = (Struct_14117ae60_entry*)&((Struct_14117ae60_entries_el*)entries)[slot];
-    if (entry->unk10 == 0xFFFFFFFFFFFFFFFEULL) {
+    if (entry->probe == 0xFFFFFFFFFFFFFFFEULL) {
         // Home slot is empty: write directly.
-        entry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
-        GString_ctor_fc640((GString*)((unsigned long long*)entry + 4), (unsigned long long*)keyValuePair->unk00);
-        valPair = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
-        valObj = valPair->unk00;
+        entry->probe = 0xFFFFFFFFFFFFFFFFULL;
+        GString_ctor_fc640((GString*)((unsigned long long*)entry + 4), (unsigned long long*)keyValuePair->valObj);
+        valPair = (Struct_14117ae60_keyValuePair*)keyValuePair->valPair;
+        valObj = valPair->valObj;
         if (valObj) {
             RefCountImpl_AddRef((void*)valObj);
-            valObj = valPair->unk00;
+            valObj = valPair->valObj;
         }
-        entry->unk28 = valObj;
-        result = valPair->unk08;
+        entry->valObj = valObj;
+        result = valPair->valPair;
         entry->unk30 = result;
     } else {
         // Collision: find a free slot by linear probing.
@@ -122,41 +122,41 @@ LABEL_6:
             probe = ((Struct_14117ae60_entries*)entries)->unk08 & (probe + 1);
             probeEntry = (Struct_14117ae60_probeEntry*)&((Struct_14117ae60_entries_el*)entries)[probe];
         } while (probeEntry->unk10 != 0xFFFFFFFFFFFFFFFEULL);
-        headHome = entry->unk18;
+        headHome = entry->headHome;
         if (headHome == slot) {
             // Occupant belongs to its home slot: move it to the free slot and take over this one.
-            CallbackEntry_ctor(&probeEntry->unk10, &entry->unk10);
-            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->unk00);
-            val = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
-            if (val->unk00)
-                RefCountImpl_AddRef((void*)val->unk00);
-            oldVal = entry->unk28;
+            CallbackEntry_ctor(&probeEntry->unk10, &entry->probe);
+            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->valObj);
+            val = (Struct_14117ae60_keyValuePair*)keyValuePair->valPair;
+            if (val->valObj)
+                RefCountImpl_AddRef((void*)val->valObj);
+            oldVal = entry->valObj;
             if (oldVal)
                 RefCountImpl_Release((void*)oldVal);
-            entry->unk28 = val->unk00;
-            result = val->unk08;
+            entry->valObj = val->valObj;
+            result = val->valPair;
             entry->unk30 = result;
-            entry->unk10 = probe;
+            entry->probe = probe;
         } else {
             // Occupant is out of its home chain: unlink it, relocate it, and take this slot.
             prevLink = entries + 5 * headHome + 2;
             for (next = *prevLink; *prevLink != slot; next = *prevLink)
                 prevLink = entries + 5 * next + 2;
-            CallbackEntry_ctor(&probeEntry->unk10, &entry->unk10);
+            CallbackEntry_ctor(&probeEntry->unk10, &entry->probe);
             *prevLink = probe;
-            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->unk00);
-            val = (Struct_14117ae60_keyValuePair*)keyValuePair->unk08;
-            if (val->unk00)
-                RefCountImpl_AddRef((void*)val->unk00);
-            oldVal = entry->unk28;
+            GString_assign_fd1f0((unsigned long long*)entry + 4, (unsigned long long*)keyValuePair->valObj);
+            val = (Struct_14117ae60_keyValuePair*)keyValuePair->valPair;
+            if (val->valObj)
+                RefCountImpl_AddRef((void*)val->valObj);
+            oldVal = entry->valObj;
             if (oldVal)
                 RefCountImpl_Release((void*)oldVal);
-            entry->unk28 = val->unk00;
-            result = val->unk08;
+            entry->valObj = val->valObj;
+            result = val->valPair;
             entry->unk30 = result;
-            entry->unk10 = 0xFFFFFFFFFFFFFFFFULL;
+            entry->probe = 0xFFFFFFFFFFFFFFFFULL;
         }
     }
-    entry->unk18 = slot;
+    entry->headHome = slot;
     return result;
 }

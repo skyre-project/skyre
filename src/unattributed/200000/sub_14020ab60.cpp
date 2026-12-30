@@ -23,7 +23,7 @@ namespace {
 // Struct_14020ab60_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14020ab60_cur {
     unsigned char _pad_0[0x400];
-    void* unk400;  // 400
+    void* next;  // 400  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14020ab60_cur) == 0x408, "Struct_14020ab60_cur layout");
 }
@@ -84,7 +84,7 @@ extern "C" void sub_14020ab60(Struct_14020ab60_alloc* alloc /* src: GUESS (mediu
     if (cur) {
         void* next;  // src: GUESS (low)
         do {
-            next = cur->unk400;
+            next = cur->next;
             if (cur == alloc->unk18) {
                 alloc->unk28 = 0;
                 alloc->unk30 = 0;

@@ -9,7 +9,7 @@ namespace {
 struct Struct_140c40c10_state {
     unsigned char _pad_0[0x60];
     unsigned long long unk60;           // 60
-    int unk68;                          // 68
+    int foundIndex;                          // 68  src: GUESS (low)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140c40c10_state) == 0x70, "Struct_140c40c10_state layout");
@@ -45,7 +45,7 @@ extern "C" int sub_140c40c10(hkbStateMachine* self /* src: GUESS (high) */, int 
         state = (Struct_140c40c10_state*)*(char**)((char*)self->states.data + byteOffset);
         if (BSFixedString_EqualsNoCase(key,
                                        (const char*)((uintptr_t)state->unk60 & ~(uintptr_t)1)))
-            foundIndex = state->unk68;
+            foundIndex = state->foundIndex;
         ++stateIdx;
         byteOffset += 8;
         if (stateIdx >= self->states.size) {

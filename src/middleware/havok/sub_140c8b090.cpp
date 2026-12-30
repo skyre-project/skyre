@@ -54,7 +54,7 @@ namespace {
 struct Struct_140c8b090_shape {
     unsigned char _pad_0[0x20];
     unsigned char unk20[0x18];          // 20  src: SHAPE (embedded object: address only)
-    int unk38;                          // 38
+    int numChildren;                          // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c8b090_shape) == 0x3C, "Struct_140c8b090_shape layout");
 }
@@ -123,7 +123,7 @@ extern "C" void sub_140c8b090(hkpListAgent* self, hkpCdBody* bodyA, hkpCdBody* b
 
     hkTransform_setMulInverseMul_a4460(in.aTb, (const __m128*)mA, (const __m128*)mB);
 
-    int numChildren = shape->unk38;
+    int numChildren = shape->numChildren;
     hkMemoryRouter* lifo = (hkMemoryRouter*)TlsGetValue(hkMemoryRouter_s_memoryRouter);
     int size = (unsigned)(numChildren * 4 + 0x83) & 0xffffff80u;
     unsigned* keys = (unsigned int*)lifo->stack.cur;

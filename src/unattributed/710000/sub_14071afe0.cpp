@@ -48,7 +48,7 @@ namespace {
 // Struct_14071afe0_high1b: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_14071afe0_high1b {
     unsigned char _pad_0[0x2B0];
-    float unk2B0;  // 2B0
+    float delay;  // 2B0  src: GUESS (low)
     unsigned char _pad_2B4[0x1BD];
     unsigned char unk471;  // 471
     unsigned char _pad_472[0x2];
@@ -216,7 +216,7 @@ extern "C" void sub_14071afe0(ProcessLists* handoffList /* src: GUESS (medium) *
                         float delay = GetRandomFloatInRange(fAISocialTimerForConversationsMin, fAISocialTimerForConversationsMax);
                         Struct_14071afe0_high1b* high1b = (Struct_14071afe0_high1b*)proc1->unk10;
                         if (high1b)
-                            high1b->unk2B0 = delay;
+                            high1b->delay = delay;
                         DebugLog_Printf(" %s got a quest back ", GetName((char*)actor1));
                     } else if (procGuard.p) {
                         DebugLog_Printf(" %s got a quest back but target does not match", GetName(procGuard.p));

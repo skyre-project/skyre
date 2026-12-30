@@ -9,7 +9,7 @@ namespace {
 // Struct_140138ec0_v4: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140138ec0_v4 {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* ownedFn;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140138ec0_v4) == 0x40, "Struct_140138ec0_v4 layout");
 }
@@ -27,11 +27,11 @@ extern "C" void** sub_140138ec0(UI_button2* self, int freeFlag /* src: GUESS (me
     char* elemEnd = (char*)((void**)self)[0x10];
     if ((char*)elemBegin != elemEnd) {
       do {
-        void* ownedFn = elemBegin->unk38;
+        void* ownedFn = elemBegin->ownedFn;
         if (ownedFn) {
           int f = (char*)ownedFn != (char*)elemBegin;
           (*(void (**)(void*, char))(*(char**)ownedFn + 0x20))(ownedFn, (char)f);
-          elemBegin->unk38 = 0;
+          elemBegin->ownedFn = 0;
         }
         ++elemBegin;
       } while ((char*)elemBegin != elemEnd);

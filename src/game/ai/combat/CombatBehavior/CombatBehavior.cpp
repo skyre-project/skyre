@@ -21,7 +21,7 @@ static_assert(sizeof(Struct_14086d700_ctxBlock_unk00) == 0x6A8, "Struct_14086d70
 namespace {
 // Struct_14086d700_ctxBlock: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d700_ctxBlock {
-    Struct_14086d700_ctxBlock_unk00* unk00;  // 00
+    Struct_14086d700_ctxBlock_unk00* ctxObject;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d700_ctxBlock) == 0x8, "Struct_14086d700_ctxBlock layout");
 }
@@ -37,7 +37,7 @@ namespace {
 // Struct_14086d700_subObject: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d700_subObject {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* nestedObject;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14086d700_subObject) == 0x28, "Struct_14086d700_subObject layout");
 }
@@ -91,7 +91,7 @@ namespace {
 // Struct_14086d770_child: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14086d770_child {
     unsigned char _pad_0[0x140];
-    void* unk140;                       // 140
+    void* table;                       // 140  src: GUESS (low)
     int unk148;                         // 148
     unsigned char _pad_14C[0xC];
     void* unk158;  // 158
@@ -169,12 +169,12 @@ bool CombatBehavior::CheckTargetChanged() {
     SKD_FN(14086d700);
     char* threadBlock = (char*)__readgsqword(0x58);  // src: GUESS (medium) TLS block base from gs:[0x58]
     Struct_14086d700_ctxBlock* threadSlot = &((Struct_14086d700_ctxBlock*)threadBlock)[(unsigned long long)g_tls_index];  // src: GUESS (medium) per-thread slot
-    Struct_14086d700_ctxBlock* ctxBlock = (Struct_14086d700_ctxBlock*)&threadSlot->unk00->unk6A0;  // src: GUESS (low) context block inside slot
-    Struct_14086d700_ctxObject* ctxObject = (Struct_14086d700_ctxObject*)ctxBlock->unk00;  // src: GUESS (low) object held by context
+    Struct_14086d700_ctxBlock* ctxBlock = (Struct_14086d700_ctxBlock*)&threadSlot->ctxObject->unk6A0;  // src: GUESS (low) context block inside slot
+    Struct_14086d700_ctxObject* ctxObject = (Struct_14086d700_ctxObject*)ctxBlock->ctxObject;  // src: GUESS (low) object held by context
     if (ctxObject->unk14C != 1 || CombatBehaviorThread_GetInitialUpdate((char*)ctxObject))
         return false;
-    Struct_14086d700_subObject* subObject = (Struct_14086d700_subObject*)ctxBlock->unk00->unk158;  // src: GUESS (low) sub-object at +0x158
-    Struct_14086d700_nestedObject* nestedObject = (Struct_14086d700_nestedObject*)subObject->unk20;  // src: GUESS (low) nested pointer at +0x20
+    Struct_14086d700_subObject* subObject = (Struct_14086d700_subObject*)ctxBlock->ctxObject->unk158;  // src: GUESS (low) sub-object at +0x158
+    Struct_14086d700_nestedObject* nestedObject = (Struct_14086d700_nestedObject*)subObject->nestedObject;  // src: GUESS (low) nested pointer at +0x20
     return nestedObject->unk2C != nestedObject->unk30;
 }
 
@@ -191,7 +191,7 @@ char* CombatBehavior::CreateChildThread(unsigned index /* src: GUESS (high) */, 
     Struct_14086d770_table* table = (slot->unk00)->unk138;  // src: GUESS (medium) record's binding table
     child->unk148 = 0;
     CombatBehaviorThread_SetCurrentNode(child, ((char**)table->unk18)[(unsigned long long)index]);  // src: GUESS (low)
-    child->unk140 = table;
+    child->table = table;
     if (registerChild)
         CombatBehaviorController_AddThread(child->unk158, (CombatBehaviorThread*)child);  // src: GUESS (low)
     return (char*)child;  // src: GUESS (low)

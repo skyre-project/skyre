@@ -173,7 +173,7 @@ namespace {
 // Struct_1402a4100_firstEntry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4100_firstEntry {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4100_firstEntry) == 0x10, "Struct_1402a4100_firstEntry layout");
 }
@@ -218,7 +218,7 @@ namespace {
 // Struct_1402a4270_firstNode: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402a4270_firstNode {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4270_firstNode) == 0x10, "Struct_1402a4270_firstNode layout");
 }
@@ -226,7 +226,7 @@ namespace {
 // Struct_1402a4270_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1402a4270_cursor {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402a4270_cursor) == 0x10, "Struct_1402a4270_cursor layout");
 }
@@ -562,9 +562,9 @@ ImageSpaceModifierInstanceForm* ImageSpaceModifierInstanceForm::TriggerCrossFade
                     }
                     goto L16;
                 }
-                *(char**)&g_tes->activeImageSpaceModifiers.next = (char*)firstEntry->unk08;
+                *(char**)&g_tes->activeImageSpaceModifiers.next = (char*)firstEntry->next;
                 NiPointer_ImageSpaceModifierInstance_assign(activeListHead, firstEntry);
-                firstEntry->unk08 = nullptr;
+                firstEntry->next = nullptr;
                 cursor = (char**)firstEntry;
             } else {
                 prevEntry[1] = cursor[1];
@@ -632,7 +632,7 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                 previous = (Struct_1402a4270_a2*)&g_tes->activeImageSpaceModifiers;
                 while (cursor->unk00 != (void*)heldRef) {
                     previous = (Struct_1402a4270_a2*)cursor;
-                    cursor = (Struct_1402a4270_cursor*)cursor->unk08;
+                    cursor = (Struct_1402a4270_cursor*)cursor->next;
                     if (!cursor)
                         goto LABEL_24;
                 }
@@ -646,13 +646,13 @@ long long ImageSpaceModifierInstanceForm::UpdateCrossFade(long long a1, void* a2
                         }
                         goto LABEL_24;
                     }
-                    *(void**)&g_tes->activeImageSpaceModifiers.next = firstNode->unk08;
+                    *(void**)&g_tes->activeImageSpaceModifiers.next = firstNode->next;
                     ((void* (*)(void* a, void* b))NiPointer_ImageSpaceModifierInstance_assign)(listHead, firstNode);
-                    firstNode->unk08 = nullptr;
+                    firstNode->next = nullptr;
                     cursor = (Struct_1402a4270_cursor*)firstNode;
                 } else {
-                    previous->unk08 = (long long)cursor->unk08;
-                    cursor->unk08 = nullptr;
+                    previous->unk08 = (long long)cursor->next;
+                    cursor->next = nullptr;
                 }
                 BSSimpleList_delete_a5460(cursor, 1);
             }

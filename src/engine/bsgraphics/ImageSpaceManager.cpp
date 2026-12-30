@@ -926,7 +926,7 @@ struct Struct_1414f4220_self {
     unsigned char _pad_0[0x28];
     char* unk28;  // 28
     unsigned char _pad_30[0x2];
-    unsigned short unk32;               // 32
+    unsigned short count;               // 32  src: GUESS (low)
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
 };
@@ -942,15 +942,15 @@ namespace {
 // Struct_1414ed950_base: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414ed950_base {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
     unsigned char _pad_30[0x2];
     unsigned short unk32;               // 32
     unsigned short unk34;               // 34
     unsigned char _pad_36[0x2];
     char unk38;  // 38
     unsigned char _pad_39[0xF];
-    void* unk48;                        // 48
-    void* unk50;                        // 50
+    void* refA;                        // 48  src: GUESS (low)
+    void* refB;                        // 50  src: GUESS (low)
     unsigned char _pad_58[0x68];
     void* unkC0;  // C0
 };
@@ -961,7 +961,7 @@ namespace {
 // Struct_1414edb20_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414edb20_self {
     unsigned char _pad_0[0x28];
-    void* unk28;  // 28
+    void* table;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414edb20_self) == 0x30, "Struct_1414edb20_self layout");
 }
@@ -1617,24 +1617,24 @@ void ImageSpaceManager::ShutdownEffects() {
         if (obj) {
             (*(void (**)(void*))(*(char**)obj + 0x18))(obj);
             ((PolymorphicObject*)obj)->DeletingDtor(1);
-            unsigned short cnt = self->unk32;  // src: GUESS (low)
+            unsigned short cnt = self->count;  // src: GUESS (low)
             char* arr = self->unk28;  // src: GUESS (medium)
             if ((unsigned)i < cnt) {
                 if (*(void**)(arr + off))
                     --self->unk34;
             } else {
-                self->unk32 = i + 1;
+                self->count = i + 1;
             }
             *(void**)(arr + off) = 0;
         }
     }
-    for (unsigned short j = 0; j < self->unk32;) {  // src: GUESS (medium)
+    for (unsigned short j = 0; j < self->count;) {  // src: GUESS (medium)
         char* arr = self->unk28;  // src: GUESS (medium)
         unsigned idx = j;  // src: GUESS (medium)
         j++;
         *(void**)(arr + idx * 8) = 0;
     }
-    *(unsigned*)&self->unk32 = 0;
+    *(unsigned*)&self->count = 0;
 }
 
 // sub_1414eeaf0  name: ImageSpaceManager::SetBaseData  // src: FO4_PDB (ImageSpaceManager::SetBaseData, confidence: medium; stands at the same place in 1 paired function; 6 neighbours of the same source file paired; size 1.0; callees same 0, other 0)
@@ -1723,11 +1723,11 @@ __int64 ImageSpaceManager::InitGeometry() {
         int slot;  // src: GUESS (medium) (loop index over 0x9F table slots)
         for (slot = 0; slot < 0x9F; ++slot) {
             size_t byteOffset = (size_t)(unsigned)slot * 8;  // src: GUESS (medium) (8-byte pointer stride)
-            void* entry = *(void**)((char*)base->unk28 + byteOffset);  // src: GUESS (medium) (table entry)
+            void* entry = *(void**)((char*)base->table + byteOffset);  // src: GUESS (medium) (table entry)
             if (entry) {
                 (*(void (**)(void*))(*(char**)entry + 0x18))(entry);
                 ((PolymorphicObject*)entry)->DeletingDtor(1);
-                char* table = (char*)base->unk28;  // src: GUESS (medium) (object table base pointer)
+                char* table = (char*)base->table;  // src: GUESS (medium) (object table base pointer)
                 if ((unsigned)slot < base->unk32) {
                     if (*(void**)(table + byteOffset))
                         --base->unk34;
@@ -1741,19 +1741,19 @@ __int64 ImageSpaceManager::InitGeometry() {
         while (cursor < base->unk32) {
             unsigned idx = cursor;  // src: GUESS (low) (current sweep slot)
             cursor = cursor + 1;
-            ((void**)base->unk28)[(size_t)idx] = 0;
+            ((void**)base->table)[(size_t)idx] = 0;
         }
         *(unsigned int*)&base->unk32 = 0;
-        NiRefObject* refA = (NiRefObject*)base->unk48;  // src: GUESS (medium) (refcounted member at +0x48)
+        NiRefObject* refA = (NiRefObject*)base->refA;  // src: GUESS (medium) (refcounted member at +0x48)
         if (refA) {
-            base->unk48 = 0;
+            base->refA = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
             if (_InterlockedExchangeAdd((volatile long*)&refA->_refCount, -1) == 1)
                 refA->DeleteThis();
         }
-        NiRefObject* refB = (NiRefObject*)base->unk50;  // src: GUESS (medium) (refcounted member at +0x50)
+        NiRefObject* refB = (NiRefObject*)base->refB;  // src: GUESS (medium) (refcounted member at +0x50)
         if (refB) {
-            base->unk50 = 0;
+            base->refB = 0;
             // Release: drop the refcount, and destroy when it was the last reference.
             if (_InterlockedExchangeAdd((volatile long*)&refB->_refCount, -1) == 1)
                 refB->DeleteThis();
@@ -1773,7 +1773,7 @@ void ImageSpaceManager::SetupEffects() {
     SKD_FN(1414edb20);
     Struct_1414edb20_self* self /* src: GUESS (medium) */ = (Struct_1414edb20_self*)this;
     for (long long offset = 0; offset < 0x110; offset += 8) {  // 0x110 bytes = 34 slots
-        char* table = (char*)self->unk28;  // table pointer stored at +0x28 (src: GUESS (low))
+        char* table = (char*)self->table;  // table pointer stored at +0x28 (src: GUESS (low))
         void* slot = *(void**)(table + offset);  // src: GUESS (medium)
         if (slot)
             (*(void (**)(void*, void*, int))(*(char**)slot + 0x10))(slot, self, 0);  // slot vfunc +0x10 (vtbl slot 2)

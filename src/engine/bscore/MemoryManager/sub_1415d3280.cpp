@@ -11,7 +11,7 @@ struct Struct_1415d3280_entry {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int resultIndex;                 // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d3280_entry) == 0x34, "Struct_1415d3280_entry layout");
 }
@@ -22,7 +22,7 @@ struct Struct_1415d3280_record {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
     unsigned char unk20[0x10];          // 20  src: SHAPE (embedded object: address only)
-    unsigned int unk30;                 // 30
+    unsigned int resultIndex;                 // 30  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1415d3280_record) == 0x34, "Struct_1415d3280_record layout");
 }
@@ -59,8 +59,8 @@ extern "C" unsigned long long sub_1415d3280(Struct_1415d3280_record* record /* s
         _mm_storeu_ps((float*)entry, block);
         _mm_storeu_ps((float*)&entry->unk10, _mm_loadu_ps((float*)&record->unk10));
         _mm_storeu_ps((float*)&entry->unk20, _mm_loadu_ps((float*)&record->unk20));
-        resultIndex = record->unk30;
-        entry->unk30 = resultIndex;
+        resultIndex = record->resultIndex;
+        entry->resultIndex = resultIndex;
     }
     return resultIndex;  // src: GUESS (low)
 }

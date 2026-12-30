@@ -118,7 +118,7 @@ namespace {
 // Struct_140b08130_tls: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140b08130_tls {
     unsigned char _pad_0[0x8];
-    unsigned long long unk08;  // 08
+    unsigned long long ptrEnd;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x8];
     unsigned long long unk18;  // 18
 };
@@ -309,11 +309,11 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
         return;
 
     Struct_140b08130_tls* tls = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b08130_ptr* ptr = (Struct_140b08130_ptr*)tls->unk08;
+    Struct_140b08130_ptr* ptr = (Struct_140b08130_ptr*)tls->ptrEnd;
     if ((uint64_t)ptr < tls->unk18) {
         *(const char**)&ptr->unk00 = "TthkbEvaluateExpressionModifier::update";
         ptr->unk08 = (uint32_t)__rdtsc();
-        tls->unk08 = (uint64_t)&ptr->unk10;
+        tls->ptrEnd = (uint64_t)&ptr->unk10;
     }
 
     RingBuf* queue = (RingBuf*)ctx[3];
@@ -387,11 +387,11 @@ void hkbEvaluateExpressionModifier::update(uint64_t* ctx) {
     }
 
     Struct_140b08130_tls* tlsEnd = (Struct_140b08130_tls*)TlsGetValue(hkMonitorStream_m_instance);
-    Struct_140b08130_ptrEnd* ptrEnd = (Struct_140b08130_ptrEnd*)tlsEnd->unk08;
+    Struct_140b08130_ptrEnd* ptrEnd = (Struct_140b08130_ptrEnd*)tlsEnd->ptrEnd;
     if ((uint64_t)ptrEnd < tlsEnd->unk18) {
         ptrEnd->unk00 = str_Et;
         ptrEnd->unk08 = (uint32_t)__rdtsc();
-        tlsEnd->unk08 = (uint64_t)&ptrEnd->unk10;
+        tlsEnd->ptrEnd = (uint64_t)&ptrEnd->unk10;
     }
 }
 

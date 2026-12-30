@@ -20,7 +20,7 @@ struct Struct_140645aa0_node {
     unsigned char _pad_0[0x40];
     unsigned int unk40;  // 40
     unsigned char _pad_44[0x14];
-    unsigned int unk58;  // 58
+    unsigned int skillID;  // 58  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140645aa0_node) == 0x5C, "Struct_140645aa0_node layout");
 }
@@ -37,7 +37,7 @@ namespace {
 struct Struct_140446550_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    Struct_140446550_entry* unk10;  // 10
+    Struct_140446550_entry* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140446550_entry) == 0x18, "Struct_140446550_entry layout");
 }
@@ -47,7 +47,7 @@ namespace {
 struct Struct_1404466b0_entry {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1404466b0_entry) == 0x18, "Struct_1404466b0_entry layout");
 }
@@ -57,7 +57,7 @@ namespace {
 struct Struct_1409812b0_entry {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;  // 10
+    unsigned long long next;  // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1409812b0_entry) == 0x18, "Struct_1409812b0_entry layout");
 }
@@ -125,9 +125,9 @@ unsigned BGSSkillPerkTreeNode::ForEachNode(Struct_140446550* walker /* src: GUES
     if (bucketTable) {
         bucketIndex = hashOut & (walker->unk0C - 1);
         entry = &((Struct_140446550_entry*)bucketTable)[bucketIndex];
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != (void*)this) {
-                entry = entry->unk10;
+                entry = entry->next;
                 if ((char*)entry == (char*)walker->unk18)
                     goto LABEL_5;
             }
@@ -180,9 +180,9 @@ unsigned int BGSSkillPerkTreeNode::TraverseTree(Struct_1404466b0* set /* src: GU
     if (buckets) {
         unsigned long long idx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;
         Struct_1404466b0_entry* entry = &((Struct_1404466b0_entry*)buckets)[idx];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != (char*)this) {
-                entry = (Struct_1404466b0_entry*)entry->unk10;
+                entry = (Struct_1404466b0_entry*)entry->next;
                 if ((void**)entry == (void**)set->unk18)
                     goto LABEL_5;
             }
@@ -318,7 +318,7 @@ BGSPerk* BGSSkillPerkTreeNode::InitItem(TESForm* form /* src: GUESS (high) */) {
             }
         }
     }
-    unsigned skillID = node->unk58;  // src: GUESS (medium)
+    unsigned skillID = node->skillID;  // src: GUESS (medium)
     lookupID = skillID;
     if (skillID) {
         s64 retries = 0x12;  // src: GUESS (low)
@@ -353,9 +353,9 @@ int BGSSkillPerkTreeNode::ForEachNode_812b0(Struct_1409812b0* set /* src: GUESS 
     if (buckets) {
         u64 bucketIdx = (unsigned long long)(set->unk0C - 1) & (unsigned long long)hash;  // src: GUESS (medium)
         Struct_1409812b0_entry* entry = &buckets[bucketIdx];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             while (entry->unk00 != (unsigned long long)this) {
-                entry = (Struct_1409812b0_entry*)entry->unk10;
+                entry = (Struct_1409812b0_entry*)entry->next;
                 if ((void*)entry == set->unk18)
                     goto L5;
             }

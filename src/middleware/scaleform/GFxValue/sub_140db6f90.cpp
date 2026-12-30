@@ -36,7 +36,7 @@ namespace {
 // Struct_140db6f90_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140db6f90_self {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* resultSlot;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x20];
     void* unk30;  // 30
 };
@@ -106,7 +106,7 @@ extern "C" int sub_140db6f90(Struct_140db6f90_self* fnCall /* src: GUESS (medium
     } else {
         randomText = RandomCMWCNext();
     }
-    Struct_140db6f90_v6* resultSlot = (Struct_140db6f90_v6*)self->unk08;
+    Struct_140db6f90_v6* resultSlot = (Struct_140db6f90_v6*)self->resultSlot;
     unsigned char result = randomText;
     if (resultSlot->T >= 5u)
         GASValue_DropRefs((unsigned char*)resultSlot);

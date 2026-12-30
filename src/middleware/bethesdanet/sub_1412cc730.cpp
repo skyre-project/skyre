@@ -19,7 +19,7 @@ namespace {
 struct Struct_1412cc730_node {
     unsigned char _pad_0[0x10];
     unsigned char unk10[0x10];          // 10  src: SHAPE (embedded object: address only)
-    char* unk20;                        // 20
+    char* next;                        // 20  src: GUESS (low)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
     unsigned char unk30[0x8];           // 30  src: SHAPE (embedded object: address only)
     unsigned char unk38[0x8];           // 38  src: SHAPE (embedded object: address only)
@@ -43,7 +43,7 @@ extern "C" long long sub_1412cc730(Struct_1412cc730_a1* self /* src: GUESS (medi
     Struct_1412cc730_node* node = (Struct_1412cc730_node*)self->categories;
     if (node) {
         do {
-            char* next = node->unk20;
+            char* next = node->next;
             StringList_Clear((void***)&node->unk40);
             uintptr_t buf = *(uintptr_t*)&node->unk28;
             if (buf) {

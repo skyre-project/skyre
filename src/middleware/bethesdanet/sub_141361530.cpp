@@ -11,7 +11,7 @@ typedef void* (*DeleteFn)(void*);
 // Struct_141361530_holder: the pending result the request owns at +0x23028; src: SHAPE (unk<offset>)
 struct Struct_141361530_holder {
     unsigned char _pad_0[0x80];
-    void* unk80;                        // 80  the parsed list  // src: GUESS (confidence: medium)
+    void* list;                        // 80  the parsed list  // src: GUESS (confidence: medium); name src: GUESS (medium)
     DeleteFn unk88;                     // 88  deleter of unk80  // src: GUESS (confidence: medium)
     long long unk90;                    // 90  status
     unsigned char _pad_98[0x4C8 - 0x98];
@@ -19,7 +19,7 @@ struct Struct_141361530_holder {
     unsigned char _pad_4C9[0x7];
 };
 static_assert(sizeof(Struct_141361530_holder) == 0x4D0, "Struct_141361530_holder layout");
-static_assert(offsetof(Struct_141361530_holder, unk80) == 0x80, "unk80");
+static_assert(offsetof(Struct_141361530_holder, list) == 0x80, "unk80");
 static_assert(offsetof(Struct_141361530_holder, unk88) == 0x88, "unk88");
 static_assert(offsetof(Struct_141361530_holder, unk90) == 0x90, "unk90");
 static_assert(offsetof(Struct_141361530_holder, unk4C8) == 0x4C8, "unk4C8");
@@ -166,8 +166,8 @@ extern "C" Struct_141361530_out* sub_141361530(Struct_141361530_self* self /* sr
     Struct_141361530_holder* holder = self->unk23028;
     DeleteFn oldDelete = holder->unk88;
     holder->unk88 = bnet_Mods_DeleteDownloadsResponse;
-    void* oldList = holder->unk80;
-    holder->unk80 = list;
+    void* oldList = holder->list;
+    holder->list = list;
     if (oldDelete)
         oldDelete(oldList);
     holder->unk4C8 = 1;

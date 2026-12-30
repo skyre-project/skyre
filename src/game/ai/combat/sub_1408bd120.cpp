@@ -8,7 +8,7 @@ namespace {
 // Struct_1408bd120_self: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1408bd120_self {
     unsigned char _pad_0[0x20];
-    void* unk20;                        // 20
+    void* ref;                        // 20  src: GUESS (medium)
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
 static_assert(sizeof(Struct_1408bd120_self) == 0x30, "Struct_1408bd120_self layout");
@@ -19,11 +19,11 @@ extern "C" CombatProjectileAimController* ReadTaggedObject_55090(BGSLoadGameBuff
 // Swaps shared-ref at this+0x20 to sub_140855090(a2) (refcount +8), then tail-calls sub_140637e70(a2, this+0x28, 12).
 extern "C" void sub_1408bd120(Struct_1408bd120_self* self /* src: GUESS (high) */, BGSLoadGameBuffer* stream /* src: GUESS (medium) */) {
     CombatProjectileAimController* newRef = ReadTaggedObject_55090(stream);  // src: GUESS (medium)
-    NiRefObject* oldRef = (NiRefObject*)self->unk20;  // src: GUESS (medium)
+    NiRefObject* oldRef = (NiRefObject*)self->ref;  // src: GUESS (medium)
     if (((char*)oldRef) != (char*)newRef) {
         if (newRef)
             _InterlockedIncrement((volatile long*)&newRef->_refCount);
-        self->unk20 = newRef;
+        self->ref = newRef;
         // Release the old ref; the last holder frees it through the vtable.
         if (oldRef && _InterlockedExchangeAdd((volatile long*)&oldRef->_refCount, -1) == 1)
             oldRef->DeleteThis();

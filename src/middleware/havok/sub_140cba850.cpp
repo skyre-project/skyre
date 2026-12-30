@@ -35,8 +35,8 @@ static_assert(sizeof(Struct_140cba850_allocVtbl) == 0x10, "Struct_140cba850_allo
 namespace {
 // Struct_140cba850_elem: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140cba850_elem {
-    void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    void* buffer;                        // 00  src: GUESS (low)
+    unsigned int totalSize;                 // 08  src: GUESS (low)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_140cba850_elem) == 0x10, "Struct_140cba850_elem layout");
@@ -118,8 +118,8 @@ extern "C" OutPair* sub_140cba850(void*** allocRef /* src: GUESS (low) */, OutPa
             intptr_t idx = (int32_t)arr->size;
             Struct_140cba850_elem* elem = &((Struct_140cba850_elem*)arr->data)[idx];
             arr->size = idx + 1;
-            elem->unk00 = buf;
-            elem->unk08 = totalSize;
+            elem->buffer = buf;
+            elem->totalSize = totalSize;
 
             hkString_memSet(buf, nullptr, reinterpret_cast<char*>((uintptr_t)totalSize));
             pairHandle.first = buf;

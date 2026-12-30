@@ -28,7 +28,7 @@ namespace {
 // Struct_1409e5250_sink: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1409e5250_sink {
     unsigned char _pad_0[0x10];
-    Struct_1409e5250_writePtr* unk10;  // 10
+    Struct_1409e5250_writePtr* writePtr;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1409e5250_sink) == 0x18, "Struct_1409e5250_sink layout");
 }
@@ -79,9 +79,9 @@ extern "C" __int64 sub_1409e5250(Struct_1409e5250_self* self /* src: GUESS (high
         result = BSStorage_PrepareStreamBuffer(stream, 4);
         if (!result) {
             Struct_1409e5250_sink* sink = (Struct_1409e5250_sink*)stream->streamBuffer;  // src: GUESS (medium)
-            char* writePtr = (char*)sink->unk10;  // src: GUESS (medium)
+            char* writePtr = (char*)sink->writePtr;  // src: GUESS (medium)
             *(unsigned*)writePtr = value;
-            *(char**)&sink->unk10 = writePtr + 4;
+            *(char**)&sink->writePtr = writePtr + 4;
         }
     } else {
         result = (*(int (**)(char*, unsigned long long, unsigned*))(*(char**)stream + 0x28))((char*)stream, 4, &value);

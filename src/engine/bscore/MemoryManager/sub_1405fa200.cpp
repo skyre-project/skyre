@@ -44,7 +44,7 @@ namespace {
 // Struct_1405fa200_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405fa200_rec {
     unsigned char _pad_0[0x20];
-    int unk20;                          // 20
+    int nameLength;                          // 20  src: GUESS (low)
     int unk24;                          // 24
     unsigned char unk28[0x8];           // 28  src: SHAPE (embedded object: address only)
 };
@@ -102,7 +102,7 @@ extern "C" __int64 sub_1405fa200(int recordId /* src: GUESS (low) */, void* keyN
         v14 = nameText;
         BNETRequester_UInt32ListRequestResponse_make_shared(pair, &o, &v14, &id, srcArr);
         Struct_1405fa200_rec* rec = (Struct_1405fa200_rec*)pair[0];  // src: GUESS (low) new record
-        rec->unk20 = nameLength;
+        rec->nameLength = nameLength;
         rec->unk24 = v20;
         BSStr* recName = (BSStr*)&rec->unk28;  // src: GUESS (low) embedded string at +0x28 [retyped recName -> BSStr: GUESS (confidence: medium), read off the code]
         const char* labelText = str_Empty_19;  // src: GUESS (low) default empty string

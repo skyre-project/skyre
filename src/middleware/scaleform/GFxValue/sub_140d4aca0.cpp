@@ -6,7 +6,7 @@
 namespace {
 // Struct_140d4aca0_n: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d4aca0_n {
-    void* unk00;                        // 00
+    void* pFreeEntry;                        // 00  src: GUESS (medium)
     int unk08;                          // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -22,7 +22,7 @@ struct Struct_140d4aca0_n {
     void* unk50;                        // 50
     void* unk58;                        // 58
     void* unk60;                        // 60
-    int unk68;                          // 68
+    int currentSessionId;                          // 68  src: GUESS (medium)
     unsigned char _pad_6C[0x4];
 };
 static_assert(sizeof(Struct_140d4aca0_n) == 0x70, "Struct_140d4aca0_n layout");
@@ -32,7 +32,7 @@ namespace {
 // Struct_140d4aca0_bucket: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aca0_bucket {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* bucketTail;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140d4aca0_bucket) == 0x18, "Struct_140d4aca0_bucket layout");
@@ -46,8 +46,8 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
     void* head = heap->pFreeEntry;
     if (head) {
         n = (Struct_140d4aca0_n*)head;
-        *(void**)&heap->pFreeEntry = n->unk00;
-        n->unk00 = 0;
+        *(void**)&heap->pFreeEntry = n->pFreeEntry;
+        n->pFreeEntry = 0;
         --*(int*)&heap->FreeEntriesCount;
     } else {
         GMemoryHeap* alloc = heap->pHeap;
@@ -64,26 +64,26 @@ extern "C" void* sub_140d4aca0(GFxMovieRoot__ActionQueueType* heap /* src: GUESS
         n->unk50 = 0;
         n->unk58 = 0;
         n->unk60 = 0;
-        n->unk00 = 0;
+        n->pFreeEntry = 0;
         n->unk08 = 0;
         void* p = *(void* volatile*)&n->unk18;
         if (p) GRefCountNTSImpl_Release(p);
         n->unk18 = 0;
-        n->unk68 = 0;
+        n->currentSessionId = 0;
     }
     Struct_140d4aca0_bucket* bucket = &((Struct_140d4aca0_bucket*)heap)[idx];
-    void* bucketTail = bucket->unk08;
+    void* bucketTail = bucket->bucketTail;
     if (bucketTail) {
-        n->unk00 = *(void**)bucketTail;
-        *(void**)bucket->unk08 = n;
+        n->pFreeEntry = *(void**)bucketTail;
+        *(void**)bucket->bucketTail = n;
     } else {
-        n->unk00 = bucket->unk00;
+        n->pFreeEntry = bucket->unk00;
         bucket->unk00 = n;
     }
-    bucket->unk08 = n;
-    if (!n->unk00)
+    bucket->bucketTail = n;
+    if (!n->pFreeEntry)
         bucket->unk10 = n;
-    n->unk68 = heap->CurrentSessionId;
+    n->currentSessionId = heap->CurrentSessionId;
     ++heap->ModId;
     return n;
 }

@@ -117,7 +117,7 @@ namespace {
 struct Struct_140d5e240_v40 {
     void* unk00;  // 00
     unsigned char _pad_8[0x20];
-    unsigned int unk28;  // 28
+    unsigned int currentFrame;  // 28  src: GUESS (medium)
     unsigned char _pad_2C[0x4];
     unsigned long long unk30;  // 30
     unsigned char _pad_38[0x5E];
@@ -130,7 +130,7 @@ namespace {
 // Struct_140d5e240_v6: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d5e240_v6 {
     unsigned char _pad_0[0x8];
-    char* unk08;                        // 08
+    char* next;                        // 08  src: GUESS (medium)
     unsigned int unk10;                 // 10
     int unk14;                          // 14
     unsigned char _pad_18[0x48];
@@ -346,7 +346,7 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
                     GFxMovieRoot_ResolveStickyVariables(movieRoot, (long long*)ch);
                 }
                 *(u32*)&self->pRoot->Flags |= 0x400;
-                ch->unk28 = self->CurrentFrame;
+                ch->currentFrame = self->CurrentFrame;
                 GRefCountNTSImpl_Release(ch);
             } else {
                 u64 characterHandle = (u64)self->pNameHandle;
@@ -375,6 +375,6 @@ extern "C" u64* sub_140d5e240(GFxSprite* self, Struct_140d5e240_a2* psnapshot) {
         }
         if ((char*)unk50 == *(char**)sentinel)
             return sentinel;
-        unk50 = (Struct_140d5e240_v6*)unk50->unk08;
+        unk50 = (Struct_140d5e240_v6*)unk50->next;
     }
 }

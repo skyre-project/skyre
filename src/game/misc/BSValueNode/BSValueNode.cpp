@@ -33,7 +33,7 @@ namespace {
 // Struct_140fd3550_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd3550_rtti {
     unsigned char _pad_0[0x8];
-    Struct_140fd3550_rtti* unk08;  // 08
+    Struct_140fd3550_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd3550_rtti) == 0x10, "Struct_140fd3550_rtti layout");
 }
@@ -195,7 +195,7 @@ BSValueNode* BSValueNode::Construct_140fd3550(BSValueNode* src /* src: GUESS (me
         if (rtti) {
             // walk the RTTI parent chain looking for BSValueNode's RTTI
             while (rtti != (void*)NiBillboardNode_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti)
                     return this;
             }

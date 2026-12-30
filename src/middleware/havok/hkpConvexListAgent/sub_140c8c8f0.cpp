@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_140c8c8f0_a1) == 0xA0, "Struct_140c8c8f0_a1 layout")
 namespace {
 // Struct_140c8c8f0_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c8f0_a2 {
-    long long unk00;  // 00
+    long long shapeA;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -37,7 +37,7 @@ static_assert(sizeof(Struct_140c8c8f0_a2) == 0x18, "Struct_140c8c8f0_a2 layout")
 namespace {
 // Struct_140c8c8f0_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140c8c8f0_a3 {
-    long long unk00;  // 00
+    long long shapeB;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     long long unk10;  // 10
 };
@@ -55,8 +55,8 @@ extern "C" void* sub_140c8c8f0(Struct_140c8c8f0_a1* self, Struct_140c8c8f0_a2* b
     self->unk00 = hkpConvexListAgent_vftable;
     self->unk90 = *input;
     self->unk98 = 1;
-    long long shapeA = bodyA->unk00;
-    long long shapeB = bodyB->unk00;
+    long long shapeA = bodyA->shapeA;
+    long long shapeB = bodyB->shapeB;
     char btoa[64];
     hkTransform_setMulInverseMul_a4460((__m128*)btoa, (const __m128*)bodyA->unk10, (const __m128*)bodyB->unk10);
     hkpGskCache_init(&self->unk18, shapeA, shapeB, btoa);

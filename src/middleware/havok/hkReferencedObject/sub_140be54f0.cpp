@@ -71,7 +71,7 @@ namespace {
 // Struct_140be54f0_obj10: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140be54f0_obj10 {
     unsigned char _pad_0[0x18];
-    char* unk18;  // 18
+    char* anim;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140be54f0_obj10) == 0x20, "Struct_140be54f0_obj10 layout");
 }
@@ -354,7 +354,7 @@ extern "C" void sub_140be54f0(
             continue;
         }
 
-        Struct_140be54f0* anim = (Struct_140be54f0*)obj10->unk18;
+        Struct_140be54f0* anim = (Struct_140be54f0*)obj10->anim;
         int64_t numTracks = anim->unk30;
         if (numTracks <= 0) {
             continue;

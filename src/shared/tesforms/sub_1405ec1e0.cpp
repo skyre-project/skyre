@@ -21,7 +21,7 @@ namespace {
 struct Struct_1405ec1e0_next_after {
     long long unk00;                    // 00
     long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long scan;                    // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405ec1e0_next_after) == 0x18, "Struct_1405ec1e0_next_after layout");
 }
@@ -92,7 +92,7 @@ extern "C" void sub_1405ec1e0(Struct_1405ec1e0_next_after* list_head /* src: GUE
             if (!scan_next && !scan->unk00)
                 break;
             if (found_payload == scan->unk00) {
-                list_head->unk10 = (long long)scan;
+                list_head->scan = (long long)scan;
                 return;
             }
             scan = (Struct_1405ec1e0_next_after*)scan->unk08;

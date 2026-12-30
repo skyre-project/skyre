@@ -71,7 +71,7 @@ struct Struct_140fcd210_children {
     unsigned char _pad_0[0x118];
     void* unk118;                       // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;              // 122
+    unsigned short childCount;              // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140fcd210_children) == 0x128, "Struct_140fcd210_children layout");
@@ -81,8 +81,8 @@ namespace {
 // Struct_140f1f810_array: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140f1f810_array {
     void* unk00;                        // 00
-    void* unk08;                        // 08
-    unsigned short unk10;               // 10
+    void* buffer;                        // 08  src: GUESS (low)
+    unsigned short capacity;               // 10  src: GUESS (low)
     unsigned char unk12[0x4];           // 12
     unsigned short unk16;               // 16
     unsigned int unk18;                 // 18
@@ -111,15 +111,15 @@ NiPick* NiPick::Construct(unsigned short cap /* src: GUESS (medium) array capaci
   self->root = 0;
   Struct_140f1f810_array* array = (Struct_140f1f810_array*)&self->pickResults;  // src: GUESS (medium) embedded NiTArray
   array->unk00 = vtbl_141a50900;
-  array->unk10 = cap;
+  array->capacity = cap;
   array->unk16 = w;
   (*(unsigned*)&array->unk12) = 0;
   if (cap == 0) {
-    array->unk08 = 0;
+    array->buffer = 0;
   } else {
     void* buf;  // src: GUESS (medium) heap block for cap slots
     EH(buf = NiBSScrapAdapter_AllocateFromBSScrap((unsigned)cap * 8));
-    array->unk08 = buf;
+    array->buffer = buf;
   }
   array->unk00 = vtbl_141a50920;
   array->unk18 = 0;
@@ -269,7 +269,7 @@ unsigned char NiPick::PickNodeRecursive(float* point /* src: GUESS (medium) */, 
         SetIntrusiveRefPtr(this, node);
         if (NiPick_PickObjects(this, point, pickOut, 1)) hit = 1;  // src: GUESS (low)
       } else {
-        unsigned short childCount = children->unk122; // src: GUESS (medium)
+        unsigned short childCount = children->childCount; // src: GUESS (medium)
         if ((unsigned long long)childCount != 0) {
           long long index = 0; // src: GUESS (high)
           do {

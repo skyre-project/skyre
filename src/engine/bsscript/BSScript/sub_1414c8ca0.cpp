@@ -10,7 +10,7 @@ namespace {
 // Struct_1414c8ca0_slot: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c8ca0_slot {
     void* unk00;                        // 00
-    unsigned int unk08;                 // 08
+    unsigned int capacity;                 // 08  src: GUESS (medium)
     unsigned char _pad_C[0x4];
 };
 static_assert(sizeof(Struct_1414c8ca0_slot) == 0x10, "Struct_1414c8ca0_slot layout");
@@ -40,6 +40,6 @@ extern "C" unsigned sub_1414c8ca0(clib::BSTArray<void>* array /* src: GUESS (med
     slot->unk00 = entry->data;
     if (entry->data)
         BSScript_Object_IncRef((BSScript__Object*)entry->data);
-    slot->unk08 = entry->capacity;
+    slot->capacity = entry->capacity;
     return index;  // src: GUESS (low)
 }

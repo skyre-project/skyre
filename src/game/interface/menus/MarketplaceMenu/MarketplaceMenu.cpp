@@ -73,7 +73,7 @@ struct Struct_1415ef170_menu {
     unsigned char _pad_88[0x8];
     msvc::Vector<UI_element*> unk90;    // 90  the open dialogs
     float unkA8[2];                     // A8  the mouse pointer
-    Struct_1415ef170_hit unkB0;         // B0  what is under it
+    Struct_1415ef170_hit hit;         // B0  what is under it  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1415ef170_menu) == 0xD0, "Struct_1415ef170_menu layout");
 
@@ -127,11 +127,11 @@ __forceinline void FollowPointer(Struct_1415ef170_menu* menu, UI_element* dialog
         if (found && !TopDialog(menu))
             Page(menu->unk70)->OnPointer(&copy);
     }
-    menu->unkB0 = hit;
+    menu->hit = hit;
 }
 
 __forceinline void Click(Struct_1415ef170_menu* menu) {
-    Struct_1415ef170_hit hit = menu->unkB0;
+    Struct_1415ef170_hit hit = menu->hit;
     if (hit.kind == kKind_Nothing || !hit.element)
         return;
     if (hit.kind == kKind_Button)

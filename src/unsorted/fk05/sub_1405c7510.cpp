@@ -26,7 +26,7 @@ namespace {
 // Struct_1405c7510_castProp: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1405c7510_castProp {
     unsigned char _pad_0[0x20];
-    void* unk20;  // 20
+    void* subProp;  // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c7510_castProp) == 0x28, "Struct_1405c7510_castProp layout");
 }
@@ -55,7 +55,7 @@ namespace {
 struct Struct_1405c7510_a1 {
     Struct_1405c7510_unk00* unk00;  // 00
     unsigned char _pad_8[0x38];
-    void* unk40;  // 40
+    void* prop;  // 40  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1405c7510_a1) == 0x48, "Struct_1405c7510_a1 layout");
 }
@@ -64,9 +64,9 @@ namespace {
 // Struct_1405c7510_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1405c7510_node {
     unsigned char _pad_0[0x118];
-    void* unk118;  // 118
+    void* children;  // 118  src: GUESS (low)
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_1405c7510_node) == 0x128, "Struct_1405c7510_node layout");
@@ -110,11 +110,11 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS 
     }
 
     bool isTarget = (object == traversal->target0 || object == traversal->target1);
-    Opaque_1405c7510_prop* prop = (Opaque_1405c7510_prop*)object->unk40;
+    Opaque_1405c7510_prop* prop = (Opaque_1405c7510_prop*)object->prop;
     if (prop) {
         Struct_1405c7510_castProp* castProp = (Struct_1405c7510_castProp*)DynamicCast(fBS2HkScaleSC, prop);
         if (castProp) {
-            Opaque_1405c7510_subProp* subProp = (Opaque_1405c7510_subProp*)castProp->unk20;
+            Opaque_1405c7510_subProp* subProp = (Opaque_1405c7510_subProp*)castProp->subProp;
             Struct_1405c7510_castSub* castSub = (Struct_1405c7510_castSub*)DynamicCast(bhkRigidBody_ms_RTTI, subProp);
             if (castSub) {
                 uint16_t val;
@@ -134,12 +134,12 @@ extern "C" unsigned int sub_1405c7510(Struct_1405c7510_a1* object /* src: GUESS 
         return 0;
     }
 
-    unsigned int count = node->unk122;
+    unsigned int count = node->count;
     for (unsigned int i = 0; i < count; ++i) {
         if (res == 1) {
             break;
         }
-        void** children = (void**)node->unk118;
+        void** children = (void**)node->children;
         res = sub_1405c7510((Struct_1405c7510_a1*)(children[i]), traversal);
     }
     return res;

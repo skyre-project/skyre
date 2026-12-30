@@ -80,9 +80,9 @@ static_assert(sizeof(Struct_140d4aa40_v23) == 0xC, "Struct_140d4aa40_v23 layout"
 namespace {
 // Struct_140d4aa40_p: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aa40_p {
-    long long unk00;                    // 00
+    long long focusGroup;                    // 00  src: GUESS (low)
     long long unk08;                    // 08
-    int unk10;                          // 10
+    int index;                          // 10  src: GUESS (low)
     int unk14;                          // 14
     float unk18;                        // 18
     float unk1C;                        // 1C
@@ -90,7 +90,7 @@ struct Struct_140d4aa40_p {
     unsigned short unk24;               // 24
     char unk26;                         // 26
     char unk27;                         // 27
-    char unk28;                         // 28
+    char inclFocusEnabled;                         // 28  src: GUESS (low)
     char unk29;                         // 29
     unsigned char _pad_2A[0x6];
 };
@@ -110,7 +110,7 @@ static_assert(sizeof(Struct_140d4aa40_v24) == 0x10, "Struct_140d4aa40_v24 layout
 namespace {
 // Struct_140d4aa40_v7: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d4aa40_v7 {
-    unsigned char unk00;  // 00
+    unsigned char tabStatus;  // 00  src: GUESS (medium)
     unsigned char _pad_1[0x7];
     void* unk08;                        // 08
     long long unk10;                    // 10
@@ -156,25 +156,25 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
         Struct_140d4aa40_v7* focusGroup = (Struct_140d4aa40_v7*)pfocusGroup;
         if (!pfocusGroup)
             focusGroup = &((Struct_140d4aa40_v7*)((Struct_140d4aa40_self_h*)self)->unk2648)[((Struct_140d4aa40_self*)((char*)self + keyEntry->unk08))->unk2B4C];
-        pfocusInfo->unk00 = (__int64)focusGroup;
+        pfocusInfo->focusGroup = (__int64)focusGroup;
         p->unk24 = focusGroup->unk38;
         p->unk14 = focusGroup->unk3C;
         p->unk18 = focusGroup->unk40;
         p->unk1C = focusGroup->unk44;
         p->unk20 = focusGroup->unk48;
-        Struct_140d4aa40_v7* unk00 = (Struct_140d4aa40_v7*)pfocusInfo->unk00;
-        p->unk28 = inclFocusEnabled;
+        Struct_140d4aa40_v7* unk00 = (Struct_140d4aa40_v7*)pfocusInfo->focusGroup;
+        p->inclFocusEnabled = inclFocusEnabled;
         p->unk27 = 0;
         p->unk26 = keyEntry->unk08;
-        if (inclFocusEnabled && (unk00->unk00 & 3) == 1)
+        if (inclFocusEnabled && (unk00->tabStatus & 3) == 1)
             GFxMovieRoot_FocusGroupDescr_ResetTabableArray(unk00);
-        if ((unk00->unk00 & 1) == 0) {
+        if ((unk00->tabStatus & 1) == 0) {
             __int64 unk30 = unk00->unk30;
             Tmp t;
             t.v31 = (long long)&unk00->unk08;
             t.v32 = 0;
             t.v34 = 0;
-            t.v33 = p->unk28;
+            t.v33 = p->inclFocusEnabled;
             Struct_140d4aa40_v15* character;
             if (unk30 && (character = (Struct_140d4aa40_v15*)GFxCharacterHandle_ResolveCharacter(unk30, (__int64)self)) != 0) {
                 ++character->unk08;
@@ -198,14 +198,14 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
                 G_QuickSort_GArray_FillTabableArray_TabIndex(unk08, 0, unk10, DAT_1432765e7[0]);
             else
                 G_QuickSort_GArray_GPtr_GFxASCharacter_FillTabableArray_XY(unk08, 0, unk10, DAT_1432765e8[0]);
-            unk00->unk00 = 1;
-            unsigned char tabStatus = unk00->unk00;
-            if (p->unk28)
+            unk00->tabStatus = 1;
+            unsigned char tabStatus = unk00->tabStatus;
+            if (p->inclFocusEnabled)
                 tabStatus = 3;
-            unk00->unk00 = tabStatus;
+            unk00->tabStatus = tabStatus;
         }
         unsigned long long index = 0;
-        p->unk10 = -1;
+        p->index = -1;
         Struct_140d4aa40_v23* focusedCharacter = 0;
         Struct_140d4aa40_v24* unk28 = (Struct_140d4aa40_v24*)focusGroup->unk28;
         if (unk28) {
@@ -238,7 +238,7 @@ extern "C" void sub_140d4aa40(Struct_140d4aa40_a1* self, Struct_140d4aa40_p* pfo
                         if (index >= unk10)
                             goto LABEL_38;
                     }
-                    p->unk10 = index;
+                    p->index = index;
                 }
             }
         }

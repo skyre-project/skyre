@@ -20,7 +20,7 @@ namespace {
 struct Struct_141534110_refArrays {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_141534110_refArrays) == 0x18, "Struct_141534110_refArrays layout");
@@ -58,7 +58,7 @@ void BSMaterialObject::Destruct() {
     Struct_141534110_refArrays* refArrays = (Struct_141534110_refArrays*)&this->properties;  // src: GUESS (medium) ptr array holder at +0x40
     void** cursor = (void**)refArrays->unk00;  // src: GUESS (low)
     if (cursor) {
-        unsigned count = refArrays->unk10;  // src: GUESS (medium)
+        unsigned count = refArrays->count;  // src: GUESS (medium)
         if (count) {
             do {
                 Struct_141534110_obj* obj = (Struct_141534110_obj*)*cursor;  // src: GUESS (medium) refcounted entry
@@ -70,10 +70,10 @@ void BSMaterialObject::Destruct() {
             } while (count);
         }
         BSTArrayHeapAllocator_Deallocate(refArrays);  // free the array buffer
-        refArrays->unk10 = 0;
+        refArrays->count = 0;
     }
     cursor = (void**)refArrays->unk00;
-    unsigned* countPtr = &refArrays->unk10;  // src: GUESS (medium)
+    unsigned* countPtr = &refArrays->count;  // src: GUESS (medium)
     if (cursor) {
         unsigned count = *countPtr;  // src: GUESS (medium)
         if (count) {

@@ -16,7 +16,7 @@ namespace {
 // Struct_140e9ee40_rdi: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140e9ee40_rdi {
     unsigned char _pad_0[0x8];
-    void* unk08;                        // 08
+    void* next;                        // 08  src: GUESS (medium)
     void* unk10;                        // 10
 };
 static_assert(sizeof(Struct_140e9ee40_rdi) == 0x18, "Struct_140e9ee40_rdi layout");
@@ -54,7 +54,7 @@ extern "C" unsigned int sub_140e9ee40(Struct_140e9ee40_a1* cache /* src: GUESS (
             GFxGlyphSlotQueue_computeGlyphArea(rbp, rbx->unk20, &glyphArea);
             nodeArea = glyphArea;
         }
-        rdi = (Struct_140e9ee40_rdi*)rdi->unk08;
+        rdi = (Struct_140e9ee40_rdi*)rdi->next;
         esi += nodeArea;
     }
     return esi;

@@ -28,7 +28,7 @@ namespace {
 // Struct_1401db8f0_value: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1401db8f0_value {
     unsigned char _pad_0[0x8];
-    long long unk08;  // 08
+    long long next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1401db8f0_value) == 0x10, "Struct_1401db8f0_value layout");
 }
@@ -52,7 +52,7 @@ void BGSSkinForm::CopyComponent(BaseFormComponent* rhs) {
     SKD_FN(1401db8f0);
     Struct_1401db8f0_value* value = (Struct_1401db8f0_value*)RTDynamicCast_a97da(rhs, 0, BaseFormComponent_TypeDescriptor, BGSSkinForm_TypeDescriptor, 0);  // src: GUESS (medium)
     if (value) {
-        value = (Struct_1401db8f0_value*)value->unk08;
+        value = (Struct_1401db8f0_value*)value->next;
         *(__int64*)&this->skin = (__int64)value;
     }
     return;  // src: GUESS (low)

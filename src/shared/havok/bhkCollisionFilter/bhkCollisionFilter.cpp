@@ -119,7 +119,7 @@ namespace {
 // Struct_14107c720_shapeA: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c720_shapeA {
     unsigned char _pad_0[0x10];
-    Struct_14107c720_infoA* unk10;      // 10
+    Struct_14107c720_infoA* infoA;      // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107c720_shapeA) == 0x18, "Struct_14107c720_shapeA layout");
 }
@@ -128,7 +128,7 @@ namespace {
 // Struct_14107c720_shapeB: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14107c720_shapeB {
     unsigned char _pad_0[0x10];
-    Struct_14107c720_infoA* unk10;      // 10
+    Struct_14107c720_infoA* infoB;      // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14107c720_shapeB) == 0x18, "Struct_14107c720_shapeB layout");
 }
@@ -225,7 +225,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
     if (keyA != 0xFFFFFFFFu && (flagsA & 0x7F) == 0x1E && ((hkpShape*)(*(char**)bodyA))->type == 9) {
         Struct_14107c720_shapeA* shapeA = (Struct_14107c720_shapeA*)((char * (*)(void *, unsigned int, void *))(*(const hkpShapeContainer_vtbl**)containerA)->getChildShape)(containerA, keyA, buf);  // src: GUESS (medium)
         if (shapeA) {
-            Struct_14107c720_infoA* infoA = shapeA->unk10;  // src: GUESS (low)
+            Struct_14107c720_infoA* infoA = shapeA->infoA;  // src: GUESS (low)
             if (infoA) {
                 if (infoA->unk20 == dword_1433376C8)
                     flagsA |= 0x1F00u;
@@ -235,7 +235,7 @@ unsigned char* bhkCollisionFilter::isCollisionEnabled(unsigned char* result /* s
     if (keyB != 0xFFFFFFFFu && (flagsB & 0x7F) == 0x1E && ((hkpShape*)(*(char**)bodyB))->type == 9) {
         Struct_14107c720_shapeB* shapeB = (Struct_14107c720_shapeB*)((char * (*)(void *, unsigned int, void *))(*(const hkpShapeContainer_vtbl**)containerB)->getChildShape)(containerB, keyB, buf);  // src: GUESS (medium)
         if (shapeB) {
-            Struct_14107c720_infoA* infoB = shapeB->unk10;  // src: GUESS (low)
+            Struct_14107c720_infoA* infoB = shapeB->infoB;  // src: GUESS (low)
             if (infoB) {
                 if (infoB->unk20 == dword_1433376C8)
                     flagsB |= 0x1F00u;

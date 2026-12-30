@@ -193,7 +193,7 @@ namespace {
 struct Struct_140454090_node {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long next;           // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140454090_node) == 0x18, "Struct_140454090_node layout");
 }
@@ -444,9 +444,9 @@ void BGSPackageDataRef::AddTagEntry() {
     if (buckets) {
         // 0x18-byte buckets; index is hash masked by (bucket count - 1)
         node = (Struct_140454090_node*)(buckets + 0x18ULL * (unsigned long long)(hash & (manager->unk0C - 1)));
-        if (node->unk10) {
+        if (node->next) {
             while (node->unk00 != kPackageDataRef2TypeName) {
-                node = (Struct_140454090_node*)node->unk10;
+                node = (Struct_140454090_node*)node->next;
                 if ((char*)node == (char*)manager->unk18)
                     goto done;
             }

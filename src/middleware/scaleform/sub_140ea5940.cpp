@@ -4,7 +4,7 @@
 namespace {
 // Struct_140ea5940_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea5940_a2 {
-    void* unk00;  // 00
+    void* leftChars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -15,7 +15,7 @@ static_assert(sizeof(Struct_140ea5940_a2) == 0x20, "Struct_140ea5940_a2 layout")
 namespace {
 // Struct_140ea5940_a3: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ea5940_a3 {
-    void* unk00;  // 00
+    void* rightChars;  // 00  src: GUESS (low)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -25,9 +25,9 @@ static_assert(sizeof(Struct_140ea5940_a3) == 0x20, "Struct_140ea5940_a3 layout")
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" long long sub_140ea5940(long long map /* src: GUESS (low) */, Struct_140ea5940_a2* leftStr /* src: GUESS (medium) */, Struct_140ea5940_a3* rightStr /* src: GUESS (medium) */) {
     const unsigned short* rightChars = (const unsigned short*)rightStr;
-    if (rightStr->unk18 >= 8u) rightChars = (const unsigned short*)rightStr->unk00;
+    if (rightStr->unk18 >= 8u) rightChars = (const unsigned short*)rightStr->rightChars;
     const unsigned short* leftChars = (const unsigned short*)leftStr;
-    if (leftStr->unk18 >= 8u) leftChars = (const unsigned short*)leftStr->unk00;
+    if (leftStr->unk18 >= 8u) leftChars = (const unsigned short*)leftStr->leftChars;
     unsigned long long n3 = rightStr->unk10;
     unsigned long long n2 = leftStr->unk10;
     unsigned long long n = n2;

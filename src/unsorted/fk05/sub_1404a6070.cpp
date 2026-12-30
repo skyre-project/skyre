@@ -15,7 +15,7 @@ struct Struct_1404a6070_a3 {
     unsigned char _pad_0[0x1A];
     unsigned char unk1A;  // 1A
     unsigned char _pad_1B[0x55];
-    void* unk70;  // 70
+    void* quest;  // 70  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a6070_a3) == 0x78, "Struct_1404a6070_a3 layout");
 }
@@ -26,7 +26,7 @@ namespace {
 struct Struct_1404a6070_obj {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0xC];
-    unsigned int unk14;  // 14
+    unsigned int formId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a6070_obj) == 0x18, "Struct_1404a6070_obj layout");
 }
@@ -36,7 +36,7 @@ namespace {
 struct Struct_1404a6070_p {
     unsigned long long unk00;  // 00
     unsigned char _pad_8[0x58];
-    void* unk60;  // 60
+    void* cell;  // 60  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1404a6070_p) == 0x68, "Struct_1404a6070_p layout");
 }
@@ -106,7 +106,7 @@ extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, 
         const char* cellName;
         const char* refName;
         if (p) {
-            void* cell = p->unk60;
+            void* cell = p->cell;
             if (cell) {
                 cellName = (*(const char* (**)(void*))(*(uintptr_t*)cell + 0x190))(cell);
                 refName = (*(const char* (**)(void*))((uintptr_t)p->unk00 + 0x190))(p);
@@ -128,7 +128,7 @@ extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, 
         }
         Struct_1404a6070_obj* obj = (Struct_1404a6070_obj*)((*(uint8_t*)descriptor == 1) ? *(void**)((uint8_t*)descriptor + 8) : nullptr);
         if (obj) {
-            unsigned int formId = obj->unk14;
+            unsigned int formId = obj->formId;
             const char* prefix = str.c_str();
             const char* objName = (*(const char* (**)(void*))((uintptr_t)obj->unk00 + 0x190))(obj);
             FormatString_27190(outText, "%s%s (%08X)", prefix, objName, formId);
@@ -153,7 +153,7 @@ extern "C" void sub_1404a6070(PackageTarget* descriptor /* src: GUESS (low) */, 
     case 4: {
         const char* aliasName = "<error! non-quest pkg>";
         if (package && package->unk1A == 0x4f) {
-            TESQuest* quest = (TESQuest*)package->unk70;
+            TESQuest* quest = (TESQuest*)package->quest;
             if (quest) {
                 BGSBaseAlias* alias = quest->GetAliasByID(descriptor->interruptTarg);
                 if (alias) {

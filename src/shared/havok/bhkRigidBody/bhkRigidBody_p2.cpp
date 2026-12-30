@@ -193,7 +193,7 @@ namespace {
 // Struct_141056e80_clone: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_clone {
     unsigned char _pad_0[0x10];
-    Struct_141056e80_cloneRef* unk10;  // 10
+    Struct_141056e80_cloneRef* cloneRef;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x8];
     unsigned short unk20;  // 20
     unsigned char _pad_22[0x6];
@@ -205,7 +205,7 @@ namespace {
 // Struct_141056e80_cloneExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_cloneExtra {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int cloneFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141056e80_cloneExtra) == 0x30, "Struct_141056e80_cloneExtra layout");
 }
@@ -214,7 +214,7 @@ namespace {
 // Struct_141056e80_refExtra: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141056e80_refExtra {
     unsigned char _pad_0[0x2C];
-    unsigned int unk2C;  // 2C
+    unsigned int refFlags;  // 2C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141056e80_refExtra) == 0x30, "Struct_141056e80_refExtra layout");
 }
@@ -436,14 +436,14 @@ NiObject* bhkRigidBody::CreateClone(void* ctx__p /* src: GUESS (medium) (NiCloni
     Struct_141056e80_refExtra* refExtra = (Struct_141056e80_refExtra*)(refObj ? (char*)&refObj->unk20 : 0);  // src: GUESS (medium) (extra data block of refObj)
     unsigned refFlags = 0;  // src: GUESS (medium) (flags read from refExtra)
     if (refObj && refExtra)
-        refFlags = refExtra->unk2C;
+        refFlags = refExtra->refFlags;
     // Re-flag the clone's node when the source has bit 13 or the scale differs
     if (bit(refFlags, 13) || unitScale != ctx->scale.x) {
-        Struct_141056e80_cloneRef* cloneRef = clone->unk10;  // src: GUESS (medium) (referenced object of clone)
+        Struct_141056e80_cloneRef* cloneRef = clone->cloneRef;  // src: GUESS (medium) (referenced object of clone)
         Struct_141056e80_cloneExtra* cloneExtra = (Struct_141056e80_cloneExtra*)(cloneRef ? (char*)&cloneRef->unk20 : 0);  // src: GUESS (medium) (extra data block of cloneRef)
         unsigned cloneFlags = 0;  // src: GUESS (medium) (flags read from cloneExtra)
         if (cloneRef && cloneExtra)
-            cloneFlags = cloneExtra->unk2C;
+            cloneFlags = cloneExtra->cloneFlags;
         cloneFlags |= 0x2000;
         HavokCollidableRecord* node = ((bhkWorldObject*)clone)->GetCollidable();  // src: GUESS (low) (node lookup on clone)
         if (node)

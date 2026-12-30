@@ -34,8 +34,8 @@ namespace {
 struct Struct_140327210_node {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* handler;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140327210_node) == 0x18, "Struct_140327210_node layout");
 }
@@ -136,13 +136,13 @@ long long BGSMusicTrackFormWrapper::Load_140327210(TESFile* mod /* src: GUESS (h
                 if (buckets) {
                     unsigned long long idx = hashKey & (trackTable->listenerMapCapacity - 1);  // src: GUESS (low) bucket index
                     Struct_140327210_node* node = &((Struct_140327210_node*)buckets)[idx];  // src: GUESS (low) bucket chain node
-                    if (node->unk10) {
+                    if (node->next) {
                         while (node->unk00 != lookupKey) {
-                            node = (Struct_140327210_node*)node->unk10;
+                            node = (Struct_140327210_node*)node->next;
                             if ((char*)node == (char*)trackTable->trackTable)
                                 goto LABEL_16;
                         }
-                        BSTDerivedCreator* candidate = (BSTDerivedCreator*)node->unk08;  // src: GUESS (low) stored track pointer
+                        BSTDerivedCreator* candidate = (BSTDerivedCreator*)node->handler;  // src: GUESS (low) stored track pointer
                         if (candidate)
                             trackObj = (BGSMusicTrack*)candidate->CreateImpl();
                     }
@@ -198,13 +198,13 @@ void BGSMusicTrackFormWrapper::ClearData() {
             unsigned long long idx = (unsigned)(mgr->listenerMapCapacity - 1);  // src: GUESS (medium)
             idx &= (unsigned long long)hash;
             Struct_140327210_node* entry = &((Struct_140327210_node*)table)[idx];  // src: GUESS (medium)
-            if (entry->unk10) {
+            if (entry->next) {
                 while (entry->unk00 != key) {
-                    entry = (Struct_140327210_node*)entry->unk10;
+                    entry = (Struct_140327210_node*)entry->next;
                     if ((char*)entry == (char*)mgr->trackTable)
                         goto LABEL_9;
                 }
-                BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->unk08;  // src: GUESS (low)
+                BSTDerivedCreator* handler = (BSTDerivedCreator*)entry->handler;  // src: GUESS (low)
                 if (handler)
                     handler->Destroy(trackBase);
             }
@@ -230,15 +230,15 @@ BGSMusicTrackFormWrapper* BGSMusicTrackFormWrapper::DeletingDtor(unsigned int de
         char* bucketArray = (char*)musicMgr->listenerMap;  // src: GUESS (low) (hash bucket array)
         if (bucketArray) {
             Struct_140327210_node* node = &((Struct_140327210_node*)bucketArray)[((size_t)hashKey & (size_t)(musicMgr->listenerMapCapacity - 1))];  // src: GUESS (low) (bucket node chain walk)
-            bool atEnd = node->unk10 == 0;  // src: GUESS (low) (chain end test)
+            bool atEnd = node->next == 0;  // src: GUESS (low) (chain end test)
             for (; !atEnd; atEnd = (char*)node == (char*)musicMgr->trackTable) {
                 if (node->unk00 == trackType) {
-                    void* handler = node->unk08;  // src: GUESS (low) (registered callback object)
+                    void* handler = node->handler;  // src: GUESS (low) (registered callback object)
                     if (handler)
                         ((void (*)(void*, void*))(*(BSTDerivedCreator_vtbl**)handler)->Destroy)(handler, trackPtr);
                     break;
                 }
-                node = (Struct_140327210_node*)node->unk10;
+                node = (Struct_140327210_node*)node->next;
             }
         }
         this->track = 0;

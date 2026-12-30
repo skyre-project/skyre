@@ -12,7 +12,7 @@
 namespace {
 // Struct_140ac6660_e: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140ac6660_e {
-    void* unk00;                        // 00
+    void* parsedType;                        // 00  src: GUESS (low)
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
     void* unk10;                        // 10
@@ -58,7 +58,7 @@ extern "C" hkTrackerTypeLayout* sub_140ac6660(hkTrackerStringMapLayoutHandler* a
     Struct_140ac6660_e* e = &((Struct_140ac6660_e*)base)[(long long)idx];
     layout->members.size = idx + 1;
     e->unk10 = str_mMap;
-    e->unk00 = parsedType;
+    e->parsedType = parsedType;
     e->unk18 = 0;
     e->unk08 = 0x180000;
     return layout;

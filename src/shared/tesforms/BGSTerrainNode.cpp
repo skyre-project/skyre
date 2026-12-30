@@ -214,7 +214,7 @@ namespace {
 // Struct_140518070_owner: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140518070_owner {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* context;  // 08  src: GUESS (low)
     unsigned char _pad_10[0x90];
     unsigned char unkA0;  // A0
     unsigned char _pad_A1[0x3];
@@ -663,8 +663,8 @@ namespace {
 struct Struct_140518d40_entry {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* cacheEntry;                        // 08  src: GUESS (low)
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140518d40_entry) == 0x18, "Struct_140518d40_entry layout");
 }
@@ -698,7 +698,7 @@ struct Struct_140519e30_v19 {
     unsigned int unk00;  // 00
     unsigned char _pad_4[0x4];
     void* unk08;                        // 08
-    void* unk10;                        // 10
+    void* next;                        // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140519e30_v19) == 0x18, "Struct_140519e30_v19 layout");
 }
@@ -1058,7 +1058,7 @@ bool BGSTerrainNode::UpdateBlocks(float* pos /* src: GUESS (low) */, bool keepFl
             owner = (Struct_140518070_owner*)self->manager;
         } else {
             owner = (Struct_140518070_owner*)self->manager;
-            ctx = (TESWorldSpace*)owner->unk08;
+            ctx = (TESWorldSpace*)owner->context;
         }
 
         float scale = ctx->distantLODMult;  // src: GUESS (low)
@@ -1989,13 +1989,13 @@ unsigned long long BGSTerrainNode::UpdateWaterVisibility(NiNode* node /* src: GU
                                 char* bucketArr = (char*)cacheRoot->cellMap.entries;  // src: GUESS (low)
                                 if (bucketArr) {
                                     Struct_140518d40_entry* entry = &((Struct_140518d40_entry*)bucketArr)[(hashOut & (cacheRoot->cellMap.capacity - 1))];  // src: GUESS (low)
-                                    bool atEnd = entry->unk10 == nullptr;  // src: GUESS (low)
+                                    bool atEnd = entry->next == nullptr;  // src: GUESS (low)
                                     while (!atEnd) {
                                         if (entry->unk00 == cellKey) {
-                                            cacheEntry = (TESObjectCELL*)entry->unk08;
+                                            cacheEntry = (TESObjectCELL*)entry->cacheEntry;
                                             break;
                                         }
-                                        entry = (Struct_140518d40_entry*)entry->unk10;
+                                        entry = (Struct_140518d40_entry*)entry->next;
                                         atEnd = (char*)entry == (char*)cacheRoot->cellMap.sentinel;
                                     }
                                 }
@@ -2152,12 +2152,12 @@ char BGSTerrainNode::CheckNodeVisible(TESObjectCELL* cell /* src: GUESS (medium)
                     entries = (char*)worldSpace->cellMap.entries;
                     if (entries) {
                         unk10 = &((Struct_140519e30_v19*)entries)[(unsigned long long)((unsigned)hash & (unsigned)((int)worldSpace->cellMap.capacity - 1))];
-                        for (i = unk10->unk10 == nullptr; !i; i = ((char*)unk10 == (char*)worldSpace->cellMap.sentinel)) {
+                        for (i = unk10->next == nullptr; !i; i = ((char*)unk10 == (char*)worldSpace->cellMap.sentinel)) {
                             if (unk10->unk00 == cellMapKey) {
                                 unk08 = (TESObjectCELL*)unk10->unk08;
                                 break;
                             }
-                            unk10 = (Struct_140519e30_v19*)unk10->unk10;
+                            unk10 = (Struct_140519e30_v19*)unk10->next;
                         }
                     }
                     BSReadWriteLock_UnlockForRead(((char*)CellMapLock));

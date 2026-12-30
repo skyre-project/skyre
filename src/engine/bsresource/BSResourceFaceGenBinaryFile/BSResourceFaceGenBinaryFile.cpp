@@ -14,7 +14,7 @@ namespace {
 struct Struct_140427550_obj {
     void* unk00;  // 00
     unsigned char _pad_8[0x8];
-    int unk10;  // 10
+    int refCount;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140427550_obj) == 0x18, "Struct_140427550_obj layout");
@@ -58,13 +58,13 @@ unsigned int BSResourceFaceGenBinaryFile::openForRead(unsigned long long* key /*
         lookupFailed = this->openForRead(key, (Struct_1404271e0*)&pstream);
     Struct_140427550_obj* obj = (Struct_140427550_obj*)pstream;  // src: GUESS (medium) (refcounted object, refcount at +0x10)
     if (obj) {
-        int refCount = obj->unk10;  // src: GUESS (medium) (current refcount)
+        int refCount = obj->refCount;  // src: GUESS (medium) (current refcount)
         int expected;  // src: GUESS (medium) (value seen before CAS)
         int newCount;  // src: GUESS (medium) (refcount after decrement)
         do {
             expected = refCount;
             newCount = refCount - 0x1000;
-            refCount = _InterlockedCompareExchange((volatile long*)&obj->unk10, refCount - 0x1000, refCount);
+            refCount = _InterlockedCompareExchange((volatile long*)&obj->refCount, refCount - 0x1000, refCount);
         } while (refCount != expected);
         if (((unsigned)newCount & 0xFFFFF000u) == 0)
             ((PolymorphicObject*)obj)->DeletingDtor(1);

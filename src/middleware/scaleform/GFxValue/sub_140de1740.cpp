@@ -29,7 +29,7 @@ namespace {
 // Struct_140de1740_a1_2: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140de1740_a1_2 {
     unsigned char _pad_0[0x6B];
-    unsigned char unk6B;  // 6B
+    unsigned char alpha;  // 6B  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140de1740_a1_2) == 0x6C, "Struct_140de1740_a1_2 layout");
 }
@@ -66,7 +66,7 @@ extern "C" char sub_140de1740(Struct_140de1740_a1_2* filterBase /* src: GUESS (m
     const char* name = *(const char**)propName->pNode;
     if (strcmp(name, "alpha") == 0) {
         float v = GASValue_ToNumber((Val*)valueArg, (char*)env);
-        filterBase->unk6B = (uint8_t)(int)(v * 255.0f);
+        filterBase->alpha = (uint8_t)(int)(v * 255.0f);
         return 1;
     }
     if (strcmp(name, "blurX") == 0) {
@@ -81,9 +81,9 @@ extern "C" char sub_140de1740(Struct_140de1740_a1_2* filterBase /* src: GUESS (m
     }
     if (strcmp(name, "color") == 0) {
         uint32_t c = GASValue_ToUInt32((char*)valueArg, (char*)env);
-        uint8_t oldAlpha = filterBase->unk6B;
+        uint8_t oldAlpha = filterBase->alpha;
         (((Struct_140de1740_a1_3*)filterBase)->unk68) = c;
-        filterBase->unk6B = oldAlpha;
+        filterBase->alpha = oldAlpha;
         return 1;
     }
     if (strcmp(name, "inner") == 0) {

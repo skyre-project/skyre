@@ -28,7 +28,7 @@ namespace {
 struct Struct_140ec83d0_cachedRec_v {
     unsigned char _pad_0[0x18];
     unsigned char unk18[0x8];           // 18
-    void* unk20;                        // 20
+    void* streamRef;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec83d0_cachedRec_v) == 0x28, "Struct_140ec83d0_cachedRec_v layout");
 }
@@ -92,7 +92,7 @@ extern "C" void sub_140ec83d0(Struct_140ec8080* self /* src: GUESS (medium) */, 
                 if (rec->unk0C < 0) {
                     TagScope tag(8);  // src: GUESS (low) alloc-tag scope guard
                     Struct_140ec83d0_cachedRec_v* cachedRec = (Struct_140ec83d0_cachedRec_v*)((char*)self->unkB0);  // src: GUESS (medium)
-                    volatile long* streamRef = (volatile long*)cachedRec->unk20;  // src: GUESS (medium) held stream ref
+                    volatile long* streamRef = (volatile long*)cachedRec->streamRef;  // src: GUESS (medium) held stream ref
                     if (streamRef && _InterlockedExchangeAdd(streamRef, -1) == 1) BSResource_ArchiveStream_dtor_ca520((void*)streamRef, 1);
                     BSFixedString_Release(cachedRec->unk18);
                     BSResourceStreamRequest_ctor(self->unkB0, key, stream);

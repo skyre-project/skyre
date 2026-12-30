@@ -59,7 +59,7 @@ namespace {
 // Struct_140b5eae0_other: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140b5eae0_other {
     unsigned char _pad_0[0x2C];
-    unsigned short unk2C;  // 2C
+    unsigned short index;  // 2C  src: GUESS (low)
     unsigned char _pad_2E[0x3A];
     int unk68;  // 68
 };
@@ -142,7 +142,7 @@ extern "C" void sub_140b5eae0(hkpWorld* self, hkpSimulationIsland* node, char gr
             Struct_140b5eae0_other* other = (Struct_140b5eae0_other*)*(long long*)self->activeSimulationIslands.data;
             if (other->unk68 < node->entities.unk08) {
                 node->storageIndex = 0;
-                other->unk2C = idx;
+                other->index = idx;
                 *(long long*)self->activeSimulationIslands.data = (long long)node;
                 ((long long*)self->activeSimulationIslands.data)[(unsigned long long)idx] = (long long)other;
                 return;

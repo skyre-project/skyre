@@ -30,7 +30,7 @@ namespace {
 struct Struct_140fd12d0_found {
     unsigned char _pad_0[0x8];
     void* unk08;                        // 08
-    Struct_140fd12d0_found* unk10;      // 10
+    Struct_140fd12d0_found* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd12d0_found) == 0x18, "Struct_140fd12d0_found layout");
 }
@@ -39,7 +39,7 @@ namespace {
 // Struct_140fd12d0_list: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140fd12d0_list {
     unsigned char _pad_0[0x8];
-    Struct_140fd12d0_list* unk08;  // 08
+    Struct_140fd12d0_list* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140fd12d0_list) == 0x10, "Struct_140fd12d0_list layout");
 }
@@ -67,7 +67,7 @@ namespace {
 struct Struct_140fd12d0_node {
     Struct_140fd12d0_unk00* unk00;  // 00
     unsigned char _pad_8[0x8];
-    void* unk10;  // 10
+    void* keyVal;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd12d0_node) == 0x18, "Struct_140fd12d0_node layout");
 }
@@ -78,7 +78,7 @@ struct Struct_140fd12d0_info {
     unsigned char _pad_0[0x118];
     void* unk118;  // 118
     unsigned char _pad_120[0x2];
-    unsigned short unk122;  // 122
+    unsigned short count;  // 122  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140fd12d0_info) == 0x128, "Struct_140fd12d0_info layout");
@@ -101,9 +101,9 @@ struct Struct_140fd12d0_table {
     int unk0C;                          // 0C
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    Struct_140fd12d0_cur* unk18;  // 18
+    Struct_140fd12d0_cur* sentinel;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
-    void* unk28;  // 28
+    void* buckets;  // 28  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140fd12d0_table) == 0x30, "Struct_140fd12d0_table layout");
 }
@@ -122,12 +122,12 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
     unsigned hash;  // src: GUESS (medium)
     Struct_140fd12d0_table* table = (Struct_140fd12d0_table*)self->objectRefMap;  // src: GUESS (medium)
     if (table) {
-        char* key = (char*)node->unk10;  // src: GUESS (medium)
+        char* key = (char*)node->keyVal;  // src: GUESS (medium)
         if (key) {
             char* buckets;  // src: GUESS (medium)
             Struct_140fd12d0_found* found = 0;  // src: GUESS (medium)
             BSCRC32_GenerateCRC_e2240(&hash, key, 0);
-            buckets = (char*)table->unk28;
+            buckets = (char*)table->buckets;
             if ((flags & 0x80u) == 0) {
                 if (buckets) {
                     Struct_140fd12d0_cur* cur = (Struct_140fd12d0_cur*)(buckets + 0x18LL * (hash & (unsigned)(table->unk0C - 1)));  // src: GUESS (medium)
@@ -136,12 +136,12 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
                         while ((char*)cur->unk08 != key) {
                             prev = cur;
                             cur = (Struct_140fd12d0_cur*)cur->unk10;
-                            if ((char*)cur == (char*)table->unk18)
+                            if ((char*)cur == (char*)table->sentinel)
                                 goto LABEL_24;
                         }
                         {
                             Struct_140fd12d0_cur* next = (Struct_140fd12d0_cur*)cur->unk10;  // src: GUESS (medium)
-                            Struct_140fd12d0_cur* sentinel = table->unk18;  // src: GUESS (medium)
+                            Struct_140fd12d0_cur* sentinel = table->sentinel;  // src: GUESS (medium)
                             if (next == sentinel) {
                                 if (prev)
                                     prev->unk10 = sentinel;
@@ -164,15 +164,15 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
                         }
                     }
                 }
-            } else if (buckets && (found = (Struct_140fd12d0_found*)(buckets + 0x18LL * (hash & (unsigned)(table->unk0C - 1))), *(char**)&found->unk10)) {  // src: GUESS (medium)
+            } else if (buckets && (found = (Struct_140fd12d0_found*)(buckets + 0x18LL * (hash & (unsigned)(table->unk0C - 1))), *(char**)&found->next)) {  // src: GUESS (medium)
                 while ((char*)found->unk08 != key) {
-                    found = found->unk10;
-                    if ((char*)found == (char*)table->unk18)
+                    found = found->next;
+                    if ((char*)found == (char*)table->sentinel)
                         goto LABEL_8;
                 }
             } else {
             LABEL_8:
-                keyVal = node->unk10;
+                keyVal = node->keyVal;
                 HashMap_Insert_d2790(&self->objectRefMap->unk08, &keyVal, &out24, &hash);
             }
         }
@@ -182,7 +182,7 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
             Struct_140fd12d0_list* list = (Struct_140fd12d0_list*)(*(void* (**)(void*))(node->unk00)->unk10)(node);  // src: GUESS (medium)
             if (list) {
                 while (list != (void*)NiAVObject_ms_RTTI) {
-                    list = list->unk08;
+                    list = list->next;
                     if (!list)
                         goto LABEL_29;
                 }
@@ -197,8 +197,8 @@ extern "C" void sub_140fd12d0(Struct_140fd12d0_self* self /* src: GUESS (medium)
                 Struct_140fd12d0_info* info = (Struct_140fd12d0_info*)(*(void* (**)(void*))(node->unk00)->unk18)(node);  // src: GUESS (medium)
                 if (info) {
                     if ((flags & 1) != 0) {
-                        int count = info->unk122;  // src: GUESS (medium)
-                        if (info->unk122) {
+                        int count = info->count;  // src: GUESS (medium)
+                        if (info->count) {
                             size_t offset = (size_t)count << 3;  // src: GUESS (low)
                             do {
                                 offset -= 8;

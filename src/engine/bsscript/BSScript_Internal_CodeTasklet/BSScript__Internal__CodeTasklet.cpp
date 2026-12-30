@@ -163,7 +163,7 @@ namespace {
 // Struct_1414cf440_curRef: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414cf440_curRef {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* parentRef;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414cf440_curRef) == 0x18, "Struct_1414cf440_curRef layout");
 }
@@ -175,7 +175,7 @@ namespace {
 // Struct_1414d6330_obj: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414d6330_obj {
     unsigned char _pad_0[0x10];
-    Struct_1414d6330_refData* unk10;  // 10
+    Struct_1414d6330_refData* refData;  // 10  src: GUESS (low)
     unsigned char _pad_18[0x24];
     unsigned char instructionsValid[0x4];  // 3C  src: SHAPE (embedded object: address only)  // src: FO4_PDB (confidence: medium) (BSScript::StackFrame::bInstructionsValid)
 };
@@ -218,12 +218,12 @@ struct Struct_1414d6330_refData {
     unsigned char _pad_0[0x8];
     long unk08;  // 08
     unsigned char _pad_C[0x3C];
-    unsigned int unk48;                 // 48
-    unsigned char unk4C;                // 4C
+    unsigned int instructionDataBitCount;                 // 48  src: GUESS (medium)
+    unsigned char jumpBitCount;                // 4C  src: GUESS (medium)
     unsigned char _pad_4D[0x1];
-    unsigned char unk4E;                // 4E
-    unsigned char unk4F;                // 4F
-    unsigned long long unk50;           // 50
+    unsigned char varBitCount;                // 4E  src: GUESS (medium)
+    unsigned char memberVarBitCount;                // 4F  src: GUESS (medium)
+    unsigned long long listPtr;           // 50  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d6330_refData) == 0x58, "Struct_1414d6330_refData layout");
 }
@@ -828,7 +828,7 @@ namespace {
 // Struct_1414d2c90_cursor: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1414d2c90_cursor {
     void* unk00;                        // 00
-    unsigned long long unk08;           // 08
+    unsigned long long bitOffset;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414d2c90_cursor) == 0x10, "Struct_1414d2c90_cursor layout");
 }
@@ -1333,7 +1333,7 @@ unsigned char BSScript__Internal__CodeTasklet::GetFunctionCallInfo_cf440(unsigne
             rc_release(oldRef);
         }
         Struct_1414cf440_curRef* curRef = (Struct_1414cf440_curRef*)*outRef;  // src: GUESS (medium) current reference
-        char* parentRef = curRef->unk10;  // src: GUESS (medium) parent reference
+        char* parentRef = curRef->parentRef;  // src: GUESS (medium) parent reference
         if (parentRef != (char*)curRef) {
             if (parentRef)
                 _InterlockedIncrement((volatile long*)parentRef);
@@ -1687,18 +1687,18 @@ void BSScript__Internal__CodeTasklet::InitFunctionState(void* out__p) {
     *(char**)&this->topFrame = (char*)obj;
     if (obj && *(char*)&obj->instructionsValid) {
         RefHold hold;  // src: GUESS (medium)
-        Struct_1414d6330_refData* refData = obj->unk10;  // src: GUESS (medium)
+        Struct_1414d6330_refData* refData = obj->refData;  // src: GUESS (medium)
         if (refData) {
             hold.p = (char*)refData;
             _InterlockedIncrement((volatile long*)&refData->unk08);
-            if ((uintptr_t)&refData->unk48) {
-                unsigned long long listPtr = refData->unk50;  // src: GUESS (low)
+            if ((uintptr_t)&refData->instructionDataBitCount) {
+                unsigned long long listPtr = refData->listPtr;  // src: GUESS (low)
                 *(unsigned long long*)&this->instructionDataStart = listPtr;
                 if (listPtr) {
-                    *(unsigned char*)&this->jumpBitCount = refData->unk4C;
-                    *(unsigned char*)&this->localVarBitCount = refData->unk4E;
-                    *(unsigned char*)&this->memberVarBitCount = refData->unk4F;
-                    this->instructionDataBitCount = refData->unk48;
+                    *(unsigned char*)&this->jumpBitCount = refData->jumpBitCount;
+                    *(unsigned char*)&this->localVarBitCount = refData->varBitCount;
+                    *(unsigned char*)&this->memberVarBitCount = refData->memberVarBitCount;
+                    this->instructionDataBitCount = refData->instructionDataBitCount;
                     unsigned idx = *(unsigned*)&((Struct_1414ce660_topFrame*)this->topFrame)->unk20;  // src: GUESS (low)
                     OW_1414d6330 pair;  // src: GUESS (medium)
                     pair.lo = listPtr + 8 * (unsigned long long)(idx >> 6);
@@ -1897,7 +1897,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     Struct_1414d2c90_cursor* akArgStream /* name src: FO4_PDB */ = (Struct_1414d2c90_cursor*)akArgStream__p;
     // reader+0x3c holds the bit count to read from the stream
     unsigned long long bitCount = reader->jumpBitCount;  // src: GUESS (medium)
-    unsigned long long bitOffset = akArgStream->unk08;  // src: GUESS (medium)
+    unsigned long long bitOffset = akArgStream->bitOffset;  // src: GUESS (medium)
     Struct_1414d2c90_words* words = (Struct_1414d2c90_words*)akArgStream->unk00;  // src: GUESS (medium)
     u64 endBit = bitOffset + bitCount;  // src: GUESS (medium)
     unsigned long long value = words->unk00 >> bitOffset;  // src: GUESS (medium)
@@ -1905,7 +1905,7 @@ unsigned long long BSScript__Internal__CodeTasklet::HandleJump(void* akArgStream
     if (endBit > 0x40)
         value += words->unk08 << (unsigned char)(0x40 - bitOffset);
     // advance the cursor: bit position within the word, and word pointer
-    akArgStream->unk08 = endBit & 0x3f;
+    akArgStream->bitOffset = endBit & 0x3f;
     akArgStream->unk00 = (unsigned long long*)words + (endBit >> 6);
     unsigned long long base = reader->instructionDataStart;  // src: GUESS (medium)
     unsigned long long masked = value & ((1ULL << bitCount) - 1);  // src: GUESS (medium)

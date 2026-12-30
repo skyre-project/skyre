@@ -21,7 +21,7 @@ struct Struct_1412760c0_a1 {
     unsigned char _pad_0[0x150];
     char* unk150;  // 150
     unsigned char _pad_158[0x8];
-    unsigned int unk160;  // 160
+    unsigned int count;  // 160  src: GUESS (low)
     unsigned char _pad_164[0x4];
 };
 static_assert(sizeof(Struct_1412760c0_a1) == 0x168, "Struct_1412760c0_a1 layout");
@@ -82,10 +82,10 @@ struct FunctorGuard {
 }
 
 extern "C" char* sub_1412760c0(Struct_1412760c0_a1* source /* src: GUESS (medium) */, Struct_1412760c0_a2* dest /* src: GUESS (medium) */) {
-    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->unk160 ? source->unk150 : 0);
+    Struct_1412760c0_cur* cur = (Struct_1412760c0_cur*)(source->count ? source->unk150 : 0);
     char* end;
     while (true) {
-        unsigned int count = source->unk160;
+        unsigned int count = source->count;
         end = count ? (source->unk150 + ((unsigned long long)count << 6)) : 0;
         if ((char*)cur == end)
             break;

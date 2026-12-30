@@ -11,7 +11,7 @@ struct Struct_140c56d20_a {
     unsigned char _pad_0[0x28];
     void* childShapes;                        // 28
     int unk30;                          // 30
-    int unk34;                          // 34
+    int capacity;                          // 34  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140c56d20_a) == 0x38, "Struct_140c56d20_a layout");
 }
@@ -30,12 +30,12 @@ extern "C" void sub_140c56d20(Struct_140c56d20_a* p) {
             hkReferencedObject_RemoveReference((RefObj*)v);
         arr[i] = 0;
     }
-    int cap = a->unk34;
+    int cap = a->capacity;
     a->unk30 = 0;
     if (cap >= 0) {
         unsigned sz = (cap & 0x3fffffff) << 3;
         ((hkMemoryAllocator*)hkContainerHeapAllocator_s_alloc)->bufFree(a->childShapes, sz);
     }
     a->childShapes = 0;
-    a->unk34 = 0x80000000;
+    a->capacity = 0x80000000;
 }

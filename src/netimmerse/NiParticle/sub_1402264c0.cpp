@@ -20,7 +20,7 @@ namespace {
 // Struct_1402264c0_rtti: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1402264c0_rtti {
     unsigned char _pad_0[0x8];
-    Struct_1402264c0_rtti* unk08;  // 08
+    Struct_1402264c0_rtti* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1402264c0_rtti) == 0x10, "Struct_1402264c0_rtti layout");
 }
@@ -31,7 +31,7 @@ extern "C" void* sub_1402264c0(NiObject* self) {
         Struct_1402264c0_rtti* rtti = (Struct_1402264c0_rtti*)self->GetRTTI();  // src: GUESS (medium) RTTI head from vtbl slot 002
         if (rtti) {
             while ((char*)rtti != NiParticleSystem_ms_RTTI) {
-                rtti = rtti->unk08;
+                rtti = rtti->next;
                 if (!rtti) return rtti;
             }
             ((Struct_1402264c0_self*)self)->unk190 = 1;  // flag set when the RTTI chain reaches the particle type

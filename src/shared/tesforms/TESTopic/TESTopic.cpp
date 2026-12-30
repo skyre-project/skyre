@@ -41,7 +41,7 @@ namespace {
 // Struct_1403ee3d0_rec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403ee3d0_rec {
     unsigned char _pad_0[0x8];
-    void* unk08;  // 08
+    void* name;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1403ee3d0_rec) == 0x10, "Struct_1403ee3d0_rec layout");
 }
@@ -462,7 +462,7 @@ long long TESTopic::GetFullNameLength_1403ee3d0() {
     if (!(int)len) {
         unsigned short nameIdx = outer->data.subtype;  // src: GUESS (medium)  // 0x12 not in header; raw access
         Struct_1403ee3d0_rec* rec = (Struct_1403ee3d0_rec*)*(char**)(g_TESTopic_data + (long long)nameIdx * 40);  // src: GUESS (low)
-        const char* name = (const char*)rec->unk08;  // src: GUESS (medium)
+        const char* name = (const char*)rec->name;  // src: GUESS (medium)
         len = -1;
         do
             ++len;
@@ -482,7 +482,7 @@ char* TESTopic::GetFullName_1403ee420() {
         return SkipIDTagPrefix((char**)(clib::TESFileContainer*)&self->fullName);
     unsigned short idx = outer->data.subtype;  // src: GUESS (low)
     Struct_1403ee3d0_rec* entry = (Struct_1403ee3d0_rec*)((Struct_1403ee420_DAT_14209ce68_el*)g_TESTopic_data)[(size_t)idx].unk00;  // src: GUESS (low)
-    return (char*)entry->unk08;
+    return (char*)entry->name;
 }
 
 // sub_1403efd20  name: TESTopic::SetFormEditorID  // src: COMMONLIB (vtable slot 0x33: bool SetFormEditorID(const char* a_str) override)

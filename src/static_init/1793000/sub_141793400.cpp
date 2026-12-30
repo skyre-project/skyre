@@ -8,7 +8,7 @@ namespace {
 // Struct_141793400_rbx: the part of an object this function uses, size is the step of its loop; src: SHAPE (a view, class not known)
 struct Struct_141793400_rbx {
     unsigned char _pad_0[0x38];
-    void* unk38;                        // 38
+    void* waiterFn;                        // 38  src: GUESS (low)
     unsigned char _pad_40[0x8];
 };
 static_assert(sizeof(Struct_141793400_rbx) == 0x48, "Struct_141793400_rbx layout");
@@ -27,11 +27,11 @@ extern "C" void sub_141793400(void) {
       unsigned int n = g_BNetLogin_WaitersSize;
       if (n) {
         do {
-          void* waiterFn = rbx->unk38;
+          void* waiterFn = rbx->waiterFn;
           if (waiterFn) {
             bool b = waiterFn != (void*)rbx;
             ((void (*)(void *, bool))(*(StdFunctionImpl_vtbl**)waiterFn)->DeleteThis)(waiterFn, b);  // class: GUESS (confidence: medium) (read, not recorded)
-            rbx->unk38 = 0;
+            rbx->waiterFn = 0;
           }
           ++rbx;
           --n;

@@ -11,7 +11,7 @@ struct Struct_140573820_a1 {
     unsigned char _pad_74[0x4];
     void* unk78;  // 78
     unsigned char _pad_80[0xA0];
-    int unk120;  // 120
+    int errorCode;  // 120  src: GUESS (low)
     unsigned char _pad_124[0x4];
 };
 static_assert(sizeof(Struct_140573820_a1) == 0x128, "Struct_140573820_a1 layout");
@@ -39,13 +39,13 @@ extern "C" bool sub_140573820(Struct_140573820_a1* menu /* src: GUESS (medium) *
     g.rec.a = 0;
     g.rec.b = 4;
     g.rec.c = "BNET_UNKNOWN_ERROR";
-    menu->unk120 = errorCode;
+    menu->errorCode = errorCode;
     bool result = errorCode == 0;
     if (errorCode) {
         GFxValue_ObjectInterface_Invoke((void**)menu->unk68, (char*)menu->unk78, 0,
                                         "ShowLoginScreen_AfterFailure", (char*)&g.rec, 1,
                                         (menu->unk70 & 0x8F) == 8);
-        result = menu->unk120 == 0;
+        result = menu->errorCode == 0;
     }
     return result;
 }

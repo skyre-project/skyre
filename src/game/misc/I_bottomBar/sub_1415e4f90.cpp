@@ -30,7 +30,7 @@ namespace {
 struct Struct_1415e4f90_item {
     Struct_1415e4f90_unk00* unk00;  // 00
     unsigned char _pad_8[0x50];
-    void* unk58;                        // 58
+    void* items;                        // 58  src: GUESS (low)
     long long unk60;                    // 60
 };
 static_assert(sizeof(Struct_1415e4f90_item) == 0x68, "Struct_1415e4f90_item layout");
@@ -49,7 +49,7 @@ extern "C" void sub_1415e4f90(UI_bottomBar* self /* src: GUESS (medium) */) {
             char* child;  // src: GUESS (medium)
             if (item->unk00 == (void*)Sizing_mpBoxSizer_vftable) {
                 // Native container: index into the item array directly, null when out of range.
-                char* items = (char*)item->unk58;  // src: GUESS (medium)
+                char* items = (char*)item->items;  // src: GUESS (medium)
                 if (childIdx < (unsigned long long)((item->unk60 - (long long)items) >> 3))
                     child = *(char**)(items + (size_t)childIdx * 8);
                 else

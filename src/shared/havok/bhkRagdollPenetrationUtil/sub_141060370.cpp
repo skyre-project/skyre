@@ -14,7 +14,7 @@ namespace {
 // Struct_141060370_tagRec: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060370_tagRec {
     unsigned char _pad_0[0x4C];
-    unsigned int unk4C;  // 4C
+    unsigned int tagWord;  // 4C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141060370_tagRec) == 0x50, "Struct_141060370_tagRec layout");
 }
@@ -23,7 +23,7 @@ namespace {
 // Struct_141060370_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_141060370_entry {
     unsigned char _pad_0[0x18];
-    unsigned long long unk18;  // 18
+    unsigned long long body;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_141060370_entry) == 0x20, "Struct_141060370_entry layout");
 }
@@ -65,12 +65,12 @@ extern "C" void sub_141060370(bhkRagdollPenetrationUtil* self /* src: GUESS (med
         bhkWorldObject* body = (bhkWorldObject*)zero;  // src: GUESS (medium)
         if (idx >= 0) {
             Struct_141060370_entry* entry = (Struct_141060370_entry*)((char**)idxRec->unk10)[(long long)idx];  // src: GUESS (medium)
-            if (entry != 0) body = (bhkWorldObject*)entry->unk18;
+            if (entry != 0) body = (bhkWorldObject*)entry->body;
         }
         if (body != 0) {
             Struct_141060370_tagRec* tagRec = (Struct_141060370_tagRec*)body->referencedObject;  // src: GUESS (medium)
             unsigned long long tagWord = zero;  // src: GUESS (medium)
-            if (tagRec != 0 && (char*)tagRec != (char*)-0x20) tagWord = tagRec->unk4C;
+            if (tagRec != 0 && (char*)tagRec != (char*)-0x20) tagWord = tagRec->tagWord;
             if (((tagWord >> 0xe) & 1) != 0) {
                 // bit 14 set: clear it on the sub-record, then remove the body from the world
                 HavokCollidableRecord* rec = bhkWorldObject_GetCollidable(body);  // src: GUESS (medium)

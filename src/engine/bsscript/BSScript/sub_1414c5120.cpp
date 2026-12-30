@@ -25,7 +25,7 @@ namespace {
 // Struct_1414c5120_chainHead: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1414c5120_chainHead {
     unsigned char _pad_0[0x10];
-    char* unk10;  // 10
+    char* freeNode;  // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c5120_chainHead) == 0x18, "Struct_1414c5120_chainHead layout");
 }
@@ -48,7 +48,7 @@ namespace {
 struct Struct_1414c5120_bucket {
     int unk00;  // 00
     unsigned char _pad_4[0x4];
-    void* unk08;                        // 08
+    void* ref;                        // 08  src: GUESS (medium)
     Struct_1414c5120_bucket* unk10;     // 10
 };
 static_assert(sizeof(Struct_1414c5120_bucket) == 0x18, "Struct_1414c5120_bucket layout");
@@ -97,10 +97,10 @@ retry:
             if (node->unk00 == *keyPtr) {
                 // Key exists: swap in the new value and release the old one.
                 newRef = *valuePtr;
-                oldRef = (volatile long*)node->unk08;
+                oldRef = (volatile long*)node->ref;
                 if (newRef != oldRef) {
                     if (newRef) _InterlockedIncrement(newRef);
-                    *(volatile long**)&node->unk08 = newRef;
+                    *(volatile long**)&node->ref = newRef;
                     if (oldRef && _InterlockedExchangeAdd(oldRef, -1) == 1) {
                         BSScript_Stack_Dtor((BSScript__Stack*)oldRef);
                         operator_delete_sized((char*)oldRef, 0xa0);
@@ -132,20 +132,20 @@ retry:
             // Occupant belongs in its home bucket: new node goes into the free slot, linked after the head.
             oldHead = (char*)bucket->unk10;
             freeNode->unk00 = *keyPtr;
-            *(volatile long**)&freeNode->unk08 = *valuePtr;
+            *(volatile long**)&freeNode->ref = *valuePtr;
             if (*valuePtr) _InterlockedIncrement(*valuePtr);
             *(char**)&freeNode->unk10 = oldHead;
             bucket->unk10 = freeNode;
         } else {
             // Occupant is out of its home bucket: move it to the free slot and put the new key in its place.
-            for (it = (Struct_1414c5120_it*)chainHead->unk10; (char*)it != (char*)bucket; it = (Struct_1414c5120_it*)it->unk10)
+            for (it = (Struct_1414c5120_it*)chainHead->freeNode; (char*)it != (char*)bucket; it = (Struct_1414c5120_it*)it->unk10)
                 chainHead = (Struct_1414c5120_chainHead*)it;
             _mm_storeu_si128((__m128i*)freeNode, _mm_loadu_si128((const __m128i*)bucket));
             freeNode->unk10 = bucket->unk10;
-            chainHead->unk10 = (char*)freeNode;
+            chainHead->freeNode = (char*)freeNode;
             nextNode = (char*)self->sentinel;
             bucket->unk00 = *keyPtr;
-            *(volatile long**)&bucket->unk08 = *valuePtr;
+            *(volatile long**)&bucket->ref = *valuePtr;
             if (*valuePtr) _InterlockedIncrement(*valuePtr);
             *(char**)&bucket->unk10 = nextNode;
         }
@@ -153,7 +153,7 @@ retry:
         // Bucket is empty: store the new entry directly.
         newNext = (char*)self->sentinel;
         bucket->unk00 = *keyPtr;
-        *(volatile long**)&bucket->unk08 = *valuePtr;
+        *(volatile long**)&bucket->ref = *valuePtr;
         if (*valuePtr) _InterlockedIncrement(*valuePtr);
         *(char**)&bucket->unk10 = newNext;
         --*(int*)&self->free;

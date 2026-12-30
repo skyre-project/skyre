@@ -51,7 +51,7 @@ namespace {
 // Struct_140834b30_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140834b30_entry {
     unsigned char _pad_0[0x14];
-    unsigned int unk14;  // 14
+    unsigned int handleId;  // 14  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140834b30_entry) == 0x18, "Struct_140834b30_entry layout");
 }
@@ -156,7 +156,7 @@ namespace {
 // Struct_140850ef0_threadLocal: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140850ef0_threadLocal {
     unsigned char _pad_0[0x2A08];
-    int unk2A08;  // 2A08
+    int threadGen;  // 2A08  src: GUESS (low)
     unsigned char _pad_2A0C[0x4];
 };
 static_assert(sizeof(Struct_140850ef0_threadLocal) == 0x2A10, "Struct_140850ef0_threadLocal layout");
@@ -394,7 +394,7 @@ bool CombatMagicCasterWard::CheckForIncomingProjectile(char* owner__p /* src: GU
         if (handleArray->unk10) {
             do {
                 Struct_140834b30_entry* entry = (Struct_140834b30_entry*)((char**)handleArray->unk00)[index];  // src: GUESS (medium)
-                unsigned handleId = entry->unk14;  // src: GUESS (medium)
+                unsigned handleId = entry->handleId;  // src: GUESS (medium)
                 char* resolved = 0;  // src: GUESS (medium)
                 BSPointerHandleManagerInterface_GetSmartPointer_7ed00(&handleId, &resolved);
                 HandleHold g(resolved);  // src: GUESS (low)
@@ -458,7 +458,7 @@ unsigned CombatMagicCasterWard::GetObjectType_140850ef0() {
     try {
         ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (medium) TEB->ThreadLocalStoragePointer
         Struct_140850ef0_threadLocal* threadLocal = (Struct_140850ef0_threadLocal*)tlsSlots[g_tls_index];  // src: GUESS (medium) per-thread data block for this index
-        int threadGen = threadLocal->unk2A08;  // src: GUESS (low) per-thread generation counter
+        int threadGen = threadLocal->threadGen;  // src: GUESS (low) per-thread generation counter
         if (CombatMagicCasterWard_GetObjectType_50ef0_guard <= threadGen)
             return CombatMagicCasterWard_GetObjectType_50ef0_static_int;
         crt_Init_thread_header(&CombatMagicCasterWard_GetObjectType_50ef0_guard);

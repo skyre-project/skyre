@@ -7,8 +7,8 @@ namespace {
 // Struct_1403df8c0_node: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1403df8c0_node {
     long long unk00;                    // 00
-    long long unk08;                    // 08
-    long long unk10;                    // 10
+    long long pout;                    // 08  src: GUESS (low)
+    long long next;                    // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_1403df8c0_node) == 0x18, "Struct_1403df8c0_node layout");
 }
@@ -23,14 +23,14 @@ extern "C" bool sub_1403df8c0(clib::BSTScatterTable* table /* src: GUESS (high) 
     if (entries != 0) {
         unsigned long long bucket = (table->capacity - 1u) & hash;  // src: GUESS (medium) bucket index from mask
         Struct_1403df8c0_node* node = (Struct_1403df8c0_node*)(entries + bucket * 0x18);  // src: GUESS (medium) first node in bucket
-        if (node->unk10 != 0) {
+        if (node->next != 0) {
             const long long wanted = *pkey;
             do {
                 if (node->unk00 == wanted) {
-                    *pout = node->unk08;
+                    *pout = node->pout;
                     found = true;
                 } else {
-                    node = (Struct_1403df8c0_node*)node->unk10;  // chain link
+                    node = (Struct_1403df8c0_node*)node->next;  // chain link
                 }
             } while (!found && (char*)node != (char*)table->sentinel);
         }

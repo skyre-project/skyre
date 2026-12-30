@@ -19,7 +19,7 @@ struct Struct_1414c3330_self {
     unsigned char _pad_0[0x810];
     int unk810;  // 810
     unsigned char _pad_814[0x4];
-    unsigned int unk818;  // 818
+    unsigned int index;  // 818  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1414c3330_self) == 0x81C, "Struct_1414c3330_self layout");
 }
@@ -43,7 +43,7 @@ extern "C" unsigned sub_1414c3330(Struct_1414c3330_self* self /* src: GUESS (med
     _mm_mfence();
     remaining = self->unk810;
     // Walk the ring from head, wrapping at 128 entries.
-    for (index = self->unk818; remaining; index = ((unsigned char)index + 1) & 0x7f) {
+    for (index = self->index; remaining; index = ((unsigned char)index + 1) & 0x7f) {
         --remaining;
         entry = (BSScript__Internal__IFuncCallQuery*)*(void**)((char*)self + 0x10 * index + 0x18);
         if (entry)

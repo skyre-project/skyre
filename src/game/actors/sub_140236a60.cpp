@@ -13,7 +13,7 @@ namespace {
 // Struct_140236a60_self: the part of an object this function uses; src: SHAPE (a view, class not known)
 struct Struct_140236a60_self {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* ownerRef;  // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140236a60_self) == 0x10, "Struct_140236a60_self layout");
 }
@@ -30,7 +30,7 @@ static_assert(sizeof(Struct_140236a60_entry_unk08) == 0x1B, "Struct_140236a60_en
 namespace {
 // Struct_140236a60_entry: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236a60_entry {
-    int unk00;  // 00
+    int entryVal;  // 00  src: GUESS (low)
     unsigned char _pad_4[0x4];
     Struct_140236a60_entry_unk08* unk08;  // 08
 };
@@ -60,8 +60,8 @@ static_assert(sizeof(Struct_140236a60_node_unk00) == 0x14, "Struct_140236a60_nod
 namespace {
 // Struct_140236a60_node: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140236a60_node {
-    Struct_140236a60_node_unk00* unk00;  // 00
-    void* unk08;                         // 08
+    Struct_140236a60_node_unk00* listItem;  // 00  src: GUESS (low)
+    void* next;                         // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140236a60_node) == 0x10, "Struct_140236a60_node layout");
 }
@@ -100,7 +100,7 @@ extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium
     unsigned* tagSlot = (unsigned*)(((char**)tls)[(unsigned long long)tlsIndex] + 0x768);  // src: GUESS (medium)
     TagScope scope(tagSlot, 0x62);  // src: GUESS (medium)
 
-    ownerRef = (TESObjectREFR*)self->unk08;
+    ownerRef = (TESObjectREFR*)self->ownerRef;
     container = ownerRef ? ownerRef->GetContainer() : 0;
     count = container->numContainerObjects;
     entries = (char**)container->containerObjects;
@@ -118,17 +118,17 @@ extern "C" void* sub_140236a60(Struct_140236a60_self* self /* src: GUESS (medium
         if (!node)
             goto L22;
         while (searching) {
-            if (node->unk00 && *(char**)node->unk00 == (char*)found)
+            if (node->listItem && *(char**)node->listItem == (char*)found)
                 searching = false;
             else
-                node = (Struct_140236a60_node*)node->unk08;
+                node = (Struct_140236a60_node*)node->next;
             if (!node)
                 goto L22;
         }
-        if (!node || !node->unk00)
+        if (!node || !node->listItem)
             goto L22;
-        entryVal = entry->unk00;
-        sum = node->unk00->unk10 + entryVal;
+        entryVal = entry->entryVal;
+        sum = node->listItem->unk10 + entryVal;
         if (sum > 0 || entryVal < 0)
             break;
         found = 0;
@@ -141,18 +141,18 @@ L24:
         listNode = (Struct_140236a60_node*)*(char***)self;
         if (listNode) {
             do {
-                listItem = (Struct_140236a60_listItem*)listNode->unk00;
+                listItem = (Struct_140236a60_listItem*)listNode->listItem;
                 if (listItem) {
                     found = (TESBoundObject*)listItem->unk00;
                     if (found->formType == 0x1f && found && listItem->unk10) {
-                        ownerRef = (TESObjectREFR*)self->unk08;
+                        ownerRef = (TESObjectREFR*)self->ownerRef;
                         ownerContainer = ownerRef ? (InventoryChanges*)ownerRef->GetContainer() : 0;
                         if (!TESContainer_HasItem(ownerContainer, found))  // src: GUESS (low)
                             break;
                     }
                 }
                 found = 0;
-                listNode = (Struct_140236a60_node*)listNode->unk08;
+                listNode = (Struct_140236a60_node*)listNode->next;
             } while (listNode);
         }
     }

@@ -12,7 +12,7 @@ namespace {
 // Struct_140ff19f0_cur: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140ff19f0_cur {
     unsigned char _pad_0[0x8];
-    char* unk08;  // 08
+    char* next;  // 08  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140ff19f0_cur) == 0x10, "Struct_140ff19f0_cur layout");
 }
@@ -30,7 +30,7 @@ extern "C" BSBound* /* src: FO4_PDB */ sub_140ff19f0(BSFadeNode* apObject /* nam
         if (cur) {
             // walk the next-pointer chain (+8) until the sentinel global is hit
             while ((char*)cur != BSBound_ms_RTTI) {
-                cur = (Struct_140ff19f0_cur*)cur->unk08;
+                cur = (Struct_140ff19f0_cur*)cur->next;
                 if (!cur)
                     goto fail;
             }

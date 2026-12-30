@@ -22,7 +22,7 @@ struct Struct_14033bdb0_tlsBase {
     unsigned char _pad_0[0x600];
     char unk600;  // 600
     unsigned char _pad_601[0x1F];
-    void* unk620;  // 620
+    void* pendingLoc;  // 620  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14033bdb0_tlsBase) == 0x628, "Struct_14033bdb0_tlsBase layout");
 }
@@ -37,7 +37,7 @@ extern "C" char sub_14033bdb0(TESObjectREFR* self /* src: GUESS (low) */, Opaque
     ModuleTlsBlock** tlsSlots = (ModuleTlsBlock**)__readgsqword(0x58);  // src: GUESS (low)
     Struct_14033bdb0_tlsBase* tlsBase = (Struct_14033bdb0_tlsBase*)tlsSlots[g_tls_index];  // src: GUESS (medium)
     *(unsigned long long*)outValue = 0;
-    Opaque_14033bdb0_pendingLoc* pendingLoc = (Opaque_14033bdb0_pendingLoc*)tlsBase->unk620;  // src: GUESS (low)
+    Opaque_14033bdb0_pendingLoc* pendingLoc = (Opaque_14033bdb0_pendingLoc*)tlsBase->pendingLoc;  // src: GUESS (low)
     if (pendingLoc) {
         typedef void* (*F1)(char*);
         BGSLocation* loc = (BGSLocation*)((F1)TESQuest_GetAliasedLoc)((char*)pendingLoc);  // src: GUESS (medium)

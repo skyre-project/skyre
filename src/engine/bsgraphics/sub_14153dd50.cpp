@@ -7,7 +7,7 @@
 namespace {
 // Struct_14153dd50_ctx: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14153dd50_ctx {
-    void* unk00;                        // 00
+    void* renderObj;                        // 00  src: GUESS (low)
     char unk08;                         // 08
     unsigned char _pad_9[0x7];
 };
@@ -79,13 +79,13 @@ extern "C" int sub_14153dd50(Struct_14153dd50_ctx* ctx /* src: GUESS (medium) */
         g_BSGraphics_Renderer_Init_07b70_int_22 = 0;
         g_BSGraphics_Renderer_Init_07b70_int = dirtyFlags | 4u;
     }
-    BSImagespaceShader* renderObj = (BSImagespaceShader*)ctx->unk00;  // src: GUESS (medium)
+    BSImagespaceShader* renderObj = (BSImagespaceShader*)ctx->renderObj;  // src: GUESS (medium)
     float params[2];  // src: GUESS (medium)
     params[0] = scale;
     params[1] = fClampScale_Display;
     if (renderObj) {
         sub_14158abb0(renderObj, params, dirtyBits);
-        BSImagespaceShader_Render_65090(ctx->unk00, 0);
+        BSImagespaceShader_Render_65090(ctx->renderObj, 0);
     }
     if (g_BSGraphics_Renderer_Init_07b70_index_3) {
         g_BSGraphics_RenderLocalMap_pStateCache |= 0x80u;

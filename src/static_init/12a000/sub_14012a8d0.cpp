@@ -6,7 +6,7 @@ namespace {
 // Struct_14012a8d0_a1: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14012a8d0_a1 {
     unsigned char _pad_0[0x38];
-    char* unk38;                        // 38
+    char* ownTarget;                        // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14012a8d0_a1) == 0x40, "Struct_14012a8d0_a1 layout");
 }
@@ -22,11 +22,11 @@ static_assert(sizeof(Struct_14012a8d0_a2) == 0x40, "Struct_14012a8d0_a2 layout")
 extern "C" void std_Func_class_Reset_move(void* dest, void* other);  // 14012a9a0
 
 extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (low) */, Struct_14012a8d0_a2* other /* src: GUESS (medium) */) {
-    char* unk38 = object->unk38;
+    char* unk38 = object->ownTarget;
     if (unk38 != (char*)object) {
         char* r = other->unk38;
         if (r != (char*)other) {
-            object->unk38 = r;
+            object->ownTarget = r;
             other->unk38 = unk38;
             return (long long)r;
         }
@@ -37,14 +37,14 @@ extern "C" long long sub_14012a8d0(Struct_14012a8d0_a1* object /* src: GUESS (lo
         if (unk38) {
             if (unk38 == (char*)object) {
                 savedTarget = (char*)(*(void* (**)(void*, void*))(*(char**)unk38 + 8))(unk38, local);
-                char* ownTarget = object->unk38;
+                char* ownTarget = object->ownTarget;
                 if (!ownTarget)
                     goto L10;
                 (*(void (**)(void*, bool))(*(char**)ownTarget + 0x20))(ownTarget, ownTarget != (char*)object);
             } else {
                 savedTarget = unk38;
             }
-            object->unk38 = 0;
+            object->ownTarget = 0;
         }
     L10:
         std_Func_class_Reset_move(object, other);

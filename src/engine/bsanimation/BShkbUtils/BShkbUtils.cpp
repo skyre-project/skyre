@@ -59,7 +59,7 @@ namespace {
 // Struct_140bdf7c0_extra: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140bdf7c0_extra {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* items;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x8];
     unsigned int unk28;  // 28
     unsigned char _pad_2C[0x4];
@@ -72,7 +72,7 @@ struct Struct_140bdf7c0_a4 {
     void* unk00;                        // 00
     unsigned int unk08;                 // 08
     unsigned char _pad_C[0x4];
-    unsigned int unk10;  // 10
+    unsigned int count;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
 };
 static_assert(sizeof(Struct_140bdf7c0_a4) == 0x18, "Struct_140bdf7c0_a4 layout");
@@ -140,7 +140,7 @@ struct Struct_140c40b40_buf {
     unsigned char _pad_1[0x107];
     void* unk108;                       // 108
     unsigned short unk110;              // 110
-    unsigned short unk112;              // 112
+    unsigned short capacity;              // 112  src: GUESS (low)
     unsigned char _pad_114[0x4];
 };
 static_assert(sizeof(Struct_140c40b40_buf) == 0x118, "Struct_140c40b40_buf layout");
@@ -181,14 +181,14 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
     Struct_140bdf7c0_extra* extra = (Struct_140bdf7c0_extra*)object->GetExtraData(&g_strBSBoneLOD);
     unsigned int lo = 0;
     if (extra) {
-        unsigned* pSize = (unsigned*)&lodArray->unk10;
+        unsigned* pSize = (unsigned*)&lodArray->count;
         {
             ReserveFunctor fn(((char*)lodArray));
             BSTArrayBase_SetAllocSize(pSize, &fn.vftable, lodArray->unk08, extra->unk28, 8);
         }
         for (unsigned int i = 0; i < extra->unk28; ++i) {
             uint16_t found = 0;
-            char* items = (char*)extra->unk18;
+            char* items = (char*)extra->items;
             float val = (float)(int64_t)*(uint32_t*)(items + 0x10ULL * i);
             const char* name = *(const char**)(items + 0x10ULL * i + 8);
             if (name) {
@@ -216,7 +216,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
         }
     }
 
-    unsigned int count = lodArray->unk10;
+    unsigned int count = lodArray->count;
     if (count > 1) {
         unsigned int last = count - 1;
         if (last) {
@@ -248,7 +248,7 @@ unsigned int BShkbUtils::SetupBoneLODArray(hkaSkeleton* skeleton /* src: GUESS (
             char cmpDummy;
             if (hi)
                 QuickSortFloatKeyRecords(lodArray, &cmpDummy, 0, hi - 1);
-            count = lodArray->unk10 - 1;
+            count = lodArray->count - 1;
             if (hi < count)
                 return QuickSortFloatKeyRecords(lodArray, &cmpDummy, hi + 1, last);
         }
@@ -380,7 +380,7 @@ char BShkbUtils::RetrieveEventNamesAndIDsFromSymbolLinker(clib::BSTScatterTableB
 char* BShkbUtils::BuildNodePath(hkbBehaviorGraph* self, u64* srcTag /* src: GUESS (medium) */, void* buf__p) {
     SKD_FN(140c40b40);
     Struct_140c40b40_buf* buf /* src: GUESS (medium) */ = (Struct_140c40b40_buf*)buf__p;
-    unsigned short capacity = buf->unk112;  // src: GUESS (medium)
+    unsigned short capacity = buf->capacity;  // src: GUESS (medium)
     char* bufData;  // src: GUESS (medium)
     unsigned int bufSize;  // src: GUESS (medium)
     if (capacity) {
@@ -391,7 +391,7 @@ char* BShkbUtils::BuildNodePath(hkbBehaviorGraph* self, u64* srcTag /* src: GUES
         buf->unk108 = buf;
         bufData = (char*)buf;
         bufSize = 0x104;
-        buf->unk112 = 0x104;
+        buf->capacity = 0x104;
     }
     if (bufData) {
         if (bufData != str_Empty_19) {

@@ -73,12 +73,12 @@ namespace {
 // Struct_140d90880_pass: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d90880_pass {
     void* unk00;                        // 00
-    void* unk08;                        // 08
+    void* mat;                        // 08  src: GUESS (low)
     void* unk10;                        // 10
     unsigned char _pad_18[0x10];
     unsigned char unk28;  // 28
     unsigned char _pad_29[0x3F];
-    char* unk68;  // 68
+    char* context;  // 68  src: GUESS (low)
     unsigned char _pad_70[0x8];
     char* unk78;  // 78
 };
@@ -92,7 +92,7 @@ namespace {
 // Struct_140d90880_c68: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d90880_c68 {
     unsigned char _pad_0[0x18];
-    void* unk18;  // 18
+    void* renderer;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x4];
     unsigned int unk24;  // 24
 };
@@ -139,8 +139,8 @@ struct alignas(16) Mat4x4 {
 
 // locals: src: GUESS (confidence: medium) (named from their use)
 extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) */, Struct_140d90880_pass* pass /* src: GUESS (low) */) {
-    Struct_140d90880_c68* ctx68 = (Struct_140d90880_c68*)pass->unk68;
-    GRenderer* renderer = (GRenderer*)ctx68->unk18;
+    Struct_140d90880_c68* ctx68 = (Struct_140d90880_c68*)pass->context;
+    GRenderer* renderer = (GRenderer*)ctx68->renderer;
     if (!renderer)
         return;
 
@@ -148,7 +148,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     GFxMatrix2D_SetIdentity((unsigned long long*)&mat39);
 
     if (!pass->unk28) {
-        const float* srcMat = (const float*)pass->unk08;
+        const float* srcMat = (const float*)pass->mat;
         mat39.m[0] = srcMat[0];
         mat39.m[1] = srcMat[1];
         mat39.m[2] = srcMat[2];
@@ -191,7 +191,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
         Opaque_140d90880_m3d* m3d = (Opaque_140d90880_m3d*)GFxCharacter_GetLocalMatrix3D((char*)self, tmp53);
         mat45 = mat49;
         MultiplyMatrix4x4((float*)&mat49, (const float*)m3d, (const float*)&mat45);
-        void* r = ((Struct_140d90880_unk68*)pass->unk68)->unk18;
+        void* r = ((Struct_140d90880_unk68*)pass->context)->unk18;
         ((GRenderer*)r)->vtbl->SetWorld3D((GRenderer*)r, &mat49);
         pass->unk10 = &mat49;
         _mm_storeu_ps(&mat39.m[0], g_MapMenu_GetVisibleRect_vector);
@@ -205,7 +205,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
             rect54.f[3] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Top ||
             rect54.f[2] < ((GFxMovieRoot*)boundsObj)->VisibleFrameRect ||
             ((GFxMovieRoot*)boundsObj)->VisibleFrameRect_Right < rect54.f[0]) {
-            Struct_140d90880_c68* context = (Struct_140d90880_c68*)pass->unk68;
+            Struct_140d90880_c68* context = (Struct_140d90880_c68*)pass->context;
             if ((context->unk24 & 0x100) == 0)
                 return;
         }
@@ -372,7 +372,7 @@ extern "C" void sub_140d90880(GFxEditTextCharacter* self /* src: GUESS (medium) 
     }
 
     if (pass->unk28) {
-        void* r = ((Struct_140d90880_unk68*)pass->unk68)->unk18;
+        void* r = ((Struct_140d90880_unk68*)pass->context)->unk18;
         ((GRenderer*)r)->vtbl->SetWorld3D((GRenderer*)r, (void*)pMat3D);
     }
 

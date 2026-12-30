@@ -95,7 +95,7 @@ namespace {
 // Struct_140d25770_v40: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_140d25770_v40 {
     unsigned char _pad_0[0xF0];
-    Struct_140d25770_v41* unkF0;  // F0
+    Struct_140d25770_v41* globalContext;  // F0  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140d25770_v40) == 0xF8, "Struct_140d25770_v40 layout");
 }
@@ -141,7 +141,7 @@ namespace {
 // Struct_140d25770_v14: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140d25770_v14 {
     long long unk00;                    // 00
-    unsigned long long unk08;           // 08
+    unsigned long long argCount;           // 08  src: GUESS (medium)
     unsigned long long unk10;           // 10
     int unk18;                          // 18
     unsigned char _pad_1C[0x4];
@@ -276,7 +276,7 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
         do {
             Struct_140d25770_v15* object = (Struct_140d25770_v15*)GASStringManager_CreateStringNode_09c80(self->unk00->unkF0->unk4F8, (const char*)(self->unk10 + copy));
             ++object->unk10;
-            unsigned long long unk08 = unkA0->unk08;
+            unsigned long long unk08 = unkA0->argCount;
             unsigned long long newArgCount = asFunctionObject->unkA8 + 1;
             if (newArgCount >= unk08) {
                 if (newArgCount >= unkA0->unk10)
@@ -295,7 +295,7 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
                     GArrayDataBase_GASAsFunctionObject_ArgSpec_Reserve(unkA0, unkA0, newArgCount);
                 asFunctionObject = (Struct_140d25770_v6*)savedAsFunctionObject;
             }
-            unkA0->unk08 = newArgCount;
+            unkA0->argCount = newArgCount;
             if (newArgCount > unk08) {
                 int* cursor = (int*)&((Struct_140d25770_unk18_el*)unkA0->unk00)[unk08];
                 unsigned long long addedCount = newArgCount - unk08;
@@ -307,7 +307,7 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
                     ++unk20->unk10;
                     --addedCount;
                 } while (addedCount);
-                newArgCount = unkA0->unk08;
+                newArgCount = unkA0->argCount;
             }
             long long argumentEnd = unkA0->unk00 + 0x10 * newArgCount;
             *(int*)(argumentEnd - 0x10) = 0;
@@ -373,7 +373,7 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
     }
     Struct_140d25770_v40* envRef = (Struct_140d25770_v40*)self->unk00;
     hashKey = 7;
-    Struct_140d25770_v41* globalContext = envRef->unkF0;
+    Struct_140d25770_v41* globalContext = envRef->globalContext;
     long long* prototypePtr = GHash_int_Get(&globalContext->unk500, &hashKey);
     if (!prototypePtr) {
         GASGlobalContext_ResolveFunctionName(globalContext, &globalContext->unk48);
@@ -381,7 +381,7 @@ extern "C" void sub_140d25770(Struct_140d25770_a1* self /* src: GUESS (medium) *
         envRef = (Struct_140d25770_v40*)self->unk00;
     }
     long long protoPtr = prototypePtr ? *prototypePtr : 0;
-    GASFunctionObject_SetProtoAndCtor(constructor.a, &envRef->unkF0, protoPtr);
+    GASFunctionObject_SetProtoAndCtor(constructor.a, &envRef->globalContext, protoPtr);
     long long functionObject = savedAsFunctionObject;
     GASFunctionObject_SetPrototype(savedAsFunctionObject, &self->unk00->unkF0, pprototype);
     if (!stringNode->unk18) {

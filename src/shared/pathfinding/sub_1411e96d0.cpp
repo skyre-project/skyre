@@ -24,12 +24,12 @@ namespace {
 // Struct_1411e96d0_self: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_1411e96d0_self {
     unsigned char _pad_0[0x4];
-    int unk04;  // 04
+    int count;  // 04  src: GUESS (low)
     unsigned char _pad_8[0x4];
     unsigned int unk0C;  // 0C
     unsigned char _pad_10[0x8];
     void* unk18;                        // 18
-    void* unk20;                        // 20
+    void* entries;                        // 20  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411e96d0_self) == 0x28, "Struct_1411e96d0_self layout");
 }
@@ -38,9 +38,9 @@ extern "C" void EmptyFunction_e9c10(void*, void*);  // 1411e9c10
 
 extern "C" void sub_1411e96d0(Struct_1411e96d0_self* self /* src: GUESS (high) */) {
     try {
-        Struct_1411e96d0_entries* entries = (Struct_1411e96d0_entries*)self->unk20;  // src: GUESS (medium) array base at +0x20
+        Struct_1411e96d0_entries* entries = (Struct_1411e96d0_entries*)self->entries;  // src: GUESS (medium) array base at +0x20
         if (entries) {
-            int count = self->unk04;  // src: GUESS (medium) entry count at +4
+            int count = self->count;  // src: GUESS (medium) entry count at +4
             if (count) {
                 do {
                     --count;
@@ -51,14 +51,14 @@ extern "C" void sub_1411e96d0(Struct_1411e96d0_self* self /* src: GUESS (high) *
                     }
                     ++entries;
                 } while (count);
-                entries = (Struct_1411e96d0_entries*)self->unk20;
+                entries = (Struct_1411e96d0_entries*)self->entries;
             }
             ScrapHeap_Deallocate((ScrapHeap*)self->unk18, entries);
-            *(unsigned long long*)&self->unk04 = 0;
-            self->unk20 = 0;
+            *(unsigned long long*)&self->count = 0;
+            self->entries = 0;
             self->unk0C = 0;
         } else {
-            *(unsigned long long*)&self->unk04 = 0;
+            *(unsigned long long*)&self->count = 0;
             self->unk0C = 0;
         }
     } catch (...) {

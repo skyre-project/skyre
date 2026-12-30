@@ -5,12 +5,12 @@ namespace {
 struct Struct_1411ad400_self {
     unsigned char _pad_0[0x158];
     unsigned char unk158[0x18];         // 158  src: SHAPE (embedded object: address only)
-    unsigned int unk170;                // 170
+    unsigned int pendingStart;                // 170  src: GUESS (low)
     unsigned char _pad_174[0x2C];
     int unk1A0;  // 1A0
     unsigned char _pad_1A4[0xC];
     void* unk1B0;                       // 1B0
-    long long unk1B8;                   // 1B8
+    long long count;                   // 1B8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411ad400_self) == 0x1C0, "Struct_1411ad400_self layout");
 }
@@ -29,7 +29,7 @@ struct Struct_1411ad400_slots {
     int unk0C;                          // 0C
     int unk10;                          // 10
     unsigned char _pad_14[0x4];
-    void* unk18;  // 18
+    void* slotArr;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411ad400_slots) == 0x20, "Struct_1411ad400_slots layout");
 }
@@ -53,26 +53,26 @@ extern "C" void sub_1411ad400(Struct_1411ad400_self* self /* src: GUESS (medium)
         if (slots->unk0C > 0) {
             long long byteOff = 0;  // src: GUESS (medium)
             do {
-                char* slotArr = (char*)slots->unk18;  // src: GUESS (medium)
+                char* slotArr = (char*)slots->slotArr;  // src: GUESS (medium)
                 Opaque_1411ad400_entry* entry = (Opaque_1411ad400_entry*)*(void**)(slotArr + byteOff);  // src: GUESS (medium)
-                if (entry && self->unk1B8) {
-                    long long count = self->unk1B8;  // src: GUESS (medium)
+                if (entry && self->count) {
+                    long long count = self->count;  // src: GUESS (medium)
                     ((void (*)(char*, void*, long long))(void*)png_calculate_crc)((char*)self, entry, count);
                     png_write_data_a1850((char*)self, entry, count);
                 }
-                png_free(self, *(void**)((char*)slots->unk18 + byteOff));
+                png_free(self, *(void**)((char*)slots->slotArr + byteOff));
                 ++i;
-                *(long long*)((char*)slots->unk18 + byteOff) = 0;
+                *(long long*)((char*)slots->slotArr + byteOff) = 0;
                 byteOff += 8;
             } while (i < slots->unk0C);
         }
         if (slots->unk10)
-            png_free(self, slots->unk18);
-        slots->unk18 = 0;
-        unsigned int pendingStart = self->unk170;  // src: GUESS (low)
-        if (pendingStart < *(unsigned int*)&self->unk1B8 && self->unk1B0 &&
-            (self->unk1B8 - (long long)pendingStart) != 0) {
-            long long count = self->unk1B8 - (long long)pendingStart;  // src: GUESS (low)
+            png_free(self, slots->slotArr);
+        slots->slotArr = 0;
+        unsigned int pendingStart = self->pendingStart;  // src: GUESS (low)
+        if (pendingStart < *(unsigned int*)&self->count && self->unk1B0 &&
+            (self->count - (long long)pendingStart) != 0) {
+            long long count = self->count - (long long)pendingStart;  // src: GUESS (low)
             ((void (*)(char*, void*, long long))(void*)png_calculate_crc)((char*)self, self->unk1B0, count);
             png_write_data_a1850((char*)self, self->unk1B0, count);
         }

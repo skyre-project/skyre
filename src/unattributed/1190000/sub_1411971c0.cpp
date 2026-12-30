@@ -6,7 +6,7 @@ namespace {
 // Struct_1411971c0_png: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1411971c0_png {
     unsigned char _pad_0[0x3F8];
-    int unk3F8;  // 3F8
+    int count;  // 3F8  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1411971c0_png) == 0x3FC, "Struct_1411971c0_png layout");
 }
@@ -22,7 +22,7 @@ static_assert(sizeof(Struct_1411971c0_name) == 0x8, "Struct_1411971c0_name layou
 extern "C" int sub_1411971c0(const Struct_1411971c0_png* png /* src: GUESS (high) */, const Struct_1411971c0_name* name /* src: GUESS (high) */) {
     if (!png && !name)
         return 0;
-    int count = png->unk3F8;  // src: GUESS (high)
+    int count = png->count;  // src: GUESS (high)
     if (count <= 0)
         return 0;
     const unsigned char* p = *(const unsigned char* const*)((const char*)png + 0x400) + 5 * count - 5;  // src: GUESS (high)

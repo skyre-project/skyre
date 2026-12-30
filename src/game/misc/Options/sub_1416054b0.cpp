@@ -20,7 +20,7 @@ struct Struct_1416054b0_button {
     float unk5C;                        // 5C  the margin above and below
     unsigned char _pad_60[0x4];
     int unk64;                          // 64  its state
-    UI_Text3* unk68;                    // 68  its text
+    UI_Text3* label;                    // 68  its text  src: GUESS (low)
     unsigned char _pad_70[0x38];
 };
 static_assert(sizeof(Struct_1416054b0_button) == 0xA8, "Struct_1416054b0_button layout");
@@ -29,11 +29,11 @@ static_assert(sizeof(Struct_1416054b0_button) == 0xA8, "Struct_1416054b0_button 
 struct Struct_1416054b0_page {
     unsigned char _pad_0[0x80];
     UI_image* unk80;                               // 80  the frame
-    UI_image* unk88;                               // 88  the highlight behind the last row of the upper group
+    UI_image* highlight;                               // 88  the highlight behind the last row of the upper group  src: GUESS (low)
     UI_Text3* unk90;                               // 90  the title
     Struct_1416054b0_button* unk98;                // 98  music on / off
     Struct_1416054b0_button* unkA0;                // A0  the check for missing creations
-    msvc::Vector<Struct_1416054b0_button*> unkA8;  // A8  all buttons, in the order the player goes through them
+    msvc::Vector<Struct_1416054b0_button*> list;  // A8  all buttons, in the order the player goes through them  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1416054b0_page) == 0xC0, "Struct_1416054b0_page layout");
 
@@ -114,15 +114,15 @@ __forceinline void StyleRow(UI_Text3* text) {
 
 // UI_Button3::SetLabel as retail inlined it (without the test of the new text).
 __forceinline void PutLabel(Struct_1416054b0_button* button, UI_Text3* label) {
-    UI_Text3* old = button->unk68;
+    UI_Text3* old = button->label;
     if (old == label)
         return;
     if (old) {
         ui::Slots(button)->RemoveChild(old);
-        if (button->unk68)
-            ui::Slots(button->unk68)->Destroy(true);
+        if (button->label)
+            ui::Slots(button->label)->Destroy(true);
     }
-    button->unk68 = label;
+    button->label = label;
     ui::Slots(label)->SetParent((UI_element*)button);
     UI_Button3_SetState_f1f60(button, button->unk64);
 }
@@ -139,7 +139,7 @@ __forceinline void OnClick(Struct_1416054b0_button* button, Struct_1416054b0_pag
 
 // std::vector::push_back.
 __forceinline void AddButton(Struct_1416054b0_page* page, Struct_1416054b0_button* const& button) {
-    msvc::Vector<Struct_1416054b0_button*>& list = page->unkA8;
+    msvc::Vector<Struct_1416054b0_button*>& list = page->list;
     if (list.last == list.endOfBlock) {
         std_vector_T_Emplace_reallocate_37f30(&list, list.last, &button);
     } else {
@@ -154,17 +154,17 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
     ui::SetPicture(page->unk80, ui::FindPicture(kPicture_Frame));
     ui::SetRect(page->unk80, 720.0f, 330.0f, 3120.0f, 1830.0f);
 
-    UI_image* highlight = page->unk88;
+    UI_image* highlight = page->highlight;
     ui::SetPicture(highlight, ui::FindPicture(kPicture_Highlight));
-    page->unk88->unk59 = 1;  // drawn in nine parts
-    page->unk88->unk70 = 0.2f;
-    page->unk88->unk78 = 0.2f;
-    page->unk88->unk80 = 0.2f;
-    page->unk88->unk88 = 0.2f;
-    page->unk88->unk6C = 10.0f;
-    page->unk88->unk74 = 10.0f;
-    page->unk88->unk7C = 10.0f;
-    page->unk88->unk84 = 10.0f;
+    page->highlight->unk59 = 1;  // drawn in nine parts
+    page->highlight->unk70 = 0.2f;
+    page->highlight->unk78 = 0.2f;
+    page->highlight->unk80 = 0.2f;
+    page->highlight->unk88 = 0.2f;
+    page->highlight->unk6C = 10.0f;
+    page->highlight->unk74 = 10.0f;
+    page->highlight->unk7C = 10.0f;
+    page->highlight->unk84 = 10.0f;
 
     UIComponent_SetLabelText(page->unk90, StringInternMap_GetOrInsert("Options"));
     SetFontSize(page->unk90, 85.0f);
@@ -194,7 +194,7 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
         PutLabel(page->unkA0, text);
         PlaceRow(page->unkA0, 640.0f, 750.0f);
         OnClick(page->unkA0, page, sub_141604b90);
-        ui::SetRect(page->unk88, 740.0f, 640.0f, 3090.0f, 750.0f);
+        ui::SetRect(page->highlight, 740.0f, 640.0f, 3090.0f, 750.0f);
         AddButton(page, page->unkA0);
 
         // Update all.
@@ -205,7 +205,7 @@ extern "C" void sub_1416054b0(Struct_1416054b0_page* page /* src: GUESS (high) *
         bottom = 890.0f;
         PlaceRow(button, top, bottom);
         OnClick(button, page, Options_AskUpdateAll);
-        ui::SetRect(page->unk88, 740.0f, 780.0f, 3090.0f, 890.0f);
+        ui::SetRect(page->highlight, 740.0f, 780.0f, 3090.0f, 890.0f);
         AddButton(page, button);
     }
 

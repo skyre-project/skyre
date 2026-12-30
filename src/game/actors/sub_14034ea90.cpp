@@ -21,7 +21,7 @@ namespace {
 // Struct_14034ea90_record: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14034ea90_record {
     unsigned char _pad_0[0x60];
-    unsigned int unk60;  // 60
+    unsigned int flags;  // 60  src: GUESS (low)
     unsigned char _pad_64[0x4];
 };
 static_assert(sizeof(Struct_14034ea90_record) == 0x68, "Struct_14034ea90_record layout");
@@ -46,7 +46,7 @@ extern "C" char sub_14034ea90(SCRIPT_PARAMETER* apParameters /* name src: FO4_PD
         if (actor) {
             s64 index = modIndex;  // src: GUESS (medium) (widened actor-value index)
             Struct_14034ea90_record* record = (Struct_14034ea90_record*)((char**)g_ActorValueList_ctor_pTable)[index + 1];  // src: GUESS (medium) (actor-value record table entry)
-            unsigned flags = record->unk60;  // src: GUESS (medium) (record flags word)
+            unsigned flags = record->flags;  // src: GUESS (medium) (record flags word)
             if ((flags & 0x4000) == 0) {
                 float modValue = (flags & 0x200) ? -value : fabsf(value);  // src: GUESS (medium) (sign taken from record flag 0x200)
                 actor->ApplyActorValueDelta(modIndex, modValue);

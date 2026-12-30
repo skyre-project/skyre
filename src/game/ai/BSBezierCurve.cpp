@@ -15,7 +15,7 @@ struct Struct_141574900_a1 {
     unsigned char _pad_0[0x18];
     unsigned long long unk18;  // 18
     unsigned char _pad_20[0x8];
-    unsigned int unk28;  // 28
+    unsigned int count;  // 28  src: GUESS (low)
     unsigned char _pad_2C[0x4];
 };
 static_assert(sizeof(Struct_141574900_a1) == 0x30, "Struct_141574900_a1 layout");
@@ -27,7 +27,7 @@ static_assert(sizeof(Struct_141574900_a1) == 0x30, "Struct_141574900_a1 layout")
 float BSBezierCurve::QApproximateLength() {
     SKD_FN(141574900);
     const Struct_141574900_a1* curve = (const Struct_141574900_a1*)this;
-    uint32_t count = curve->unk28;
+    uint32_t count = curve->count;
     if (count) {
         const char* data = (const char* const)curve->unk18;
         return ((Struct_141574900_data_el*)data)[(count - 1)].unk0C;

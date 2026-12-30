@@ -8,7 +8,7 @@ namespace {
 // Struct_1412be2b0_self2: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1412be2b0_self2 {
     unsigned char _pad_0[0x38];
-    char* unk38;  // 38
+    char* function;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1412be2b0_self2) == 0x40, "Struct_1412be2b0_self2 layout");
 }
@@ -56,7 +56,7 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
         typedef volatile unsigned long long v12_ff_t;
         v12_ff_t& copy = *reinterpret_cast<v12_ff_t*>(v11_ff + 0x38);
         copy = 0;
-        char* unk38 = self2->unk38;
+        char* unk38 = self2->function;
         if (unk38)
             copy = ((unsigned long long (*)(void*, void*))(*(void***)unk38)[0])(unk38, buffer);
         struct {
@@ -67,10 +67,10 @@ extern "C" unsigned long long sub_1412be2b0(void* object /* src: GUESS (low) */,
         unk58 = queryResult.object->unk58;
         SharedRel g = {queryResult.block};
     }
-    char* function = self2->unk38;
+    char* function = self2->function;
     if (function) {
         ((void (*)(void*, bool))(*(void***)function)[4])(function, function != (char*)self2);
-        self2->unk38 = 0;
+        self2->function = 0;
     }
     return unk58;
 }

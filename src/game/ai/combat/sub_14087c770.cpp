@@ -14,7 +14,7 @@ static_assert(sizeof(Struct_14087c770_unk00) == 0x140, "Struct_14087c770_unk00 l
 namespace {
 // Struct_14087c770_combatData: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14087c770_combatData {
-    Struct_14087c770_unk00* unk00;  // 00
+    Struct_14087c770_unk00* thread;  // 00  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14087c770_combatData) == 0x8, "Struct_14087c770_combatData layout");
 }
@@ -32,13 +32,13 @@ extern "C" void CombatBehaviorThread_SetStatus(void* a, void* b);  // 1408732d0
 extern "C" void sub_14087c770(char* self /* src: GUESS (low) */) {
     // Per-thread slot lookup: TLS array indexed by DAT_14369a278, then combat data at +0x6A0.
     Struct_14087c770_combatData* combatData = (Struct_14087c770_combatData*)(((char**)__readgsqword(0x58))[g_tls_index] + 0x6A0);  // src: GUESS (medium)
-    unsigned int entryIndex = ValueChildSelector_SelectChild(self + 1, combatData->unk00->unk138, 0xFFFFFFFFu);  // src: GUESS (medium)
-    Opaque_14087c770_thread* thread = (Opaque_14087c770_thread*)combatData->unk00;  // src: GUESS (medium)
+    unsigned int entryIndex = ValueChildSelector_SelectChild(self + 1, combatData->thread->unk138, 0xFFFFFFFFu);  // src: GUESS (medium)
+    Opaque_14087c770_thread* thread = (Opaque_14087c770_thread*)combatData->thread;  // src: GUESS (medium)
     if (entryIndex != 0xFFFFFFFFu) {
         CombatBehaviorThread_Descend(thread, (char*)(unsigned long long)entryIndex);
         return;
     }
     // No matching entry: fall back to the default step, then ascend.
     CombatBehaviorThread_SetStatus(thread, (char*)1);
-    CombatBehaviorThread_Ascend(combatData->unk00);
+    CombatBehaviorThread_Ascend(combatData->thread);
 }

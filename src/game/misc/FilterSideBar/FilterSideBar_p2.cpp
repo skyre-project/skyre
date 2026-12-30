@@ -54,10 +54,10 @@ namespace {
 struct Struct_14161e830_dial {
     unsigned char _pad_0[0x70];
     float unk70;                        // 70
-    float unk74;                        // 74
+    float prev;                        // 74  src: GUESS (low)
     float unk78;                        // 78
     unsigned int unk7C;                 // 7C
-    float unk80;                        // 80
+    float alt;                        // 80  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_dial) == 0x84, "Struct_14161e830_dial layout");
 }
@@ -66,9 +66,9 @@ namespace {
 // Struct_14161e830_frame: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161e830_frame {
     unsigned char _pad_0[0x10];
-    float unk10;  // 10
+    float frameMin;  // 10  src: GUESS (low)
     unsigned char _pad_14[0x4];
-    float unk18;  // 18
+    float frameMax;  // 18  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161e830_frame) == 0x1C, "Struct_14161e830_frame layout");
 }
@@ -255,7 +255,7 @@ struct Struct_14161e830_elemA {
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float screenH;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x4];
 };
 static_assert(sizeof(Struct_14161e830_elemA) == 0x20, "Struct_14161e830_elemA layout");
@@ -267,7 +267,7 @@ struct Struct_14161e830_elemB {
     unsigned char _pad_8[0x4];
     unsigned char unk0C[0x8];           // 0C
     unsigned int unk14;                 // 14
-    float unk18;                        // 18
+    float screenH;                        // 18  src: GUESS (low)
     unsigned char _pad_1C[0x50];
     unsigned int unk6C;  // 6C
     unsigned char _pad_70[0x4];
@@ -460,8 +460,8 @@ struct Struct_14161d150_record {
     unsigned char _pad_80[0x28];
     char* unkA8;  // A8
     unsigned char _pad_B0[0x18];
-    unsigned int unkC8;                 // C8
-    unsigned int unkCC;                 // CC
+    unsigned int idLow;                 // C8  src: GUESS (low)
+    unsigned int idHigh;                 // CC  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d150_record) == 0xD0, "Struct_14161d150_record layout");
 }
@@ -469,8 +469,8 @@ namespace {
 // Struct_14161d150_entry: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_14161d150_entry {
     unsigned char _pad_0[0x8];
-    unsigned int unk08;                 // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int idLow;                 // 08  src: GUESS (low)
+    unsigned int idHigh;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14161d150_entry) == 0x10, "Struct_14161d150_entry layout");
 }
@@ -724,17 +724,17 @@ void FilterSideBar::UpdateLayout_14161e830() {
         Struct_14161e830_frame* frame = (Struct_14161e830_frame*)this->unkD8;  // src: GUESS (medium) frame element
         float scale = g_MenuManager_UpdateViewportLayout_float;  // src: GUESS (low) global scale factor
         float screenH = (float)g_MenuManager_UpdateViewportLayout_int_3 / scale;  // src: GUESS (medium) screen height
-        float frameMax = frame->unk18;  // src: GUESS (medium) frame top bound
-        float frameMin = frame->unk10;  // src: GUESS (medium) frame bottom bound
+        float frameMax = frame->frameMax;  // src: GUESS (medium) frame top bound
+        float frameMin = frame->frameMin;  // src: GUESS (medium) frame bottom bound
         rect.h = screenH;
         float offset = (screenH - (frameMax - frameMin) * (scale + 1.0f) * 0.5f) - (frameMax + frameMin) * 0.5f;  // src: GUESS (low) centering offset
         rect.w = 3880.0f;
-        frame->unk10 = frameMin + offset;
-        frame->unk18 = frameMax + offset;
+        frame->frameMin = frameMin + offset;
+        frame->frameMax = frameMax + offset;
 
         Struct_14161e830_elemA* elemA = (Struct_14161e830_elemA*)this->unkB0;  // src: GUESS (medium) first child element
         if ((char*)elemA->unk00 == vtbl_141b59880) {
-            elemA->unk18 = screenH;
+            elemA->screenH = screenH;
             (*(uint64_t*)&elemA->unk0C) = 0;
             elemA->unk14 = 0x45728000;
         } else {
@@ -746,7 +746,7 @@ void FilterSideBar::UpdateLayout_14161e830() {
         rect.h = screenH;
         rect.xy = 0;
         if ((char*)elemB->unk00 == vtbl_141b59880) {
-            elemB->unk18 = screenH;
+            elemB->screenH = screenH;
             (*(uint64_t*)&elemB->unk0C) = 0;
             elemB->unk14 = 0x44834000;
         } else {
@@ -780,8 +780,8 @@ void FilterSideBar::UpdateLayout_14161e830() {
             pickVal = prev;
         }
         dial->unk70 = pickVal;
-        dial->unk74 = prev;
-        dial->unk80 = alt;
+        dial->prev = prev;
+        dial->alt = alt;
         *(uint32_t*)&dial->unk78 = 0x3E800000;
         dial->unk7C = 1;
         *(uint64_t*)((Struct_14161e830_dial_2*)dial)->unk84 = 0;
@@ -967,11 +967,11 @@ void* FilterSideBar::ApplySelectedSort() {
         long long c;
     };
     Struct_14161d150_entry* entry = (Struct_14161d150_entry*)((char**)this->unk68)[(long long)this->unk9C];  // src: GUESS (low)
-    unsigned idHigh = entry->unk0C;  // src: GUESS (low)
-    unsigned idLow = entry->unk08;  // src: GUESS (low)
+    unsigned idHigh = entry->idHigh;  // src: GUESS (low)
+    unsigned idLow = entry->idLow;  // src: GUESS (low)
     Struct_14161d150_record* record = ((Struct_14161d150_unk60*)this->unk60)->unk20;  // src: GUESS (medium)
-    record->unkC8 = idLow;
-    record->unkCC = idHigh;
+    record->idLow = idLow;
+    record->idHigh = idHigh;
     if (((char*)record)[0x71]) {
         SortContentList(idLow, idHigh, record->unk78 + 0x20);
         char* nameData = record->unkA8 + 0x58;  // src: GUESS (low)
@@ -1000,7 +1000,7 @@ void* FilterSideBar::ApplySelectedSort() {
             ((void (*)(void*, unsigned long long))operator_delete_sized)((void*)buf, bufferSize >= 0x1000 ? bufferSize + 0x27 : bufferSize);  // retail frees (p, size); this was sub_1415a743c() with no arguments
         }
     }
-    SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->unkC8, record->unkCC);
+    SearchResultsPage_UpdateSortLabel((SearchResultsPage*)record, record->idLow, record->idHigh);
     ((Struct_14161d150_unk60*)this->unk60)->unk08 -= 4;
     ((Struct_14161d150_unk60*)this->unk60)->unk70 = (long long)((Struct_14161d150_unk60*)this->unk60)->unk20;
     typedef void* (*fn_t)(unsigned, const char*);

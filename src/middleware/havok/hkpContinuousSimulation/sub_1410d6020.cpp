@@ -65,7 +65,7 @@ struct Struct_1410d6020_e {
     unsigned char _pad_0[0x10];
     char* unk10;                        // 10
     char* unk18;                        // 18
-    char* unk20;                        // 20
+    char* sink;                        // 20  src: GUESS (low)
     unsigned char _pad_28[0x13];
     unsigned char unk3B;  // 3B
     unsigned char _pad_3C[0x4];
@@ -124,14 +124,14 @@ namespace {
 struct Struct_1410d6020_self {
     void* unk00;  // 00
     unsigned char _pad_8[0x10];
-    char* unk18;  // 18
+    char* world;  // 18  src: GUESS (low)
     unsigned char _pad_20[0x4];
     float unk24;                        // 24
-    float unk28;                        // 28
+    float endT;                        // 28  src: GUESS (low)
     float unk2C;                        // 2C
     unsigned char _pad_30[0x10];
     char* unk40;                        // 40
-    int unk48;                          // 48
+    int count;                          // 48  src: GUESS (low)
     unsigned char _pad_4C[0x1C];
     int unk68;  // 68
     unsigned char _pad_6C[0x4];
@@ -176,14 +176,14 @@ inline void releaseScope(char* w) {
 extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
     int result = 0;
     for (;;) {
-        Struct_1410d6020_world* world = (Struct_1410d6020_world*)self->unk18;
+        Struct_1410d6020_world* world = (Struct_1410d6020_world*)self->world;
         ++world->unkF8;
         bool again = false;
         for (;;) {
             float best = maxTime;
             long long bestL = -1;
-            int count = self->unk48;
-            float toiParam = ((Struct_1410d6020_unk18*)self->unk18)->unk15C;
+            int count = self->count;
+            float toiParam = ((Struct_1410d6020_unk18*)self->world)->unk15C;
             if (count <= 0) break;
             {
                 char* base = self->unk40;
@@ -211,7 +211,7 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
             }
             char* base = self->unk40;
             Struct_1410d6020_e* e = (Struct_1410d6020_e*)&((Struct_1410d6020_unk40_el*)base)[bestL];
-            char* sink = e->unk20;
+            char* sink = e->sink;
             e->unk3B |= 1;
             char scratch[8];
             unsigned char* r = ((unsigned char* (*)(void*, void*, void*, void*))(*(void***)sink)[0x88 / 8])(sink, scratch, e, &toiParam);
@@ -222,26 +222,26 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
                     for (int k = 0; k < 0x90 / 16; ++k)
                         ((__m128*)rec)[k] = ((__m128*)b2)[k];
                 }
-                int last = --self->unk48;
+                int last = --self->count;
                 removeAt((char*)self, bestL, last);
                 float t = *(float*)rec;
-                float endT = self->unk28;
+                float endT = self->endT;
                 float span = endT - t;
                 self->unk24 = t;
                 float inv = (span == 0.0f) ? 0.0f : kFloat_1_copy10 / span;
                 __declspec(align(16)) float timeWindow[4] = {t, endT, span, inv};
-                hkpWorld* w2 = (hkpWorld*)self->unk18;
+                hkpWorld* w2 = (hkpWorld*)self->world;
                 *(__m128*)((Struct_1410d6020_w2*)w2)->unk2B0 = *(__m128*)timeWindow;
                 *(__m128*)((Struct_1410d6020_unkC8*)(void*)w2->collisionInput)->unk60 = *(__m128*)timeWindow;
                 if (((Struct_1410d6020_rec*)rec)->unk08)
-                    hkpContinuousSimulation_handleSimpleToi((char*)self, self->unk18, rec, self->unk2C, toiParam);
+                    hkpContinuousSimulation_handleSimpleToi((char*)self, self->world, rec, self->unk2C, toiParam);
                 else
                     // vtable slot 0xA8 = sub_1410d70c0 (TOI solve): same five arguments as the call above -- retail
                     // loads xmm3 = [self+0x2c] and [rsp+0x20] = toiParam once before the branch (+0x293..+0x2b4).
                     // Passing only three left the callee's two floats as register/stack garbage: a NaN there turned
                     // the TOI response velocities NaN (the interior drift).
                     ((void (*)(void*, void*, void*, float, float))((void**)self->unk00)[0xa8 / 8])(
-                        self, self->unk18, rec, self->unk2C, toiParam);
+                        self, self->world, rec, self->unk2C, toiParam);
                 ++self->unk68;
                 if (hkOutOfMemoryState == 1) {
                     result = 3;
@@ -251,7 +251,7 @@ extern "C" int sub_1410d6020(Struct_1410d6020_self* self, float maxTime) {
                 again = true;
                 break;
             }
-            int last = --self->unk48;
+            int last = --self->count;
             removeAt((char*)self, bestL, last);
             result = 0;
         }

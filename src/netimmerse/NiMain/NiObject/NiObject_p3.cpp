@@ -24,7 +24,7 @@ namespace {
 struct Struct_140edc970_entry {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    Struct_140edc970_entry* unk10;      // 10
+    Struct_140edc970_entry* next;      // 10  src: GUESS (medium)
 };
 static_assert(sizeof(Struct_140edc970_entry) == 0x18, "Struct_140edc970_entry layout");
 }
@@ -57,11 +57,11 @@ NiObject* NiObject::CreateSharedClone(clib::BSTScatterTable* cache /* src: GUESS
     if (buckets) {
         unsigned long long index = (unsigned long long)(cache->capacity - 1) & hash;  // src: GUESS (medium)
         Struct_140edc970_entry* entry = &((Struct_140edc970_entry*)buckets)[index];  // src: GUESS (medium)
-        if (entry->unk10) {
+        if (entry->next) {
             do {
                 if (entry->unk00 == (unsigned long long)this)
                     return (NiObject*)entry->unk08;  // src: GUESS (low)
-                entry = entry->unk10;
+                entry = entry->next;
             } while ((unsigned long long*)entry != (unsigned long long*)cache->sentinel);
         }
     }

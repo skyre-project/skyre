@@ -8,7 +8,7 @@ namespace {
 struct Struct_14097bcd0_self {
     void* unk00;                        // 00
     int unk08;                          // 08
-    unsigned int unk0C;                 // 0C
+    unsigned int appTimer;                 // 0C  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14097bcd0_self) == 0x10, "Struct_14097bcd0_self layout");
 }
@@ -20,6 +20,6 @@ extern "C" void sub_14097bcd0(Struct_14097bcd0_self* self /* src: GUESS (medium)
         float value = obj->QMaterialAlpha();  // src: GUESS (low)
         if (!(value > 0.0f)) return;
     }
-    self->unk0C = appTimer;
+    self->appTimer = appTimer;
     self->unk08 = mode;
 }

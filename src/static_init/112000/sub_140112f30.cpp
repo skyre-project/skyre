@@ -7,7 +7,7 @@ struct Struct_140112f30_self {
     char* unk20;                        // 20
     unsigned char _pad_28[0x8];
     unsigned long long unk30;           // 30
-    unsigned long long unk38;           // 38
+    unsigned long long capacity;           // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140112f30_self) == 0x40, "Struct_140112f30_self layout");
 }
@@ -16,7 +16,7 @@ extern "C" __declspec(dllimport) __declspec(noreturn) void __cdecl _invalid_para
 
 extern "C" __int64 sub_140112f30(__int64 a1, void* stringNode /* src: GUESS (medium) */) {
     Struct_140112f30_self* self = (Struct_140112f30_self*)stringNode;
-    unsigned long long cap = self->unk38;
+    unsigned long long cap = self->capacity;
     if (cap >= 0x10) {
         char* p = self->unk20;
         if (cap + 1 >= 0x1000) {
@@ -28,7 +28,7 @@ extern "C" __int64 sub_140112f30(__int64 a1, void* stringNode /* src: GUESS (med
         ((void(*)(void*))operator_delete_sized)((void*)p);
     }
     self->unk30 = 0;
-    self->unk38 = 0xF;
+    self->capacity = 0xF;
     ((char*)self)[0x20] = 0;
     return ((__int64(*)(void*))operator_delete_sized)((void*)self);
 }

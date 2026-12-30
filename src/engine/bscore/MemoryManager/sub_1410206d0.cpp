@@ -12,7 +12,7 @@ namespace {
 // Struct_1410206d0_block: a record only this function uses, as far as it is known; src: SHAPE (class not known)
 struct Struct_1410206d0_block {
     unsigned long long unk00;           // 00
-    unsigned long long unk08;           // 08
+    unsigned long long size;           // 08  src: GUESS (low)
 };
 static_assert(sizeof(Struct_1410206d0_block) == 0x10, "Struct_1410206d0_block layout");
 }
@@ -34,6 +34,6 @@ extern "C" long long sub_1410206d0(Struct_1410206d0_block* block /* src: GUESS (
         MemoryManager_FreeAligned16(block);
         return 0x8007000ELL;
     }
-    block->unk08 = size;
+    block->size = size;
     return 0;
 }

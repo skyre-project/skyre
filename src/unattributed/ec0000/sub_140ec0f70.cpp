@@ -8,9 +8,9 @@ namespace {
 // Struct_140ec0f70_reset_buf_obj: the fields this code uses; src: SHAPE (6 accesses, class not known)
 struct Struct_140ec0f70_reset_buf_obj {
     unsigned char _pad_0[0x108];
-    char* unk108;                       // 108
+    char* buffer;                       // 108  src: GUESS (low)
     short unk110;                       // 110
-    short unk112;                       // 112
+    short capacity;                       // 112  src: GUESS (low)
 };
 static_assert(sizeof(Struct_140ec0f70_reset_buf_obj) == 0x118, "Struct_140ec0f70_reset_buf_obj layout");
 }
@@ -35,21 +35,21 @@ extern "C" char DAT_141a42d00[];
 namespace {
 __forceinline void reset_buf(char* objArg /* src: GUESS (medium) */) {
     Struct_140ec0f70_reset_buf_obj* obj = (Struct_140ec0f70_reset_buf_obj*)objArg;
-    short cap = obj->unk112;  // src: GUESS (medium)
+    short cap = obj->capacity;  // src: GUESS (medium)
     char* buf;  // src: GUESS (medium)
     if (cap == 0) {
         cap = 0x104;
-        obj->unk108 = (char*)obj;
-        obj->unk112 = 0x104;
+        obj->buffer = (char*)obj;
+        obj->capacity = 0x104;
         buf = (char*)obj;
     } else {
-        buf = obj->unk108;
+        buf = obj->buffer;
     }
     if (buf == 0) return;
     if (cap != 0) {
         if (buf != &str_Empty_16[0]) {
             crt_memcpy_s_0c240(buf, cap, &str_Empty_16[0], 0);
-            buf = obj->unk108;
+            buf = obj->buffer;
         }
         *buf = 0;
     }

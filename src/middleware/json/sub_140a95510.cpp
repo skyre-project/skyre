@@ -20,9 +20,9 @@ static_assert(sizeof(Struct_140a95510_a1) == 0xE0, "Struct_140a95510_a1 layout")
 namespace {
 // Struct_140a95510_a2: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a95510_a2 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
-    unsigned long long unk10;           // 10
+    unsigned long long textLength;           // 10  src: GUESS (low)
     unsigned long long unk18;           // 18
 };
 static_assert(sizeof(Struct_140a95510_a2) == 0x20, "Struct_140a95510_a2 layout");
@@ -31,7 +31,7 @@ static_assert(sizeof(Struct_140a95510_a2) == 0x20, "Struct_140a95510_a2 layout")
 namespace {
 // Struct_140a95510_v4: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_140a95510_v4 {
-    unsigned long long unk00;  // 00
+    unsigned long long next;  // 00  src: GUESS (medium)
     unsigned char _pad_8[0x8];
     unsigned long long unk10;           // 10
     unsigned long long unk18;           // 18
@@ -47,12 +47,12 @@ extern "C" void* sub_140a95510(Json__BuiltStyledStreamWriter* self /* src: GUESS
         void* stream = std_write_78a60(self->sout, 0xa);
         unsigned long long unk10 = unk28->unk10;
         if (unk28->unk18 >= 0x10)
-            unk28 = (Struct_140a95510_v4*)unk28->unk00;
+            unk28 = (Struct_140a95510_v4*)unk28->next;
         std_Insert_string(stream, unk28, unk10);
     }
-    unsigned long long textLength = object->unk10;
+    unsigned long long textLength = object->textLength;
     if (object->unk18 >= 0x10)
-        object = (Struct_140a95510_a2*)object->unk00;
+        object = (Struct_140a95510_a2*)object->next;
     void* result = std_Insert_string(self->sout, object, textLength);
     self->unkD8 &= 0xfd;
     return result;

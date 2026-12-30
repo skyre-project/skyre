@@ -105,7 +105,7 @@ namespace {
 // Struct_14132dae0_fnStorage: a record only this function uses; fields as it accesses them (unk<offset>), size is the known prefix
 struct Struct_14132dae0_fnStorage {
     unsigned char _pad_0[0x38];
-    void* unk38;  // 38
+    void* impl;  // 38  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14132dae0_fnStorage) == 0x40, "Struct_14132dae0_fnStorage layout");
 }
@@ -1299,14 +1299,14 @@ long long BSPlatform__BSUserContentSearcherAgent::SearchPlayerBundles(char* bund
                 initAsync(asyncReq, &res);
                 *asyncReq = vtbl_141ad1848;
                 Struct_14132dae0_fnStorage* fnStorage = (Struct_14132dae0_fnStorage*)(asyncReq + 9);
-                fnStorage->unk38 = 0;
+                fnStorage->impl = 0;
                 void* impl = ((Struct_14132be60_owner*)owner)->unk38;
                 if (impl) {
                     if (impl != (void*)owner) {
-                        fnStorage->unk38 = impl;
+                        fnStorage->impl = impl;
                         ((Struct_14132be60_owner*)owner)->unk38 = 0;
                     } else {
-                        fnStorage->unk38 = (*(void* (**)(void*, void**))(*(unsigned long long*)impl + 8))(impl, (void**)fnStorage);
+                        fnStorage->impl = (*(void* (**)(void*, void**))(*(unsigned long long*)impl + 8))(impl, (void**)fnStorage);
                         void* impl2 = ((Struct_14132be60_owner*)owner)->unk38;
                         if (impl2) {
                             (*(void (**)(void*, bool))(*(unsigned long long*)impl2 + 0x20))(impl2, impl2 != (void*)owner);

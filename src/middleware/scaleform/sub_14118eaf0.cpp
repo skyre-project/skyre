@@ -20,7 +20,7 @@ namespace {
 struct Struct_14118eaf0_v6 {
     unsigned long long unk00;           // 00
     unsigned long long unk08;           // 08
-    unsigned long long unk10;           // 10
+    unsigned long long tagBits;           // 10  src: GUESS (low)
 };
 static_assert(sizeof(Struct_14118eaf0_v6) == 0x18, "Struct_14118eaf0_v6 layout");
 }
@@ -42,7 +42,7 @@ extern "C" void sub_14118eaf0(Struct_14118eaf0_a1* renderer /* src: GUESS (low) 
         } while ((unsigned long long)i < renderer->unk7A0);
     }
     Struct_14118eaf0_v6* slotVec = (Struct_14118eaf0_v6*)&renderer->unk798;
-    unsigned long long tagBits = slotVec->unk10;
+    unsigned long long tagBits = slotVec->tagBits;
     if (slotVec->unk08) {
         if ((tagBits & 0xFFFFFFFFFFFFFFFEULL) != 0) {
             if (slotVec->unk00) {
@@ -50,7 +50,7 @@ extern "C" void sub_14118eaf0(Struct_14118eaf0_a1* renderer /* src: GUESS (low) 
                 g->vtbl->Free(g, (void*)(slotVec->unk00));
                 slotVec->unk00 = 0;
             }
-            slotVec->unk10 = 0;
+            slotVec->tagBits = 0;
         }
     } else if (!tagBits) {
         GArrayDataBase_Reserve_8_8f4b0(slotVec, slotVec, 0);
